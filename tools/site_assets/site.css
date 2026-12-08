@@ -230,6 +230,15 @@ pre code{background:none;padding:0;font-size:inherit;border-radius:0}
 .method{font:500 12px/1 var(--mono);border-radius:6px;background:var(--accent-wash);color:var(--accent);padding:4px 7px;margin-right:8px}
 .endpoint{font-family:var(--mono)}
 
+/* ---------- changelog ---------- */
+.release{margin:0 0 2.4em}
+.release-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-.2em 0 1em;font-size:14px;color:var(--text-3)}
+.release-meta .badge{margin:0}
+.release-body{border-radius:var(--r-lg);background:var(--raised);border:1px solid var(--line);padding:18px 22px 8px}
+.release-body h3,.release-body h4,.release-body h5,.release-body h6{margin:1.2em 0 .4em}
+.release-body>:first-child{margin-top:0}
+.entry-list p .badge{margin-right:10px}
+
 /* ---------- footer, toast, dock ---------- */
 .site-footer{margin-top:4em;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
 .site-footer p{margin:0;max-width:72ch}

@@ -1,0 +1,8 @@
+{
+  "branches": {
+    "prod": "api/prod/changelog.json",
+    "beta": "api/beta/changelog.json",
+    "alpha": "api/alpha/changelog.json"
+  },
+  "latest": []
+}

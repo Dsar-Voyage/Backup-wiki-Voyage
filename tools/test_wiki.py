@@ -231,5 +231,22 @@ class BranchBundleTests(unittest.TestCase):
         self.assertEqual(enum_values(rec({'major': 25, 'minor': 5})), {'major': 25, 'minor': 5})
 
 
+    def test_discord_markdown_and_changelog_parsing(self):
+        from build_site import discord_markdown
+        from fetch_changelog import title_of, pick_branch, original_url
+        out = discord_markdown('# Patch <:v:123456789012345678>\n-# small <@&1> <#2> <@3>\n## Fixes\n||x||')
+        self.assertIn('### Patch :v:', out)
+        self.assertIn('small @role #channel @member', out)
+        self.assertIn('#### Fixes', out)
+        self.assertNotIn('||', out)
+        self.assertEqual(title_of('\n## **Beta 2.6** release <:v:1>\nbody'), 'Beta 2.6 release')
+        self.assertEqual(pick_branch('auto', '# Alpha 2.7 notes'), 'alpha')
+        self.assertEqual(pick_branch('auto', '# Patch notes'), 'prod')
+        self.assertEqual(pick_branch('beta', '# Alpha mention'), 'beta')
+        ref = {'guild_id': '1', 'channel_id': '2', 'message_id': '3'}
+        self.assertEqual(original_url({'flags': 2, 'message_reference': ref}), 'https://discord.com/channels/1/2/3')
+        self.assertIsNone(original_url({'flags': 0, 'message_reference': ref}))  # never link into the private mirror
+
+
 if __name__ == '__main__':
     unittest.main()

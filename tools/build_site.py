@@ -149,6 +149,28 @@ ICON = {
 }
 
 
+def discord_markdown(text):
+    """Discord post text -> the wiki's Markdown: tokens made readable, headings demoted below the page's h1/h2."""
+    from datetime import datetime as _dt
+    text = re.sub(r'<a?:([A-Za-z0-9_]+):\d+>', r':\1:', text)
+    text = re.sub(r'<@&\d+>', '@role', text)
+    text = re.sub(r'<@!?\d+>', '@member', text)
+    text = re.sub(r'<#\d+>', '#channel', text)
+    text = re.sub(r'<t:(\d+)(?::[tTdDfFR])?>', lambda m: _dt.fromtimestamp(int(m.group(1)), timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), text)
+    text = re.sub(r'\|\|(.+?)\|\|', r'\1', text)
+    lines = []
+    for line in text.splitlines():
+        line = re.sub(r'^-#\s+', '', line)
+        line = re.sub(r'^(#{1,6})(\s)', lambda m: '#' * min(6, len(m.group(1)) + 2) + m.group(2), line)
+        lines.append(line)
+    return '\n'.join(lines)
+
+
+def load_changelog(branch):
+    path = ROOT / 'data' / 'changelog' / (branch + '.json')
+    return read_json(path) if path.exists() else {'branch': branch, 'entries': []}
+
+
 class Page:
     def __init__(self, site, path, title, branch=None, kind='Reference', lead='', machine=None):
         self.site, self.path, self.title, self.branch, self.kind = site, path, title, branch, kind
@@ -293,10 +315,11 @@ class Site:
                 raise ValueError('Duplicate article slug: ' + article_slug)
             self.articles.append(dict(meta, slug=article_slug, body=body, source=source,
                                       source_path=path.relative_to(ROOT).as_posix(), file=path.resolve()))
-        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html'))
+        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html'))
+        self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
         for branch, data in self.branches.items():
-            self.planned.update(branch + '/' + page + '.html' for page in ('index', 'build', 'api', 'skeleton', 'guide'))
+            self.planned.update(branch + '/' + page + '.html' for page in ('index', 'build', 'api', 'skeleton', 'guide', 'changelog'))
             for group in ('records', 'settings'):
                 keys = data['components'] if group == 'records' else data['settings']
                 for key in keys:
@@ -334,6 +357,7 @@ class Site:
         nav(branch + '/api.html', 'Creator API', 'api.html')
         nav(branch + '/skeleton.html', 'Blank world', 'skeleton.html')
         nav(branch + '/guide.html', 'Official guide index', 'guide.html')
+        nav(branch + '/changelog.html', 'Changelog', 'changelog.html')
         links.append('<p>World records</p>')
         for name in data['components']:
             nav(branch + '/records/' + name + '.html', name, 'records/' + name + '.html')
@@ -347,6 +371,7 @@ class Site:
                 for article in articles:
                     nav('articles/' + article['slug'] + '.html', article['title'])
         links.append('<p class="section-nav">Community</p>')
+        nav('changelog.html', 'Changelog, all branches')
         nav('changes.html', 'Branch comparison')
         nav('agents.html', 'For agents')
         nav('search.html', 'Search directory')
@@ -509,6 +534,14 @@ class Site:
                          page.a(b + '/build.html', 'Start building', 'button-link small') + page.a('api/' + b + '/llms.txt', 'llms.txt', 'button-link small ghost') + '</p></article>')
         page.add('<div class="branch-cards">' + ''.join(cards) + '</div>')
         page.add('<p class="small muted">Version labels describe the checked-in blank-world documents. Saved versions and pending upgrades are shown separately.</p>')
+        latest = sorted(((e, b) for b in BRANCHES for e in self.changelog[b]['entries']), key=lambda x: x[0]['posted'], reverse=True)[:5]
+        page.h('Latest releases', 'releases')
+        if latest:
+            page.add('<ul class="entry-list">' + ''.join('<li>' + page.a(b + '/changelog.html#r-' + slug(e['id']), e['title']) + '<p>' + badge(b, 'branch') +
+                     esc(e['posted'][:10]) + '</p></li>' for e, b in latest) + '</ul>')
+        else:
+            page.add('<p class="empty">No release posts imported yet.</p>')
+        page.add('<p>' + page.a('changelog.html', 'Full changelog for every branch') + '</p>')
         page.h('What differs in these snapshots', 'recent-changes')
         page.add('<p>No historical timeline is available. These are differences between the current checked-in branches.</p><ul class="entry-list">')
         for key, pair in self.diff['pairs'].items():
@@ -947,6 +980,46 @@ class Site:
             self.write(machine, article['source'])
             page.finish()
 
+    def release_html(self, page, entry, branch=None):
+        meta = [badge(branch, 'branch')] if branch else []
+        when = entry['posted'][:10] + (' · edited ' + entry['edited'][:10] if entry.get('edited') and entry['edited'][:10] != entry['posted'][:10] else '')
+        meta.append('<span>' + esc(when) + '</span>')
+        if entry.get('source_url'):
+            meta.append('<a href="' + esc(entry['source_url']) + '">Original post on Discord</a>')
+        page.h(entry['title'], 'r-' + slug(entry['id']))
+        body = entry['body'].strip().split(chr(10))
+        if body and entry['title'] in re.sub(r'<a?:[A-Za-z0-9_]+:\d+>|[*_~`|#]', '', body[0]).strip():
+            body = body[1:]  # the first line is the heading above; the stored copy stays verbatim
+        page.add('<article class="release"><p class="release-meta">' + ''.join(meta) + '</p><div class="release-body">' +
+                 Markdown().render(discord_markdown(chr(10).join(body))) + '</div></article>')
+
+    def changelog_pages(self):
+        note = ('Release posts from Voyage’s Discord, copied as posted, newest first. Each links to the original post. '
+                'Posts are Latitude’s; this community wiki only collects them per branch.')
+        for b in BRANCHES:
+            book = self.changelog[b]
+            page = Page(self, b + '/changelog.html', b.title() + ' changelog', b, 'Changelog',
+                        'What changed and was fixed on ' + b + ', from Voyage’s release posts.', 'api/' + b + '/changelog.json')
+            page.add('<p class="small muted">' + esc(note) + '</p>')
+            if not book['entries']:
+                page.add('<p class="empty">No ' + b + ' release posts imported yet. New posts appear after the daily refresh.</p>')
+            for entry in book['entries']:
+                self.release_html(page, entry)
+            self.write('api/' + b + '/changelog.json', book)
+            page.finish()
+        merged = sorted(((e, b) for b in BRANCHES for e in self.changelog[b]['entries']), key=lambda x: x[0]['posted'], reverse=True)
+        page = Page(self, 'changelog.html', 'Changelog', kind='Changelog', lead='Voyage release posts for every branch in one list, newest first.',
+                    machine='api/changelog.json')
+        page.add('<p class="small muted">' + esc(note) + ' Per-branch lists: ' +
+                 ', '.join(page.a(b + '/changelog.html', b) for b in BRANCHES) + '.</p>')
+        if not merged:
+            page.add('<p class="empty">No release posts imported yet. New posts appear after the daily refresh.</p>')
+        for entry, b in merged:
+            self.release_html(page, entry, b)
+        self.write('api/changelog.json', {'branches': {b: 'api/' + b + '/changelog.json' for b in BRANCHES},
+                                          'latest': [dict(e, branch=b) for e, b in merged[:20]]})
+        page.finish()
+
     def agents_page(self):
         page = Page(self, 'agents.html', 'A reference for your agents', kind='Machine-readable reference',
                     lead='Use the smallest relevant file, keep the branch explicit, and distinguish requirements from observations.', machine='llms.txt')
@@ -1019,6 +1092,7 @@ class Site:
             self.guide(b)
             self.api(b)
         self.changes_page()
+        self.changelog_pages()
         self.articles_pages()
         self.agents_page()
         self.search_page()

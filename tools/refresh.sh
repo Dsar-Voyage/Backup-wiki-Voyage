@@ -24,6 +24,7 @@ step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
   [ -z "$(git status --porcelain)" ] || { echo "REFUSED: the refresh clone has uncommitted changes"; git status --short; exit 1; }
   git checkout -q main && git pull --ff-only -q || { echo "FAILED: git pull"; exit 1; }
   step tools/fetch_sources.py
+  step tools/fetch_changelog.py
   step tools/probe_components.py
   step tools/build_examples.py
   if [ -f local/survey_worlds.json ]; then step tools/survey_worlds.py; fi
@@ -39,7 +40,7 @@ step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
   else
     git diff --cached --stat -- sources skeleton data | tail -1
     step tools/scan_staged.py
-    git commit -q -m "Daily refresh $(date -u +%Y-%m-%d): official sources or validator results changed" \
+    git commit -q -m "Daily refresh $(date -u +%Y-%m-%d): official sources, validator results or release posts changed" \
       -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:main && echo "pushed"
   fi
 } >> work/logs/refresh.log 2>&1

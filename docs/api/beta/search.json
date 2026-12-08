@@ -775,6 +775,16 @@
     "kind": "Branch comparison"
   },
   {
+    "title": "Beta changelog",
+    "url": "../../beta/changelog.html",
+    "kind": "Changelog"
+  },
+  {
+    "title": "Changelog",
+    "url": "../../changelog.html",
+    "kind": "Changelog"
+  },
+  {
     "title": "How damage and healing are calculated",
     "url": "../../articles/combat-damage.html",
     "kind": "Engine"

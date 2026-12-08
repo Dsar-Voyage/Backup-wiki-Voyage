@@ -22,6 +22,7 @@ PATTERNS = {
     "bearer token": re.compile(rb"Bearer\s+[A-Za-z0-9._-]{12,}"),
     "email address": re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.(?:com|net|org|io|dev)\b"),
     "local/ path": re.compile(rb"(?<![A-Za-z0-9_])local/(?:skeletons|survey|explore)"),
+    "Discord bot token": re.compile(rb"[MNO][A-Za-z\d_-]{23,27}\.[A-Za-z\d_-]{6}\.[A-Za-z\d_-]{27,40}"),
 }
 # Emails that are part of the official documents (placeholders in examples) are allowed.
 EMAIL_OK = re.compile(rb"@(?:example\.(?:com|org|net)|anthropic\.com)\b")
@@ -35,6 +36,14 @@ def secrets():
             v = Path(f).read_text(encoding="utf-8").strip()
             if len(v) >= 8:
                 out.append(("API key", v.encode()))
+    token = ROOT / "local" / "discord_bot_token"
+    if token.exists() and len(token.read_text(encoding="utf-8").strip()) >= 8:
+        out.append(("Discord bot token", token.read_text(encoding="utf-8").strip().encode()))
+    mirror = ROOT / "local" / "changelog_channels.json"  # the private mirror server's channel ids
+    if mirror.exists():
+        for channel in json.loads(mirror.read_text(encoding="utf-8")).get("channels", []):
+            if len(str(channel.get("id", ""))) >= 15:
+                out.append(("private channel id", str(channel["id"]).encode()))
     terms = ROOT / "local" / "private_terms.txt"  # one private name per line (repository names and the like)
     if terms.exists():
         for line in terms.read_text(encoding="utf-8").splitlines():
