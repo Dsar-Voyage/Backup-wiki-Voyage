@@ -2,7 +2,7 @@
 title: "Getting reliable behavior from the narrator"
 section: engine
 branches: [prod, beta]
-verified: 2026-11-05
+verified: 2026-12-08
 evidence:
   - "About 50 test games of a multi-round tournament event, Nov 2026"
   - "Date-tracking tests over 25 tester runs, Oct-Nov 2026"
@@ -23,9 +23,11 @@ What passed 3 of 3 was a fixed step-by-step setup:
 - Announce the next step only on the turn after one ends, because same-turn announcements were made under the stale note.
 - Close the sequence with a final "it is over" note.
 
+A [narrative event](../guides/narrative-events.md) can frame such a sequence, but many-step events still needed the step counter and per-step notes above; see [What we saw in play](../guides/narrative-events.md#what-we-saw-in-play).
+
 ## Tracking dates and countdowns
 
-Dates drift. Naming today's weekday next to a target date bled into it, and "the next day it is N-1" got subtracted twice.
+Dates drift. Naming today's weekday next to a target date bled into it, and "the next day it is N-1" got subtracted twice. For the engine's own day counter and time of day, and how triggers read and change them, see [Time and the clock](../engine/time-and-clock.md).
 
 Three patterns held in the date tests:
 
@@ -52,7 +54,7 @@ Instructions such as "anyone who gives a count uses that number" leak into dialo
 
 ## Ordering trait narrative effects
 
-As reported by the Voyage team, the narrator reads only the first 1,000 characters of a trait's narrative effects, although the validator only enforces a 6,000-character limit on description plus narrative effects. Put the rules the narrator must follow first, and keep flavor in the description.
+As reported by the Voyage team, the narrator reads only the first 1,000 characters of a trait's narrative effects, although the validator only enforces a 6,000-character limit on description plus narrative effects. Put the rules the narrator must follow first, and keep flavor in the description. Traits, trait categories and the character creator are covered in [Character creation](../guides/character-creation.md).
 
 ## Summary
 
@@ -60,3 +62,5 @@ As reported by the Voyage team, the narrator reads only the first 1,000 characte
 - Date drift stayed away in testing with a lore entry named after the event with the date written out, a day-by-day "days left" table, and short date notes.
 - Never put example values in a rule, and phrase notes as background facts rather than lines to speak.
 - Put rules the narrator must follow first in a trait's narrative effects and keep flavor in the description, given the reported 1,000-character narrator read limit versus the validator's 6,000-character limit.
+
+**Read more:** [Narrative events](../guides/narrative-events.md), [Time and the clock](../engine/time-and-clock.md), [Character creation](../guides/character-creation.md), [Trigger recipes](../guides/trigger-recipes.md), [Narrator instructions and NPC intents](../guides/narrator-and-intents.md).

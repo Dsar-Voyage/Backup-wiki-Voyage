@@ -5,7 +5,7 @@ branches: [prod, beta, alpha]
 verified: 2026-12-08
 evidence:
   - "Official agent guide for each branch, world voices section, fetched 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production 2.64.0 (Dec 5, 2026), Beta 2.64.0 (Dec 4, 2026), Alpha (Dec 7, 2026)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production 2.64.0 (Dec 5, 2026), Beta 2.64.0 (Dec 4, 2026), Alpha (Dec 3 and Dec 7, 2026)"
   - "Starter world WorldVoice record and validator probes on production, 2026-12-08"
   - "Field survey of WorldVoice fields in 2 real worlds read through the production host, 2026-12-08"
   - "Creator report that Voyage voices are Inworld TTS 1.5 voices, matched against Inworld's public voice descriptions, Oct 2026"
@@ -96,7 +96,7 @@ Players can switch to Gemini TTS in their own settings. World Voice settings do 
 
 Two releases changed how voices are picked. The notes below are quoted verbatim from Voyage's patch notes.
 
-**Production and Beta 2.64.0** (Beta on December 4, 2026; Production on December 5, 2026):
+**Production and Beta 2.64.0** ([Prod, December 5](../prod/changelog.html#r-1578863514242646037), [Beta, December 4](../beta/changelog.html#r-1578587222721175732)):
 
 > "Creators can now add tags to a World Voice (for example, "dwarf" or "dwarf" and "female"), and characters generated during play who match those tags will automatically speak with that voice."
 
@@ -104,16 +104,20 @@ The same release fixed a voice mix-up:
 
 > "Fixed an issue where characters could be given a mismatched voice, such as a goblin voice for a human, in worlds with many characters."
 
-**Alpha, December 7, 2026:**
+**Alpha, December 3, 2026** ([Alpha, December 3](../alpha/changelog.html#r-1578212404767227915)):
+
+> "Add `tags` to your `worldVoices` entries to help new characters get a matching voice from their first line. Existing characters keep their voices."
+
+**Alpha, December 7, 2026** ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)):
 
 > "Creators can use `exact: <description>` in a World Voice's `voiceTag` to give every character who uses it the same base voice."
 
-The patch note on World Voice tags does not name the field that holds them, and the agent guide snapshots from 2026-12-08 do not describe it or the `exact:` form yet. We have not tested either. The `exact:` form is on alpha only as of December 7, 2026.
+The alpha note names the field: `tags` on a World Voice (`worldVoices` is the older section name; in the v38 layout that is the `WorldVoice` component). The production and beta notes describe the same feature without naming the field. The agent guide snapshots from 2026-12-08 do not describe `tags` or the `exact:` form yet. We have not tested either. The `exact:` form is on alpha only as of December 7, 2026.
 
 ## Summary
 
 - A World Voice has a `label` and a `voiceTag`, plus optional `instructions`, `speed`, and `effects`; assign it with an NPC's or premade character's `worldVoiceId`, and set `exposeInCharacterCreation: true` to offer it to players.
 - Voice tags name Inworld TTS voices by description. The tag-to-voice matches above are likely, not confirmed, so listen before you commit to a tag.
 - Inworld's TTS 1.5 takes no free-text style directions, so rely on `voiceTag`, `speed`, and the playback `effects` (`pitch`, `reverb`, `echo`, `eq`, `distortion`, `output`).
-- Since 2.64.0 on production and beta, World Voice tags give matching characters generated in play that voice, and a mismatched-voice bug in worlds with many characters was fixed.
+- Since 2.64.0 on production and beta, World Voice tags give matching characters generated in play that voice, and a mismatched-voice bug in worlds with many characters was fixed. Alpha's notes name the field `tags`; it is untested.
 - On alpha since December 7, 2026, `exact: <description>` in a `voiceTag` gives every character who uses the voice the same base voice.

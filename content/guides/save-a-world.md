@@ -5,13 +5,20 @@ branches: [prod, beta, alpha]
 verified: 2026-12-08
 evidence:
   - "Latitude's agent guide for each branch, fetched 2026-12-08 (sections on world editing, conditional saves and ordering)"
+  - "Official agent guide for each branch, sections Discover the contract, Playtests and Mutation and failure rules (keys, owner-only access, 409 studio_version_mismatch), fetched 2026-12-08"
+  - "Missing arcId link in a quest drew no diagnostic, recorded in Quests and story arcs, 2026-12-08"
   - "Starter worlds sent to POST /validate on prod, beta and alpha at the draft and publish stages, 2026-12-08"
   - "Each id field in the starter worlds pointed at a missing id and the validator's answer recorded, 2026-12-08"
   - "A trait added by PUT to two copies of the same world got a different generated id in each, and a script that named it did nothing, 2026-12-05"
   - "A test world read through the alpha host came back in the v39 layout and was still v38 when read through production afterwards, 2026-12-08"
+  - "Official OpenAPI contract, 428 revision_required for a missing If-Match, as recorded in API errors, retries and access, 2026-12-08"
 summary: "The Creator API lets you create, edit, validate, and save Voyage worlds."
 ---
 The Creator API lets you create, edit, validate, and save Voyage worlds. Following its host, `ETag`, and validation rules helps you avoid errors and accidental upgrades.
+
+## Access
+
+Every request except the two documentation endpoints (`openapi.json` and `agent-guide.md`) needs a player API key in the `Authorization: Bearer <key>` header. Keys use the `sk-voyage-v1-<token>` format. Do not send an `Origin` header: requests that come from a browser origin are rejected, because this is a server-to-server API. A key works only while it exists, has the required scope, and belongs to an active account that has Creator Studio and Creator API rollout access (or is a developer account). World operations are owner-only, even for developers. For hosted playtests, the guide adds that non-owners get 404 and accounts outside the playtest pilot get 403 (see [Studio AI Playtests](../guides/ai-playtests.md)).
 
 ## Branch hosts
 
@@ -41,14 +48,17 @@ Full-document uploads keep valid keys (eight ASCII letters, digits, underscores,
 `POST /validate` takes `{"stage": "draft"}` or `{"stage": "publish"}` with the world. `publish` is the stronger check. Validation only checks; it never saves.
 
 - **Include `"Template": {}`:** Downloaded worlds carry `Template` on every world definition (items, NPC types, skills, abilities, story starts, game modes, traits, trait categories, premade characters, quests, triggers, voices, and more). In testing, a `Trait` or `Quest` without `"Template": {}` failed with `"Entity ... is not a world record or listed by any owner."` Adding `"Template": {}` passed both stages.
-- **Check links and categories:** In our starter world, most links pointed at a missing id drew only a warning, so the validator still called the world valid. For `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation`, no diagnostic mentioning the missing id was recorded in that probe, so check those links yourself. These probes do not show what a save would do. `ItemDefinition.category` checks the world's item categories by exact id; lower-case `"weapon"` drew a warning listing `Armor`, `Consumable`, `Currency`, `Tool`, and `Weapon`.
+- **Check links and categories:** In our starter world, most links pointed at a missing id drew only a warning, so the validator still called the world valid. For `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation`, no diagnostic mentioning the missing id was recorded in that probe, and a missing `Quest.arcId` drew none either (see [Quests and story arcs](../guides/quests-and-arcs.md#common-mistakes)), so check those links yourself. These probes do not show what a save would do. `ItemDefinition.category` checks the world's item categories by exact id; lower-case `"weapon"` drew a warning listing `Armor`, `Consumable`, `Currency`, `Tool`, and `Weapon`.
 
 ## Errors and branch layouts
 
-- **`412 revision_conflict`:** Your `If-Match` is stale. Read the world again, redo your change on the fresh copy, and retry. Never resend an old full document blindly.
+The full list of status codes, rate limits and retry rules is in [API errors, retries and access](../reference/api-errors.md). The ones you meet most while saving:
+
+- **`412 revision_conflict`:** Your `If-Match` is stale. Read the world again, redo your change on the fresh copy, and retry. Never resend an old full document blindly. A missing `If-Match` gets `428` instead ([ETag and If-Match](../reference/api-errors.md#etag-and-if-match)).
 - **`400`:** A current-format document with an old top-level list (such as `npcs`) is rejected; the error names each list and the component its records belong under. Older-format uploads convert only if they keep their original `heroesVersion` and `compatibilityRevision`.
 - **`409 studio_version_upgrade_required`:** The world needs an upgrade before this change; both versions are in `error.details`. Follow the upgrade steps above, with the creator's explicit approval.
 - **`409 world_changed`:** The world changed since it opened and nothing was written. Read it again and confirm the current version pair with the creator before retrying.
+- **`409 studio_version_mismatch`:** The world was saved with a different Voyage version than this environment. It is not retryable. An older world must be opened once in this environment's Creator Studio so the creator can confirm the upgrade; a newer draft needs a compatible environment that the creator chooses. Tell the creator rather than retrying.
 
 On production and beta, a `Location` lists areas as `"areas": {"<areaId>": true}`, and an unlisted `Area` is an error. On alpha (`v39`), an `Area` names its `Location` in `Transform.parentId`. Each alpha place is one entity with a role component (`Realm`, `Region`, `Location`, or `Area`; in our starter world only `Location` had a field, `entryAreaId`), an empty `Place`, `Name` `{"name"}`, `Description` `{"text"}`, and `Transform` (`position`, `rotation`, and `scale`, each `{x, y, z}`, plus `parentId`; the top `Realm` has no parent).
 
@@ -58,5 +68,8 @@ On production and beta, a `Location` lists areas as `"areas": {"<areaId>": true}
 
 - Use production unless the creator chose another branch, use one host per world, and start every edit with `GET /worlds/{shortId}`: keep a checkpoint and the `ETag`, and check `data.pendingVersionUpgrade`.
 - Add records with `POST /worlds/{shortId}/entities` or save full documents with `PUT /worlds/{shortId}`, using valid eight-character ids if scripts reference new records.
-- Run `POST /validate`, include `"Template": {}`, and check `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation` yourself.
-- Upgrade only with the creator's explicit approval, then read again. Re-read on `412 revision_conflict` and `409 world_changed`, and note that alpha saves are not downgraded by production.
+- Run `POST /validate`, include `"Template": {}`, and check `PremadeCharacter.traits`, `Quest.questSource`, `Quest.questLocation`, and `Quest.arcId` yourself.
+- Upgrade only with the creator's explicit approval, then read again. Re-read on `412 revision_conflict` and `409 world_changed`, stop and tell the creator on `409 studio_version_mismatch`, and note that alpha saves are not downgraded by production.
+- Send the key as `Authorization: Bearer`, never send an `Origin` header, and expect access only to worlds you own.
+
+**Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Saving and publishing safely through the API](../guides/safe-saves.md), [Drafts, publishing and updating a live world](../guides/revisions-and-trash.md), [API errors, retries and access](../reference/api-errors.md), [Before you publish: a checklist](../guides/publish-checklist.md), [Quests and story arcs](../guides/quests-and-arcs.md).

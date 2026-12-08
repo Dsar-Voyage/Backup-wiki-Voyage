@@ -1,0 +1,203 @@
+---
+title: "Endings, death and permadeath"
+section: engine
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "Blank-world defaults for initialGameState.endGame, initialGameState.death and the health Resource, prod, beta and alpha, fetched 2026-12-08"
+  - "Validator effect lists for win-game, lose-game, end-game and game-over, each branch, 2026-12-08"
+  - "POST /validate probes on the starter world at the draft and publish stages, prod, beta and alpha, 2026-12-08: four ending triggers, a QuestTrigger and an onCompleteEffects ending, bad endScope and othersOutcome values, endGame and death variants"
+  - "Field survey of 2 real worlds per branch (endGame and death settings)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 25, Sep 28, Oct 12, Oct 19, Oct 23, Dec 2, Dec 5), Beta (May 7, May 21, Jul 20, Sep 25, Nov 30), Alpha (Jul 15, Aug 19, Sep 23, Oct 16, Oct 21, Nov 30)"
+  - "Live tests on test worlds: an ordered ally at 1 health, health deductions, native Subdued results (Nov-Dec 2026)"
+summary: "How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs."
+---
+A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
+
+## The endGame setting
+
+[`endGame`](../prod/settings/endGame.html) sits in `initialGameState` next to the other world settings. It holds three objects, one per outcome. Each has an `endCondition` and `instructions` for the narrator.
+
+| Key | `endCondition` | Blank-world `instructions` (summary) |
+| --- | --- | --- |
+| `win` | `"win"` | A satisfying victory that celebrates what the party did and resolves the major stakes |
+| `lose` | `"lose"` | A meaningful failure that makes the consequences clear and still gives closure |
+| `end` | `"end"` | A neutral ending that closes the adventure gracefully |
+
+The validator checks this setting strictly. On prod, beta and alpha, at both the draft and publish stages:
+
+| What we sent | Result |
+| --- | --- |
+| All three objects with your own instructions | Valid |
+| All three objects with empty `instructions` strings | Valid |
+| `lose` left out | Error `game-state.schema.invalid-value`: ``Expecting { endCondition: "lose", instructions: string } at 0.endGame.lose`` |
+| `win` with `endCondition: "lose"` | Error `game-state.schema.invalid-value`: ``Expecting "win" at 0.endGame.win.endCondition`` |
+| The whole `endGame` setting left out | Error `game-state.schema.invalid-value` |
+
+Keep all three objects, and keep each `endCondition` equal to its key. Both surveyed worlds on each branch carried all three. Empty instructions pass the validator, but we have not tested what the narrator writes without them.
+
+## The death setting
+
+[`death`](../prod/settings/death.html) has two required fields:
+
+| Field | Type | Blank-world value |
+| --- | --- | --- |
+| `permadeath` | boolean | `false` |
+| `instructions` | string | The character is knocked out instead of dying, wakes healed the next day in a nearby city with the party, memories and items intact, and the adventure goes on from there |
+
+Leaving out `instructions` fails with ``Expecting string at 0.death.instructions``, and leaving out the whole setting fails too. An extra field such as `resurrectionInstructions` only draws the warning `game-state.schema.unknown-field` ("may have no effect"). All three branches answered the same way.
+
+**What `instructions` is for.** Studio now labels `death.instructions` "Resurrection instructions". The notes say this text guides successful revivals and the party's final ending in permadeath games, not ordinary injury or death scenes ([Alpha, September 23](../alpha/changelog.html#r-1552452221453737997), [Beta, September 25](../beta/changelog.html#r-1553182215486050366), [Prod, September 28](../prod/changelog.html#r-1554225141062307870)). The knockout text became the default for new worlds in October; existing worlds keep the text they saved ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)).
+
+**The health resource carries death rules too.** The blank world's `health` [Resource](../prod/records/Resource.html) (`isHealth: true`) has `usageInstructions` that say, among other things:
+
+- positive healing clears Near Death or Dying;
+- in non-permadeath games, explicit healing from an NPC, player action, item, spell or story event can revive a Dead character, but passive recharge and ordinary rest cannot;
+- in permadeath games, a Dead character cannot be revived;
+- Recover and Revive restore 35% of maximum health.
+
+If you rewrite that text, keep the death rules your world needs. In our tests, health losses followed the health resource's `usageInstructions` (including its "Don't Deduct Health When" list), not the wording of the action-resolution instructions (`generateActionInfo`), and a narrated injury counted as a deduction. See [How damage and healing are calculated](../engine/combat-damage.md) for the numbers.
+
+### Permadeath in the patch notes
+
+We have not tested a permadeath game. The notes say:
+
+- Near Death, Dying and Dead are consistent across combat, character details, narration, prompts and multiplayer. Recovery restores 35% health when allowed, and permanent party deaths receive a shared ending ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
+- Permadeath produces an AI-written denouement instead of a canned paragraph ([Prod, August 25](../prod/changelog.html#r-1541961897086160986); [Alpha, August 19](../alpha/changelog.html#r-1539765243918684195)).
+- In solo permadeath worlds, the downed flow shows Continue at the right time, so the player moves on into the final death turn instead of recovering ([Beta, May 7](../beta/changelog.html#r-1501987890274766938)).
+- The recovery prompt appears in the story feed, and the input bar stays editable while dying or dead; revive narration focuses on the death or revival itself ([Beta, May 21](../beta/changelog.html#r-1507098036038402221)).
+- Same-turn damage and healing resolve as one total, which prevents incorrect revivals ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
+
+Worlds can also set music for the `near-death`, `dying`, `dead` and `recovery` moments; see [Music and audio](../reference/music-and-audio.md).
+
+## The ending effects
+
+Three trigger effects end a game. The validator gives all three the same shape on prod, beta and alpha:
+
+```
+{ type: "win-game" | "lose-game" | "end-game" }
+  & Partial<{ endScope: "game" | "players", othersOutcome: "won" | "lost" | "ended" }>
+```
+
+| Effect | Outcome |
+| --- | --- |
+| [`win-game`](../effects.html#e-win-game) | Win |
+| [`lose-game`](../effects.html#e-lose-game) | Loss |
+| [`end-game`](../effects.html#e-end-game) | Neutral end |
+
+Both extra fields are optional; the bare `{ "type": "win-game" }` validates. Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`. There is no `game-over` effect.
+
+The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room ([Beta, July 20](../beta/changelog.html#r-1528853176541774045); [Alpha, July 15](../alpha/changelog.html#r-1527077397554528467)). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. We have not tested which `endGame` instruction each effect uses, though the outcomes match the `win`, `lose` and `end` keys.
+
+The ending effects validated in all three places that take effects:
+
+- a `TriggerDefinition`;
+- a `QuestTrigger`;
+- a quest's `onCompleteEffects`.
+
+## Example triggers
+
+These records validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. They use the [starter world](../guides/save-a-world.md), which holds the quest `ques0001`. Validation shows the records are well formed. It does not show how they play.
+
+### Win when a quest completes
+
+```json
+{
+  "trig0101": { "id": "trig0101", "components": { "TriggerDefinition": {
+    "name": "Win when Fresh Nets is done",
+    "recurring": false,
+    "conditions": [
+      { "type": "quest-status", "questId": "ques0001", "operator": "equals", "value": "completed" }
+    ],
+    "effects": [
+      { "type": "story", "instruction": "The whole town turns out on the docks to cheer the new nets." },
+      { "type": "win-game" }
+    ]
+  }, "Template": {} } }
+}
+```
+
+[`quests-completed`](../conditions.html#c-quests-completed) with `"operator": "contains", "value": "ques0001"` works in place of [`quest-status`](../conditions.html#c-quest-status). A shorter route also validated: put `{ "type": "win-game" }` in the quest's own `onCompleteEffects`. See [Quests and story arcs](../guides/quests-and-arcs.md) for how quests complete.
+
+### Lose when health reaches 0
+
+No condition reads the party's health as a whole: the validator rejects `player-health`, `player-health-percent` and `party-size`. [`player-resource`](../conditions.html#c-player-resource) with the blank world's `health` resource is the closest fit:
+
+```json
+{
+  "trig0103": { "id": "trig0103", "components": { "TriggerDefinition": {
+    "name": "Lose at zero health",
+    "recurring": false,
+    "conditions": [
+      { "type": "player-resource", "resource": "health", "operator": "lessThanOrEqual", "value": 0 }
+    ],
+    "effects": [ { "type": "lose-game" } ]
+  }, "Template": {} } }
+}
+```
+
+The `resource` value is the resource's id. A missing id, such as `stamina` on a blank world, only draws the warning `game-state.invariant.invalid-reference`. We have not tested whether this condition reads one player or each player, or how it interacts with the downed flow and the knockout text in `death.instructions`. For a real defeat rule, permadeath may be the better tool; test either one before you publish.
+
+### End the game for the players only
+
+```json
+{
+  "trig0104": { "id": "trig0104", "components": { "TriggerDefinition": {
+    "name": "Leave on the last ferry",
+    "recurring": false,
+    "conditions": [
+      { "type": "story", "query": "The player boards the last ferry out of Gullhaven for good." }
+    ],
+    "effects": [
+      { "type": "end-game", "endScope": "players", "othersOutcome": "ended" }
+    ]
+  }, "Template": {} } }
+}
+```
+
+An [AI playtest](../guides/ai-playtests.md) can stop when a named trigger fires (`stopWhen` `trigger-fired`), so it can reach an ending trigger without you playing to the end.
+
+## Multiplayer: endScope and othersOutcome
+
+We never test multiplayer, so this section comes only from the validator and the notes. Which multiplayer choices belong to players and hosts is in [Game modes and difficulty](../guides/game-modes.md#what-players-and-hosts-choose).
+
+- `endScope` takes `game` or `players`. The notes say `endScope: game` ends the whole game.
+- `othersOutcome` takes `won`, `lost` or `ended`. The notes say `othersOutcome: ended` gives everyone else in multiplayer a neutral ending instead of winning ([Beta, July 20](../beta/changelog.html#r-1528853176541774045)).
+
+Our sources don't say which players `players` covers, or what the defaults are when a field is left out. Each value of both fields validated on all three branches: `endScope: game` alone, and the combinations `players` + `won`, `players` + `lost`, `players` + `ended` and `game` + `ended`.
+
+## Death, defeat and NPCs
+
+The engine tracks NPC health and death on its own; see [NPC records](../engine/npc-records.md) for what the NPC-update pass may report. The conditions [`npc-health`](../conditions.html#c-npc-health) and [`npc-health-percent`](../conditions.html#c-npc-health-percent) and the `npc-health` effect read and change an NPC's health.
+
+**From the patch notes (not tested by us):**
+
+- Dead NPCs no longer follow the party to the next scene ([Prod, December 2](../prod/changelog.html#r-1577843894308306964); [Beta, November 30](../beta/changelog.html#r-1577047371785703614); [Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)).
+- On alpha, NPCs that are successfully subdued keep their health and show as Subdued ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)). Prod and beta notes don't list this yet.
+- New living NPCs no longer take the identity of an NPC who already died ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)), and a new enemy that shares a name with a defeated one no longer appears already dead ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)).
+- Companions healed by a trigger in the same turn are no longer described as Near Death or shown as downed ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)).
+- The Assistant and in-game Studio can revive dead, dying or incapacitated NPCs, restoring at least 35% of maximum health and marking them as recovering ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)). Revived NPCs are no longer treated as permanently recovering ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)).
+- Triggers can affect only the NPCs that met their conditions, for example to revive just the companion who went down ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)).
+- On alpha, dead characters' portraits turn grayscale and return to color when revived ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)).
+
+**From our own tests on test worlds:**
+
+- **Low health does not keep an ally down.** A companion whose health a trigger held at 1 still got up and fought when the player ordered it, then went down again. Allies the player orders act and deal damage even outside the party and at 1 health. Taking them out of the party did not block it (Nov 2026).
+- **Subdued can come early.** In bare-handed fights, the first strike that landed often came back as Subdued, even against a target at full health. Later strikes dealt normal damage. Rules added to the AI instructions did not change this in 6 of 6 runs, and no documented setting controls it (Dec 2026).
+
+If an NPC must stay down, the engine will not do it for you. Your world has to say so in its own text or triggers, and you should test it.
+
+## Branch differences
+
+Every probe on this page got the same answer on prod, beta and alpha: the `endGame` and `death` defaults, the ending effects' shape, and every valid and invalid example. The notes differ. The Subdued health change is on alpha only so far. The ending effects were announced on alpha (July 15) and beta (July 20); the stored prod notes start later, in August.
+
+## Summary
+
+- `endGame` needs `win`, `lose` and `end`, each with a matching `endCondition` and an `instructions` string.
+- `death` needs `permadeath` and `instructions`. Studio labels `instructions` "Resurrection instructions": it guides revivals and the final permadeath ending, not ordinary injuries.
+- The blank world's health resource text also carries death and revival rules.
+- `win-game`, `lose-game` and `end-game` end a game from a trigger, a quest trigger or `onCompleteEffects`. `endScope` and `othersOutcome` are optional; their multiplayer behavior is untested here.
+- No condition reads party health; `player-resource` on `health` is the closest fit, and untested in play.
+- The engine does not keep a downed NPC down when the player orders it to fight.
+
+**Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Quests and story arcs](../guides/quests-and-arcs.md), [NPC records](../engine/npc-records.md), [Trigger recipes](../guides/trigger-recipes.md), [AI playtests](../guides/ai-playtests.md).

@@ -9,13 +9,14 @@ evidence:
   - "Validator condition and effect lists for TriggerDefinition and QuestTrigger, each branch, 2026-12-08"
   - "Official agent guide for each branch, World content shape section, fetched 2026-12-08"
   - "Field survey of 2 real worlds per branch (421 quests, 505 quest triggers, 67 objectives, 0 arcs)"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 26, Sep 21, Oct 5), Beta (Jun 29, Jul 7), Alpha (May 7, Jul 13, Sep 10, Sep 27, Dec 8)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 25, Sep 21, Oct 5), Beta (Jun 29, Jul 7), Alpha (May 7, Jul 13, Sep 10, Sep 27, Dec 7)"
   - "A save from an older-layout backup that validated with warnings only but stored quests, quest triggers and arcs empty, Nov 2026"
+  - "POST /validate of win-game in a quest's onCompleteEffects and item-add in onCompleteEffects, draft and publish, prod, beta and alpha, 2026-12-08, recorded in Endings, death and permadeath and in Items"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
 
-Since September, creators can choose when authored quests become available or accepted, make quests trigger-only, and start follow-up quests or narrative events when a quest completes ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)).
+Since September, creators can choose when authored quests become available or accepted, make quests trigger-only, and start follow-up quests or [narrative events](../guides/narrative-events.md) when a quest completes ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)).
 
 ## The records at a glance
 
@@ -51,13 +52,13 @@ These optional fields are known to the validator (no unknown-field warning) on a
 | `questStatement` | string |
 | `questDesignBrief` | string |
 | `conclusive` | boolean |
-| `completionCondition` | `{ "type": "story", "query": "…" }` or `{ "type": "narrative-event-completed", "eventId": "…" }` |
+| `completionCondition` | `{ "type": "story", "query": "…" }` or `{ "type": "narrative-event-completed", "eventId": "…" }`; see [Narrative events](../guides/narrative-events.md#events-and-quests) |
 | `objectives` | a map of objective ids to `true`, such as `{ "obj00001": true }` |
 | `nextStep` | `{ "text": "…", "source": "objective" }` (source is `objective` or `narrative-event`) |
-| `onCompleteEffects` | a list of effects, in the same shapes as trigger effects |
+| `onCompleteEffects` | a list of effects, in the same shapes as trigger effects, including [`item-add` and `item-remove`](../guides/items.md#example-quest-and-event-rewards) and the [ending effects](../engine/endings-and-death.md#the-ending-effects) |
 | `arcId` | string |
 
-In the surveyed worlds every quest carried `mainObjective`, `questStatement`, `completionCondition` and `conclusive`, and 181 of 421 carried `questDesignBrief`. Studio gives new quests a `completionCondition` by default ([Prod, August 26](../prod/changelog.html#r-1541961897086160986)).
+In the surveyed worlds every quest carried `mainObjective`, `questStatement`, `completionCondition` and `conclusive`, and 181 of 421 carried `questDesignBrief`. Studio gives new quests a `completionCondition` by default ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
 
 ### Starting status
 
@@ -117,7 +118,7 @@ The patch notes pair `quest-plan` with reserved questlines and `quest-accept` wi
 
 [`party-next-step-set`](../effects.html#e-party-next-step-set) and [`party-next-step-clear`](../effects.html#e-party-next-step-clear) work without a quest id. Players see the current objective above the action box as "Next Step" ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
 
-**End.** [`quest-complete`](../effects.html#e-quest-complete) completes a quest, and `onCompleteEffects` then lets the completion start what comes next. No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](../beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
+**End.** [`quest-complete`](../effects.html#e-quest-complete) completes a quest, and `onCompleteEffects` then lets the completion start what comes next. A `win-game` effect there ends the whole game; see [Endings, death and permadeath](../engine/endings-and-death.md#win-when-a-quest-completes). No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](../beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
 
 **Read.** Two conditions read quests:
 
@@ -182,7 +183,7 @@ Validation shows the records are well formed. It does not show how the chain pla
 
 ## Branch differences
 
-The validator answered every probe in this guide the same way on prod, beta and alpha. Alpha's newest release changes timing: story-based quest checks wait until the player accepts the quest, and run at most once per turn ([Alpha, December 8](../alpha/changelog.html#r-1579652217672040462)). Prod and beta notes don't list this yet.
+The validator answered every probe in this guide the same way on prod, beta and alpha. Alpha's newest release changes timing: story-based quest checks wait until the player accepts the quest, and run at most once per turn ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)). Prod and beta notes don't list this yet.
 
 ## Summary
 
@@ -192,3 +193,5 @@ The validator answered every probe in this guide the same way on prod, beta and 
 - An `Arc` has seven required fields and no name; quests point to it with `arcId`.
 - Check quest, objective and arc ids yourself, and count quests after every save.
 - An [AI playtest](../guides/ai-playtests.md) can stop when a quest completes (`stopWhen` `quest-completed`).
+
+**Read more:** [Narrative events](../guides/narrative-events.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Items: definitions, settings, shops and rewards](../guides/items.md), [Trigger recipes](../guides/trigger-recipes.md), [Saving and publishing safely](../guides/safe-saves.md).

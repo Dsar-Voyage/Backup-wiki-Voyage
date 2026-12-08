@@ -95,4 +95,4 @@ Since September 21, NPCs assigned only to a Location can appear anywhere within 
 - Stay under 10 effects per trigger, and expect state-phase moves on the next turn.
 - In v38, compare location ids, not names.
 
-**Read more:** [The scene strip and NPC placement](../engine/scene-strip.md), [Trigger recipes](../guides/trigger-recipes.md), [Troubleshooting](../guides/troubleshooting.md).
+**Read more:** [The scene strip and NPC placement](../engine/scene-strip.md), [Trigger recipe 11: act only on the NPCs that matched](../guides/trigger-recipes.md#11-act-only-on-the-npcs-that-matched), [Places: hidden, discovered and moving](../guides/places.md), [Trigger recipes](../guides/trigger-recipes.md), [Troubleshooting](../guides/troubleshooting.md).

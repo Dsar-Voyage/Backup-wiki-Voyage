@@ -1,0 +1,93 @@
+---
+title: "NPC records: what can change in play"
+section: engine
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "Controlled spike: 29 runs with techniques present in no prompt, 0 leaks, Sep 2026"
+  - "properName test: 3 of 3 live runs with no duplicate NPC, Nov 2026"
+  - "NPC-update output schema read from game logs, Sep 2026"
+  - "Validator effect probes on prod, beta and alpha, 2026-12-08: npc-tier and npc-level are not trigger effects"
+  - "POST /validate of the starter world's NPC with initialRelationship -100, 0, 100 (valid), 101, -101 and null (errors), draft stage, and 40 at draft and publish, prod, beta and alpha, 2026-12-08"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 25, Sep 14, Oct 12, Oct 27, Nov 13, Nov 19, Dec 2), Beta (Oct 27, Nov 30), Alpha (Nov 18, Nov 20, Nov 30, 2026)"
+  - "POST /validate of an NPC with the old relationship field, all three branches, 2026-12-08: error runtime-only-field, recorded in Factions, NPC types, lore and relationships"
+summary: "In Voyage, an NPC's authored text stays fixed during play."
+---
+In Voyage, an NPC's authored text stays fixed during play. Knowing what can change and what stays locked helps you plan character growth, secrets, and naming without working against the engine.
+
+## What stays fixed and what can change
+
+No trigger effect or script changes `basicInfo`, `hiddenInfo`, `personality`, or `abilities`. Custom instructions cannot make the engine's NPC-update pass write text either. That pass may only report death, relationship changes, renames, damage, healing, and party joins/leaves.
+
+Triggers cannot change an NPC's tier, level or max HP: the validator knows no `npc-tier` or `npc-level` effect on any branch. Only party NPCs level with the party.
+
+The in-game tools can change tier, though. On alpha, in-game Studio and the narrator and assistant tools honor requests to create or change NPCs to Boss or Mythic, and changing an NPC's tier adjusts its maximum health without reviving it ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). Prod fixed in-game Studio ignoring requests for an NPC of a specific tier, like Boss or Mythic ([Prod, November 19](../prod/changelog.html#r-1573098564966547577)). We have not tested either.
+
+| Category | What it covers |
+| --- | --- |
+| Fixed authored text | `basicInfo`, `hiddenInfo`, `personality`, `abilities` |
+| Not changeable by triggers | Tier, level (only party NPCs level with the party), max HP. In-game Studio and AI tools can change tier (see above). |
+| Can change in play | Relationship, health, party membership, portrait, placement, name |
+| NPC-update pass may report | Death (see [Endings, death and permadeath](../engine/endings-and-death.md#death-defeat-and-npcs)), relationship changes, renames, damage, healing, party joins/leaves |
+
+Fixed record text beats a contradicting per-turn note.
+
+## Starting values you set in the record
+
+**Starting relationship.** Use `initialRelationship` for an NPC's starting relationship ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)). Values run from -100 to 100. Leave the field out and the AI picks a value using your Relationship Initialization guidance; an explicit `0` stays neutral ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)). On the starter world's NPC, `-100`, `0` and `100` validated on prod, beta and alpha. `101` and `-101` failed with `game-state.invariant.npc-relationship-range`, and `null` also failed (`game-state.schema.invalid-value`), so "blank" means leaving the field out. The old `relationship` field fails as `runtime-only-field`; relationship stages and the triggers that read scores are in [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md#relationships).
+
+```json
+"npc00001": {
+  "id": "npc00001",
+  "components": {
+    "NPC": {
+      "name": "Mara Venn",
+      "basicInfo": "The innkeeper of the Lantern Inn.",
+      "currentLocation": "loc00001",
+      "currentArea": "area0002",
+      "faction": "fact0001",
+      "worldVoiceId": "voic0001",
+      "type": "ntyp0001",
+      "initialRelationship": 40
+    }
+  }
+}
+```
+
+This is the starter world's NPC with `initialRelationship` added. It validated at the draft and publish stages on prod, beta and alpha with no errors or warnings.
+
+**Stats that scale.** Leave out `level`, `healthMultiplier`, `hpCurrent` and `hpMax` when you want an NPC's stats to scale when it first appears. Values you write stay as written ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). Bosses damaged before they appeared used to show the wrong maximum HP; [Prod, December 2](../prod/changelog.html#r-1577843894308306964) fixed that. On alpha, NPCs that take damage before appearing use the correct maximum health for their level unless the creator sets it directly ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)).
+
+## Showing growth and gating facts
+
+Since you cannot rewrite an NPC's authored text in play, show growth by authoring separate stage records and swapping them with triggers. Include a story note at the swap so the change is shown once. After that, the change carries forward.
+
+If you want to keep a fact or technique out of play, leave it out of every prompt. Gating by absence works: a fact or technique that appears in no prompt was never used (0 leaks in 29 runs).
+
+## Secrets and private chat
+
+Private chat with an NPC reads the record, including `hiddenInfo`, plus some recent story. It does not read storage or trigger story notes.
+
+> **Warning**: Private chat tends to hint at `hiddenInfo` secrets. Keep true secrets in narrator-only trigger notes instead.
+
+## Names, aliases, and story notes
+
+How you handle names in records and story notes helps prevent duplicate NPCs and stand-in NPC cards:
+
+- **Set `properName` for an NPC's true name.** `properName` is the NPC's true name behind a public name (title or alias). Setting it stops the engine from creating a duplicate NPC when the story uses the real name (3 of 3 runs). Side effect: once the story says the real name, the displayed name and speaker label become the `properName`.
+- **Give names only in story notes.** Describing an NPC's looks in a story note ("a huge grinning man") makes the narrator describe them unnamed, and Voyage creates a stand-in NPC card. Give names only.
+- **Two records can share a name.** Since engine v38, every record has its own stable id, so two records can share the same name ([Prod, December 2](../prod/changelog.html#r-1577843894308306964); [Beta, November 30](../beta/changelog.html#r-1577047371785703614)). Prod fixed several mix-ups between NPCs and other records that share a name ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)), and alpha notes that NPCs with the same name stay distinct ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)). We have not tested same-name NPCs in play.
+- **Players can rename NPCs.** Players can rename NPCs during play, including animal companions, by giving a new name in their action or dialogue ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). We have not tested how a rename affects triggers that check the NPC.
+
+If a named NPC goes missing from the scene or the party, see [When a party member or companion is missing](../guides/party-member-missing.md).
+
+## Summary
+
+- Authored text (`basicInfo`, `hiddenInfo`, `personality`, and `abilities`) is fixed in play, and fixed record text beats a contradicting per-turn note.
+- Triggers cannot change tier, level or max HP (only party NPCs level with the party). The notes say in-game Studio and the AI tools can change an NPC to Boss or Mythic.
+- `initialRelationship` takes -100 to 100; leave it out to let the AI pick. Leave out `level`, `healthMultiplier`, `hpCurrent` and `hpMax` to let stats scale.
+- To show growth, author separate stage records and swap them with triggers, adding a story note at the swap so the change is shown once and carries forward.
+- Gating by absence works (0 leaks in 29 runs). Keep true secrets in narrator-only trigger notes, because private chat reads `hiddenInfo` plus some recent story and tends to hint at those secrets.
+- Set `properName` for a true name behind a title or alias to avoid duplicate NPCs (3 of 3 runs), and give names only in story notes. Players can rename NPCs, and since v38 two records can share a name.
+
+**Read more:** [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Combat damage](../engine/combat-damage.md), [Portrait swaps](../engine/portrait-swaps.md), [The scene strip and NPC placement](../engine/scene-strip.md), [When a party member or companion is missing](../guides/party-member-missing.md).

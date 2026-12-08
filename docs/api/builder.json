@@ -352,6 +352,39 @@
             }
           }
         ],
+        "npc-in-scene": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-scene",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
         "npc-location": [
           {
             "fields": [
@@ -385,6 +418,78 @@
               "npc": "npc00001",
               "operator": "equals",
               "value": "loc00001"
+            }
+          }
+        ],
+        "npc-realm": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-realm",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "realm001"
+            }
+          }
+        ],
+        "npc-region": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-region",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "regn0001"
             }
           }
         ],
@@ -422,6 +527,78 @@
               "npc": "npc00001",
               "operator": "greaterThanOrEqual",
               "value": 50
+            }
+          }
+        ],
+        "npc-relationship-stage": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship-stage",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "Friendly"
+            }
+          }
+        ],
+        "npc-type": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-type",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "ntyp0001"
             }
           }
         ],
@@ -869,6 +1046,43 @@
               "key": "festivalOpened",
               "operator": "equals",
               "value": "harbor"
+            }
+          }
+        ],
+        "skill-value": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "skill",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "skill-value",
+              "operator": "greaterThanOrEqual",
+              "value": 2,
+              "skill": "athletics"
             }
           }
         ],
@@ -2643,6 +2857,39 @@
             }
           }
         ],
+        "npc-in-scene": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-scene",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
         "npc-location": [
           {
             "fields": [
@@ -2676,6 +2923,78 @@
               "npc": "npc00001",
               "operator": "equals",
               "value": "loc00001"
+            }
+          }
+        ],
+        "npc-realm": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-realm",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "realm001"
+            }
+          }
+        ],
+        "npc-region": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-region",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "regn0001"
             }
           }
         ],
@@ -2713,6 +3032,78 @@
               "npc": "npc00001",
               "operator": "greaterThanOrEqual",
               "value": 50
+            }
+          }
+        ],
+        "npc-relationship-stage": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship-stage",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "Friendly"
+            }
+          }
+        ],
+        "npc-type": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-type",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "ntyp0001"
             }
           }
         ],
@@ -3160,6 +3551,43 @@
               "key": "festivalOpened",
               "operator": "equals",
               "value": "harbor"
+            }
+          }
+        ],
+        "skill-value": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "skill",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "skill-value",
+              "operator": "greaterThanOrEqual",
+              "value": 2,
+              "skill": "athletics"
             }
           }
         ],
@@ -4934,6 +5362,39 @@
             }
           }
         ],
+        "npc-in-scene": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-scene",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
         "npc-location": [
           {
             "fields": [
@@ -4967,6 +5428,78 @@
               "npc": "npc00001",
               "operator": "equals",
               "value": "loc00001"
+            }
+          }
+        ],
+        "npc-realm": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-realm",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "realm001"
+            }
+          }
+        ],
+        "npc-region": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-region",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "regn0001"
             }
           }
         ],
@@ -5004,6 +5537,78 @@
               "npc": "npc00001",
               "operator": "greaterThanOrEqual",
               "value": 50
+            }
+          }
+        ],
+        "npc-relationship-stage": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship-stage",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "Friendly"
+            }
+          }
+        ],
+        "npc-type": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-type",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "ntyp0001"
             }
           }
         ],
@@ -5451,6 +6056,43 @@
               "key": "festivalOpened",
               "operator": "equals",
               "value": "harbor"
+            }
+          }
+        ],
+        "skill-value": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "skill",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "skill-value",
+              "operator": "greaterThanOrEqual",
+              "value": 2,
+              "skill": "athletics"
             }
           }
         ],

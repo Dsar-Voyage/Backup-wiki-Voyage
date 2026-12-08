@@ -21,6 +21,8 @@
   const picks = {conditions: form.querySelector('[data-pick="conditions"]'), effects: form.querySelector('[data-pick="effects"]')};
   const addButtons = {conditions: form.querySelector('[data-add="conditions"]'), effects: form.querySelector('[data-add="effects"]')};
   let counter = 0;
+  let loadedExtra = {};  // trigger-level fields of a pasted trigger the builder has no box for, kept as pasted
+  let pastedPhase = '';  // a pasted phase other than planning, written back as pasted while the box says default
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const spec = () => DATA.branches[branchSelect.value] || DATA.branches.prod;
@@ -43,10 +45,11 @@
       input = '<select id="' + id + '" data-field="' + esc(field.name) + '" data-kind="' + field.kind + '">' + blank +
         options.map(o => '<option' + (String(value) === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
     } else {
-      const type = field.kind === 'number' ? 'number' : 'text';
+      const json = value !== undefined && value !== null && typeof value === 'object';
+      const type = field.kind === 'number' && !json ? 'number' : 'text';
       const shown = value === undefined ? '' : (typeof value === 'string' ? value : JSON.stringify(value));
-      input = '<input id="' + id + '" type="' + type + '" data-field="' + esc(field.name) + '" data-kind="' + field.kind + '" value="' + esc(shown) + '" spellcheck="false"' +
-        (field.optional ? ' placeholder="(leave out)"' : '') + (field.kind === 'number' ? ' step="any"' : '') + '>';
+      input = '<input id="' + id + '" type="' + type + '" data-field="' + esc(field.name) + '" data-kind="' + field.kind + '"' + (json ? ' data-json' : '') +
+        ' value="' + esc(shown) + '" spellcheck="false"' + (field.optional ? ' placeholder="(leave out)"' : '') + (type === 'number' ? ' step="any"' : '') + '>';
     }
     return '<div class="builder-field">' + label + input + '</div>';
   }
@@ -59,6 +62,18 @@
     card.querySelector('.builder-fields').innerHTML = variant
       ? variant.fields.map(f => control(f, example[f.name], card.dataset.uid)).join('') || '<p class="small muted">No fields.</p>'
       : '<p class="small muted">Not accepted on this branch.</p>';
+    // A pasted entry can hold fields the validator's shape does not list (such as embeddingId). Keep them as they were.
+    if (values) {
+      const known = new Set(['type'].concat(variant ? variant.fields.map(f => f.name) : []));
+      const extra = {};
+      for (const [k, v] of Object.entries(values)) if (!known.has(k)) extra[k] = v;
+      if (Object.keys(extra).length) card.dataset.extra = JSON.stringify(extra);
+      else delete card.dataset.extra;
+    }
+    if (card.dataset.extra) {
+      card.querySelector('.builder-fields').insertAdjacentHTML('beforeend', '<p class="small muted builder-kept">Kept as pasted (no box for them): ' +
+        Object.keys(JSON.parse(card.dataset.extra)).map(k => '<code>' + esc(k) + '</code>').join(', ') + '</p>');
+    }
   }
 
   function addEntry(kind, type, values) {
@@ -113,49 +128,75 @@
   function loadTrigger(def, id) {
     clearEntries();
     const skipped = [];
+    const kept = [];
+    const added = [];
     if (id) idInput.value = id;
     nameInput.value = typeof def.name === 'string' ? def.name : '';
     recurring.checked = def.recurring === true;
     phase.value = def.phase === 'planning' ? 'planning' : '';
+    // Any other pasted phase ("default", or a value this page has no option for) is written back as pasted.
+    pastedPhase = typeof def.phase === 'string' && def.phase !== 'planning' ? def.phase : '';
+    if (pastedPhase && pastedPhase !== 'default') kept.push('the phase "' + pastedPhase + '"');
     script.value = typeof def.script === 'string' ? def.script : '';
     for (const kind of ['conditions', 'effects']) {
       for (const entry of Array.isArray(def[kind]) ? def[kind] : []) {
         const ok = entry && typeof entry.type === 'string' && addEntry(kind, entry.type, entry);
-        if (!ok) skipped.push((entry && entry.type) || '?');
+        if (!ok) { skipped.push((entry && entry.type) || '?'); continue; }
+        const card = lists[kind].lastElementChild;
+        if (card.dataset.extra) kept.push(entry.type + ' (' + Object.keys(JSON.parse(card.dataset.extra)).join(', ') + ')');
+        // A required choice the entry did not have gets the box's first option: say so.
+        card.querySelectorAll('[data-field]').forEach(input => {
+          const name = input.dataset.field;
+          const value = readValue(input);
+          if (!(name in entry) && value !== undefined) added.push(entry.type + ' ' + name + ' = ' + JSON.stringify(value));
+          else if (name in entry && JSON.stringify(value) !== JSON.stringify(entry[name])) {
+            added.push(entry.type + ' ' + name + ' = ' + JSON.stringify(value) + ' (was ' + JSON.stringify(entry[name]) + ')');
+          }
+        });
       }
     }
+    const known = new Set(['name', 'recurring', 'phase', 'script', 'conditions', 'effects']);
+    loadedExtra = {};
+    for (const [k, v] of Object.entries(def)) if (!known.has(k)) loadedExtra[k] = v;
+    if (Object.keys(loadedExtra).length) kept.push('the trigger’s ' + Object.keys(loadedExtra).join(', '));
     update();
-    return skipped;
+    return {skipped, kept, added};
   }
 
   function readValue(input) {
     const raw = input.value;
     if (raw === '') return undefined;
     const kind = input.dataset.kind;
+    // A pasted object or list stays an object or list (it was shown as JSON).
+    if ('json' in input.dataset) { try { return JSON.parse(raw); } catch (_) { return raw; } }
     if (kind === 'number') return Number(raw);
     if (kind === 'boolean') return raw === 'true';
     if (kind === 'any') {
-      if (/^(true|false|-?\d+(\.\d+)?|\[.*\])$/.test(raw.trim())) { try { return JSON.parse(raw); } catch (_) { return raw; } }
+      if (/^(true|false|null|-?\d+(\.\d+)?([eE][-+]?\d+)?|\[[\s\S]*\]|\{[\s\S]*\})$/.test(raw.trim())) { try { return JSON.parse(raw); } catch (_) { return raw; } }
     }
     return raw;
   }
 
-  function entries(kind) {
-    return [...lists[kind].children].map(card => {
-      const entry = {type: card.dataset.type};
-      card.querySelectorAll('[data-field]').forEach(input => {
-        const value = readValue(input);
-        if (value !== undefined) entry[input.dataset.field] = value;
-      });
-      return entry;
+  function entryOf(card) {
+    const entry = {type: card.dataset.type};
+    card.querySelectorAll('[data-field]').forEach(input => {
+      const value = readValue(input);
+      if (value !== undefined) entry[input.dataset.field] = value;
     });
+    if (card.dataset.extra) { try { Object.assign(entry, JSON.parse(card.dataset.extra)); } catch (_) { /* ignore */ } }
+    return entry;
+  }
+
+  function entries(kind) {
+    return [...lists[kind].children].map(entryOf);
   }
 
   function update() {
     const conditions = entries('conditions');
     const effects = entries('effects');
-    const def = {name: nameInput.value, recurring: recurring.checked};
+    const def = Object.assign({}, loadedExtra, {name: nameInput.value, recurring: recurring.checked});
     if (phase.value) def.phase = phase.value;
+    else if (pastedPhase) def.phase = pastedPhase;
     def.conditions = conditions;
     def.effects = effects;
     if (script.value.trim()) def.script = script.value;
@@ -209,7 +250,8 @@
     if (event.target.matches('[data-variant]')) renderFields(event.target.closest('.builder-entry'));
     if (event.target === branchSelect) {
       fillPicks();
-      document.querySelectorAll('.builder-entry').forEach(renderFields);
+      // Keep what the reader typed; fields the new branch's shape lacks are carried as pasted.
+      document.querySelectorAll('.builder-entry').forEach(card => renderFields(card, entryOf(card)));
     }
     update();
   });
@@ -223,6 +265,8 @@
 
   function sampleTrigger() {
     clearEntries();
+    loadedExtra = {};
+    pastedPhase = '';
     idInput.value = 'trig0101';
     nameInput.value = 'Festival opens';
     recurring.checked = false;
@@ -235,6 +279,7 @@
 
   function choosePreset(key) {
     const preset = presets[key];
+    loadNote.textContent = '';
     if (preset) loadTrigger(preset.trigger, preset.record);
     else sampleTrigger();
   }
@@ -249,11 +294,20 @@
     try { value = JSON.parse(pasteBox.value); } catch (error) { loadNote.textContent = 'That is not valid JSON: ' + error.message; return; }
     const found = findTrigger(value);
     if (!found) { loadNote.textContent = 'No trigger found. Paste a record with a TriggerDefinition, or the TriggerDefinition itself.'; return; }
-    const skipped = loadTrigger(found.def, found.id);
-    presetSelect.value = '';
-    loadNote.textContent = 'Loaded.' + (skipped.length ? ' Left out, not accepted on this branch or over the limit: ' + skipped.join(', ') + '.' : '');
+    const result = loadTrigger(found.def, found.id);
+    presetSelect.value = 'pasted';  // "Start from" shows the pasted trigger; choosing the sample brings it back
+    loadNote.textContent = 'Loaded.' +
+      (result.skipped.length ? ' Left out, not accepted on this branch or over the limit: ' + result.skipped.join(', ') + '.' : '') +
+      (result.kept.length ? ' Kept as pasted, with no box to edit them: ' + result.kept.join('; ') + '.' : '') +
+      (result.added.length ? ' Filled in or changed to fit the validator’s shape: ' + result.added.join('; ') + '.' : '');
   });
 
+  try {
+    const saved = localStorage.getItem('voyage-wiki-branch');
+    const preferred = document.documentElement.dataset.branch;
+    if (saved && DATA.branches[saved]) branchSelect.value = saved;
+    else if (preferred && DATA.branches[preferred]) branchSelect.value = preferred;
+  } catch (_) { /* storage blocked */ }
   fillPicks();
   const start = decodeURIComponent(location.hash.slice(1));
   if (presets[start]) presetSelect.value = start;

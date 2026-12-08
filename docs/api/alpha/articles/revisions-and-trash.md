@@ -1,0 +1,152 @@
+---
+title: "Drafts, publishing and updating a live world"
+section: guides
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "OpenAPI contract for each branch: GET and PUT /worlds/{shortId}, POST /worlds (visibility), the revision paths, POST /worlds/{shortId}/version-upgrade, POST /worlds/{shortId}/duplicate, publish, unpublish, GET /worlds/{shortId}/analytics (publishes), the Studio action coverage map and the shared error responses, fetched 2026-12-08; identical on all three branches except the initialGameState layout text"
+  - "Official agent guide for each branch, sections Environment compatibility, Safe world edit loop, Revision history and restore, Older worlds, Direct music upload flow, World deletion and trash and Mutation and failure rules, fetched 2026-12-08"
+  - "Blank world snapshot for each branch: visibility private, 2026-12-08"
+  - "Old saves kept the triggers they were created with while changed triggers reached only new games, observed in live play, Oct 2026"
+  - "A restore through the alpha host saved the draft at alpha's version and beta then refused the world with 409 studio_version_mismatch, Oct 2026"
+  - "A PUT returned 412 revision_conflict after a Studio re-save that left the content byte-identical, Oct 2026"
+  - "Publish responses showed visibility private while the world stayed public, Nov 2026"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 28, Oct 12, Oct 19, Oct 23, Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Apr 24, Apr 28, May 13, May 21 and Jun 4, 2026), Alpha (Sep 23, Oct 19, Oct 28, Nov 30, Dec 1 and Dec 3, 2026)"
+summary: "How a world's draft and published version relate, what publishing, visibility, unpublishing, restores and deletes mean for players, and a safe order of steps for updating a live world."
+---
+Every Voyage world has one live draft that Studio and the Creator API edit, and, once you publish, a published version that players get. This page covers how the two relate: publishing, visibility, unpublishing, what restores and deletes mean for a published world, test copies, what an update does to saves players already have, and a safe order for updating a live world. The save mechanics, the revision calls and the trash calls are in [Building and saving a world](../guides/save-a-world.md) and [Saving and publishing safely](../guides/safe-saves.md).
+
+## Draft and published version
+
+The Creator API's world calls edit the draft. [`GET /worlds/{shortId}`](../prod/api.html#endpoint-get-worlds-shortid) downloads "the live Creator Studio draft" with its revision `ETag`, and [`PUT /worlds/{shortId}`](../prod/api.html#endpoint-put-worlds-shortid) replaces it. The published version changes when you call [`POST /worlds/{shortId}/publish`](../prod/api.html#endpoint-post-worlds-shortid-publish); until then, the notes say, unpublished edits stay private. The agent guide says to publish only when the creator explicitly asks ("Safe world edit loop").
+
+The patch notes describe who sees which version:
+
+| Who | Sees | Source |
+| --- | --- | --- |
+| Players opening a shared link | The published world; unpublished edits stay private | [Prod, September 28](../prod/changelog.html#r-1554225141062307870) |
+| Other players on Discover and your profile | The published version, not the draft | [Beta, June 4](../beta/changelog.html#r-1512203450996359219) |
+| You, on your own profile cards | The draft: playing from those cards uses the draft version | [Beta, May 13](../beta/changelog.html#r-1504211243676733490) |
+| A multiplayer host, before anyone else joins | Either: the host can switch the lobby between draft and published | [Beta, April 28](../beta/changelog.html#r-1498781051537850528) |
+
+Imported [mods](../guides/mods-and-remixes.md#attaching-a-mod-to-a-world) follow the same split. A published world uses the published versions of its imported mods, so editing a mod's draft no longer changes worlds already published with it ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)). Publishing a world that uses a draft mod or draft remix source fails with a message naming each one ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)).
+
+What the publish call can return, from the contract:
+
+| Status | Meaning |
+| --- | --- |
+| `200` | World published. |
+| `400` | Invalid world, or the refreshed moderation rating is not publishable. |
+| `409` | `studio_version_mismatch`: the world was saved with a newer Voyage version than this host. Not retryable. |
+| `429` | Request rate limit or daily moderation limit reached; no publication occurred. |
+| `503` | `studio_unavailable` (clean, retry after `Retry-After`) or `request_status_unknown` (the publish may have happened; check before retrying). |
+
+Every publish needs an `Idempotency-Key` header. Reuse a key only for an exact retry of the same request ("Mutation and failure rules"). Studio warns before publishing if the world uses a newer Voyage version than the live game ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
+
+[`GET /worlds/{shortId}/analytics`](../prod/api.html#endpoint-get-worlds-shortid-analytics) returns your publish history as `publishes`, oldest first, each with a `version` number and `publishedAt`. See [Reading your world's analytics](../guides/world-analytics.md#did-an-update-help) for comparing days before and after a publish.
+
+## Visibility: private, unlisted and public
+
+In the API, `visibility` is a world field next to `title` and `tags`, and it accepts only two values:
+
+| Value | Where it appears |
+| --- | --- |
+| `private` | Default for `POST /worlds`; the blank world on every branch has it. |
+| `unlisted` | Allowed in `POST /worlds` and `PUT /worlds/{shortId}`. |
+
+There is no `public` value. A world reaches players through the publish call, not through this field. In our tests a publish response showed `visibility: private` while the world stayed public, so do not read that response as a failure (see [Saving and publishing safely](../guides/safe-saves.md#check-publish-behavior-and-trigger-limits)). We have not tested what changing `visibility` through `PUT` does to a published world.
+
+In Studio, the notes say changing visibility asks you to confirm first, and Unlisted worlds and mods keep a link you can copy at any time ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). Draft worlds can't be switched to Public by accident; they still work in friends-only multiplayer ([Beta, April 24](../beta/changelog.html#r-1497374721711276092)).
+
+## Unpublishing
+
+[`POST /worlds/{shortId}/unpublish`](../prod/api.html#endpoint-post-worlds-shortid-unpublish) takes an `Idempotency-Key` and no body. The contract maps Studio's unpublish action to it. The notes add:
+
+- Creators no longer lose a month of mod or remix credit after unpublishing, deleting or replacing a mod or remixed world ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)).
+- On alpha, players can no longer load old published copies of worlds that are unpublished or blocked ([Alpha, October 19](../alpha/changelog.html#r-1561894540066168963)), and a publish or unpublish request that timed out can be retried, with Studio keeping your latest choice ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)).
+
+Neither the contract nor the notes say what happens to saves players already have when a world is unpublished. We have not tested it.
+
+## Revisions and publishing
+
+Each save of the draft is kept as an immutable revision. The revision calls, the forward-only restore and `409 revision_version_mismatch` are covered in [Go back to an earlier draft](../guides/safe-saves.md#go-back-to-an-earlier-draft). What matters for a published world:
+
+- **Revisions record the draft, not publishes.** The list of publishes is in analytics (above).
+- **A restore changes the draft only.** The notes say unpublished edits stay private ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)), so publish again if players should get the restored content.
+- **A revision download uses the host's current layout.** Downloads come "in the current GameState schema" (contract), which on alpha is the v39 place layout.
+- **Music stays recoverable.** Music referenced by saved Studio revisions stays available for recovery (agent guide, "Direct music upload flow").
+
+> **Warning**
+> A restore is a save like any other, and it goes through the host you call. In our test in October 2026, a restore through the alpha host saved the draft at alpha's version; beta then refused the world with `409 studio_version_mismatch`, and there was no way to downgrade it. Restore through the host your players use.
+
+In Studio, if a draft is too new for your version, you can recover an earlier copy as a separate private world ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)). When a world or save was made with a newer version, Studio offers to open it where it is supported, make a compatible copy, or download your data ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)).
+
+## Deleting a published world
+
+The trash calls and the 30-day window are covered in [Trash and restoring a deleted world](../guides/safe-saves.md#trash-and-restoring-a-deleted-world). For a world players already have, the notes add:
+
+- Deleting a world does not delete players' saves tied to it. A world with remaining saves stays in the trash with a warning instead of being removed ([Beta, May 21](../beta/changelog.html#r-1507098036038402221)).
+- A world that was ever published is kept rather than deleted for good after 30 days ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)).
+- In the app, Empty Trash deletes only the items shown, names them in its confirmation, and explains why any worlds were kept ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)). The API has no permanent delete (agent guide, "World deletion and trash").
+
+We have not tested whether players can keep playing a published world while it sits in the trash. To take a world down without deleting it, unpublish it (above).
+
+## Test copies
+
+[`POST /worlds/{shortId}/duplicate`](../prod/api.html#endpoint-post-worlds-shortid-duplicate) copies an owned world. It needs an `Idempotency-Key`, takes no body, and can return `409 studio_version_mismatch` or `503` like the other world changes (contract). A copy is the place to try an update before it touches the world players have:
+
+- Records added by an upload get a different generated id in each copy, so a script that names one works in only one of them. See [Working with the v38 entity format](../guides/v38-entities.md#how-record-ids-are-assigned).
+- On alpha, you can duplicate a world you own that still loads even if it doesn't meet today's Studio rules or draft size limits; fix any issues before publishing ([Alpha, December 1](../alpha/changelog.html#r-1577474746293952684)).
+- Players can save a copy of their own game from Settings > Game and keep playing ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)). That copies a save, not the world.
+- Duplicating is not remixing. The API cannot create a remix, and a duplicate copies only worlds you own; see [Mods and remixes](../guides/mods-and-remixes.md#duplicates).
+
+## What an update does to existing saves
+
+What we observed in live play (October 2026, engine v37): existing saves kept the triggers they were created with, and changed triggers reached only games started after the update. An old save is therefore a fair test only for parts of the world you did not change. Test an update in a new game.
+
+The patch notes add the following. We have not tested these ourselves.
+
+- Renames keep progress, a world update no longer changes resources in adventures already in progress, and characters created after an update get the updated traits, abilities, skills, items and voices. These three are covered with their sources in [Updating a published world](../guides/safe-saves.md#updating-a-published-world).
+- Characters that already have a voice in existing saves keep it ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)).
+- Studio's warning about premade characters above the Max Starting Attribute does not change published worlds or existing games ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)).
+- Some platform improvements reach a world only when you republish it, such as advance preparation of named NPC portraits for visual novel mode ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)) and, on alpha, the order of trait categories, game modes and story starts ([Alpha, September 23](../alpha/changelog.html#r-1552452221453737997)).
+
+### Engine versions and older environments
+
+Upgrading a world's engine version is a separate step from publishing. The contract says confirming [`POST /worlds/{shortId}/version-upgrade`](../prod/api.html#endpoint-post-worlds-shortid-version-upgrade) saves the world at the newer version, after which older environments may no longer play it once it is published. Production upgrades older worlds automatically when they open. See [Building and saving a world](../guides/save-a-world.md#read-and-check-the-version-first).
+
+The notes describe how players are handled across versions:
+
+- A player whose save needs a newer version of Voyage is offered a compatible environment (Beta or Alpha) to keep playing it ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)).
+- Worlds updated in a newer version can be played and remixed in older environments using the newest compatible version ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)).
+- On alpha, Discovery hides worlds whose published versions need a newer environment, while content with an older compatible publication stays discoverable ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). Alpha's Studio also shows whether a world works in Alpha, Beta and Production, and says when an environment can still use the previous published version ([Alpha, December 3](../alpha/changelog.html#r-1578212404767227915)).
+
+## A safe order for updating a live world
+
+1. **Pick the host.** Use the branch your players use, usually production, and keep every call for this world on that host. See [Building and saving a world](../guides/save-a-world.md#branch-hosts).
+2. **Read and checkpoint.** `GET /worlds/{shortId}`, keep the download and its `ETag`, and note `data.savedVersion` and any `data.pendingVersionUpgrade`. Upgrade only on purpose.
+3. **Note where you are in history.** `GET /worlds/{shortId}/revisions` and note the newest revision. Your own download in step 2 is the backup that never goes missing.
+4. **Build on a copy.** Make and test the change on a duplicate (see Test copies above), with no script naming a generated id.
+5. **Test in a new game.** Existing saves keep the triggers they started with (above). [Studio AI Playtests](../guides/ai-playtests.md) play a frozen copy of the draft.
+6. **Validate.** `POST /validate` at `draft`, then at `publish`, and read the warnings. Work through [Before you publish](../guides/publish-checklist.md).
+7. **Save the real draft.** Read it again for a fresh `ETag`, then `PUT` with `If-Match`. On `412 revision_conflict`, read again and redo the change; in our tests a Studio re-save caused a `412` even when the content was byte-identical.
+8. **Read back and count.** Download again and compare collection counts with your file. See [Saving and publishing safely](../guides/safe-saves.md#count-collections-before-and-after-a-save).
+9. **Publish.** `POST /worlds/{shortId}/publish` with a new `Idempotency-Key`, only when the creator says go. On `request_status_unknown`, check the world's state before retrying, and retry only with the same key.
+10. **Watch and roll back if needed.** Read feedback and compare analytics around the publish day. To roll back, restore the revision you noted in step 3 through the same host, read it back and count again, then publish. Be careful sending an old download back with `PUT` instead: a backup in an older layout once validated with warnings only and stored whole collections empty (see [Saving and publishing safely](../guides/safe-saves.md#count-collections-before-and-after-a-save)).
+
+## Branch differences
+
+- The endpoints on this page, their parameters and responses, and the agent guide's revision, trash and older-world sections are identical on production, beta and alpha (contracts fetched 2026-12-08). The only difference is the document layout: a download through alpha, including a revision download, uses the v39 place layout.
+- Blocking old published copies of unpublished worlds, retrying a timed-out publish, duplicating a world that fails today's rules, the per-environment compatibility view and Discovery hiding incompatible worlds are in the alpha notes only so far.
+
+## Summary
+
+- The API edits the draft only; players get changes when you publish, and unpublished edits stay private.
+- `visibility` accepts `private` or `unlisted`; there is no `public` value, and a publish response showing `private` is normal.
+- Unpublish is the API's take-down call; what it does to players' existing saves is undocumented and untested.
+- Revisions record the draft. A restore changes only the draft, on the host you call (a restore through alpha upgraded a world beyond beta in our test); publish again to ship it.
+- Deleting a published world keeps players' saves, and a world that was ever published is not purged after 30 days.
+- Try updates on a duplicate, and test them in a new game: existing saves kept the triggers they started with in our tests. An engine upgrade can stop older environments from playing the published world.
+- Update in this order: one host, checkpoint, note the revision, build on a copy, test, validate, save, count, publish, watch.
+
+**Read more:** [Saving and publishing safely through the API](../guides/safe-saves.md), [Building and saving a world through the Creator API](../guides/save-a-world.md), [Before you publish: a checklist](../guides/publish-checklist.md), [Working with the v38 entity format](../guides/v38-entities.md), [Reading your world's analytics](../guides/world-analytics.md), [Studio AI Playtests](../guides/ai-playtests.md).

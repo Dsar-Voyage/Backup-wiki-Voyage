@@ -577,6 +577,46 @@
       ]
     },
     {
+      "type": "npc-in-scene",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-in-scene",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
       "type": "npc-location",
       "group": "NPCs",
       "fields": [
@@ -653,6 +693,135 @@
         "npc": "npc00001",
         "operator": "equals",
         "value": "area0002"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-region",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-region",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "regn0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-realm",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-realm",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "realm001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-type",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-type",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "ntyp0001"
       },
       "example_valid": true,
       "example_notes": [],
@@ -902,6 +1071,50 @@
         "type": "player-level",
         "operator": "greaterThanOrEqual",
         "value": 5
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "skill-value",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "skill",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "skill-value",
+        "operator": "greaterThanOrEqual",
+        "value": 2,
+        "skill": "athletics"
       },
       "example_valid": true,
       "example_notes": [],
@@ -1202,6 +1415,49 @@
         "beta",
         "alpha"
       ]
+    },
+    {
+      "type": "npc-relationship-stage",
+      "group": "Other",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-relationship-stage",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "Friendly"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
     }
   ],
   "not_condition_types": [
@@ -1209,11 +1465,13 @@
     "in-combat",
     "location-hidden",
     "npc-known",
+    "npc-level",
     "npc-placement",
     "npc-portrait",
     "npc-tier",
     "objective-status",
     "party-size",
+    "player-abilities",
     "player-ability",
     "player-attribute",
     "player-experience",

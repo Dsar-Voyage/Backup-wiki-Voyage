@@ -1,7 +1,7 @@
 ---
 title: "Trigger recipes"
 section: guides
-branches: [prod, beta]
+branches: [prod, beta, alpha]
 verified: 2026-12-08
 evidence:
   - "Live play logs: scripts with a bare top-level return never ran (431 of 436 scripts in one large world), Oct 2026"
@@ -14,9 +14,12 @@ evidence:
   - "Same 20-turn route replayed on a large world with 9 builds of different trigger/storage shapes, Oct 2026"
   - "A trait added by PUT to two copies of the same world got a different id in each, and a script that named it did nothing, Dec 2026"
   - "Effect shapes from the validator's TriggerDefinition effect list in this wiki's production build kit, 2026-12-08"
+  - "POST /validate of the starter world with the recipe 5, 7, 10 and 11 triggers, draft and publish, prod, beta and alpha, 2026-12-08: all valid with no warnings; satisfyingNPCs without an anySceneNPC/anyPartyNPC condition is error trigger-npc-selector"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 16), Production (Oct 23, 2026)"
+  - "Live play evidence comes from prod and beta worlds; alpha is covered by validation only"
 summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
 ---
-These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Effect shapes are copied from the validator's effect list. Where a condition's exact shape is not in our sources, the recipe describes it in words instead of guessing.
+These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
 
 The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](../guides/save-a-world.md); use ids from your own world.
 
@@ -53,9 +56,9 @@ Compile-check scripts at the top level before you save, for example with Node's 
 }
 ```
 
-**Why it works:** when a script is skipped (the phase's 500 ms budget ran out) or throws, the trigger's typed effects still apply. If the typed `effects` list is empty and the script pushes the effects itself, a skipped script does nothing instead of applying half the work.
+**Why it works:** when a script is skipped (the phase's time budget, reported as 500 ms, ran out) or throws, the trigger's typed effects still apply. If the typed `effects` list is empty and the script pushes the effects itself, a skipped script does nothing instead of applying half the work.
 
-Keep every gate that can be a typed condition in typed conditions (up to 5 per trigger), and split a trigger per case instead of OR-ing cases inside a script.
+Keep every gate that can be a typed condition in typed conditions (the reported limit is 5 per trigger; we have not measured it), and split a trigger per case instead of OR-ing cases inside a script.
 
 **Read more:** [Trigger scripts](../engine/trigger-scripts.md).
 
@@ -91,7 +94,7 @@ A state-phase trigger's `npc-placement` moves show on the next turn.
 **Use it when:** a starter trigger should set off follow-up triggers.
 
 - Gate each follow-up trigger on the **same conditions as the starter**, not on a flag the starter writes.
-- If the starter is a script, pass data through `storage`, which later triggers in the same turn can read.
+- If the starter is a script, let it set the flag or write `storage`. In our tests a flag set by a dispatcher script did chain within the turn, and script `storage` is shared across triggers: a value a state-phase script saved was read by planning-phase triggers on the next turn.
 - If the follow-up can wait a turn, write the flag and let the follow-up read it next turn.
 
 **Why it works:** a flag written with a typed `write-boolean` effect is not visible to other triggers' conditions in the same turn, so a follow-up gated on it sees the flag as still false. In the same tests, a flag set by a dispatcher script did chain within the turn.
@@ -119,7 +122,8 @@ Drive the event with a step counter and fixed notes instead of asking the narrat
   "name": "Round 2 ends",
   "recurring": false,
   "conditions": [
-    { "type": "story", "query": "The second match, Team B against Team C, ends in the story. A recap of an earlier match does not count." }
+    { "type": "story", "query": "The second match, Team B against Team C, ends in the story. A recap of an earlier match does not count." },
+    { "type": "read-number", "key": "round", "operator": "equals", "value": 2 }
   ],
   "effects": [
     { "type": "write-number", "key": "round", "operator": "set", "value": 3 }
@@ -127,7 +131,9 @@ Drive the event with a step counter and fixed notes instead of asking the narrat
 }
 ```
 
-3. Add one note trigger per step, gated on the counter, whose `story` effect says exactly what happens now and previews the next step.
+This trigger validated at the draft and publish stages on prod, beta and alpha.
+
+3. Add one note trigger per step, gated on the counter (`read-number` with `equals` and that step's number), whose `story` effect says exactly what happens now and previews the next step.
 4. Announce the next step only on the turn after a step ends.
 5. Close the sequence with a final note that says the event is over.
 
@@ -165,22 +171,30 @@ One large world added a state-phase script that reads the story text and, when t
 
 The day's note is picked before a sleep turn moves the clock, so give the note on the eve of the event only the date.
 
-**Read more:** [Getting reliable behavior from the narrator](../engine/narrator-reliability.md), [Script kills and the object budget](../engine/script-kills.md).
+**Read more:** [Time and the clock](../engine/time-and-clock.md), [Getting reliable behavior from the narrator](../engine/narrator-reliability.md), [Script kills and the object budget](../engine/script-kills.md).
 
 ## 7. A one-shot that retries until it is done
 
 **Use it when:** something must happen exactly once, and its script could be skipped or killed.
 
 - Make the trigger `recurring: true`.
-- Gate it with a typed condition that its done flag is not yet true.
+- Gate it with a typed `read-boolean` condition on its done flag.
 - Set the done flag inside the script, in the same run that does the work:
 
-```js
-(function () {
-  effects.push({ type: "story", instruction: "The festival bells ring for the first time." });
-  effects.push({ type: "write-boolean", key: "festivalOpened", operator: "set", value: true });
-})();
+```json
+{
+  "name": "Festival bells",
+  "recurring": true,
+  "conditions": [
+    { "type": "story", "query": "The festival begins in Gullhaven." },
+    { "type": "read-boolean", "key": "festivalOpened", "operator": "equals", "value": false }
+  ],
+  "effects": [],
+  "script": "(function () {\n  effects.push({ type: \"story\", instruction: \"The festival bells ring for the first time.\" });\n  effects.push({ type: \"write-boolean\", key: \"festivalOpened\", operator: \"set\", value: true });\n})();"
+}
 ```
+
+This is the same trigger as the Trigger builder example below, which validated at the draft and publish stages on prod, beta and alpha. A gate of `"operator": "notEquals", "value": true` also validated on all three. We have not tested whether a flag that was never written counts as `false` in play.
 
 **Why it works:** a skipped script pushes nothing, so neither the work nor the flag lands, and the recurring trigger tries again next turn until both land together. A script killed mid-run also kept none of its storage writes, so a trigger like this retries while the kills last.
 
@@ -200,7 +214,7 @@ To clear a storage value, set it to `""`. Deleting the key with `delete storage[
 - Give the work to script-free triggers gated by typed conditions on those flags; they clear the flag with a typed effect.
 - Give the dispatcher itself typed gates, so it runs only when it has work.
 
-**Why it works:** all scripts in one phase share a 500 ms budget per tick, and scripts past it are skipped. In one large world, about 150 scripts a turn came with mid-turn script kills; that world now aims for about 20 scripts on an ordinary turn.
+**Why it works:** all scripts in one phase share one time budget per tick (reported as 500 ms; we have not measured it), and scripts past it are skipped. In one large world, about 150 scripts a turn came with mid-turn script kills; that world now aims for about 20 scripts on an ordinary turn.
 
 Do not go the other way: folding script-less typed triggers into every-turn scripts made script kills worse, and so did any collector or interpreter script that runs every turn.
 
@@ -239,11 +253,23 @@ Let the script decide and set a flag, without naming the new record:
 })();
 ```
 
-Then a typed trigger, gated by a typed condition on `grantSeaBorn`, adds the record with a typed effect that names it and clears the flag:
+Then a typed trigger, gated by a `read-boolean` condition on `grantSeaBorn`, adds the record with a typed effect that names it and clears the flag:
 
 ```json
-{ "type": "write-boolean", "key": "grantSeaBorn", "operator": "set", "value": false }
+{
+  "name": "Grant Sea-Born",
+  "recurring": true,
+  "conditions": [
+    { "type": "read-boolean", "key": "grantSeaBorn", "operator": "equals", "value": true }
+  ],
+  "effects": [
+    { "type": "player-traits", "operator": "add", "value": "trat0001" },
+    { "type": "write-boolean", "key": "grantSeaBorn", "operator": "set", "value": false }
+  ]
+}
 ```
+
+With the starter world's trait `trat0001`, this validated at the draft and publish stages on prod, beta and alpha. The Trigger builder example below does the same with an item (`item-add`); for shops and item rewards, see [Items](../guides/items.md#example-a-shop).
 
 Because a typed `write-boolean` is not seen by same-turn conditions (recipe 4), the typed trigger acts on the next turn.
 
@@ -255,6 +281,41 @@ If a script must name a new record, add it under your own valid key: eight ASCII
 
 **Try it:** open the example in the [Trigger builder](../builder.html#ex-flag-then-typed-record-1) or download it from [Example worlds](../examples.html).
 
+## 11. Act only on the NPCs that matched
+
+**Use it when:** an effect should hit only the NPCs that met the trigger's condition, such as reviving just the companion who went down.
+
+```json
+{
+  "name": "Revive the fallen companion",
+  "recurring": true,
+  "conditions": [
+    { "type": "npc-health", "npc": "anyPartyNPC", "operator": "lessThanOrEqual", "value": 0 }
+  ],
+  "effects": [
+    { "type": "npc-health", "npc": "satisfyingNPCs", "operator": "set", "value": 10 },
+    { "type": "story", "instruction": "The fallen companion stirs and gets back up." }
+  ]
+}
+```
+
+- A condition with `"npc": "anyPartyNPC"` or `"npc": "anySceneNPC"` selects NPCs.
+- An effect with `"npc": "satisfyingNPCs"` then targets only the NPCs that met all of the trigger's NPC conditions. The alpha notes say the same NPCs stay the targets through all the effects ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)); prod added it on [October 23](../prod/changelog.html#r-1563268275587121212).
+
+This trigger validated at the draft and publish stages on prod, beta and alpha. So did one with an `npc-in-scene` condition on `anySceneNPC` and an `npc-relationship` effect on `satisfyingNPCs`. Without a selecting condition, the validator refuses `satisfyingNPCs` on every branch:
+
+```text
+game-state.invariant.trigger-npc-selector: triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.
+```
+
+**Not tested:** we have not run this recipe in play, and we have not checked what health a downed companion reports. Test it on your world before relying on it.
+
+**Read more:** [When a party member or companion is missing](../guides/party-member-missing.md), [Trigger conditions](../conditions.html#c-npc-health), [Trigger effects](../effects.html#e-npc-health).
+
+## Shops and item rewards
+
+Triggers can give, take and check items ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)). A validated shop and our live shop findings are in [Items](../guides/items.md).
+
 ## Summary
 
 - Wrap every script in `(function () { ... })();`, push conditional effects from the script, and leave the typed `effects` list empty.
@@ -265,3 +326,7 @@ If a script must name a new record, add it under your own valid key: eight ASCII
 - Make one-shots recurring with a done flag set in the same run; never end them with `skip = true`.
 - Keep every-turn scripts near 20, use gated dispatchers, and pack storage as one JSON string per key.
 - In v38, add, remove, and check records added by an upload through typed triggers, or give them your own valid 8-character keys.
+- To act only on the NPCs that matched, pair an `anyPartyNPC` or `anySceneNPC` condition with `satisfyingNPCs` in the effect.
+- To end a game from a trigger, use `win-game`, `lose-game` or `end-game`; see [Endings, death and permadeath](../engine/endings-and-death.md).
+
+**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Items](../guides/items.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Narrative events](../guides/narrative-events.md), [Places: hidden, discovered and moving](../guides/places.md), [Time and the clock](../engine/time-and-clock.md).

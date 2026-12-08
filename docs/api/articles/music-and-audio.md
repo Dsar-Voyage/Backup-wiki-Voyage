@@ -6,8 +6,8 @@ verified: 2026-12-08
 evidence:
   - "Blank-world characterCreationMusic and gameplayMusicSettings on each branch, fetched 2026-12-08"
   - "Validator probes of music settings and the music effects (POST /validate, draft and publish) on prod, beta and alpha, 2026-12-08"
-  - "Official Creator API description and agent guide, music upload and music generation sections, fetched 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha July 29 and Beta August 3, 2026 (world music settings); Production September 28 to December 2, 2026 (Studio and API music)"
+  - "Official Creator API description and agent guide, music upload and music generation sections (including the vocals request field and the note that data.lyrics can be saved with the track), fetched 2026-12-08"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha July 29 and Beta August 3, 2026 (world music settings); Production September 28 to December 2, 2026 (Studio and API music, muting)"
   - "Observed on a production draft, November 2026: music links kept in full when the server shortened image links"
 summary: "Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate."
 ---
@@ -32,7 +32,7 @@ The July 29 alpha notes and the August 3 beta notes describe the system ([Beta, 
 | --- | --- | --- |
 | `variants` | array of variants | Required, with at least one entry (`gameplay-music.empty-variants`). |
 | `matchTags` | array of strings | Optional. The notes say these enable contextual selection. |
-| `cues` | array | Optional. Allowed values: `character-creation`, `combat`, `travel`, `near-death`, `dying`, `dead`, `recovery`. Anything else is an error. |
+| `cues` | array | Optional. Allowed values: `character-creation`, `combat`, `travel`, `near-death`, `dying`, `dead`, `recovery`. Anything else is an error. The health states behind the last four are in [Endings, death and permadeath](../engine/endings-and-death.md#the-death-setting). |
 
 Each variant needs at least one HTTPS link (`gameplay-music.variant-without-url`):
 
@@ -44,7 +44,7 @@ Each variant needs at least one HTTPS link (`gameplay-music.variant-without-url`
 | `title` | Optional string. |
 | `recordingNames` | Optional object with `main`, `narration` and `gameplay` strings. |
 
-The validator's description of a variant is cut short after `gameplayUrl`, so it may accept more fields. We tried about 30 likely names, including `lyrics`, `name`, `loop` and `volume`, at the family and variant level. Each one got the warning `game-state.schema.unknown-field`. A variant with only `narrationUrl` or only `gameplayUrl` validated. The `title` and `recordingNames` fields seem to match the song and mix names in Studio's music editor ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)), but we have not tested that.
+The validator's description of a variant is cut short after `gameplayUrl`, so it may accept more fields. We tried about 30 likely names, including `lyrics`, `name`, `loop` and `volume`, at the family and variant level. Each one got the warning `game-state.schema.unknown-field`. The official agent guide says a generated track's lyrics can be saved with the track (see below), so a lyrics field may exist somewhere we did not probe. Where it goes is untested. A variant with only `narrationUrl` or only `gameplayUrl` validated. The `title` and `recordingNames` fields seem to match the song and mix names in Studio's music editor ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)), but we have not tested that.
 
 ## The stock catalog
 
@@ -152,8 +152,8 @@ Replacing the catalog removes the stock families. After that, a trigger that set
 
 Music uploads and generation return a link. They do not edit the world, so you put the link in a variant yourself and save with the conditional replace flow.
 
-- **Upload:** [`POST /uploads/music`](../prod/api.html#endpoint-post-uploads-music), then PUT the file, then [finalize](../prod/api.html#endpoint-post-uploads-music-uploadid-finalize) to get `data.musicUrl`. The API converts the audio to MP3. The official guide says to put the link in a variant's `url` or `narrationUrl`. Unsaved uploads expire after 24 hours. For size and daily caps, see [Limits](../reference/limits.md).
-- **Generate:** [`POST /worlds/{shortId}/music`](../prod/api.html#endpoint-post-worlds-shortid-music) with a `prompt` and a `length` (`loop`, `minute` or `song`). The optional `generator` is `lyria` (the default), `elevenlabs`, `stable-audio` or `treblo`, and Lyria makes loops only. It needs a paid plan and uses Usage. It came to the production API on [December 2](../prod/changelog.html#r-1577843894308306964). The response can include `data.lyrics`. Neither a family nor a variant has a `lyrics` field the validator knows.
+- **Upload:** [`POST /uploads/music`](../prod/api.html#endpoint-post-uploads-music), then PUT the file, then [finalize](../prod/api.html#endpoint-post-uploads-music-uploadid-finalize) to get `data.musicUrl`. The API converts the audio to MP3. The official guide says to put the link in a variant's `url` or `narrationUrl`. Unsaved uploads expire after 24 hours. For size and daily caps, see [Limits](../reference/limits.md). World trailers use their own upload flow; see [Trailers and gameplay videos](../guides/trailers-and-videos.md).
+- **Generate:** [`POST /worlds/{shortId}/music`](../prod/api.html#endpoint-post-worlds-shortid-music) with a `prompt` (1 to 1,200 characters) and a `length` (`loop`, `minute` or `song`). The optional `vocals` is a boolean, `false` by default. The optional `generator` is `lyria` (the default), `elevenlabs`, `stable-audio` or `treblo`, and Lyria makes loops only. It needs a paid plan and uses Usage. It came to the production API on [December 2](../prod/changelog.html#r-1577843894308306964). The response can include `data.lyrics`, and the official agent guide says it "can be saved with the track". Our validator probe disagrees so far: `lyrics` on a family or a variant drew `game-state.schema.unknown-field` on all three branches. We have not found where lyrics are stored.
 
 In Studio you can upload music ([September 28](../prod/changelog.html#r-1554225141062307870)), pick from Latitude's music library ([October 12](../prod/changelog.html#r-1559238294921945218)), and generate with Treblo ([November 19](../prod/changelog.html#r-1573098564966547577)). Character creation cycles through all of its music tracks instead of repeating one ([October 27](../prod/changelog.html#r-1564707022249795635)).
 
@@ -163,4 +163,4 @@ In Studio you can upload music ([September 28](../prod/changelog.html#r-15542251
 - How `characterCreationMusic` relates to `characterCreationTrackId`.
 - Whether `music-track-set` carries over saves and reloads. The notes only say it "persistently" selects a family.
 
-Players can mute music or turn audio off, so do not put story information in music alone. See [What players control](../guides/player-settings.md).
+Players can mute Voyage: the notes say music in other apps keeps playing when Voyage is muted ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). We found no note of a music-only control; the narration mute is separate ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). See [What players control](../guides/player-settings.md).

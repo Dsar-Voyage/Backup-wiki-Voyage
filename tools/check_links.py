@@ -12,6 +12,7 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links, self.ids, self.duplicates, self.resources = [], set(), [], []
         self.h1_count = 0
+        self.base = None  # <base href>: only the 404 page has one (the site root), and it is not a link
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -21,10 +22,15 @@ class Document(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'h1':
             self.h1_count += 1
+        if tag == 'base':
+            self.base = attrs.get('href')
+            return
+        # rel=canonical and rel=alternate name an address; they do not load anything at runtime.
+        rels = set((attrs.get('rel') or '').split())
         for key in ('href', 'src', 'action', 'poster'):
             if key in attrs:
                 self.links.append(attrs[key])
-                if key == 'src' or tag == 'link':
+                if key == 'src' or (tag == 'link' and not rels & {'canonical', 'alternate'}):
                     self.resources.append(attrs[key])
 
 
@@ -63,6 +69,8 @@ def check(root):
                 errors.append('%s: missing anchor: %s' % (source.relative_to(root), href))
 
     for path, doc in documents.items():
+        if doc.base is not None and (path.parent != root or not doc.base.endswith('/')):
+            errors.append('%s: <base> is only allowed on a root page and must point at the site root' % path.relative_to(root))
         for href in doc.links:
             inspect(path, href)
         for resource in doc.resources:

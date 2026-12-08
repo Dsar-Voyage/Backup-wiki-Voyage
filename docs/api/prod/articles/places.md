@@ -1,0 +1,247 @@
+---
+title: "Places: hidden, discovered and moving"
+section: guides
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "Validator effect and condition lists for each branch (known-entity, location-hidden, location-image, location-move), 2026-12-08"
+  - "POST /validate on each branch's starter world, draft and publish stages, prod, beta and alpha, 2026-12-08: location-move with and without x, y and region; location-hidden, known-entity and location-image with right and wrong ids; initialKnown and hidden on each place record (prod, beta) and in Discovery (alpha); a hidden location revealed by a trigger; a moving location"
+  - "Validator probes of empty place components and the alpha starter world (document V39, Discovery, PlacePaths), 2026-12-08"
+  - "Field survey of 2 real worlds read through each host: initialKnown on Realm, Region, Location and Faction (prod, beta), Discovery.initialKnown (alpha), 2026-12-08"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: hidden locations (Alpha Oct 14, Beta Oct 16, Prod Oct 19), hidden realms (Alpha Oct 21, Beta Oct 23, Prod Oct 26), region discovery (Alpha Oct 28, Beta Oct 29, Prod Nov 2), location-move (Alpha Nov 7, Beta Nov 9, Prod Nov 13), Studio region reveal (Alpha Nov 20, Beta Nov 30, Prod Dec 2), 2026"
+  - "Draft migration seen on a test world, Oct 26, 2026: known became initialKnown on NPCs, locations, factions, regions and realms"
+summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how alpha's V39 layout stores the same flags."
+---
+A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](../effects.html#e-known-entity) (effect and [condition](../conditions.html#c-known-entity)), [`location-hidden`](../effects.html#e-location-hidden) and [`location-move`](../effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
+
+All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
+
+## Known and hidden are two flags
+
+| Flag | Set in the world | Changed by a trigger | Read by a condition | Applies to |
+| --- | --- | --- | --- | --- |
+| Known | `initialKnown` | `known-entity` | `known-entity` | Realms, regions, locations, factions, NPCs |
+| Hidden | `hidden` (locations only) | `location-hidden` | none | Locations only |
+
+**Known** is discovery. Undiscovered realms and their maps stay hidden until players find them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). Undiscovered regions show as fog with a "?" ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). The alpha notes add that images of undiscovered regions, locations and areas stay hidden in play, and that the narrator gets no details about undiscovered neighboring regions ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
+
+**Hidden** keeps a location out of normal discovery until a trigger reveals it ([Prod, October 19](../prod/changelog.html#r-1561835820418338956); [Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). The alpha notes say the party's current location always stays visible.
+
+We have not tested how the two flags interact in play, for example a location that is known but hidden.
+
+## Setting the starting state
+
+On prod and beta, `initialKnown` is a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`, so areas have no known flag of their own. A string such as `"no"` failed with "Expecting boolean".
+
+In our field survey, every location, realm and faction carried `initialKnown`, and most regions did (582 of 765). On a test world in October 2026 we saw a draft migration rename the older `known` field to `initialKnown` on NPCs, locations, factions, regions and realms. The alpha notes name `initialKnown` as the JSON field ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). They also say new realms and regions start with Known turned off, while new locations still start known ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). We take Studio's Known setting to be `initialKnown`, but no source says so outright. Prod and beta have no matching note about the new defaults.
+
+`hidden` is a boolean on `Location` only. On `Region`, `Realm`, `Faction`, `Area` and `NPC` it drew `game-state.schema.unknown-field` ("may have no effect"). Neither surveyed world uses it.
+
+If every location in a story start is hidden, the world still validates, with this warning (`game-state.invariant.invalid-choice`): "Every location in Story Start … is hidden. The starting location is visible while the party is there, but becomes hidden after they leave unless a trigger reveals it." A hidden location outside the story start drew no warning.
+
+## Revealing a place with a trigger
+
+This hidden, unknown location and its reveal trigger validated at the draft and publish stages on prod and beta, with no errors or warnings. The starter world's region `regn0001` holds it.
+
+```json
+"loc00002": {
+  "id": "loc00002",
+  "components": {
+    "Location": {
+      "name": "Smugglers' Cove",
+      "basicInfo": "A sea cave reached only at low tide.",
+      "x": 30,
+      "y": 30,
+      "region": "regn0001",
+      "areas": {},
+      "hidden": true,
+      "initialKnown": false
+    }
+  }
+},
+"plcs0001": {
+  "id": "plcs0001",
+  "components": {
+    "TriggerDefinition": {
+      "name": "Reveal the cove",
+      "recurring": false,
+      "conditions": [
+        { "type": "story", "query": "Someone tells the party where the smugglers hide their boats." }
+      ],
+      "effects": [
+        { "type": "location-hidden", "location": "loc00002", "operator": "set", "value": false },
+        { "type": "known-entity", "entity": "loc00002", "operator": "set", "value": true }
+      ]
+    },
+    "Template": {}
+  }
+}
+```
+
+The alpha version of the same location is under [On alpha (V39)](#on-alpha-v39). The trigger is the same on all three branches.
+
+### The two effects
+
+| Effect | Fields | Notes from our probes |
+| --- | --- | --- |
+| `location-hidden` | `location`, `operator` (`set` or `toggle`), optional `value` (boolean) | `toggle` with no `value` validated. A region or area id drew `game-state.invariant.invalid-reference` ("references missing locations"). |
+| `known-entity` | `entity`, `operator` (`set` or `toggle`), optional `value` (boolean) | Accepts NPC, faction, realm, region and location ids. An area id drew `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). |
+
+Both bad-id cases are warnings, not errors: the world still validated. Check your warnings, because the effect points at nothing.
+
+There is no `region-hidden`, `realm-hidden` or `area-hidden` effect, and no `location-hidden` condition. All of them failed as unknown types on every branch. For realms and regions, `known-entity` is the only trigger control. We have not tested whether setting a known place back to `false` hides it again in play.
+
+### Checking discovery
+
+The `known-entity` condition takes `entity`, `operator` (`equals` or `notEquals`) and a boolean `value`. It accepts the same ids as the effect. This condition validated on all three branches:
+
+```json
+{ "type": "known-entity", "entity": "regn0001", "operator": "equals", "value": true }
+```
+
+### Discovery without a trigger
+
+The notes describe other ways a place becomes known. We have not tested any of them.
+
+- Regions and their realms are discovered when the narrator mentions them in the story ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). On alpha it is the latest story message, and the realm is discovered even when the region was already known ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
+- In-game Studio can reveal an undiscovered region on the party map ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). The alpha note adds that this does not reveal the region's locations or move the party ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)).
+- The notes do not say that mentioning a location discovers it. For a location you want found at a story beat, a trigger is the documented route.
+
+For NPCs: premade NPCs that begin undiscovered appear in the journal after their first encounter ([Prod, August 12](../prod/changelog.html#r-1537166299162091530)), and in our live play unknown NPCs were revealed when the party met them. Quests no longer mention factions the party has not discovered ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
+
+How undiscovered regions look on the map is covered in [Region maps](../guides/region-maps.md#undiscovered-regions).
+
+## Moving a location
+
+`location-move` moves a location around the map or into another region, for example a traveling ship ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it ([Alpha, November 7](../alpha/changelog.html#r-1568712418807382127)). We have not tested this in play.
+
+The validator's own description of the effect is cut short, so we probed it field by field:
+
+| Field | Required | What the validator accepted |
+| --- | --- | --- |
+| `location` | yes | A location id. A region or area id drew the "references missing locations" warning. |
+| `operator` | yes | `set` (absolute position, per the notes) or `add` (offset). `subtract` failed. |
+| `x`, `y` | at least one of `x`, `y`, `region` | Numbers. `"5"` as a string failed. |
+| `region` | (see above) | A region id. A missing region drew "references missing regions" as a warning. |
+
+With none of `x`, `y` and `region`, the effect failed with `game-state.schema.invalid-value`. `x` alone, `y` alone, `region` alone and all three together each validated, with `set` or `add`. `z` is not a field: it drew `game-state.schema.unknown-field`. The notes do not say what `add` does with a `region`.
+
+These two triggers validated at the draft and publish stages on all three branches, with no warnings. The first nudges the starter location one unit east each time it fires. The second docks it in a region at a fixed point once that region is known.
+
+```json
+"plcs0002": {
+  "id": "plcs0002",
+  "components": {
+    "TriggerDefinition": {
+      "name": "The ship sails east",
+      "recurring": true,
+      "conditions": [
+        { "type": "story", "query": "The ship weighs anchor and sails on." }
+      ],
+      "effects": [
+        { "type": "location-move", "location": "loc00001", "operator": "add", "x": 1 }
+      ]
+    },
+    "Template": {}
+  }
+},
+"plcs0003": {
+  "id": "plcs0003",
+  "components": {
+    "TriggerDefinition": {
+      "name": "The ship docks at the coast",
+      "recurring": false,
+      "conditions": [
+        { "type": "known-entity", "entity": "regn0001", "operator": "equals", "value": true },
+        { "type": "story", "query": "The ship reaches the Saltmarsh Coast." }
+      ],
+      "effects": [
+        { "type": "location-move", "location": "loc00001", "operator": "set", "region": "regn0001", "x": 5, "y": 5 }
+      ]
+    },
+    "Template": {}
+  }
+}
+```
+
+The alpha note's example names the location by its display name. A `location` value that is not a location id drew the "references missing locations" warning in our probes, so use the id.
+
+There is no `region-move` or `area-move` effect. Both failed as unknown types. To move NPCs onto the scene strip, use `npc-placement`; see [The scene strip and NPC placement](../engine/scene-strip.md).
+
+## Changing a place's image
+
+`location-image` sets a location's image, or an area's with the optional `area` field: `location`, `operator: "set"`, `value`. Link rules and display settings are in [Region maps](../guides/region-maps.md#location-and-area-art-in-play), and a night-image example is in [Time and the clock](../engine/time-and-clock.md#example-triggers). Our probes added two cases:
+
+- An empty or off-site `value` failed with `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL."
+- An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
+
+## On alpha (V39)
+
+Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). For this page, two components matter:
+
+- **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The alpha starter world puts `Discovery` on the realm, region, location and faction. It is optional: the location and region validated without it.
+- **`PlacePaths`** holds `placeIds`, the places an area connects to. An empty one failed ("Expecting Array<string>"), and an id that is not a place failed with `game-state.entity.invariant` ("Expected … to reference an entity with Place").
+
+The location from the reveal example looks like this on alpha. It validated with the same reveal trigger at the draft and publish stages, with no errors or warnings:
+
+```json
+"loc00002": {
+  "id": "loc00002",
+  "components": {
+    "Location": {},
+    "Place": {},
+    "Name": { "name": "Smugglers' Cove" },
+    "Description": { "text": "A sea cave reached only at low tide." },
+    "Transform": {
+      "position": { "x": 30, "y": 30, "z": 0 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "scale": { "x": 1, "y": 1, "z": 1 },
+      "parentId": "regn0001"
+    },
+    "Discovery": { "initialKnown": false, "hidden": true }
+  }
+}
+```
+
+What the alpha validator did differently:
+
+- `Discovery.hidden` on a region, realm, area, faction or NPC validated with no warning. On prod and beta, `hidden` is only known on `Location`. This shows the schema allows it, not that the engine uses it.
+- `Discovery` on an area or an NPC validated too.
+- `hidden: true` on the story start's only location drew the same `invalid-choice` warning as on prod.
+- Putting the old `initialKnown` inside `Location` failed: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`.
+- There is no `Hidden` component ("Unknown component: Hidden"), and `hidden` on `Place` is an unknown field.
+
+The trigger effects and the condition have the same shapes, the same warnings and the same errors on alpha as on prod and beta. The notes do not say whether `location-move` on alpha writes `Transform.position` and `Transform.parentId`; we have not checked a save.
+
+## Branch differences
+
+| | Production | Beta | Alpha |
+| --- | --- | --- | --- |
+| Document version | 38 | 38 | 39 |
+| Starting known flag | `initialKnown` on Realm, Region, Location, Faction, NPC | Same as production | `Discovery.initialKnown` |
+| Starting hidden flag | `Location.hidden` | Same as production | `Discovery.hidden` |
+| `initialKnown` on an Area | unknown-field warning | unknown-field warning | `Discovery` on an Area validates |
+| `known-entity`, `location-hidden`, `location-move`, `location-image` | Same shapes and messages | Same | Same |
+| Hidden locations announced | [October 19](../prod/changelog.html#r-1561835820418338956) | [October 16](../beta/changelog.html#r-1560754365873127505) | [October 14](../alpha/changelog.html#r-1560070156540190803) |
+| Undiscovered realms stay hidden | [October 26](../prod/changelog.html#r-1564325848658477067) | [October 23](../beta/changelog.html#r-1563307165496770641) | [October 21](../alpha/changelog.html#r-1562626488275312700) |
+| Regions discovered by mention | [November 2](../prod/changelog.html#r-1566920885154349246) | [October 29](../beta/changelog.html#r-1565491686082216067) | [October 28](../alpha/changelog.html#r-1565176408903389375) |
+| `location-move` announced | [November 13](../prod/changelog.html#r-1570977160317898936) | [November 9](../beta/changelog.html#r-1569501425837285398) | [November 7](../alpha/changelog.html#r-1568712418807382127) |
+| Studio reveals a region | [December 2](../prod/changelog.html#r-1577843894308306964) | [November 30](../beta/changelog.html#r-1577047371785703614) | [November 20](../alpha/changelog.html#r-1573447846185795615) |
+| New realms and regions start unknown | no note | no note | [October 28](../alpha/changelog.html#r-1565176408903389375) |
+
+## Don't confuse these
+
+- **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. See [Region maps](../guides/region-maps.md#what-a-region-holds).
+- **`Archived`** is a server-managed marker the agent guide gives for hidden entities. The guide does not link it to hidden locations. See [Working with the v38 entity format](../guides/v38-entities.md#entity-structure).
+- **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself.
+
+## Summary
+
+- Known (discovery) and hidden (kept off the map) are separate flags. `known-entity` sets and checks known on realms, regions, locations, factions and NPCs. `location-hidden` sets hidden on locations only, and no condition reads it.
+- Prod and beta store the starting flags as `initialKnown` on each record and `hidden` on `Location`. Alpha (V39) stores both in a `Discovery` component.
+- A story start whose locations are all hidden validates with a warning: the start location becomes hidden once the party leaves unless a trigger reveals it.
+- `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
+- Wrong ids in these effects are warnings, not errors, so read the validator's warnings.
+- The notes say regions and realms are discovered when the story mentions them. We have not tested any discovery or movement behavior in play.
+
+**Read more:** [Region maps and world maps](../guides/region-maps.md), [The scene strip and NPC placement](../engine/scene-strip.md), [Working with the v38 entity format](../guides/v38-entities.md), [Time and the clock](../engine/time-and-clock.md), [Scene objects and the story header](../reference/scene-objects.md), [Trigger recipes](../guides/trigger-recipes.md).

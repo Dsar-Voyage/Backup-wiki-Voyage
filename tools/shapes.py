@@ -138,6 +138,9 @@ EXAMPLES = {
         'player-level': ('greaterThanOrEqual', 5), 'player-item': ('greaterThanOrEqual', 1), 'player-resource': ('greaterThanOrEqual', 10),
         'player-traits': ('contains', 'trat0001'), 'quest-status': ('equals', 'accepted'), 'quests-completed': ('contains', 'ques0001'),
         'narrative-event-status': ('equals', 'active'), 'known-entity': ('equals', True),
+        'action-success-level': ('equals', 'great success'), 'skill-value': ('greaterThanOrEqual', 2),
+        'npc-relationship-stage': ('equals', 'Friendly'), 'npc-realm': ('equals', 'realm001'),
+        'npc-region': ('equals', 'regn0001'), 'npc-type': ('equals', 'ntyp0001'),
     },
     'effects': {
         'write-boolean': ('set', True), 'write-number': ('add', 1), 'write-string': ('set', 'harbor'), 'write-array': ('add', 'harbor'),

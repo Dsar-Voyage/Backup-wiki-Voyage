@@ -20,9 +20,16 @@ colors:
   ok: "#5fd39a"
   diff: "#c9a7ff"
   light-ground: "#ffffff"
+  light-raised: "#f6f8fa"
   light-surface: "#eef2f5"
   light-text: "#0c1014"
-  light-accent: "#0a72b8"
+  light-text-2: "#46525e"
+  light-text-3: "#5b6670"
+  light-accent: "#08629f"
+  light-danger: "#b42424"
+  light-warn: "#7d4f00"
+  light-ok: "#146c42"
+  light-diff: "#6a3fcf"
 typography:
   h1:
     fontFamily: "IBM Plex Serif, Georgia, serif"
@@ -57,6 +64,7 @@ typography:
     fontSize: "0.87em"
     fontWeight: 400
 rounded:
+  xs: "6px"
   sm: "8px"
   button: "10px"
   md: "12px"
@@ -111,7 +119,7 @@ Dark is the default. Light is a reader choice, stored per browser, and is design
 ## Colors
 
 ### Primary
-- **Voyage sky (`accent`, #59c5ff)**: everything you can press or follow (links, primary buttons, the current branch, focus rings, the dock's build button). Text on it is near-black (`on-accent`). In light theme it deepens to #0a72b8 so it holds contrast on white.
+- **Voyage sky (`accent`, #59c5ff)**: everything you can press or follow (links, primary buttons, the current branch, focus rings, the dock's build button). Text on it is near-black (`on-accent`). In light theme it deepens to #08629f so it holds 4.5:1 on white, on the raised and surface grounds, and on its own 14% wash.
 
 ### Neutral
 - **Ground** #000, **raised** #101315 (panels, tables, code), **surface** #1b1f22 (inputs, icon buttons, cards), **surface-2** #272c30 (hover on surfaces). Hairlines and hover washes are pale-blue alphas, never grey.
@@ -119,11 +127,13 @@ Dark is the default. Light is a reader choice, stored per browser, and is design
 
 ### Named Rules
 - **Status is a tinted pill.** Red: required or error. Amber: warning or pending upgrade. Green: verified. Violet: branch difference. Tint = the color at 14% over the ground, and the text is the color itself. Never use accent blue for a status.
+- **Every small text color reaches 4.5:1** on the ground, raised and surface colors, and every status color also reaches 4.5:1 on its own 14% tint, in both themes. The light theme's status colors are deepened for this (#b42424, #7d4f00, #146c42, #6a3fcf); the dark values are unchanged. `test_theme_tokens_meet_contrast` reads the tokens from site.css and checks every pair.
+- **Branch tags are not statuses.** The small Prod/Beta/Alpha tags on changelog lines are all sky, the same as any branch link; branches are never told apart by red, amber or green.
 - **Violet means "differs between branches", and only that.** Numbered violet markers in the content match the numbered rows of the rail's Branch differences list, and the two light together.
 
 ## Typography
 
-IBM Plex Serif 700/600 for h1 and h2. IBM Plex Sans for everything else (h3 and h4 at 600, body 16px/1.65, letter-spacing 0.1px as on voyage.io). IBM Plex Mono for code and ids. All load from Google Fonts with system fallbacks.
+IBM Plex Serif 700/600 for h1 and h2. IBM Plex Sans for everything else (h3 and h4 at 600, body 16px/1.65, letter-spacing 0.1px as on voyage.io). IBM Plex Mono for code and ids. All load from Google Fonts through a `<link>` in each page's head, after `preconnect` hints to fonts.googleapis.com and fonts.gstatic.com (no CSS `@import`, which delays the first paint), with system fallbacks. Self-hosting needs font files from a trusted source checked into the repo; until then the `<link>` stays.
 
 ### Hierarchy
 h1 clamp(2.15rem → 3.25rem) serif → h2 1.75rem serif → h3 1.3rem sans → h4 1.04rem sans, muted → body 16px. Small labels: 12px, uppercase, letter-spacing 0.06em, used only for the rail and sidebar section names and "Sources".
@@ -134,14 +144,17 @@ h1 clamp(2.15rem → 3.25rem) serif → h2 1.75rem serif → h3 1.3rem sans → 
 
 ## Layout
 
-- **Desktop:** sticky blurred top bar (wordmark, pill search with a `/` hint, branch segmented pill, theme button). Below it, three columns: sidebar 260px, reading column up to 52rem, rail 15rem (On this page, Branch differences, For agents). The top bar and the shell share one width (`--shell`: sidebar + column + rail), so the whole block is centred on wide screens instead of the rail drifting to the far edge.
-- **Home hub:** no breadcrumb, title block or rail, and no sidebar above 980px (it stays in the phone drawer). A centred hero (serif h1, lead, a 58px pill search trigger with the `/` hint, Start building plus one secondary action, a one-line facts row), then twelve quick-jump tiles in four columns (icon in a sky-wash square, title, one line; World checker and Validator messages first), then shelves with a serif h2 and a right-aligned "more" link with an arrow: Branches, Latest releases, Community articles (a 3-column card grid), What differs, Read the evidence.
+- **Desktop:** sticky blurred top bar (wordmark, pill search with a `/` hint, branch segmented pill, theme button). Below it, three columns: sidebar 260px, reading column up to 52rem, rail 15rem (On this page, Branch differences, For agents). The top bar and the shell share one width (`--shell`: sidebar + column + rail), so the whole block is centered on wide screens instead of the rail drifting to the far edge.
+- **Home hub:** no breadcrumb, title block or rail, and no sidebar above 980px (it stays in the phone drawer). A centered hero (serif h1, lead, a 58px pill search trigger with the `/` hint, Start building plus one secondary action, a one-line facts row), then twelve quick-jump tiles in four columns (icon in a sky-wash square, title, one line; World checker and Validator messages first, and a Trigger builder tile where "Community articles" used to be), then shelves with a serif h2 and a right-aligned "more" link with an arrow: Branches, Latest releases, Community articles, What differs, Read the evidence.
+- **Community articles shelf:** nine cards in a 3-column grid: the five saving and publishing guides first (save-a-world, safe-saves, v38-entities, publish-checklist, troubleshooting), then the newest by verified date. Phones show the first four only. A "Browse all N articles" button and the shelf's "more" link go to `articles/index.html`, which lists every article by section (Guides, Engine notes, Reference notes).
+- **Article order:** within a section, articles follow an optional `order:` whole number in their front matter, then the default order in `build_site.py` (`ARTICLE_ORDER`), then the title. The sidebar, the article index and the home shelf all use it.
 - **Below 1240px:** the rail drops under the content.
 - **Below 980px:**
-  - the sidebar becomes a slide-in drawer with a scrim;
+  - the sidebar becomes a slide-in drawer with a scrim and a header row ("Browse the wiki" and a round close button). While it is open, the page behind it is `inert`; closing it (the close button, the scrim or Escape) returns focus to the button that opened it;
   - the header search and branch tabs move into a floating glass dock at the bottom (Home, Browse, Search, Branch menu), with a round accent Start-building button beside it;
   - the page keeps 120px of bottom clearance for the dock.
 - **Below 560px:** tables become stacked cards. Each cell shows its column name as a label (from `data-label`).
+- Below 560px, the first row of a stacked table card draws a hairline between its cells, the same as the rows below it.
 - Page gutters are 16px on phones and 20px from 980px up.
 - Without JavaScript, the sidebar is an inline disclosure, the search field shows in the top bar, and there is no dock.
 
@@ -151,6 +164,7 @@ Depth comes from surface steps (ground → raised → surface → surface-2) and
 
 ## Shapes
 
+- Small inline things (inline code, keyboard hints, HTTP method tags, focus rings) are 6px (`--r-xs`).
 - Buttons are 10px.
 - Panels, tables and code blocks are 12px.
 - Cards, notes and the search results are 16px.
@@ -180,10 +194,23 @@ Status pills (see Named Rules). The "Key rule" note label is a filled sky pill.
 The search field is a 44px pill on surface, with a sky border on focus. Results drop down in a raised 16px panel, and the selected row is washed.
 Tool inputs (the checker's paste box and branch select, the message filter) are raised 12px boxes in mono with a sky focus ring. The checker's file picker is a dashed drop zone that turns sky on hover or drag.
 
+### Head and theme
+- Each page's `<title>` is the page, its branch when the title does not already name it, then the site name; the home page is the site name alone.
+- Each page has a canonical link and Open Graph tags (title, description, address), a sky "page" favicon (`assets/favicon.svg`), and a `theme-color` meta that site.js keeps in step with the theme.
+- The theme button shows a sun in dark theme (switch to light) and a moon in light theme.
+- `404.html` uses the same shell, with a `<base>` at the site root so its links work at any missing address, and `noindex`. `robots.txt` and `sitemap.xml` list every page except the 404 page.
+
 ### Navigation
 - The sidebar is a stack of collapsible groups (Branch, World records, World settings, Guides, Engine notes, Reference notes, Tools, All branches). Each summary shows the group name, a count pill and a chevron. The group holding the current page starts open with a sky count pill; the Branch group is open by default; other groups remember what the reader opened (localStorage `voyage-wiki-nav`). Links sit on an indented hairline; they are muted, hovering washes them, and the current page is a filled pale-blue wash.
-- Branch tabs are a segmented pill; the current branch is filled sky.
+- Branch-neutral nav labels follow the reader's branch: the Branch group shows "Prod changelog" (or Beta, Alpha), and the All branches group has "All changelogs" and "All articles".
+- Branch tabs are a segmented pill; the current branch is filled sky. The dock's branch menu is a plain disclosure of links (no ARIA menu roles); its button says "Branch: prod", and Escape closes it.
 - On phones the dock replaces both.
+
+### Reference pages
+- The Creator API page has a "Studio actions in the API" table per branch (Studio action, group, the Creator API operation linked to its endpoint, or why it is not in the API), and an "Analytics views" table.
+- The official guide index gives each section its own anchor (`guide.html#<section-title>`), and the section title links to itself.
+- Code blocks can be focused (`tabindex="0"`) and are labeled with their language, so keyboard readers can scroll them.
+- Tool results (checker, compare, script check) have one live status line each; the result lists themselves are not live regions.
 
 ### Changelog tools
 Each changelog page has a "Show creator changes only" toggle (pressed state is sky-washed, remembered in localStorage `voyage-wiki-creators`) and an Atom feed button. Creator lines are matched by keyword at build time; each release shows its creator-line count in sky.

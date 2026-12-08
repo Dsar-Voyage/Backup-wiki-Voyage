@@ -30,6 +30,7 @@
         "WorldVoice"
       ],
       "extraComponents": [
+        "Order",
         "Template"
       ],
       "links": [
@@ -605,6 +606,7 @@
         "WorldVoice"
       ],
       "extraComponents": [
+        "Order",
         "Template"
       ],
       "links": [
@@ -1186,6 +1188,7 @@
         "DetailGeneration",
         "Discovery",
         "Name",
+        "Order",
         "Place",
         "PlacePaths",
         "Secrets",

@@ -36,7 +36,7 @@ All four paths exist on prod, beta and alpha. All need your Creator API key.
 | `GET /worlds/{shortId}/playtests?limit=` | Lists recent runs. `limit` is 1 to 20, default 20. |
 | `POST /worlds/{shortId}/playtests/{runId}/stop` | Stops the run after each tester finishes its current turn. Needs an `Idempotency-Key`. |
 
-Estimate, start, then poll about every 10 seconds until the run is `completed`, `stopped` or `failed`. Starting uses the costly-request limit; polling and estimates use normal limits.
+Estimate, start, then poll about every 10 seconds until the run is `completed`, `stopped` or `failed`. Starting uses the [costly-request limit](../reference/api-errors.md#the-costly-request-limit); polling and estimates use normal limits.
 
 ### The config body
 
@@ -46,7 +46,7 @@ Estimate and start take the same `PlaytestConfig`. Required fields:
 - `persona`: `questrunner`, `wanderer` or `troublemaker`.
 - `traitNames`: up to 48 trait names. It is required even when empty.
 - `turnsPerTester`: 10, 25, 50 or 100.
-- `stopWhen`: one of `{"type":"turn-limit"}`, `{"type":"mission-done"}`, `{"type":"quest-completed","questId":…}` or `{"type":"trigger-fired","triggerName":…}`.
+- `stopWhen`: one of `{"type":"turn-limit"}`, `{"type":"mission-done"}`, `{"type":"quest-completed","questId":…}` or `{"type":"trigger-fired","triggerName":…}`. `trigger-fired` can stop a run at an ending trigger; see [Endings, death and permadeath](../engine/endings-and-death.md#example-triggers).
 - `usageCapMicros`: 1 to 20,000,000.
 - Exactly one of `testers` (1 to 4 entries of `{"startingLevel": 1-100}`) or `startingLevels` (the same as a plain list of levels). Never send both.
 
@@ -117,4 +117,4 @@ These points restate the official guide:
 - Only played turns are charged, from a Usage or Credits source fixed at start.
 - Feedback-report starts, `emptyTraitCategories`, `testerStates` and the Studio confirmation step are alpha only.
 
-**Read more:** [Building and saving a world](../guides/save-a-world.md), [Saving and publishing safely through the API](../guides/safe-saves.md), [Trigger recipes](../guides/trigger-recipes.md).
+**Read more:** [Building and saving a world](../guides/save-a-world.md), [Saving and publishing safely through the API](../guides/safe-saves.md), [Drafts, publishing and updating a live world](../guides/revisions-and-trash.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Trigger recipes](../guides/trigger-recipes.md).

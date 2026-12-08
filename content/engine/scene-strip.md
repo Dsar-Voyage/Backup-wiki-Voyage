@@ -2,10 +2,11 @@
 title: "The scene strip and NPC placement (v38)"
 section: engine
 branches: [prod, beta]
-verified: 2026-12-03
+verified: 2026-12-08
 evidence:
   - "Validator probes on prod, beta and alpha, 2026-12-08: npc-placement accepts moveHere, moveAway and moveTo"
   - "Test builds on a private copy, Dec 2026: 20 NPCs placed in the party's area, 9-14 shown; moveHere put 10 of 11 missing NPCs on the strip"
+  - "location-move effect shape from the validator probe (effects.json) and the patch notes, as recorded in Places: hidden, discovered and moving, 2026-12-08"
 summary: "The scene strip is the row of NPC portraits shown in a scene."
 ---
 The scene strip is the row of NPC portraits shown in a scene. In a save, this row is `partyState.sceneNPCs`. When you build a world in v38, you need to know how NPCs enter this strip. Placing an NPC in the party's location/area is not enough on its own.
@@ -17,6 +18,8 @@ In v38, an NPC joins the scene strip when the story names them. Once they join, 
 Matching an NPC's location/area to the party's does not show them in `partyState.sceneNPCs` by itself. In a test with 20 placed NPCs, only 9-14 were shown on the strip.
 
 > **Warning**: Placement alone does not show an NPC on the scene strip. Setting an NPC's location/area equal to the party's is not enough on its own. An NPC joins when the story names them, or when you put them on the strip with `npc-placement`.
+
+If a companion or a whole group is missing from a scene, [When a party member or companion is missing from the scene](../guides/party-member-missing.md) walks through the checks.
 
 ## Using the `npc-placement` effect
 
@@ -34,7 +37,7 @@ The effect uses these fields:
 | `npc` | `"<id>"` | Targets the NPC by ID. |
 | `operation` | `"moveHere"`, `"moveAway"` or `"moveTo"` | `"moveHere"` puts the NPC on the strip; `"moveAway"` is its counterpart. `"moveTo"` also takes `location` and `area`; the validator accepts it on every branch, but we have not tested it in play. |
 
-`moveHere` has a counterpart, `moveAway`. The validator also accepts `moveTo` with a `location` and `area` (untested in play). There is no other scene effect in v38.
+`moveHere` has a counterpart, `moveAway`. The validator also accepts `moveTo` with a `location` and `area` (untested in play). No other v38 effect puts an NPC on or off the strip. A different effect, `location-move`, moves a whole location; the notes say parties and NPCs inside move with it, which we have not tested. See [Places: hidden, discovered and moving](../guides/places.md#moving-a-location).
 
 ## Trigger timing and moving a whole group
 
@@ -49,5 +52,7 @@ If you use `npc-placement` effects inside triggers, account for trigger timing a
 - The row of NPC portraits shown in a scene is the save's `partyState.sceneNPCs`.
 - In v38, an NPC joins the strip when the story names them and stays while they are in the same place as the party.
 - Placement alone (an NPC's location/area equal to the party's) does not show them; in a test with 20 placed NPCs, only 9-14 were shown.
-- The effect `{ "type": "npc-placement", "npc": "<id>", "operation": "moveHere" }` is valid in v38 and puts the NPC on the strip; its counterpart is `moveAway` (the validator also accepts an untested `moveTo`), and there is no other scene effect.
+- The effect `{ "type": "npc-placement", "npc": "<id>", "operation": "moveHere" }` is valid in v38 and puts the NPC on the strip; its counterpart is `moveAway` (the validator also accepts an untested `moveTo`), and no other effect puts an NPC on or off the strip (`location-move` moves a whole location; see [Places](../guides/places.md#moving-a-location)).
 - A state-phase trigger's moves show on the NEXT turn. When moving a whole group, split the moves across follower triggers to respect the 10-effects-per-trigger cap.
+
+**Read more:** [When a party member or companion is missing from the scene](../guides/party-member-missing.md), [Places: hidden, discovered and moving](../guides/places.md), [Working with the v38 entity format](../guides/v38-entities.md), [Trigger phases and same-turn order](../engine/trigger-phases.md).

@@ -6,31 +6,55 @@ const preferences = {
   set(key, value) { try { localStorage.setItem('voyage-wiki-' + key, value); } catch (_) { /* storage is optional */ } }
 };
 if (preferences.get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+// The browser chrome follows the reader's theme (the meta tag starts dark, the default).
+const syncThemeColor = () => {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = document.documentElement.dataset.theme === 'light' ? '#ffffff' : '#000000';
+};
+syncThemeColor();
 
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
-  const base = new URL(document.body.dataset.root, location.href);
+  // document.baseURI is the page address, except on the 404 page, whose <base> points at the site root.
+  const base = new URL(document.body.dataset.root, document.baseURI);
+  if (document.querySelector('base')) {
+    // With a <base>, "#id" links would lead to the home page; keep them on this page.
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.href = location.pathname + location.search + a.getAttribute('href'); });
+  }
   const explicitBranch = document.body.dataset.branch;
   const navigation = document.querySelector('.sidebar > details');
   const narrow = window.matchMedia('(max-width: 980px)');
   navigation.open = true;
   const scrim = document.querySelector('.scrim');
   const navButtons = [...document.querySelectorAll('[aria-controls="site-nav"]')];
+  const drawerClose = document.querySelector('.drawer-close');
+  // While the drawer is open, everything behind it is inert, so focus and screen readers stay in the drawer.
+  const behind = [document.querySelector('.topbar'), document.getElementById('main'), document.querySelector('.dock')].filter(Boolean);
+  let opener = null;
   const setNav = open => {
+    const wasOpen = root.classList.contains('nav-open');
     root.classList.toggle('nav-open', open);
     scrim.hidden = !open;
     navButtons.forEach(b => b.setAttribute('aria-expanded', String(open)));
-    if (open) (document.querySelector('.sidebar [aria-current=page]') || document.querySelector('.sidebar a'))?.focus({preventScroll: true});
+    behind.forEach(el => { el.inert = open; });
+    if (open) {
+      opener = document.activeElement;
+      (document.querySelector('.sidebar [aria-current=page]') || drawerClose || document.querySelector('.sidebar a'))?.focus({preventScroll: true});
+    } else if (wasOpen && opener && opener.isConnected && narrow.matches) {
+      opener.focus({preventScroll: true});
+      opener = null;
+    }
   };
   navButtons.forEach(b => b.addEventListener('click', () => setNav(!root.classList.contains('nav-open'))));
+  drawerClose?.addEventListener('click', () => setNav(false));
   scrim.addEventListener('click', () => setNav(false));
   narrow.addEventListener('change', () => setNav(false));
   document.querySelector('.sidebar [aria-current=page]')?.scrollIntoView({block: 'center'});
   const dockBranch = document.querySelector('.dock-branch');
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (root.classList.contains('nav-open')) { setNav(false); navButtons[0]?.focus(); }
-    if (dockBranch?.open) dockBranch.open = false;
+    if (root.classList.contains('nav-open')) setNav(false);
+    if (dockBranch?.open) { dockBranch.open = false; dockBranch.querySelector('summary')?.focus(); }
   });
   document.addEventListener('click', event => { if (dockBranch?.open && !event.target.closest('.dock-branch')) dockBranch.open = false; });
   const remembered = preferences.get('branch');
@@ -48,6 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
       link.href = new URL(targets[branch] || targets.prod, base).href;
     });
     document.querySelectorAll('[data-current-branch]').forEach(label => { label.textContent = branch; });
+    const title = branch.charAt(0).toUpperCase() + branch.slice(1);
+    document.querySelectorAll('[data-branch-label]').forEach(link => { link.textContent = link.dataset.branchLabel.replace('{Branch}', title).replace('{branch}', branch); });
+    document.querySelectorAll('[data-branch-aria]').forEach(node => node.setAttribute('aria-label', 'Branch: ' + branch));
   }
   // Sidebar groups: the group with the current page is open; others follow what the reader opened last.
   const navGroups = [...document.querySelectorAll('.nav-group')];
@@ -108,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else root.dataset.theme = 'light';
     preferences.set('theme', root.dataset.theme || 'dark');
     themeLabel();
+    syncThemeColor();
   });
 
   const toast = document.querySelector('.toast');
@@ -188,13 +216,26 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await load();
       if (ticket !== request) return;
       const terms = query.split(/\s+/);
-      matches = data.map(entry => {
+      const escapeRe = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // A term scores in a title only where a word starts ("quest" matches "Quest status", not "Request").
+      const wordStart = term => new RegExp('(^|[^a-z0-9])' + escapeRe(term));
+      const queryAtWord = wordStart(query);
+      const termRes = terms.map(wordStart);
+      const scored = data.map(entry => {
         const title = entry.title.toLowerCase();
         const haystack = (title + ' ' + entry.text).toLowerCase();
         if (!terms.every(term => haystack.includes(term))) return null;
-        return {entry, score: (title === query ? 80 : title.includes(query) ? 35 : 0) +
-          terms.filter(term => title.includes(term)).length * 8 + (entry.branch === branch ? 12 : 0)};
-      }).filter(Boolean).sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title)).slice(0, 12).map(result => result.entry);
+        return {entry, score: (title === query ? 100 : title.startsWith(query) ? 60 : queryAtWord.test(title) ? 40 : 0) +
+          termRes.filter(re => re.test(title)).length * 10 + (entry.branch === branch ? 12 : entry.branch ? 0 : 6)};
+      }).filter(Boolean).sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
+      // The same page on three branches is one result: keep the best (the reader's branch scores highest) and name the others.
+      const seen = new Map();
+      for (const result of scored) {
+        const key = result.entry.kind + '|' + result.entry.title + '|' + (result.entry.branch ? result.entry.url.replace(/^(prod|beta|alpha)\//, '') : result.entry.url);
+        if (seen.has(key)) { if (result.entry.branch) seen.get(key).others.push(result.entry.branch); continue; }
+        seen.set(key, {entry: result.entry, others: []});
+      }
+      matches = [...seen.values()].slice(0, 12).map(item => Object.assign({}, item.entry, {others: item.others}));
       list.replaceChildren();
       matches.forEach((entry, i) => {
         const link = document.createElement('a');
@@ -204,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         link.href = new URL(entry.url, base).href;
         link.textContent = entry.title;
         const detail = document.createElement('small');
-        detail.textContent = (entry.branch || 'Community') + ' · ' + entry.kind;
+        detail.textContent = (entry.branch || 'Community') + ' · ' + entry.kind + (entry.others && entry.others.length ? ' · also on ' + entry.others.join(', ') : '');
         link.append(detail);
         list.append(link);
       });

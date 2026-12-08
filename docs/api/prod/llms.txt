@@ -20,32 +20,45 @@ Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Document v
 - Small list of site pages (title, url, kind): search.json
 
 ## Articles for this branch
+- Building and saving a world through the Creator API: articles/save-a-world.md
+- Saving and publishing safely through the API: articles/safe-saves.md
+- Working with the v38 entity format: articles/v38-entities.md
+- Before you publish: a checklist: articles/publish-checklist.md
+- Troubleshooting: symptom, cause, fix: articles/troubleshooting.md
+- Character creation: articles/character-creation.md
+- Drafts, publishing and updating a live world: articles/revisions-and-trash.md
+- Factions, NPC types, lore and relationships: articles/factions-and-lore.md
+- Game modes and difficulty: articles/game-modes.md
+- Items: definitions, settings, shops and rewards: articles/items.md
+- Mods and remixes: articles/mods-and-remixes.md
+- Narrative events: articles/narrative-events.md
+- Narrator instructions and NPC intents: articles/narrator-and-intents.md
+- Places: hidden, discovered and moving: articles/places.md
+- Quests and story arcs: articles/quests-and-arcs.md
+- Reading your world's analytics: articles/world-analytics.md
+- Region maps and world maps: articles/region-maps.md
+- Studio AI Playtests: articles/ai-playtests.md
+- Trailers and gameplay videos: articles/trailers-and-videos.md
+- Trigger recipes: articles/trigger-recipes.md
+- What players control: articles/player-settings.md
+- When a party member or companion is missing from the scene: articles/party-member-missing.md
+- Endings, death and permadeath: articles/endings-and-death.md
+- Getting reliable behavior from the narrator: articles/narrator-reliability.md
 - How damage and healing are calculated: articles/combat-damage.md
 - Images, uploads and approval: articles/images-uploads.md
-- Getting reliable behavior from the narrator: articles/narrator-reliability.md
 - NPC records: what can change in play: articles/npc-records.md
 - Portrait swaps: changing an NPC's picture during play: articles/portrait-swaps.md
-- The scene strip and NPC placement (v38): articles/scene-strip.md
 - Script kills and the object budget: articles/script-kills.md
+- Skill checks, success tiers and skills: articles/skill-checks.md
+- The scene strip and NPC placement (v38): articles/scene-strip.md
 - Time and the clock: articles/time-and-clock.md
 - Trigger phases and same-turn order: articles/trigger-phases.md
 - Trigger scripts: how they run and how they fail: articles/trigger-scripts.md
-- Studio AI Playtests: articles/ai-playtests.md
-- Character creation: articles/character-creation.md
-- Narrator instructions and NPC intents: articles/narrator-and-intents.md
-- When a party member or companion is missing from the scene: articles/party-member-missing.md
-- What players control: articles/player-settings.md
-- Before you publish: a checklist: articles/publish-checklist.md
-- Quests and story arcs: articles/quests-and-arcs.md
-- Region maps and world maps: articles/region-maps.md
-- Saving and publishing safely through the API: articles/safe-saves.md
-- Building and saving a world through the Creator API: articles/save-a-world.md
-- Trigger recipes: articles/trigger-recipes.md
-- Troubleshooting: symptom, cause, fix: articles/troubleshooting.md
-- Working with the v38 entity format: articles/v38-entities.md
-- Reading your world's analytics: articles/world-analytics.md
+- AI task instructions and generation settings: articles/ai-instructions.md
+- API errors, retries and access: articles/api-errors.md
 - Glossary of Voyage terms: articles/glossary.md
 - Item tiers are required: articles/item-tiers.md
+- Levels, XP, abilities and resources: articles/progression.md
 - Limits: articles/limits.md
 - Music and audio: articles/music-and-audio.md
 - Voices and voice tags: articles/voices.md

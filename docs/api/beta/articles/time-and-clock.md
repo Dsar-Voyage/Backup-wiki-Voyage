@@ -6,7 +6,7 @@ verified: 2026-12-08
 evidence:
   - "Validator probes: every condition and effect type sent alone to POST /validate on prod, beta and alpha, 2026-12-08 (day, time-of-day and game-tick accepted; season and weather not)"
   - "Three example triggers (start time, night image, festival day) on the starter world, validated at the draft and publish stages on prod, beta and alpha: 0 errors, 0 warnings, 2026-12-08"
-  - "Patch notes: trigger time controls on alpha (Oct 22), beta (Oct 23) and prod (Oct 26, 2026); sleep wake time (alpha, Oct 16); markup-only date lines (Oct 2026, all branches)"
+  - "Patch notes: trigger time controls on alpha (Oct 21), beta (Oct 23) and prod (Oct 26, 2026); sleep wake time (alpha, Oct 16); markup-only date lines (Oct 2026, all branches)"
   - "Live play logs, Sep 2026: the clock held at Day 1 Morning across about 800 km of flight; narration of hours passing moved Noon to Afternoon"
   - "Script-clock tests on test worlds, Oct-Dec 2026: story-text line format, a killed clock script left the clock about 20 days behind, time-skip parsing, date-slip guard retested 3 of 3"
   - "Date-tracking tests over 25 tester runs, Oct-Nov 2026"
@@ -19,7 +19,7 @@ Voyage keeps an in-game day counter and a time of day. Triggers can check both a
 
 We found no clock setting in the official sources on any branch. The world settings and record fields have no day length, start time or calendar. Time lives in game state, and you work with it through trigger conditions and effects.
 
-The engine keeps its own day counter ("Day N") and shows it with the time of day in the game header. Trigger time controls arrived in October 2026: [alpha, October 22](../alpha/changelog.html#r-1562626488275312700), [beta, October 23](../beta/changelog.html#r-1563307165496770641) and [prod, October 26](../prod/changelog.html#r-1564325848658477067). The prod note says triggers can set the starting time, move the in-game clock forward and check the day counter.
+The engine keeps its own day counter ("Day N") and shows it with the time of day in the game header. Trigger time controls arrived in October 2026: [alpha, October 21](../alpha/changelog.html#r-1562626488275312700), [beta, October 23](../beta/changelog.html#r-1563307165496770641) and [prod, October 26](../prod/changelog.html#r-1564325848658477067). The prod note says triggers can set the starting time, move the in-game clock forward and check the day counter.
 
 ## Time conditions
 
@@ -87,7 +87,7 @@ These three triggers use the [starter world's](../guides/save-a-world.md) ids. T
 }
 ```
 
-We have not tested whether a night image switches back by itself. Pair it with a daytime trigger that sets the day image again. Area art shows only when the player turns it on in their settings. See [Region maps](../guides/region-maps.md#location-and-area-art-in-play).
+We have not tested whether a night image switches back by itself. Pair it with a daytime trigger that sets the day image again. The `location-image` errors are in [Places](../guides/places.md#changing-a-place-s-image), and the same `time-of-day` condition can swap an NPC's portrait for the evening ([Portrait swaps](../engine/portrait-swaps.md#when-to-swap)). Area art shows only when the player turns it on in their settings. See [Region maps](../guides/region-maps.md#location-and-area-art-in-play).
 
 ## How time passes in play
 
@@ -121,7 +121,7 @@ We have not tested whether a night image switches back by itself. Pair it with a
 
 ## Branch differences
 
-The time conditions and effects, their operators and their values are the same on prod, beta and alpha today. The features reached alpha first (October 22), then beta (October 23), then prod (October 26). The alpha note also names area images and checking or changing the time of day. We found the wake-time note only in the alpha notes.
+The time conditions and effects, their operators and their values are the same on prod, beta and alpha today. The features reached alpha first (October 21), then beta (October 23), then prod (October 26). The alpha note also names area images and checking or changing the time of day. We found the wake-time note only in the alpha notes.
 
 ## Summary
 
@@ -129,3 +129,5 @@ The time conditions and effects, their operators and their values are the same o
 - Time in play follows the narration, not distance, and it can lag behind the story.
 - Give every clock a catch-up path, read narration only in the state phase, and gate skips with `action-text`.
 - Keep dates in lore for the narrator, and check start triggers on turn 1.
+
+**Read more:** [Trigger recipes](../guides/trigger-recipes.md#6-keep-the-date-from-drifting), [Getting reliable behavior from the narrator](../engine/narrator-reliability.md), [Places: hidden, discovered and moving](../guides/places.md), [Portrait swaps](../engine/portrait-swaps.md), [Trigger phases and same-turn order](../engine/trigger-phases.md).

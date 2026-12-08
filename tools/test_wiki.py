@@ -332,29 +332,37 @@ class OutputTests(unittest.TestCase):
         self.assertIn('data-changelog-search=', page)
         self.assertIn('creator-changes.html', outputs)
 
-    def test_text_palette_meets_contrast(self):
-        # All small-text roles, including branch links and status badges.
-        palettes = [
-            {'ground':'f6f4ef','paper':'fffefa','ink':'202622','muted':'5c625c','line':'d8dbd2','soft':'eaece4',
-             'link':'0f5c63','tint':'e2efeb','warning':'854800','warn-bg':'fff0d3','required':'a3331d','req-bg':'fce9e2',
-             'verified':'25633f','verified-bg':'e4f1e7','violet':'6b3fa0','violet-bg':'eee5fa'},
-            {'ground':'171b19','paper':'202522','ink':'edf0e8','muted':'b0b9ad','line':'414a43','soft':'2b342e',
-             'link':'90d5ce','tint':'203e3d','warning':'ffd08a','warn-bg':'47351d','required':'ffb49d','req-bg':'4a2922',
-             'verified':'a4deb4','verified-bg':'263f2d','violet':'d2b4fc','violet-bg':'3a2d4d'}]
-        def luminance(color):
-            channels = [int(color[i:i+2],16)/255 for i in (0,2,4)]
-            linear = [c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4 for c in channels]
-            return sum(c*w for c,w in zip(linear,(.2126,.7152,.0722)))
-        def contrast(a,b):
-            hi,lo = sorted((luminance(a),luminance(b)),reverse=True)
-            return (hi+.05)/(lo+.05)
-        for palette in palettes:
-            for fg,bg in (('ink','ground'),('ink','paper'),('muted','ground'),('muted','paper'),('muted','soft'),
-                          ('link','ground'),('link','paper'),('link','tint'),('warning','warn-bg'),('required','req-bg'),
-                          ('verified','verified-bg'),('violet','violet-bg')):
-                self.assertGreaterEqual(contrast(palette[fg],palette[bg]),4.5,(fg,bg))
-        for fg,bg in (('805000','fbedd4'),('6b3fa0','eee5fa'),('f2c473','403421'),('d2b4fc','382b47')):
-            self.assertGreaterEqual(contrast(fg,bg),4.5)
+    def test_theme_tokens_meet_contrast(self):
+        # Reads the live tokens from site.css: small text and status badges (text on a 14% tint of itself) must reach
+        # 4.5:1 on the page, raised and surface grounds, in both themes.
+        css = (ROOT / 'tools/site_assets/site.css').read_text(encoding='utf-8')
+        def tokens(selector):
+            block = re.search(re.escape(selector) + r'\{(.*?)\}', css, flags=re.S).group(1)
+            return dict(re.findall(r'--([\w-]+):([^;]+);?', block))
+        def rgba(value, ground=None):
+            value = value.strip()
+            if value.startswith('#'):
+                return [int(value[i:i + 2], 16) for i in (1, 3, 5)]
+            nums = [float(x) for x in re.findall(r'[\d.]+', value)]
+            return [round(c * nums[3] + g * (1 - nums[3])) for c, g in zip(nums[:3], ground)]
+        def luminance(rgb):
+            linear = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in (x / 255 for x in rgb)]
+            return sum(c * w for c, w in zip(linear, (.2126, .7152, .0722)))
+        def contrast(a, b):
+            hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+            return (hi + .05) / (lo + .05)
+        dark = tokens(':root')
+        light = dict(dark, **tokens(':root[data-theme=light]'))
+        for name, t in (('dark', dark), ('light', light)):
+            for ground_name in ('bg', 'raised', 'surface'):
+                ground = rgba(t[ground_name])
+                for role in ('text', 'text-2', 'text-3', 'accent', 'danger', 'warn', 'ok', 'diff'):
+                    fg = rgba(t[role], ground)
+                    self.assertGreaterEqual(contrast(fg, ground), 4.5, (name, role, ground_name))
+                    if role in ('accent', 'danger', 'warn', 'ok', 'diff'):
+                        tint = [round(c * .14 + g * .86) for c, g in zip(fg, ground)]
+                        self.assertGreaterEqual(contrast(fg, tint), 4.5, (name, role, 'tint on ' + ground_name))
+        self.assertEqual(dark['r-xs'].strip(), '6px')
 
 
 class BranchBundleTests(unittest.TestCase):
@@ -412,3 +420,133 @@ class BranchBundleTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SiteQualityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.site = Site()
+        cls.outputs = {}
+        cls.site.write = lambda path, value: cls.outputs.__setitem__(path, value)
+
+    def test_titles_canonical_and_social_tags(self):
+        from build_site import page_title, SITE_NAME, SITE_URL
+        self.assertEqual(page_title('Anything', None, 'index.html'), SITE_NAME)
+        self.assertEqual(page_title('Area', 'prod', 'prod/records/Area.html'), 'Area · prod · ' + SITE_NAME)
+        self.assertEqual(page_title('Prod changelog', 'prod', 'prod/changelog.html'), 'Prod changelog · ' + SITE_NAME)
+        self.site.landing()
+        home = self.outputs['index.html']
+        self.assertEqual(home.count(SITE_NAME + ' · ' + SITE_NAME), 0)
+        self.assertIn('<title>' + SITE_NAME + '</title>', home)
+        self.assertIn('<link rel="canonical" href="' + SITE_URL + '">', home)
+        self.assertIn('property="og:title"', home)
+        self.assertIn('href="assets/favicon.svg"', home)
+        self.assertIn('theme-icon-sun', home)
+        self.assertNotIn('role="menu"', home)
+        self.assertIn('drawer-close"', home)
+        self.assertIn('href="builder.html"', home)  # the Trigger builder tile
+        self.assertIn('href="articles/index.html"', home)
+
+    def test_not_found_page_robots_and_sitemap(self):
+        self.site.not_found_page(False)
+        page = self.outputs['404.html']
+        self.assertIn('<base href="/Backup-wiki-Voyage/">', page)
+        self.assertIn('<meta name="robots" content="noindex">', page)
+        self.assertNotIn('rel="canonical"', page)
+        self.assertIn("base-uri 'self'", page)
+        self.site.not_found_page(True)
+        self.assertIn('<base href="/">', self.outputs['404.html'])
+        self.site.landing()
+        self.assertIn("base-uri 'none'", self.outputs['index.html'])
+        self.site.crawler_files()
+        self.assertIn('Sitemap: https://', self.outputs['robots.txt'])
+        sitemap = self.outputs['sitemap.xml']
+        self.assertNotIn('404.html', sitemap)
+        self.assertIn('<loc>https://dsar-voyage.github.io/Backup-wiki-Voyage/</loc>', sitemap)
+
+    def test_article_order_and_index(self):
+        from build_site import article_sort_key
+        guides = [a['slug'] for a in self.site.articles if a['section'] == 'guides']
+        self.assertEqual(guides[:5], ['save-a-world', 'safe-saves', 'v38-entities', 'publish-checklist', 'troubleshooting'])
+        self.assertEqual([a['slug'] for a in self.site.articles], [a['slug'] for a in sorted(self.site.articles, key=article_sort_key)])
+        self.assertLess(article_sort_key({'slug': 'x', 'section': 'guides', 'order': 0, 'title': 'Z'}),
+                        article_sort_key({'slug': 'save-a-world', 'section': 'guides', 'title': 'A'}))
+        self.site.articles_index()
+        index = self.outputs['articles/index.html']
+        for a in self.site.articles:
+            self.assertIn('href="' + a['slug'] + '.html"', index)
+        with self.assertRaises(ValueError):
+            front_matter('---\ntitle: "X"\nsection: guides\nbranches: [prod]\nverified: 2026-12-08\nevidence:\n  - "x"\nsummary: "x"\norder: first\n---\nBody')
+        meta, _ = front_matter('---\ntitle: "X"\nsection: guides\nbranches: [prod]\nverified: 2026-12-08\nevidence:\n  - "x"\nsummary: "x"\norder: 3\n---\nBody')
+        self.assertEqual(int(meta['order']), 3)
+
+    def test_search_text_is_capped(self):
+        from build_site import cap_search_text
+        long_text = 'word ' * 5000
+        self.assertLessEqual(len(cap_search_text(long_text, 'Changelog')), 1500)
+        self.assertFalse(cap_search_text(long_text, 'Changelog').endswith('wor'))
+        self.assertEqual(cap_search_text('short', 'Changelog'), 'short')
+        self.assertLessEqual(len(cap_search_text(long_text, 'Article')), 12000)
+
+    def test_guide_anchors_and_studio_coverage(self):
+        from build_site import guide_anchor
+        used = {'sections'}
+        self.assertEqual(guide_anchor('Direct music upload flow', used), 'direct-music-upload-flow')
+        self.assertEqual(guide_anchor('Direct music upload flow', used), 'direct-music-upload-flow-2')
+        self.assertEqual(guide_anchor('Sections', used), 'sections-2')
+        self.site.guide('prod')
+        guide = self.outputs['prod/guide.html']
+        ids = re.findall(r'<li id="([^"]+)"><a class="guide-anchor" href="#([^"]+)"', guide)
+        self.assertTrue(ids)
+        self.assertTrue(all(a == b for a, b in ids))
+        self.assertEqual(len({a for a, _ in ids}), len(ids))
+        self.site.api('prod')
+        api = self.outputs['prod/api.html']
+        self.assertIn('id="studio-actions"', api)
+        self.assertIn('<th scope="col">Studio action</th>', api)
+        for target in re.findall(r'href="#(endpoint-[^"]+)"', api):
+            self.assertIn('id="' + target + '"', api)
+
+    def test_checker_conditions_and_code_blocks(self):
+        self.site.checker_page()
+        data = self.outputs['api/checker.json']
+        self.assertIn('Order', data['branches']['prod']['extraComponents'])
+        self.site.conditions_page()
+        conditions = self.outputs['conditions.html']
+        npcs = conditions[conditions.index('id="npcs"'):]
+        npcs = npcs[:npcs.index('<h2', 10)]
+        self.assertIn('c-npc-in-scene', npcs)
+        self.assertIn('c-npc-type', npcs)
+        player = conditions[conditions.index('id="player"'):]
+        self.assertIn('c-skill-value', player[:player.index('<h2', 10)])
+        html_out = Markdown().render('```json\n{"a": 1}\n```')
+        self.assertIn('<pre tabindex="0" role="group" aria-label="json code">', html_out)
+
+    def test_every_code_quoted_in_articles_is_on_the_messages_page(self):
+        self.site.messages_page()
+        listing = {c['code']: c for c in self.outputs['api/messages.json']['codes']}
+        quoted = {}
+        for path in (ROOT / 'content').rglob('*.md'):
+            for code in re.findall(r'`((?:game-state|gameplay-music)(?:\.[a-z0-9-]+)+)`', path.read_text(encoding='utf-8')):
+                quoted.setdefault(code, path.name)
+        self.assertTrue(quoted)
+        missing = {c: f for c, f in quoted.items() if c not in listing}
+        self.assertEqual(missing, {})
+        self.assertTrue(listing['game-state.invariant.premade-attribute-cap']['message_recorded'])
+        self.assertTrue(all(c['message_recorded'] for c in listing.values()))
+        self.assertTrue(listing['gameplay-music.trigger-track-missing']['message_recorded'])
+        self.assertEqual(listing['gameplay-music.trigger-track-missing']['article'], 'articles/music-and-audio.html')
+        page = self.outputs['messages.html']
+        self.assertIn('id="gameplay-music-trigger-track-missing"', page)
+        self.assertNotIn('Message not recorded', page)
+
+    def test_check_links_ignores_canonical_and_checks_base(self):
+        with tempfile.TemporaryDirectory(dir=str(ROOT / 'work')) as tmp:
+            root = Path(tmp)
+            (root / '.nojekyll').touch()
+            (root / 'index.html').write_text('<link rel="canonical" href="https://example.org/"><h1>Home</h1><a href="sub/page.html">Page</a>', encoding='utf-8')
+            (root / 'sub').mkdir()
+            (root / 'sub/page.html').write_text('<base href="/"><h1>Page</h1><a href="../index.html">Home</a>', encoding='utf-8')
+            errors, _, _ = check(root)
+            self.assertEqual(len(errors), 1, errors)
+            self.assertIn('base', str(errors[0]).lower())

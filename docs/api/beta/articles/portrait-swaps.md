@@ -8,7 +8,8 @@ evidence:
   - "Starter world NPC and trigger records validated at the draft and publish stages, production, 2026-12-08"
   - "Field survey of NPC and TriggerDefinition fields in 2 real worlds read through the production host, 2026-12-08"
   - "Official agent guide for each branch, direct image upload flow section, fetched 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Jul 13, Sep 15, Sep 16 and Oct 22, 2026), Production (Sep 21, 2026)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Jul 13, Sep 14, Sep 15 and Oct 21, 2026), Production (Sep 21 and Oct 26, 2026)"
+  - "Validator condition probe (conditions.json) on prod, beta and alpha, 2026-12-08, and POST /validate of a time-of-day swap and an npc-relationship-stage condition on the starter world, draft and publish, all three branches, 2026-12-08"
   - "Validator runs at the draft and publish stages on npc-portrait operators and link forms, Oct 2026"
   - "Server rewrite of record image links to short uploads/ links seen on GET after compatibility revision 22, Nov 2026"
   - "Player reports of outfits that stopped changing, compared by branch, Nov 2026"
@@ -39,7 +40,9 @@ In a world document, that looks like this:
 - `operator` is always `"set"`. In our October 2026 validator runs, `"clear"` and `"reset"` were rejected.
 - `value` is the new picture's link.
 
-Patch notes added the effect on alpha on September 15, 2026, and on production on September 21, 2026. Since September 16, 2026 (alpha), the link can be up to 512 characters.
+Patch notes added the effect on alpha on [September 14](../alpha/changelog.html#r-1549224253537263636) and on production on [September 21](../prod/changelog.html#r-1551680245076074636), 2026. Since [September 15](../alpha/changelog.html#r-1549575096572842184) (alpha), the link can be up to 512 characters.
+
+Studio can also hold up to eight named portraits per NPC, with a starting portrait, and triggers can switch between them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). We have not checked how a named portrait is stored in the world file.
 
 There is no undo. To go back, set the original picture again with a second swap.
 
@@ -91,16 +94,38 @@ Typical uses:
 
 Pick a condition that matches the moment:
 
-- **Story conditions.** The validator accepts `{"type": "story", "query": "..."}`, as in the starter world's trigger, and an `action` form.
-- **NPC state.** Patch notes say triggers can check an NPC's health, whereabouts, and party membership (September 2026), and relationship (`npc-relationship` and `npc-relationship-stage`, July 2026).
-- **Time of day.** Triggers can check it since October 22, 2026 (alpha).
-- **Quest progress and stored values.** In surveyed worlds, conditions carry `questId` for quest checks and `key` for values that other triggers stored.
+- **Story conditions.** [`story`](../conditions.html#c-story) with a `query`, as in the starter world's trigger, or [`action`](../conditions.html#c-action).
+- **NPC state.** [`npc-health`](../conditions.html#c-npc-health), [`npc-in-party`](../conditions.html#c-npc-in-party), [`npc-in-scene`](../conditions.html#c-npc-in-scene), [`npc-location`](../conditions.html#c-npc-location) and [`npc-relationship`](../conditions.html#c-npc-relationship) are in the validator's condition list on all three branches.
+- **Relationship stage.** [`npc-relationship-stage`](../conditions.html#c-npc-relationship-stage) is in the validator's condition list on all three branches, and a direct check accepted it: `{"type": "npc-relationship-stage", "npc": "npc00001", "operator": "equals", "value": "Friendly"}` validated at draft and publish. The value must be a stage name from the world's `relationshipStages`; an unknown name drew the warning `game-state.invariant.invalid-reference`. Stage rules and renaming are in [Relationship stages](../guides/factions-and-lore.md#relationship-stages). The notes added it on alpha on [July 13](../alpha/changelog.html#r-1526332385954893985).
+- **Time of day.** [`time-of-day`](../conditions.html#c-time-of-day) is accepted on prod, beta and alpha. See [Time and the clock](../engine/time-and-clock.md).
+- **Quest progress and stored values.** [`quest-status`](../conditions.html#c-quest-status) takes a `questId`, and [`read-boolean`](../conditions.html#c-read-boolean) and the other `read-*` conditions take a `key` that other triggers stored.
 
-We have not confirmed the exact shape of every one of these conditions. Download a world that uses one, or read what `POST /validate` reports.
+This evening outfit swap validated at the draft and publish stages on prod, beta and alpha:
+
+```json
+{
+  "name": "Mara evening dress",
+  "recurring": false,
+  "conditions": [
+    { "type": "time-of-day", "operator": "equals", "value": "evening" }
+  ],
+  "effects": [
+    {
+      "type": "npc-portrait",
+      "npc": "npc00001",
+      "operator": "set",
+      "value": "https://images.aidungeon.com/user_content/<evening look>"
+    },
+    { "type": "story", "instruction": "Mara Venn has changed into her evening dress." }
+  ]
+}
+```
+
+Validation shows the shape is right, not how it plays. A one-shot like this swaps once; to swap back in the morning, add a second trigger.
 
 ## Bigger changes: stage records
 
-A swap changes only the picture. An NPC's authored text, level, and tier stay fixed during play. For real growth, author a separate stage record with its own text and picture, and swap it in with triggers. See [NPC records](../engine/npc-records.md) and [The scene strip and NPC placement (v38)](../engine/scene-strip.md).
+A swap changes only the picture. An NPC's authored text stays fixed during play, and triggers cannot change its level or tier. For real growth, author a separate stage record with its own text and picture, and swap it in with triggers. See [NPC records](../engine/npc-records.md) and [The scene strip and NPC placement (v38)](../engine/scene-strip.md).
 
 ## Keep the checks cheap
 
@@ -118,4 +143,4 @@ In November 2026, players on beta and alpha reported outfits that stopped changi
 - Pair each swap with a `story` note that names the NPC, so the narrator shows the change once.
 - For text, level, or tier changes, swap in a stage record. Keep every-turn checks few, and ask which branch a player is on when a swap seems stuck.
 
-**Read more:** [Images and uploads](../engine/images-uploads.md), [NPC records](../engine/npc-records.md), [Trigger recipes](../guides/trigger-recipes.md).
+**Read more:** [Images and uploads](../engine/images-uploads.md), [NPC records](../engine/npc-records.md), [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md), [Time and the clock](../engine/time-and-clock.md), [Trigger recipes](../guides/trigger-recipes.md).

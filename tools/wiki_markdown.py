@@ -84,13 +84,15 @@ def front_matter(text):
         raise ValueError('evidence must be a list')
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(meta['verified'])):
         raise ValueError('verified must be YYYY-MM-DD')
+    if 'order' in meta and not re.fullmatch(r'-?\d{1,6}', str(meta['order'])):
+        raise ValueError('order must be a whole number (reading order within the section)')
     return meta, '\n'.join(lines[end + 1:]).strip()
 
 
 def code_block(text, language=''):
     return ('<div class="code-block"><div class="code-toolbar"><span>' + esc(language or 'text') +
             '</span><button type="button" class="copy-code js-only" aria-label="Copy code">Copy</button></div>' +
-            '<pre><code>' + esc(text) + '</code></pre></div>')
+            '<pre tabindex="0" role="group" aria-label="' + esc((language or 'text') + ' code') + '"><code>' + esc(text) + '</code></pre></div>')
 
 
 class Markdown:

@@ -1,0 +1,352 @@
+---
+title: "Factions, NPC types, lore and relationships"
+section: guides
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
+  - "Official agent guide for each branch, component table, fetched 2026-12-08"
+  - "Blank world for each branch: relationshipStages, combatSettings.damageTypes and the aiInstructions faction and relationship blocks"
+  - "Validator condition and effect lists and link probes for each branch, 2026-12-08"
+  - "POST /validate of the starter world with 57 faction, NPC type, NPC, lore, relationship-stage and trigger cases (61 on alpha), draft (and publish for the examples shown), prod, beta and alpha, 2026-12-08 (nothing saved)"
+  - "Field survey of 2 real worlds per branch (134 factions, 99 NPC types, 555 lore entries, 1,034 NPCs)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 12, Aug 24, Sep 9, Sep 14, Sep 28, Oct 5, Oct 12, Oct 19, Oct 26, Oct 27, Nov 13, Nov 17), Beta (Jun 4, Jun 12, Jul 22, Aug 3), Alpha (Jul 13, Jul 31, Sep 21, Sep 27, Sep 29, Oct 14, Oct 16, Nov 11, Nov 13, Nov 20, 2026)"
+  - "Live play observations, Sep 2026 (relationship panel and NPC popups) and Oct 2026 (a trait named like a lore entry)"
+summary: "What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work."
+---
+Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
+
+## The records at a glance
+
+| Record | Holds | Validator requires (prod, beta) | In the field survey |
+| --- | --- | --- | --- |
+| [`Faction`](../prod/records/Faction.html) | A group: name, public and hidden text, size, whether it starts known | Nothing. An empty `Faction` validated. | 134 records |
+| [`NPCType`](../prod/records/NPCType.html) | A kind of character: name, description, damage profile, default `successBonus` | `name`, `description`, `vulnerabilities`, `resistances`, `immunities` | 99 records |
+| [`WorldLore`](../prod/records/WorldLore.html) | A named background fact | Nothing. An empty `WorldLore` validated. | 555 records |
+| [`relationshipStages`](../prod/settings/relationshipStages.html) | A world setting, not a record: named score bands | Must cover -100 to 100 with no gaps or overlaps | Not surveyed |
+
+The agent guide lists `NPCType` as a world definition, so the server adds `Template` to it. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha stores factions differently; see [On alpha (v39)](#on-alpha-v39).
+
+## Factions
+
+### Fields
+
+| Field | Type | What the evidence says |
+| --- | --- | --- |
+| `name` | string | The name shown in play. Set in all 134 surveyed factions. |
+| `basicInfo` | string | Public description. Set in all 134. |
+| `hiddenInfo` | string | Hidden description. Set in all 134. |
+| `factionType` | `"major"` or `"minor"` | Any other value is an error ("Expecting one of: "minor" "major""). Leaving it out validated on prod and beta. The survey saw 99 major and 35 minor. |
+| `initialKnown` | boolean | Set in all 134. The field name and the discovery notes below suggest it decides whether the faction starts discovered. We have not tested it. |
+
+This faction validated at the draft and publish stages on prod and beta, with no errors or warnings:
+
+```json
+"fact0001": {
+  "id": "fact0001",
+  "components": {
+    "Faction": {
+      "name": "Net Menders' Guild",
+      "basicInfo": "The fishers' guild that runs the town.",
+      "hiddenInfo": "The guild master owes the smugglers money.",
+      "factionType": "major",
+      "initialKnown": false
+    }
+  }
+}
+```
+
+**Remove `detailType`.** Older faction data carried a `detailType` field. The alpha notes call it obsolete and ask creators to remove it ([Alpha, September 21](../alpha/changelog.html#r-1551727226649583727)). On prod and beta it now draws `game-state.schema.unknown-field` (a warning). On alpha it is an error. Prod also fixed worlds that failed to start because of obsolete faction settings ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)), and creators no longer need a retired faction-generation field to pass validation ([Prod, August 12](../prod/changelog.html#r-1537166299162091530)).
+
+### Linking NPCs and places to a faction
+
+Three fields point at a faction by its entity id:
+
+| Field | Shape | Survey (prod read) | Bad id |
+| --- | --- | --- | --- |
+| `NPC.faction` | one id (string) | 874 of 1,034 NPCs | Warning, `game-state.invariant.invalid-reference` |
+| `Region.factions` | list of ids | 273 of 765 regions | Warning, same code |
+| `Location.factions` | list of ids | 316 of 340 locations | Warning, same code |
+
+Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the same warning, and the message lists the allowed ids as `Name (id)`. Because these are warnings, a world with a broken faction link still saves. Check them yourself.
+
+Areas have no faction field: `Area.factions` drew `game-state.schema.unknown-field` on prod and beta.
+
+### What Voyage does with factions in play
+
+The notes describe these behaviors. We have not tested them.
+
+- **Voyage no longer makes factions.** It stopped creating or updating faction records; creator factions still appear in play and inform the AI ([Beta, August 3](../beta/changelog.html#r-1533961676813242461)).
+- **NPCs get factions from your list.** The blank world's `aiInstructions.generateNPCDetails.faction_affiliation` tells the AI that affiliation is optional, to use only the factions provided, and to assign one only when membership is stated or strongly implied. Prod fixed newly detailed characters getting factions they had nothing to do with ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)).
+- **Discovery matters.** Quests no longer mention factions you haven't discovered ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). Earlier notes made faction discovery more selective ([Beta, June 4](../beta/changelog.html#r-1512203450996359219)) and more reliable ([Beta, June 12](../beta/changelog.html#r-1515051687105007646)).
+- **Players see faction details.** In our September 2026 play, NPC popups showed the NPC's faction.
+
+**No faction triggers.** None of the condition or effect types the validator knows names a faction. We also tried an `npc-faction` condition and a `faction-known` effect: both were rejected on all three branches.
+
+## NPC types
+
+### Fields
+
+| Field | Type | What the evidence says |
+| --- | --- | --- |
+| `name` | string | Required. |
+| `description` | string | Required. An empty string validated. |
+| `vulnerabilities`, `resistances`, `immunities` | list of strings | Required, even when empty. Each value should be a damage type from [`combatSettings.damageTypes`](../prod/settings/combatSettings.html). `"Fire"` drew a warning listing the allowed values in lowercase (`arcane`, `bludgeoning`, `dark`, `fire`, ...). |
+| `successBonus` | number | Optional. The default for NPCs of this type unless an NPC sets its own ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). See [Skill checks](../engine/skill-checks.md#npc-side-of-checks). |
+
+What the damage arrays do in combat is covered in [How damage and healing are calculated](../engine/combat-damage.md). In short, NPCs inherit their type's arrays at runtime.
+
+This NPC type replaced the starter world's type and validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
+
+```json
+"ntyp0001": {
+  "id": "ntyp0001",
+  "components": {
+    "NPCType": {
+      "name": "Sea Wraith",
+      "description": "Drowned sailors who walk the marsh at the Grey Tide.",
+      "vulnerabilities": ["fire"],
+      "resistances": ["water"],
+      "immunities": ["poisoning"],
+      "successBonus": 3
+    },
+    "Template": {}
+  }
+}
+```
+
+### What goes on the type and what goes on the NPC
+
+An NPC type gives its NPCs only the damage arrays and the default `successBonus`. Every other per-character field belongs on the NPC. We put each of these on `NPCType`, and each drew `game-state.schema.unknown-field` on all three branches:
+
+| Field | On `NPC` | On `NPCType` |
+| --- | --- | --- |
+| `tier` | One of `trivial`, `weak`, `average`, `strong`, `elite`, `boss`, `mythic` (any other value is an error) | Unknown field |
+| `level` | Accepted | Unknown field |
+| `faction` | Faction id | Unknown field |
+| `initialRelationship` | -100 to 100 | Unknown field |
+| `basicInfo`, `hiddenInfo`, `gender`, `visualDescription` | Accepted | Unknown field |
+| `personality` | Accepted, as a list of strings (a plain string is an error) | Unknown field |
+| `damageModifier`, `damageReductionModifier` | Accepted | Unknown field (see [Skill checks](../engine/skill-checks.md#npc-side-of-checks)) |
+| `successBonus` | Accepted; overrides the type | Accepted; the default |
+
+An unknown field is only a warning, so the world still saves, but the field "may have no effect" (the validator's words).
+
+### Linking an NPC to its type
+
+`NPC.type` holds the NPC type's entity id. All but 4 of the 1,034 surveyed NPCs set it. Writing the type's name (`"type": "Townsfolk"`) drew `game-state.invariant.invalid-reference`, which lists the allowed ids.
+
+The notes say narrator-created NPCs use the world's NPC types ([Prod, August 24](../prod/changelog.html#r-1541504917217484951)). In September 2026 we still saw an encounter NPC get a type the world did not define. The type was not shown to players: NPC popups showed location, faction and tier, not type.
+
+### The `npc-type` condition
+
+[`npc-type`](../conditions.html#c-npc-type) checks an NPC's type with `equals`, `notEquals`, `contains`, `notContains` or `regex`. The prod notes call the value "an NPC type key" ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)). With `"value": "ntyp0001"` the trigger validated cleanly. With the name `"Townsfolk"` it drew a warning (`references missing npc-types "Townsfolk"`), so use the id. There is no effect that changes an NPC's type.
+
+## World lore
+
+A `WorldLore` entry has two fields, `name` and `text`. All 555 surveyed entries set both. Any other field, such as `hiddenInfo`, drew `game-state.schema.unknown-field`.
+
+This second lore entry validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
+
+```json
+"lore0002": {
+  "id": "lore0002",
+  "components": {
+    "WorldLore": {
+      "name": "Salt Tithe",
+      "text": "Every boat pays one barrel of salt a season to the guild."
+    }
+  }
+}
+```
+
+What the validator does not check:
+
+- An entry with no `name` validated.
+- Two entries with the same name validated. Studio is stricter: blank or duplicate names show an error there ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). Studio also gained the missing Name field for renaming lore ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)).
+
+What the evidence says about lore in play:
+
+- **Size.** World Lore can hold 1,000,000 characters ([Beta, July 22](../beta/changelog.html#r-1529565968207052941)). During play, lore can grow to 1.5 times the authored limit ([Prod, September 9](../prod/changelog.html#r-1547326052966080523)). See [Limits](../reference/limits.md).
+- **Books and letters.** In-game books, letters and journals take consistent contents from their subject and the world's lore ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
+- **Dates.** In our tests, a lore entry named after an event, with the date written out, kept the narrator's dates from drifting. See [Tracking dates and countdowns](../engine/narrator-reliability.md#tracking-dates-and-countdowns).
+- **Don't reuse a trait's name.** In an October 2026 test, before v38, a `player-traits` add of a trait never reached the character while a lore entry had exactly the same name. Renaming the lore entry fixed it. We have not retested this on v38.
+- **No lore triggers.** None of the effect types the validator knows writes lore, and a guessed `world-lore` effect was rejected on all three branches.
+
+## Relationships
+
+Each NPC has a relationship score toward the players, from -100 to 100. The world's `relationshipStages` setting turns the score into a named stage. Players see those names in play ([Alpha, July 13](../alpha/changelog.html#r-1526332385954893985)). In our September 2026 play, clicking an NPC's portrait showed "Relationship" with the stage name over a meter, and the journal's character list showed only the stage name.
+
+### Relationship stages
+
+The blank world on every branch has 11 stages:
+
+| Stage | Scores |
+| --- | --- |
+| Nemesis | -100 to -81 |
+| Antagonist | -80 to -61 |
+| Hostile | -60 to -41 |
+| Unfriendly | -40 to -21 |
+| Cold | -20 to -1 |
+| Neutral | 0 |
+| Warm | 1 to 20 |
+| Friendly | 21 to 40 |
+| Confidant | 41 to 60 |
+| Ally | 61 to 80 |
+| Devoted | 81 to 100 |
+
+Each stage is `{ "name", "minScore", "maxScore" }` in `initialGameState.relationshipStages`. You can rename the stages and change how many there are. The validator enforces these rules, the same on all three branches:
+
+| Rule | Error code | Example message |
+| --- | --- | --- |
+| Every score from -100 to 100 is covered | `game-state.invariant.relationship-stage-gap` | "Relationship stages must cover every score from -100 to 100. Missing 1 to 9." |
+| No two stages overlap | `game-state.invariant.relationship-stage-overlap` | "Relationship stage "Friend" overlaps another stage." |
+| Scores stay within -100 to 100 | `game-state.invariant.relationship-stage-score-range` | "Relationship stage "Enemy" must stay within -100 to 100." |
+| `minScore` and `maxScore` are numbers | `game-state.invariant.relationship-stage-score-number` | "Relationship stage "Enemy" must use finite numeric minScore and maxScore values." |
+| Names are unique | `game-state.invariant.relationship-stage-duplicate-name` | "Relationship stage name "Friend" is duplicated." |
+
+An empty list fails the coverage rule. An extra field on a stage (we tried `description`) drew `game-state.schema.unknown-field`.
+
+Five custom stages, with a trigger that checks one of them, validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
+
+```json
+"relationshipStages": [
+  { "name": "Enemy", "minScore": -100, "maxScore": -51 },
+  { "name": "Wary", "minScore": -50, "maxScore": -1 },
+  { "name": "Stranger", "minScore": 0, "maxScore": 0 },
+  { "name": "Friend", "minScore": 1, "maxScore": 50 },
+  { "name": "Family", "minScore": 51, "maxScore": 100 }
+]
+```
+
+```json
+"conditions": [
+  { "type": "npc-relationship-stage", "npc": "npc00001", "operator": "equals", "value": "Friend" }
+],
+"effects": [
+  { "type": "story", "instruction": "Mara treats the player as a friend." }
+]
+```
+
+When you rename stages, update every trigger that names the old ones. With the custom stages above, a condition on `"Friendly"` still validated but drew a warning: `references missing settings/relationships.json relationshipStages[].name "Friendly"`.
+
+The notes say NPC chat takes a world's custom stages into account ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)).
+
+### Starting relationship
+
+Set `initialRelationship` on the NPC, from -100 to 100, or leave it out to let the AI choose. The details and range errors are in [NPC records](../engine/npc-records.md#starting-values-you-set-in-the-record). Two points not covered there:
+
+- **The old `relationship` field is refused.** V37 replaced `relationship` with `initialRelationship` ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)). An NPC with `"relationship": 30` failed on all three branches with code `runtime-only-field`: "`relationship` is runtime-only. Set `initialRelationship` to author the starting relationship." Remove it from records copied out of a played save.
+- **It cannot go on a type.** `initialRelationship` on an `NPCType` is an unknown field, so set it per NPC.
+
+### How scores move in play
+
+The engine's NPC-update pass sets and changes scores. Its guidance lives in [`aiInstructions.generateNPCUpdates`](../prod/settings/aiInstructions.html); see [Narrator instructions and NPC intents](../guides/narrator-and-intents.md) for where the blocks sit.
+
+- **`relationship_initialization`** picks a starting score from -100 to 100 for NPCs without one, using their background, personality, faction, history and the current story.
+- **`relationship_change_updates`** changes scores only for direct, face-to-face help or harm by the player. The default guidance is +3 to +15 for real help and -1 to -10 for harm, rudeness or dislike. It tells the AI to ignore compliments and flattery.
+
+You can edit both. The notes add:
+
+- Updates can reflect an NPC's authored hidden motivations ([Prod, August 12](../prod/changelog.html#r-1537166299162091530)).
+- Small gains are no longer silently lost ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). On alpha, gains of +1 or +2 apply and decimals are no longer cut off ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)).
+- Relationships swing less often for the wrong reasons ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)).
+- Relationship changes made through the in-game Assistant now stick and can be undone ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)).
+
+What we saw in September 2026 play: a trigger's `npc-relationship` effect and the engine's own update can both land on the same turn. The turn summary listed a relationship line only when the engine's update moved the score. A change made only by a trigger showed no line, though the log recorded `effect applied: npc-relationship`.
+
+### Relationship triggers
+
+| Type | Kind | Operators | Value |
+| --- | --- | --- | --- |
+| [`npc-relationship`](../conditions.html#c-npc-relationship) | Condition | `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual` | number |
+| [`npc-relationship-stage`](../conditions.html#c-npc-relationship-stage) | Condition | `equals`, `notEquals`, `contains`, `notContains`, `regex` | stage name (string) |
+| [`npc-relationship`](../effects.html#e-npc-relationship) | Effect | `add`, `subtract`, `multiply`, `divide`, `set` | number |
+
+There is no `npc-relationship-stage` effect: the validator rejects it on all three branches. To move an NPC into a stage, `set` the score to a number inside that stage's range.
+
+The validator does not check the range of the effect's value. `"operator": "set", "value": 150` validated. We have not tested what the engine does with a value outside -100 to 100.
+
+This trigger validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
+
+```json
+"trig0001": {
+  "id": "trig0001",
+  "components": {
+    "TriggerDefinition": {
+      "name": "Inn welcome",
+      "conditions": [
+        { "type": "npc-relationship", "npc": "npc00001", "operator": "greaterThanOrEqual", "value": 21 },
+        { "type": "npc-in-scene", "npc": "npc00001", "operator": "equals", "value": true }
+      ],
+      "effects": [
+        { "type": "story", "instruction": "Mara slips the player a free bowl of stew." },
+        { "type": "npc-relationship", "npc": "npc00001", "operator": "add", "value": 2 }
+      ]
+    },
+    "Template": {}
+  }
+}
+```
+
+A `regex` on the default stages, such as `"value": "^(Ally|Devoted)$"`, also validated. An `npc` id that does not exist is only a warning (`references missing npcs`). To change every NPC that matched an in-scene condition, see [Act only on the NPCs that matched](../guides/trigger-recipes.md#11-act-only-on-the-npcs-that-matched).
+
+The alpha notes say an effect a trigger already applied, such as a relationship change, is no longer applied again because the story describes it ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)).
+
+Validation shows these records are well formed. It does not prove how they play.
+
+## On alpha (v39)
+
+Alpha splits places and factions into shared components. A faction there is an entity with `Faction`, `Name`, `Description`, `Discovery`, `Secrets` and `Transform`. In the alpha read of the survey, 133 of the 134 factions carried exactly that set, plus `Order`.
+
+- **`Faction` holds only `factionType`**, and it is required: an empty `Faction` failed with "Expecting one of: "minor" "major"". The probe also reported "Faction requires Name." and "Faction requires Description."
+- **The prod-style shape fails.** `name` and `basicInfo` inside `Faction` drew unknown-field warnings and the error "Expecting FactionRole".
+- **`Transform` is optional.** The starter faction sets `parentId` to a location. Removing `parentId`, or the whole `Transform`, still validated. A `parentId` that points at nothing is an error.
+
+This faction validated at the draft and publish stages on alpha, with no errors or warnings:
+
+```json
+"fact0001": {
+  "id": "fact0001",
+  "components": {
+    "Faction": { "factionType": "major" },
+    "Name": { "name": "Net Menders' Guild" },
+    "Description": { "text": "The fishers' guild that runs the town." },
+    "Secrets": { "text": "The guild master owes the smugglers money." },
+    "Discovery": { "initialKnown": false },
+    "Transform": {
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "scale": { "x": 1, "y": 1, "z": 1 },
+      "parentId": "loc00001"
+    }
+  }
+}
+```
+
+Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. It validated on a region, a location and an area. A bad id there is an **error** ("Expected zzZZ9999 to reference an entity with Faction."), where prod and beta only warn. A `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". See [Region maps](../guides/region-maps.md#on-alpha-v39) for the rest of the alpha place layout.
+
+These did not change on alpha: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
+
+The alpha notes describe some changes that prod and beta notes don't list yet. We have not tested them.
+
+- Faction names no longer show as internal labels, and faction membership, discovery and quest context use the right faction when its name differs from its internal label ([Alpha, November 11](../alpha/changelog.html#r-1570236222742208573)).
+- NPC relationship displays use the selected character's relationships, and returning characters keep their personal relationships ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)).
+- Studio can reorder Relationship Stages along with NPC types and factions ([Alpha, September 29](../alpha/changelog.html#r-1554678793690550272)).
+
+## Branch differences
+
+Prod and beta answered every case in this guide the same way. Alpha differs only in the faction and place layout above: `factionType` is required, faction text lives in `Name`, `Description` and `Secrets`, places use `FactionPresence`, and a bad faction id on a place is an error.
+
+## Summary
+
+- `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs (`faction`), regions and locations (`factions`) link to it by id. A bad id is only a warning on prod and beta.
+- No trigger reads or changes factions or lore. Voyage no longer creates factions itself, and NPCs get factions only from your list.
+- `NPCType` needs a name, a description and the three damage arrays, which take lowercase values from `combatSettings.damageTypes`. Its only other field is `successBonus`. Tier, level, faction and starting relationship go on the NPC.
+- `NPC.type` and the `npc-type` condition both take the type's id, not its name.
+- `WorldLore` is `name` plus `text`. The validator checks neither for blanks nor duplicates.
+- `relationshipStages` must cover -100 to 100 with no gaps, overlaps or duplicate names. Triggers that name a stage must use the world's current stage names.
+- Use `initialRelationship`, never `relationship`, which fails as `runtime-only-field`. Read scores with `npc-relationship` or `npc-relationship-stage`, and change them with the `npc-relationship` effect. There is no stage effect.
+- On alpha (v39), factions are split into `Faction`, `Name`, `Description`, `Discovery` and `Secrets`, and places use `FactionPresence`.
+
+**Read more:** [NPC records](../engine/npc-records.md), [Skill checks](../engine/skill-checks.md), [How damage and healing are calculated](../engine/combat-damage.md), [Narrator instructions and NPC intents](../guides/narrator-and-intents.md), [Character creation](../guides/character-creation.md), [Region maps](../guides/region-maps.md), [Working with the v38 entity format](../guides/v38-entities.md), [Limits](../reference/limits.md).

@@ -1,11 +1,14 @@
 ---
 title: "How damage and healing are calculated"
 section: engine
-branches: [prod, beta]
-verified: 2026-11-12
+branches: [prod, beta, alpha]
+verified: 2026-12-08
 evidence:
   - "Damage and heal lines in game logs (damageCalculation entries), Sep-Nov 2026"
   - "Creator explanation cross-checked against logs, Oct 2026"
+  - "Blank-world aiInstructions.generateActionInfo.impact on prod, beta and alpha, fetched 2026-12-08"
+  - "NPC bonus fields: POST /validate results in Skill checks, all three branches, 2026-12-08"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jun 29, Oct 27), Alpha (Sep 10, Oct 26, Nov 16, Nov 30), Production (Sep 21, Oct 5, Oct 19, Oct 26, Oct 27, Nov 19, 2026)"
 summary: "Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target."
 ---
 Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target; purely narrative damage is the exception. Healing uses the same formula. Knowing what drives damage and healing, and what does not, helps you read logs and test combat when you build a world.
@@ -18,19 +21,37 @@ A hit combines four inputs before the target reduces it. Skill level is not one 
 | --- | --- |
 | Level | Base damage grows `+2.5` per level, plus `+2` more every 5 levels. This is the largest steady source of damage. |
 | Weapon | Each point of an item's weapon damage adds `+10%` to everything dealt. |
-| Impact | Ranges from `50-200`, with `100` being an ordinary blow. The game sets it from what the player did and how well it went (a glancing cut is about half, and a decisive hit is about double). |
+| Impact | `100` is an ordinary blow. The game sets it from what the player did and how well it went (a glancing cut is about half, and a decisive hit is about double). |
 | Attribute | Applies to combat skills only: `+1` per 2 points of that skill's attribute above 6. Spells get no attribute bonus. |
+
+### Impact guidance is editable
+
+The `50-200` impact range comes from the default guidance, not from a fixed engine rule. The blank world on prod, beta and alpha has this text in `aiInstructions.generateActionInfo.impact` (the task and its limits are in [AI task instructions](../reference/ai-instructions.md#the-17-ai-tasks)):
+
+```text
+Rate impact: 50-90 (low), 100 (normal), 120-150 (high), 150-200 (extreme) based on weapon power and action intensity.
+```
+
+You can rewrite it. The notes describe the limit in two ways. [Prod, September 21](../prod/changelog.html#r-1551680245076074636) adds editable Impact guidance under AI, Advanced, Action Info, "up to 600 characters". [Alpha, September 10](../alpha/changelog.html#r-1547748972137807934) says custom impact guidance lets custom abilities deal up to 600 damage, and that existing worlds keep their current behavior. We have not tested impact values above 200.
 
 ## How targets reduce damage
 
 After the four inputs are set, the target reduces the hit:
 
 - **Level gap:** Damage reduction from a level gap shows in logs as `x (1 - damageReduction)`. It is 5% at one level apart and capped at 27.5%. For example, a level-45 drone against a level-1 character read `x 0.72`.
-- **Resistances and immunities:** NPC-level resistances apply. NPC-type arrays are inherited at runtime (`x 0.50 (typeModifier)`). An NPC-level immunity beats the type's resistance.
+- **Resistances and immunities:** NPC-level resistances apply. [NPC-type arrays](../guides/factions-and-lore.md#npc-types) are inherited at runtime (`x 0.50 (typeModifier)`). An NPC-level immunity beats the type's resistance.
 
 The UI never shows an NPC's level or max HP.
 
-> **Tip**: Purely narrative damage bypasses this profile and produces no `damageCalculation` entry. When you test combat, phrase test attacks as clear attacks.
+### Immune, resisted and vulnerable
+
+The notes give fixed multipliers for damage types. Traits can carry permanent resistances, vulnerabilities and immunities: immune damage deals 0, resisted damage is reduced (50%), and vulnerable damage is increased (150%) ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)). The `x 0.50 (typeModifier)` we saw in logs matches the 50% figure.
+
+Buffs use the same idea. Damage-type buffs were fixed so that immunity blocks matching damage and vulnerability increases it ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). On alpha, resistance, vulnerability and immunity buffs also recognize descriptive targets such as "Fire Damage" and "Fire Immunity", including in existing saves ([Alpha, October 26](../alpha/changelog.html#r-1564429269382471841)). We have not tested buff multipliers in logs.
+
+## Tuning an NPC's combat
+
+Creators can adjust each NPC's combat success, outgoing damage and damage resistance ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)). On the NPC record these are `successBonus`, `damageModifier` and `damageReductionModifier`, which the validator accepts. An NPC type can set a default `successBonus` for its NPCs ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Any `successBonus`, including `0`, makes the narrator use the NPC's rolled outcome ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). Field shapes, validator results and the NPC type limits are in [Skill checks](../engine/skill-checks.md#npc-side-of-checks).
 
 ## How healing is calculated
 
@@ -42,15 +63,32 @@ heals -N ... baseDamage (by level and success tier) x combinedMultipleActionModi
 
 Keep these points in mind when you test or check healing:
 
-- **Heal size:** A single-target success heals about 25 at level 1 and 72 at level 25.
+- **Heal size (November 12, 2026 test):** A single-target success healed about 25 at level 1 and 72 at level 25. [Ability bonuses](../reference/progression.md#abilities) only moved the [check tier](../engine/skill-checks.md#success-tiers-successlevelsettings); they did not change the heal size.
+- **Heal strength since then:** Creators can now make heal abilities and items stronger or weaker than one another ([Prod, November 19](../prod/changelog.html#r-1573098564966547577)). On alpha, healing abilities and items respect their stated strength on turns where the character heals without attacking ([Alpha, November 16](../alpha/changelog.html#r-1572046889065644044)). We have not retested heal sizes since these notes, so the numbers above may no longer hold.
 - **Multiple targets:** Healing two targets applies `combinedMultipleActionModifier` at `0.66` each.
-- **Ability bonuses:** Ability bonuses only move the check tier. They do not change the heal size.
 - **Wound requirement:** A heal with no wound in the story is refused or fails.
+
+## Combat rules the notes describe
+
+These come from the patch notes. We have not tested them.
+
+- You cannot chat with an NPC that is still fighting you ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
+- Fleeing right after a fight needs a skill check ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
+- On alpha, successfully subdued NPCs keep their health and show as Subdued ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)). See [Endings, death and permadeath](../engine/endings-and-death.md) for defeat and death.
+
+## Branch differences
+
+The damage and heal log lines above were read on prod and beta. The default impact guidance is the same on all three branches. Descriptive buff targets, heal strength on non-attack turns and Subdued health are in the alpha notes only so far.
 
 ## Summary
 
-- A hit is built from four inputs: level, weapon damage, impact (`50-200`), and attribute (combat skills only; spells get no attribute bonus). Skill level is not one of them.
+- A hit is built from four inputs: level, weapon damage, impact, and attribute (combat skills only; spells get no attribute bonus). Skill level is not one of them.
 - Level is the largest steady source of damage (`+2.5` per level, plus `+2` more every 5 levels), and each point of an item's weapon damage adds `+10%` to everything dealt.
-- Targets reduce damage through level gaps (5% at one level apart, capped at 27.5%), NPC-level resistances, and inherited NPC-type arrays (`x 0.50 (typeModifier)`), where an NPC-level immunity beats the type's resistance.
-- Heals use the same formula, healing about 25 at level 1 and 72 at level 25 per single-target success, require a wound in the story, and do not gain heal size from ability bonuses.
+- Impact `50-200` is the default guidance in `generateActionInfo.impact`, which you can edit.
+- Targets reduce damage through level gaps (5% at one level apart, capped at 27.5%), NPC-level resistances, and inherited NPC-type arrays (`x 0.50 (typeModifier)`). The notes give immune 0, resisted 50% and vulnerable 150%.
+- NPCs take `successBonus`, `damageModifier` and `damageReductionModifier`; see [Skill checks](../engine/skill-checks.md).
+- Heals use the same formula and need a wound in the story. Our November 2026 heal sizes predate the heal-strength change and are untested since.
 - Purely narrative damage bypasses this profile with no `damageCalculation` entry, and the UI never shows an NPC's level or max HP.
+- Death, permadeath and downed NPCs are covered in [Endings, death and permadeath](../engine/endings-and-death.md).
+
+**Read more:** [Skill checks](../engine/skill-checks.md), [Levels, XP, abilities and resources](../reference/progression.md), [Endings, death and permadeath](../engine/endings-and-death.md).

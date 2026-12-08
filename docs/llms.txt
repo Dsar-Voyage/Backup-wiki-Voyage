@@ -12,32 +12,45 @@ Community-run, not affiliated with Latitude. A reference for building Voyage wor
 - Agent documentation: agents.html
 
 ## Articles (markdown source)
-- How damage and healing are calculated [prod, beta]: api/articles/combat-damage.md
-- Images, uploads and approval [prod, beta]: api/articles/images-uploads.md
-- Getting reliable behavior from the narrator [prod, beta]: api/articles/narrator-reliability.md
-- NPC records: what can change in play [prod, beta]: api/articles/npc-records.md
-- Portrait swaps: changing an NPC's picture during play [prod, beta, alpha]: api/articles/portrait-swaps.md
-- The scene strip and NPC placement (v38) [prod, beta]: api/articles/scene-strip.md
-- Script kills and the object budget [prod, beta]: api/articles/script-kills.md
-- Time and the clock [prod, beta, alpha]: api/articles/time-and-clock.md
-- Trigger phases and same-turn order [prod, beta]: api/articles/trigger-phases.md
-- Trigger scripts: how they run and how they fail [prod, beta]: api/articles/trigger-scripts.md
-- Studio AI Playtests [prod, beta, alpha]: api/articles/ai-playtests.md
-- Character creation [prod, beta, alpha]: api/articles/character-creation.md
-- Narrator instructions and NPC intents [prod, beta, alpha]: api/articles/narrator-and-intents.md
-- When a party member or companion is missing from the scene [prod, beta]: api/articles/party-member-missing.md
-- What players control [prod, beta, alpha]: api/articles/player-settings.md
-- Before you publish: a checklist [prod, beta, alpha]: api/articles/publish-checklist.md
-- Quests and story arcs [prod, beta, alpha]: api/articles/quests-and-arcs.md
-- Region maps and world maps [prod, beta, alpha]: api/articles/region-maps.md
-- Saving and publishing safely through the API [prod, beta, alpha]: api/articles/safe-saves.md
 - Building and saving a world through the Creator API [prod, beta, alpha]: api/articles/save-a-world.md
-- Trigger recipes [prod, beta]: api/articles/trigger-recipes.md
+- Saving and publishing safely through the API [prod, beta, alpha]: api/articles/safe-saves.md
+- Working with the v38 entity format [prod, beta, alpha]: api/articles/v38-entities.md
+- Before you publish: a checklist [prod, beta, alpha]: api/articles/publish-checklist.md
 - Troubleshooting: symptom, cause, fix [prod, beta, alpha]: api/articles/troubleshooting.md
-- Working with the v38 entity format [prod, beta]: api/articles/v38-entities.md
+- Character creation [prod, beta, alpha]: api/articles/character-creation.md
+- Drafts, publishing and updating a live world [prod, beta, alpha]: api/articles/revisions-and-trash.md
+- Factions, NPC types, lore and relationships [prod, beta, alpha]: api/articles/factions-and-lore.md
+- Game modes and difficulty [prod, beta, alpha]: api/articles/game-modes.md
+- Items: definitions, settings, shops and rewards [prod, beta, alpha]: api/articles/items.md
+- Mods and remixes [prod, beta, alpha]: api/articles/mods-and-remixes.md
+- Narrative events [prod, beta, alpha]: api/articles/narrative-events.md
+- Narrator instructions and NPC intents [prod, beta, alpha]: api/articles/narrator-and-intents.md
+- Places: hidden, discovered and moving [prod, beta, alpha]: api/articles/places.md
+- Quests and story arcs [prod, beta, alpha]: api/articles/quests-and-arcs.md
 - Reading your world's analytics [prod, beta, alpha]: api/articles/world-analytics.md
+- Region maps and world maps [prod, beta, alpha]: api/articles/region-maps.md
+- Studio AI Playtests [prod, beta, alpha]: api/articles/ai-playtests.md
+- Trailers and gameplay videos [prod, beta, alpha]: api/articles/trailers-and-videos.md
+- Trigger recipes [prod, beta, alpha]: api/articles/trigger-recipes.md
+- What players control [prod, beta, alpha]: api/articles/player-settings.md
+- When a party member or companion is missing from the scene [prod, beta]: api/articles/party-member-missing.md
+- Endings, death and permadeath [prod, beta, alpha]: api/articles/endings-and-death.md
+- Getting reliable behavior from the narrator [prod, beta]: api/articles/narrator-reliability.md
+- How damage and healing are calculated [prod, beta, alpha]: api/articles/combat-damage.md
+- Images, uploads and approval [prod, beta, alpha]: api/articles/images-uploads.md
+- NPC records: what can change in play [prod, beta, alpha]: api/articles/npc-records.md
+- Portrait swaps: changing an NPC's picture during play [prod, beta, alpha]: api/articles/portrait-swaps.md
+- Script kills and the object budget [prod, beta]: api/articles/script-kills.md
+- Skill checks, success tiers and skills [prod, beta, alpha]: api/articles/skill-checks.md
+- The scene strip and NPC placement (v38) [prod, beta]: api/articles/scene-strip.md
+- Time and the clock [prod, beta, alpha]: api/articles/time-and-clock.md
+- Trigger phases and same-turn order [prod, beta, alpha]: api/articles/trigger-phases.md
+- Trigger scripts: how they run and how they fail [prod, beta, alpha]: api/articles/trigger-scripts.md
+- AI task instructions and generation settings [prod, beta, alpha]: api/articles/ai-instructions.md
+- API errors, retries and access [prod, beta, alpha]: api/articles/api-errors.md
 - Glossary of Voyage terms [prod, beta, alpha]: api/articles/glossary.md
-- Item tiers are required [prod, beta]: api/articles/item-tiers.md
+- Item tiers are required [prod, beta, alpha]: api/articles/item-tiers.md
+- Levels, XP, abilities and resources [prod, beta, alpha]: api/articles/progression.md
 - Limits [prod, beta, alpha]: api/articles/limits.md
 - Music and audio [prod, beta, alpha]: api/articles/music-and-audio.md
 - Scene objects and the story header [alpha]: api/articles/scene-objects.md

@@ -1,6 +1,40 @@
 {
-  "note": "Validator codes seen in this wiki’s probes, with verbatim messages. Meanings restate the messages; fixes are advice.",
+  "note": "Validator codes seen in this wiki’s probes and article tests, with verbatim messages. Meanings restate the messages; fixes are advice.",
   "codes": [
+    {
+      "code": "ability-tier-settings",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The ability tiers are missing, more than 10, or the default names a tier that does not exist.",
+      "fix": "Define 1 to 10 ability tiers and pick one of them as the default.",
+      "article": "articles/progression.html",
+      "messages": [
+        {
+          "message": "Choose an existing ability tier as the default.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Define between 1 and 10 ability tiers.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for progression records, 2026-12-08"
+      ]
+    },
     {
       "code": "game-state.entity.invariant",
       "severity": "error",
@@ -9,6 +43,7 @@
       ],
       "meaning": "A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform).",
       "fix": "Add the component named in the message, or point the link at a record that has it.",
+      "article": null,
       "messages": [
         {
           "message": "Area requires Description.",
@@ -137,6 +172,7 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/examples/links.json",
         "sources/alpha/probes/"
@@ -152,6 +188,7 @@
       ],
       "meaning": "An Area is not listed in any Location.",
       "fix": "Add the Area’s id to a Location’s areas map, or remove the Area.",
+      "article": null,
       "messages": [
         {
           "message": "Area \"PrObE001\" has no Location. Assign it to a Location before saving or publishing.",
@@ -162,6 +199,7 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/probes/",
         "sources/beta/probes/",
@@ -177,6 +215,7 @@
       ],
       "meaning": "A map key names a record that does not exist (seen on a Location’s areas).",
       "fix": "Add the missing record or remove the key.",
+      "article": null,
       "messages": [
         {
           "message": "Entity reference \"zzZZ9999\" has no record in GameState.entities.",
@@ -186,6 +225,7 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/beta/examples/links.json",
         "sources/prod/examples/links.json"
@@ -200,6 +240,7 @@
       ],
       "meaning": "A map position is not a number.",
       "fix": "Set x and y to finite numbers.",
+      "article": null,
       "messages": [
         {
           "message": "x must be a finite number.",
@@ -216,9 +257,44 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/beta/probes/",
         "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.invalid-quest-starting-status",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A Quest starts with a status a world may not begin with. A quest can start only as hidden, planned, available or accepted.",
+      "fix": "Start the quest as one of those four and move it on with quest effects in play.",
+      "article": "articles/quests-and-arcs.html",
+      "messages": [
+        {
+          "message": "Quest \"ques0001\" cannot start as \"completed\". Use one of: hidden, planned, available, accepted.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Quest \"ques0001\" cannot start as \"failed\". Use one of: hidden, planned, available, accepted.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Quests and arcs article, 2026-12-08"
       ]
     },
     {
@@ -229,6 +305,7 @@
       ],
       "meaning": "A v39 Location’s entry area is not one of its own Area children.",
       "fix": "Point entryAreaId at an Area whose parent is this Location.",
+      "article": null,
       "messages": [
         {
           "message": "Entry area \"zzZZ9999\" must be a direct Area child of \"loc00001\".",
@@ -237,8 +314,35 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/examples/links.json"
+      ]
+    },
+    {
+      "code": "game-state.invariant.npc-relationship-range",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An NPC’s starting relationship is outside -100 to 100.",
+      "fix": "Set initialRelationship to a number from -100 to 100, or leave it out.",
+      "article": "articles/npc-records.html",
+      "messages": [
+        {
+          "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for NPC records, 2026-12-08"
       ]
     },
     {
@@ -249,6 +353,7 @@
       ],
       "meaning": "A v39 place needs a Place component, exactly one place role, and a Transform.",
       "fix": "Give the record Place, one role and Transform.",
+      "article": null,
       "messages": [
         {
           "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
@@ -257,8 +362,277 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.premade-attribute-cap",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A premade character’s attribute is above the world’s maximum starting attribute (maxStartingAttribute). An error at draft and publish on all three branches.",
+      "fix": "Lower the premade’s value or raise the cap.",
+      "article": "articles/character-creation.html",
+      "messages": [
+        {
+          "message": "Premade \"Tobin Reed\" has strength 20, above the starting attribute limit (16). Lower this attribute or raise Max Starting Attribute in the world's attribute settings.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe at draft on prod, beta and alpha, 2026-12-08 (identical text)"
+      ]
+    },
+    {
+      "code": "game-state.invariant.progression-level-up-trait-missing",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The level-up trait pool names a trait that does not exist.",
+      "fix": "Use the id of an existing Trait, or remove the entry from the pool.",
+      "article": "articles/progression.html",
+      "messages": [
+        {
+          "message": "Level-up trait pool references missing trait \"nope0001\".",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for progression records, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.relationship-stage-duplicate-name",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "Two relationship stages have the same name.",
+      "fix": "Give each stage its own name.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stage name \"Friend\" is duplicated.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.relationship-stage-gap",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The relationship stages leave some scores uncovered. The message names the missing range when it can.",
+      "fix": "Widen or add stages until every score from -100 to 100 belongs to one stage.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stages must cover every score from -100 to 100.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Relationship stages must cover every score from -100 to 100. Missing 1 to 9.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.relationship-stage-overlap",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "Two relationship stages share a score.",
+      "fix": "Adjust minScore and maxScore so each score belongs to exactly one stage.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stage \"Friend\" overlaps another stage.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.relationship-stage-score-number",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A relationship stage’s minScore or maxScore is not a finite number.",
+      "fix": "Give both a number.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stage \"Enemy\" must use finite numeric minScore and maxScore values.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.relationship-stage-score-range",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A relationship stage reaches below -100 or above 100.",
+      "fix": "Keep the stage’s scores within -100 to 100.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stage \"Enemy\" must stay within -100 to 100.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.trigger-action-success-level-story",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A trigger combines an action-success-level condition with a story or story-text condition.",
+      "fix": "Put the story check on a separate trigger, as the message says.",
+      "article": "articles/skill-checks.html",
+      "messages": [
+        {
+          "message": "Trigger \"trigx001\" cannot combine action-success-level with story or story-text. Put the story check on a separate trigger.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Skill checks article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.trigger-location-image-area",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A location-image effect names an area that is not in that location.",
+      "fix": "Use an area that belongs to that location, or leave area out.",
+      "article": "articles/places.html",
+      "messages": [
+        {
+          "message": "triggerDefinitions.plcs0001 location-image area is unusable: Area \"zzzzzzzz\" not found in location \"loc00001\".",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Places article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.trigger-location-image-url",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A location-image effect’s image is empty or not on Latitude’s image hosting.",
+      "fix": "Upload the image to Voyage and use the link it gives you.",
+      "article": "articles/places.html",
+      "messages": [
+        {
+          "message": "triggerDefinitions.plcs0001 location-image must use an official Latitude image-hosting URL.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Places article, 2026-12-08"
       ]
     },
     {
@@ -271,6 +645,7 @@
       ],
       "meaning": "A trigger has no conditions list or no effects list.",
       "fix": "Give the trigger both lists. Empty lists are allowed.",
+      "article": null,
       "messages": [
         {
           "message": "Trigger \"PrObE001\" is malformed (missing conditions or effects)",
@@ -281,10 +656,37 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/probes/",
         "sources/beta/probes/",
         "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.trigger-npc-selector",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An effect targets satisfyingNPCs, but no condition on the trigger selects NPCs.",
+      "fix": "Add an anySceneNPC or anyPartyNPC condition, or name one NPC instead.",
+      "article": "articles/trigger-recipes.html",
+      "messages": [
+        {
+          "message": "triggerDefinitions.trigx013 effect \"npc-health\" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the trigger recipes article, 2026-12-08"
       ]
     },
     {
@@ -297,6 +699,7 @@
       ],
       "meaning": "A record in the entities table is not a world record and nothing lists it as its own.",
       "fix": "Give the record its world component, or list it from the record that owns it (for example an Area in its Location’s areas).",
+      "article": null,
       "messages": [
         {
           "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
@@ -307,10 +710,413 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/probes/",
         "sources/beta/probes/",
         "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.limit.ai-instruction",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "One AI instruction section is too long: 5,000 characters at publish and 7,500 at draft (8,000 and 12,000 in generateNPCIntents). The message names the section and the task.",
+      "fix": "Shorten that section or move text to another section of the task.",
+      "article": "articles/ai-instructions.html",
+      "messages": [
+        {
+          "message": "AI instruction \"custom\" for generateEncounters exceeds the 5,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "AI instruction \"custom\" for generateStory exceeds the 7,500 character limit by 52,502 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the AI instructions article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.ai-task-instructions",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "All sections of one AI task together are over the task’s limit. The message names the task.",
+      "fix": "Shorten the task’s sections.",
+      "article": "articles/ai-instructions.html",
+      "messages": [
+        {
+          "message": "AI task \"generateStory\" instructions exceeds the 30,000 character limit by 42,119 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "AI task \"generateStory\" instructions exceeds the 45,000 character limit by 27,119 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the AI instructions article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.game-mode-name",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A game mode’s name is too long. The message shows the start of the name, the limit and the overrun.",
+      "fix": "Shorten the name.",
+      "article": "articles/game-modes.html",
+      "messages": [
+        {
+          "message": "Game mode \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\" name exceeds the 120 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Game mode \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…\" name exceeds the 180 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Game modes article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.game-modes",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "All game modes together are over the size limit. The message gives the limit and the overrun; the publish limit is lower than the draft one.",
+      "fix": "Shorten the modes’ text or remove a mode.",
+      "article": "articles/game-modes.html",
+      "messages": [
+        {
+          "message": "Game modes config exceeds the 100,000 character limit by 1,122 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Game modes config exceeds the 150,000 character limit by 61,574 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Game modes article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.item-description",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An item’s description is over 4,000 characters. Checked at publish only.",
+      "fix": "Shorten the description.",
+      "article": "articles/items.html",
+      "messages": [
+        {
+          "message": "Item \"Gutting Knife\" description exceeds the 4,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for item records, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.item-media-content",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An item’s mediaContent is over 4,000 characters. Checked at publish only.",
+      "fix": "Shorten the text.",
+      "article": "articles/items.html",
+      "messages": [
+        {
+          "message": "Item \"Gutting Knife\" media content exceeds the 4,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for item records, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.item-name",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An item’s name is too long: 180 characters at draft, 120 at publish.",
+      "fix": "Shorten the name.",
+      "article": "articles/items.html",
+      "messages": [
+        {
+          "message": "Item \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" name exceeds the 120 character limit by 81 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Item \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" name exceeds the 180 character limit by 21 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for item records, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.narrator-style",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "narratorStyle is over 2,000 characters at publish or 3,000 at draft.",
+      "fix": "Shorten the narrator style.",
+      "article": "articles/ai-instructions.html",
+      "messages": [
+        {
+          "message": "Narrator Style exceeds the 2,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Narrator Style exceeds the 3,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the AI instructions article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.story-quest-generation-guidance",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "questGenerationGuidance is over 5,000 characters at publish or 7,500 at draft.",
+      "fix": "Shorten the guidance.",
+      "article": "articles/ai-instructions.html",
+      "messages": [
+        {
+          "message": "Story questGenerationGuidance exceeds the 5,000 character limit by 1,000 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Story questGenerationGuidance exceeds the 7,500 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the AI instructions article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.story-world-background",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "worldBackground is over 5,000 characters at publish or 7,500 at draft.",
+      "fix": "Shorten the world background.",
+      "article": "articles/ai-instructions.html",
+      "messages": [
+        {
+          "message": "Story worldBackground exceeds the 5,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Story worldBackground exceeds the 7,500 character limit by 52,500 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the AI instructions article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.trigger-condition-count",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A trigger has more than 5 conditions. Checked at publish only, so the draft still saves.",
+      "fix": "Split the trigger, or move the extra checks into a script.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Trigger \"exmp0001\" condition count exceeds the limit of 5 by 1",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe at publish on prod, beta and alpha, 2026-12-08 (identical text)"
+      ]
+    },
+    {
+      "code": "game-state.limit.trigger-size",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "One trigger record is over 10,000 characters. Checked at publish only, so the draft still saves.",
+      "fix": "Split the trigger or shorten its scripts and text.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Trigger \"exmp0001\" exceeds the 10,000 character limit by 550 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe at publish on prod, beta and alpha, 2026-12-08 (identical text)"
+      ]
+    },
+    {
+      "code": "game-state.limit.validation-failed",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The validator’s limit check crashed on a value of the wrong type, for example a replacements string in nameFilterSettings where a list belongs.",
+      "fix": "Give the field the type its settings page lists.",
+      "article": "articles/ai-instructions.html",
+      "messages": [
+        {
+          "message": "GameState validation threw during limit validation: (nameFilterConfig.replacements ?? []).forEach is not a function",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the AI instructions article, 2026-12-08"
       ]
     },
     {
@@ -323,6 +1129,7 @@
       ],
       "meaning": "A field is missing or has the wrong type. “undefined” means the field is not set at all.",
       "fix": "Set the field at the path named in the message to the type after “Expecting”. The record page for that component lists its required fields.",
+      "article": null,
       "messages": [
         {
           "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.QuestTrigger.0.0.0.conditions but instead got: undefined",
@@ -1014,10 +1821,422 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/probes/",
         "sources/beta/probes/",
         "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "gameplay-music.character-creation-track-missing",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "gameplayMusicSettings.characterCreationTrackId names a family that is not in the music catalog. The blank world uses CharacterCreationFantasy, which fails once a replaced catalog leaves it out.",
+      "fix": "Point it at a family in gameplayMusicSettings.tracks, or keep that family in the catalog.",
+      "article": "articles/music-and-audio.html",
+      "messages": [
+        {
+          "message": "Character creation track \"CharacterCreationFantasy\" is not present in the music catalog.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Character creation track \"NoSuchFamily\" is not present in the music catalog.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Music and audio article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "gameplay-music.empty-catalog",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "gameplayMusicSettings.tracks has no music families at all.",
+      "fix": "Keep at least one family; the blank world’s stock catalog is a safe start.",
+      "article": "articles/music-and-audio.html",
+      "messages": [
+        {
+          "message": "Gameplay music tracks must contain at least one family.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Music and audio article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "gameplay-music.empty-variants",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A music family in gameplayMusicSettings.tracks has an empty variants list.",
+      "fix": "Give each family at least one variant with an HTTPS link, or remove the family.",
+      "article": "articles/music-and-audio.html",
+      "messages": [
+        {
+          "message": "Gameplay music family \"HarborTheme\" must contain at least one playback variant.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Music and audio article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "gameplay-music.non-https-url",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A music variant’s link is not an HTTPS address (an http:// link or a bare file name).",
+      "fix": "Use a full https:// link to the audio file.",
+      "article": "articles/music-and-audio.html",
+      "messages": [
+        {
+          "message": "Gameplay music family \"HarborTheme\" variant 1 url must be an HTTPS URL.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Music and audio article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "gameplay-music.trigger-track-missing",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A music-track-set effect names a music family that is not in the world’s music catalog (gameplayMusicSettings.tracks). Family ids are case-sensitive: calm fails where Calm exists, and replacing the catalog removes the stock families.",
+      "fix": "Use a family id exactly as it appears in gameplayMusicSettings.tracks, or add that family.",
+      "article": "articles/music-and-audio.html",
+      "messages": [
+        {
+          "message": "Trigger container \"trig0001\" references music family \"Calm\", which is not present in settings/audio.json.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Trigger container \"trig0001\" references music family \"calm\", which is not present in settings/audio.json.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Trigger container \"trig0001\" references music family \"trck0001\", which is not present in settings/audio.json.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Music and audio article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "gameplay-music.variant-without-url",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A music variant has no audio link.",
+      "fix": "Give the variant at least one HTTPS link: url, narrationUrl or gameplayUrl.",
+      "article": "articles/music-and-audio.html",
+      "messages": [
+        {
+          "message": "Gameplay music family \"HarborTheme\" variant 1 must contain at least one HTTPS URL.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Music and audio article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "item-tier",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "Item tier problems. As an error: itemSettings.tiers is missing or not an object. As a warning: an item names a tier the world does not configure, so it is treated as unclassified.",
+      "fix": "Add 1 to 10 tiers in itemSettings.tiers, and give items a tier that exists.",
+      "article": "articles/item-tiers.html",
+      "messages": [
+        {
+          "message": "Item tiers must be an object.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "This tier is not configured. The item is treated as unclassified until the tier is restored.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for item records, 2026-12-08"
+      ]
+    },
+    {
+      "code": "success-level-settings",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "successLevelSettings breaks one of its rules: the number of tiers, the first successful tier, the score bands, the tier names or the tier images. The message names the rule.",
+      "fix": "Fix the tier the message points at; the bands must run from the lowest tier to the highest with no gaps or overlaps.",
+      "article": "articles/skill-checks.html",
+      "messages": [
+        {
+          "message": "Choose an existing tier as the first successful tier.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Define a first successful tier and tiers with names, integer score bounds, images, and prompts.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Maximum score must be at least the minimum score.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Only the highest tier must have no maximum score.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Only the lowest tier must have no minimum score.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Start this band one point above the previous maximum, with no gaps or overlaps.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Tier IDs must be nonempty and unique.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Use a unique, nonblank tier name (ignoring case and surrounding spaces).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Use a whole-number score or an unbounded endpoint.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Use an official Latitude image-hosting HTTPS URL.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Use between 2 and 20 tiers.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Skill checks article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.invalid-choice",
+      "severity": "warning",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A value is not one of the ids this world allows, such as an item category or slot, a bonus variable or a skill’s attribute. The message lists the allowed ids. Matching is exact, so weapon is not Weapon.",
+      "fix": "Use one of the allowed ids from the message, written exactly as listed.",
+      "article": "articles/items.html",
+      "messages": [
+        {
+          "message": "Invalid attribute \"Dexterity\" at entities > skil0001 > attribute. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid attribute \"luck\" at entities > skil0001 > attribute. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid category \"Relic\" at entities > item0001 > category. Allowed IDs: Armor, Consumable, Currency, Tool, Weapon.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid category \"weapon\" at entities > item0001 > category. Allowed IDs: Armor, Consumable, Currency, Tool, Weapon.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid slot \"tail\" at entities > item0001 > slot. Allowed IDs: body, feet, hands, head, legs.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid variable \"zzbogus\" at entities > item0001 > bonuses > 0 > variable. Allowed IDs: armor, damage.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid variable \"zzbogus\" at entities > item0001 > bonuses > 0 > variable. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Slot \"hands\" is for category \"Armor\", but item category is \"Weapon\".",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Slot \"head\" is for category \"Armor\", but item category is \"Weapon\".",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for item records, 2026-12-08",
+        "Validator probe for the Skill checks article, 2026-12-08"
       ]
     },
     {
@@ -1029,6 +2248,7 @@
       ],
       "meaning": "An Area’s paths name an area that does not exist. The message lists the allowed ids.",
       "fix": "Use an allowed area id or remove the path.",
+      "article": null,
       "messages": [
         {
           "message": "Invalid paths \"zzZZ9999\" at entities > area0001 > paths. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
@@ -1038,6 +2258,7 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/beta/examples/links.json",
         "sources/prod/examples/links.json"
@@ -1053,6 +2274,7 @@
       ],
       "meaning": "A link points at an id that is not in the entities table. The message lists the ids it accepts. The world still saves, but the link points nowhere.",
       "fix": "Use one of the allowed ids from the message, or clear the field.",
+      "article": null,
       "messages": [
         {
           "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001).",
@@ -1186,11 +2408,267 @@
           ]
         }
       ],
+      "message_recorded": true,
       "sources": [
         "sources/alpha/examples/links.json",
         "sources/alpha/probes/",
         "sources/beta/examples/links.json",
         "sources/prod/examples/links.json"
+      ]
+    },
+    {
+      "code": "game-state.schema.unknown-field",
+      "severity": "warning",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A field the current schema does not define. This is a warning: the world still saves, but the field may do nothing (a misspelling, a field from an older layout, or one placed on the wrong record).",
+      "fix": "Check the spelling and the place against the record page for that component, then rename, move or remove the field.",
+      "article": null,
+      "messages": [
+        {
+          "message": "Unknown field 'arc' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'attribute' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'damageModifier' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'damageReductionModifier' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'equippable' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'foo' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'initialStatus' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'itemValueVariation' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'lyrics' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'npc' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'price' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'quantity' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'questIds' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'quests' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'rarity' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'refinable' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'refinement' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'rewards' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'skills' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'target' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'tier' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'trackId' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'value' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'volume' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Unknown field 'zzBogus' is not defined by the current GameState schema and may have no effect.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for item records, 2026-12-08",
+        "Validator probe for the Music and audio article, 2026-12-08",
+        "Validator probe for the Quests and arcs article, 2026-12-08",
+        "Validator probe for the Skill checks article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "inactive-success-level-condition",
+      "severity": "warning",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An action-success-level condition names a tier that does not exist, so the condition never matches. It matches tiers by name, not by id.",
+      "fix": "Use the name of one of your success tiers.",
+      "article": "articles/skill-checks.html",
+      "messages": [
+        {
+          "message": "No matching tier; this condition is inactive until a tier with this name exists.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Skill checks article, 2026-12-08"
       ]
     }
   ]

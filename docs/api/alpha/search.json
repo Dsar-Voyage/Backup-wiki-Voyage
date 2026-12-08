@@ -805,6 +805,126 @@
     "kind": "Changelog"
   },
   {
+    "title": "Building and saving a world through the Creator API",
+    "url": "../../articles/save-a-world.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Saving and publishing safely through the API",
+    "url": "../../articles/safe-saves.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Working with the v38 entity format",
+    "url": "../../articles/v38-entities.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Before you publish: a checklist",
+    "url": "../../articles/publish-checklist.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Troubleshooting: symptom, cause, fix",
+    "url": "../../articles/troubleshooting.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Character creation",
+    "url": "../../articles/character-creation.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Drafts, publishing and updating a live world",
+    "url": "../../articles/revisions-and-trash.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Factions, NPC types, lore and relationships",
+    "url": "../../articles/factions-and-lore.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Game modes and difficulty",
+    "url": "../../articles/game-modes.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Items: definitions, settings, shops and rewards",
+    "url": "../../articles/items.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Mods and remixes",
+    "url": "../../articles/mods-and-remixes.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Narrative events",
+    "url": "../../articles/narrative-events.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Narrator instructions and NPC intents",
+    "url": "../../articles/narrator-and-intents.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Places: hidden, discovered and moving",
+    "url": "../../articles/places.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Quests and story arcs",
+    "url": "../../articles/quests-and-arcs.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Reading your world's analytics",
+    "url": "../../articles/world-analytics.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Region maps and world maps",
+    "url": "../../articles/region-maps.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Studio AI Playtests",
+    "url": "../../articles/ai-playtests.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Trailers and gameplay videos",
+    "url": "../../articles/trailers-and-videos.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Trigger recipes",
+    "url": "../../articles/trigger-recipes.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "What players control",
+    "url": "../../articles/player-settings.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "When a party member or companion is missing from the scene",
+    "url": "../../articles/party-member-missing.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Endings, death and permadeath",
+    "url": "../../articles/endings-and-death.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "Getting reliable behavior from the narrator",
+    "url": "../../articles/narrator-reliability.html",
+    "kind": "Engine"
+  },
+  {
     "title": "How damage and healing are calculated",
     "url": "../../articles/combat-damage.html",
     "kind": "Engine"
@@ -812,11 +932,6 @@
   {
     "title": "Images, uploads and approval",
     "url": "../../articles/images-uploads.html",
-    "kind": "Engine"
-  },
-  {
-    "title": "Getting reliable behavior from the narrator",
-    "url": "../../articles/narrator-reliability.html",
     "kind": "Engine"
   },
   {
@@ -830,13 +945,18 @@
     "kind": "Engine"
   },
   {
-    "title": "The scene strip and NPC placement (v38)",
-    "url": "../../articles/scene-strip.html",
+    "title": "Script kills and the object budget",
+    "url": "../../articles/script-kills.html",
     "kind": "Engine"
   },
   {
-    "title": "Script kills and the object budget",
-    "url": "../../articles/script-kills.html",
+    "title": "Skill checks, success tiers and skills",
+    "url": "../../articles/skill-checks.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "The scene strip and NPC placement (v38)",
+    "url": "../../articles/scene-strip.html",
     "kind": "Engine"
   },
   {
@@ -855,74 +975,14 @@
     "kind": "Engine"
   },
   {
-    "title": "Studio AI Playtests",
-    "url": "../../articles/ai-playtests.html",
-    "kind": "Guides"
+    "title": "AI task instructions and generation settings",
+    "url": "../../articles/ai-instructions.html",
+    "kind": "Reference"
   },
   {
-    "title": "Character creation",
-    "url": "../../articles/character-creation.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Narrator instructions and NPC intents",
-    "url": "../../articles/narrator-and-intents.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "When a party member or companion is missing from the scene",
-    "url": "../../articles/party-member-missing.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "What players control",
-    "url": "../../articles/player-settings.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Before you publish: a checklist",
-    "url": "../../articles/publish-checklist.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Quests and story arcs",
-    "url": "../../articles/quests-and-arcs.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Region maps and world maps",
-    "url": "../../articles/region-maps.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Saving and publishing safely through the API",
-    "url": "../../articles/safe-saves.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Building and saving a world through the Creator API",
-    "url": "../../articles/save-a-world.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Trigger recipes",
-    "url": "../../articles/trigger-recipes.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Troubleshooting: symptom, cause, fix",
-    "url": "../../articles/troubleshooting.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Working with the v38 entity format",
-    "url": "../../articles/v38-entities.html",
-    "kind": "Guides"
-  },
-  {
-    "title": "Reading your world's analytics",
-    "url": "../../articles/world-analytics.html",
-    "kind": "Guides"
+    "title": "API errors, retries and access",
+    "url": "../../articles/api-errors.html",
+    "kind": "Reference"
   },
   {
     "title": "Glossary of Voyage terms",
@@ -932,6 +992,11 @@
   {
     "title": "Item tiers are required",
     "url": "../../articles/item-tiers.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Levels, XP, abilities and resources",
+    "url": "../../articles/progression.html",
     "kind": "Reference"
   },
   {
@@ -1003,6 +1068,11 @@
     "title": "Validator messages",
     "url": "../../messages.html",
     "kind": "Lookup"
+  },
+  {
+    "title": "Community articles",
+    "url": "../../articles/index.html",
+    "kind": "Article list"
   },
   {
     "title": "Search directory",

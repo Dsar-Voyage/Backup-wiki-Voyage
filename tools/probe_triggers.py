@@ -34,6 +34,8 @@ CANDIDATES = {
         "npc-portrait", "npc-placement", "objective-status", "arc-status", "random", "party-size", "player-gender",
         "npc-tier", "npc-known", "in-combat", "player-health", "player-health-percent", "player-ability",
         "season", "weather",
+        # announced in patch notes (Sep-Nov 2026)
+        "npc-in-scene", "npc-region", "npc-realm", "skill-value", "npc-type", "player-abilities", "npc-level", "action-success-level", "npc-relationship-stage",
     }),
     "effects": sorted({
         # named in the validator's (cut short) effect list

@@ -146,6 +146,7 @@ ICON = {
     'branch': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="8.5" r="2.2"/><path d="M6 7.7v8.6M18 10.7c0 4-6 3-11 6"/></svg>',
     'build': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     'theme': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+    'sun': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
     'close': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     'records': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.6"/><path d="M7.5 7.25h4M7.5 16.75h4"/></svg>',
     'settings': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></svg>',
@@ -200,6 +201,33 @@ def inline_text(text):
 
 BRANCH_TAG = {'prod': 'Prod', 'beta': 'Beta', 'alpha': 'Alpha'}
 SITE_URL = 'https://dsar-voyage.github.io/Backup-wiki-Voyage/'
+# IBM Plex from Google Fonts (CSP allows only these two font hosts). Loaded by <link> so it starts with the page.
+FONTS_URL = ('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400'
+             '&family=IBM+Plex+Serif:wght@600;700&display=swap')
+
+
+def page_title(title, branch, path):
+    """<title>: the page, its branch when the title does not already name it, then the site. The home page is the site name."""
+    if path == 'index.html':
+        return SITE_NAME
+    parts = [title]
+    if branch and branch not in title.lower():
+        parts.append(branch)
+    return ' · '.join(parts + [SITE_NAME])
+
+
+# Search-index text per page kind. Long generated pages have their own tools (changelog search, the API page's anchors,
+# the JSON tree), so only their opening text is indexed; articles keep their full text.
+SEARCH_TEXT_CAP = {'Changelog': 1500, 'Starter document': 1500, 'API reference': 1500, 'Branch comparison': 1500,
+                   'Find a reference': 800, 'Guide directory': 2500, 'World setting': 3000, 'World record': 4000}
+
+
+def cap_search_text(text, kind):
+    limit = SEARCH_TEXT_CAP.get(kind, 12000)
+    if len(text) <= limit:
+        return text
+    cut = text.rfind(' ', 0, limit)
+    return text[:cut if cut > 0 else limit]
 
 
 def report_url(title, path):
@@ -238,7 +266,198 @@ MESSAGE_NOTES = {
                                         'Give the record Place, one role and Transform.'),
     'game-state.invariant.location-entry-area': ('A v39 Location’s entry area is not one of its own Area children.',
                                                  'Point entryAreaId at an Area whose parent is this Location.'),
+    'gameplay-music.trigger-track-missing': ('A <code>music-track-set</code> effect names a music family that is not in the world’s music catalog '
+                                             '(<code>gameplayMusicSettings.tracks</code>). Family ids are case-sensitive: <code>calm</code> fails where <code>Calm</code> exists, '
+                                             'and replacing the catalog removes the stock families.',
+                                             'Use a family id exactly as it appears in <code>gameplayMusicSettings.tracks</code>, or add that family.', 'music-and-audio'),
+    'gameplay-music.empty-variants': ('A music family in <code>gameplayMusicSettings.tracks</code> has an empty <code>variants</code> list.',
+                                      'Give each family at least one variant with an HTTPS link, or remove the family.', 'music-and-audio'),
+    'gameplay-music.variant-without-url': ('A music variant has no audio link.',
+                                           'Give the variant at least one HTTPS link: <code>url</code>, <code>narrationUrl</code> or <code>gameplayUrl</code>.', 'music-and-audio'),
+    'gameplay-music.non-https-url': ('A music variant’s link is not an HTTPS address (an <code>http://</code> link or a bare file name).',
+                                     'Use a full <code>https://</code> link to the audio file.', 'music-and-audio'),
+    'gameplay-music.character-creation-track-missing': ('<code>gameplayMusicSettings.characterCreationTrackId</code> names a family that is not in the music catalog. '
+                                                        'The blank world uses <code>CharacterCreationFantasy</code>, which fails once a replaced catalog leaves it out.',
+                                                        'Point it at a family in <code>gameplayMusicSettings.tracks</code>, or keep that family in the catalog.', 'music-and-audio'),
+    'gameplay-music.empty-catalog': ('<code>gameplayMusicSettings.tracks</code> has no music families at all.',
+                                     'Keep at least one family; the blank world’s stock catalog is a safe start.', 'music-and-audio'),
+    'game-state.invariant.invalid-quest-starting-status': ('A Quest starts with a status a world may not begin with. A quest can start only as '
+                                                           '<code>hidden</code>, <code>planned</code>, <code>available</code> or <code>accepted</code>.',
+                                                           'Start the quest as one of those four and move it on with quest effects in play.', 'quests-and-arcs'),
+    'game-state.schema.unknown-field': ('A field the current schema does not define. This is a warning: the world still saves, but the field may do nothing '
+                                        '(a misspelling, a field from an older layout, or one placed on the wrong record).',
+                                        'Check the spelling and the place against the record page for that component, then rename, move or remove the field.', None),
+    'game-state.invariant.invalid-choice': ('A value is not one of the ids this world allows, such as an item category or slot, a bonus variable or a skill’s attribute. '
+                                            'The message lists the allowed ids. Matching is exact, so <code>weapon</code> is not <code>Weapon</code>.',
+                                            'Use one of the allowed ids from the message, written exactly as listed.', 'items'),
+    'game-state.invariant.trigger-npc-selector': ('An effect targets <code>satisfyingNPCs</code>, but no condition on the trigger selects NPCs.',
+                                                  'Add an <code>anySceneNPC</code> or <code>anyPartyNPC</code> condition, or name one NPC instead.', 'trigger-recipes'),
+    'game-state.invariant.trigger-action-success-level-story': ('A trigger combines an <code>action-success-level</code> condition with a <code>story</code> '
+                                                                'or <code>story-text</code> condition.',
+                                                                'Put the story check on a separate trigger, as the message says.', 'skill-checks'),
+    'game-state.invariant.progression-level-up-trait-missing': ('The level-up trait pool names a trait that does not exist.',
+                                                                'Use the id of an existing Trait, or remove the entry from the pool.', 'progression'),
+    'success-level-settings': ('<code>successLevelSettings</code> breaks one of its rules: the number of tiers, the first successful tier, the score bands, '
+                               'the tier names or the tier images. The message names the rule.',
+                               'Fix the tier the message points at; the bands must run from the lowest tier to the highest with no gaps or overlaps.', 'skill-checks'),
+    'ability-tier-settings': ('The ability tiers are missing, more than 10, or the default names a tier that does not exist.',
+                              'Define 1 to 10 ability tiers and pick one of them as the default.', 'progression'),
+    'item-tier': ('Item tier problems. As an error: <code>itemSettings.tiers</code> is missing or not an object. As a warning: an item names a tier the world '
+                  'does not configure, so it is treated as unclassified.',
+                  'Add 1 to 10 tiers in <code>itemSettings.tiers</code>, and give items a tier that exists.', 'item-tiers'),
+    'inactive-success-level-condition': ('An <code>action-success-level</code> condition names a tier that does not exist, so the condition never matches. '
+                                         'It matches tiers by name, not by id.',
+                                         'Use the name of one of your success tiers.', 'skill-checks'),
+    'game-state.invariant.premade-attribute-cap': ('A premade character’s attribute is above the world’s maximum starting attribute (<code>maxStartingAttribute</code>). '
+                              'An error at draft and publish on all three branches.',
+                              'Lower the premade’s value or raise the cap.', 'character-creation'),
+    'game-state.invariant.npc-relationship-range': ('An NPC’s starting relationship is outside -100 to 100.',
+                                                    'Set <code>initialRelationship</code> to a number from -100 to 100, or leave it out.', 'npc-records'),
+    'game-state.invariant.relationship-stage-gap': ('The relationship stages leave some scores uncovered. The message names the missing range when it can.',
+                                                    'Widen or add stages until every score from -100 to 100 belongs to one stage.', 'factions-and-lore'),
+    'game-state.invariant.relationship-stage-overlap': ('Two relationship stages share a score.',
+                                                        'Adjust <code>minScore</code> and <code>maxScore</code> so each score belongs to exactly one stage.', 'factions-and-lore'),
+    'game-state.invariant.relationship-stage-score-range': ('A relationship stage reaches below -100 or above 100.',
+                                                            'Keep the stage’s scores within -100 to 100.', 'factions-and-lore'),
+    'game-state.invariant.relationship-stage-score-number': ('A relationship stage’s <code>minScore</code> or <code>maxScore</code> is not a finite number.',
+                                                             'Give both a number.', 'factions-and-lore'),
+    'game-state.invariant.relationship-stage-duplicate-name': ('Two relationship stages have the same name.',
+                                                               'Give each stage its own name.', 'factions-and-lore'),
+    'game-state.limit.game-modes': ('All game modes together are over the size limit. The message gives the limit and the overrun; the publish limit is lower than the draft one.',
+                                    'Shorten the modes’ text or remove a mode.', 'game-modes'),
+    'game-state.limit.game-mode-name': ('A game mode’s name is too long. The message shows the start of the name, the limit and the overrun.',
+                                        'Shorten the name.', 'game-modes'),
+    'game-state.limit.item-name': ('An item’s name is too long: 180 characters at draft, 120 at publish.',
+                                   'Shorten the name.', 'items'),
+    'game-state.limit.item-description': ('An item’s description is over 4,000 characters. Checked at publish only.',
+                                          'Shorten the description.', 'items'),
+    'game-state.limit.item-media-content': ('An item’s <code>mediaContent</code> is over 4,000 characters. Checked at publish only.',
+                                            'Shorten the text.', 'items'),
+    'game-state.invariant.trigger-location-image-url': ('A <code>location-image</code> effect’s image is empty or not on Latitude’s image hosting.',
+                                                        'Upload the image to Voyage and use the link it gives you.', 'places'),
+    'game-state.invariant.trigger-location-image-area': ('A <code>location-image</code> effect names an area that is not in that location.',
+                                                         'Use an area that belongs to that location, or leave <code>area</code> out.', 'places'),
+    'game-state.limit.trigger-condition-count': ('A trigger has more than 5 conditions. Checked at publish only, so the draft still saves.',
+                                                 'Split the trigger, or move the extra checks into a script.', 'limits'),
+    'game-state.limit.trigger-size': ('One trigger record is over 10,000 characters. Checked at publish only, so the draft still saves.',
+                                      'Split the trigger or shorten its scripts and text.', 'limits'),
+    'game-state.limit.ai-instruction': ('One AI instruction section is too long: 5,000 characters at publish and 7,500 at draft (8,000 and 12,000 in '
+                                        '<code>generateNPCIntents</code>). The message names the section and the task.',
+                                        'Shorten that section or move text to another section of the task.', 'ai-instructions'),
+    'game-state.limit.ai-task-instructions': ('All sections of one AI task together are over the task’s limit. The message names the task.',
+                                              'Shorten the task’s sections.', 'ai-instructions'),
+    'game-state.limit.narrator-style': ('<code>narratorStyle</code> is over 2,000 characters at publish or 3,000 at draft.',
+                                        'Shorten the narrator style.', 'ai-instructions'),
+    'game-state.limit.story-world-background': ('<code>worldBackground</code> is over 5,000 characters at publish or 7,500 at draft.',
+                                                'Shorten the world background.', 'ai-instructions'),
+    'game-state.limit.story-quest-generation-guidance': ('<code>questGenerationGuidance</code> is over 5,000 characters at publish or 7,500 at draft.',
+                                                         'Shorten the guidance.', 'ai-instructions'),
+    'game-state.limit.validation-failed': ('The validator’s limit check crashed on a value of the wrong type, for example a <code>replacements</code> '
+                                           'string in <code>nameFilterSettings</code> where a list belongs.',
+                                           'Give the field the type its settings page lists.', 'ai-instructions'),
 }
+
+# Codes quoted in articles that the checked-in probes do not produce, from validator tests run for those articles.
+# Messages are verbatim; their ids (trig0001, ques0001, item0001, skil0001) are the starter world's. message None = not recorded.
+MESSAGE_EXTRA = [
+    {'code': 'gameplay-music.trigger-track-missing', 'severity': 'error', 'message': 'Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.trigger-track-missing', 'severity': 'error', 'message': 'Trigger container "trig0001" references music family "calm", which is not present in settings/audio.json.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.trigger-track-missing', 'severity': 'error', 'message': 'Trigger container "trig0001" references music family "Calm", which is not present in settings/audio.json.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.empty-variants', 'severity': 'error', 'message': 'Gameplay music family "HarborTheme" must contain at least one playback variant.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.variant-without-url', 'severity': 'error', 'message': 'Gameplay music family "HarborTheme" variant 1 must contain at least one HTTPS URL.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.non-https-url', 'severity': 'error', 'message': 'Gameplay music family "HarborTheme" variant 1 url must be an HTTPS URL.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.character-creation-track-missing', 'severity': 'error', 'message': 'Character creation track "NoSuchFamily" is not present in the music catalog.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.character-creation-track-missing', 'severity': 'error', 'message': 'Character creation track "CharacterCreationFantasy" is not present in the music catalog.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'gameplay-music.empty-catalog', 'severity': 'error', 'message': 'Gameplay music tracks must contain at least one family.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-quest-starting-status', 'severity': 'error', 'message': 'Quest "ques0001" cannot start as "failed". Use one of: hidden, planned, available, accepted.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-quest-starting-status', 'severity': 'error', 'message': 'Quest "ques0001" cannot start as "completed". Use one of: hidden, planned, available, accepted.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'lyrics' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'volume' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'name' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'trackId' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'zzBogus' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'initialStatus' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'rewards' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'arc' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'quests' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'questIds' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Quests and arcs article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'value' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'quantity' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'refinable' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'refinement' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'equippable' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'rarity' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'price' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'itemValueVariation' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'damageModifier' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'tier' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'target' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'npc' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'skills' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'foo' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'attribute' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.schema.unknown-field', 'severity': 'warning', 'message': "Unknown field 'damageReductionModifier' is not defined by the current GameState schema and may have no effect.", 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Slot "hands" is for category "Armor", but item category is "Weapon".', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid category "weapon" at entities > item0001 > category. Allowed IDs: Armor, Consumable, Currency, Tool, Weapon.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid category "Relic" at entities > item0001 > category. Allowed IDs: Armor, Consumable, Currency, Tool, Weapon.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid slot "tail" at entities > item0001 > slot. Allowed IDs: body, feet, hands, head, legs.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Slot "head" is for category "Armor", but item category is "Weapon".', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid variable "zzbogus" at entities > item0001 > bonuses > 0 > variable. Allowed IDs: armor, damage.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid variable "zzbogus" at entities > item0001 > bonuses > 0 > variable. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid attribute "luck" at entities > skil0001 > attribute. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid attribute "Dexterity" at entities > skil0001 > attribute. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.invariant.trigger-npc-selector', 'severity': 'error', 'message': 'triggerDefinitions.trigx013 effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the trigger recipes article, 2026-12-08'},
+    {'code': 'game-state.invariant.trigger-action-success-level-story', 'severity': 'error', 'message': 'Trigger "trigx001" cannot combine action-success-level with story or story-text. Put the story check on a separate trigger.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.invariant.progression-level-up-trait-missing', 'severity': 'error', 'message': 'Level-up trait pool references missing trait "nope0001".', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for progression records, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Use between 2 and 20 tiers.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Choose an existing tier as the first successful tier.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Start this band one point above the previous maximum, with no gaps or overlaps.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Tier IDs must be nonempty and unique.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Define a first successful tier and tiers with names, integer score bounds, images, and prompts.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Maximum score must be at least the minimum score.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Only the lowest tier must have no minimum score.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Only the highest tier must have no maximum score.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Use a whole-number score or an unbounded endpoint.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Use a unique, nonblank tier name (ignoring case and surrounding spaces).', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'success-level-settings', 'severity': 'error', 'message': 'Use an official Latitude image-hosting HTTPS URL.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'ability-tier-settings', 'severity': 'error', 'message': 'Define between 1 and 10 ability tiers.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for progression records, 2026-12-08'},
+    {'code': 'ability-tier-settings', 'severity': 'error', 'message': 'Choose an existing ability tier as the default.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for progression records, 2026-12-08'},
+    {'code': 'item-tier', 'severity': 'warning', 'message': 'This tier is not configured. The item is treated as unclassified until the tier is restored.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Item tiers must be an object.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'inactive-success-level-condition', 'severity': 'warning', 'message': 'No matching tier; this condition is inactive until a tier with this name exists.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.invariant.premade-attribute-cap', 'severity': 'error', 'message': 'Premade "Tobin Reed" has strength 20, above the starting attribute limit (16). Lower this attribute or raise Max Starting Attribute in the world\'s attribute settings.', 'branches': ['prod', 'beta', 'alpha'],
+     'source': 'Validator probe at draft on prod, beta and alpha, 2026-12-08 (identical text)'},
+    {'code': 'game-state.invariant.npc-relationship-range', 'severity': 'error', 'message': 'NPC "npc00001" relationship must stay within -100 to 100.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for NPC records, 2026-12-08'},
+    {'code': 'game-state.invariant.relationship-stage-gap', 'severity': 'error', 'message': 'Relationship stages must cover every score from -100 to 100.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Factions and lore article, 2026-12-08'},
+    {'code': 'game-state.invariant.relationship-stage-gap', 'severity': 'error', 'message': 'Relationship stages must cover every score from -100 to 100. Missing 1 to 9.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Factions and lore article, 2026-12-08'},
+    {'code': 'game-state.invariant.relationship-stage-overlap', 'severity': 'error', 'message': 'Relationship stage "Friend" overlaps another stage.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Factions and lore article, 2026-12-08'},
+    {'code': 'game-state.invariant.relationship-stage-score-range', 'severity': 'error', 'message': 'Relationship stage "Enemy" must stay within -100 to 100.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Factions and lore article, 2026-12-08'},
+    {'code': 'game-state.invariant.relationship-stage-score-number', 'severity': 'error', 'message': 'Relationship stage "Enemy" must use finite numeric minScore and maxScore values.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Factions and lore article, 2026-12-08'},
+    {'code': 'game-state.invariant.relationship-stage-duplicate-name', 'severity': 'error', 'message': 'Relationship stage name "Friend" is duplicated.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Factions and lore article, 2026-12-08'},
+    {'code': 'game-state.limit.game-modes', 'severity': 'error', 'message': 'Game modes config exceeds the 100,000 character limit by 1,122 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Game modes article, 2026-12-08'},
+    {'code': 'game-state.limit.game-modes', 'severity': 'error', 'message': 'Game modes config exceeds the 150,000 character limit by 61,574 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Game modes article, 2026-12-08'},
+    {'code': 'game-state.limit.game-mode-name', 'severity': 'error', 'message': 'Game mode "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…" name exceeds the 120 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Game modes article, 2026-12-08'},
+    {'code': 'game-state.limit.game-mode-name', 'severity': 'error', 'message': 'Game mode "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…" name exceeds the 180 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Game modes article, 2026-12-08'},
+    {'code': 'game-state.limit.item-name', 'severity': 'error', 'message': 'Item "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…" name exceeds the 120 character limit by 81 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.limit.item-name', 'severity': 'error', 'message': 'Item "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…" name exceeds the 180 character limit by 21 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.limit.item-description', 'severity': 'error', 'message': 'Item "Gutting Knife" description exceeds the 4,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.limit.item-media-content', 'severity': 'error', 'message': 'Item "Gutting Knife" media content exceeds the 4,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'game-state.invariant.trigger-location-image-url', 'severity': 'error', 'message': 'triggerDefinitions.plcs0001 location-image must use an official Latitude image-hosting URL.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Places article, 2026-12-08'},
+    {'code': 'game-state.invariant.trigger-location-image-area', 'severity': 'error', 'message': 'triggerDefinitions.plcs0001 location-image area is unusable: Area "zzzzzzzz" not found in location "loc00001".', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Places article, 2026-12-08'},
+    {'code': 'game-state.limit.trigger-condition-count', 'severity': 'error', 'message': 'Trigger "exmp0001" condition count exceeds the limit of 5 by 1', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe at publish on prod, beta and alpha, 2026-12-08 (identical text)'},
+    {'code': 'game-state.limit.trigger-size', 'severity': 'error', 'message': 'Trigger "exmp0001" exceeds the 10,000 character limit by 550 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe at publish on prod, beta and alpha, 2026-12-08 (identical text)'},
+    {'code': 'game-state.limit.ai-instruction', 'severity': 'error', 'message': 'AI instruction "custom" for generateEncounters exceeds the 5,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.ai-instruction', 'severity': 'error', 'message': 'AI instruction "custom" for generateStory exceeds the 7,500 character limit by 52,502 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.ai-task-instructions', 'severity': 'error', 'message': 'AI task "generateStory" instructions exceeds the 30,000 character limit by 42,119 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.ai-task-instructions', 'severity': 'error', 'message': 'AI task "generateStory" instructions exceeds the 45,000 character limit by 27,119 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.narrator-style', 'severity': 'error', 'message': 'Narrator Style exceeds the 2,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.narrator-style', 'severity': 'error', 'message': 'Narrator Style exceeds the 3,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.story-world-background', 'severity': 'error', 'message': 'Story worldBackground exceeds the 5,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.story-world-background', 'severity': 'error', 'message': 'Story worldBackground exceeds the 7,500 character limit by 52,500 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.story-quest-generation-guidance', 'severity': 'error', 'message': 'Story questGenerationGuidance exceeds the 5,000 character limit by 1,000 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.story-quest-generation-guidance', 'severity': 'error', 'message': 'Story questGenerationGuidance exceeds the 7,500 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+    {'code': 'game-state.limit.validation-failed', 'severity': 'error', 'message': 'GameState validation threw during limit validation: (nameFilterConfig.replacements ?? []).forEach is not a function', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
+]
 
 
 def release_title(entry, branch):
@@ -285,12 +504,31 @@ def plural(n, word):
 
 LATEST_IN_FULL = 6  # newest posts shown open on each changelog page; older ones are grouped by month
 
+# Reading order of articles within their section. An article's own `order:` front matter wins; articles with
+# neither follow, by title. The first guides are the ones a creator needs before saving anything.
+ARTICLE_ORDER = {'save-a-world': 1, 'safe-saves': 2, 'v38-entities': 3, 'publish-checklist': 4, 'troubleshooting': 5}
+SECTION_ORDER = {'guides': 0, 'engine': 1, 'reference': 2}
+SECTION_LABEL = {'guides': 'Guides', 'engine': 'Engine notes', 'reference': 'Reference notes'}
+FEATURED_ARTICLES = ('save-a-world', 'safe-saves', 'v38-entities', 'publish-checklist', 'troubleshooting')
+
+
+def article_order(article):
+    value = article.get('order')
+    if value not in (None, '', []):
+        return int(value)
+    return ARTICLE_ORDER.get(article['slug'], 1000)
+
+
+def article_sort_key(article):
+    return (SECTION_ORDER.get(article['section'], 9), article_order(article), article['title'].lower())
+
 class Page:
     def __init__(self, site, path, title, branch=None, kind='Reference', lead='', machine=None):
         self.site, self.path, self.title, self.branch, self.kind = site, path, title, branch, kind
         self.lead, self.machine, self.parts, self.tree_number = lead, machine, [], 0
         self.hub = False  # the home page: no breadcrumb, title block or rail; its hero carries the h1
         self.head_extra = ''
+        self.base_href = ''  # only the 404 page sets one: GitHub Pages serves it at any missing address
 
     def add(self, content):
         self.parts.append(content)
@@ -334,9 +572,10 @@ class Page:
         parsed.feed(body)
         # Search matches individual query terms. Deduplicate repeated contract and
         # tree tokens while retaining whole field paths, headings, and URLs.
-        search_text = ' '.join(dict.fromkeys((' '.join((self.lead, ' '.join(parsed.text)))).split()))
-        self.site.search.append({'title': self.title, 'url': self.path, 'branch': self.branch,
-                                 'kind': self.kind, 'text': search_text})
+        search_text = cap_search_text(' '.join(dict.fromkeys((' '.join((self.lead, ' '.join(parsed.text)))).split())), self.kind)
+        if self.path != '404.html':
+            self.site.search.append({'title': self.title, 'url': self.path, 'branch': self.branch,
+                                     'kind': self.kind, 'text': search_text})
         root_link = posixpath.relpath('.', posixpath.dirname(self.path) or '.') + '/'
         branch = self.branch or 'prod'
         branch_links = []
@@ -394,13 +633,21 @@ class Page:
         else:
             main_inner = ('<nav class="breadcrumb" aria-label="Breadcrumb">' + crumbs + '</nav>' + page_head +
                           '<div class="page-body"><div class="column">' + body + '</div>\n<aside class="rail">' + rail + '</aside></div>')
-        dock_branches = ''.join(l.replace('data-branch-choice', 'role="menuitem" data-branch-choice') for l in branch_links)
-        build_targets = esc(json.dumps({b: relative(b + '/build.html', self.path) for b in BRANCHES}))
+        dock_branches = ''.join(branch_links)
+        title_text = page_title(self.title, self.branch, self.path)
+        canonical = SITE_URL + ('' if self.path == 'index.html' else quote(self.path, safe='/-.~'))
+        social = ('<link rel="canonical" href="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="%s">'
+                  '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
+                  % (esc(canonical), esc(SITE_NAME), esc(title_text if self.path == 'index.html' else title_text.rsplit(' · ', 1)[0]), description, esc(canonical))
+                  ) if self.path != '404.html' else '<meta name="robots" content="noindex">'
+        base = '<base href="' + esc(self.base_href) + '">' if self.base_href else ''
+        csp_base = "'self'" if self.base_href else "'none'"
+        theme_icons = '<span class="theme-icon theme-icon-sun">' + ICON['sun'] + '</span><span class="theme-icon theme-icon-moon">' + ICON['theme'] + '</span>'
         output = """<!doctype html>
-<html lang="en" data-branch="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en" data-branch="%s"><head><meta charset="utf-8">%s<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="%s"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
-<title>%s · %s</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="%s"><script src="%s"></script></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri %s; form-action 'self'">
+<title>%s</title>%s<link rel="icon" href="%s" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="%s"><link rel="stylesheet" href="%s"><script src="%s"></script></head>
 <body data-root="%s" data-branch="%s"%s><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
 %s
@@ -410,11 +657,11 @@ class Page:
 <div class="shell">%s<div class="scrim" hidden></div>
 <main id="main" tabindex="-1">%s
 <footer class="site-footer"><p>Community-run reference by Dsar. Not affiliated with Latitude or Voyage. Facts come from Voyage’s public Creator API contract, the official validator and tested play; each page says which.</p><div class="footer-links"><a href="%s">GitHub repository</a><a href="%s" rel="noopener">Report a mistake on this page</a><span>Last built %s UTC</span></div></footer></main></div>
-<nav class="dock" aria-label="Quick navigation"><div class="dock-bar"><a class="dock-item" href="%s" aria-label="Home">%s</a><button type="button" class="dock-item dock-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Browse pages">%s</button><button type="button" class="dock-item dock-search" aria-label="Search">%s</button><details class="dock-branch"><summary class="dock-item" aria-label="Branch"><span data-current-branch>%s</span></summary><div class="dock-menu" role="menu">%s</div></details></div><a class="dock-build" href="%s" data-branch-links="%s" aria-label="Start building">%s</a></nav>
+<nav class="dock" aria-label="Quick navigation"><div class="dock-bar"><a class="dock-item" href="%s" aria-label="Home">%s</a><button type="button" class="dock-item dock-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Browse pages">%s</button><button type="button" class="dock-item dock-search" aria-label="Search">%s</button><details class="dock-branch"><summary class="dock-item" aria-label="Branch: %s" data-branch-aria><span data-current-branch>%s</span></summary><div class="dock-menu">%s</div></details></div><a class="dock-build" href="%s" data-branch-links="%s" aria-label="Start building">%s</a></nav>
 <div class="toast" role="status" hidden></div></body></html>
-""" % (branch, description, esc(self.title), esc(SITE_NAME), relative('assets/site.css', self.path),
-       relative('assets/site.js', self.path), esc(root_link), self.branch or '', ' class="hub"' if self.hub else '', brand, ICON['search'],
-       relative('search.html', self.path), ICON['search'], ''.join(branch_links), ICON['theme'], sidebar, main_inner, REPO_URL, esc(report), BUILT, esc(home), ICON['home'], ICON['menu'], ICON['search'], branch, dock_branches,
+""" % (branch, base, description, csp_base, esc(title_text), social, relative('assets/favicon.svg', self.path), FONTS_URL,
+       relative('assets/site.css', self.path), relative('assets/site.js', self.path), esc(root_link), self.branch or '', ' class="hub"' if self.hub else '', brand, ICON['search'],
+       relative('search.html', self.path), ICON['search'], ''.join(branch_links), theme_icons, sidebar, main_inner, REPO_URL, esc(report), BUILT, esc(home), ICON['home'], ICON['menu'], ICON['search'], branch, branch, dock_branches,
        esc(relative(branch + '/build.html', self.path)), esc(json.dumps({b: b + '/build.html' for b in BRANCHES})), ICON['build'])
         if self.head_extra:
             output = output.replace('</head>', self.head_extra + '</head>', 1)
@@ -437,11 +684,15 @@ class Site:
             article_slug = slug(path.stem)
             if any(item['slug'] == article_slug for item in self.articles):
                 raise ValueError('Duplicate article slug: ' + article_slug)
+            if article_slug == 'index':
+                raise ValueError('The article slug "index" is reserved for the article list: ' + str(path))
             self.articles.append(dict(meta, slug=article_slug, body=body, source=source,
                                       source_path=path.relative_to(ROOT).as_posix(), file=path.resolve()))
+        self.articles.sort(key=article_sort_key)
         self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html', 'compare.html', 'history.html', 'examples.html', 'conditions.html', 'effects.html', 'images.html', 'builder.html', 'script-check.html'))
         self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
+        self.planned.update(('articles/index.html', '404.html'))
         for branch, data in self.branches.items():
             self.planned.update(branch + '/' + page + '.html' for page in ('index', 'build', 'api', 'skeleton', 'guide', 'changelog'))
             for group in ('records', 'settings'):
@@ -467,11 +718,13 @@ class Site:
         data = self.branches[branch]
         groups = []
 
-        def item(target, label, branch_tail=None):
+        def item(target, label, branch_tail=None, label_template=None):
             extra = 'aria-current="page"' if target == page.path else ''
             if not page.branch and branch_tail:
                 targets = {b: (b + '/' + branch_tail if b + '/' + branch_tail in self.planned else b + '/index.html') for b in BRANCHES}
                 extra += ' data-branch-links="' + esc(json.dumps(targets)) + '"'
+                if label_template:  # site.js rewrites the label for the reader's branch
+                    extra += ' data-branch-label="' + esc(label_template) + '"'
             return target == page.path, page.a(target, label, extra=extra)
 
         def group(key, label, entries, default_open=False):
@@ -489,7 +742,7 @@ class Site:
             item(branch + '/api.html', 'Creator API', 'api.html'),
             item(branch + '/skeleton.html', 'Blank world', 'skeleton.html'),
             item(branch + '/guide.html', 'Official guide index', 'guide.html'),
-            item(branch + '/changelog.html', 'Changelog', 'changelog.html')], default_open=True)
+            item(branch + '/changelog.html', BRANCH_TAG[branch] + ' changelog', 'changelog.html', '{Branch} changelog')], default_open=True)
         group('records', 'World records', [item(branch + '/records/' + name + '.html', name, 'records/' + name + '.html') for name in data['components']])
         group('settings', 'World settings', [item(branch + '/settings/' + name + '.html', name, 'settings/' + name + '.html') for name in data['settings']])
         for key, label in (('guides', 'Guides'), ('engine', 'Engine notes'), ('reference', 'Reference notes')):
@@ -498,10 +751,12 @@ class Site:
                                if a['section'] == key and (not page.branch or page.branch in a['branches'])] + extra)
         group('tools', 'Tools', [item('checker.html', 'World checker'), item('builder.html', 'Trigger builder'), item('script-check.html', 'Script checker'),
                                  item('compare.html', 'Compare world files'), item('examples.html', 'Example worlds'), item('messages.html', 'Validator messages')])
-        group('site', 'All branches', [item('changelog.html', 'Changelog'), item('versions.html', 'Version timeline'),
+        group('site', 'All branches', [item('changelog.html', 'All changelogs'), item('articles/index.html', 'All articles'), item('versions.html', 'Version timeline'),
                                        item('creator-changes.html', 'Creator changes'), item('history.html', 'Field history'), item('changes.html', 'Branch comparison'),
                                        item('agents.html', 'For agents'), item('search.html', 'Search directory')])
-        return ('<aside class="sidebar" id="site-nav"><details open class="nav-root"><summary>Browse the wiki</summary>'
+        return ('<aside class="sidebar" id="site-nav" aria-label="Site navigation"><div class="drawer-head"><span class="drawer-title">Browse the wiki</span>'
+                '<button type="button" class="icon-btn drawer-close" aria-label="Close navigation">' + ICON['close'] + '</button></div>'
+                '<details open class="nav-root"><summary>Browse the wiki</summary>'
                 '<nav aria-label="Wiki navigation">' + ''.join(groups) + '</nav></details></aside>')
 
     def differences(self, branch, group, name=None):
@@ -674,7 +929,7 @@ class Site:
                  ('prod/skeleton.html', 'file', 'Blank world', 'Browse and download the starter document.', True),
                  ('changelog.html', 'clock', 'Changelog', 'Voyage release posts for each branch.', False),
                  ('changes.html', 'branch', 'Compare branches', 'What differs between prod, beta and alpha.', False),
-                 ('#articles', 'article', 'Community articles', 'Tested notes on the engine and on saving.', False),
+                 ('builder.html', 'bolt', 'Trigger builder', 'Pick conditions and effects and copy out a trigger.', False),
                  ('agents.html', 'terminal', 'For agents', 'Small structured files for grounded answers.', False))
         tiles += tuple(t for t in (('compare.html', 'compare', 'Compare world files', 'See what changed between two versions of a world.', False),
                                    ('articles/troubleshooting.html', 'help', 'Troubleshooting', 'Common symptoms, their causes and fixes.', False))
@@ -708,8 +963,13 @@ class Site:
             page.add('<p class="empty-panel">No release posts imported yet. Voyage’s release notes for each branch appear here after the daily refresh.</p>')
         page.add('</section>')
 
-        page.add(shelf_head('articles', 'Community articles'))
-        self.article_list(page, cards=True)
+        page.add(shelf_head('articles', 'Community articles', 'articles/index.html', 'All ' + plural(len(self.articles), 'article')))
+        featured = [a for slug_ in FEATURED_ARTICLES for a in self.articles if a['slug'] == slug_]
+        newest = sorted((a for a in self.articles if a not in featured), key=lambda a: (str(a['verified']), a['title']), reverse=True)
+        shelf = (featured + newest)[:9]
+        page.add('<p class="shelf-note">Start with the saving guides, then the newest tested notes.</p>')
+        self.article_cards(page, shelf)
+        page.add('<p class="shelf-all">' + page.a('articles/index.html', 'Browse all ' + plural(len(self.articles), 'article'), 'button-link') + '</p>')
         page.add('</section>')
 
         page.add(shelf_head('recent-changes', 'What differs in these snapshots', 'changes.html', 'Branch comparison'))
@@ -731,15 +991,35 @@ class Site:
             page.add('<p class="empty">No community articles have been supplied' + (' for this branch' if branch else '') + ' yet. The reference pages are generated from the checked-in official sources.</p>')
             return
         if cards:
-            order = {'guides': 0, 'engine': 1, 'reference': 2}
-            articles = sorted(articles, key=lambda a: order.get(a['section'], 9))
-            page.add('<div class="card-grid">' + ''.join(
-                '<article class="card"><h3>' + page.a('articles/' + a['slug'] + '.html', a['title']) + '</h3><p>' + inline_text(a['summary']) + '</p>' +
-                '<p class="card-meta"><span>' + esc(a['section'].title()) + '</span>' + badge('Verified ' + a['verified'], 'verified') + '</p></article>'
-                for a in articles) + '</div>')
+            self.article_cards(page, articles)
             return
         page.add('<ul class="entry-list">' + ''.join('<li>' + page.a('articles/' + a['slug'] + '.html', a['title']) +
                  ' ' + badge('Verified ' + a['verified'], 'verified') + '<p>' + inline_text(a['summary']) + '</p></li>' for a in articles) + '</ul>')
+
+    @staticmethod
+    def article_cards(page, articles):
+        page.add('<div class="card-grid">' + ''.join(
+            '<article class="card"><h3>' + page.a('articles/' + a['slug'] + '.html', a['title']) + '</h3><p>' + inline_text(a['summary']) + '</p>' +
+            '<p class="card-meta"><span>' + esc(SECTION_LABEL.get(a['section'], a['section'].title())) + '</span>' + badge('Verified ' + a['verified'], 'verified') + '</p></article>'
+            for a in articles) + '</div>')
+
+    def articles_index(self):
+        """Every article, grouped by section in reading order."""
+        page = Page(self, 'articles/index.html', 'Community articles', kind='Article list',
+                    lead='Tested notes on building, saving and the engine, in reading order. Each one lists its evidence and the date it was checked.',
+                    machine='llms.txt')
+        if not self.articles:
+            page.add('<p class="empty">No community articles have been supplied yet.</p>')
+        for key in SECTION_ORDER:
+            group = [a for a in self.articles if a['section'] == key]
+            if not group:
+                continue
+            page.h(SECTION_LABEL[key], key)
+            page.add('<ul class="entry-list">' + ''.join(
+                '<li>' + page.a('articles/' + a['slug'] + '.html', a['title']) + '<p>' + inline_text(a['summary']) + '</p>'
+                '<p class="small">' + badge('Verified ' + a['verified'], 'verified') + ''.join(badge(b, 'branch') for b in a['branches']) + '</p></li>'
+                for a in group) + '</ul>')
+        page.finish()
 
     def overview(self, b):
         data = self.branches[b]
@@ -782,6 +1062,55 @@ class Site:
         self.write('api/' + b + '/openapi.json', data['spec'])
         page.finish()
 
+    # General index articles mention almost everything; list them after the topic articles.
+    GENERAL_ARTICLES = ('glossary', 'troubleshooting', 'publish-checklist', 'save-a-world', 'v38-entities', 'limits')
+
+    # The article that owns a record or setting comes first; slugs that do not exist yet are skipped.
+    PRIMARY_ARTICLES = {
+        'NPC': ['npc-records', 'scene-strip'], 'NPCType': ['npc-records'], 'TriggerDefinition': ['trigger-recipes', 'trigger-scripts', 'trigger-phases'],
+        'Quest': ['quests-and-arcs'], 'QuestTrigger': ['quests-and-arcs'], 'Arc': ['quests-and-arcs'], 'Objective': ['quests-and-arcs'],
+        'NarrativeEvent': ['narrative-events'], 'Trait': ['character-creation'], 'TraitCategory': ['character-creation'],
+        'PremadeCharacter': ['character-creation'], 'StoryStart': ['character-creation'], 'ItemDefinition': ['items', 'item-tiers'],
+        'Skill': ['skill-checks'], 'Ability': ['progression'], 'Resource': ['progression'], 'Region': ['region-maps'],
+        'Realm': ['region-maps'], 'Location': ['region-maps'], 'Area': ['region-maps'], 'WorldVoice': ['voices'], 'WorldLore': ['narrator-reliability'],
+        'GameMode': ['narrator-and-intents'], 'Transform': ['scene-objects'],
+        'itemSettings': ['items', 'item-tiers'], 'successLevelSettings': ['skill-checks'], 'skillSettings': ['skill-checks'],
+        'attributeSettings': ['character-creation', 'skill-checks'], 'progressionSettings': ['progression'], 'combatSettings': ['combat-damage', 'progression'],
+        'death': ['endings-and-death'], 'endGame': ['endings-and-death'], 'gameplayMusicSettings': ['music-and-audio'],
+        'characterCreationMusic': ['music-and-audio', 'character-creation'], 'characterCreationSettings': ['character-creation'],
+        'characterArchetypes': ['character-creation'], 'aiInstructions': ['narrator-and-intents'], 'worldVoices': ['voices'],
+    }
+
+    def related_articles(self, page, b, name, limit=6, plain=False):
+        """Articles on branch b that mention `name`: title matches first, then by mentions; general articles last."""
+        coded = re.compile('`' + re.escape(name) + r'(?=[`.\[ (])')
+        bare = re.compile(r'(?<![\w`.-])' + re.escape(name) + r'(?![\w`-])') if plain else None
+        words = [w.lower() for w in re.findall(r'[A-Z]?[a-z]+|[A-Z]+(?![a-z])', name)]
+        hits = []
+        for a in self.articles:
+            if b not in a['branches']:
+                continue
+            count = len(coded.findall(a['body'])) * 2 + (len(bare.findall(a['body'])) if bare else 0)
+            if not count:
+                continue
+            title = a['title'].lower()
+            title_hit = bool(words) and all(w in title for w in words)
+            general = a['slug'] in self.GENERAL_ARTICLES
+            primary = self.PRIMARY_ARTICLES.get(name, [])
+            rank = primary.index(a['slug']) if a['slug'] in primary else len(primary)
+            hits.append((rank, general, not title_hit, -count, a['title'], a))
+        present = {a['slug'] for a in self.articles if b in a['branches']}
+        for i, slug_ in enumerate(self.PRIMARY_ARTICLES.get(name, [])):  # owners that never mention the name in code still lead
+            if slug_ in present and not any(h[5]['slug'] == slug_ for h in hits):
+                a = next(x for x in self.articles if x['slug'] == slug_)
+                hits.append((i, False, False, 0, a['title'], a))
+        hits.sort(key=lambda h: h[:5])
+        if not hits:
+            return ''
+        items = ''.join('<li>' + page.a('articles/' + h[5]['slug'] + '.html', h[5]['title']) + '</li>' for h in hits[:limit])
+        return ('<aside class="related-articles" aria-label="Articles that explain ' + esc(name) + '"><p><strong>Explained in</strong></p><ul>' +
+                items + '</ul></aside>')
+
     def records(self, b):
         data = self.branches[b]
         for name, meta in data['components'].items():
@@ -799,6 +1128,7 @@ class Site:
             note = self.general_note(b, name, meta)
             if note:
                 page.add('<div class="general-note"><p>' + note + '</p></div>')
+            page.add(self.related_articles(page, b, name, plain=True))
             page.h('Required fields', 'required-fields')
             page.add('<p>Missing-field errors from the official draft validator with one empty <code>' + esc(name) + '</code> component added to the blank world. Messages and codes below are verbatim. Field paths are shortened (the probe entity prefix <code>$.entities.&lt;id&gt;.components.</code> is removed; hover a path for the exact one), and the full probe result below has every value exactly as returned.</p>')
             if not probe_available:
@@ -867,6 +1197,7 @@ class Site:
             machine = 'api/' + b + '/settings/' + key + '.json'
             page = Page(self, b + '/settings/' + key + '.html', key, b, 'World setting',
                         'The official blank-world value at initialGameState.' + key + '.', machine)
+            page.add(self.related_articles(page, b, key))
             page.h('Official default', 'default')
             page.add(page.tree(default, key))
             page.h('Fields seen in real worlds', 'field-survey')
@@ -912,12 +1243,17 @@ class Site:
                     'A section directory for Latitude’s agent guide, with short excerpts of changes between branches.', 'api/diff.json')
         page.add('<p><a class="button-link primary" href="' + url + '">Read the official ' + b + ' guide ↗</a></p><p class="small muted">The link opens the live official document; this directory describes the checked-in snapshot.</p>')
         page.h('Sections in the guide', 'sections')
-        page.add('<ul class="entry-list">')
+        page.add('<p class="small muted">Each section has its own anchor here (<code>guide.html#&lt;section-title&gt;</code>), so articles can point at a section.</p>')
+        page.add('<ul class="entry-list guide-sections">')
+        used = {'sections', 'changes', 'sources', 'main'}
         for section in data['sections']:
             if section['level'] == 1:
                 continue
             title = section['title']
-            page.add('<li><strong>' + esc(title) + '</strong><p>' + esc(guide_description(title)) + '</p></li>')
+            anchor = guide_anchor(title, used)
+            page.add('<li id="' + esc(anchor) + '"><a class="guide-anchor" href="#' + esc(anchor) + '"><strong>' + esc(title) + '</strong></a>' +
+                     (' <span class="small muted">' + esc('Subsection') + '</span>' if section['level'] > 2 else '') +
+                     '<p>' + esc(guide_description(title)) + '</p></li>')
         page.add('</ul>')
         page.h('Section-level changes', 'changes')
         for key, pair in self.diff['pairs'].items():
@@ -971,6 +1307,7 @@ class Site:
                 page.add(details('Parameters, request & responses', detail) + '</section>')
                 self.search.append({'title': name, 'url': page.path + '#' + anchor, 'branch': b, 'kind': 'API operation',
                                     'text': op.get('summary', '') + ' ' + ' '.join(str(x.get('name', '')) for x in op.get('parameters', [])) + ' ' + ' '.join(schema_refs(op))})
+        self.studio_coverage(page, b)
         page.h('Schemas', 'schemas')
         for name, schema in data['spec'].get('components', {}).get('schemas', {}).items():
             anchor = 'schema-' + slug(name)
@@ -985,6 +1322,51 @@ class Site:
                                 'text': schema.get('description', '') + ' ' + ' '.join(row[0] for row in property_rows(schema))})
         page.evidence(['sources/' + b + '/openapi.json'], 'Named references link to schemas below. Inline schemas and all constraints remain available in the full operation contract.')
         page.finish()
+
+    STUDIO_EXCLUDED = {'studio_only': 'Studio only', 'agent_interaction': 'Studio chat with its assistant', 'server_event': 'Server event, not a call'}
+
+    def studio_coverage(self, page, b):
+        """x-creator-studio-action-coverage and x-creator-analytics-coverage: which Creator Studio actions have a Creator API operation."""
+        spec = self.branches[b]['spec']
+        actions = spec.get('x-creator-studio-action-coverage')
+        analytics = spec.get('x-creator-analytics-coverage')
+        if not actions and not analytics:
+            return
+        ops = self.branches[b]['operations']
+
+        def op_cell(value):
+            if value in ops:
+                return '<a href="#endpoint-' + esc(slug(value)) + '"><code>' + esc(value) + '</code></a>'
+            return '<code>' + esc(value) + '</code>'
+        page.h('Studio actions in the API', 'studio-actions')
+        page.add('<p>The contract lists each action Creator Studio’s assistant can take and the Creator API operation that does the same thing, '
+                 'or why there is none. Use it to find the API call behind something you did in Studio.</p>')
+        if isinstance(actions, dict):
+            rows, counts = [], {'api': 0, 'excluded': 0}
+            for group, items in actions.items():
+                for action, target in (items.items() if isinstance(items, dict) else []):
+                    target = target if isinstance(target, dict) else {}
+                    if target.get('api'):
+                        counts['api'] += 1
+                        cell = op_cell(str(target['api']))
+                    else:
+                        counts['excluded'] += 1
+                        reason = str(target.get('excluded', 'not stated'))
+                        cell = '<span class="muted">' + esc(self.STUDIO_EXCLUDED.get(reason, reason)) + '</span> <code>' + esc(reason) + '</code>'
+                    rows.append(['<code>' + esc(action) + '</code>', esc(str(group)), cell])
+            page.add('<p class="small muted">' + esc('%d actions: %d with an API operation, %d without.' % (len(rows), counts['api'], counts['excluded'])) + ' Source: '
+                     '<code>x-creator-studio-action-coverage</code>.</p>')
+            page.add(table(['Studio action', 'Group', 'Creator API operation'], rows, 'Studio actions and their API operations'))
+        if isinstance(analytics, dict):
+            rows = [['<code>' + esc(view) + '</code>', '<code>' + esc(str((t or {}).get('api', ''))) + '</code>', esc(str((t or {}).get('studio', '')))]
+                    for view, t in analytics.items()]
+            page.add('<h3 id="studio-analytics">Analytics views</h3><p>Which Creator API path serves each analytics view in Studio (<code>x-creator-analytics-coverage</code>). '
+                     'See ' + page.a('articles/world-analytics.html', 'World analytics') + '.</p>' if any(a['slug'] == 'world-analytics' for a in self.articles) else
+                     '<h3 id="studio-analytics">Analytics views</h3><p>Which Creator API path serves each analytics view in Studio (<code>x-creator-analytics-coverage</code>).</p>')
+            page.add(table(['Analytics view', 'Creator API path', 'Studio area'], rows, 'Analytics views and their API paths'))
+        others = [x for x in BRANCHES if x != b and self.branches[x]['spec'].get('x-creator-studio-action-coverage') != actions]
+        if others:
+            page.add('<p class="small muted">The action list differs on ' + ', '.join(page.a(x + '/api.html#studio-actions', x) for x in others) + '.</p>')
 
     def build_page(self, b):
         data = self.branches[b]
@@ -1438,7 +1820,8 @@ class Site:
                                 'initialGameState': igs})
                     downloads.append(page.a('api/' + b + '/examples/' + f['slug'] + '-world.json', b + ' world ↓', 'button-link', 'download'))
             page.add('<ul class="example-verdicts">' + ''.join(verdicts) + '</ul>')
-            page.add('<pre class="example-records"><code>' + esc(json.dumps(f['records'], indent=2, ensure_ascii=False)) + '</code></pre>')
+            page.add('<pre class="example-records" tabindex="0" role="group" aria-label="' + esc(f['title']) + ' records (JSON)"><code>' +
+                     esc(json.dumps(f['records'], indent=2, ensure_ascii=False)) + '</code></pre>')
             downloads += [page.a('builder.html#' + p['id'], 'Open ' + ('trigger ' + p['label'].rsplit('(', 1)[-1].split(' of ')[0] + ' ' if '(' in p['label'] else '') + 'in the builder', 'button-link ghost')
                           for p in self.builder_presets() if p['example'] == f['slug']]
             if downloads:
@@ -1562,6 +1945,12 @@ class Site:
                   'Last built ' + BUILT + ' UTC.', '']
         self.write('llms.txt', '\n'.join(lines))
 
+    def article_link(self, page, slug_name, label, anchor=''):
+        """A link to an article when it exists (articles arrive and are renamed independently of the build code)."""
+        if any(a['slug'] == slug_name for a in self.articles):
+            return page.a('articles/' + slug_name + '.html' + ('#' + anchor if anchor else ''), label)
+        return esc(label)
+
     def article_ref(self, slug_name):
         for a in self.articles:
             if a['slug'] == slug_name:
@@ -1573,14 +1962,16 @@ class Site:
                     lead='Choose an older and a newer copy of a world to see which records were added, removed or changed. Both files are read in your browser and never leave this page.')
         prod = self.branches['prod']
         sample = (prod['starter'] or {}).get('entities') or {}
-        drop = lambda side, title, hint: ('<label class="checker-drop compare-drop" for="compare-' + side + '"><span class="checker-drop-icon" aria-hidden="true">' + ICON['file'] +
+        drop = lambda side, title, hint: ('<div class="compare-side"><label class="checker-drop compare-drop" for="compare-' + side + '"><span class="checker-drop-icon" aria-hidden="true">' + ICON['file'] +
                                           '</span><strong>' + title + '</strong><span class="small muted compare-file">' + hint + '</span>'
-                                          '<input id="compare-' + side + '" type="file" accept=".json,application/json"></label>')
+                                          '<input id="compare-' + side + '" type="file" accept=".json,application/json"></label>'
+                                          '<div class="checker-paste"><label for="compare-' + side + '-text">Or paste the ' + title.lower() + '’s JSON</label>'
+                                          '<textarea id="compare-' + side + '-text" rows="4" spellcheck="false" placeholder="{ &quot;initialGameState&quot;: { … } }"></textarea></div></div>')
         page.add('<form class="checker" data-compare><div class="compare-drops">' +
                  drop('old', 'Older file', 'Your backup or the last published copy') + drop('new', 'Newer file', 'The copy you are about to save') +
                  '</div><div class="checker-row"><button type="submit" class="button-link primary">Compare</button>'
                  '<button type="button" class="button-link ghost" data-compare-sample>Try a sample</button></div></form>'
-                 '<div id="compare-results" class="checker-results" tabindex="-1" aria-live="polite" hidden></div>')
+                 '<div id="compare-results" class="checker-results" tabindex="-1" hidden></div>')
         page.h('What it compares', 'what-it-compares')
         page.add('<ul><li>Records are matched by entity id (or by section and key in older files). A record in only the older file is <strong>removed</strong>; one in only the newer file is <strong>added</strong>.</li>'
                  '<li>For a changed record, each changed field is listed with its path. Long text shows the change in length rather than the text itself.</li>'
@@ -1601,7 +1992,10 @@ class Site:
         for b in BRANCHES:
             data = self.branches[b]
             starter = data['starter'] or {}
-            names = sorted({n for e in (starter.get('entities') or {}).values() for n in e.get('components', {})} - set(data['components']))
+            # Components a valid world carries besides the creator-editable records: the starter's and the blank world's
+            # (such as Order and Template), so a blank world downloaded from Studio raises no "not covered" note.
+            names = sorted(({n for e in (starter.get('entities') or {}).values() for n in e.get('components', {})} |
+                            {n for e in (data['state'].get('entities') or {}).values() for n in (e.get('components') or {})}) - set(data['components']))
             links = {}
             for item in read_json(ROOT / 'sources' / b / 'examples' / 'links.json')['links']:
                 sev = {v['severity'] for v in item.get('validator') or []}
@@ -1675,7 +2069,7 @@ class Site:
                  '<div class="checker-row"><label for="checker-branch">Branch you will save to</label><select id="checker-branch">' + options + '</select>'
                  '<button type="submit" class="button-link primary">Check the world</button><button type="button" class="button-link ghost" data-checker-sample>Try a sample with problems</button></div>'
                  '<noscript><p class="empty">The checker needs JavaScript. It runs only in your browser.</p></noscript></form>'
-                 '<div id="checker-results" class="checker-results" tabindex="-1" aria-live="polite" hidden></div>')
+                 '<div id="checker-results" class="checker-results" tabindex="-1" hidden></div>')
         page.h('What it checks', 'checks')
 
         def w(cell):
@@ -1817,28 +2211,38 @@ class Site:
                  '5 conditions; the ' + page.a('checker.html', 'World checker') + ' flags more. Build one with the ' +
                  page.a('builder.html', 'Trigger builder') + '.</p>')
         groups = [
-            ('Story and actions', 'story', ['story', 'action', 'story-text', 'action-text', 'story-start'],
+            ('Story and actions', 'story', ['story', 'action', 'story-text', 'action-text', 'story-start', 'action-success-level'],
              '<code>story</code> and <code>action</code> compare the meaning of the text with your <code>query</code>; the <code>-text</code> types compare the words. '
-             'A trigger with an <code>action</code> or <code>action-text</code> condition runs in the planning phase, so its story effects reach the narrator the same turn: see ' +
-             page.a('articles/trigger-phases.html', 'Trigger phases') + '.'),
+             'Triggers with an <code>action</code>, <code>action-text</code> or <code>action-success-level</code> condition run in the planning phase, so their story effects reach the narrator the same turn: see ' +
+             page.a('articles/trigger-phases.html', 'Trigger phases') + '. ' +
+             ('' if 'action-success-level' in prod else
+              '<code>action-success-level</code> (react to how well an action went) was not among the names this probe tried, so it has no row here; its shape and rules are in ' +
+              self.article_link(page, 'skill-checks', 'Skill checks and success tiers') + '.')),
             ('Storage', 'storage', ['read-boolean', 'read-number', 'read-string', 'read-array'],
              'Read the values that <code>write-*</code> effects and scripts store under a <code>key</code>. A value written by a typed <code>write-boolean</code> '
              'is not seen by other triggers’ conditions in the same turn: see ' + page.a('articles/trigger-phases.html#sharing-values-between-triggers-in-the-same-turn', 'Sharing values') + '.'),
             ('Time', 'time', ['day', 'time-of-day', 'game-tick'],
              '<code>time-of-day</code> values are the ones the time-of-day effect sets: ' + ', '.join(
                  '<code>' + esc(v) + '</code>' for v in next((f['options'] for v in specs['prod']['effects'].get('time-of-day', {}).get('variants', [])
-                                                               for f in v['fields'] if f['name'] == 'value'), [])) + '.'),
+                                                               for f in v['fields'] if f['name'] == 'value'), [])) + '. How the day counter, time of day and game ticks move in play: ' +
+             self.article_link(page, 'time-and-clock', 'Time and the clock') + '.'),
             ('Where the party is', 'place', ['party-location', 'party-area', 'party-region', 'party-realm'],
              'The value is a record id. The player’s own movement is applied before triggers run, so key one-shot moves on <code>party-location</code>: see ' +
              page.a('articles/trigger-phases.html#movement-triggers-and-travel-intent', 'Movement triggers') + '.'),
-            ('NPCs', 'npcs', ['npc-location', 'npc-area', 'npc-in-party', 'npc-in-combat', 'npc-health', 'npc-health-percent', 'npc-relationship'],
-             'In real worlds’ triggers, <code>npc</code> also holds <code>anyPartyNPC</code> or <code>anySceneNPC</code> in place of an id, in '
-             '<code>npc-health</code>, <code>npc-health-percent</code> and <code>npc-in-combat</code> conditions. That is how they are used; what each matches in play is not tested here.'),
-            ('The player', 'player', ['player-level', 'player-item', 'player-resource', 'player-traits'],
-             '<code>player-traits</code> takes a trait id with <code>contains</code> or <code>notContains</code>.'),
+            ('NPCs', 'npcs', ['npc-in-scene', 'npc-location', 'npc-area', 'npc-region', 'npc-realm', 'npc-type', 'npc-in-party', 'npc-in-combat',
+                              'npc-health', 'npc-health-percent', 'npc-relationship'],
+             'Where an NPC is (on the scene strip, or in a place), what kind it is, and how it is doing. In real worlds’ triggers, <code>npc</code> also holds '
+             '<code>anyPartyNPC</code> or <code>anySceneNPC</code> in place of an id, in <code>npc-health</code>, <code>npc-health-percent</code> and '
+             '<code>npc-in-combat</code> conditions. That is how they are used; what each matches in play is not tested here. See ' +
+             self.article_link(page, 'npc-records', 'NPC records') + ' and ' + self.article_link(page, 'scene-strip', 'The scene strip') + '.'),
+            ('The player', 'player', ['player-level', 'skill-value', 'player-item', 'player-resource', 'player-traits'],
+             '<code>player-traits</code> takes a trait id with <code>contains</code> or <code>notContains</code>. <code>skill-value</code> names one of your world’s '
+             'Skill records; see ' + self.article_link(page, 'skill-checks', 'Skill checks and success tiers') + '.'),
             ('Quests and events', 'quests', ['quest-status', 'quests-completed', 'narrative-event-status'],
              ('<code>quest-status</code> values are the Quest statuses: ' + ', '.join('<code>' + esc(v) + '</code>' for v in status['Quest']) + '. ' if status.get('Quest') else '') +
-             ('<code>narrative-event-status</code> values are the event statuses: ' + ', '.join('<code>' + esc(v) + '</code>' for v in status['NarrativeEvent']) + '.' if status.get('NarrativeEvent') else '')),
+             ('<code>narrative-event-status</code> values are the event statuses: ' + ', '.join('<code>' + esc(v) + '</code>' for v in status['NarrativeEvent']) + '. ' if status.get('NarrativeEvent') else '') +
+             'How quests start, advance and end: ' + self.article_link(page, 'quests-and-arcs', 'Quests and arcs') + '; events: ' +
+             self.article_link(page, 'narrative-events', 'Narrative events') + '.'),
             ('Knowledge', 'knowledge', ['known-entity'], 'Whether the player knows a record, such as a location they have not been told about.'),
         ]
         placed = {t for _, _, ts, _ in groups for t in ts}
@@ -1888,7 +2292,9 @@ class Site:
             ('Storage', 'storage', ['write-boolean', 'write-number', 'write-string', 'write-array'],
              'Write a value under a <code>key</code> for <code>read-*</code> conditions and scripts. A typed <code>write-boolean</code> is not seen by other triggers’ conditions in the same turn: see ' +
              page.a('articles/trigger-phases.html#sharing-values-between-triggers-in-the-same-turn', 'Sharing values') + '.'),
-            ('Time', 'time', ['day', 'time-of-day'], ''),
+            ('Time', 'time', ['day', 'time-of-day'],
+             'Set the day counter or the time of day. <code>time-of-day</code> takes the same values the ' + page.a('conditions.html#time', 'time conditions') +
+             ' compare. How time passes on its own, and what these effects change, is in ' + self.article_link(page, 'time-and-clock', 'Time and the clock') + '.'),
             ('Moving the party', 'party', ['party-location', 'party-area', 'party-region', 'party-realm'], 'The value is the id of the place to move the party to.'),
             ('NPCs', 'npcs', ['npc-placement', 'npc-in-party', 'npc-health', 'npc-relationship', 'npc-portrait'],
              '<code>npc-placement</code> puts an NPC on or off the scene strip, or moves it to a place: see ' +
@@ -1900,11 +2306,14 @@ class Site:
             ('Quests and next steps', 'quests', ['quest-init', 'quest-plan', 'quest-accept', 'quest-progress', 'quest-objective-reveal', 'quest-objective-complete',
                                                  'quest-complete', 'quest-next-step-set', 'quest-next-step-clear', 'party-next-step-set', 'party-next-step-clear'],
              '<code>quest-init</code>, <code>quest-plan</code> and <code>quest-accept</code> take the quest id as their <code>value</code>. The next-step effects take a text '
-             'and its source, an objective or a narrative event. Players see a “Next Step” line above the action box: see ' + page.a('articles/player-settings.html', 'What players control') + '.'),
+             'and its source, an objective or a narrative event. Players see a “Next Step” line above the action box: see ' + page.a('articles/player-settings.html', 'What players control') +
+             '. The whole quest life cycle, with a worked example: ' + self.article_link(page, 'quests-and-arcs', 'Quests and arcs') + '.'),
             ('Events and music', 'events', ['narrative-event-start', 'music-track-set', 'music-track-clear'],
+             '<code>narrative-event-start</code> starts one of your narrative events: see ' + self.article_link(page, 'narrative-events', 'Narrative events') + '. '
              '<code>music-track-set</code> needs a music family that exists in your world’s audio settings, such as the stock <code>Calm</code>; '
-             'with any other id the validator rejects the world (<code>gameplay-music.trigger-track-missing</code>). '
-             'See <a href="articles/music-and-audio.html">Music and audio</a>.'),
+             'with any other id the validator rejects the world (<a href="' + esc(relative('messages.html#gameplay-music-trigger-track-missing', page.path)) +
+             '"><code>gameplay-music.trigger-track-missing</code></a>). '
+             'See ' + self.article_link(page, 'music-and-audio', 'Music and audio') + '.'),
             ('Places and knowledge', 'places', ['known-entity', 'location-hidden', 'location-image', 'location-move'], ''),
             ('Ending the game', 'ending', ['win-game', 'lose-game', 'end-game'],
              'The validator accepts these with no fields; <code>endScope</code> and <code>othersOutcome</code> are optional. What each does in play is not tested here.'),
@@ -2013,7 +2422,7 @@ class Site:
         preset_options = ''.join('<option id="' + esc(p['id']) + '" value="' + esc(p['id']) + '">' + esc(p['label']) + '</option>' for p in presets)
         page.add('<form class="checker builder" data-builder>'
                  '<div class="builder-meta"><div class="builder-field builder-wide"><label for="builder-preset">Start from</label><select id="builder-preset">'
-                 '<option value="">The sample trigger</option>' + preset_options + '</select></div></div>'
+                 '<option value="">The sample trigger</option><option value="pasted" disabled>Pasted trigger</option>' + preset_options + '</select></div></div>'
                  '<details class="builder-paste"><summary>Paste a trigger to edit it</summary><div class="checker-paste"><label for="builder-paste">A trigger record, '
                  'an entities entry, or just its TriggerDefinition</label><textarea id="builder-paste" rows="6" spellcheck="false"></textarea></div>'
                  '<div class="checker-row"><button type="button" class="button-link ghost" data-load>Load it</button><span class="small muted" data-load-note aria-live="polite"></span></div></details>'
@@ -2031,7 +2440,7 @@ class Site:
                  '<p class="small muted" data-script-notes aria-live="polite"></p></div>'
                  '<noscript><p class="empty">The builder needs JavaScript. It runs only in your browser.</p></noscript></form>'
                  '<div class="code-block builder-out"><div class="code-toolbar"><span>json</span><button type="button" class="copy-code js-only" aria-label="Copy code">Copy</button></div>'
-                 '<pre><code id="builder-output"></code></pre></div><ul class="builder-warnings small" data-builder-warnings aria-live="polite"></ul>')
+                 '<pre tabindex="0" role="group" aria-label="Trigger record (JSON)"><code id="builder-output"></code></pre></div><ul class="builder-warnings small" data-builder-warnings aria-live="polite"></ul>')
         page.h('How to use the output', 'use')
         page.add('<p>The output is one entry for your world’s <code>entities</code> table. Paste it into the table (or into the Studio JSON view), change the record id if '
                  'you already use it, and replace the example ids with your own records’ ids. Then run the ' + page.a('checker.html', 'World checker') +
@@ -2067,7 +2476,7 @@ class Site:
                  '<button type="submit" class="button-link primary">Check the script</button>'
                  '<button type="button" class="button-link ghost" data-script-sample>Try a sample with problems</button></div>'
                  '<noscript><p class="empty">The checker needs JavaScript. It runs only in your browser.</p></noscript></form>'
-                 '<div id="script-results" class="checker-results" tabindex="-1" aria-live="polite" hidden></div>')
+                 '<div id="script-results" class="checker-results" tabindex="-1" hidden></div>')
         page.h('What it checks', 'checks')
 
         def w(cell):
@@ -2098,7 +2507,8 @@ class Site:
             item['severity'].add(severity)
             item['branches'].add(branch)
             item['sources'].add(source)
-            item['examples'].setdefault(message, set()).add(branch)
+            if message is not None:
+                item['examples'].setdefault(message, set()).add(branch)
 
         for b in BRANCHES:
             for path in sorted((ROOT / 'sources' / b / 'probes').glob('*.json')):
@@ -2109,39 +2519,74 @@ class Site:
             for item in read_json(ROOT / 'sources' / b / 'examples' / 'links.json')['links']:
                 for v in item.get('validator') or []:
                     note(v['code'], v['severity'], v['message'], b, 'sources/' + b + '/examples/links.json')
+        for extra in MESSAGE_EXTRA:
+            for b in extra['branches']:
+                note(extra['code'], extra['severity'], extra['message'], b, extra['source'])
         records = []
+        plain = lambda text: html.unescape(re.sub(r'<[^>]+>', '', text or ''))
         page.add('<div class="message-filter"><label for="message-filter">Filter by code or message</label><input id="message-filter" type="search" '
                  'placeholder="Paste a message, e.g. Invalid currentLocation" autocomplete="off"><p class="small muted" data-filter-count aria-live="polite"></p></div>')
         page.add('<p class="small muted">Meanings restate the official messages. Fixes are this wiki’s advice. Ids such as <code>PrObE001</code> and <code>zzZZ9999</code> are test ids from the probes.</p>')
         order = sorted(found.values(), key=lambda i: (0 if 'error' in i['severity'] else 1, i['code']))
         for item in order:
-            meaning, fix = MESSAGE_NOTES.get(item['code'], ('', ''))
+            meaning, fix, about = (tuple(MESSAGE_NOTES.get(item['code'], ())) + ('', '', None))[:3]
             sev = 'error' if 'error' in item['severity'] else 'warning'
             examples = sorted(item['examples'].items(), key=lambda kv: (-len(kv[1]), kv[0]))
             shown = examples[:6]
             anchor = slug(item['code'])
-            search = ' '.join([item['code'], meaning] + [m for m, _ in examples]).lower()
+            search = ' '.join([item['code'], plain(meaning)] + [m for m, _ in examples]).lower()
+            read = self.article_link(page, about, 'Read: ' + next((a['title'] for a in self.articles if a['slug'] == about), ''), '') if about and any(a['slug'] == about for a in self.articles) else ''
+            unrecorded = '' if examples else '<p class="small muted">Message not recorded. The code was seen in testing for the article below; its exact text was not kept.</p>'
             page.add('<section class="message" data-search="' + esc(search) + '"><h2 id="' + anchor + '"><code>' + esc(item['code']) + '</code></h2>' +
                      '<p class="message-meta">' + badge(sev.title(), 'warn' if sev == 'warning' else 'error') + '<span>Seen on ' + esc(', '.join(b for b in BRANCHES if b in item['branches'])) + '</span>' +
                      '<span>' + str(len(examples)) + (' distinct message' if len(examples) == 1 else ' distinct messages') + '</span></p>' +
-                     ('<p><strong>Meaning.</strong> ' + esc(meaning) + '</p>' if meaning else '') + ('<p><strong>Fix.</strong> ' + esc(fix) + '</p>' if fix else '') +
-                     '<ul class="message-examples">' + ''.join('<li><code>' + esc(m) + '</code> <span class="small muted">' + esc(', '.join(b for b in BRANCHES if b in bs)) + '</span></li>' for m, bs in shown) + '</ul>' +
+                     ('<p><strong>Meaning.</strong> ' + meaning + '</p>' if meaning else '') + ('<p><strong>Fix.</strong> ' + fix + (' ' + read if read else '') + '</p>' if fix else ('<p>' + read + '</p>' if read else '')) +
+                     unrecorded + ('<ul class="message-examples">' if examples else '<ul class="message-examples" hidden>') + ''.join('<li><code>' + esc(m) + '</code> <span class="small muted">' + esc(', '.join(b for b in BRANCHES if b in bs)) + '</span></li>' for m, bs in shown) + '</ul>' +
                      ('<p class="small muted">' + str(len(examples) - len(shown)) + ' more in ' + page.a('api/messages.json', 'messages.json') + '.</p>' if len(examples) > len(shown) else '') +
                      '</section>')
-            records.append({'code': item['code'], 'severity': sev, 'branches': [b for b in BRANCHES if b in item['branches']], 'meaning': meaning, 'fix': fix,
-                            'messages': [{'message': m, 'branches': [b for b in BRANCHES if b in bs]} for m, bs in examples], 'sources': sorted(item['sources'])})
+            records.append({'code': item['code'], 'severity': sev, 'branches': [b for b in BRANCHES if b in item['branches']], 'meaning': plain(meaning), 'fix': plain(fix),
+                            'article': ('articles/' + about + '.html') if read else None,
+                            'messages': [{'message': m, 'branches': [b for b in BRANCHES if b in bs]} for m, bs in examples],
+                            'message_recorded': bool(examples), 'sources': sorted(item['sources'])})
         if any(a['slug'] == 'item-tiers' for a in self.articles):
-            page.add('<section class="message" data-search="item tiers must be an object configure between 1 and 10 item tiers itemsettings"><h2 id="item-tiers">Item tier messages</h2>'
+            page.add('<section class="message" data-search="configure between 1 and 10 item tiers itemsettings"><h2 id="item-tiers">Item tier count</h2>'
                      '<p class="message-meta">' + badge('Error', 'error') + '<span>Code not recorded</span></p>'
-                     '<p><strong>Meaning.</strong> The world has no <code>itemSettings.tiers</code> object, or not 1 to 10 tiers.</p>'
+                     '<p><strong>Meaning.</strong> <code>itemSettings.tiers</code> has fewer than 1 or more than 10 tiers. For a missing tiers object, see '
+                     '<a href="#item-tier"><code>item-tier</code></a>.</p>'
                      '<p><strong>Fix.</strong> Add tiers as described in ' + page.a('articles/item-tiers.html', 'Item tiers') + '.</p>'
-                     '<ul class="message-examples"><li><code>Item tiers must be an object</code></li><li><code>Configure between 1 and 10 item tiers</code></li></ul></section>')
+                     '<ul class="message-examples"><li><code>Configure between 1 and 10 item tiers</code></li></ul></section>')
         page.add('<p class="empty" data-filter-empty hidden>No message matches. Try a shorter part of the message, or the code.</p>')
         page.evidence(['sources/prod/probes', 'sources/prod/examples/links.json', 'sources/alpha/probes'],
-                      'Probes validate one empty record of each type; link probes point each id field at an id that does not exist.')
-        self.write('api/messages.json', {'note': 'Validator codes seen in this wiki’s probes, with verbatim messages. Meanings restate the messages; fixes are advice.',
+                      'Probes validate one empty record of each type; link probes point each id field at an id that does not exist. '
+                      'Codes the probes do not produce come from validator tests run for the articles (music, quests, items, skill checks, progression, '
+                      'character creation) on all three branches on 2026-12-08; each code’s sources in messages.json say which.')
+        self.write('api/messages.json', {'note': 'Validator codes seen in this wiki’s probes and article tests, with verbatim messages. Meanings restate the messages; fixes are advice.',
                                          'codes': records})
         page.finish()
+
+    def not_found_page(self, custom_domain=False):
+        """GitHub Pages serves 404.html at whatever address was missing, so its links resolve from a <base> at the site root."""
+        page = Page(self, '404.html', 'Page not found', kind='Not found',
+                    lead='There is no page at this address. It may have moved when the wiki was reorganized, or the link has a typo.')
+        page.base_href = '/' if custom_domain else urlsplit(SITE_URL).path
+        page.add('<div class="hero-actions">' + page.a('index.html', 'Go to the home page', 'button-link primary') +
+                 page.a('search.html', 'Browse every page', 'button-link') + '</div>')
+        page.add('<p>Use the search at the top of the page, or start from one of these:</p><ul class="entry-list">' + ''.join(
+            '<li>' + page.a(target, label) + '<p>' + esc(text) + '</p></li>' for target, label, text in (
+                ('prod/build.html', 'Start building', 'The starter world and the steps to save a world.'),
+                ('checker.html', 'World checker', 'Check a world file in your browser.'),
+                ('messages.html', 'Validator messages', 'What each validator code means.'),
+                ('articles/index.html', 'Community articles', 'Tested notes on building and the engine.'))) + '</ul>')
+        page.finish()
+
+    def crawler_files(self):
+        """robots.txt and sitemap.xml for the public site (every HTML page except the 404 page)."""
+        self.write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE_URL + 'sitemap.xml\n')
+        x = html.escape
+        urls = sorted(p for p in self.planned if p != '404.html' and (DOCS / p).is_file())
+        self.write('sitemap.xml', '\n'.join(['<?xml version="1.0" encoding="utf-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'] +
+                                            ['<url><loc>' + x(SITE_URL + ('' if p == 'index.html' else quote(p, safe='/-.~'))) + '</loc><lastmod>' + BUILT + '</lastmod></url>'
+                                             for p in urls] + ['</urlset>', '']))
 
     def search_page(self):
         page = Page(self, 'search.html', 'Search directory', kind='Find a reference',
@@ -2171,7 +2616,7 @@ class Site:
             (DOCS / name).write_bytes(value)
         if not (DOCS / '.nojekyll').exists():
             (DOCS / '.nojekyll').write_bytes(b'')
-        for name in ('site.css', 'site.js', 'checker.js', 'compare.js', 'scriptlint.js', 'builder.js', 'script-check.js'):
+        for name in ('site.css', 'site.js', 'checker.js', 'compare.js', 'scriptlint.js', 'builder.js', 'script-check.js', 'favicon.svg'):
             self.write('assets/' + name, (ROOT / 'tools/site_assets' / name).read_text(encoding='utf-8'))
         self.write('api/diff.json', self.diff)
         self.landing()
@@ -2196,8 +2641,11 @@ class Site:
         self.builder_page()
         self.script_check_page()
         self.messages_page()
+        self.articles_index()
+        self.not_found_page('CNAME' in preserved)
         self.search_page()
         self.write('search-index.json', self.search)
+        self.crawler_files()
         for b in BRANCHES:
             self.branch_bundle(b)
         self.write('api/build.json', {'last_built_utc': BUILT, 'source_sha256': self.diff['source_sha256'],
@@ -2260,6 +2708,16 @@ def property_rows(schema, prefix=''):
     for variant in ('allOf', 'oneOf', 'anyOf'):
         for i, child in enumerate(schema.get(variant, [])):
             yield from property_rows(child, prefix + variant + '[' + str(i) + '].')
+
+
+def guide_anchor(title, used):
+    """A stable id for a guide section: slug() of its title, numbered when two titles give the same slug."""
+    base = slug(title)
+    anchor, n = base, 2
+    while anchor in used:
+        anchor, n = base + '-' + str(n), n + 1
+    used.add(anchor)
+    return anchor
 
 
 def guide_description(title):

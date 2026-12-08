@@ -7,6 +7,8 @@ evidence:
   - "This wiki's articles linked from each entry, each verified on the date shown on its own page"
   - "Official agent guide for each branch, world edit loop, older worlds and mutation rules sections, fetched 2026-12-08"
   - "Validator message notes on this wiki's Validator messages page, built from the validator probes, 2026-12-08"
+  - "Validator codes quoted in the Validator errors and warnings section come from the POST /validate runs recorded in each linked article, 2026-12-08"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Nov 19, Dec 5), Beta (Dec 4), Alpha (Nov 16)"
 summary: "Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence."
 ---
 This page is an index. Each entry names a symptom, gives the cause and the fix in a sentence or two, and links to the article that holds the evidence. If your problem is a validator message, start with [Validator messages](../messages.html). To check a world file before you save it, use the [World checker](../checker.html).
@@ -23,7 +25,7 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 **Cause:** Your `If-Match` header carries a stale `ETag`. The world changed since you downloaded it.
 
-**Fix:** Read the world again, redo your change on the fresh copy, and retry. Never resend an old full document blindly. See [Building and saving a world](../guides/save-a-world.md).
+**Fix:** Read the world again, redo your change on the fresh copy, and retry. Never resend an old full document blindly. A `412` can also follow a Studio or platform re-save with no content change. See [Building and saving a world](../guides/save-a-world.md) and [API errors, retries and access](../reference/api-errors.md#etag-and-if-match).
 
 ### Validation says an entity "is not a world record or listed by any owner"
 
@@ -39,9 +41,9 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 ### A trigger passes draft validation, but publishing fails
 
-**Cause:** Triggers have a 10,000-character limit that the validator checks only at the publish stage. Long packed data in one trigger can pass the draft check.
+**Cause:** A trigger record has a 10,000-character limit ([`game-state.limit.trigger-size`](../messages.html#game-state-limit-trigger-size)) and a 5-condition limit ([`game-state.limit.trigger-condition-count`](../messages.html#game-state-limit-trigger-condition-count)). The validator checks both only at the publish stage, so long packed data or a sixth condition passes the draft check.
 
-**Fix:** Validate with `{"stage": "publish"}` before you publish, and split or shorten any trigger over the limit. See [Saving and publishing safely](../guides/safe-saves.md).
+**Fix:** Validate with `{"stage": "publish"}` before you publish, and split or shorten any trigger over a limit. See [Limits](../reference/limits.md#triggers-and-scripts) and [Saving and publishing safely](../guides/safe-saves.md).
 
 ### My world won't open or publish on production after I worked on beta or alpha
 
@@ -53,7 +55,95 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 **Cause:** The validator reports a code and a path. Some codes are errors; others, such as `game-state.invariant.invalid-reference`, are warnings that still let the world validate while a link points nowhere.
 
-**Fix:** Paste the message into [Validator messages](../messages.html) for its meaning and fix, or run the whole file through the [World checker](../checker.html). Check `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation` yourself, because the probe recorded no diagnostic for them. See [Building and saving a world](../guides/save-a-world.md).
+**Fix:** Paste the message into [Validator messages](../messages.html) for its meaning and fix, or run the whole file through the [World checker](../checker.html). Check `PremadeCharacter.traits`, `Quest.questSource`, `Quest.questLocation` and `Quest.arcId` yourself, because the probes recorded no diagnostic for them. See [Building and saving a world](../guides/save-a-world.md) and [Quests and story arcs](../guides/quests-and-arcs.md#common-mistakes).
+
+## Validator errors and warnings
+
+Each entry below quotes the code the validator returned in our probes. The [Validator messages](../messages.html) page lists more.
+
+### Publishing fails on text that saved fine as a draft
+
+**Cause:** Many text limits allow one and a half times as much in a draft as at publish. Game mode fields fail with `game-state.limit.game-mode-name`, `-description`, `-instructions`, `-npc-intent-instructions` or `-ask-the-narrator-prompt`, and all modes together with `game-state.limit.game-modes`. Items fail with `game-state.limit.item-name`, `item-description` or `item-media-content`.
+
+**Fix:** Write to the publish limits: game mode `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000, `askTheNarratorPrompt` 1,000, all modes 100,000; item `name` 120, description and Media Content 4,000. See [Game modes and difficulty](../guides/game-modes.md#game-modes), [Items](../guides/items.md#required-fields) and [Limits](../reference/limits.md#text-fields).
+
+### An AI instruction section fails at publish though it looks shorter than the limit
+
+**Cause:** Instruction text is counted as JSON: a line break or a `"` counts as 2 characters, and section names count toward the task total. A section over 5,000 characters (8,000 in `generateNPCIntents`) fails with `game-state.limit.ai-instruction`, and a task over its total with `game-state.limit.ai-task-instructions`. `narratorStyle` (2,000), `worldBackground` and `questGenerationGuidance` (5,000 each) have their own codes and count plain characters.
+
+**Fix:** Measure each section as JSON and trim, or move text to another section within the task total. See [AI task instructions and generation settings](../reference/ai-instructions.md#how-instruction-text-is-shaped-and-measured).
+
+### Validation fails with invalid-quest-starting-status
+
+**Cause:** A world may start a quest only as `hidden`, `planned`, `available` or `accepted`. Any other `status` fails with `game-state.invariant.invalid-quest-starting-status`.
+
+**Fix:** Start the quest in one of those four, and let triggers or `onCompleteEffects` move it on. See [Quests and story arcs](../guides/quests-and-arcs.md#starting-status).
+
+### A quest's initialStatus draws an unknown-field warning
+
+**Cause:** Older JSON used `initialStatus`. The validator now flags it as an unknown field that "may have no effect".
+
+**Fix:** Move the value to `status`. See [Quests and story arcs](../guides/quests-and-arcs.md#starting-status).
+
+### A quest's objectives fail validation
+
+**Cause:** `objectives` is a map, `{ "<objectiveId>": true }`. A list such as `["obj00001"]` fails, and an objective that no quest lists fails as "not a world record or listed by any owner".
+
+**Fix:** Use the map form and list every objective in its quest. See [Quests and story arcs](../guides/quests-and-arcs.md#objectives).
+
+### A premade character fails with premade-attribute-cap
+
+**Cause:** A premade's attribute is above the world's Max Starting Attribute (`attributeSettings.maxStartingAttribute`). That is the error `game-state.invariant.premade-attribute-cap` at draft and publish on all three branches.
+
+**Fix:** Lower the attribute or raise the cap. See [Character creation](../guides/character-creation.md#gotchas).
+
+### A save fails with 400 "Create the entity first"
+
+**Cause:** In a December 2026 test, a full-document save added new traits and a premade that listed them under temporary keys. The server rewrote other references to the new ids, but not the premade's `traits`.
+
+**Fix:** Save the traits first, read back their ids, then add the premade. See [Character creation](../guides/character-creation.md#gotchas).
+
+### A music trigger fails with gameplay-music.trigger-track-missing
+
+**Cause:** A `music-track-set` effect names a `trackId` that is not a key in `gameplayMusicSettings.tracks`. Keys match case, and replacing the catalog removes the stock families.
+
+**Fix:** Use an existing family key exactly as written. See [Music and audio](../reference/music-and-audio.md#the-music-effects).
+
+### Relationship stages fail with relationship-stage-gap or -overlap
+
+**Cause:** `relationshipStages` must cover every score from -100 to 100 with no gaps, no overlaps and no duplicate names. The codes are `game-state.invariant.relationship-stage-gap`, `-overlap`, `-score-range`, `-score-number` and `-duplicate-name`. An empty list fails the coverage rule.
+
+**Fix:** Make each stage start one point above the previous one's `maxScore`, and update triggers that name renamed stages. See [Relationship stages](../guides/factions-and-lore.md#relationship-stages).
+
+### An NPC fails with runtime-only-field for relationship
+
+**Cause:** V37 replaced `relationship` with `initialRelationship`. An NPC with `relationship` fails with `runtime-only-field` on all three branches. It often comes from a record copied out of a played save.
+
+**Fix:** Remove `relationship` and set `initialRelationship` (-100 to 100) or leave it out. See [Starting relationship](../guides/factions-and-lore.md#starting-relationship).
+
+### A location-image trigger fails with trigger-location-image-area
+
+**Cause:** The effect's `area` is not an area of that `location` (`game-state.invariant.trigger-location-image-area`). An empty or off-site `value` fails with `game-state.invariant.trigger-location-image-url` instead.
+
+**Fix:** Use an area id that belongs to the location, and a full official image link. See [Places](../guides/places.md#changing-a-place-s-image).
+
+### A trigger fails with trigger-action-success-level-story
+
+**Cause:** An `action-success-level` condition cannot share a trigger with a `story` or `story-text` condition (`game-state.invariant.trigger-action-success-level-story`).
+
+**Fix:** Put the story check on a separate trigger. See [Trigger phases and same-turn order](../engine/trigger-phases.md#the-action-success-level-condition).
+
+### A trigger fails with trigger-npc-selector
+
+**Cause:** An effect uses `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition to select the NPCs (`game-state.invariant.trigger-npc-selector`).
+
+**Fix:** Add a condition on `anyPartyNPC` or `anySceneNPC`. See [Trigger recipe 11](../guides/trigger-recipes.md#11-act-only-on-the-npcs-that-matched).
+
+### Success tiers fail with success-level-settings
+
+**Cause:** A broken tier rule: fewer than 2 or more than 20 tiers, a gap or overlap between score bands, a `firstSuccessfulTierId` that names no tier, or a duplicate name.
+
+**Fix:** Read the message, which names the rule. See [Tier errors](../engine/skill-checks.md#tier-errors).
 
 ## Triggers and scripts
 
@@ -91,7 +181,7 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 **Cause:** A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn.
 
-**Fix:** Gate follow-up triggers on the same conditions as the starter, pass same-turn data through script `storage`, or let the follow-up act next turn. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
+**Fix:** Gate follow-up triggers on the same conditions as the starter, or let the follow-up act next turn. A flag set by a dispatcher script did chain within the turn in our tests, and script `storage` is shared across triggers, but test any same-phase script handoff. See [Trigger phases and same-turn order](../engine/trigger-phases.md#sharing-values-between-triggers-in-the-same-turn).
 
 ### My one-shot trigger runs every turn
 
@@ -179,9 +269,9 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 ### A heal is refused or fails
 
-**Cause:** A heal with no wound in the story is refused or fails. Ability bonuses only move the check tier; they do not change the heal size.
+**Cause:** A heal with no wound in the story is refused or fails. In our November 12, 2026 test, ability bonuses only moved the check tier and did not change the heal size. Since then the notes say creators can make heals stronger or weaker ([Prod, November 19](../prod/changelog.html#r-1573098564966547577); [Alpha, November 16](../alpha/changelog.html#r-1572046889065644044)), and we have not retested heal sizes.
 
-**Fix:** Test heals after a wound appears in the story. See [How damage and healing are calculated](../engine/combat-damage.md).
+**Fix:** Test heals after a wound appears in the story, and measure heal sizes again on your branch. See [How damage and healing are calculated](../engine/combat-damage.md).
 
 ## Players' reports
 
@@ -193,9 +283,9 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 ### "NPCs took no action after the fight"
 
-**Cause:** Since late 2026, NPC intents cover combat. When no fight is underway, the intents task returns an empty list. That is expected, not a bug.
+**Cause:** Since late 2026, NPC intents cover combat. When no fight is underway, the intents task returns an empty list. That is expected, not a bug. Separately, some turns where NPCs took no action were a bug that Voyage reduced ([Prod, December 5](../prod/changelog.html#r-1578863514242646037); [Beta, December 4](../beta/changelog.html#r-1578587222721175732)).
 
-**Fix:** Put social behavior in the story and dialogue instructions. Check `otherSettings.alwaysRunNPCIntents` in older worlds. See [Narrator instructions and NPC intents](../guides/narrator-and-intents.md).
+**Fix:** Ask which branch the player is on. Put social behavior in the story and dialogue instructions, and check `otherSettings.alwaysRunNPCIntents` in older worlds. See [Narrator instructions and NPC intents](../guides/narrator-and-intents.md).
 
 ### "I never see the area pictures"
 
@@ -211,11 +301,11 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 ## Summary
 
-- Validation passing does not prove a save kept your data. Count collections before and after, and validate at the publish stage.
+- Validation passing does not prove a save kept your data. Count collections before and after, and validate at the publish stage, where trigger, game mode, item and instruction limits are checked.
 - Wrap scripts in a function, push conditional effects from the script, and stay under 10 effects per trigger.
 - In v38, scripts can't name server-generated ids. Use typed triggers or your own 8-character keys.
 - Set `properName`, give names only in story notes, and keep catchphrases out of NPC records.
 - Upload images under the world that uses them, and use full links in `npc-portrait` effects.
 - Before you change a world over a player report, check the player's branch and display settings.
 
-**Read more:** [Validator messages](../messages.html), [World checker](../checker.html), [Before you publish: a checklist](../guides/publish-checklist.md), [Glossary of Voyage terms](../reference/glossary.md).
+**Read more:** [Validator messages](../messages.html), [World checker](../checker.html), [Limits](../reference/limits.md), [API errors, retries and access](../reference/api-errors.md), [Before you publish: a checklist](../guides/publish-checklist.md), [Glossary of Voyage terms](../reference/glossary.md).

@@ -1,0 +1,289 @@
+---
+title: "Skill checks, success tiers and skills"
+section: engine
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "Official blank world for each branch (successLevelSettings, skillSettings, attributeSettings, the seven blank-world Skill records), fetched 2026-12-08"
+  - "Validator probe of an empty Skill component, all three branches"
+  - "POST /validate of the starter world with custom tier sets, Skill records, action-success-level and skill-value conditions, and NPC and NPC type bonus fields: 107 cases, draft (and publish where stated), all three branches, 2026-12-08 (nothing saved)"
+  - "Field survey of 2 real worlds per branch (NPC and Skill field counts)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 14 to Nov 17), Beta (Apr 24 to Jul 20), Alpha (Sep 5 to Nov 13)"
+  - "Validator test of action-success-level values on a test world, Nov 2026"
+summary: "How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls."
+---
+When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
+
+How hits turn into damage is covered in [How damage and healing are calculated](../engine/combat-damage.md). This article does not repeat it.
+
+## What the player sees
+
+The patch notes describe the check from the player's side:
+
+- Action result cards show your world's own tiers ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)). On mobile, the result is animated for each party member, with skill, difficulty, modifiers and outcome ([Beta, July 20](../beta/changelog.html#r-1528853176541774045)).
+- A roll that matches no specific skill is labeled "Action check" and shows its difficulty ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Since [Prod, October 26](../prod/changelog.html#r-1564325848658477067), an action gets no random "Action check" roll when none of the world's skills apply.
+- The engine picks the skill that best fits the current action ([Beta, June 12](../beta/changelog.html#r-1515051687105007646)). Skill checks are called more consistently since [Prod, November 17](../prod/changelog.html#r-1572338754666889256).
+- An untrained skill check includes the linked attribute modifier ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
+- Alpha only, so far: a failed action evaluation retries once and then uses a medium-difficulty check instead of succeeding automatically ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)).
+
+We have not tested how the check score is computed. The tables below give the score ranges and the validator rules, not the dice.
+
+## Success tiers: `successLevelSettings`
+
+[`successLevelSettings`](../prod/settings/successLevelSettings.html) sits at the top of `initialGameState`, outside `entities`. It holds `firstSuccessfulTierId` and a `tiers` list. Creators can edit tiers in Studio since [Prod, October 12](../prod/changelog.html#r-1559238294921945218), and a world can define 2 to 20 of them ([Alpha, September 29](../alpha/changelog.html#r-1554678793690550272)).
+
+Each tier has these fields:
+
+| Field | Shape | Validator rule |
+| --- | --- | --- |
+| `id` | string | Nonempty and unique. |
+| `name` | string | Nonblank and unique, ignoring case and surrounding spaces. Triggers match on this (see below). |
+| `minScore` | whole number or `null` | `null` only on the lowest tier. |
+| `maxScore` | whole number or `null` | `null` only on the highest tier. At least `minScore`. |
+| `prompt` | string | Required. The text the narrator gets. The default prompts use `{{characterName}}`. An empty prompt or one without the placeholder still validated. |
+| `imageUrl` | string | Optional. `""` is accepted. A link on another host is an error that asks for an official Latitude image-hosting HTTPS URL. |
+
+`firstSuccessfulTierId` is required and must name an existing tier id. The validator calls it "the first successful tier". We have not tested what it changes in play.
+
+### The blank-world default
+
+The blank world is the same on all three branches. It has seven tiers, and `firstSuccessfulTierId` is `"mixed-results"`.
+
+| `id` | `name` | `minScore` | `maxScore` | Prompt (short) |
+| --- | --- | --- | --- | --- |
+| `critical-failure` | Critical Failure | `null` | -66 | fails in a dramatic, catastrophic way |
+| `failure` | Failure | -65 | -51 | fails |
+| `mixed-results` | Mixed Results | -50 | -26 | partially successful with mixed results |
+| `basic-success` | Basic Success | -25 | -1 | successful |
+| `success` | Success | 0 | 24 | quite successful |
+| `great-success` | Great Success | 25 | 49 | very successful |
+| `critical-success` | Critical Success | 50 | `null` | amazingly successful in an awesome way |
+
+Every default prompt is a bracketed note that starts with `[Note: {{characterName}} ...]`. The two failure prompts also suggest framing a failure as partly an enemy's doing when enemies are present. In the field survey, both real worlds on each branch have a `successLevelSettings` block (14 tiers between them).
+
+### A custom tier set
+
+This three-tier set validated at draft and publish on prod, beta and alpha. Validation proves the shape, not how it plays.
+
+```json
+"successLevelSettings": {
+  "firstSuccessfulTierId": "partial",
+  "tiers": [
+    { "id": "miss", "name": "Miss", "minScore": null, "maxScore": -26, "imageUrl": "",
+      "prompt": "[Note: {{characterName}} fails.]" },
+    { "id": "partial", "name": "Partial", "minScore": -25, "maxScore": 24, "imageUrl": "",
+      "prompt": "[Note: {{characterName}} gets part of what they wanted.]" },
+    { "id": "hit", "name": "Hit", "minScore": 25, "maxScore": null, "imageUrl": "",
+      "prompt": "[Note: {{characterName}} succeeds cleanly.]" }
+  ]
+}
+```
+
+Two tiers and twenty tiers also validated. The list order did not matter: the same set listed from high to low passed.
+
+### Tier errors
+
+A broken tier rule is an error with the code `success-level-settings`, so the world is invalid at draft and publish. These answers were the same on all three branches:
+
+| What was wrong | Message |
+| --- | --- |
+| 1 tier or 21 tiers | "Use between 2 and 20 tiers." |
+| `firstSuccessfulTierId` names no tier | "Choose an existing tier as the first successful tier." |
+| A gap or an overlap between neighbors | "Start this band one point above the previous maximum, with no gaps or overlaps." |
+| `maxScore` below `minScore` | "Maximum score must be at least the minimum score." |
+| The lowest tier has a number for `minScore` | "Only the lowest tier must have no minimum score." |
+| The highest tier has a number for `maxScore` | "Only the highest tier must have no maximum score." |
+| A bound like `24.5` | "Use a whole-number score or an unbounded endpoint." |
+| Two tiers share an id | "Tier IDs must be nonempty and unique." |
+| A blank name, or two names equal ignoring case | "Use a unique, nonblank tier name (ignoring case and surrounding spaces)." |
+| `imageUrl` on another host | "Use an official Latitude image-hosting HTTPS URL." |
+| `prompt` or `firstSuccessfulTierId` missing | `game-state.schema.invalid-value`, plus "Define a first successful tier and tiers with names, integer score bounds, images, and prompts." |
+
+## Reacting to the tier: `action-success-level`
+
+Triggers can react to an action's success level since [Prod, September 14](../prod/changelog.html#r-1549167909933293568). A trigger with an `action-success-level` condition runs in the planning phase, so its story effect reaches the narrator on the same turn. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
+
+The validator's condition probe now accepts this type, so the [conditions page](../conditions.html#c-action-success-level) lists it. These are the validator's answers, the same on all three branches:
+
+- **Shape.** `{ "type": "action-success-level", "operator": ..., "value": "<tier name>" }`. The operators are `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual` and `lessThanOrEqual`. `operator` is required. A number or `true` as `value` is a schema error.
+- **The value is a tier name, not an id.** `"Great Success"` and `"great success"` both validated with no warning. The id `"great-success"` validated with the warning `inactive-success-level-condition`: "No matching tier; this condition is inactive until a tier with this name exists." A test world showed the same in November 2026. With a custom tier whose id differs from its name, only the name matched. A condition with no `value` draws the same warning.
+- **No story checks on the same trigger.** Combining it with a `story` or `story-text` condition is an error, `game-state.invariant.trigger-action-success-level-story`: "Put the story check on a separate trigger." `action` and `action-text` conditions on the same trigger validated.
+- **Ordered operators.** `greaterThanOrEqual` and `lessThan` with a tier name validated. We have not tested how the engine orders tiers for them in play.
+
+If you rename a tier, update every trigger that names it. The old name only draws a warning, so the world still validates while the validator calls the condition inactive.
+
+This trigger validated at draft and publish on prod, beta and alpha:
+
+```json
+"trigx001": {
+  "id": "trigx001",
+  "components": {
+    "TriggerDefinition": {
+      "name": "Crowd cheers a critical",
+      "recurring": true,
+      "conditions": [
+        { "type": "action-success-level", "operator": "equals", "value": "Critical Success" }
+      ],
+      "effects": [
+        { "type": "story", "instruction": "Let the crowd cheer." }
+      ]
+    },
+    "Template": {}
+  }
+}
+```
+
+## Skill records
+
+A [`Skill`](../prod/records/Skill.html) is a world definition in the `entities` table. The validator probe of an empty Skill requires five fields:
+
+| Field | Shape | What the validator checks |
+| --- | --- | --- |
+| `name` | string | Required. An empty string still validated. |
+| `attribute` | string | Must be one of `attributeSettings.attributeNames`, matched exactly: `"Dexterity"` and `"luck"` drew the warning `game-state.invariant.invalid-choice`. |
+| `type` | string | Any string validated, including `"social"` and `""`. The blank world uses `"utility"`, and `skillSettings.skillTypeDifficultyBonus` has keys `none`, `magic`, `combat` and `utility`. |
+| `description` | string | Required. |
+| `startingItems` | `[{ "item": id, "quantity": number }]` | Required, may be empty. A missing item id is a warning, `game-state.invariant.invalid-reference`. |
+
+The starter world used for this wiki's examples adds no skills, but the blank world it builds on has seven. Each has an id equal to its lowercase name, type `utility` and no starting items:
+
+| Skill id | Attribute |
+| --- | --- |
+| `acrobatics` | dexterity |
+| `athletics` | strength |
+| `intimidation` | charisma |
+| `investigation` | intelligence |
+| `performance` | charisma |
+| `persuasion` | charisma |
+| `survival` | constitution |
+
+In the field survey, all 250 skills in 2 real worlds have these five fields. A world may publish with up to 250 skill definitions (see [Limits](../reference/limits.md)).
+
+This minimal skill validated at draft and publish on prod, beta and alpha. It also validated without `"Template": {}`, but keep it, as with every world definition (see [Building and saving a world](../guides/save-a-world.md)).
+
+```json
+"skil0001": {
+  "id": "skil0001",
+  "components": {
+    "Skill": {
+      "name": "Seamanship",
+      "attribute": "dexterity",
+      "type": "utility",
+      "description": "Handling boats, knots and rigging.",
+      "startingItems": []
+    },
+    "Template": {}
+  }
+}
+```
+
+A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`, which validated at both stages. A `PremadeCharacter` has no `skills` field (unknown-field warning), so give a premade its skills through its traits. See [Character creation](../guides/character-creation.md).
+
+## Skill settings: `skillSettings`
+
+[`skillSettings`](../prod/settings/skillSettings.html) holds the skill-wide numbers. The blank-world defaults are the same on all three branches:
+
+| Key | Default | What the evidence says |
+| --- | --- | --- |
+| `maxSkillLevel` | 25 | Not explained in the notes. |
+| `maxSkillSuccessLevel` | 25 | When set, the cap applies across skills, attributes, abilities, random-roll bonuses and context modifiers ([Beta, April 24](../beta/changelog.html#r-1497374721711276092)). |
+| `newSkillGenerationEnabled` | `true` | `false` stops Voyage from inventing new skills in play, so characters keep the world's skills ([Beta, June 5](../beta/changelog.html#r-1512601707299733554)). |
+| `skillTypeDifficultyBonus` | `{ none: 0, magic: 0, combat: 0, utility: 0 }` | Not explained in the notes. An extra key validated with no warning. |
+| `skillBonusModifier` | 1 | Not explained in the notes. |
+| `skillXPRewards` | `{ small: 40, medium: 60, large: 100, huge: 150 }` | Not explained in the notes. |
+| `xpFromNewSkill` | 200 | Not explained in the notes. |
+| `trainingCooldown` | 10 | Not explained in the notes. |
+| `charXPPerSkillLevel` | 5 | Not explained in the notes. |
+| `baseXPFromSkillUpgrade` | 125 | Not explained in the notes. |
+| `startingXPToLevelUpSkill` | 100 | Not explained in the notes. |
+| `additionalXPRequiredPerSkillLevel` | 40 | Not explained in the notes. |
+| `baseChanceToLearnNewSkill` | 0.1 | Not explained in the notes. |
+| `skillLearningBonusModifier` | 0.01 | Not explained in the notes. |
+
+The validator checks the types. `"maxSkillLevel": "25"` was an error ("Expecting number"), and leaving out `newSkillGenerationEnabled` was an error ("Expecting boolean"). An unknown key drew `game-state.schema.unknown-field`.
+
+## Skills and attributes in triggers
+
+### `skill-value`
+
+The [`skill-value` condition](../conditions.html#c-skill-value) checks a player's skill level. Prod announced triggers that check skill levels on [September 14](../prod/changelog.html#r-1549167909933293568). The alpha notes give the fields: `skill`, `operator` and `value` ([Alpha, September 5](../alpha/changelog.html#r-1545911764300861591)).
+
+```json
+{ "type": "skill-value", "skill": "skil0001", "operator": "greaterThanOrEqual", "value": 5 }
+```
+
+This validated at draft and publish on all three branches, with the Skill record above in the world.
+
+- **Use the skill id.** The skill's name (`"Seamanship"`) or an unknown id (`"lockpicking"`) drew a warning, "references missing skills", and the world still validated at publish. The blank-world skills are named by their ids, such as `"athletics"`.
+- **`value` is a number.** `"5"` was an error.
+- **A player without the skill.** Since [Alpha, November 13](../alpha/changelog.html#r-1570981219003400192), skill conditions treat a missing skill as level 0. The prod and beta notes do not mention this yet.
+
+### Changing skills and attributes
+
+The [`player-skill`](../effects.html#e-player-skill) and [`player-attribute`](../effects.html#e-player-attribute) effects add to, subtract from or set a skill or an attribute ([Alpha, September 5](../alpha/changelog.html#r-1545911764300861591); [Prod, September 14](../prod/changelog.html#r-1549167909933293568)). `player-skill` takes a skill id. `player-attribute` takes a name from `attributeNames`. An unknown skill or attribute draws a warning, not an error.
+
+There is no attribute condition. `player-attribute` and `player-skill` are not accepted condition types on any branch.
+
+### Attribute settings
+
+[`attributeSettings`](../prod/settings/attributeSettings.html) lists the attribute names and the starting numbers. The caps and starting values are covered in [Character creation](../guides/character-creation.md). Two points matter for skills:
+
+- Every skill's `attribute` must be in `attributeNames`. Renaming the attributes leaves the blank world's seven skills pointing at old names: the validator warned once for each.
+- The defaults also hold `attributeBonusModifier` (2.5) and empty `attributeStatModifiers`, `attributeDamageModifiers` and `attributeDamageReductionModifiers` maps. Attribute damage is covered in [How damage and healing are calculated](../engine/combat-damage.md).
+
+## NPC side of checks
+
+Three optional number fields tune one NPC's rolls. Prod announced them on [September 21](../prod/changelog.html#r-1551680245076074636) as each NPC's "combat success, outgoing damage, and damage resistance". The alpha notes give the JSON names ([Alpha, September 14](../alpha/changelog.html#r-1549224253537263636)).
+
+| Field | On `NPC` | On `NPCType` | What the evidence says |
+| --- | --- | --- | --- |
+| `successBonus` | number | number | Tunes the NPC's success. A type's value is the default for its NPCs unless an NPC has its own ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)), including AI-created NPCs ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). |
+| `damageModifier` | number | not a field | Outgoing damage. |
+| `damageReductionModifier` | number | not a field | Damage resistance. |
+
+What the validator said, the same on all three branches:
+
+- All three fields on `npc00001` validated at draft and publish. `0`, negative values and large values (`successBonus: 500`) also validated, so the validator does not tell you the useful range. We have not tested the scale of any of them.
+- A string such as `"5"` is an error ("Expecting number") on both records.
+- `successBonus` on `NPCType` validated at draft and publish. `damageModifier` and `damageReductionModifier` on `NPCType` drew `game-state.schema.unknown-field`, so set them per NPC. See [What goes on the type and what goes on the NPC](../guides/factions-and-lore.md#what-goes-on-the-type-and-what-goes-on-the-npc).
+
+Setting `successBonus` changes narration too. Since [Prod, October 5](../prod/changelog.html#r-1556717366841450626), an NPC with `successBonus` set, including `0`, gives the narrator its rolled action outcome, so descriptions can reflect its successes and fumbles. The alpha notes add that this covers combat ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)). The notes single out `0`, so a zero bonus is enough to turn this on.
+
+In the field survey of 2 real worlds, 830 of 1,030 NPCs set `successBonus` and 384 set `damageReductionModifier`. The survey lists only fields that both worlds use, and neither `damageModifier` on NPCs nor `successBonus` on NPC types is among them.
+
+This NPC validated at draft and publish on prod, beta and alpha:
+
+```json
+"npc00001": {
+  "id": "npc00001",
+  "components": {
+    "NPC": {
+      "name": "Mara Venn",
+      "basicInfo": "The innkeeper of the Lantern Inn.",
+      "currentLocation": "loc00001",
+      "currentArea": "area0002",
+      "faction": "fact0001",
+      "worldVoiceId": "voic0001",
+      "type": "ntyp0001",
+      "successBonus": 5,
+      "damageModifier": 1.2,
+      "damageReductionModifier": 0.1
+    }
+  }
+}
+```
+
+## Branch differences
+
+The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and seven skills are identical on prod, beta and alpha. All 107 validator cases behind this article gave the same answer on all three branches. Alpha runs Voyage version 39, but these settings and records are unchanged there. The only differences are in the notes: missing skills counting as level 0 and the retry before a medium-difficulty check are announced for alpha only.
+
+## Summary
+
+- `successLevelSettings` holds 2 to 20 tiers with whole-number, gap-free score ranges. Only the lowest tier has no `minScore`, and only the highest has no `maxScore`. `firstSuccessfulTierId` must name a tier, and images must be Latitude-hosted.
+- Tier mistakes are errors with the code `success-level-settings` and a plain message.
+- `action-success-level` runs in the planning phase and matches a tier by name, ignoring case. An id or an old name only draws the warning `inactive-success-level-condition`, and the validator calls the condition inactive. It cannot share a trigger with `story` or `story-text`.
+- A Skill needs `name`, `attribute`, `type`, `description` and `startingItems`. The blank world already has seven utility skills. `skill-value` and `player-skill` take the skill id.
+- There is no attribute condition. `player-attribute` is an effect only.
+- NPCs take `successBonus`, `damageModifier` and `damageReductionModifier`. NPC types take only `successBonus`. Any `successBonus`, even `0`, gives the narrator the NPC's rolled outcome.
+
+**Read more:** [Trigger phases and same-turn order](../engine/trigger-phases.md), [How damage and healing are calculated](../engine/combat-damage.md), [Character creation](../guides/character-creation.md), [Limits](../reference/limits.md), [Trigger recipes](../guides/trigger-recipes.md).

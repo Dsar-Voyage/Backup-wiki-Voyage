@@ -1,6 +1,6 @@
 {
   "branch": "alpha",
-  "method": "Each candidate condition type was sent alone as {\"type\": T} (and, when that named no shape, with a bogus operator) on the starter world's trigger, to POST /validate at the draft stage. shapes = the lines of the validator's answer that name the type. accepted=false means the answer did not name the type, so the validator does not know it. bare_valid=true means a bare {\"type\": T} was accepted as it is. Nothing was saved.",
+  "method": "Each candidate condition type was sent alone as {\"type\": T} (and, when that named no shape, with a bogus operator) on the starter world's trigger, to POST /validate at the draft stage. shapes = the lines of the validator's answer that name the type. accepted=false means the answer did not name the type, so the validator does not know it. bare_valid=true means a bare {\"type\": T} was accepted as it is. examples = each shape filled in with the starter world's ids (and placeholder names), validated on its own; notes = the validator's messages about it. Nothing was saved.",
   "conditions": [
     {
       "type": "action",
@@ -20,6 +20,16 @@
           "notes": []
         }
       ]
+    },
+    {
+      "type": "action-success-level",
+      "accepted": true,
+      "shapes": [
+        "({ type: \"action-success-level\", operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\") } & Partial<{ val..."
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": []
     },
     {
       "type": "action-text",
@@ -256,7 +266,35 @@
       ]
     },
     {
+      "type": "npc-in-scene",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-scene\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-in-scene",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
       "type": "npc-known",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-level",
       "accepted": false,
       "shapes": [],
       "message": null,
@@ -298,6 +336,48 @@
       "bare_valid": false
     },
     {
+      "type": "npc-realm",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-realm\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-realm",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": "realm001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-region",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-region\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-region",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": "regn0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
       "type": "npc-relationship",
       "accepted": true,
       "shapes": [
@@ -319,11 +399,53 @@
       ]
     },
     {
+      "type": "npc-relationship-stage",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-relationship-stage\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-relationship-stage",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": "Friendly"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
       "type": "npc-tier",
       "accepted": false,
       "shapes": [],
       "message": null,
       "bare_valid": false
+    },
+    {
+      "type": "npc-type",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-type\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-type",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": "ntyp0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
     },
     {
       "type": "objective-status",
@@ -414,6 +536,13 @@
     },
     {
       "type": "party-size",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-abilities",
       "accepted": false,
       "shapes": [],
       "message": null,
@@ -694,6 +823,27 @@
       "shapes": [],
       "message": null,
       "bare_valid": false
+    },
+    {
+      "type": "skill-value",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"skill-value\", skill: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "skill-value",
+            "operator": "greaterThanOrEqual",
+            "value": 2,
+            "skill": "athletics"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
     },
     {
       "type": "story",

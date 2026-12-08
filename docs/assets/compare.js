@@ -39,7 +39,7 @@
       }
     } else {
       const found = OLD_SECTIONS.filter(k => isObject(state[k]));
-      if (!found.length) throw new Error('no entities table and no record sections; is this a world file?');
+      if (!found.length) throw new Error('missing an entities table or record sections (is this a world file?)');
       layout = 'sections';
       for (const section of found) {
         for (const [key, value] of Object.entries(state[section])) {
@@ -105,7 +105,7 @@
     const {added, removed, changed, settings} = result;
     const kinds = [...new Set([...added, ...removed, ...changed.map(c => c.rec)].map(r => r.kind))].sort();
     const quiet = !added.length && !removed.length && !changed.length && !settings.length;
-    let html = '<div class="checker-summary ' + (removed.length ? 'checker-warning' : '') + '"><p><strong>' +
+    let html = '<div class="checker-summary ' + (removed.length ? 'checker-warning' : '') + '" role="status"><p><strong>' +
       (quiet ? 'The two files hold the same world data.' :
         [plural(added.length, 'record') + ' added', plural(removed.length, 'record') + ' removed', plural(changed.length, 'record') + ' changed',
          plural(settings.length, 'setting change')].join(' · ')) + '</strong></p><p class="small muted">Old: ' + esc(names.old) + ' (' + plural(a.records.size, 'record') + ') · New: ' +
@@ -149,14 +149,28 @@
     out.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   }
 
+  // Pasted JSON wins over a chosen file for that side; choosing a file clears the paste box.
+  const pasteBox = side => document.getElementById('compare-' + side + '-text');
+  function source(side) {
+    const box = pasteBox(side);
+    if (box && box.value.trim()) {
+      names[side] = side === 'old' ? 'the pasted older copy' : 'the pasted newer copy';
+      return box.value;
+    }
+    return sides[side];
+  }
+
   function run() {
     try {
-      if (!sides.old || !sides.new) throw new Error('choose both files first');
-      const a = normalize(sides.old);
-      const b = normalize(sides.new);
+      const oldText = source('old');
+      const newText = source('new');
+      if (!oldText || !newText) throw new Error('choose or paste both files first');
+      let a, b;
+      try { a = normalize(oldText); } catch (e) { throw new Error('the older file is ' + e.message); }
+      try { b = normalize(newText); } catch (e) { throw new Error('the newer file is ' + e.message); }
       render(compare(a, b), a, b);
     } catch (e) {
-      out.innerHTML = '<div class="checker-summary checker-error"><p><strong>Could not compare: ' + esc(e.message) + '.</strong></p></div>';
+      out.innerHTML = '<div class="checker-summary checker-error" role="status"><p><strong>Could not compare: ' + esc(e.message) + '.</strong></p></div>';
       out.hidden = false;
     }
   }
@@ -168,7 +182,11 @@
     const take = file => {
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { sides[side] = String(reader.result); names[side] = file.name; status.textContent = file.name; zone.classList.add('is-loaded'); };
+      reader.onload = () => {
+        sides[side] = String(reader.result); names[side] = file.name; status.textContent = file.name; zone.classList.add('is-loaded');
+        const box = pasteBox(side);
+        if (box) box.value = '';
+      };
       reader.readAsText(file);
     };
     input.addEventListener('change', () => take(input.files[0]));
@@ -193,6 +211,7 @@
     if (region) ents[region].components.Region.x = 3;
     if (npc) ents[npc].components.NPC.basicInfo = String(ents[npc].components.NPC.basicInfo || '') + ' She has kept the harbor ledger since the storm and trusts no one who arrives by sea.';
     ents.trat0099 = {id: 'trat0099', components: {Trait: {name: 'Storm-Touched', description: 'You survived the harbor storm.'}}};
+    ['old', 'new'].forEach(side => { const box = pasteBox(side); if (box) box.value = ''; });
     sides.old = JSON.stringify(before); names.old = 'starter world';
     sides.new = JSON.stringify(after); names.new = 'edited copy';
     form.querySelectorAll('.compare-file').forEach((s, i) => { s.textContent = i ? 'edited copy (sample)' : 'starter world (sample)'; });
