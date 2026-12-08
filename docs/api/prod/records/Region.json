@@ -1,0 +1,298 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "Region",
+    "old_list": "regions",
+    "world_definition": false,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Region.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.basicInfo but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Region.basicInfo"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Region.x"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Region.y"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.invalid-map-number",
+      "message": "x must be a finite number.",
+      "path": "$.entities.PrObE001.components.Region.x"
+    },
+    {
+      "code": "game-state.invariant.invalid-map-number",
+      "message": "y must be a finite number.",
+      "path": "$.entities.PrObE001.components.Region.y"
+    }
+  ],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Region component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Region.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.basicInfo but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Region.basicInfo"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Region.x"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Region.y"
+      },
+      {
+        "code": "game-state.invariant.invalid-map-number",
+        "message": "x must be a finite number.",
+        "path": "$.entities.PrObE001.components.Region.x"
+      },
+      {
+        "code": "game-state.invariant.invalid-map-number",
+        "message": "y must be a finite number.",
+        "path": "$.entities.PrObE001.components.Region.y"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "basicInfo": {
+        "count": 561,
+        "types": {
+          "string": 561
+        }
+      },
+      "factions": {
+        "count": 561,
+        "types": {
+          "array": 561
+        }
+      },
+      "hiddenInfo": {
+        "count": 561,
+        "types": {
+          "string": 561
+        }
+      },
+      "images": {
+        "count": 561,
+        "types": {
+          "object": 561
+        }
+      },
+      "images.map": {
+        "count": 561,
+        "types": {
+          "object": 561
+        }
+      },
+      "images.map.crop": {
+        "count": 561,
+        "types": {
+          "object": 561
+        }
+      },
+      "images.map.crop.focus": {
+        "count": 561,
+        "types": {
+          "object": 561
+        }
+      },
+      "images.map.crop.focus.x": {
+        "count": 561,
+        "types": {
+          "number": 561
+        }
+      },
+      "images.map.crop.focus.y": {
+        "count": 561,
+        "types": {
+          "number": 561
+        }
+      },
+      "images.map.crop.zoom": {
+        "count": 561,
+        "types": {
+          "number": 561
+        }
+      },
+      "images.map.imageUrl": {
+        "count": 561,
+        "types": {
+          "string": 561
+        }
+      },
+      "initialKnown": {
+        "count": 561,
+        "types": {
+          "boolean": 561
+        }
+      },
+      "name": {
+        "count": 561,
+        "types": {
+          "string": 561
+        }
+      },
+      "npcLevelRange": {
+        "count": 561,
+        "types": {
+          "object": 561
+        }
+      },
+      "npcLevelRange.max": {
+        "count": 561,
+        "types": {
+          "number": 561
+        }
+      },
+      "npcLevelRange.min": {
+        "count": 561,
+        "types": {
+          "number": 561
+        }
+      },
+      "realm": {
+        "count": 561,
+        "types": {
+          "string": 561
+        }
+      },
+      "x": {
+        "count": 561,
+        "types": {
+          "number": 561
+        }
+      },
+      "y": {
+        "count": 561,
+        "types": {
+          "number": 561
+        }
+      }
+    },
+    "record_count": 561,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [
+        {
+          "component": "Region",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "x must be a finite number.",
+                "path": "$.entities.PrObE001.components.Region.x"
+              },
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "y must be a finite number.",
+                "path": "$.entities.PrObE001.components.Region.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.x"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Description.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Name.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Place.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Transform.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/Region.html",
+    "diff": "../../diff.json"
+  }
+}

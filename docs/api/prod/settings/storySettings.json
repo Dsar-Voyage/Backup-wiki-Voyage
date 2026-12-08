@@ -1,0 +1,35 @@
+{
+  "branch": "prod",
+  "key": "storySettings",
+  "path": "initialGameState.storySettings",
+  "default": {
+    "worldBackground": "",
+    "questGenerationGuidance": ""
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "questGenerationGuidance": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "worldBackground": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/storySettings.html"
+  }
+}

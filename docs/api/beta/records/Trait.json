@@ -1,0 +1,174 @@
+{
+  "branch": "beta",
+  "component": {
+    "name": "Trait",
+    "old_list": "traits",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.traitNarrativeEffects but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.traitNarrativeEffects"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<{ skill: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.skills but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.skills"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<{ attribute: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.attributes but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.attributes"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<{ resource: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.resources but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.resources"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Trait.0.0.0.startingItems but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.startingItems"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.abilities but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.abilities"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Trait.0.0.0.requirements but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.requirements"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.unlockedBy but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.unlockedBy"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.excludedBy but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Trait.excludedBy"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+      "path": "$.entities.PrObE001.components.Trait"
+    }
+  ],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Trait component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.description but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.description"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.traitNarrativeEffects but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.traitNarrativeEffects"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<{ skill: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.skills but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.skills"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<{ attribute: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.attributes but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.attributes"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<{ resource: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.resources but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.resources"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Trait.0.0.0.startingItems but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.startingItems"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.abilities but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.abilities"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Trait.0.0.0.requirements but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.requirements"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.unlockedBy but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.unlockedBy"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.excludedBy but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Trait.excludedBy"
+      },
+      {
+        "code": "game-state.invariant.unowned-entity",
+        "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+        "path": "$.entities.PrObE001.components.Trait"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {},
+    "record_count": null,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../beta/records/Trait.html",
+    "diff": "../../diff.json"
+  }
+}

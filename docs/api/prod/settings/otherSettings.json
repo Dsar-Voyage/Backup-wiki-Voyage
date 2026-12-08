@@ -1,0 +1,49 @@
+{
+  "branch": "prod",
+  "key": "otherSettings",
+  "path": "initialGameState.otherSettings",
+  "default": {
+    "npcHealthPerLevel": 12,
+    "npcMinHealth": 66,
+    "visualNovelModeByDefault": true,
+    "alwaysRunNPCIntents": false
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "alwaysRunNPCIntents": {
+        "count": 1,
+        "types": {
+          "boolean": 1
+        }
+      },
+      "npcHealthPerLevel": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "npcMinHealth": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "visualNovelModeByDefault": {
+        "count": 2,
+        "types": {
+          "boolean": 2
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/otherSettings.html"
+  }
+}

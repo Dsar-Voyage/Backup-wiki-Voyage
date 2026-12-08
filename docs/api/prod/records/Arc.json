@@ -1,0 +1,177 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "Arc",
+    "old_list": "arcs",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.theme"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.surfacePremise"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.expectedConclusion"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.status"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.escalationLevel"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.creationTick"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.minQuestsForConclusion"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+      "path": "$.entities.PrObE001.components.Arc"
+    }
+  ],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Arc component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Arc.theme"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Arc.surfacePremise"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Arc.expectedConclusion"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Arc.status"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Arc.escalationLevel"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Arc.creationTick"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Arc.minQuestsForConclusion"
+      },
+      {
+        "code": "game-state.invariant.unowned-entity",
+        "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+        "path": "$.entities.PrObE001.components.Arc"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "expectedConclusion": {
+        "count": 1,
+        "types": {
+          "string": 1
+        }
+      },
+      "minQuestsForConclusion": {
+        "count": 1,
+        "types": {
+          "number": 1
+        }
+      },
+      "secrets": {
+        "count": 1,
+        "types": {
+          "array": 1
+        }
+      },
+      "status": {
+        "count": 1,
+        "types": {
+          "string": 1
+        }
+      },
+      "surfacePremise": {
+        "count": 1,
+        "types": {
+          "string": 1
+        }
+      },
+      "theme": {
+        "count": 1,
+        "types": {
+          "string": 1
+        }
+      },
+      "title": {
+        "count": 1,
+        "types": {
+          "string": 1
+        }
+      }
+    },
+    "record_count": 1,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/Arc.html",
+    "diff": "../../diff.json"
+  }
+}

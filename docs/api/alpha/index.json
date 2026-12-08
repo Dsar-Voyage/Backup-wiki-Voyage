@@ -1,0 +1,110 @@
+{
+  "branch": "alpha",
+  "version": {
+    "document": {
+      "heroesVersion": 39,
+      "compatibilityRevision": 2
+    },
+    "savedVersion": {
+      "compatibilityRevision": 0,
+      "heroesVersion": 39
+    },
+    "pendingVersionUpgrade": {
+      "sourceVersion": {
+        "compatibilityRevision": 0,
+        "heroesVersion": 39
+      },
+      "targetVersion": {
+        "compatibilityRevision": 2,
+        "heroesVersion": 39
+      }
+    },
+    "apiVersion": "1.5.0-preview",
+    "last_checked": "2026-12-08T11:45:00Z"
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "last_built_utc": "2026-12-08",
+  "scope": "Checked-in snapshots; field survey is production only.",
+  "validation": {
+    "draft": {
+      "errors": [],
+      "stage": "draft",
+      "valid": true,
+      "warnings": []
+    },
+    "publish": {
+      "errors": [],
+      "stage": "publish",
+      "valid": true,
+      "warnings": []
+    }
+  },
+  "records": {
+    "Realm": "records/Realm.json",
+    "Region": "records/Region.json",
+    "Location": "records/Location.json",
+    "Transform": "records/Transform.json",
+    "Area": "records/Area.json",
+    "Faction": "records/Faction.json",
+    "NPC": "records/NPC.json",
+    "WorldLore": "records/WorldLore.json",
+    "ItemDefinition": "records/ItemDefinition.json",
+    "NPCType": "records/NPCType.json",
+    "Resource": "records/Resource.json",
+    "Skill": "records/Skill.json",
+    "Ability": "records/Ability.json",
+    "StoryStart": "records/StoryStart.json",
+    "GameMode": "records/GameMode.json",
+    "Trait": "records/Trait.json",
+    "TraitCategory": "records/TraitCategory.json",
+    "PremadeCharacter": "records/PremadeCharacter.json",
+    "Quest": "records/Quest.json",
+    "Arc": "records/Arc.json",
+    "QuestTrigger": "records/QuestTrigger.json",
+    "TriggerDefinition": "records/TriggerDefinition.json",
+    "NarrativeEvent": "records/NarrativeEvent.json",
+    "WorldVoice": "records/WorldVoice.json"
+  },
+  "settings": {
+    "narratorStyle": "settings/narratorStyle.json",
+    "successLevelSettings": "settings/successLevelSettings.json",
+    "death": "settings/death.json",
+    "endGame": "settings/endGame.json",
+    "relationshipStages": "settings/relationshipStages.json",
+    "locationSettings": "settings/locationSettings.json",
+    "itemSettings": "settings/itemSettings.json",
+    "combatSettings": "settings/combatSettings.json",
+    "otherSettings": "settings/otherSettings.json",
+    "progressionSettings": "settings/progressionSettings.json",
+    "skillSettings": "settings/skillSettings.json",
+    "storySettings": "settings/storySettings.json",
+    "characterCreationMusic": "settings/characterCreationMusic.json",
+    "gameplayMusicSettings": "settings/gameplayMusicSettings.json",
+    "attributeSettings": "settings/attributeSettings.json",
+    "nameFilterSettings": "settings/nameFilterSettings.json",
+    "tipSettings": "settings/tipSettings.json",
+    "characterCreationSettings": "settings/characterCreationSettings.json",
+    "authorSeeds": "settings/authorSeeds.json",
+    "characterArchetypes": "settings/characterArchetypes.json",
+    "locationArchetypes": "settings/locationArchetypes.json",
+    "regionArchetypes": "settings/regionArchetypes.json",
+    "encounterElements": "settings/encounterElements.json",
+    "randomNames": "settings/randomNames.json",
+    "mods": "settings/mods.json",
+    "aiInstructions": "settings/aiInstructions.json",
+    "heroesVersion": "settings/heroesVersion.json",
+    "compatibilityRevision": "settings/compatibilityRevision.json"
+  },
+  "links": {
+    "openapi": "openapi.json",
+    "skeleton": "../../alpha/skeleton.json",
+    "diff": "../diff.json",
+    "html": "../../alpha/index.html"
+  },
+  "counts": {
+    "records": 24,
+    "settings": 28,
+    "operations": 60,
+    "starter_entities": 18
+  }
+}

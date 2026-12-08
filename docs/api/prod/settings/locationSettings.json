@@ -1,0 +1,84 @@
+{
+  "branch": "prod",
+  "key": "locationSettings",
+  "path": "initialGameState.locationSettings",
+  "default": {
+    "regionSize": 100,
+    "simpleRadius": 2,
+    "complexRadius": 5,
+    "regionLocationCount": 8,
+    "avgTravelDistance": 20,
+    "minTravelDistance": 5,
+    "newRegionGenerationEnabled": true,
+    "regionMapBorderFeatheringEnabled": false,
+    "encountersEnabled": false
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "avgTravelDistance": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "complexRadius": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "encountersEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "minTravelDistance": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "newRegionGenerationEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "regionLocationCount": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "regionMapBorderFeatheringEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "regionSize": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "simpleRadius": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/locationSettings.html"
+  }
+}

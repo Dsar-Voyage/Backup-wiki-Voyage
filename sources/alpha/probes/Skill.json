@@ -1,0 +1,32 @@
+{
+  "probe": "blank world + one entity with an empty Skill component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Skill.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Skill.attribute"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Skill.type"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Skill.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Skill.startingItems"
+    }
+  ],
+  "warnings": []
+}

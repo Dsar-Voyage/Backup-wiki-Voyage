@@ -1,0 +1,22 @@
+{
+  "probe": "blank world + one entity with an empty TraitCategory component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.TraitCategory.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+      "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
+      "path": "$.entities.PrObE001.components.TraitCategory.traits"
+    }
+  ],
+  "warnings": []
+}

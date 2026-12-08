@@ -1,0 +1,32 @@
+{
+  "branch": "alpha",
+  "key": "endGame",
+  "path": "initialGameState.endGame",
+  "default": {
+    "win": {
+      "endCondition": "win",
+      "instructions": "Narrate a satisfying victory ending that celebrates what the party accomplished and resolves the major stakes."
+    },
+    "lose": {
+      "endCondition": "lose",
+      "instructions": "Narrate a meaningful failure ending that makes the consequences clear while giving the adventure a sense of closure."
+    },
+    "end": {
+      "endCondition": "end",
+      "instructions": "Narrate a neutral ending that gracefully closes the adventure and gives the story a final sense of completion."
+    }
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->alpha": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../alpha/settings/endGame.html"
+  }
+}

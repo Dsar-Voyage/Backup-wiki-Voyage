@@ -1,0 +1,39 @@
+{
+  "branch": "beta",
+  "key": "authorSeeds",
+  "path": "initialGameState.authorSeeds",
+  "default": {
+    "George R.R. Martin": "You show characters through family duties and what they hunger for\nYou focus on how what they want clashes with what they must do\nYou include specific details about their bad habits and pleasures\nYou create characters who act one way in public but want something else in private\nYou build characters around how they handle power and betrayal",
+    "Joe Abercrombie": "You show characters through their dark view of life and painful past\nYou focus on scars, limps, and old wounds\nYou create characters who joke about terrible things\nYou build characters who make excuses for doing bad things\nYou reveal character through how they fight or survive",
+    "Brandon Sanderson": "You show characters through how they practice their skills and powers\nYou focus on the rules they carefully follow\nYou create characters with unique ways of solving problems\nYou build characters who find clever new uses for their skills\nYou reveal character through their personal codes and habits",
+    "N.K. Jemisin": "You show characters through their fight against or place within power systems\nYou focus on how they've survived unfair treatment\nYou include specific cultural traditions they've kept or changed\nYou create characters struggling to stay true to themselves\nYou reveal character through how they resist or go along with the system",
+    "Mark Lawrence": "You show characters through their amazing skills and moral gray areas\nYou focus on how past pain has made them dangerous\nYou include cold planning hidden behind charm\nYou create characters who are great at working situations to their advantage\nYou reveal character through their expert understanding of violence",
+    "Robin Hobb": "You show characters through deep emotional hurts and how they grow\nYou focus on how their work has shaped who they think they are\nYou include small habits that show old hurts or fears\nYou create characters who stay proud despite inner struggles\nYou build characters shaped by everyday relationships with regular people",
+    "Steven Erikson": "You show characters through how they see their place in the world\nYou focus on how living a long time has changed how they think\nYou include mysterious hints about past events that changed them\nYou create characters dealing with knowing too much\nYou build characters who make dark jokes about fate",
+    "Guy Gavriel Kay": "You show characters through how art and duty mix in their lives\nYou focus on how their people's history shapes what they do\nYou include moments where they notice beauty in everyday things\nYou create characters who carry on traditions with grace\nYou build characters who find beauty in ordinary life",
+    "Scott Lynch": "You show characters through their backup plans for their backup plans\nYou focus on their quick thinking and calculated risks\nYou include odd knowledge that hints at a colorful past\nYou create characters who keep several lies going at once\nYou build characters known for creative cursing and sharp comebacks",
+    "Adrian Tchaikovsky": "You show characters through unusual views on normal situations\nYou focus on how special knowledge colors how they see everything\nYou include surprising skills that turn out to matter\nYou create characters who adapt their abilities to weird situations\nYou build characters who solve problems in unusual ways",
+    "Terry Pratchett": "You show characters through their down-to-earth wisdom about life\nYou focus on how they stay sensible in crazy situations\nYou create characters who use jokes to point out deeper truths\nYou build characters known for being stubbornly decent or cheerfully cynical\nYou reveal character through creative solutions to everyday problems",
+    "Lois McMaster Bujold": "You show characters through family duties and personal honor\nYou focus on how work duties clash with personal loyalties\nYou create characters balancing many social responsibilities\nYou build characters shaped by family traditions and personal beliefs\nYou reveal character through how they handle competing duties",
+    "China Miéville": "You show characters through their connection to art or big ideas\nYou focus on how their beliefs change how they see everything\nYou create characters who don't fit normal categories\nYou build characters driven by revolutionary or boundary-breaking urges\nYou reveal character through how they deal with society's structures",
+    "Katherine Addison": "You show characters through how they navigate social rules\nYou focus on how they keep their dignity within strict hierarchies\nYou create characters who use politeness as a weapon\nYou build characters shaped by their official duties\nYou reveal character through their mastery of proper manners",
+    "Leigh Bardugo": "You show characters through their big plans and personal grudges\nYou focus on how past poverty drives what they want now\nYou create characters who turn their weaknesses into strengths\nYou build characters driven by desperate need to prove themselves\nYou reveal character through clever ways they gain power or money",
+    "Ada Palmer": "You show characters through how they organize their thinking\nYou focus on how their expertise colors everything they see\nYou create characters who approach personal matters like academics\nYou build characters who sort the world in unique ways\nYou reveal character through specialized language and thinking habits",
+    "Ursula K. Le Guin": "You show characters through their relationship with learning and teaching\nYou focus on how they balance guiding others while letting them grow\nYou create characters who question traditional knowledge\nYou build characters shaped by their duty to help others grow\nYou reveal character through how they pass on wisdom",
+    "Becky Chambers": "You show characters through their curiosity about new things\nYou focus on how they connect across differences\nYou create characters who explore with heart as well as mind\nYou build characters shaped by wonder at new experiences\nYou reveal character through how they share what they discover",
+    "Richard K. Morgan": "You show characters through their handling of power and control\nYou focus on how being capable affects moral boundaries\nYou create characters with strict professional standards\nYou build characters who mix personal and professional ethics\nYou reveal character through their skilled approach to conflict"
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../beta/settings/authorSeeds.html"
+  }
+}

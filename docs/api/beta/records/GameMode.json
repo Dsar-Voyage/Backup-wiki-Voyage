@@ -1,0 +1,83 @@
+{
+  "branch": "beta",
+  "component": {
+    "name": "GameMode",
+    "old_list": "gameModes",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.GameMode.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.GameMode.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.instructions but instead got: undefined",
+      "path": "$.entities.PrObE001.components.GameMode.instructions"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty GameMode component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.GameMode.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.description but instead got: undefined",
+        "path": "$.entities.PrObE001.components.GameMode.description"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.instructions but instead got: undefined",
+        "path": "$.entities.PrObE001.components.GameMode.instructions"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {},
+    "record_count": null,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../beta/records/GameMode.html",
+    "diff": "../../diff.json"
+  }
+}

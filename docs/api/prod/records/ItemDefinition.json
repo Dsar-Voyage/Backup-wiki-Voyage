@@ -1,0 +1,178 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "ItemDefinition",
+    "old_list": "itemTypes",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.category"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty ItemDefinition component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.ItemDefinition.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+        "path": "$.entities.PrObE001.components.ItemDefinition.category"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
+        "path": "$.entities.PrObE001.components.ItemDefinition.description"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+        "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "bonuses": {
+        "count": 448,
+        "types": {
+          "array": 448
+        }
+      },
+      "bonuses[].type": {
+        "count": 448,
+        "types": {
+          "string": 448
+        }
+      },
+      "bonuses[].value": {
+        "count": 448,
+        "types": {
+          "number": 448
+        }
+      },
+      "bonuses[].variable": {
+        "count": 448,
+        "types": {
+          "string": 448
+        }
+      },
+      "category": {
+        "count": 448,
+        "types": {
+          "string": 448
+        }
+      },
+      "description": {
+        "count": 448,
+        "types": {
+          "string": 448
+        }
+      },
+      "imageFocusX": {
+        "count": 87,
+        "types": {
+          "number": 87
+        }
+      },
+      "imageFocusY": {
+        "count": 87,
+        "types": {
+          "number": 87
+        }
+      },
+      "imageUrl": {
+        "count": 87,
+        "types": {
+          "string": 87
+        }
+      },
+      "imageZoom": {
+        "count": 87,
+        "types": {
+          "number": 87
+        }
+      },
+      "mediaContent": {
+        "count": 5,
+        "types": {
+          "string": 5
+        }
+      },
+      "name": {
+        "count": 448,
+        "types": {
+          "string": 448
+        }
+      },
+      "slot": {
+        "count": 378,
+        "types": {
+          "string": 378
+        }
+      },
+      "tier": {
+        "count": 86,
+        "types": {
+          "string": 86
+        }
+      }
+    },
+    "record_count": 448,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/ItemDefinition.html",
+    "diff": "../../diff.json"
+  }
+}

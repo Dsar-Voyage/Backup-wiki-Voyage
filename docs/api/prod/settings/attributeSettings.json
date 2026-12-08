@@ -1,0 +1,98 @@
+{
+  "branch": "prod",
+  "key": "attributeSettings",
+  "path": "initialGameState.attributeSettings",
+  "default": {
+    "attributeNames": [
+      "strength",
+      "dexterity",
+      "constitution",
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
+    "lowAttributeTraits": {},
+    "maxStartingAttribute": 16,
+    "lowAttributeThreshold": 2,
+    "attributeBonusModifier": 2.5,
+    "attributeStatModifiers": {},
+    "attributeDamageModifiers": {},
+    "attributeDamageReductionModifiers": {},
+    "startingAttributeValue": 8,
+    "startingAttributePoints": 16
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "attributeBonusModifier": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "attributeDamageModifiers": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "attributeDamageReductionModifiers": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "attributeNames": {
+        "count": 3,
+        "types": {
+          "array": 3
+        }
+      },
+      "attributeStatModifiers": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "lowAttributeThreshold": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "lowAttributeTraits": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "maxStartingAttribute": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "startingAttributePoints": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "startingAttributeValue": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/attributeSettings.html"
+  }
+}

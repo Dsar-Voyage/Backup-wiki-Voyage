@@ -1,0 +1,32 @@
+{
+  "probe": "blank world + one entity with an empty Ability component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Ability.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Ability.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Ability.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Ability.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Ability.0.0.requirements but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Ability.requirements"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Ability.0.0.bonus but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Ability.bonus"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Ability.0.0.cooldown but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Ability.cooldown"
+    }
+  ],
+  "warnings": []
+}

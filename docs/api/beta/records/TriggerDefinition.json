@@ -1,0 +1,320 @@
+{
+  "branch": "beta",
+  "component": {
+    "name": "TriggerDefinition",
+    "old_list": "triggerDefinitions",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.TriggerDefinition.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
+      "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
+      "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.trigger-malformed",
+      "message": "Trigger \"PrObE001\" is malformed (missing conditions or effects)",
+      "path": "$.entities.PrObE001.components.TriggerDefinition"
+    }
+  ],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty TriggerDefinition component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.TriggerDefinition.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
+        "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
+        "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
+      },
+      {
+        "code": "game-state.invariant.trigger-malformed",
+        "message": "Trigger \"PrObE001\" is malformed (missing conditions or effects)",
+        "path": "$.entities.PrObE001.components.TriggerDefinition"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {
+    "social_npc_shared_activity": {
+      "id": "social_npc_shared_activity",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_shared_activity",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "With friendly or allied NPCs present, the player starts singing or humming, shares a meal or drink, or invites a companion to a simple shared activity such as walking, sitting together, or playing a game."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player sings around NPCs, shares food or drink with them, or invites companions to a simple activity, narrate relevant friendly NPCs responding and join in when willing and able. Show them doing the activity with the player in ways that fit their personalities."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 0
+        }
+      }
+    },
+    "social_npc_celebration_or_toast": {
+      "id": "social_npc_celebration_or_toast",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_celebration_or_toast",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player celebrates a victory, success, or good news, or proposes a toast. Friendly or allied NPCs are present to hear or participate."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player celebrates a success or proposes a toast with companions, narrate relevant companions acknowledging what they are celebrating or toasting and join in. Keep their reactions brief, in character, and suited to the occasion."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 1
+        }
+      }
+    },
+    "social_npc_quiet_companionship": {
+      "id": "social_npc_quiet_companionship",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_quiet_companionship",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player deliberately pauses to enjoy scenery or share a peaceful, quiet moment with friendly or allied NPCs present, such as watching a sunset, sitting beside a fire, or resting under the stars."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player enjoys scenery or a peaceful, quiet moment with companions, narrate nearby companions sharing it through small gestures or brief observations. Respond to what the player notices, and preserve silence when they choose it."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 2
+        }
+      }
+    },
+    "social_npc_banter_or_gossip": {
+      "id": "social_npc_banter_or_gossip",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_banter_or_gossip",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player tells a joke, makes a witty remark, or shares gossip, a rumor, or hearsay with an NPC or group able to hear them."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player jokes with NPCs or shares gossip with them, narrate relevant NPCs reacting to what was actually said with an in-character quip, observation, or question. Keep the exchange brief and leave room for the player to continue."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 3
+        }
+      }
+    },
+    "social_npc_personal_conversation": {
+      "id": "social_npc_personal_conversation",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_personal_conversation",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player shares a personal memory or story with an NPC or group, or asks an NPC how they are doing, how their day was, or about their life or past. The relevant NPCs are present and able to converse."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player shares a memory or personal story with an NPC, narrate relevant NPCs engaging with a specific detail or ask a natural follow-up question. If the player asks an NPC about their wellbeing, day, or past, give a specific, brief answer that fits the NPC's personality and willingness to share."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 4
+        }
+      }
+    },
+    "social_npc_receive_kindness": {
+      "id": "social_npc_receive_kindness",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_receive_kindness",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player offers an NPC a sincere compliment, praise, comfort, sympathy, or condolences, and the NPC can perceive the gesture."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player offers an NPC a compliment, praise, comfort, or condolences, narrate the addressed NPC acknowledging the specific kindness through words or a gesture. Match their response to their personality, feelings, and relationship with the player."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 5
+        }
+      }
+    },
+    "social_npc_support_or_advice": {
+      "id": "social_npc_support_or_advice",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_support_or_advice",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player shares a personal worry, fear, or concern with a friendly or allied NPC or group, or asks a friendly or allied NPC for advice about a situation, decision, or problem. The relevant NPCs are present and able to respond."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player shares a worry with an NPC or asks them for advice, narrate relevant companions listening and engage with the specific concern. Offer acknowledgment or, when requested, brief practical advice grounded in the NPC's experience."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 6
+        }
+      }
+    },
+    "social_npc_apology_and_repair": {
+      "id": "social_npc_apology_and_repair",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_apology_and_repair",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player apologizes to an NPC for something they did or said, and the NPC is present and able to hear or perceive the apology."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player apologizes to an NPC, narrate the addressed NPC acknowledging the apology and respond to the specific harm. Match their reaction to their personality and relationship with the player, without requiring forgiveness."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 7
+        }
+      }
+    },
+    "social_npc_greeting_or_introduction": {
+      "id": "social_npc_greeting_or_introduction",
+      "components": {
+        "TriggerDefinition": {
+          "name": "social_npc_greeting_or_introduction",
+          "recurring": true,
+          "conditions": [
+            {
+              "type": "action",
+              "query": "The player directly greets an NPC, says hello, or introduces themselves to an NPC who is present and able to perceive the greeting."
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "If the player greets or introduces themselves to an NPC, narrate the NPC responding in character and engage with them. Narrate a brief introduction when appropriate for a first meeting; recognize familiar players without repeating introductions."
+            }
+          ]
+        },
+        "Template": {},
+        "Order": {
+          "order": 8
+        }
+      }
+    }
+  },
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {},
+    "record_count": null,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../beta/records/TriggerDefinition.html",
+    "diff": "../../diff.json"
+  }
+}

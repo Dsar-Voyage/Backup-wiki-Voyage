@@ -1,0 +1,16 @@
+{
+  "savedVersion": {
+    "compatibilityRevision": 0,
+    "heroesVersion": 38
+  },
+  "pendingVersionUpgrade": {
+    "sourceVersion": {
+      "compatibilityRevision": 0,
+      "heroesVersion": 38
+    },
+    "targetVersion": {
+      "compatibilityRevision": 7,
+      "heroesVersion": 38
+    }
+  }
+}

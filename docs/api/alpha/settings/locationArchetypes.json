@@ -1,0 +1,31 @@
+{
+  "branch": "alpha",
+  "key": "locationArchetypes",
+  "path": "initialGameState.locationArchetypes",
+  "default": {
+    "Web of Corruption": "Atmosphere:\n- subtle unease\n- calculated normalcy\n- veiled exchanges\n\nTensions:\n- appearance vs reality\n- profit vs principle\n- loyalty vs gain\n\nPatterns:\n- private conversations\n- unexplained prosperity\n- selective access\n\nSecrets:\n- hidden connections\n- unofficial arrangements\n- compromised figures",
+    "Power Struggle": "Atmosphere:\n- underlying tension\n- careful politeness\n- measured words\n\nTensions:\n- established vs emerging\n- stability vs change\n- influence vs resistance\n\nPatterns:\n- group territories\n- social signals\n- status displays\n\nSecrets:\n- quiet agreements\n- shifting loyalties\n- pressure points",
+    "True Believers": "Atmosphere:\n- earnest conviction\n- shared customs\n- group identity\n\nTensions:\n- tradition vs practicality\n- belief vs doubt\n- unity vs individuality\n\nPatterns:\n- regular rituals\n- shared spaces\n- ranked positions\n\nSecrets:\n- private doubts\n- adapted practices\n- hidden costs",
+    "Living History": "Atmosphere:\n- layered time\n- preserved memories\n- continued use\n\nTensions:\n- old ways vs new needs\n- memory vs progress\n- preservation vs adaptation\n\nPatterns:\n- repurposed spaces\n- maintained traditions\n- generational knowledge\n\nSecrets:\n- forgotten purposes\n- abandoned sections\n- old stories",
+    "Exchange Hub": "Atmosphere:\n- bustling activity\n- mixed influences\n- practical energy\n\nTensions:\n- competition vs cooperation\n- local vs foreign\n- tradition vs opportunity\n\nPatterns:\n- meeting points\n- specialized spaces\n- social mixing\n\nSecrets:\n- insider arrangements\n- unofficial trades\n- valuable information",
+    "Knowledge Cache": "Atmosphere:\n- accumulated wisdom\n- selective access\n- preserved learning\n\nTensions:\n- sharing vs hoarding\n- theory vs practice\n- old knowledge vs new\n\nPatterns:\n- organized collections\n- study spaces\n- information flow\n\nSecrets:\n- restricted materials\n- lost techniques\n- hidden archives",
+    "Sanctuary": "Atmosphere:\n- guarded peace\n- maintained boundaries\n- careful welcome\n\nTensions:\n- protection vs isolation\n- safety vs growth\n- trust vs caution\n\nPatterns:\n- defensive arrangements\n- communal spaces\n- escape routes\n\nSecrets:\n- emergency provisions\n- hidden defenders\n- concealed exits",
+    "Crossroads": "Atmosphere:\n- constant movement\n- cultural blending\n- temporary bonds\n\nTensions:\n- transient vs permanent\n- exchange vs security\n- opportunity vs risk\n\nPatterns:\n- marked pathways\n- temporary shelters\n- information exchange\n\nSecrets:\n- smuggled goods\n- underground networks\n- traveler's lore",
+    "Time Anchor": "Atmosphere:\n- stubborn permanence\n- daily rhythms\n- reliable presence\n\nTensions:\n- routine vs change\n- efficiency vs tradition\n- service vs survival\n\nPatterns:\n- repeated activities\n- worn paths\n- familiar faces\n\nSecrets:\n- small adaptations\n- quiet innovations\n- personal stories",
+    "Gathering Thread": "Atmosphere:\n- casual comfort\n- shared moments\n- informal bonds\n\nTensions:\n- privacy vs community\n- personal vs shared\n- old ties vs new\n\nPatterns:\n- natural meeting points\n- exchanged news\n- overlapping lives\n\nSecrets:\n- unspoken understandings\n- community arrangements\n- mutual support",
+    "Quiet Craft": "Atmosphere:\n- focused dedication\n- practiced skill\n- absorbed attention\n\nTensions:\n- mastery vs practicality\n- quality vs demand\n- technique vs innovation\n\nPatterns:\n- specialized tools\n- work rhythms\n- material storage\n\nSecrets:\n- trade secrets\n- personal techniques\n- material sources"
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->alpha": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../alpha/settings/locationArchetypes.html"
+  }
+}

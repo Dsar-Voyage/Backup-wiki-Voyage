@@ -1,0 +1,126 @@
+{
+  "branch": "prod",
+  "key": "combatSettings",
+  "path": "initialGameState.combatSettings",
+  "default": {
+    "tierXPRewards": {
+      "trivial": 10,
+      "weak": 50,
+      "average": 100,
+      "strong": 150,
+      "elite": 200,
+      "boss": 400,
+      "mythic": 1000
+    },
+    "abilityCooldown": 20,
+    "abilityBonus": 10,
+    "npcDailyHealingAmount": 999,
+    "damageTypes": [
+      "piercing",
+      "slashing",
+      "bludgeoning",
+      "poisoning",
+      "fire",
+      "lightning",
+      "wind",
+      "water",
+      "arcane",
+      "light",
+      "dark",
+      "psychic"
+    ],
+    "damageTypePresentation": {}
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "abilityBonus": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "abilityCooldown": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "damageTypePresentation": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "damageTypes": {
+        "count": 3,
+        "types": {
+          "array": 3
+        }
+      },
+      "npcDailyHealingAmount": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tierXPRewards": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tierXPRewards.average": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tierXPRewards.boss": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tierXPRewards.elite": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tierXPRewards.mythic": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tierXPRewards.strong": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tierXPRewards.trivial": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tierXPRewards.weak": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/combatSettings.html"
+  }
+}

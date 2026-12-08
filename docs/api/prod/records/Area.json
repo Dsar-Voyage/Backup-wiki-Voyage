@@ -1,0 +1,200 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "Area",
+    "old_list": "unassignedAreas",
+    "world_definition": false,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Area.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Area.paths"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.area-location-required",
+      "message": "Area \"PrObE001\" has no Location. Assign it to a Location before saving or publishing.",
+      "path": "$.entities.PrObE001.components.Area"
+    }
+  ],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Area component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Area.description"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Area.paths"
+      },
+      {
+        "code": "game-state.invariant.area-location-required",
+        "message": "Area \"PrObE001\" has no Location. Assign it to a Location before saving or publishing.",
+        "path": "$.entities.PrObE001.components.Area"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "description": {
+        "count": 1925,
+        "types": {
+          "string": 1925
+        }
+      },
+      "images": {
+        "count": 1916,
+        "types": {
+          "object": 1916
+        }
+      },
+      "images.establishingShot": {
+        "count": 1916,
+        "types": {
+          "object": 1916
+        }
+      },
+      "images.establishingShot.crop": {
+        "count": 1916,
+        "types": {
+          "object": 1916
+        }
+      },
+      "images.establishingShot.crop.focus": {
+        "count": 1916,
+        "types": {
+          "object": 1916
+        }
+      },
+      "images.establishingShot.crop.focus.x": {
+        "count": 1916,
+        "types": {
+          "number": 1916
+        }
+      },
+      "images.establishingShot.crop.focus.y": {
+        "count": 1916,
+        "types": {
+          "number": 1916
+        }
+      },
+      "images.establishingShot.crop.zoom": {
+        "count": 1916,
+        "types": {
+          "number": 1916
+        }
+      },
+      "images.establishingShot.imageUrl": {
+        "count": 1916,
+        "types": {
+          "string": 1916
+        }
+      },
+      "name": {
+        "count": 1925,
+        "types": {
+          "string": 1925
+        }
+      },
+      "paths": {
+        "count": 1925,
+        "types": {
+          "array": 1925
+        }
+      }
+    },
+    "record_count": 1925,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [
+        {
+          "component": "Area",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Area.paths"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Area.description"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Description.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Name.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Place.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Transform.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/Area.html",
+    "diff": "../../diff.json"
+  }
+}

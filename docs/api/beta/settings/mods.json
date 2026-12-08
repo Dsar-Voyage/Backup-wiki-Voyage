@@ -1,0 +1,19 @@
+{
+  "branch": "beta",
+  "key": "mods",
+  "path": "initialGameState.mods",
+  "default": [],
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../beta/settings/mods.html"
+  }
+}

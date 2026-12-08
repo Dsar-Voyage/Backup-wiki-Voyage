@@ -1,0 +1,137 @@
+{
+  "branch": "prod",
+  "key": "progressionSettings",
+  "path": "initialGameState.progressionSettings",
+  "default": {
+    "startingCharacterLevelUpRequirement": 1000,
+    "extraRequiredXPPerCharacterLevel": 400,
+    "maxCharacterLevel": 100,
+    "abilityPointEveryLevels": 1,
+    "abilityPointsPerGrant": 1,
+    "attributePointEveryLevels": 5,
+    "attributePointsPerGrant": 1,
+    "maxAttributeValue": 999,
+    "traitPickEveryLevels": 10,
+    "traitPicksPerGrant": 1,
+    "locationDiscoveryXP": 10,
+    "levelUpTraitPool": [],
+    "milestoneTitles": [
+      {
+        "levelGranted": 1,
+        "title": "Initiate"
+      },
+      {
+        "levelGranted": 10,
+        "title": "Adept"
+      },
+      {
+        "levelGranted": 20,
+        "title": "Veteran"
+      },
+      {
+        "levelGranted": 30,
+        "title": "Expert"
+      },
+      {
+        "levelGranted": 40,
+        "title": "Master"
+      },
+      {
+        "levelGranted": 50,
+        "title": "Legend"
+      }
+    ]
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "abilityPointEveryLevels": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "abilityPointsPerGrant": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "attributePointEveryLevels": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "attributePointsPerGrant": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "extraRequiredXPPerCharacterLevel": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "levelUpTraitPool": {
+        "count": 3,
+        "types": {
+          "array": 3
+        }
+      },
+      "locationDiscoveryXP": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "maxAttributeValue": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "maxCharacterLevel": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "milestoneTitles": {
+        "count": 3,
+        "types": {
+          "array": 3
+        }
+      },
+      "startingCharacterLevelUpRequirement": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "traitPickEveryLevels": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "traitPicksPerGrant": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/progressionSettings.html"
+  }
+}

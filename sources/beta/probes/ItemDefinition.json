@@ -1,0 +1,27 @@
+{
+  "probe": "blank world + one entity with an empty ItemDefinition component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.category"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+      "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
+    }
+  ],
+  "warnings": []
+}

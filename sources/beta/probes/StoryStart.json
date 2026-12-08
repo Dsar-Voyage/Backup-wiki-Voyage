@@ -1,0 +1,32 @@
+{
+  "probe": "blank world + one entity with an empty StoryStart component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.StoryStart.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.StoryStart.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.storyStart but instead got: undefined",
+      "path": "$.entities.PrObE001.components.StoryStart.storyStart"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locations but instead got: undefined",
+      "path": "$.entities.PrObE001.components.StoryStart.locations"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locationAreas but instead got: undefined",
+      "path": "$.entities.PrObE001.components.StoryStart.locationAreas"
+    }
+  ],
+  "warnings": []
+}

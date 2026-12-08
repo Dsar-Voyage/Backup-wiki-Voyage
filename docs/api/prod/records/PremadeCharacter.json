@@ -1,0 +1,144 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "PremadeCharacter",
+    "old_list": "premadeCharacters",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.PremadeCharacter.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+      "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.PremadeCharacter.description"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty PremadeCharacter component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.PremadeCharacter.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+        "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
+        "path": "$.entities.PrObE001.components.PremadeCharacter.description"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "backstory": {
+        "count": 20,
+        "types": {
+          "string": 20
+        }
+      },
+      "description": {
+        "count": 31,
+        "types": {
+          "string": 31
+        }
+      },
+      "gender": {
+        "count": 31,
+        "types": {
+          "string": 31
+        }
+      },
+      "name": {
+        "count": 31,
+        "types": {
+          "string": 31
+        }
+      },
+      "portraitFocusX": {
+        "count": 11,
+        "types": {
+          "number": 11
+        }
+      },
+      "portraitFocusY": {
+        "count": 11,
+        "types": {
+          "number": 11
+        }
+      },
+      "portraitUrl": {
+        "count": 31,
+        "types": {
+          "string": 31
+        }
+      },
+      "portraitZoom": {
+        "count": 11,
+        "types": {
+          "number": 11
+        }
+      },
+      "traits": {
+        "count": 31,
+        "types": {
+          "array": 31
+        }
+      },
+      "voiceTag": {
+        "count": 31,
+        "types": {
+          "string": 31
+        }
+      }
+    },
+    "record_count": 31,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/PremadeCharacter.html",
+    "diff": "../../diff.json"
+  }
+}

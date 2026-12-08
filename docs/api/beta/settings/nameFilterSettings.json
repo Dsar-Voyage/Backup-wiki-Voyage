@@ -1,0 +1,142 @@
+{
+  "branch": "beta",
+  "key": "nameFilterSettings",
+  "path": "initialGameState.nameFilterSettings",
+  "default": {
+    "Marcus": {
+      "replacements": [
+        "Alex",
+        "Ethan",
+        "Jason",
+        "Ryan",
+        "Owen",
+        "Nathaniel",
+        "Adrian",
+        "Colin",
+        "Scott",
+        "Blake"
+      ]
+    },
+    "Chen": {
+      "replacements": [
+        "Chang",
+        "Cheng",
+        "Chin",
+        "Chow",
+        "Chu",
+        "Chan",
+        "Chai",
+        "Chou"
+      ]
+    },
+    "Wei": {
+      "replacements": [
+        "Wang",
+        "Zhang",
+        "Huang",
+        "Guo",
+        "Shen",
+        "Tang",
+        "Song",
+        "Han"
+      ]
+    },
+    "Lin": {
+      "replacements": [
+        "Liu",
+        "Yang",
+        "Chen",
+        "Zhao",
+        "Wu",
+        "Xu",
+        "Sun",
+        "Ma"
+      ]
+    },
+    "Mira": {
+      "replacements": [
+        "Maya",
+        "Maria",
+        "Myra",
+        "Mina",
+        "Mara",
+        "Mila",
+        "Maia",
+        "Mena"
+      ]
+    },
+    "Elara": {
+      "replacements": [
+        "Thea",
+        "Cora",
+        "Nova",
+        "Vega",
+        "Astra",
+        "Selene",
+        "Orion",
+        "Cassie"
+      ]
+    },
+    "Pip": {
+      "replacements": [
+        "Bramble",
+        "Flicker",
+        "Nim",
+        "Sprout",
+        "Wren",
+        "Lark",
+        "Remy",
+        "Trinket"
+      ]
+    },
+    "Kira": {
+      "replacements": [
+        "Lena",
+        "Anya",
+        "Nyla",
+        "Isla",
+        "Freya",
+        "Ruby",
+        "Sasha",
+        "Zara"
+      ]
+    },
+    "Malik": {
+      "replacements": [
+        "Amir",
+        "Zahir",
+        "Khalid",
+        "Rashid",
+        "Tariq",
+        "Jamal",
+        "Samir",
+        "Karim"
+      ]
+    },
+    "Serra": {
+      "replacements": [
+        "Silvana",
+        "Thalia",
+        "Rowan",
+        "Linnea",
+        "Briar",
+        "Celeste",
+        "Faela",
+        "Sorina"
+      ]
+    }
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../beta/settings/nameFilterSettings.html"
+  }
+}

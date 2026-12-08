@@ -1,0 +1,141 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "Realm",
+    "old_list": "realms",
+    "world_definition": false,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Realm.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Realm.basicInfo"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Realm component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Realm.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Realm.basicInfo"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "basicInfo": {
+        "count": 2,
+        "types": {
+          "string": 2
+        }
+      },
+      "initialKnown": {
+        "count": 2,
+        "types": {
+          "boolean": 2
+        }
+      },
+      "name": {
+        "count": 2,
+        "types": {
+          "string": 2
+        }
+      }
+    },
+    "record_count": 2,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [
+        {
+          "component": "Realm",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Realm.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Realm.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Description.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Name.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Place.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Transform.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/Realm.html",
+    "diff": "../../diff.json"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "branch": "alpha",
+  "component": {
+    "name": "Location",
+    "old_list": "locations",
+    "world_definition": false,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Place.",
+      "path": "$.entities.PrObE001.components.Location"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Name.",
+      "path": "$.entities.PrObE001.components.Location"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Description.",
+      "path": "$.entities.PrObE001.components.Location"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Transform.",
+      "path": "$.entities.PrObE001.components.Location"
+    }
+  ],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.place-role",
+      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+      "path": "$.entities.PrObE001.components.Place"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "game-state.invariant.invalid-reference",
+      "message": "Location \"PrObE001\" needs a containing Region.",
+      "path": "$.entities.PrObE001.components.Transform.parentId"
+    }
+  ],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Location component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Place.",
+        "path": "$.entities.PrObE001.components.Location"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Name.",
+        "path": "$.entities.PrObE001.components.Location"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Description.",
+        "path": "$.entities.PrObE001.components.Location"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Transform.",
+        "path": "$.entities.PrObE001.components.Location"
+      },
+      {
+        "code": "game-state.invariant.place-role",
+        "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+        "path": "$.entities.PrObE001.components.Place"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "game-state.invariant.invalid-reference",
+        "message": "Location \"PrObE001\" needs a containing Region.",
+        "path": "$.entities.PrObE001.components.Transform.parentId"
+      }
+    ]
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {},
+    "record_count": null,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->alpha": {
+      "probes": [
+        {
+          "component": "Location",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "x must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "y must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.region"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Description.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Name.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Place.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Transform.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.invariant.invalid-reference",
+                "message": "Location \"PrObE001\" needs a containing Region.",
+                "path": "$.entities.PrObE001.components.Transform.parentId"
+              }
+            ]
+          }
+        }
+      ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [
+        {
+          "component": "Location",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "x must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "y must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.region"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Description.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Name.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Place.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Transform.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.invariant.invalid-reference",
+                "message": "Location \"PrObE001\" needs a containing Region.",
+                "path": "$.entities.PrObE001.components.Transform.parentId"
+              }
+            ]
+          }
+        }
+      ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../alpha/records/Location.html",
+    "diff": "../../diff.json"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "blank world + one entity with an empty PremadeCharacter component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.PremadeCharacter.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+      "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.PremadeCharacter.description"
+    }
+  ],
+  "warnings": []
+}

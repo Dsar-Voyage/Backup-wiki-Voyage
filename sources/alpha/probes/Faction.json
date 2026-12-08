@@ -1,0 +1,22 @@
+{
+  "probe": "blank world + one entity with an empty Faction component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Faction.factionType"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Faction requires Name.",
+      "path": "$.entities.PrObE001.components.Faction"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Faction requires Description.",
+      "path": "$.entities.PrObE001.components.Faction"
+    }
+  ],
+  "warnings": []
+}

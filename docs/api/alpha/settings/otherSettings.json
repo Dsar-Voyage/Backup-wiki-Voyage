@@ -1,0 +1,24 @@
+{
+  "branch": "alpha",
+  "key": "otherSettings",
+  "path": "initialGameState.otherSettings",
+  "default": {
+    "npcHealthPerLevel": 12,
+    "npcMinHealth": 66,
+    "visualNovelModeByDefault": true,
+    "alwaysRunNPCIntents": false
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->alpha": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../alpha/settings/otherSettings.html"
+  }
+}

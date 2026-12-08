@@ -1,0 +1,35 @@
+{
+  "branch": "prod",
+  "key": "characterCreationSettings",
+  "path": "initialGameState.characterCreationSettings",
+  "default": {
+    "customizationEnabled": true,
+    "premadeCustomizationEnabled": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "customizationEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "premadeCustomizationEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/characterCreationSettings.html"
+  }
+}

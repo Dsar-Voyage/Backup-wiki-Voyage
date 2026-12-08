@@ -1,0 +1,47 @@
+{
+  "branch": "beta",
+  "key": "combatSettings",
+  "path": "initialGameState.combatSettings",
+  "default": {
+    "tierXPRewards": {
+      "trivial": 10,
+      "weak": 50,
+      "average": 100,
+      "strong": 150,
+      "elite": 200,
+      "boss": 400,
+      "mythic": 1000
+    },
+    "abilityCooldown": 20,
+    "abilityBonus": 10,
+    "npcDailyHealingAmount": 999,
+    "damageTypes": [
+      "piercing",
+      "slashing",
+      "bludgeoning",
+      "poisoning",
+      "fire",
+      "lightning",
+      "wind",
+      "water",
+      "arcane",
+      "light",
+      "dark",
+      "psychic"
+    ],
+    "damageTypePresentation": {}
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../beta/settings/combatSettings.html"
+  }
+}

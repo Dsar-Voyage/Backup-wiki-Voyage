@@ -1,0 +1,116 @@
+{
+  "branch": "alpha",
+  "key": "itemSettings",
+  "path": "initialGameState.itemSettings",
+  "default": {
+    "currencyName": "mark",
+    "tiers": {
+      "mundane": {
+        "displayName": "Mundane",
+        "color": "#bcbcbc",
+        "description": "Ordinary items appropriate to the setting.\n\nNew equippable items may have up to 1 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Common everyday goods, broadly available in this world.",
+        "generationAllowed": true,
+        "valueRange": {
+          "min": 1,
+          "max": 100
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 1
+        }
+      },
+      "artisan": {
+        "displayName": "Artisan",
+        "color": "#2fb6ff",
+        "description": "Exceptional craftsmanship or quality without extraordinary properties.\n\nNew equippable items may have up to 2 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Uncommon goods made by skilled craftspeople or specialists.",
+        "generationAllowed": true,
+        "valueRange": {
+          "min": 30,
+          "max": 500
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 2
+        }
+      },
+      "special": {
+        "displayName": "Special",
+        "color": "#ce85ff",
+        "description": "Meaningful magical, supernatural, advanced-technological, or equivalent extraordinary properties relative to this world.\n\nNew equippable items may have up to 3 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Rare extraordinary items found in exceptional places or circumstances.",
+        "generationAllowed": true,
+        "valueRange": {
+          "min": 300,
+          "max": 3000
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 3
+        }
+      },
+      "legendary": {
+        "displayName": "Legendary",
+        "color": "#ff7865",
+        "description": "Artifacts or significant items at the upper end of this world’s hierarchy.\n\nNew equippable items may have up to 4 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Unique or exceedingly rare artifacts, placed deliberately by the creator.",
+        "generationAllowed": false,
+        "valueRange": {
+          "min": 3000,
+          "max": 10000
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 4
+        }
+      }
+    },
+    "tierGenerationEnabled": true,
+    "imageGenerationEnabled": true,
+    "itemSlots": [
+      {
+        "slot": "head",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "body",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "legs",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "feet",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "hands",
+        "category": "Armor",
+        "quantity": 1
+      }
+    ],
+    "itemCategories": [
+      "Currency",
+      "Armor",
+      "Weapon",
+      "Tool",
+      "Consumable"
+    ],
+    "startingItems": []
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->alpha": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../alpha/settings/itemSettings.html"
+  }
+}

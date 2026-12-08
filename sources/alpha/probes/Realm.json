@@ -1,0 +1,32 @@
+{
+  "probe": "blank world + one entity with an empty Realm component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Place.",
+      "path": "$.entities.PrObE001.components.Realm"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Name.",
+      "path": "$.entities.PrObE001.components.Realm"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Description.",
+      "path": "$.entities.PrObE001.components.Realm"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Transform.",
+      "path": "$.entities.PrObE001.components.Realm"
+    },
+    {
+      "code": "game-state.invariant.place-role",
+      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+      "path": "$.entities.PrObE001.components.Place"
+    }
+  ],
+  "warnings": []
+}

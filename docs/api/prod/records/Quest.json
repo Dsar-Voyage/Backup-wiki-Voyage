@@ -1,0 +1,197 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "Quest",
+    "old_list": "quests",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Quest.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Quest.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questSource but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Quest.questSource"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questLocation but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Quest.questLocation"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Quest.0.0.creationTick but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Quest.creationTick"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.0.detailType but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Quest.detailType"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.0.status but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Quest.status"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+      "path": "$.entities.PrObE001.components.Quest"
+    }
+  ],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Quest component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Quest.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Quest.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questSource but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Quest.questSource"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questLocation but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Quest.questLocation"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Quest.0.0.creationTick but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Quest.creationTick"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.0.detailType but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Quest.detailType"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.0.status but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Quest.status"
+      },
+      {
+        "code": "game-state.invariant.unowned-entity",
+        "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+        "path": "$.entities.PrObE001.components.Quest"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "completionCondition": {
+        "count": 112,
+        "types": {
+          "object": 112
+        }
+      },
+      "completionCondition.query": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "completionCondition.type": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "conclusive": {
+        "count": 112,
+        "types": {
+          "boolean": 112
+        }
+      },
+      "detailType": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "mainObjective": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "name": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "questDesignBrief": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "questLocation": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "questSource": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "questStatement": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      },
+      "status": {
+        "count": 112,
+        "types": {
+          "string": 112
+        }
+      }
+    },
+    "record_count": 112,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/Quest.html",
+    "diff": "../../diff.json"
+  }
+}

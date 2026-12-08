@@ -1,0 +1,52 @@
+---
+title: "The scene strip and NPC placement (v38)"
+section: engine
+branches: [prod, beta]
+verified: 2026-12-03
+evidence:
+  - "Test builds on a private copy, Dec 2026: 20 NPCs placed in the party's area, 9-14 shown; moveHere put 10 of 11 missing NPCs on the strip"
+summary: "The scene strip is the row of NPC portraits shown in a scene."
+---
+The scene strip is the row of NPC portraits shown in a scene. In a save, this row is `partyState.sceneNPCs`. When you build a world in v38, you need to know how NPCs enter this strip. Placing an NPC in the party's location/area is not enough on its own.
+
+## How NPCs join and stay on the strip
+
+In v38, an NPC joins the scene strip when the story names them. Once they join, they stay on the strip while they remain in the same place as the party.
+
+Matching an NPC's location/area to the party's does not show them in `partyState.sceneNPCs` by itself. In a test with 20 placed NPCs, only 9-14 were shown on the strip.
+
+> **Warning**: Placement alone does not show an NPC on the scene strip. Setting an NPC's location/area equal to the party's is not enough on its own. An NPC joins when the story names them, or when you put them on the strip with `npc-placement`.
+
+## Using the `npc-placement` effect
+
+When you want to put an NPC on the strip yourself, use the `npc-placement` effect. This effect is valid in v38:
+
+```json
+{ "type": "npc-placement", "npc": "<id>", "operation": "moveHere" }
+```
+
+The effect uses these fields:
+
+| Field | Value | What it does |
+| --- | --- | --- |
+| `type` | `"npc-placement"` | Runs the scene placement effect in v38. |
+| `npc` | `"<id>"` | Targets the NPC by ID. |
+| `operation` | `"moveHere"` or `"moveAway"` | `"moveHere"` puts the NPC on the strip; `"moveAway"` is its counterpart. |
+
+`moveHere` has a counterpart, `moveAway`. There is no other scene effect in v38.
+
+## Trigger timing and moving a whole group
+
+If you use `npc-placement` effects inside triggers, account for trigger timing and effect caps:
+
+- **State-phase timing:** A state-phase trigger's moves show on the NEXT turn. Plan around that timing when you use a state-phase trigger to update the strip.
+- **Effect cap per trigger:** Triggers have a 10-effects-per-trigger cap. Mind this cap when you are moving a whole group of NPCs.
+- **Follower triggers for groups:** When you move a whole group, split the moves across follower triggers instead of putting all the moves in a single trigger.
+
+## Summary
+
+- The row of NPC portraits shown in a scene is the save's `partyState.sceneNPCs`.
+- In v38, an NPC joins the strip when the story names them and stays while they are in the same place as the party.
+- Placement alone (an NPC's location/area equal to the party's) does not show them; in a test with 20 placed NPCs, only 9-14 were shown.
+- The effect `{ "type": "npc-placement", "npc": "<id>", "operation": "moveHere" }` is valid in v38 and puts the NPC on the strip; its counterpart is `moveAway`, and there is no other scene effect.
+- A state-phase trigger's moves show on the NEXT turn. When moving a whole group, split the moves across follower triggers to respect the 10-effects-per-trigger cap.

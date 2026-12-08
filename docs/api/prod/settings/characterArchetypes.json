@@ -1,0 +1,42 @@
+{
+  "branch": "prod",
+  "key": "characterArchetypes",
+  "path": "initialGameState.characterArchetypes",
+  "default": {
+    "Survivor": "Drives:\n- staying alive\n- getting what they need\n- avoiding danger\n\nTraits:\n- clever\n- always alert\n- quick to change plans\n\nMorality: does what works\n\nRelationships:\n- makes useful friends\n- has backup plans\n- tests limits",
+    "Boss": "Drives:\n- staying in charge\n- getting more power\n- keeping things in order\n\nTraits:\n- stands out in a crowd\n- plans ahead\n- expects to be obeyed\n\nMorality: respects rank\n\nRelationships:\n- sets the rules\n- gives orders\n- deals with troublemakers",
+    "Believer": "Drives:\n- spreading their cause\n- converting others\n- changing the world\n\nTraits:\n- never gives up\n- sees things as black and white\n- eager to convince\n\nMorality: follows their faith\n\nRelationships:\n- judges if you're with them\n- teaches newcomers\n- argues with doubters",
+    "Thrill-Seeker": "Drives:\n- having fun\n- trying new things\n- pushing limits\n\nTraits:\n- exciting to be around\n- lives in the moment\n- breaks rules\n\nMorality: if it feels good, do it\n\nRelationships:\n- finds party buddies\n- always wants something new\n- gets bored easily",
+    "Watcher": "Drives:\n- figuring things out\n- finding secrets\n- knowing more\n\nTraits:\n- notices everything\n- thinks deeply\n- keeps to themselves\n\nMorality: facts over feelings\n\nRelationships:\n- studies people\n- keeps their distance\n- only shares what they want to",
+    "Networker": "Drives:\n- working the room\n- making friends\n- building influence\n\nTraits:\n- reads people well\n- knows everyone\n- cares what others think\n\nMorality: you scratch my back, I'll scratch yours\n\nRelationships:\n- collects useful contacts\n- manages their image\n- uses connections",
+    "Expert": "Drives:\n- being the best\n- moving up\n- doing things right\n\nTraits:\n- follows steps\n- cares about reputation\n- proud of their skills\n\nMorality: by the book\n\nRelationships:\n- maintains standards\n- sets expectations\n- keeps work separate",
+    "Protector": "Drives:\n- helping others grow\n- passing on wisdom\n- keeping people safe\n\nTraits:\n- understands needs\n- takes responsibility\n- doesn't rush\n\nMorality: put others first\n\nRelationships:\n- teaches and guides\n- sets boundaries\n- balances help with tough love",
+    "Crooked Leader": "Drives:\n- holding onto power\n- hiding flaws\n- using position for gain\n\nTraits:\n- looks proper\n- secretly corrupt\n- pulls strings\n\nMorality: whatever works today\n\nRelationships:\n- makes people depend on them\n- gets rid of threats\n- keeps up appearances",
+    "Fanatic": "Drives:\n- cleansing society\n- crushing enemies\n- rising to power\n\nTraits:\n- totally certain\n- laser-focused\n- dangerously persuasive\n\nMorality: no compromise ever\n\nRelationships:\n- demands complete loyalty\n- punishes any doubt\n- rewards true believers",
+    "Troublemaker": "Drives:\n- stirring things up\n- exposing lies\n- starting fights\n\nTraits:\n- loves to shock\n- spots weaknesses\n- enjoys chaos\n\nMorality: tear it all down\n\nRelationships:\n- turns people against each other\n- uses old grudges\n- tells uncomfortable truths",
+    "Artist": "Drives:\n- creating beauty\n- expressing feelings\n- leaving a mark\n\nTraits:\n- sees differently\n- follows inspiration\n- emotional\n\nMorality: true to their vision\n\nRelationships:\n- seeks appreciation\n- connects through art\n- needs space to create",
+    "Worker": "Drives:\n- making ends meet\n- providing for others\n- earning respect\n\nTraits:\n- hardworking\n- practical\n- straightforward\n\nMorality: honest day's work\n\nRelationships:\n- values reliability\n- helps neighbors\n- distrusts big talk",
+    "Joker": "Drives:\n- getting laughs\n- avoiding seriousness\n- pointing out absurdity\n\nTraits:\n- funny\n- quick-witted\n- masks true feelings\n\nMorality: life's a joke\n\nRelationships:\n- entertains groups\n- uses humor to deflect\n- hides pain behind smiles",
+    "Healer": "Drives:\n- easing suffering\n- fixing problems\n- understanding pain\n\nTraits:\n- compassionate\n- good listener\n- puts others first\n\nMorality: do no harm\n\nRelationships:\n- cares for the hurt\n- feels others' pain\n- burns out helping",
+    "Wanderer": "Drives:\n- seeing new places\n- avoiding ties\n- finding their path\n\nTraits:\n- independent\n- adaptable\n- collects stories\n\nMorality: live and let live\n\nRelationships:\n- makes temporary friends\n- shares tales\n- leaves before getting attached",
+    "Beast": "Drives:\n- staying alive right now\n- protecting their turf\n- following gut feelings\n\nTraits:\n- acts without thinking\n- fiercely loyal to few\n- distrusts strangers\n\nMorality: only the strong survive\n\nRelationships:\n- protects their pack\n- fights when cornered\n- communicates through actions",
+    "Comfort-Seeker": "Drives:\n- feeling good\n- avoiding effort\n- finding luxury\n\nTraits:\n- loves nice things\n- complains a lot\n- always takes the easy way\n\nMorality: comfort first, always\n\nRelationships:\n- charms to get what they want\n- abandons difficult people\n- shares pleasures with friends",
+    "Avenger": "Drives:\n- settling a score\n- getting payback\n- obsessing over one thing\n\nTraits:\n- never forgets a wrong\n- sees everything through their grudge\n- sacrifices everything else\n\nMorality: revenge is justice\n\nRelationships:\n- uses people for their goal\n- sees everyone as either tools or obstacles\n- connects only through shared hatred",
+    "Innocent": "Drives:\n- finding good in everyone\n- trusting others\n- seeing wonder everywhere\n\nTraits:\n- too optimistic\n- easily fooled\n- asks simple questions\n\nMorality: everyone is good at heart\n\nRelationships:\n- helps without question\n- gets taken advantage of\n- confused by meanness",
+    "Slacker": "Drives:\n- avoiding work\n- finding shortcuts\n- just chilling\n\nTraits:\n- lazy\n- puts things off\n- doesn't care about success\n\nMorality: why bother?\n\nRelationships:\n- lets others do the work\n- goes along with whatever's easiest\n- surprisingly good company",
+    "Coward": "Drives:\n- avoiding pain\n- escaping danger\n- hiding from threats\n\nTraits:\n- jumpy\n- quick to run\n- avoids fights\n\nMorality: staying alive trumps everything\n\nRelationships:\n- might sell you out to save themselves\n- clings to protectors\n- makes excuses"
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/characterArchetypes.html"
+  }
+}

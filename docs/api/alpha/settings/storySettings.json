@@ -1,0 +1,22 @@
+{
+  "branch": "alpha",
+  "key": "storySettings",
+  "path": "initialGameState.storySettings",
+  "default": {
+    "worldBackground": "",
+    "questGenerationGuidance": ""
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->alpha": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../alpha/settings/storySettings.html"
+  }
+}

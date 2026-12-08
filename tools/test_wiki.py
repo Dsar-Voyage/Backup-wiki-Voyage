@@ -1,0 +1,199 @@
+"""Regression tests for source interpretation, Markdown safety and generated links."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from wiki_common import guide_sections, operations, required_issues, public_text, ROOT
+from wiki_markdown import Markdown, front_matter, safe_url
+from diff_branches import changes, named_diff, guide_diff
+from build_site import relative, Site, Page
+from check_links import check
+
+
+class ComparisonTests(unittest.TestCase):
+    def test_missing_is_not_null_and_bool_is_not_number(self):
+        result = changes({'n': None, 'b': True}, {'b': 1, 'added': None})
+        indexed = {x['path']: x for x in result}
+        self.assertFalse(indexed['$.n']['after_exists'])
+        self.assertFalse(indexed['$.added']['before_exists'])
+        self.assertEqual(indexed['$.b']['kind'], 'changed')
+        self.assertTrue(changes({'flag': True}, {'flag': 1}))
+
+    def test_nested_arrays_and_schema_changes(self):
+        diff = named_diff({'Thing': {'properties': {'x': {'type': 'string'}}}},
+                          {'Thing': {'properties': {'x': {'type': 'number'}}}, 'New': {}})
+        self.assertEqual(diff['changed'][0]['changes'][0]['path'], '$.properties.x.type')
+        self.assertEqual(diff['added'][0]['name'], 'New')
+        self.assertEqual(changes([1, 2], [2, 1])[0]['after'], [2, 1])
+
+    def test_inherited_parameters_are_resolved_and_overridden(self):
+        spec = {'components': {'parameters': {'id': {'in': 'path', 'name': 'id', 'required': True}}},
+                'paths': {'/x/{id}': {'parameters': [{'$ref': '#/components/parameters/id'}],
+                                     'get': {'parameters': [{'in': 'query', 'name': 'q'}]},
+                                     'post': {'parameters': [{'in': 'path', 'name': 'id', 'description': 'override'}]}}}}
+        ops = operations(spec)
+        self.assertEqual(len(ops['GET /x/{id}']['parameters']), 2)
+        self.assertEqual(ops['POST /x/{id}']['parameters'][0]['description'], 'override')
+
+    def test_guide_fences_and_short_diffs(self):
+        before = guide_sections('# Guide\n## One\n```md\n## Fake\n```\n## Two\nold')
+        after = guide_sections('# Guide\n## One\n```md\n## Fake\n```\n## Two\n' + '\n'.join('new ' + str(x) for x in range(100)))
+        self.assertEqual(len(before), 3)
+        result = guide_diff(before, after, 'prod', 'alpha')
+        self.assertEqual(len(result), 1)
+        self.assertTrue(result[0]['truncated'])
+        self.assertLessEqual(len(result[0]['hunk'].splitlines()), 32)
+
+    def test_probe_does_not_turn_invariants_into_fields(self):
+        field = {'path': '$.entities.x.components.Area.description', 'message': 'got: undefined', 'code': 'invalid'}
+        invariant = {'path': '$.entities.x.components.Area', 'message': 'Area needs Location', 'code': 'invariant'}
+        baseline = {'path': '$.other', 'message': 'baseline'}
+        required, other = required_issues({'errors': [field, invariant, baseline]}, 'Area', {'errors': [baseline]})
+        self.assertEqual(required, [field])
+        self.assertEqual(other, [invariant])
+
+
+class MarkdownTests(unittest.TestCase):
+    def test_frontmatter_lists_colons_and_comments(self):
+        source = '''---
+title: "Example: title"
+section: engine # comment
+branches: [prod, beta, alpha]
+verified: 2026-12-03 # date
+evidence:
+  - "live test: one, two"
+  - 'validator: check'
+summary: "a # literal"
+---
+## Body
+text'''
+        meta, body = front_matter(source)
+        self.assertEqual(meta['branches'], ['prod', 'beta', 'alpha'])
+        self.assertEqual(meta['evidence'][0], 'live test: one, two')
+        self.assertEqual(meta['summary'], 'a # literal')
+        self.assertIn('## Body', body)
+
+    def test_features_and_duplicate_anchors(self):
+        renderer = Markdown()
+        result = renderer.render('''## A
+Text **strong** and *emphasis* with `x < 2`.
+
+1. First
+   - Child
+2. Second
+
+> **Warning**
+> Check this.
+
+| Key | Value |
+| --- | --- |
+| `a|b` | c\\|d |
+
+```js
+<script>bad()</script>
+```
+## A
+[Next](next.md#part)
+''')
+        self.assertIn('<strong>strong</strong>', result)
+        self.assertIn('<em>emphasis</em>', result)
+        self.assertIn('id="a-2"', result)
+        self.assertIn('<ol start="1">', result)
+        self.assertIn('callout warning', result)
+        self.assertIn('<code>a|b</code>', result)
+        self.assertIn('c|d', result)
+        self.assertNotIn('<script>', result)
+        self.assertIn('href="next.md#part"', result)
+
+    def test_untrusted_markup_and_remote_images(self):
+        result = Markdown().render('<img src=x onerror=bad()>\n\n[bad](javascript:alert(1)) ![remote](https://example.com/a.png)')
+        self.assertNotIn('<img', result)
+        self.assertNotIn('href="javascript', result)
+        self.assertNotIn('src=', result.replace('&lt;img src=', ''))
+        self.assertIn('href="https://example.com/a.png"', result)
+        self.assertIsNone(safe_url('//example.com'))
+        self.assertIsNone(safe_url('java%0ascript:bad'))
+
+    def test_code_and_emphasis_in_link_labels(self):
+        result = Markdown().render('[**`field`**](#field) and [a\\*b](#escaped)')
+        self.assertIn('<a href="#field"><strong><code>field</code></strong></a>', result)
+        self.assertIn('<a href="#escaped">a*b</a>', result)
+
+    def test_key_prefix_is_redacted(self):
+        self.assertNotIn('sk-voyage', public_text('Example sk-voyage-v1-<token>'))
+
+
+class OutputTests(unittest.TestCase):
+    def test_relative_links_for_project_pages(self):
+        self.assertEqual(relative('api/prod/records/Area.json', 'prod/records/Area.html'), '../../api/prod/records/Area.json')
+        self.assertEqual(relative('alpha/records/Area.html', 'prod/records/Area.html'), '../../alpha/records/Area.html')
+
+    def test_checker_detects_missing_files_fragments_and_root_urls(self):
+        with tempfile.TemporaryDirectory(dir=str(ROOT / 'work')) as tmp:
+            root = Path(tmp)
+            (root / '.nojekyll').touch()
+            (root / 'index.html').write_text('<h1>Test</h1><a href="missing.html">Missing</a><a href="#no">Anchor</a><a href="/absolute">Absolute</a>', encoding='utf-8')
+            errors, _, _ = check(root)
+            self.assertEqual(len(errors), 3)
+
+    def test_json_tree_escapes_script_and_keeps_paths(self):
+        page = Page(None, 'test.html', 'Test')
+        result = page.tree({'a/b': {'quote"': '</script><script>alert(1)</script>'}})
+        self.assertEqual(result.count('</script>'), 1)
+        self.assertIn('\\u003c/script\\u003e', result)
+        self.assertIn('data-path="[&quot;a/b&quot;', result)
+
+    def test_article_pipeline_and_source_link_conversion(self):
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        meta = {'title': 'Fixture', 'section': 'engine', 'branches': ['prod'], 'verified': '2026-12-03',
+                'summary': 'Test fixture', 'evidence': ['validator: fixture'], 'source': 'source markdown'}
+        site.articles = [dict(meta, slug='one', body='## Intro\n[Two](two.md#intro)', source_path='content/one.md', file=(ROOT / 'content/one.md').resolve()),
+                         dict(meta, slug='two', body='## Intro\nText', source_path='content/two.md', file=(ROOT / 'content/two.md').resolve())]
+        site.planned.update(('articles/one.html', 'articles/two.html'))
+        site.articles_pages()
+        self.assertIn('href="two.html#intro"', outputs['articles/one.html'])
+        self.assertEqual(outputs['api/articles/one.md'], 'source markdown')
+        self.assertIn('Verified 2026-12-03', outputs['articles/one.html'])
+
+    def test_missing_probe_is_unknown_and_switcher_falls_back(self):
+        site = Site()
+        site.branches['alpha']['components'] = {'Transform': site.branches['alpha']['components']['Transform']}
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        site.records('alpha')
+        self.assertFalse(outputs['api/alpha/records/Transform.json']['probe_available'])
+        self.assertIsNone(outputs['api/alpha/records/Transform.json']['probe'])
+        page = outputs['alpha/records/Transform.html']
+        self.assertIn('Required fields are unknown', page)
+        self.assertIn('href="../../prod/index.html" data-branch-choice="prod"', page)
+
+    def test_text_palette_meets_contrast(self):
+        # All small-text roles, including branch links and status badges.
+        palettes = [
+            {'ground':'f6f4ef','paper':'fffefa','ink':'202622','muted':'5c625c','line':'d8dbd2','soft':'eaece4',
+             'link':'0f5c63','tint':'e2efeb','warning':'854800','warn-bg':'fff0d3','required':'a3331d','req-bg':'fce9e2',
+             'verified':'25633f','verified-bg':'e4f1e7','violet':'6b3fa0','violet-bg':'eee5fa'},
+            {'ground':'171b19','paper':'202522','ink':'edf0e8','muted':'b0b9ad','line':'414a43','soft':'2b342e',
+             'link':'90d5ce','tint':'203e3d','warning':'ffd08a','warn-bg':'47351d','required':'ffb49d','req-bg':'4a2922',
+             'verified':'a4deb4','verified-bg':'263f2d','violet':'d2b4fc','violet-bg':'3a2d4d'}]
+        def luminance(color):
+            channels = [int(color[i:i+2],16)/255 for i in (0,2,4)]
+            linear = [c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4 for c in channels]
+            return sum(c*w for c,w in zip(linear,(.2126,.7152,.0722)))
+        def contrast(a,b):
+            hi,lo = sorted((luminance(a),luminance(b)),reverse=True)
+            return (hi+.05)/(lo+.05)
+        for palette in palettes:
+            for fg,bg in (('ink','ground'),('ink','paper'),('muted','ground'),('muted','paper'),('muted','soft'),
+                          ('link','ground'),('link','paper'),('link','tint'),('warning','warn-bg'),('required','req-bg'),
+                          ('verified','verified-bg'),('violet','violet-bg')):
+                self.assertGreaterEqual(contrast(palette[fg],palette[bg]),4.5,(fg,bg))
+        for fg,bg in (('805000','fbedd4'),('6b3fa0','eee5fa'),('f2c473','403421'),('d2b4fc','382b47')):
+            self.assertGreaterEqual(contrast(fg,bg),4.5)
+
+
+if __name__ == '__main__':
+    unittest.main()

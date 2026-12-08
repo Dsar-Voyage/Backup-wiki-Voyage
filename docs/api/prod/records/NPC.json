@@ -1,0 +1,301 @@
+{
+  "branch": "prod",
+  "component": {
+    "name": "NPC",
+    "old_list": "npcs",
+    "world_definition": false,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [],
+  "required_companions": [],
+  "other_findings": [],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty NPC component",
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "blank_world_records": {},
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "abilities": {
+        "count": 674,
+        "types": {
+          "array": 674
+        }
+      },
+      "basicInfo": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "currentArea": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "currentLocation": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "damageModifier": {
+        "count": 99,
+        "types": {
+          "number": 99
+        }
+      },
+      "damageReductionModifier": {
+        "count": 99,
+        "types": {
+          "number": 99
+        }
+      },
+      "detailType": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "faction": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "gender": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "healthMultiplier": {
+        "count": 1,
+        "types": {
+          "number": 1
+        }
+      },
+      "hiddenInfo": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "hpCurrent": {
+        "count": 379,
+        "types": {
+          "number": 379
+        }
+      },
+      "hpMax": {
+        "count": 379,
+        "types": {
+          "number": 379
+        }
+      },
+      "immunities": {
+        "count": 26,
+        "types": {
+          "array": 26
+        }
+      },
+      "initialKnown": {
+        "count": 674,
+        "types": {
+          "boolean": 674
+        }
+      },
+      "initialRelationship": {
+        "count": 379,
+        "types": {
+          "number": 379
+        }
+      },
+      "level": {
+        "count": 674,
+        "types": {
+          "number": 674
+        }
+      },
+      "name": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "personality": {
+        "count": 674,
+        "types": {
+          "array": 674
+        }
+      },
+      "portraitFocusX": {
+        "count": 295,
+        "types": {
+          "number": 295
+        }
+      },
+      "portraitFocusY": {
+        "count": 295,
+        "types": {
+          "number": 295
+        }
+      },
+      "portraitUrl": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "portraitZoom": {
+        "count": 295,
+        "types": {
+          "number": 295
+        }
+      },
+      "portraits": {
+        "count": 165,
+        "types": {
+          "object": 165
+        }
+      },
+      "portraits.casual": {
+        "count": 165,
+        "types": {
+          "string": 165
+        }
+      },
+      "portraits.costume": {
+        "count": 165,
+        "types": {
+          "string": 165
+        }
+      },
+      "portraits.darkness": {
+        "count": 4,
+        "types": {
+          "string": 4
+        }
+      },
+      "portraits.{key}": {
+        "count": 4,
+        "types": {
+          "string": 4
+        }
+      },
+      "portraits.gym": {
+        "count": 165,
+        "types": {
+          "string": 165
+        }
+      },
+      "portraits.light": {
+        "count": 4,
+        "types": {
+          "string": 4
+        }
+      },
+      "portraits.uniform": {
+        "count": 165,
+        "types": {
+          "string": 165
+        }
+      },
+      "portraits.winter": {
+        "count": 161,
+        "types": {
+          "string": 161
+        }
+      },
+      "properName": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "resistances": {
+        "count": 397,
+        "types": {
+          "array": 397
+        }
+      },
+      "successBonus": {
+        "count": 99,
+        "types": {
+          "number": 99
+        }
+      },
+      "tier": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "type": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "visualDescription": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "voiceTag": {
+        "count": 674,
+        "types": {
+          "string": 674
+        }
+      },
+      "worldVoiceId": {
+        "count": 263,
+        "types": {
+          "string": 263
+        }
+      },
+      "{id}": {
+        "count": 104,
+        "types": {
+          "string": 60,
+          "number": 28,
+          "array": 12,
+          "boolean": 4
+        }
+      }
+    },
+    "record_count": 678,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "prod->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../prod/records/NPC.html",
+    "diff": "../../diff.json"
+  }
+}

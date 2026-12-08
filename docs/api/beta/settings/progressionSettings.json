@@ -1,0 +1,58 @@
+{
+  "branch": "beta",
+  "key": "progressionSettings",
+  "path": "initialGameState.progressionSettings",
+  "default": {
+    "startingCharacterLevelUpRequirement": 1000,
+    "extraRequiredXPPerCharacterLevel": 400,
+    "maxCharacterLevel": 100,
+    "abilityPointEveryLevels": 1,
+    "abilityPointsPerGrant": 1,
+    "attributePointEveryLevels": 5,
+    "attributePointsPerGrant": 1,
+    "maxAttributeValue": 999,
+    "traitPickEveryLevels": 10,
+    "traitPicksPerGrant": 1,
+    "locationDiscoveryXP": 10,
+    "levelUpTraitPool": [],
+    "milestoneTitles": [
+      {
+        "levelGranted": 1,
+        "title": "Initiate"
+      },
+      {
+        "levelGranted": 10,
+        "title": "Adept"
+      },
+      {
+        "levelGranted": 20,
+        "title": "Veteran"
+      },
+      {
+        "levelGranted": 30,
+        "title": "Expert"
+      },
+      {
+        "levelGranted": 40,
+        "title": "Master"
+      },
+      {
+        "levelGranted": 50,
+        "title": "Legend"
+      }
+    ]
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "beta->alpha": []
+  },
+  "links": {
+    "html": "../../../beta/settings/progressionSettings.html"
+  }
+}

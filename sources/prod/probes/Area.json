@@ -1,0 +1,22 @@
+{
+  "probe": "blank world + one entity with an empty Area component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Area.description"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Area.paths"
+    },
+    {
+      "code": "game-state.invariant.area-location-required",
+      "message": "Area \"PrObE001\" has no Location. Assign it to a Location before saving or publishing.",
+      "path": "$.entities.PrObE001.components.Area"
+    }
+  ],
+  "warnings": []
+}

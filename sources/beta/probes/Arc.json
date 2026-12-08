@@ -1,0 +1,47 @@
+{
+  "probe": "blank world + one entity with an empty Arc component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.theme"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.surfacePremise"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.expectedConclusion"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.status"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.escalationLevel"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.creationTick"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Arc.minQuestsForConclusion"
+    },
+    {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+      "path": "$.entities.PrObE001.components.Arc"
+    }
+  ],
+  "warnings": []
+}

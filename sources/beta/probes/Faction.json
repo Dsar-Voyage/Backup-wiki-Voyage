@@ -1,0 +1,6 @@
+{
+  "probe": "blank world + one entity with an empty Faction component",
+  "valid": true,
+  "errors": [],
+  "warnings": []
+}

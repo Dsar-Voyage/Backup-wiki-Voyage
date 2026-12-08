@@ -1,0 +1,10 @@
+local/
+skeleton/_*.json
+__pycache__/
+*.log
+work/logs/
+work/gemini/
+work/*.bak*
+work/RESUME.md
+work/ASTRA_REVIEW_JOB.md
+work/SITE_SPEC.md

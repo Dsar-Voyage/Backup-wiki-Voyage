@@ -1,0 +1,423 @@
+{
+  "branch": "prod",
+  "key": "itemSettings",
+  "path": "initialGameState.itemSettings",
+  "default": {
+    "currencyName": "mark",
+    "tiers": {
+      "mundane": {
+        "displayName": "Mundane",
+        "color": "#bcbcbc",
+        "description": "Ordinary items appropriate to the setting.\n\nNew equippable items may have up to 1 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Common everyday goods, broadly available in this world.",
+        "generationAllowed": true,
+        "valueRange": {
+          "min": 1,
+          "max": 100
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 1
+        }
+      },
+      "artisan": {
+        "displayName": "Artisan",
+        "color": "#2fb6ff",
+        "description": "Exceptional craftsmanship or quality without extraordinary properties.\n\nNew equippable items may have up to 2 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Uncommon goods made by skilled craftspeople or specialists.",
+        "generationAllowed": true,
+        "valueRange": {
+          "min": 30,
+          "max": 500
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 2
+        }
+      },
+      "special": {
+        "displayName": "Special",
+        "color": "#ce85ff",
+        "description": "Meaningful magical, supernatural, advanced-technological, or equivalent extraordinary properties relative to this world.\n\nNew equippable items may have up to 3 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Rare extraordinary items found in exceptional places or circumstances.",
+        "generationAllowed": true,
+        "valueRange": {
+          "min": 300,
+          "max": 3000
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 3
+        }
+      },
+      "legendary": {
+        "displayName": "Legendary",
+        "color": "#ff7865",
+        "description": "Artifacts or significant items at the upper end of this world’s hierarchy.\n\nNew equippable items may have up to 4 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+        "rarityGuidance": "Unique or exceedingly rare artifacts, placed deliberately by the creator.",
+        "generationAllowed": false,
+        "valueRange": {
+          "min": 3000,
+          "max": 10000
+        },
+        "bonusPolicy": {
+          "initialMaximumPicks": 4
+        }
+      }
+    },
+    "tierGenerationEnabled": true,
+    "imageGenerationEnabled": true,
+    "itemSlots": [
+      {
+        "slot": "head",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "body",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "legs",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "feet",
+        "category": "Armor",
+        "quantity": 1
+      },
+      {
+        "slot": "hands",
+        "category": "Armor",
+        "quantity": 1
+      }
+    ],
+    "itemCategories": [
+      "Currency",
+      "Armor",
+      "Weapon",
+      "Tool",
+      "Consumable"
+    ],
+    "startingItems": []
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "currencyName": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "imageGenerationEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "itemCategories": {
+        "count": 3,
+        "types": {
+          "array": 3
+        }
+      },
+      "itemSlots": {
+        "count": 3,
+        "types": {
+          "array": 3
+        }
+      },
+      "startingItems": {
+        "count": 3,
+        "types": {
+          "array": 3
+        }
+      },
+      "tierGenerationEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "tiers": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.artisan": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.artisan.bonusPolicy": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.artisan.bonusPolicy.initialMaximumPicks": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.artisan.color": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.artisan.description": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.artisan.displayName": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.artisan.generationAllowed": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "tiers.artisan.rarityGuidance": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.artisan.valueRange": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.artisan.valueRange.max": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.artisan.valueRange.min": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.legendary": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.legendary.bonusPolicy": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.legendary.bonusPolicy.initialMaximumPicks": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.legendary.color": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.legendary.description": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.legendary.displayName": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.legendary.generationAllowed": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "tiers.legendary.rarityGuidance": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.legendary.valueRange": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.legendary.valueRange.max": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.legendary.valueRange.min": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.mundane": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.mundane.bonusPolicy": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.mundane.bonusPolicy.initialMaximumPicks": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.mundane.color": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.mundane.description": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.mundane.displayName": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.mundane.generationAllowed": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "tiers.mundane.rarityGuidance": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.mundane.valueRange": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.mundane.valueRange.max": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.mundane.valueRange.min": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.special": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.special.bonusPolicy": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.special.bonusPolicy.initialMaximumPicks": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.special.color": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.special.description": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.special.displayName": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.special.generationAllowed": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "tiers.special.rarityGuidance": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "tiers.special.valueRange": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "tiers.special.valueRange.max": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "tiers.special.valueRange.min": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/itemSettings.html"
+  }
+}

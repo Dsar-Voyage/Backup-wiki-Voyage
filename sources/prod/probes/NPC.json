@@ -1,0 +1,6 @@
+{
+  "probe": "blank world + one entity with an empty NPC component",
+  "valid": true,
+  "errors": [],
+  "warnings": []
+}

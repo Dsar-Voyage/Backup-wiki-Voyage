@@ -1,0 +1,177 @@
+{
+  "branch": "prod",
+  "key": "skillSettings",
+  "path": "initialGameState.skillSettings",
+  "default": {
+    "maxSkillLevel": 25,
+    "maxSkillSuccessLevel": 25,
+    "skillXPRewards": {
+      "small": 40,
+      "medium": 60,
+      "large": 100,
+      "huge": 150
+    },
+    "xpFromNewSkill": 200,
+    "trainingCooldown": 10,
+    "skillBonusModifier": 1,
+    "charXPPerSkillLevel": 5,
+    "baseXPFromSkillUpgrade": 125,
+    "skillTypeDifficultyBonus": {
+      "none": 0,
+      "magic": 0,
+      "combat": 0,
+      "utility": 0
+    },
+    "startingXPToLevelUpSkill": 100,
+    "baseChanceToLearnNewSkill": 0.1,
+    "skillLearningBonusModifier": 0.01,
+    "additionalXPRequiredPerSkillLevel": 40,
+    "newSkillGenerationEnabled": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {
+      "additionalXPRequiredPerSkillLevel": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "baseChanceToLearnNewSkill": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "baseXPFromSkillUpgrade": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "charXPPerSkillLevel": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "maxSkillLevel": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "maxSkillSuccessLevel": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "newSkillGenerationEnabled": {
+        "count": 3,
+        "types": {
+          "boolean": 3
+        }
+      },
+      "skillBonusModifier": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "skillLearningBonusModifier": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "skillTypeDifficultyBonus": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "skillTypeDifficultyBonus.combat": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "skillTypeDifficultyBonus.magic": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillTypeDifficultyBonus.none": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillTypeDifficultyBonus.utility": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "skillXPRewards": {
+        "count": 3,
+        "types": {
+          "object": 3
+        }
+      },
+      "skillXPRewards.huge": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "skillXPRewards.large": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "skillXPRewards.medium": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "skillXPRewards.small": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "startingXPToLevelUpSkill": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "trainingCooldown": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      },
+      "xpFromNewSkill": {
+        "count": 3,
+        "types": {
+          "number": 3
+        }
+      }
+    }
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": []
+  },
+  "links": {
+    "html": "../../../prod/settings/skillSettings.html"
+  }
+}

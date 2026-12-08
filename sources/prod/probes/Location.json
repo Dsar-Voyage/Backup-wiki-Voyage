@@ -1,0 +1,42 @@
+{
+  "probe": "blank world + one entity with an empty Location component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Location.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Location.basicInfo"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Location.x"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Location.y"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Location.region"
+    },
+    {
+      "code": "game-state.invariant.invalid-map-number",
+      "message": "x must be a finite number.",
+      "path": "$.entities.PrObE001.components.Location.x"
+    },
+    {
+      "code": "game-state.invariant.invalid-map-number",
+      "message": "y must be a finite number.",
+      "path": "$.entities.PrObE001.components.Location.y"
+    }
+  ],
+  "warnings": []
+}

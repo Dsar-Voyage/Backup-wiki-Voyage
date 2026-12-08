@@ -1,0 +1,32 @@
+{
+  "branch": "beta",
+  "key": "heroesVersion",
+  "path": "initialGameState.heroesVersion",
+  "default": 38,
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "beta->alpha": [
+      {
+        "path": "$.initialGameState.heroesVersion",
+        "parts": [
+          "initialGameState",
+          "heroesVersion"
+        ],
+        "kind": "changed",
+        "before_exists": true,
+        "after_exists": true,
+        "before": 38,
+        "after": 39
+      }
+    ]
+  },
+  "links": {
+    "html": "../../../beta/settings/heroesVersion.html"
+  }
+}

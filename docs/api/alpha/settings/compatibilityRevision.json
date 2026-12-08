@@ -1,0 +1,45 @@
+{
+  "branch": "alpha",
+  "key": "compatibilityRevision",
+  "path": "initialGameState.compatibilityRevision",
+  "default": 2,
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {}
+  },
+  "differences": {
+    "prod->alpha": [
+      {
+        "path": "$.initialGameState.compatibilityRevision",
+        "parts": [
+          "initialGameState",
+          "compatibilityRevision"
+        ],
+        "kind": "changed",
+        "before_exists": true,
+        "after_exists": true,
+        "before": 7,
+        "after": 2
+      }
+    ],
+    "beta->alpha": [
+      {
+        "path": "$.initialGameState.compatibilityRevision",
+        "parts": [
+          "initialGameState",
+          "compatibilityRevision"
+        ],
+        "kind": "changed",
+        "before_exists": true,
+        "after_exists": true,
+        "before": 7,
+        "after": 2
+      }
+    ]
+  },
+  "links": {
+    "html": "../../../alpha/settings/compatibilityRevision.html"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "branch": "prod",
+  "key": "compatibilityRevision",
+  "path": "initialGameState.compatibilityRevision",
+  "default": 7,
+  "last_checked": "2026-12-08T11:45:00Z",
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": true,
+    "fields": {}
+  },
+  "differences": {
+    "prod->beta": [],
+    "prod->alpha": [
+      {
+        "path": "$.initialGameState.compatibilityRevision",
+        "parts": [
+          "initialGameState",
+          "compatibilityRevision"
+        ],
+        "kind": "changed",
+        "before_exists": true,
+        "after_exists": true,
+        "before": 7,
+        "after": 2
+      }
+    ]
+  },
+  "links": {
+    "html": "../../../prod/settings/compatibilityRevision.html"
+  }
+}

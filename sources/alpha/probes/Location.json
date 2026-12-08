@@ -1,0 +1,38 @@
+{
+  "probe": "blank world + one entity with an empty Location component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Place.",
+      "path": "$.entities.PrObE001.components.Location"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Name.",
+      "path": "$.entities.PrObE001.components.Location"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Description.",
+      "path": "$.entities.PrObE001.components.Location"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Transform.",
+      "path": "$.entities.PrObE001.components.Location"
+    },
+    {
+      "code": "game-state.invariant.place-role",
+      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+      "path": "$.entities.PrObE001.components.Place"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "game-state.invariant.invalid-reference",
+      "message": "Location \"PrObE001\" needs a containing Region.",
+      "path": "$.entities.PrObE001.components.Transform.parentId"
+    }
+  ]
+}

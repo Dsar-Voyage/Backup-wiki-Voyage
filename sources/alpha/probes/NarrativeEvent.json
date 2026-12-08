@@ -1,0 +1,32 @@
+{
+  "probe": "blank world + one entity with an empty NarrativeEvent component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
+      "path": "$.entities.PrObE001.components.NarrativeEvent.title"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
+      "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+      "path": "$.entities.PrObE001.components.NarrativeEvent.status"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+      "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
+    },
+    {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+      "path": "$.entities.PrObE001.components.NarrativeEvent"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,42 @@
+{
+  "probe": "blank world + one entity with an empty Resource component",
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.initialValue"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.maxValue"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.rechargeRate"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.restRechargeMultiplier"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.color"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.gainPerLevel"
+    }
+  ],
+  "warnings": []
+}

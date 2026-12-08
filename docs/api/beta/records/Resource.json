@@ -1,0 +1,144 @@
+{
+  "branch": "beta",
+  "component": {
+    "name": "Resource",
+    "old_list": "resourceSettings",
+    "world_definition": true,
+    "creator_editable": true
+  },
+  "last_checked": "2026-12-08T11:45:00Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.name"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.initialValue"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.maxValue"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.rechargeRate"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.restRechargeMultiplier"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.color"
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Resource.gainPerLevel"
+    }
+  ],
+  "required_companions": [],
+  "other_findings": [],
+  "warnings": [],
+  "probe_available": true,
+  "probe": {
+    "probe": "blank world + one entity with an empty Resource component",
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Resource.name"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Resource.initialValue"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Resource.maxValue"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Resource.rechargeRate"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Resource.restRechargeMultiplier"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Resource.color"
+      },
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Resource.gainPerLevel"
+      }
+    ],
+    "warnings": []
+  },
+  "blank_world_records": {
+    "health": {
+      "id": "health",
+      "components": {
+        "Resource": {
+          "name": "health",
+          "initialValue": 80,
+          "maxValue": 80,
+          "rechargeRate": 1,
+          "restRechargeMultiplier": 1,
+          "color": "#ef4444",
+          "gainPerLevel": 10,
+          "isHealth": true,
+          "usageInstructions": "### Health Changes\n- Small injuries: -1 to 15% player health\n- Medium injuries: -5 to 25% player health\n- Massive injuries: -15 to 50% of player health\n- Normal Healing potions +30 - +40\n- Bandages +20\n- Positive healing clears Near Death or Dying.\n- In non-permadeath games, explicit healing from an NPC, player action, item, spell, or current-story event can revive a Dead character.\n- Passive recharge and ordinary rest recovery cannot revive a Dead character.\n- In permadeath games, a Dead character cannot be revived.\n- Recover and Revive restore 35% of maximum health.\n### Don't Deduct Health When\n- The story mentions treated or untreated wounds\n- Story mentions pain from a wound\n- When unconscious or carried\n- An environment is generally dangerous, but does not explicitly damage the character\n"
+        },
+        "Template": {},
+        "Order": {
+          "order": 0
+        }
+      }
+    }
+  },
+  "field_survey": {
+    "branch": "prod",
+    "available_for_this_branch": false,
+    "fields": {},
+    "record_count": null,
+    "count_note": "Nested counts are occurrences, not distinct records."
+  },
+  "differences": {
+    "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    }
+  },
+  "links": {
+    "html": "../../../beta/records/Resource.html",
+    "diff": "../../diff.json"
+  }
+}
