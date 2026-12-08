@@ -51,61 +51,128 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "tcat0001": {
+      "id": "tcat0001",
+      "components": {
+        "TraitCategory": {
+          "name": "Upbringing",
+          "maxSelections": 1,
+          "traits": [
+            "trat0001"
+          ]
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "TraitCategory",
+      "component": "TraitCategory",
+      "field": "traits",
+      "shape": "list",
+      "example_value_ids": [
+        "trat0001"
+      ],
+      "example_targets": [
+        "Trait"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.tcat0001.components.TraitCategory.traits",
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "trat0001"
+      ],
+      "checked": true
+    }
+  ],
+  "links_in": [],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "description": {
-        "count": 33,
+        "count": 32,
         "types": {
-          "string": 33
+          "string": 32
         }
       },
       "maxSelections": {
-        "count": 33,
+        "count": 32,
         "types": {
-          "number": 33
+          "number": 32
         }
       },
       "name": {
-        "count": 33,
+        "count": 32,
         "types": {
-          "string": 33
+          "string": 32
         }
       },
       "subcategories": {
-        "count": 7,
+        "count": 10,
         "types": {
-          "array": 7
+          "array": 10
         }
       },
       "subcategories[].description": {
-        "count": 12,
+        "count": 76,
         "types": {
-          "string": 12
+          "string": 76
         }
       },
       "subcategories[].name": {
-        "count": 55,
+        "count": 96,
         "types": {
-          "string": 55
+          "string": 96
         }
       },
       "subcategories[].traits": {
-        "count": 55,
+        "count": 96,
         "types": {
-          "array": 55
+          "array": 96
         }
       },
       "traits": {
-        "count": 33,
+        "count": 32,
         "types": {
-          "array": 33
+          "array": 32
         }
       }
     },
-    "record_count": 33,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 32
   },
   "differences": {
     "prod->beta": {
@@ -127,6 +194,6 @@
   },
   "links": {
     "html": "../../../prod/records/TraitCategory.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

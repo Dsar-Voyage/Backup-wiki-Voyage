@@ -1,0 +1,296 @@
+{
+  "branch": "prod",
+  "heroesVersion": 38,
+  "compatibilityRevision": 7,
+  "layout": "v38-components",
+  "note": "Starter entities added to this branch's blank world and sent to POST /validate. Nothing was saved.",
+  "entities": {
+    "realm001": {
+      "id": "realm001",
+      "components": {
+        "Realm": {
+          "name": "The Known Lands",
+          "basicInfo": "The only realm in this starter world."
+        }
+      }
+    },
+    "regn0001": {
+      "id": "regn0001",
+      "components": {
+        "Region": {
+          "name": "Saltmarsh Coast",
+          "basicInfo": "A windy coast of marsh and fishing villages.",
+          "x": 0,
+          "y": 0,
+          "realm": "realm001",
+          "factions": [
+            "fact0001"
+          ]
+        }
+      }
+    },
+    "loc00001": {
+      "id": "loc00001",
+      "components": {
+        "Location": {
+          "name": "Gullhaven",
+          "basicInfo": "A small fishing town on stilts.",
+          "hiddenInfo": "The innkeeper smuggles salt.",
+          "x": 10,
+          "y": 10,
+          "region": "regn0001",
+          "areas": {
+            "area0001": true,
+            "area0002": true
+          }
+        }
+      }
+    },
+    "area0001": {
+      "id": "area0001",
+      "components": {
+        "Area": {
+          "name": "The Docks",
+          "description": "Creaking piers and drying nets.",
+          "paths": [
+            "area0002"
+          ]
+        }
+      }
+    },
+    "area0002": {
+      "id": "area0002",
+      "components": {
+        "Area": {
+          "name": "The Lantern Inn",
+          "description": "A warm inn above the harbor.",
+          "paths": [
+            "area0001"
+          ]
+        }
+      }
+    },
+    "fact0001": {
+      "id": "fact0001",
+      "components": {
+        "Faction": {
+          "name": "Net Menders' Guild",
+          "basicInfo": "The fishers' guild that runs the town.",
+          "factionType": "minor"
+        }
+      }
+    },
+    "npc00001": {
+      "id": "npc00001",
+      "components": {
+        "NPC": {
+          "name": "Mara Venn",
+          "basicInfo": "The innkeeper of the Lantern Inn.",
+          "currentLocation": "loc00001",
+          "currentArea": "area0002",
+          "faction": "fact0001",
+          "worldVoiceId": "voic0001",
+          "type": "ntyp0001"
+        }
+      }
+    },
+    "lore0001": {
+      "id": "lore0001",
+      "components": {
+        "WorldLore": {
+          "name": "The Grey Tide",
+          "text": "Once a year the sea turns grey and the fish vanish for a week."
+        }
+      }
+    },
+    "item0001": {
+      "id": "item0001",
+      "components": {
+        "ItemDefinition": {
+          "name": "Gutting Knife",
+          "category": "Weapon",
+          "description": "A short, sharp fishing knife.",
+          "bonuses": []
+        },
+        "Template": {}
+      }
+    },
+    "trig0001": {
+      "id": "trig0001",
+      "components": {
+        "TriggerDefinition": {
+          "name": "Inn welcome",
+          "conditions": [
+            {
+              "type": "story",
+              "query": "The player enters the Lantern Inn"
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "Mara greets the player by the fire."
+            }
+          ]
+        },
+        "Template": {}
+      }
+    },
+    "voic0001": {
+      "id": "voic0001",
+      "components": {
+        "WorldVoice": {
+          "label": "Innkeeper",
+          "voiceTag": "warm older woman, coastal accent"
+        },
+        "Template": {}
+      }
+    },
+    "ntyp0001": {
+      "id": "ntyp0001",
+      "components": {
+        "NPCType": {
+          "name": "Townsfolk",
+          "description": "Ordinary people of the coast.",
+          "vulnerabilities": [],
+          "resistances": [],
+          "immunities": []
+        },
+        "Template": {}
+      }
+    },
+    "abil0001": {
+      "id": "abil0001",
+      "components": {
+        "Ability": {
+          "name": "Steady Hands",
+          "description": "Calm focus under pressure.",
+          "requirements": [],
+          "bonus": 1,
+          "cooldown": 3
+        },
+        "Template": {}
+      }
+    },
+    "trat0001": {
+      "id": "trat0001",
+      "components": {
+        "Trait": {
+          "name": "Sea-Born",
+          "description": "Raised on the water.",
+          "traitNarrativeEffects": "The character knows boats and weather.",
+          "skills": [],
+          "attributes": [],
+          "resources": [],
+          "startingItems": [
+            {
+              "item": "item0001",
+              "quantity": 1
+            }
+          ],
+          "abilities": [
+            "abil0001"
+          ],
+          "requirements": [],
+          "unlockedBy": [],
+          "excludedBy": []
+        },
+        "Template": {}
+      }
+    },
+    "tcat0001": {
+      "id": "tcat0001",
+      "components": {
+        "TraitCategory": {
+          "name": "Upbringing",
+          "maxSelections": 1,
+          "traits": [
+            "trat0001"
+          ]
+        },
+        "Template": {}
+      }
+    },
+    "prem0001": {
+      "id": "prem0001",
+      "components": {
+        "PremadeCharacter": {
+          "name": "Tobin Reed",
+          "gender": "male",
+          "description": "A young deckhand looking for work.",
+          "traits": [
+            "trat0001"
+          ]
+        },
+        "Template": {}
+      }
+    },
+    "mode0001": {
+      "id": "mode0001",
+      "components": {
+        "GameMode": {
+          "name": "Standard",
+          "description": "The usual experience.",
+          "instructions": "Keep the tone grounded and coastal."
+        },
+        "Template": {}
+      }
+    },
+    "ques0001": {
+      "id": "ques0001",
+      "components": {
+        "Quest": {
+          "name": "Fresh Nets",
+          "questSource": "npc00001",
+          "questLocation": "loc00001",
+          "creationTick": 0,
+          "detailType": "basic",
+          "status": "available",
+          "mainObjective": "Bring Mara new nets."
+        },
+        "Template": {}
+      }
+    },
+    "strt0001": {
+      "id": "strt0001",
+      "components": {
+        "StoryStart": {
+          "name": "Arrival",
+          "description": "You arrive in Gullhaven by boat.",
+          "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
+          "locations": [
+            "loc00001"
+          ],
+          "locationAreas": [
+            "area0001"
+          ],
+          "startingQuests": [
+            "ques0001"
+          ],
+          "startingPartyNPCs": [
+            "npc00001"
+          ],
+          "startingItems": [
+            {
+              "item": "item0001",
+              "quantity": 1
+            }
+          ]
+        },
+        "Template": {}
+      }
+    }
+  },
+  "validation": {
+    "draft": {
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    "publish": {
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  }
+}

@@ -24,7 +24,7 @@
   },
   "last_checked": "2026-12-08T11:45:00Z",
   "last_built_utc": "2026-12-08",
-  "scope": "Checked-in snapshots; field survey is production only.",
+  "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation": {
     "draft": {
       "errors": [],
@@ -95,16 +95,33 @@
     "heroesVersion": "settings/heroesVersion.json",
     "compatibilityRevision": "settings/compatibilityRevision.json"
   },
+  "host": "https://api-alpha.aidungeon.com/creator/v1",
+  "start": {
+    "llms": "llms.txt",
+    "quickstart_html": "../../alpha/build.html",
+    "starter_world": "examples/starter.json",
+    "links": "examples/links.json",
+    "trigger_effects": "examples/vocab.json",
+    "fields": "fields.json",
+    "official_guide": "https://api-alpha.aidungeon.com/creator/v1/agent-guide.md",
+    "search": "search.json"
+  },
+  "articles": {
+    "safe-saves": "articles/safe-saves.md",
+    "save-a-world": "articles/save-a-world.md"
+  },
   "links": {
     "openapi": "openapi.json",
-    "skeleton": "../../alpha/skeleton.json",
-    "diff": "../diff.json",
+    "skeleton": "skeleton.json",
+    "version": "version.json",
+    "diff": "diff.json",
     "html": "../../alpha/index.html"
   },
   "counts": {
     "records": 24,
     "settings": 28,
     "operations": 60,
-    "starter_entities": 18
+    "blank_world_entities": 18,
+    "starter_world_entities": 19
   }
 }

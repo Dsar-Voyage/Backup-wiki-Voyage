@@ -288,12 +288,232 @@
       }
     }
   },
+  "allowed_values": {},
+  "starter_example": {
+    "trig0001": {
+      "id": "trig0001",
+      "components": {
+        "TriggerDefinition": {
+          "name": "Inn welcome",
+          "conditions": [
+            {
+              "type": "story",
+              "query": "The player enters the Lantern Inn"
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "Mara greets the player by the fire."
+            }
+          ]
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "conditions": {
+        "count": 2117,
+        "types": {
+          "array": 2117
+        }
+      },
+      "conditions[].eventId": {
+        "count": 223,
+        "types": {
+          "string": 223
+        }
+      },
+      "conditions[].item": {
+        "count": 79,
+        "types": {
+          "string": 79
+        }
+      },
+      "conditions[].key": {
+        "count": 2846,
+        "types": {
+          "string": 2846
+        }
+      },
+      "conditions[].npc": {
+        "count": 25,
+        "types": {
+          "string": 25
+        }
+      },
+      "conditions[].operator": {
+        "count": 5302,
+        "types": {
+          "string": 5302
+        }
+      },
+      "conditions[].query": {
+        "count": 108,
+        "types": {
+          "string": 108
+        }
+      },
+      "conditions[].questId": {
+        "count": 284,
+        "types": {
+          "string": 284
+        }
+      },
+      "conditions[].resource": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "conditions[].type": {
+        "count": 5410,
+        "types": {
+          "string": 5410
+        }
+      },
+      "conditions[].value": {
+        "count": 5302,
+        "types": {
+          "number": 1496,
+          "string": 2553,
+          "boolean": 1253
+        }
+      },
+      "effects": {
+        "count": 2117,
+        "types": {
+          "array": 2117
+        }
+      },
+      "effects[].eventId": {
+        "count": 293,
+        "types": {
+          "string": 293
+        }
+      },
+      "effects[].instruction": {
+        "count": 913,
+        "types": {
+          "string": 913
+        }
+      },
+      "effects[].item": {
+        "count": 45,
+        "types": {
+          "string": 45
+        }
+      },
+      "effects[].key": {
+        "count": 1376,
+        "types": {
+          "string": 1376
+        }
+      },
+      "effects[].location": {
+        "count": 40,
+        "types": {
+          "string": 40
+        }
+      },
+      "effects[].npc": {
+        "count": 281,
+        "types": {
+          "string": 281
+        }
+      },
+      "effects[].operation": {
+        "count": 30,
+        "types": {
+          "string": 30
+        }
+      },
+      "effects[].operator": {
+        "count": 2184,
+        "types": {
+          "string": 2184
+        }
+      },
+      "effects[].quantity": {
+        "count": 45,
+        "types": {
+          "number": 45
+        }
+      },
+      "effects[].questId": {
+        "count": 69,
+        "types": {
+          "string": 69
+        }
+      },
+      "effects[].resource": {
+        "count": 2,
+        "types": {
+          "string": 2
+        }
+      },
+      "effects[].type": {
+        "count": 3624,
+        "types": {
+          "string": 3624
+        }
+      },
+      "effects[].value": {
+        "count": 2184,
+        "types": {
+          "number": 365,
+          "string": 1309,
+          "boolean": 510
+        }
+      },
+      "name": {
+        "count": 2117,
+        "types": {
+          "string": 2117
+        }
+      },
+      "phase": {
+        "count": 268,
+        "types": {
+          "string": 268
+        }
+      },
+      "recurring": {
+        "count": 2117,
+        "types": {
+          "boolean": 2117
+        }
+      },
+      "scope": {
+        "count": 298,
+        "types": {
+          "string": 298
+        },
+        "values": {
+          "player": 298
+        }
+      },
+      "script": {
+        "count": 1184,
+        "types": {
+          "string": 1184
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 2117
   },
   "differences": {
     "prod->alpha": {
@@ -315,6 +535,6 @@
   },
   "links": {
     "html": "../../../alpha/records/TriggerDefinition.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

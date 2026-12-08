@@ -1,10 +1,12 @@
+*.log
+__pycache__/
 local/
 skeleton/_*.json
-__pycache__/
-*.log
-work/logs/
-work/gemini/
 work/*.bak*
-work/RESUME.md
+work/*.json.bak
+work/ASTRA_*_JOB.md
 work/ASTRA_REVIEW_JOB.md
+work/RESUME.md
 work/SITE_SPEC.md
+work/gemini/
+work/logs/

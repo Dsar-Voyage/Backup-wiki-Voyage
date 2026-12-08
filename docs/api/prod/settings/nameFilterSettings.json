@@ -130,7 +130,23 @@
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
-    "fields": {}
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "{id}": {
+        "count": 75,
+        "types": {
+          "object": 75
+        }
+      },
+      "{id}.replacements": {
+        "count": 75,
+        "types": {
+          "array": 75
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
     "prod->beta": [],

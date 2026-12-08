@@ -1,0 +1,2840 @@
+{
+ "branch": "alpha",
+ "worlds": 2,
+ "records": {
+  "Ability": 2278,
+  "Area": 1977,
+  "CircleCollider2D": 340,
+  "Description": 3251,
+  "DetailGeneration": 340,
+  "Discovery": 1091,
+  "Faction": 134,
+  "FactionPresence": 385,
+  "GameMode": 16,
+  "ItemDefinition": 406,
+  "Location": 340,
+  "NPC": 1034,
+  "NPCLevelRange": 443,
+  "NPCType": 99,
+  "Name": 3251,
+  "NarrativeEvent": 299,
+  "Objective": 67,
+  "Order": 12712,
+  "Place": 3117,
+  "PlacePaths": 1976,
+  "PremadeCharacter": 103,
+  "Quest": 421,
+  "QuestTrigger": 505,
+  "Realm": 35,
+  "Region": 765,
+  "Resource": 7,
+  "SceneImages": 2977,
+  "Secrets": 761,
+  "Skill": 250,
+  "StoryStart": 112,
+  "Template": 9849,
+  "Trait": 2910,
+  "TraitCategory": 32,
+  "Transform": 3250,
+  "TriggerDefinition": 2117,
+  "VisualTags": 244,
+  "WorldLore": 555,
+  "WorldVoice": 294
+ },
+ "component_sets": {
+  "Order+Template+Trait": 2910,
+  "Ability+Order+Template": 2278,
+  "Order+Template+TriggerDefinition": 2117,
+  "Area+Description+Name+Place+PlacePaths+SceneImages+Transform": 1896,
+  "NPC+Order": 1034,
+  "Order+WorldLore": 555,
+  "Order+QuestTrigger+Template": 505,
+  "Order+Quest+Template": 421,
+  "ItemDefinition+Order+Template": 406,
+  "Description+Discovery+Name+Order+Place+Region+SceneImages+Transform": 351,
+  "NarrativeEvent+Order+Template": 299,
+  "Order+Template+WorldVoice": 294,
+  "Order+Skill+Template": 250,
+  "Description+Discovery+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets+Transform": 142,
+  "Description+Discovery+Faction+Name+Order+Secrets+Transform": 133,
+  "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 128,
+  "CircleCollider2D+Description+DetailGeneration+Discovery+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 116,
+  "Order+StoryStart+Template": 112,
+  "Description+Name+Order+Place+Region+SceneImages+Transform": 112,
+  "Order+PremadeCharacter+Template": 103,
+  "NPCType+Order+Template": 99,
+  "Area+Description+Name+Place+PlacePaths+Transform": 80,
+  "Objective": 67,
+  "Description+FactionPresence+Name+Order+Place+Region+SceneImages+Secrets+Transform": 66,
+  "Description+Discovery+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets+Transform": 45,
+  "Description+Discovery+Name+Order+Place+Realm+Transform": 35,
+  "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+SceneImages+Secrets+Transform": 34,
+  "Order+Template+TraitCategory": 32,
+  "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+Name+Order+Place+SceneImages+Secrets+Transform": 30,
+  "Description+Discovery+Name+Order+Place+Region+SceneImages+Secrets+Transform": 24,
+  "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+Secrets+Transform": 24,
+  "GameMode+Order+Template": 16,
+  "Description+Discovery+FactionPresence+Name+Order+Place+Region+SceneImages+Transform": 11,
+  "Order+Resource+Template": 7,
+  "Description+Name+Order+Place+Region+SceneImages+Secrets+Transform": 5
+ },
+ "components": {
+  "Ability": {
+   "bonus": {
+    "count": 2278,
+    "types": {
+     "number": 2278
+    }
+   },
+   "cooldown": {
+    "count": 2278,
+    "types": {
+     "number": 2278
+    }
+   },
+   "description": {
+    "count": 2278,
+    "types": {
+     "string": 2278
+    }
+   },
+   "name": {
+    "count": 2278,
+    "types": {
+     "string": 2278
+    }
+   },
+   "requirements": {
+    "count": 2278,
+    "types": {
+     "array": 2278
+    }
+   },
+   "requirements[].amount": {
+    "count": 5048,
+    "types": {
+     "number": 5048
+    }
+   },
+   "requirements[].type": {
+    "count": 5048,
+    "types": {
+     "string": 5048
+    },
+    "values": {
+     "trait": 2630,
+     "skill": 1777,
+     "characterLevel": 641
+    }
+   },
+   "requirements[].variable": {
+    "count": 4407,
+    "types": {
+     "string": 4407
+    }
+   }
+  },
+  "Area": {},
+  "CircleCollider2D": {
+   "radius": {
+    "count": 340,
+    "types": {
+     "number": 340
+    }
+   }
+  },
+  "Description": {
+   "text": {
+    "count": 3251,
+    "types": {
+     "string": 3251
+    }
+   }
+  },
+  "DetailGeneration": {
+   "complexityType": {
+    "count": 340,
+    "types": {
+     "string": 340
+    },
+    "values": {
+     "complex": 310,
+     "simple": 30
+    }
+   },
+   "detailType": {
+    "count": 340,
+    "types": {
+     "string": 340
+    }
+   }
+  },
+  "Discovery": {
+   "initialKnown": {
+    "count": 1091,
+    "types": {
+     "boolean": 1091
+    }
+   }
+  },
+  "Faction": {
+   "factionType": {
+    "count": 134,
+    "types": {
+     "string": 134
+    },
+    "values": {
+     "major": 99,
+     "minor": 35
+    }
+   }
+  },
+  "FactionPresence": {
+   "factionIds": {
+    "count": 385,
+    "types": {
+     "array": 385
+    }
+   }
+  },
+  "GameMode": {
+   "askTheNarratorPrompt": {
+    "count": 16,
+    "types": {
+     "string": 16
+    }
+   },
+   "description": {
+    "count": 16,
+    "types": {
+     "string": 16
+    }
+   },
+   "difficulty": {
+    "count": 16,
+    "types": {
+     "string": 16
+    }
+   },
+   "instructions": {
+    "count": 16,
+    "types": {
+     "string": 16
+    }
+   },
+   "name": {
+    "count": 16,
+    "types": {
+     "string": 16
+    }
+   },
+   "npcIntentInstructions": {
+    "count": 16,
+    "types": {
+     "string": 16
+    }
+   }
+  },
+  "ItemDefinition": {
+   "bonuses": {
+    "count": 406,
+    "types": {
+     "array": 406
+    }
+   },
+   "bonuses[].type": {
+    "count": 218,
+    "types": {
+     "string": 218
+    }
+   },
+   "bonuses[].value": {
+    "count": 218,
+    "types": {
+     "number": 218
+    }
+   },
+   "bonuses[].variable": {
+    "count": 218,
+    "types": {
+     "string": 218
+    }
+   },
+   "category": {
+    "count": 406,
+    "types": {
+     "string": 406
+    }
+   },
+   "description": {
+    "count": 406,
+    "types": {
+     "string": 406
+    }
+   },
+   "name": {
+    "count": 406,
+    "types": {
+     "string": 406
+    }
+   },
+   "slot": {
+    "count": 355,
+    "types": {
+     "string": 355
+    }
+   },
+   "tier": {
+    "count": 404,
+    "types": {
+     "string": 404
+    }
+   }
+  },
+  "Location": {
+   "entryAreaId": {
+    "count": 316,
+    "types": {
+     "string": 316
+    }
+   }
+  },
+  "NPC": {
+   "abilities": {
+    "count": 1026,
+    "types": {
+     "array": 1026
+    }
+   },
+   "basicInfo": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "currentArea": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "currentLocation": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "damageReductionModifier": {
+    "count": 384,
+    "types": {
+     "number": 384
+    }
+   },
+   "detailType": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "faction": {
+    "count": 874,
+    "types": {
+     "string": 874
+    }
+   },
+   "gender": {
+    "count": 1026,
+    "types": {
+     "string": 1026
+    }
+   },
+   "hiddenInfo": {
+    "count": 1026,
+    "types": {
+     "string": 1026
+    }
+   },
+   "level": {
+    "count": 1030,
+    "types": {
+     "number": 1030
+    }
+   },
+   "name": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "personality": {
+    "count": 1026,
+    "types": {
+     "array": 1026
+    }
+   },
+   "portraitUrl": {
+    "count": 1026,
+    "types": {
+     "string": 1026
+    }
+   },
+   "properName": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "resistances": {
+    "count": 759,
+    "types": {
+     "array": 759
+    }
+   },
+   "successBonus": {
+    "count": 830,
+    "types": {
+     "number": 830
+    }
+   },
+   "tier": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    },
+    "values": {
+     "strong": 529,
+     "elite": 296,
+     "boss": 119,
+     "average": 52,
+     "mythic": 19,
+     "trivial": 15
+    }
+   },
+   "type": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "voiceTag": {
+    "count": 1026,
+    "types": {
+     "string": 1026
+    }
+   },
+   "worldVoiceId": {
+    "count": 410,
+    "types": {
+     "string": 410
+    }
+   }
+  },
+  "NPCLevelRange": {
+   "max": {
+    "count": 443,
+    "types": {
+     "number": 443
+    }
+   },
+   "min": {
+    "count": 443,
+    "types": {
+     "number": 443
+    }
+   }
+  },
+  "NPCType": {
+   "description": {
+    "count": 99,
+    "types": {
+     "string": 99
+    }
+   },
+   "immunities": {
+    "count": 99,
+    "types": {
+     "array": 99
+    }
+   },
+   "name": {
+    "count": 99,
+    "types": {
+     "string": 99
+    }
+   },
+   "resistances": {
+    "count": 99,
+    "types": {
+     "array": 99
+    }
+   },
+   "vulnerabilities": {
+    "count": 99,
+    "types": {
+     "array": 99
+    }
+   }
+  },
+  "Name": {
+   "name": {
+    "count": 3251,
+    "types": {
+     "string": 3251
+    }
+   }
+  },
+  "NarrativeEvent": {
+   "beats": {
+    "count": 299,
+    "types": {
+     "string": 299
+    }
+   },
+   "onCompleteEffects": {
+    "count": 299,
+    "types": {
+     "array": 299
+    }
+   },
+   "onCompleteEffects[].key": {
+    "count": 275,
+    "types": {
+     "string": 275
+    }
+   },
+   "onCompleteEffects[].operator": {
+    "count": 307,
+    "types": {
+     "string": 307
+    },
+    "values": {
+     "set": 307
+    }
+   },
+   "onCompleteEffects[].type": {
+    "count": 444,
+    "types": {
+     "string": 444
+    }
+   },
+   "onCompleteEffects[].value": {
+    "count": 307,
+    "types": {
+     "string": 37,
+     "boolean": 266,
+     "number": 4
+    }
+   },
+   "targetTurns": {
+    "count": 299,
+    "types": {
+     "number": 299
+    }
+   },
+   "title": {
+    "count": 299,
+    "types": {
+     "string": 299
+    }
+   }
+  },
+  "Objective": {},
+  "Order": {
+   "order": {
+    "count": 12712,
+    "types": {
+     "number": 12712
+    }
+   }
+  },
+  "Place": {},
+  "PlacePaths": {
+   "placeIds": {
+    "count": 1976,
+    "types": {
+     "array": 1976
+    }
+   }
+  },
+  "PremadeCharacter": {
+   "description": {
+    "count": 103,
+    "types": {
+     "string": 103
+    }
+   },
+   "gender": {
+    "count": 103,
+    "types": {
+     "string": 103
+    }
+   },
+   "name": {
+    "count": 103,
+    "types": {
+     "string": 103
+    }
+   },
+   "portraitUrl": {
+    "count": 103,
+    "types": {
+     "string": 103
+    }
+   },
+   "traits": {
+    "count": 103,
+    "types": {
+     "array": 103
+    }
+   },
+   "voiceTag": {
+    "count": 98,
+    "types": {
+     "string": 98
+    }
+   }
+  },
+  "Quest": {
+   "completionCondition": {
+    "count": 421,
+    "types": {
+     "object": 421
+    }
+   },
+   "completionCondition.query": {
+    "count": 410,
+    "types": {
+     "string": 410
+    }
+   },
+   "completionCondition.type": {
+    "count": 421,
+    "types": {
+     "string": 421
+    }
+   },
+   "conclusive": {
+    "count": 421,
+    "types": {
+     "boolean": 421
+    }
+   },
+   "detailType": {
+    "count": 421,
+    "types": {
+     "string": 421
+    }
+   },
+   "mainObjective": {
+    "count": 421,
+    "types": {
+     "string": 421
+    }
+   },
+   "name": {
+    "count": 421,
+    "types": {
+     "string": 421
+    }
+   },
+   "questDesignBrief": {
+    "count": 181,
+    "types": {
+     "string": 181
+    }
+   },
+   "questLocation": {
+    "count": 421,
+    "types": {
+     "string": 421
+    }
+   },
+   "questSource": {
+    "count": 421,
+    "types": {
+     "string": 421
+    }
+   },
+   "questStatement": {
+    "count": 421,
+    "types": {
+     "string": 421
+    }
+   },
+   "status": {
+    "count": 421,
+    "types": {
+     "string": 421
+    },
+    "values": {
+     "hidden": 421
+    }
+   }
+  },
+  "QuestTrigger": {
+   "conditions": {
+    "count": 505,
+    "types": {
+     "array": 505
+    }
+   },
+   "conditions[].query": {
+    "count": 419,
+    "types": {
+     "string": 419
+    }
+   },
+   "conditions[].type": {
+    "count": 514,
+    "types": {
+     "string": 514
+    }
+   },
+   "effects": {
+    "count": 505,
+    "types": {
+     "array": 505
+    }
+   },
+   "effects[].questId": {
+    "count": 491,
+    "types": {
+     "string": 491
+    }
+   },
+   "effects[].type": {
+    "count": 553,
+    "types": {
+     "string": 553
+    },
+    "values": {
+     "quest-progress": 418,
+     "quest-init": 62,
+     "quest-objective-reveal": 48,
+     "quest-objective-complete": 25
+    }
+   },
+   "name": {
+    "count": 505,
+    "types": {
+     "string": 505
+    }
+   },
+   "recurring": {
+    "count": 505,
+    "types": {
+     "boolean": 505
+    }
+   }
+  },
+  "Realm": {},
+  "Region": {},
+  "Resource": {
+   "color": {
+    "count": 7,
+    "types": {
+     "string": 7
+    }
+   },
+   "gainPerLevel": {
+    "count": 7,
+    "types": {
+     "number": 7
+    }
+   },
+   "initialValue": {
+    "count": 7,
+    "types": {
+     "number": 7
+    }
+   },
+   "isHealth": {
+    "count": 5,
+    "types": {
+     "boolean": 5
+    }
+   },
+   "maxValue": {
+    "count": 7,
+    "types": {
+     "number": 7
+    }
+   },
+   "name": {
+    "count": 7,
+    "types": {
+     "string": 7
+    }
+   },
+   "rechargeRate": {
+    "count": 7,
+    "types": {
+     "number": 7
+    }
+   },
+   "restRechargeMultiplier": {
+    "count": 7,
+    "types": {
+     "number": 7
+    }
+   },
+   "usageInstructions": {
+    "count": 7,
+    "types": {
+     "string": 7
+    }
+   }
+  },
+  "SceneImages": {
+   "establishingShot": {
+    "count": 2213,
+    "types": {
+     "object": 2213
+    }
+   },
+   "establishingShot.crop": {
+    "count": 2213,
+    "types": {
+     "object": 2213
+    }
+   },
+   "establishingShot.crop.focus": {
+    "count": 2213,
+    "types": {
+     "object": 2213
+    }
+   },
+   "establishingShot.crop.focus.x": {
+    "count": 2213,
+    "types": {
+     "number": 2213
+    }
+   },
+   "establishingShot.crop.focus.y": {
+    "count": 2213,
+    "types": {
+     "number": 2213
+    }
+   },
+   "establishingShot.crop.zoom": {
+    "count": 2213,
+    "types": {
+     "number": 2213
+    }
+   },
+   "establishingShot.imageUrl": {
+    "count": 2011,
+    "types": {
+     "string": 2011
+    }
+   },
+   "map": {
+    "count": 764,
+    "types": {
+     "object": 764
+    }
+   },
+   "map.crop": {
+    "count": 764,
+    "types": {
+     "object": 764
+    }
+   },
+   "map.crop.focus": {
+    "count": 764,
+    "types": {
+     "object": 764
+    }
+   },
+   "map.crop.focus.x": {
+    "count": 764,
+    "types": {
+     "number": 764
+    }
+   },
+   "map.crop.focus.y": {
+    "count": 764,
+    "types": {
+     "number": 764
+    }
+   },
+   "map.crop.zoom": {
+    "count": 764,
+    "types": {
+     "number": 764
+    }
+   },
+   "map.imageUrl": {
+    "count": 764,
+    "types": {
+     "string": 764
+    }
+   }
+  },
+  "Secrets": {
+   "text": {
+    "count": 761,
+    "types": {
+     "string": 761
+    }
+   }
+  },
+  "Skill": {
+   "attribute": {
+    "count": 250,
+    "types": {
+     "string": 250
+    }
+   },
+   "description": {
+    "count": 250,
+    "types": {
+     "string": 250
+    }
+   },
+   "name": {
+    "count": 250,
+    "types": {
+     "string": 250
+    }
+   },
+   "startingItems": {
+    "count": 250,
+    "types": {
+     "array": 250
+    }
+   },
+   "type": {
+    "count": 250,
+    "types": {
+     "string": 250
+    }
+   }
+  },
+  "StoryStart": {
+   "description": {
+    "count": 112,
+    "types": {
+     "string": 112
+    }
+   },
+   "isDefault": {
+    "count": 112,
+    "types": {
+     "boolean": 112
+    }
+   },
+   "locationAreas": {
+    "count": 112,
+    "types": {
+     "array": 112
+    }
+   },
+   "locations": {
+    "count": 112,
+    "types": {
+     "array": 112
+    }
+   },
+   "name": {
+    "count": 112,
+    "types": {
+     "string": 112
+    }
+   },
+   "questGenerationGuidance": {
+    "count": 111,
+    "types": {
+     "string": 111
+    }
+   },
+   "startingPartyNPCs": {
+    "count": 109,
+    "types": {
+     "array": 109
+    }
+   },
+   "startingQuests": {
+    "count": 110,
+    "types": {
+     "array": 110
+    }
+   },
+   "storyStart": {
+    "count": 112,
+    "types": {
+     "string": 112
+    }
+   }
+  },
+  "Template": {},
+  "Trait": {
+   "abilities": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "attributes": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "attributes[].attribute": {
+    "count": 807,
+    "types": {
+     "string": 807
+    }
+   },
+   "attributes[].modifier": {
+    "count": 807,
+    "types": {
+     "number": 807
+    }
+   },
+   "description": {
+    "count": 2910,
+    "types": {
+     "string": 2910
+    }
+   },
+   "excludedBy": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "name": {
+    "count": 2910,
+    "types": {
+     "string": 2910
+    }
+   },
+   "requirements": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "resistances": {
+    "count": 1760,
+    "types": {
+     "array": 1760
+    }
+   },
+   "resources": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "resources[].modifier": {
+    "count": 536,
+    "types": {
+     "number": 536
+    }
+   },
+   "resources[].resource": {
+    "count": 536,
+    "types": {
+     "string": 536
+    }
+   },
+   "skills": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "skills[].modifier": {
+    "count": 2000,
+    "types": {
+     "number": 2000
+    }
+   },
+   "skills[].skill": {
+    "count": 2000,
+    "types": {
+     "string": 2000
+    }
+   },
+   "startingItems": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "startingItems[].item": {
+    "count": 313,
+    "types": {
+     "string": 313
+    }
+   },
+   "startingItems[].quantity": {
+    "count": 313,
+    "types": {
+     "number": 313
+    }
+   },
+   "traitNarrativeEffects": {
+    "count": 2910,
+    "types": {
+     "string": 2910
+    }
+   },
+   "unlockedBy": {
+    "count": 2910,
+    "types": {
+     "array": 2910
+    }
+   },
+   "vulnerabilities": {
+    "count": 1725,
+    "types": {
+     "array": 1725
+    }
+   }
+  },
+  "TraitCategory": {
+   "description": {
+    "count": 32,
+    "types": {
+     "string": 32
+    }
+   },
+   "maxSelections": {
+    "count": 32,
+    "types": {
+     "number": 32
+    }
+   },
+   "name": {
+    "count": 32,
+    "types": {
+     "string": 32
+    }
+   },
+   "subcategories": {
+    "count": 10,
+    "types": {
+     "array": 10
+    }
+   },
+   "subcategories[].description": {
+    "count": 76,
+    "types": {
+     "string": 76
+    }
+   },
+   "subcategories[].name": {
+    "count": 96,
+    "types": {
+     "string": 96
+    }
+   },
+   "subcategories[].traits": {
+    "count": 96,
+    "types": {
+     "array": 96
+    }
+   },
+   "traits": {
+    "count": 32,
+    "types": {
+     "array": 32
+    }
+   }
+  },
+  "Transform": {
+   "parentId": {
+    "count": 3215,
+    "types": {
+     "string": 3215
+    }
+   },
+   "position": {
+    "count": 3250,
+    "types": {
+     "object": 3250
+    }
+   },
+   "position.x": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "position.y": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "position.z": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "rotation": {
+    "count": 3250,
+    "types": {
+     "object": 3250
+    }
+   },
+   "rotation.x": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "rotation.y": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "rotation.z": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "scale": {
+    "count": 3250,
+    "types": {
+     "object": 3250
+    }
+   },
+   "scale.x": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "scale.y": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   },
+   "scale.z": {
+    "count": 3250,
+    "types": {
+     "number": 3250
+    }
+   }
+  },
+  "TriggerDefinition": {
+   "conditions": {
+    "count": 2117,
+    "types": {
+     "array": 2117
+    }
+   },
+   "conditions[].eventId": {
+    "count": 223,
+    "types": {
+     "string": 223
+    }
+   },
+   "conditions[].item": {
+    "count": 79,
+    "types": {
+     "string": 79
+    }
+   },
+   "conditions[].key": {
+    "count": 2846,
+    "types": {
+     "string": 2846
+    }
+   },
+   "conditions[].npc": {
+    "count": 25,
+    "types": {
+     "string": 25
+    }
+   },
+   "conditions[].operator": {
+    "count": 5302,
+    "types": {
+     "string": 5302
+    }
+   },
+   "conditions[].query": {
+    "count": 108,
+    "types": {
+     "string": 108
+    }
+   },
+   "conditions[].questId": {
+    "count": 284,
+    "types": {
+     "string": 284
+    }
+   },
+   "conditions[].resource": {
+    "count": 3,
+    "types": {
+     "string": 3
+    }
+   },
+   "conditions[].type": {
+    "count": 5410,
+    "types": {
+     "string": 5410
+    }
+   },
+   "conditions[].value": {
+    "count": 5302,
+    "types": {
+     "number": 1496,
+     "string": 2553,
+     "boolean": 1253
+    }
+   },
+   "effects": {
+    "count": 2117,
+    "types": {
+     "array": 2117
+    }
+   },
+   "effects[].eventId": {
+    "count": 293,
+    "types": {
+     "string": 293
+    }
+   },
+   "effects[].instruction": {
+    "count": 913,
+    "types": {
+     "string": 913
+    }
+   },
+   "effects[].item": {
+    "count": 45,
+    "types": {
+     "string": 45
+    }
+   },
+   "effects[].key": {
+    "count": 1376,
+    "types": {
+     "string": 1376
+    }
+   },
+   "effects[].location": {
+    "count": 40,
+    "types": {
+     "string": 40
+    }
+   },
+   "effects[].npc": {
+    "count": 281,
+    "types": {
+     "string": 281
+    }
+   },
+   "effects[].operation": {
+    "count": 30,
+    "types": {
+     "string": 30
+    }
+   },
+   "effects[].operator": {
+    "count": 2184,
+    "types": {
+     "string": 2184
+    }
+   },
+   "effects[].quantity": {
+    "count": 45,
+    "types": {
+     "number": 45
+    }
+   },
+   "effects[].questId": {
+    "count": 69,
+    "types": {
+     "string": 69
+    }
+   },
+   "effects[].resource": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "effects[].type": {
+    "count": 3624,
+    "types": {
+     "string": 3624
+    }
+   },
+   "effects[].value": {
+    "count": 2184,
+    "types": {
+     "number": 365,
+     "string": 1309,
+     "boolean": 510
+    }
+   },
+   "name": {
+    "count": 2117,
+    "types": {
+     "string": 2117
+    }
+   },
+   "phase": {
+    "count": 268,
+    "types": {
+     "string": 268
+    }
+   },
+   "recurring": {
+    "count": 2117,
+    "types": {
+     "boolean": 2117
+    }
+   },
+   "scope": {
+    "count": 298,
+    "types": {
+     "string": 298
+    },
+    "values": {
+     "player": 298
+    }
+   },
+   "script": {
+    "count": 1184,
+    "types": {
+     "string": 1184
+    }
+   }
+  },
+  "VisualTags": {},
+  "WorldLore": {
+   "name": {
+    "count": 555,
+    "types": {
+     "string": 555
+    }
+   },
+   "text": {
+    "count": 555,
+    "types": {
+     "string": 555
+    }
+   }
+  },
+  "WorldVoice": {
+   "effects": {
+    "count": 199,
+    "types": {
+     "object": 199
+    }
+   },
+   "effects.distortion": {
+    "count": 152,
+    "types": {
+     "object": 152
+    }
+   },
+   "effects.distortion.drive": {
+    "count": 152,
+    "types": {
+     "number": 152
+    }
+   },
+   "effects.distortion.enabled": {
+    "count": 152,
+    "types": {
+     "boolean": 152
+    }
+   },
+   "effects.echo": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.echo.delayMs": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.echo.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.echo.feedback": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.echo.mix": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.eq.bell1": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.eq.bell1.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.eq.bell1.frequency": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.bell1.gainDb": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.bell1.q": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.bell2": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.eq.bell2.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.eq.bell2.frequency": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.bell2.gainDb": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.bell2.q": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.eq.highPass": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.eq.highPass.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.eq.highPass.frequency": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.highShelf": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.eq.highShelf.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.eq.highShelf.frequency": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.highShelf.gainDb": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.lowPass": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.eq.lowPass.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.eq.lowPass.frequency": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.lowShelf": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.eq.lowShelf.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.eq.lowShelf.frequency": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.eq.lowShelf.gainDb": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.output": {
+    "count": 148,
+    "types": {
+     "object": 148
+    }
+   },
+   "effects.output.compressor": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.output.enabled": {
+    "count": 148,
+    "types": {
+     "boolean": 148
+    }
+   },
+   "effects.output.gainDb": {
+    "count": 148,
+    "types": {
+     "number": 148
+    }
+   },
+   "effects.pitch": {
+    "count": 199,
+    "types": {
+     "object": 199
+    }
+   },
+   "effects.pitch.enabled": {
+    "count": 199,
+    "types": {
+     "boolean": 199
+    }
+   },
+   "effects.pitch.semitones": {
+    "count": 199,
+    "types": {
+     "number": 199
+    }
+   },
+   "effects.reverb": {
+    "count": 153,
+    "types": {
+     "object": 153
+    }
+   },
+   "effects.reverb.enabled": {
+    "count": 153,
+    "types": {
+     "boolean": 153
+    }
+   },
+   "effects.reverb.mix": {
+    "count": 153,
+    "types": {
+     "number": 153
+    }
+   },
+   "effects.reverb.space": {
+    "count": 153,
+    "types": {
+     "string": 153
+    },
+    "values": {
+     "room": 149,
+     "hall": 3,
+     "cavern": 1
+    }
+   },
+   "exposeInCharacterCreation": {
+    "count": 293,
+    "types": {
+     "boolean": 293
+    }
+   },
+   "instructions": {
+    "count": 294,
+    "types": {
+     "string": 294
+    }
+   },
+   "label": {
+    "count": 294,
+    "types": {
+     "string": 294
+    }
+   },
+   "speed": {
+    "count": 293,
+    "types": {
+     "number": 293
+    }
+   },
+   "voiceTag": {
+    "count": 294,
+    "types": {
+     "string": 294
+    }
+   }
+  }
+ },
+ "settings": {
+  "aiInstructions": {
+   "{id}": {
+    "count": 36,
+    "types": {
+     "object": 36
+    }
+   },
+   "{id}.custom": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "{id}.prompt": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "{id}.{id}": {
+    "count": 261,
+    "types": {
+     "string": 261
+    }
+   }
+  },
+  "attributeSettings": {
+   "attributeBonusModifier": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "attributeDamageModifiers": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "attributeDamageReductionModifiers": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "attributeNames": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "attributeStatModifiers": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "lowAttributeThreshold": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "lowAttributeTraits": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "maxStartingAttribute": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "startingAttributePoints": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "startingAttributeValue": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   }
+  },
+  "authorSeeds": {
+   "{id}": {
+    "count": 21,
+    "types": {
+     "string": 21
+    }
+   }
+  },
+  "characterArchetypes": {
+   "{id}": {
+    "count": 72,
+    "types": {
+     "string": 72
+    }
+   }
+  },
+  "characterCreationSettings": {
+   "customizationEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "premadeCustomizationEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   }
+  },
+  "combatSettings": {
+   "abilityBonus": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "abilityCooldown": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "damageTypePresentation": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "damageTypes": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "npcDailyHealingAmount": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tierXPRewards": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "tierXPRewards.average": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tierXPRewards.boss": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tierXPRewards.elite": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tierXPRewards.mythic": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tierXPRewards.strong": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tierXPRewards.trivial": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tierXPRewards.weak": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   }
+  },
+  "death": {
+   "instructions": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "permadeath": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   }
+  },
+  "encounterElements": {
+   "{id}": {
+    "count": 40,
+    "types": {
+     "string": 40
+    }
+   }
+  },
+  "endGame": {
+   "end": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "end.endCondition": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "end.instructions": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "lose": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "lose.endCondition": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "lose.instructions": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "win": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "win.endCondition": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "win.instructions": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   }
+  },
+  "gameplayMusicSettings": {
+   "characterCreationTrackId": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "tracks": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "tracks.{id}": {
+    "count": 40,
+    "types": {
+     "object": 40
+    }
+   },
+   "tracks.{id}.cues": {
+    "count": 14,
+    "types": {
+     "array": 14
+    }
+   },
+   "tracks.{id}.matchTags": {
+    "count": 31,
+    "types": {
+     "array": 31
+    }
+   },
+   "tracks.{id}.variants": {
+    "count": 40,
+    "types": {
+     "array": 40
+    }
+   },
+   "tracks.{id}.variants[].url": {
+    "count": 125,
+    "types": {
+     "string": 125
+    }
+   }
+  },
+  "itemSettings": {
+   "currencyName": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "imageGenerationEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "itemCategories": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "itemSlots": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "itemSlots[].category": {
+    "count": 13,
+    "types": {
+     "string": 13
+    }
+   },
+   "itemSlots[].quantity": {
+    "count": 13,
+    "types": {
+     "number": 13
+    }
+   },
+   "itemSlots[].slot": {
+    "count": 13,
+    "types": {
+     "string": 13
+    }
+   },
+   "startingItems": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "tierGenerationEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "tiers": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "tiers.artisan": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.artisan.bonusPolicy": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.artisan.bonusPolicy.initialMaximumPicks": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.artisan.color": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.artisan.description": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.artisan.displayName": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.artisan.generationAllowed": {
+    "count": 1,
+    "types": {
+     "boolean": 1
+    }
+   },
+   "tiers.artisan.rarityGuidance": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.artisan.valueRange": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.artisan.valueRange.max": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.artisan.valueRange.min": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.legendary": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "tiers.legendary.bonusPolicy": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "tiers.legendary.bonusPolicy.initialMaximumPicks": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tiers.legendary.color": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "tiers.legendary.description": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "tiers.legendary.displayName": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "tiers.legendary.generationAllowed": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "tiers.legendary.rarityGuidance": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "tiers.legendary.valueRange": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "tiers.legendary.valueRange.max": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tiers.legendary.valueRange.min": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tiers.mundane": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.mundane.bonusPolicy": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.mundane.bonusPolicy.initialMaximumPicks": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.mundane.color": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.mundane.description": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.mundane.displayName": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.mundane.generationAllowed": {
+    "count": 1,
+    "types": {
+     "boolean": 1
+    }
+   },
+   "tiers.mundane.rarityGuidance": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.mundane.valueRange": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.mundane.valueRange.max": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.mundane.valueRange.min": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.special": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.special.bonusPolicy": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.special.bonusPolicy.initialMaximumPicks": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.special.color": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.special.description": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.special.displayName": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.special.generationAllowed": {
+    "count": 1,
+    "types": {
+     "boolean": 1
+    }
+   },
+   "tiers.special.rarityGuidance": {
+    "count": 1,
+    "types": {
+     "string": 1
+    }
+   },
+   "tiers.special.valueRange": {
+    "count": 1,
+    "types": {
+     "object": 1
+    }
+   },
+   "tiers.special.valueRange.max": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "tiers.special.valueRange.min": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   }
+  },
+  "locationArchetypes": {
+   "{id}": {
+    "count": 38,
+    "types": {
+     "string": 38
+    }
+   }
+  },
+  "locationSettings": {
+   "avgTravelDistance": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "complexRadius": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "encountersEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "minTravelDistance": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "newRegionGenerationEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "regionLocationCount": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "regionMapBorderFeatheringEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "regionSize": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "simpleRadius": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   }
+  },
+  "nameFilterSettings": {
+   "{id}": {
+    "count": 75,
+    "types": {
+     "object": 75
+    }
+   },
+   "{id}.replacements": {
+    "count": 75,
+    "types": {
+     "array": 75
+    }
+   }
+  },
+  "otherSettings": {
+   "npcHealthPerLevel": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "npcMinHealth": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "visualNovelModeByDefault": {
+    "count": 1,
+    "types": {
+     "boolean": 1
+    }
+   }
+  },
+  "progressionSettings": {
+   "abilityPointEveryLevels": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "abilityPointsPerGrant": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "attributePointEveryLevels": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "attributePointsPerGrant": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "extraRequiredXPPerCharacterLevel": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "levelUpTraitPool": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "locationDiscoveryXP": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "maxAttributeValue": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "maxCharacterLevel": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "milestoneTitles": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "milestoneTitles[].levelGranted": {
+    "count": 29,
+    "types": {
+     "number": 29
+    }
+   },
+   "milestoneTitles[].title": {
+    "count": 29,
+    "types": {
+     "string": 29
+    }
+   },
+   "startingCharacterLevelUpRequirement": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "traitPickEveryLevels": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "traitPicksPerGrant": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   }
+  },
+  "randomNames": {
+   "female": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "male": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   }
+  },
+  "regionArchetypes": {
+   "{id}": {
+    "count": 63,
+    "types": {
+     "string": 63
+    }
+   }
+  },
+  "skillSettings": {
+   "additionalXPRequiredPerSkillLevel": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "baseChanceToLearnNewSkill": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "baseXPFromSkillUpgrade": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "charXPPerSkillLevel": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "maxSkillLevel": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "maxSkillSuccessLevel": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "newSkillGenerationEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "skillBonusModifier": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillLearningBonusModifier": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillTypeDifficultyBonus": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "skillTypeDifficultyBonus.combat": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillTypeDifficultyBonus.magic": {
+    "count": 1,
+    "types": {
+     "number": 1
+    }
+   },
+   "skillTypeDifficultyBonus.none": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillTypeDifficultyBonus.utility": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillXPRewards": {
+    "count": 2,
+    "types": {
+     "object": 2
+    }
+   },
+   "skillXPRewards.huge": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillXPRewards.large": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillXPRewards.medium": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "skillXPRewards.small": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "startingXPToLevelUpSkill": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "trainingCooldown": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "xpFromNewSkill": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   }
+  },
+  "storySettings": {
+   "questGenerationGuidance": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "worldBackground": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   }
+  },
+  "successLevelSettings": {
+   "firstSuccessfulTierId": {
+    "count": 2,
+    "types": {
+     "string": 2
+    }
+   },
+   "tiers": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   },
+   "tiers[].id": {
+    "count": 14,
+    "types": {
+     "string": 14
+    }
+   },
+   "tiers[].imageUrl": {
+    "count": 14,
+    "types": {
+     "string": 14
+    }
+   },
+   "tiers[].maxScore": {
+    "count": 14,
+    "types": {
+     "number": 12,
+     "null": 2
+    }
+   },
+   "tiers[].minScore": {
+    "count": 14,
+    "types": {
+     "null": 2,
+     "number": 12
+    }
+   },
+   "tiers[].name": {
+    "count": 14,
+    "types": {
+     "string": 14
+    }
+   },
+   "tiers[].prompt": {
+    "count": 14,
+    "types": {
+     "string": 14
+    }
+   }
+  },
+  "tipSettings": {
+   "tipDisplayEnabled": {
+    "count": 2,
+    "types": {
+     "boolean": 2
+    }
+   },
+   "tipMaximumTurns": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tipMinimumTurns": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tipTurnInterval": {
+    "count": 2,
+    "types": {
+     "number": 2
+    }
+   },
+   "tips": {
+    "count": 2,
+    "types": {
+     "array": 2
+    }
+   }
+  }
+ },
+ "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published)."
+}

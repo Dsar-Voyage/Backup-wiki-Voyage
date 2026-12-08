@@ -112,67 +112,77 @@
       }
     }
   },
+  "allowed_values": {},
+  "starter_example": {},
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "color": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "string": 9
+          "string": 7
         }
       },
       "gainPerLevel": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "number": 9
+          "number": 7
         }
       },
       "initialValue": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "number": 9
+          "number": 7
         }
       },
       "isHealth": {
-        "count": 3,
+        "count": 5,
         "types": {
-          "boolean": 3
+          "boolean": 5
         }
       },
       "maxValue": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "number": 9
+          "number": 7
         }
       },
       "name": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "string": 9
+          "string": 7
         }
       },
       "rechargeRate": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "number": 9
+          "number": 7
         }
       },
       "restRechargeMultiplier": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "number": 9
+          "number": 7
         }
       },
       "usageInstructions": {
-        "count": 9,
+        "count": 7,
         "types": {
-          "string": 9
+          "string": 7
         }
       }
     },
-    "record_count": 9,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 7
   },
   "differences": {
     "prod->beta": {
@@ -194,6 +204,6 @@
   },
   "links": {
     "html": "../../../prod/records/Resource.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

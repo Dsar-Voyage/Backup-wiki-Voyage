@@ -41,12 +41,94 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "realm001": {
+      "id": "realm001",
+      "components": {
+        "Realm": {
+          "name": "The Known Lands",
+          "basicInfo": "The only realm in this starter world."
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [
+    {
+      "record": "Region",
+      "component": "Region",
+      "field": "realm",
+      "shape": "string",
+      "example_value_ids": [
+        "realm001"
+      ],
+      "example_targets": [
+        "Realm"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.regn0001.components.Region.realm",
+          "message": "Invalid realm \"zzZZ9999\" at entities > regn0001 > realm. Allowed IDs: The Known Lands (realm001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "realm001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "beta",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "basicInfo": {
+        "count": 35,
+        "types": {
+          "string": 35
+        }
+      },
+      "initialKnown": {
+        "count": 35,
+        "types": {
+          "boolean": 35
+        }
+      },
+      "name": {
+        "count": 35,
+        "types": {
+          "string": 35
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 35
   },
   "differences": {
     "prod->beta": {
@@ -117,6 +199,6 @@
   },
   "links": {
     "html": "../../../beta/records/Realm.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

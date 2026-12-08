@@ -30,9 +30,145 @@
   },
   "last_checked": "2026-12-08T11:45:00Z",
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {}
+    "branch": "beta",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "additionalXPRequiredPerSkillLevel": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "baseChanceToLearnNewSkill": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "baseXPFromSkillUpgrade": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "charXPPerSkillLevel": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "maxSkillLevel": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "maxSkillSuccessLevel": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "newSkillGenerationEnabled": {
+        "count": 2,
+        "types": {
+          "boolean": 2
+        }
+      },
+      "skillBonusModifier": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillLearningBonusModifier": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillTypeDifficultyBonus": {
+        "count": 2,
+        "types": {
+          "object": 2
+        }
+      },
+      "skillTypeDifficultyBonus.combat": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillTypeDifficultyBonus.magic": {
+        "count": 1,
+        "types": {
+          "number": 1
+        }
+      },
+      "skillTypeDifficultyBonus.none": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillTypeDifficultyBonus.utility": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillXPRewards": {
+        "count": 2,
+        "types": {
+          "object": 2
+        }
+      },
+      "skillXPRewards.huge": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillXPRewards.large": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillXPRewards.medium": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "skillXPRewards.small": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "startingXPToLevelUpSkill": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "trainingCooldown": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "xpFromNewSkill": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
     "prod->beta": [],

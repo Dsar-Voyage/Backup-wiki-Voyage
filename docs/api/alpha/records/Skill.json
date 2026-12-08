@@ -184,12 +184,53 @@
       }
     }
   },
+  "allowed_values": {},
+  "starter_example": {},
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "attribute": {
+        "count": 250,
+        "types": {
+          "string": 250
+        }
+      },
+      "description": {
+        "count": 250,
+        "types": {
+          "string": 250
+        }
+      },
+      "name": {
+        "count": 250,
+        "types": {
+          "string": 250
+        }
+      },
+      "startingItems": {
+        "count": 250,
+        "types": {
+          "array": 250
+        }
+      },
+      "type": {
+        "count": 250,
+        "types": {
+          "string": 250
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 250
   },
   "differences": {
     "prod->alpha": {
@@ -211,6 +252,6 @@
   },
   "links": {
     "html": "../../../alpha/records/Skill.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

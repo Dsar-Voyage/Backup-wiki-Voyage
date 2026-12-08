@@ -14,12 +14,322 @@
   "probe_available": false,
   "probe": null,
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "realm001": {
+      "id": "realm001",
+      "components": {
+        "Realm": {},
+        "Place": {},
+        "Name": {
+          "name": "The Known Lands"
+        },
+        "Description": {
+          "text": "The only realm in this starter world."
+        },
+        "Transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "Discovery": {
+          "initialKnown": true
+        }
+      }
+    },
+    "regn0001": {
+      "id": "regn0001",
+      "components": {
+        "Region": {},
+        "Place": {},
+        "Name": {
+          "name": "Saltmarsh Coast"
+        },
+        "Description": {
+          "text": "A windy coast of marsh and fishing villages."
+        },
+        "Transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "parentId": "realm001"
+        },
+        "Discovery": {
+          "initialKnown": true
+        }
+      }
+    },
+    "loc00001": {
+      "id": "loc00001",
+      "components": {
+        "Location": {
+          "entryAreaId": "area0001"
+        },
+        "Place": {},
+        "Name": {
+          "name": "Gullhaven"
+        },
+        "Description": {
+          "text": "A small fishing town on stilts."
+        },
+        "Transform": {
+          "position": {
+            "x": 10,
+            "y": 10,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "parentId": "regn0001"
+        },
+        "Discovery": {
+          "initialKnown": true
+        },
+        "Secrets": {
+          "text": "The innkeeper smuggles salt."
+        },
+        "DetailGeneration": {
+          "complexityType": "simple",
+          "detailType": "basic"
+        },
+        "CircleCollider2D": {
+          "radius": 1
+        }
+      }
+    },
+    "area0001": {
+      "id": "area0001",
+      "components": {
+        "Area": {},
+        "Place": {},
+        "Name": {
+          "name": "The Docks"
+        },
+        "Description": {
+          "text": "Creaking piers and drying nets."
+        },
+        "Transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "parentId": "loc00001"
+        },
+        "PlacePaths": {
+          "placeIds": [
+            "area0002"
+          ]
+        }
+      }
+    },
+    "area0002": {
+      "id": "area0002",
+      "components": {
+        "Area": {},
+        "Place": {},
+        "Name": {
+          "name": "The Lantern Inn"
+        },
+        "Description": {
+          "text": "A warm inn above the harbor."
+        },
+        "Transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "parentId": "loc00001"
+        },
+        "PlacePaths": {
+          "placeIds": [
+            "area0001"
+          ]
+        }
+      }
+    },
+    "fact0001": {
+      "id": "fact0001",
+      "components": {
+        "Faction": {
+          "factionType": "minor"
+        },
+        "Name": {
+          "name": "Net Menders' Guild"
+        },
+        "Description": {
+          "text": "The fishers' guild that runs the town."
+        },
+        "Discovery": {
+          "initialKnown": true
+        },
+        "Transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "parentId": "loc00001"
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "parentId": {
+        "count": 3215,
+        "types": {
+          "string": 3215
+        }
+      },
+      "position": {
+        "count": 3250,
+        "types": {
+          "object": 3250
+        }
+      },
+      "position.x": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "position.y": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "position.z": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "rotation": {
+        "count": 3250,
+        "types": {
+          "object": 3250
+        }
+      },
+      "rotation.x": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "rotation.y": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "rotation.z": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "scale": {
+        "count": 3250,
+        "types": {
+          "object": 3250
+        }
+      },
+      "scale.x": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "scale.y": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      },
+      "scale.z": {
+        "count": 3250,
+        "types": {
+          "number": 3250
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 3250
   },
   "differences": {
     "prod->alpha": {
@@ -61,6 +371,6 @@
   },
   "links": {
     "html": "../../../alpha/records/Transform.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

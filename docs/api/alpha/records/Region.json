@@ -72,12 +72,139 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "regn0001": {
+      "id": "regn0001",
+      "components": {
+        "Region": {},
+        "Place": {},
+        "Name": {
+          "name": "Saltmarsh Coast"
+        },
+        "Description": {
+          "text": "A windy coast of marsh and fishing villages."
+        },
+        "Transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "parentId": "realm001"
+        },
+        "Discovery": {
+          "initialKnown": true
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "Region",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "realm001"
+      ],
+      "example_targets": [
+        "Realm"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.regn0001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    }
+  ],
+  "links_in": [
+    {
+      "record": "Location",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "regn0001"
+      ],
+      "example_targets": [
+        "Region"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 765
   },
   "differences": {
     "prod->alpha": {
@@ -237,6 +364,6 @@
   },
   "links": {
     "html": "../../../alpha/records/Region.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

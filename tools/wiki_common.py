@@ -144,6 +144,10 @@ def load_branch(branch):
             'validation': {stage: read_json(src / ('validate_blank_' + stage + '.json')).get('data', {})
                            for stage in ('draft', 'publish')},
             'operations': operations(spec),
+            'survey': read_json(ROOT / 'data' / 'fields' / (branch + '.json')) if (ROOT / 'data' / 'fields' / (branch + '.json')).exists() else None,
+            'starter': read_json(src / 'examples' / 'starter.json') if (src / 'examples' / 'starter.json').exists() else None,
+            'links': (read_json(src / 'examples' / 'links.json') if (src / 'examples' / 'links.json').exists() else {}).get('links', []),
+            'vocab': (read_json(src / 'examples' / 'vocab.json') if (src / 'examples' / 'vocab.json').exists() else {}).get('lists', []),
             'last_checked': read_json(src / 'fetched.json').get('fetched_at') if (src / 'fetched.json').exists() else None}
 
 
@@ -156,8 +160,9 @@ def version_summary(branch):
 
 def input_manifest():
     """Explicit public allowlist. Never traverse the repository or local/."""
-    paths = [ROOT / 'data/fields/prod.json']
+    paths = [ROOT / 'data' / 'fields' / (b + '.json') for b in BRANCHES if (ROOT / 'data' / 'fields' / (b + '.json')).exists()]
     for branch in BRANCHES:
+        paths += [p for p in (ROOT / 'sources' / branch / 'examples' / n for n in ('starter.json', 'links.json', 'vocab.json')) if p.exists()]
         paths += [ROOT / 'sources' / branch / name for name in
                   ('openapi.json', 'agent-guide.md', 'validate_blank_draft.json', 'validate_blank_publish.json')]
         paths += list((ROOT / 'sources' / branch / 'probes').glob('*.json'))

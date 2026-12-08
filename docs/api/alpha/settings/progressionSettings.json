@@ -44,9 +44,103 @@
   },
   "last_checked": "2026-12-08T11:45:00Z",
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {}
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "abilityPointEveryLevels": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "abilityPointsPerGrant": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "attributePointEveryLevels": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "attributePointsPerGrant": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "extraRequiredXPPerCharacterLevel": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "levelUpTraitPool": {
+        "count": 2,
+        "types": {
+          "array": 2
+        }
+      },
+      "locationDiscoveryXP": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "maxAttributeValue": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "maxCharacterLevel": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "milestoneTitles": {
+        "count": 2,
+        "types": {
+          "array": 2
+        }
+      },
+      "milestoneTitles[].levelGranted": {
+        "count": 29,
+        "types": {
+          "number": 29
+        }
+      },
+      "milestoneTitles[].title": {
+        "count": 29,
+        "types": {
+          "string": 29
+        }
+      },
+      "startingCharacterLevelUpRequirement": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "traitPickEveryLevels": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      },
+      "traitPicksPerGrant": {
+        "count": 2,
+        "types": {
+          "number": 2
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
     "prod->alpha": [],

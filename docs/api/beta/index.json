@@ -24,7 +24,7 @@
   },
   "last_checked": "2026-12-08T11:45:00Z",
   "last_built_utc": "2026-12-08",
-  "scope": "Checked-in snapshots; field survey is production only.",
+  "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation": {
     "draft": {
       "errors": [],
@@ -94,16 +94,43 @@
     "heroesVersion": "settings/heroesVersion.json",
     "compatibilityRevision": "settings/compatibilityRevision.json"
   },
+  "host": "https://api-beta.aidungeon.com/creator/v1",
+  "start": {
+    "llms": "llms.txt",
+    "quickstart_html": "../../beta/build.html",
+    "starter_world": "examples/starter.json",
+    "links": "examples/links.json",
+    "trigger_effects": "examples/vocab.json",
+    "fields": "fields.json",
+    "official_guide": "https://api-beta.aidungeon.com/creator/v1/agent-guide.md",
+    "search": "search.json"
+  },
+  "articles": {
+    "combat-damage": "articles/combat-damage.md",
+    "images-uploads": "articles/images-uploads.md",
+    "narrator-reliability": "articles/narrator-reliability.md",
+    "npc-records": "articles/npc-records.md",
+    "scene-strip": "articles/scene-strip.md",
+    "script-kills": "articles/script-kills.md",
+    "trigger-phases": "articles/trigger-phases.md",
+    "trigger-scripts": "articles/trigger-scripts.md",
+    "safe-saves": "articles/safe-saves.md",
+    "save-a-world": "articles/save-a-world.md",
+    "v38-entities": "articles/v38-entities.md",
+    "item-tiers": "articles/item-tiers.md"
+  },
   "links": {
     "openapi": "openapi.json",
-    "skeleton": "../../beta/skeleton.json",
-    "diff": "../diff.json",
+    "skeleton": "skeleton.json",
+    "version": "version.json",
+    "diff": "diff.json",
     "html": "../../beta/index.html"
   },
   "counts": {
     "records": 23,
     "settings": 28,
     "operations": 60,
-    "starter_entities": 18
+    "blank_world_entities": 18,
+    "starter_world_entities": 19
   }
 }

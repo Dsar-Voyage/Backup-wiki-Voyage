@@ -51,12 +51,103 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "prem0001": {
+      "id": "prem0001",
+      "components": {
+        "PremadeCharacter": {
+          "name": "Tobin Reed",
+          "gender": "male",
+          "description": "A young deckhand looking for work.",
+          "traits": [
+            "trat0001"
+          ]
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "PremadeCharacter",
+      "component": "PremadeCharacter",
+      "field": "traits",
+      "shape": "list",
+      "example_value_ids": [
+        "trat0001"
+      ],
+      "example_targets": [
+        "Trait"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    }
+  ],
+  "links_in": [],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "description": {
+        "count": 103,
+        "types": {
+          "string": 103
+        }
+      },
+      "gender": {
+        "count": 103,
+        "types": {
+          "string": 103
+        }
+      },
+      "name": {
+        "count": 103,
+        "types": {
+          "string": 103
+        }
+      },
+      "portraitUrl": {
+        "count": 103,
+        "types": {
+          "string": 103
+        }
+      },
+      "traits": {
+        "count": 103,
+        "types": {
+          "array": 103
+        }
+      },
+      "voiceTag": {
+        "count": 98,
+        "types": {
+          "string": 98
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 103
   },
   "differences": {
     "prod->alpha": {
@@ -78,6 +169,6 @@
   },
   "links": {
     "html": "../../../alpha/records/PremadeCharacter.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

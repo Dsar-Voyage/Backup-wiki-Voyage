@@ -142,157 +142,332 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "trat0001": {
+      "id": "trat0001",
+      "components": {
+        "Trait": {
+          "name": "Sea-Born",
+          "description": "Raised on the water.",
+          "traitNarrativeEffects": "The character knows boats and weather.",
+          "skills": [],
+          "attributes": [],
+          "resources": [],
+          "startingItems": [
+            {
+              "item": "item0001",
+              "quantity": 1
+            }
+          ],
+          "abilities": [
+            "abil0001"
+          ],
+          "requirements": [],
+          "unlockedBy": [],
+          "excludedBy": []
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "Trait",
+      "component": "Trait",
+      "field": "startingItems.0.item",
+      "shape": "string",
+      "example_value_ids": [
+        "item0001"
+      ],
+      "example_targets": [
+        "ItemDefinition"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.Trait.startingItems[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "item0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Trait",
+      "component": "Trait",
+      "field": "abilities",
+      "shape": "list",
+      "example_value_ids": [
+        "abil0001"
+      ],
+      "example_targets": [
+        "Ability"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.Trait.abilities",
+          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "abil0001"
+      ],
+      "checked": true
+    }
+  ],
+  "links_in": [
+    {
+      "record": "TraitCategory",
+      "component": "TraitCategory",
+      "field": "traits",
+      "shape": "list",
+      "example_value_ids": [
+        "trat0001"
+      ],
+      "example_targets": [
+        "Trait"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.tcat0001.components.TraitCategory.traits",
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "trat0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "PremadeCharacter",
+      "component": "PremadeCharacter",
+      "field": "traits",
+      "shape": "list",
+      "example_value_ids": [
+        "trat0001"
+      ],
+      "example_targets": [
+        "Trait"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    }
+  ],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "abilities": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
+          "array": 2910
         }
       },
       "attributes": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
+          "array": 2910
         }
       },
       "attributes[].attribute": {
-        "count": 430,
+        "count": 807,
         "types": {
-          "string": 430
+          "string": 807
         }
       },
       "attributes[].modifier": {
-        "count": 430,
+        "count": 807,
         "types": {
-          "number": 430
+          "number": 807
         }
       },
       "description": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "string": 3014
+          "string": 2910
         }
       },
       "excludedBy": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
+          "array": 2910
         }
       },
       "name": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "string": 3014
+          "string": 2910
         }
       },
       "requirements": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
-        }
-      },
-      "requirements[].amount": {
-        "count": 71,
-        "types": {
-          "number": 71
-        }
-      },
-      "requirements[].type": {
-        "count": 71,
-        "types": {
-          "string": 71
-        }
-      },
-      "requirements[].variable": {
-        "count": 23,
-        "types": {
-          "string": 23
+          "array": 2910
         }
       },
       "resistances": {
-        "count": 37,
+        "count": 1760,
         "types": {
-          "array": 37
+          "array": 1760
         }
       },
       "resources": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
+          "array": 2910
         }
       },
       "resources[].modifier": {
-        "count": 27,
+        "count": 536,
         "types": {
-          "number": 27
+          "number": 536
         }
       },
       "resources[].resource": {
-        "count": 27,
+        "count": 536,
         "types": {
-          "string": 27
+          "string": 536
         }
       },
       "skills": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
+          "array": 2910
         }
       },
       "skills[].modifier": {
-        "count": 1662,
+        "count": 2000,
         "types": {
-          "number": 1662
+          "number": 2000
         }
       },
       "skills[].skill": {
-        "count": 1662,
+        "count": 2000,
         "types": {
-          "string": 1662
+          "string": 2000
         }
       },
       "startingItems": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
+          "array": 2910
         }
       },
       "startingItems[].item": {
-        "count": 325,
+        "count": 313,
         "types": {
-          "string": 325
+          "string": 313
         }
       },
       "startingItems[].quantity": {
-        "count": 325,
+        "count": 313,
         "types": {
-          "number": 325
+          "number": 313
         }
       },
       "traitNarrativeEffects": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "string": 3014
+          "string": 2910
         }
       },
       "unlockedBy": {
-        "count": 3014,
+        "count": 2910,
         "types": {
-          "array": 3014
+          "array": 2910
         }
       },
       "vulnerabilities": {
-        "count": 2,
+        "count": 1725,
         "types": {
-          "array": 2
+          "array": 1725
         }
       }
     },
-    "record_count": 3014,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 2910
   },
   "differences": {
     "prod->beta": {
@@ -314,6 +489,6 @@
   },
   "links": {
     "html": "../../../prod/records/Trait.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

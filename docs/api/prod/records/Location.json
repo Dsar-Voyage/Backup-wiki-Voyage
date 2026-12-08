@@ -92,139 +92,368 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "loc00001": {
+      "id": "loc00001",
+      "components": {
+        "Location": {
+          "name": "Gullhaven",
+          "basicInfo": "A small fishing town on stilts.",
+          "hiddenInfo": "The innkeeper smuggles salt.",
+          "x": 10,
+          "y": 10,
+          "region": "regn0001",
+          "areas": {
+            "area0001": true,
+            "area0002": true
+          }
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "Location",
+      "component": "Location",
+      "field": "region",
+      "shape": "string",
+      "example_value_ids": [
+        "regn0001"
+      ],
+      "example_targets": [
+        "Region"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.loc00001.components.Location.region",
+          "message": "Invalid region \"zzZZ9999\" at entities > loc00001 > region. Allowed IDs: Saltmarsh Coast (regn0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "regn0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Location",
+      "component": "Location",
+      "field": "areas.{id}",
+      "shape": "map",
+      "example_value_ids": [
+        "area0001",
+        "area0002"
+      ],
+      "example_targets": [
+        "Area"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.invariant.entity-reference",
+          "path": "$.entities.loc00001.components.Location.areas.zzZZ9999",
+          "message": "Entity reference \"zzZZ9999\" has no record in GameState.entities."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.invariant.entity-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    }
+  ],
+  "links_in": [
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "currentLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.currentLocation",
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "loc00001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Quest",
+      "component": "Quest",
+      "field": "questLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "locations",
+      "shape": "list",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.locations",
+          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > locations. Allowed IDs: Gullhaven (loc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "loc00001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "areas": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "object": 226
+          "object": 340
         }
       },
       "areas.{id}": {
-        "count": 1885,
+        "count": 1938,
         "types": {
-          "boolean": 1885
+          "boolean": 1938
         }
       },
       "basicInfo": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "string": 226
+          "string": 340
         }
       },
       "complexityType": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "string": 226
+          "string": 340
+        },
+        "values": {
+          "complex": 310,
+          "simple": 30
         }
       },
       "detailType": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "string": 226
+          "string": 340
         }
       },
       "factions": {
-        "count": 62,
+        "count": 316,
         "types": {
-          "array": 62
+          "array": 316
         }
       },
       "hiddenInfo": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "string": 226
+          "string": 340
         }
       },
       "images": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "object": 226
+          "object": 316
         }
       },
       "images.establishingShot": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "object": 226
+          "object": 316
         }
       },
       "images.establishingShot.crop": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "object": 226
+          "object": 316
         }
       },
       "images.establishingShot.crop.focus": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "object": 226
+          "object": 316
         }
       },
       "images.establishingShot.crop.focus.x": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "number": 226
+          "number": 316
         }
       },
       "images.establishingShot.crop.focus.y": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "number": 226
+          "number": 316
         }
       },
       "images.establishingShot.crop.zoom": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "number": 226
+          "number": 316
         }
       },
       "images.establishingShot.imageUrl": {
-        "count": 226,
+        "count": 316,
         "types": {
-          "string": 226
+          "string": 316
         }
       },
       "initialKnown": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "boolean": 226
+          "boolean": 340
         }
       },
       "name": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "string": 226
+          "string": 340
         }
       },
       "radius": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "number": 226
+          "number": 340
         }
       },
       "region": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "string": 226
+          "string": 340
         }
       },
       "x": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "number": 226
+          "number": 340
         }
       },
       "y": {
-        "count": 226,
+        "count": 340,
         "types": {
-          "number": 226
+          "number": 340
         }
       }
     },
-    "record_count": 226,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 340
   },
   "differences": {
     "prod->beta": {
@@ -326,6 +555,6 @@
   },
   "links": {
     "html": "../../../prod/records/Location.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

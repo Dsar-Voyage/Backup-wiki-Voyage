@@ -288,227 +288,232 @@
       }
     }
   },
+  "allowed_values": {},
+  "starter_example": {
+    "trig0001": {
+      "id": "trig0001",
+      "components": {
+        "TriggerDefinition": {
+          "name": "Inn welcome",
+          "conditions": [
+            {
+              "type": "story",
+              "query": "The player enters the Lantern Inn"
+            }
+          ],
+          "effects": [
+            {
+              "type": "story",
+              "instruction": "Mara greets the player by the fire."
+            }
+          ]
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 1986,
+        "count": 2117,
         "types": {
-          "array": 1986
-        }
-      },
-      "conditions[].entity": {
-        "count": 48,
-        "types": {
-          "string": 48
+          "array": 2117
         }
       },
       "conditions[].eventId": {
-        "count": 142,
+        "count": 223,
         "types": {
-          "string": 142
+          "string": 223
         }
       },
       "conditions[].item": {
+        "count": 79,
+        "types": {
+          "string": 79
+        }
+      },
+      "conditions[].key": {
+        "count": 2846,
+        "types": {
+          "string": 2846
+        }
+      },
+      "conditions[].npc": {
         "count": 25,
         "types": {
           "string": 25
         }
       },
-      "conditions[].key": {
-        "count": 2281,
-        "types": {
-          "string": 2281
-        }
-      },
-      "conditions[].npc": {
-        "count": 158,
-        "types": {
-          "string": 158
-        }
-      },
       "conditions[].operator": {
-        "count": 4767,
+        "count": 5302,
         "types": {
-          "string": 4767
+          "string": 5302
         }
       },
       "conditions[].query": {
-        "count": 502,
+        "count": 108,
         "types": {
-          "string": 502
+          "string": 108
         }
       },
       "conditions[].questId": {
-        "count": 113,
+        "count": 284,
         "types": {
-          "string": 113
+          "string": 284
         }
       },
       "conditions[].resource": {
+        "count": 3,
+        "types": {
+          "string": 3
+        }
+      },
+      "conditions[].type": {
+        "count": 5410,
+        "types": {
+          "string": 5410
+        }
+      },
+      "conditions[].value": {
+        "count": 5302,
+        "types": {
+          "number": 1496,
+          "string": 2553,
+          "boolean": 1253
+        }
+      },
+      "effects": {
+        "count": 2117,
+        "types": {
+          "array": 2117
+        }
+      },
+      "effects[].eventId": {
+        "count": 293,
+        "types": {
+          "string": 293
+        }
+      },
+      "effects[].instruction": {
+        "count": 913,
+        "types": {
+          "string": 913
+        }
+      },
+      "effects[].item": {
+        "count": 45,
+        "types": {
+          "string": 45
+        }
+      },
+      "effects[].key": {
+        "count": 1376,
+        "types": {
+          "string": 1376
+        }
+      },
+      "effects[].location": {
+        "count": 40,
+        "types": {
+          "string": 40
+        }
+      },
+      "effects[].npc": {
+        "count": 281,
+        "types": {
+          "string": 281
+        }
+      },
+      "effects[].operation": {
+        "count": 30,
+        "types": {
+          "string": 30
+        }
+      },
+      "effects[].operator": {
+        "count": 2184,
+        "types": {
+          "string": 2184
+        }
+      },
+      "effects[].quantity": {
+        "count": 45,
+        "types": {
+          "number": 45
+        }
+      },
+      "effects[].questId": {
+        "count": 69,
+        "types": {
+          "string": 69
+        }
+      },
+      "effects[].resource": {
         "count": 2,
         "types": {
           "string": 2
         }
       },
-      "conditions[].type": {
-        "count": 5269,
-        "types": {
-          "string": 5269
-        }
-      },
-      "conditions[].value": {
-        "count": 4767,
-        "types": {
-          "string": 1751,
-          "boolean": 1084,
-          "number": 1932
-        }
-      },
-      "effects": {
-        "count": 1986,
-        "types": {
-          "array": 1986
-        }
-      },
-      "effects[].area": {
-        "count": 22,
-        "types": {
-          "string": 22
-        }
-      },
-      "effects[].entity": {
-        "count": 112,
-        "types": {
-          "string": 112
-        }
-      },
-      "effects[].eventId": {
-        "count": 134,
-        "types": {
-          "string": 134
-        }
-      },
-      "effects[].instruction": {
-        "count": 916,
-        "types": {
-          "string": 916
-        }
-      },
-      "effects[].item": {
-        "count": 20,
-        "types": {
-          "string": 20
-        }
-      },
-      "effects[].key": {
-        "count": 866,
-        "types": {
-          "string": 866
-        }
-      },
-      "effects[].location": {
-        "count": 32,
-        "types": {
-          "string": 32
-        }
-      },
-      "effects[].npc": {
-        "count": 344,
-        "types": {
-          "string": 344
-        }
-      },
-      "effects[].operation": {
-        "count": 23,
-        "types": {
-          "string": 23
-        }
-      },
-      "effects[].operator": {
-        "count": 1525,
-        "types": {
-          "string": 1525
-        }
-      },
-      "effects[].quantity": {
-        "count": 20,
-        "types": {
-          "number": 20
-        }
-      },
-      "effects[].questId": {
-        "count": 7,
-        "types": {
-          "string": 7
-        }
-      },
-      "effects[].resource": {
-        "count": 3,
-        "types": {
-          "string": 3
-        }
-      },
-      "effects[].target": {
-        "count": 144,
-        "types": {
-          "string": 144
-        }
-      },
-      "effects[].trackId": {
-        "count": 3,
-        "types": {
-          "string": 3
-        }
-      },
       "effects[].type": {
-        "count": 2631,
+        "count": 3624,
         "types": {
-          "string": 2631
+          "string": 3624
         }
       },
       "effects[].value": {
-        "count": 1525,
+        "count": 2184,
         "types": {
-          "boolean": 423,
-          "number": 663,
-          "string": 439
+          "number": 365,
+          "string": 1309,
+          "boolean": 510
         }
       },
       "name": {
-        "count": 1986,
+        "count": 2117,
         "types": {
-          "string": 1986
+          "string": 2117
         }
       },
       "phase": {
-        "count": 244,
+        "count": 268,
         "types": {
-          "string": 244
+          "string": 268
         }
       },
       "recurring": {
-        "count": 1986,
+        "count": 2117,
         "types": {
-          "boolean": 1986
+          "boolean": 2117
         }
       },
       "scope": {
-        "count": 84,
+        "count": 298,
         "types": {
-          "string": 84
+          "string": 298
+        },
+        "values": {
+          "player": 298
         }
       },
       "script": {
-        "count": 871,
+        "count": 1184,
         "types": {
-          "string": 871
+          "string": 1184
         }
       }
     },
-    "record_count": 1986,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 2117
   },
   "differences": {
     "prod->beta": {
@@ -530,6 +535,6 @@
   },
   "links": {
     "html": "../../../prod/records/TriggerDefinition.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

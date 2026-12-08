@@ -19,12 +19,45 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "lore0001": {
+      "id": "lore0001",
+      "components": {
+        "WorldLore": {
+          "name": "The Grey Tide",
+          "text": "Once a year the sea turns grey and the fish vanish for a week."
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "name": {
+        "count": 555,
+        "types": {
+          "string": 555
+        }
+      },
+      "text": {
+        "count": 555,
+        "types": {
+          "string": 555
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 555
   },
   "differences": {
     "prod->alpha": {
@@ -46,6 +79,6 @@
   },
   "links": {
     "html": "../../../alpha/records/WorldLore.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

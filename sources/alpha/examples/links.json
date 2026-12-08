@@ -1,0 +1,887 @@
+{
+  "branch": "alpha",
+  "bogus_id": "zzZZ9999",
+  "method": "Each reference field in the starter was pointed at an id that does not exist and the world was sent to POST /validate at the draft and publish stages. validator = draft diagnostics whose message mentions the substituted id; verdict = the overall result at each stage. checked=false means no draft diagnostic mentioning the substituted id was recorded in this probe; it does not show what a save would do.",
+  "links": [
+    {
+      "record": "Region",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "realm001"
+      ],
+      "example_targets": [
+        "Realm"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.regn0001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Location",
+      "component": "Location",
+      "field": "entryAreaId",
+      "shape": "string",
+      "example_value_ids": [
+        "area0001"
+      ],
+      "example_targets": [
+        "Area"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "Expected zzZZ9999 to reference an entity with Area."
+        },
+        {
+          "severity": "error",
+          "code": "game-state.invariant.location-entry-area",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "Entry area \"zzZZ9999\" must be a direct Area child of \"loc00001\"."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            },
+            {
+              "severity": "error",
+              "code": "game-state.invariant.location-entry-area"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Location",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "regn0001"
+      ],
+      "example_targets": [
+        "Region"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Area",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.area0001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Area",
+      "component": "PlacePaths",
+      "field": "placeIds",
+      "shape": "list",
+      "example_value_ids": [
+        "area0002"
+      ],
+      "example_targets": [
+        "Area"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
+          "message": "Expected zzZZ9999 to reference an entity with Place."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Faction",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.fact0001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "currentLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.currentLocation",
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "loc00001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "currentArea",
+      "shape": "string",
+      "example_value_ids": [
+        "area0002"
+      ],
+      "example_targets": [
+        "Area"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.currentArea",
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "area0001",
+        "area0002"
+      ],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "faction",
+      "shape": "string",
+      "example_value_ids": [
+        "fact0001"
+      ],
+      "example_targets": [
+        "Faction"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.faction",
+          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > faction. Allowed IDs: Net Menders' Guild (fact0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "fact0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "worldVoiceId",
+      "shape": "string",
+      "example_value_ids": [
+        "voic0001"
+      ],
+      "example_targets": [
+        "WorldVoice"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.worldVoiceId",
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: voic0001."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "type",
+      "shape": "string",
+      "example_value_ids": [
+        "ntyp0001"
+      ],
+      "example_targets": [
+        "NPCType"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.type",
+          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "ntyp0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Trait",
+      "component": "Trait",
+      "field": "startingItems.0.item",
+      "shape": "string",
+      "example_value_ids": [
+        "item0001"
+      ],
+      "example_targets": [
+        "ItemDefinition"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.Trait.startingItems[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "item0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Trait",
+      "component": "Trait",
+      "field": "abilities",
+      "shape": "list",
+      "example_value_ids": [
+        "abil0001"
+      ],
+      "example_targets": [
+        "Ability"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.Trait.abilities",
+          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "abil0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "TraitCategory",
+      "component": "TraitCategory",
+      "field": "traits",
+      "shape": "list",
+      "example_value_ids": [
+        "trat0001"
+      ],
+      "example_targets": [
+        "Trait"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.tcat0001.components.TraitCategory.traits",
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "trat0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "PremadeCharacter",
+      "component": "PremadeCharacter",
+      "field": "traits",
+      "shape": "list",
+      "example_value_ids": [
+        "trat0001"
+      ],
+      "example_targets": [
+        "Trait"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    },
+    {
+      "record": "Quest",
+      "component": "Quest",
+      "field": "questSource",
+      "shape": "string",
+      "example_value_ids": [
+        "npc00001"
+      ],
+      "example_targets": [
+        "NPC"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    },
+    {
+      "record": "Quest",
+      "component": "Quest",
+      "field": "questLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "locations",
+      "shape": "list",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.locations",
+          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > locations. Allowed IDs: Gullhaven (loc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "loc00001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "locationAreas",
+      "shape": "list",
+      "example_value_ids": [
+        "area0001"
+      ],
+      "example_targets": [
+        "Area"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.locationAreas",
+          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "area0001",
+        "area0002"
+      ],
+      "checked": true
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "startingQuests",
+      "shape": "list",
+      "example_value_ids": [
+        "ques0001"
+      ],
+      "example_targets": [
+        "Quest"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.startingQuests",
+          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > startingQuests. Allowed IDs: Fresh Nets (ques0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "ques0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "startingPartyNPCs",
+      "shape": "list",
+      "example_value_ids": [
+        "npc00001"
+      ],
+      "example_targets": [
+        "NPC"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.startingPartyNPCs",
+          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "npc00001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "startingItems.0.item",
+      "shape": "string",
+      "example_value_ids": [
+        "item0001"
+      ],
+      "example_targets": [
+        "ItemDefinition"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.startingItems[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "item0001"
+      ],
+      "checked": true
+    }
+  ]
+}

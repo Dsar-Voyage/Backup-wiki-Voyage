@@ -195,5 +195,41 @@ class OutputTests(unittest.TestCase):
             self.assertGreaterEqual(contrast(fg,bg),4.5)
 
 
+class BranchBundleTests(unittest.TestCase):
+    def test_every_branch_has_a_validator_proven_starter_and_links(self):
+        for b in ('prod', 'beta', 'alpha'):
+            ex = ROOT / 'sources' / b / 'examples'
+            starter = json.loads((ex / 'starter.json').read_text(encoding='utf-8'))
+            for stage in ('draft', 'publish'):
+                self.assertIs(starter['validation'][stage]['valid'], True, b + ' ' + stage)
+            links = json.loads((ex / 'links.json').read_text(encoding='utf-8'))['links']
+            self.assertTrue(any(r['checked'] for r in links), b)
+            ids = set(starter['entities'])
+            for r in links:
+                self.assertTrue(set(r['example_value_ids']) <= ids, r)
+
+    def test_effect_parser_groups_lines_by_type(self):
+        from build_examples import variants
+        msg = '\n'.join(['Expecting one of:', '    { type: "story", instruction: string }',
+                         '    { type: "story", instruction: string }',
+                         '    ({ type: "win-game" } & Partial<{ endScope: ("game" | "players") }>)',
+                         'at entities.x but instead got: {}'])
+        got = {v['type']: v['shapes'] for v in variants(msg)}
+        self.assertEqual(sorted(got), ['story', 'win-game'])
+        self.assertEqual(len(got['story']), 1)
+
+    def test_survey_values_only_for_enum_like_fields(self):
+        from field_inventory import enum_values
+        from collections import defaultdict
+        def rec(vals):
+            r = {'values': defaultdict(int)}
+            r['values'].update(vals)
+            return r
+        self.assertIsNone(enum_values(rec({None: 30})))  # prose and names are stored as None by walk()
+        self.assertIsNone(enum_values(rec({None: 5, 'a': 30})))
+        self.assertIsNone(enum_values(rec({'a': 3})))
+        self.assertEqual(enum_values(rec({'major': 25, 'minor': 5})), {'major': 25, 'minor': 5})
+
+
 if __name__ == '__main__':
     unittest.main()

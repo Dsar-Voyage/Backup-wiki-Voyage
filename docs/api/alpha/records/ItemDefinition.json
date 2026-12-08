@@ -61,12 +61,175 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "item0001": {
+      "id": "item0001",
+      "components": {
+        "ItemDefinition": {
+          "name": "Gutting Knife",
+          "category": "Weapon",
+          "description": "A short, sharp fishing knife.",
+          "bonuses": []
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [
+    {
+      "record": "Trait",
+      "component": "Trait",
+      "field": "startingItems.0.item",
+      "shape": "string",
+      "example_value_ids": [
+        "item0001"
+      ],
+      "example_targets": [
+        "ItemDefinition"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.Trait.startingItems[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "item0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "startingItems.0.item",
+      "shape": "string",
+      "example_value_ids": [
+        "item0001"
+      ],
+      "example_targets": [
+        "ItemDefinition"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.startingItems[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "item0001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "bonuses": {
+        "count": 406,
+        "types": {
+          "array": 406
+        }
+      },
+      "bonuses[].type": {
+        "count": 218,
+        "types": {
+          "string": 218
+        }
+      },
+      "bonuses[].value": {
+        "count": 218,
+        "types": {
+          "number": 218
+        }
+      },
+      "bonuses[].variable": {
+        "count": 218,
+        "types": {
+          "string": 218
+        }
+      },
+      "category": {
+        "count": 406,
+        "types": {
+          "string": 406
+        }
+      },
+      "description": {
+        "count": 406,
+        "types": {
+          "string": 406
+        }
+      },
+      "name": {
+        "count": 406,
+        "types": {
+          "string": 406
+        }
+      },
+      "slot": {
+        "count": 355,
+        "types": {
+          "string": 355
+        }
+      },
+      "tier": {
+        "count": 404,
+        "types": {
+          "string": 404
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 406
   },
   "differences": {
     "prod->alpha": {
@@ -88,6 +251,6 @@
   },
   "links": {
     "html": "../../../alpha/records/ItemDefinition.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

@@ -1,0 +1,847 @@
+[
+  {
+    "title": "Voyage Community Wiki",
+    "url": "../../index.html",
+    "kind": "Start here"
+  },
+  {
+    "title": "Prod reference",
+    "url": "../../prod/index.html",
+    "kind": "Overview"
+  },
+  {
+    "title": "Start building on prod",
+    "url": "../../prod/build.html",
+    "kind": "Quickstart"
+  },
+  {
+    "title": "Realm",
+    "url": "../../prod/records/Realm.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Region",
+    "url": "../../prod/records/Region.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Location",
+    "url": "../../prod/records/Location.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Area",
+    "url": "../../prod/records/Area.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Faction",
+    "url": "../../prod/records/Faction.html",
+    "kind": "World record"
+  },
+  {
+    "title": "NPC",
+    "url": "../../prod/records/NPC.html",
+    "kind": "World record"
+  },
+  {
+    "title": "WorldLore",
+    "url": "../../prod/records/WorldLore.html",
+    "kind": "World record"
+  },
+  {
+    "title": "ItemDefinition",
+    "url": "../../prod/records/ItemDefinition.html",
+    "kind": "World record"
+  },
+  {
+    "title": "NPCType",
+    "url": "../../prod/records/NPCType.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Resource",
+    "url": "../../prod/records/Resource.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Skill",
+    "url": "../../prod/records/Skill.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Ability",
+    "url": "../../prod/records/Ability.html",
+    "kind": "World record"
+  },
+  {
+    "title": "StoryStart",
+    "url": "../../prod/records/StoryStart.html",
+    "kind": "World record"
+  },
+  {
+    "title": "GameMode",
+    "url": "../../prod/records/GameMode.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Trait",
+    "url": "../../prod/records/Trait.html",
+    "kind": "World record"
+  },
+  {
+    "title": "TraitCategory",
+    "url": "../../prod/records/TraitCategory.html",
+    "kind": "World record"
+  },
+  {
+    "title": "PremadeCharacter",
+    "url": "../../prod/records/PremadeCharacter.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Quest",
+    "url": "../../prod/records/Quest.html",
+    "kind": "World record"
+  },
+  {
+    "title": "Arc",
+    "url": "../../prod/records/Arc.html",
+    "kind": "World record"
+  },
+  {
+    "title": "QuestTrigger",
+    "url": "../../prod/records/QuestTrigger.html",
+    "kind": "World record"
+  },
+  {
+    "title": "TriggerDefinition",
+    "url": "../../prod/records/TriggerDefinition.html",
+    "kind": "World record"
+  },
+  {
+    "title": "NarrativeEvent",
+    "url": "../../prod/records/NarrativeEvent.html",
+    "kind": "World record"
+  },
+  {
+    "title": "WorldVoice",
+    "url": "../../prod/records/WorldVoice.html",
+    "kind": "World record"
+  },
+  {
+    "title": "narratorStyle",
+    "url": "../../prod/settings/narratorStyle.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "successLevelSettings",
+    "url": "../../prod/settings/successLevelSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "death",
+    "url": "../../prod/settings/death.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "endGame",
+    "url": "../../prod/settings/endGame.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "relationshipStages",
+    "url": "../../prod/settings/relationshipStages.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "locationSettings",
+    "url": "../../prod/settings/locationSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "itemSettings",
+    "url": "../../prod/settings/itemSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "combatSettings",
+    "url": "../../prod/settings/combatSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "otherSettings",
+    "url": "../../prod/settings/otherSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "progressionSettings",
+    "url": "../../prod/settings/progressionSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "skillSettings",
+    "url": "../../prod/settings/skillSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "storySettings",
+    "url": "../../prod/settings/storySettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "characterCreationMusic",
+    "url": "../../prod/settings/characterCreationMusic.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "gameplayMusicSettings",
+    "url": "../../prod/settings/gameplayMusicSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "attributeSettings",
+    "url": "../../prod/settings/attributeSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "nameFilterSettings",
+    "url": "../../prod/settings/nameFilterSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "tipSettings",
+    "url": "../../prod/settings/tipSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "characterCreationSettings",
+    "url": "../../prod/settings/characterCreationSettings.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "authorSeeds",
+    "url": "../../prod/settings/authorSeeds.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "characterArchetypes",
+    "url": "../../prod/settings/characterArchetypes.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "locationArchetypes",
+    "url": "../../prod/settings/locationArchetypes.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "regionArchetypes",
+    "url": "../../prod/settings/regionArchetypes.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "encounterElements",
+    "url": "../../prod/settings/encounterElements.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "randomNames",
+    "url": "../../prod/settings/randomNames.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "mods",
+    "url": "../../prod/settings/mods.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "aiInstructions",
+    "url": "../../prod/settings/aiInstructions.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "heroesVersion",
+    "url": "../../prod/settings/heroesVersion.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "compatibilityRevision",
+    "url": "../../prod/settings/compatibilityRevision.html",
+    "kind": "World setting"
+  },
+  {
+    "title": "The blank world",
+    "url": "../../prod/skeleton.html",
+    "kind": "Starter document"
+  },
+  {
+    "title": "Official guide index",
+    "url": "../../prod/guide.html",
+    "kind": "Guide directory"
+  },
+  {
+    "title": "GET /worlds",
+    "url": "../../prod/api.html#endpoint-get-worlds",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds",
+    "url": "../../prod/api.html#endpoint-post-worlds",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid",
+    "kind": "API operation"
+  },
+  {
+    "title": "PUT /worlds/{shortId}",
+    "url": "../../prod/api.html#endpoint-put-worlds-shortid",
+    "kind": "API operation"
+  },
+  {
+    "title": "DELETE /worlds/{shortId}",
+    "url": "../../prod/api.html#endpoint-delete-worlds-shortid",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/duplicate",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-duplicate",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/moderation",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-moderation",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/moderation",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-moderation",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/music",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-music",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/publish",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-publish",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/restore",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-restore",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/trailer",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-trailer",
+    "kind": "API operation"
+  },
+  {
+    "title": "DELETE /worlds/{shortId}/trailer",
+    "url": "../../prod/api.html#endpoint-delete-worlds-shortid-trailer",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/unpublish",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-unpublish",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/version-upgrade",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-version-upgrade",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/entities",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-entities",
+    "kind": "API operation"
+  },
+  {
+    "title": "PATCH /worlds/{shortId}/order",
+    "url": "../../prod/api.html#endpoint-patch-worlds-shortid-order",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /analytics",
+    "url": "../../prod/api.html#endpoint-get-analytics",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/analytics",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-analytics",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/analytics/daily",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-analytics-daily",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/analytics/dashboard",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-analytics-dashboard",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/analytics/series",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-analytics-series",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/analytics/session-depth",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-analytics-session-depth",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/analytics/sources",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-analytics-sources",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /feedback",
+    "url": "../../prod/api.html#endpoint-get-feedback",
+    "kind": "API operation"
+  },
+  {
+    "title": "DELETE /feedback/{id}",
+    "url": "../../prod/api.html#endpoint-delete-feedback-id",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /feedback/{id}/reproduction",
+    "url": "../../prod/api.html#endpoint-get-feedback-id-reproduction",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /feedback/{id}/state",
+    "url": "../../prod/api.html#endpoint-get-feedback-id-state",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /uploads",
+    "url": "../../prod/api.html#endpoint-post-uploads",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /uploads/music",
+    "url": "../../prod/api.html#endpoint-post-uploads-music",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /uploads/music/{uploadId}/finalize",
+    "url": "../../prod/api.html#endpoint-post-uploads-music-uploadid-finalize",
+    "kind": "API operation"
+  },
+  {
+    "title": "DELETE /uploads/{uploadId}",
+    "url": "../../prod/api.html#endpoint-delete-uploads-uploadid",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/trailer/uploads",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-trailer-uploads",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-trailer-uploads-uploadid-complete",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/uploads/{uploadId}/moderate",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-uploads-uploadid-moderate",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/images/area",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-images-area",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/images/item",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-images-item",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/images/location",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-images-location",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/images/npc",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-images-npc",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/images/region-map",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-images-region-map",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/playtests",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-playtests",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/playtests",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-playtests",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/playtests/estimate",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-playtests-estimate",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/playtests/{runId}",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-playtests-runid",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/playtests/{runId}/stop",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-playtests-runid-stop",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /mods",
+    "url": "../../prod/api.html#endpoint-get-mods",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /mods/{shortId}/changes",
+    "url": "../../prod/api.html#endpoint-get-mods-shortid-changes",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /mods/{shortId}/consumer-count",
+    "url": "../../prod/api.html#endpoint-get-mods-shortid-consumer-count",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/mod-impact",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-mod-impact",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/revisions",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-revisions",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/revisions/{revisionId}",
+    "url": "../../prod/api.html#endpoint-get-worlds-shortid-revisions-revisionid",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/revisions/{revisionId}/restore",
+    "url": "../../prod/api.html#endpoint-post-worlds-shortid-revisions-revisionid-restore",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /agent-guide.md",
+    "url": "../../prod/api.html#endpoint-get-agent-guide-md",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /openapi.json",
+    "url": "../../prod/api.html#endpoint-get-openapi-json",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /saves",
+    "url": "../../prod/api.html#endpoint-get-saves",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /saves/{saveId}/video-creator",
+    "url": "../../prod/api.html#endpoint-get-saves-saveid-video-creator",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /saves/{saveId}/videos",
+    "url": "../../prod/api.html#endpoint-get-saves-saveid-videos",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /saves/{saveId}/videos",
+    "url": "../../prod/api.html#endpoint-post-saves-saveid-videos",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /usage",
+    "url": "../../prod/api.html#endpoint-get-usage",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /validate",
+    "url": "../../prod/api.html#endpoint-post-validate",
+    "kind": "API operation"
+  },
+  {
+    "title": "PlaytestConfig",
+    "url": "../../prod/api.html#schema-playtestconfig",
+    "kind": "API schema"
+  },
+  {
+    "title": "PlaytestRun",
+    "url": "../../prod/api.html#schema-playtestrun",
+    "kind": "API schema"
+  },
+  {
+    "title": "PlaytestEstimate",
+    "url": "../../prod/api.html#schema-playtestestimate",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorOverview",
+    "url": "../../prod/api.html#schema-voyagecreatoroverview",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorWorld",
+    "url": "../../prod/api.html#schema-voyagecreatorworld",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorDayValue",
+    "url": "../../prod/api.html#schema-voyagecreatordayvalue",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorRankingMetrics",
+    "url": "../../prod/api.html#schema-voyagecreatorrankingmetrics",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorRankedValue",
+    "url": "../../prod/api.html#schema-voyagecreatorrankedvalue",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorNewPlayerMetrics",
+    "url": "../../prod/api.html#schema-voyagecreatornewplayermetrics",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorRetention",
+    "url": "../../prod/api.html#schema-voyagecreatorretention",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorMod",
+    "url": "../../prod/api.html#schema-voyagecreatormod",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorModHost",
+    "url": "../../prod/api.html#schema-voyagecreatormodhost",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorScore",
+    "url": "../../prod/api.html#schema-voyagecreatorscore",
+    "kind": "API schema"
+  },
+  {
+    "title": "CreatorRewardsScore",
+    "url": "../../prod/api.html#schema-creatorrewardsscore",
+    "kind": "API schema"
+  },
+  {
+    "title": "CreatorRewardsBreakdown",
+    "url": "../../prod/api.html#schema-creatorrewardsbreakdown",
+    "kind": "API schema"
+  },
+  {
+    "title": "CreatorRewardsScoreSource",
+    "url": "../../prod/api.html#schema-creatorrewardsscoresource",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorWorldDetail",
+    "url": "../../prod/api.html#schema-voyagecreatorworlddetail",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorPlaytimeBreakdown",
+    "url": "../../prod/api.html#schema-voyagecreatorplaytimebreakdown",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorRelease",
+    "url": "../../prod/api.html#schema-voyagecreatorrelease",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorSeries",
+    "url": "../../prod/api.html#schema-voyagecreatorseries",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorMetric",
+    "url": "../../prod/api.html#schema-voyagecreatormetric",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorSeriesPoint",
+    "url": "../../prod/api.html#schema-voyagecreatorseriespoint",
+    "kind": "API schema"
+  },
+  {
+    "title": "EngineVersion",
+    "url": "../../prod/api.html#schema-engineversion",
+    "kind": "API schema"
+  },
+  {
+    "title": "PendingVersionUpgrade",
+    "url": "../../prod/api.html#schema-pendingversionupgrade",
+    "kind": "API schema"
+  },
+  {
+    "title": "WorldReadResponse",
+    "url": "../../prod/api.html#schema-worldreadresponse",
+    "kind": "API schema"
+  },
+  {
+    "title": "ErrorResponse",
+    "url": "../../prod/api.html#schema-errorresponse",
+    "kind": "API schema"
+  },
+  {
+    "title": "EditableWorld",
+    "url": "../../prod/api.html#schema-editableworld",
+    "kind": "API schema"
+  },
+  {
+    "title": "CreateWorld",
+    "url": "../../prod/api.html#schema-createworld",
+    "kind": "API schema"
+  },
+  {
+    "title": "CreateWorldEnvelope",
+    "url": "../../prod/api.html#schema-createworldenvelope",
+    "kind": "API schema"
+  },
+  {
+    "title": "WorldEnvelope",
+    "url": "../../prod/api.html#schema-worldenvelope",
+    "kind": "API schema"
+  },
+  {
+    "title": "ValidationRequest",
+    "url": "../../prod/api.html#schema-validationrequest",
+    "kind": "API schema"
+  },
+  {
+    "title": "ValidationIssue",
+    "url": "../../prod/api.html#schema-validationissue",
+    "kind": "API schema"
+  },
+  {
+    "title": "ValidationResponse",
+    "url": "../../prod/api.html#schema-validationresponse",
+    "kind": "API schema"
+  },
+  {
+    "title": "UploadAllowanceResponse",
+    "url": "../../prod/api.html#schema-uploadallowanceresponse",
+    "kind": "API schema"
+  },
+  {
+    "title": "ModeratedUploadResponse",
+    "url": "../../prod/api.html#schema-moderateduploadresponse",
+    "kind": "API schema"
+  },
+  {
+    "title": "RevisionSummary",
+    "url": "../../prod/api.html#schema-revisionsummary",
+    "kind": "API schema"
+  },
+  {
+    "title": "ImageRequestBase",
+    "url": "../../prod/api.html#schema-imagerequestbase",
+    "kind": "API schema"
+  },
+  {
+    "title": "Creator API",
+    "url": "../../prod/api.html",
+    "kind": "API reference"
+  },
+  {
+    "title": "Across the branches",
+    "url": "../../changes.html",
+    "kind": "Branch comparison"
+  },
+  {
+    "title": "How damage and healing are calculated",
+    "url": "../../articles/combat-damage.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "Images, uploads and approval",
+    "url": "../../articles/images-uploads.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "Getting reliable behaviour from the narrator",
+    "url": "../../articles/narrator-reliability.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "NPC records: what can change in play",
+    "url": "../../articles/npc-records.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "The scene strip and NPC placement (v38)",
+    "url": "../../articles/scene-strip.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "Script kills and the object budget",
+    "url": "../../articles/script-kills.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "Trigger phases and same-turn order",
+    "url": "../../articles/trigger-phases.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "Trigger scripts: how they run and how they fail",
+    "url": "../../articles/trigger-scripts.html",
+    "kind": "Engine"
+  },
+  {
+    "title": "Saving and publishing safely through the API",
+    "url": "../../articles/safe-saves.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Building and saving a world through the Creator API",
+    "url": "../../articles/save-a-world.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Working with the v38 entity format",
+    "url": "../../articles/v38-entities.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Item tiers are required",
+    "url": "../../articles/item-tiers.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "A reference for your agents",
+    "url": "../../agents.html",
+    "kind": "Machine-readable reference"
+  },
+  {
+    "title": "Search directory",
+    "url": "../../search.html",
+    "kind": "Find a reference"
+  }
+]

@@ -39,7 +39,7 @@ If you use a "the live draft changed" check, normalize those server-side rewrite
 
 ## Work on one branch per world
 
-Work on one branch per world. A draft saved through alpha or beta can be upgraded beyond what production supports, and there is no downgrade.
+Work on one branch per world. A draft saved through alpha or beta can be upgraded beyond what production supports, and publishing on production does not downgrade it.
 
 Branches do not always run the same version. On 2026-12-08, a blank world created on each branch had the following version:
 
@@ -62,5 +62,5 @@ Also check trigger length before you publish. Triggers have a 10,000-character l
 - Count quests, quest triggers, narrative events, NPCs, locations, and triggers in your file and in a fresh download after saving, and stop if any is empty or smaller than before.
 - Compare the records you authored, because the server may regenerate some records itself, such as generated quest-progress triggers.
 - Normalize server-side rewrites from compatibility revision bumps (such as image links) before a "the live draft changed" check stops you.
-- Work on one branch per world, because a draft saved through alpha or beta can be upgraded beyond what production supports with no downgrade.
+- Work on one branch per world, because a draft saved through alpha or beta can be upgraded beyond what production supports, and publishing on production does not downgrade it.
 - Publish only when you mean to, expect `visibility: private` in the publish response, and keep triggers within the 10,000-character limit checked at publish.

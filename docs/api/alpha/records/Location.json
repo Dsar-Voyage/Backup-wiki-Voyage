@@ -84,12 +84,360 @@
     ]
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "loc00001": {
+      "id": "loc00001",
+      "components": {
+        "Location": {
+          "entryAreaId": "area0001"
+        },
+        "Place": {},
+        "Name": {
+          "name": "Gullhaven"
+        },
+        "Description": {
+          "text": "A small fishing town on stilts."
+        },
+        "Transform": {
+          "position": {
+            "x": 10,
+            "y": 10,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "parentId": "regn0001"
+        },
+        "Discovery": {
+          "initialKnown": true
+        },
+        "Secrets": {
+          "text": "The innkeeper smuggles salt."
+        },
+        "DetailGeneration": {
+          "complexityType": "simple",
+          "detailType": "basic"
+        },
+        "CircleCollider2D": {
+          "radius": 1
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "Location",
+      "component": "Location",
+      "field": "entryAreaId",
+      "shape": "string",
+      "example_value_ids": [
+        "area0001"
+      ],
+      "example_targets": [
+        "Area"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "Expected zzZZ9999 to reference an entity with Area."
+        },
+        {
+          "severity": "error",
+          "code": "game-state.invariant.location-entry-area",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "Entry area \"zzZZ9999\" must be a direct Area child of \"loc00001\"."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            },
+            {
+              "severity": "error",
+              "code": "game-state.invariant.location-entry-area"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Location",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "regn0001"
+      ],
+      "example_targets": [
+        "Region"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    }
+  ],
+  "links_in": [
+    {
+      "record": "Area",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.area0001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Faction",
+      "component": "Transform",
+      "field": "parentId",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.fact0001.components.Transform.parentId",
+          "message": "Expected zzZZ9999 to reference an entity with Transform."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 2,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "currentLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.currentLocation",
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "loc00001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Quest",
+      "component": "Quest",
+      "field": "questLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "locations",
+      "shape": "list",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.locations",
+          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > locations. Allowed IDs: Gullhaven (loc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "loc00001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "entryAreaId": {
+        "count": 316,
+        "types": {
+          "string": 316
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 340
   },
   "differences": {
     "prod->alpha": {
@@ -271,6 +619,6 @@
   },
   "links": {
     "html": "../../../alpha/records/Location.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

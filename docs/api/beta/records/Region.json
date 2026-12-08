@@ -82,12 +82,281 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "regn0001": {
+      "id": "regn0001",
+      "components": {
+        "Region": {
+          "name": "Saltmarsh Coast",
+          "basicInfo": "A windy coast of marsh and fishing villages.",
+          "x": 0,
+          "y": 0,
+          "realm": "realm001",
+          "factions": [
+            "fact0001"
+          ]
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "Region",
+      "component": "Region",
+      "field": "realm",
+      "shape": "string",
+      "example_value_ids": [
+        "realm001"
+      ],
+      "example_targets": [
+        "Realm"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.regn0001.components.Region.realm",
+          "message": "Invalid realm \"zzZZ9999\" at entities > regn0001 > realm. Allowed IDs: The Known Lands (realm001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "realm001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Region",
+      "component": "Region",
+      "field": "factions",
+      "shape": "list",
+      "example_value_ids": [
+        "fact0001"
+      ],
+      "example_targets": [
+        "Faction"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.regn0001.components.Region.factions",
+          "message": "Invalid factions \"zzZZ9999\" at entities > regn0001 > factions. Allowed IDs: Net Menders' Guild (fact0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "fact0001"
+      ],
+      "checked": true
+    }
+  ],
+  "links_in": [
+    {
+      "record": "Location",
+      "component": "Location",
+      "field": "region",
+      "shape": "string",
+      "example_value_ids": [
+        "regn0001"
+      ],
+      "example_targets": [
+        "Region"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.loc00001.components.Location.region",
+          "message": "Invalid region \"zzZZ9999\" at entities > loc00001 > region. Allowed IDs: Saltmarsh Coast (regn0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "regn0001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "beta",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "basicInfo": {
+        "count": 765,
+        "types": {
+          "string": 765
+        }
+      },
+      "factions": {
+        "count": 273,
+        "types": {
+          "array": 273
+        }
+      },
+      "hiddenInfo": {
+        "count": 287,
+        "types": {
+          "string": 287
+        }
+      },
+      "images": {
+        "count": 764,
+        "types": {
+          "object": 764
+        }
+      },
+      "images.map": {
+        "count": 764,
+        "types": {
+          "object": 764
+        }
+      },
+      "images.map.crop": {
+        "count": 764,
+        "types": {
+          "object": 764
+        }
+      },
+      "images.map.crop.focus": {
+        "count": 764,
+        "types": {
+          "object": 764
+        }
+      },
+      "images.map.crop.focus.x": {
+        "count": 764,
+        "types": {
+          "number": 764
+        }
+      },
+      "images.map.crop.focus.y": {
+        "count": 764,
+        "types": {
+          "number": 764
+        }
+      },
+      "images.map.crop.zoom": {
+        "count": 764,
+        "types": {
+          "number": 764
+        }
+      },
+      "images.map.imageUrl": {
+        "count": 764,
+        "types": {
+          "string": 764
+        }
+      },
+      "initialKnown": {
+        "count": 582,
+        "types": {
+          "boolean": 582
+        }
+      },
+      "name": {
+        "count": 765,
+        "types": {
+          "string": 765
+        }
+      },
+      "npcLevelRange": {
+        "count": 191,
+        "types": {
+          "object": 191
+        }
+      },
+      "npcLevelRange.max": {
+        "count": 191,
+        "types": {
+          "number": 191
+        }
+      },
+      "npcLevelRange.min": {
+        "count": 191,
+        "types": {
+          "number": 191
+        }
+      },
+      "realm": {
+        "count": 765,
+        "types": {
+          "string": 765
+        }
+      },
+      "x": {
+        "count": 765,
+        "types": {
+          "number": 765
+        }
+      },
+      "y": {
+        "count": 765,
+        "types": {
+          "number": 765
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 765
   },
   "differences": {
     "prod->beta": {
@@ -178,6 +447,6 @@
   },
   "links": {
     "html": "../../../beta/records/Region.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

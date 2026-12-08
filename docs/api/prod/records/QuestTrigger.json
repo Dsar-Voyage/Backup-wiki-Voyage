@@ -62,61 +62,77 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {},
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 111,
+        "count": 505,
         "types": {
-          "array": 111
+          "array": 505
         }
       },
       "conditions[].query": {
-        "count": 111,
+        "count": 419,
         "types": {
-          "string": 111
+          "string": 419
         }
       },
       "conditions[].type": {
-        "count": 111,
+        "count": 514,
         "types": {
-          "string": 111
+          "string": 514
         }
       },
       "effects": {
-        "count": 111,
+        "count": 505,
         "types": {
-          "array": 111
+          "array": 505
         }
       },
       "effects[].questId": {
-        "count": 111,
+        "count": 491,
         "types": {
-          "string": 111
+          "string": 491
         }
       },
       "effects[].type": {
-        "count": 111,
+        "count": 553,
         "types": {
-          "string": 111
+          "string": 553
+        },
+        "values": {
+          "quest-progress": 418,
+          "quest-init": 62,
+          "quest-objective-reveal": 48,
+          "quest-objective-complete": 25
         }
       },
       "name": {
-        "count": 111,
+        "count": 505,
         "types": {
-          "string": 111
+          "string": 505
         }
       },
       "recurring": {
-        "count": 111,
+        "count": 505,
         "types": {
-          "boolean": 111
+          "boolean": 505
         }
       }
     },
-    "record_count": 111,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 505
   },
   "differences": {
     "prod->beta": {
@@ -138,6 +154,6 @@
   },
   "links": {
     "html": "../../../prod/records/QuestTrigger.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

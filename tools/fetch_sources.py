@@ -93,6 +93,7 @@ def main():
         igs = world["initialGameState"]
         for stage in ("draft", "publish"):
             res = json.loads(call(base + "/validate", key, {"stage": stage, "world": {"initialGameState": igs}}))
+            res.pop("requestId", None)  # differs on every call; not evidence
             write("sources/%s/validate_blank_%s.json" % (branch, stage), res)
         print(branch, "skeleton + validator ok", meta.get("savedVersion"))
     return 0

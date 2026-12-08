@@ -104,314 +104,335 @@
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "currencyName": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "string": 3
+          "string": 2
         }
       },
       "imageGenerationEnabled": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "boolean": 3
+          "boolean": 2
         }
       },
       "itemCategories": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "array": 3
+          "array": 2
         }
       },
       "itemSlots": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "array": 3
+          "array": 2
+        }
+      },
+      "itemSlots[].category": {
+        "count": 13,
+        "types": {
+          "string": 13
+        }
+      },
+      "itemSlots[].quantity": {
+        "count": 13,
+        "types": {
+          "number": 13
+        }
+      },
+      "itemSlots[].slot": {
+        "count": 13,
+        "types": {
+          "string": 13
         }
       },
       "startingItems": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "array": 3
+          "array": 2
         }
       },
       "tierGenerationEnabled": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "boolean": 3
+          "boolean": 2
         }
       },
       "tiers": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "object": 3
+          "object": 2
         }
       },
       "tiers.artisan": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.artisan.bonusPolicy": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.artisan.bonusPolicy.initialMaximumPicks": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.artisan.color": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.artisan.description": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.artisan.displayName": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.artisan.generationAllowed": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "boolean": 3
+          "boolean": 1
         }
       },
       "tiers.artisan.rarityGuidance": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.artisan.valueRange": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.artisan.valueRange.max": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.artisan.valueRange.min": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.legendary": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "object": 3
+          "object": 2
         }
       },
       "tiers.legendary.bonusPolicy": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "object": 3
+          "object": 2
         }
       },
       "tiers.legendary.bonusPolicy.initialMaximumPicks": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "number": 3
+          "number": 2
         }
       },
       "tiers.legendary.color": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "string": 3
+          "string": 2
         }
       },
       "tiers.legendary.description": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "string": 3
+          "string": 2
         }
       },
       "tiers.legendary.displayName": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "string": 3
+          "string": 2
         }
       },
       "tiers.legendary.generationAllowed": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "boolean": 3
+          "boolean": 2
         }
       },
       "tiers.legendary.rarityGuidance": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "string": 3
+          "string": 2
         }
       },
       "tiers.legendary.valueRange": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "object": 3
+          "object": 2
         }
       },
       "tiers.legendary.valueRange.max": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "number": 3
+          "number": 2
         }
       },
       "tiers.legendary.valueRange.min": {
-        "count": 3,
+        "count": 2,
         "types": {
-          "number": 3
+          "number": 2
         }
       },
       "tiers.mundane": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.mundane.bonusPolicy": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.mundane.bonusPolicy.initialMaximumPicks": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.mundane.color": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.mundane.description": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.mundane.displayName": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.mundane.generationAllowed": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "boolean": 3
+          "boolean": 1
         }
       },
       "tiers.mundane.rarityGuidance": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.mundane.valueRange": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.mundane.valueRange.max": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.mundane.valueRange.min": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.special": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.special.bonusPolicy": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.special.bonusPolicy.initialMaximumPicks": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.special.color": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.special.description": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.special.displayName": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.special.generationAllowed": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "boolean": 3
+          "boolean": 1
         }
       },
       "tiers.special.rarityGuidance": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "string": 3
+          "string": 1
         }
       },
       "tiers.special.valueRange": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "object": 3
+          "object": 1
         }
       },
       "tiers.special.valueRange.max": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       },
       "tiers.special.valueRange.min": {
-        "count": 3,
+        "count": 1,
         "types": {
-          "number": 3
+          "number": 1
         }
       }
-    }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
     "prod->beta": [],

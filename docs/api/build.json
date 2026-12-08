@@ -1,7 +1,9 @@
 {
   "last_built_utc": "2026-12-08",
   "source_sha256": {
-    "data/fields/prod.json": "bd8e1feb6c7ea6665ad49f64cd0af3d3d3a04c39ebaeeb27e03fc7dfd45b7f12",
+    "data/fields/alpha.json": "28fa7e171d1fd716dd50868f918d010d76d6b4c9bf94e52bddc168dde89e7e8d",
+    "data/fields/beta.json": "14c931631a2ec62be4a03b20dfee0cfeace5aaa516514c1a70bfc343652e4336",
+    "data/fields/prod.json": "f83e026f8a0b1a6e5025eaa34d61e742de34e98f5918bd0e8330e65866410964",
     "skeleton/alpha/version.json": "7a65a9474831e36f9d0400accd90c0833e0073437149ed7384145de8757e425a",
     "skeleton/alpha/world.json": "b8c95bf0a0b9954baf174ff21b79d299a82b0f04234721b8ce2ed0ff227069a3",
     "skeleton/beta/version.json": "ac45490638733bc2b8a49073fb347e12857c7b087db1b7ac46fe861184fbe1cb",
@@ -9,6 +11,9 @@
     "skeleton/prod/version.json": "44e23ff32d085c0cfd0e2485a06ea41e477147322d0a8516e72965e49263a490",
     "skeleton/prod/world.json": "335b6ae635b94212785f3f37734a7d2459ef87ceeb67ffc198152cbc9db6b055",
     "sources/alpha/agent-guide.md": "94048ca12f621313b89f5b5e6889e0b1c9778b81e4b2af5d0286028a700ba225",
+    "sources/alpha/examples/links.json": "7dfb94f2e1fe24996a17e4508ae631c006562c8c8062651f6228eade737f11e9",
+    "sources/alpha/examples/starter.json": "392451be02c4a9ac22ae0c4c227eac660ea8546f4991f4dc826ab3898854616f",
+    "sources/alpha/examples/vocab.json": "a246793471755dc5b087e24d0b93d4e53e86b73eff6833bf5ebd415a8bb9b385",
     "sources/alpha/openapi.json": "0041ecdea8cfa777c24cfdaad9e5f884aa0606cc054541fef7f57ebd33385549",
     "sources/alpha/probes/Ability.json": "e0ec23a53e0d9e763b86917913d988d1564e85a239fb0520caeaedcb26ca46d0",
     "sources/alpha/probes/Arc.json": "e85b54d51e06882a83a440f17d8a9902bb606813075dceab13205a287544979a",
@@ -33,9 +38,12 @@
     "sources/alpha/probes/TriggerDefinition.json": "cfb2499eea05ad0e17a24b9bab1b184544ff6d7b54559180ce650ef59dec898f",
     "sources/alpha/probes/WorldLore.json": "20add88fc062528ccc852d067a52d30747755fa0507f7840afc16d9d47551672",
     "sources/alpha/probes/WorldVoice.json": "d1f2b3bf637bc01d9a9342144288a8d23d66651814c9c03aa18e178c71cf05d3",
-    "sources/alpha/validate_blank_draft.json": "e0f7d5fdca27896c18ba4f0bbecdda84eb13694c86242544e6c527d9fbc8d901",
-    "sources/alpha/validate_blank_publish.json": "bb76b916a116e802506f7b915edcb477c313129a4cba23f9a0ac1b0f3eaa1f26",
+    "sources/alpha/validate_blank_draft.json": "45a89f53b4948263d392a339e3d6387aa7d4487a3c6ab40522ac5cb00feddaf3",
+    "sources/alpha/validate_blank_publish.json": "6fa1921f05db6264f299e4d977932575b7beed9b922dc09489bc60cf80ed6fa2",
     "sources/beta/agent-guide.md": "2b777bbc3bb4c7c76a8681c04d366ab92255a2b62aae4e7c048b263011be9f2b",
+    "sources/beta/examples/links.json": "d73798e854cf932374ac0622567e64ffdfdac4b99c8ceda405f49e8d6e68f7c2",
+    "sources/beta/examples/starter.json": "4ba2f99acd8a3437190124e4b16e13c0ecba19b488e75510445d47fd49bf6abb",
+    "sources/beta/examples/vocab.json": "b332940cb5d8cd52d5aadaee4230394ee1e4df55fbc1089d1305c3262ba24121",
     "sources/beta/openapi.json": "9c1cb4f8532ca1533cadde17bafaf536150c32b0aac428e17e32aa3106439e6c",
     "sources/beta/probes/Ability.json": "e0ec23a53e0d9e763b86917913d988d1564e85a239fb0520caeaedcb26ca46d0",
     "sources/beta/probes/Arc.json": "e85b54d51e06882a83a440f17d8a9902bb606813075dceab13205a287544979a",
@@ -60,9 +68,12 @@
     "sources/beta/probes/TriggerDefinition.json": "cfb2499eea05ad0e17a24b9bab1b184544ff6d7b54559180ce650ef59dec898f",
     "sources/beta/probes/WorldLore.json": "20add88fc062528ccc852d067a52d30747755fa0507f7840afc16d9d47551672",
     "sources/beta/probes/WorldVoice.json": "d1f2b3bf637bc01d9a9342144288a8d23d66651814c9c03aa18e178c71cf05d3",
-    "sources/beta/validate_blank_draft.json": "5cdf5405b14d4c51a2d47dea12cac9420404a13e2b74a0110044351739c5f031",
-    "sources/beta/validate_blank_publish.json": "a522a52abd119c6d8f8d8fa8b9cc4e6bf23673c9fd4e9f28155683b96a3dcf1a",
+    "sources/beta/validate_blank_draft.json": "45a89f53b4948263d392a339e3d6387aa7d4487a3c6ab40522ac5cb00feddaf3",
+    "sources/beta/validate_blank_publish.json": "6fa1921f05db6264f299e4d977932575b7beed9b922dc09489bc60cf80ed6fa2",
     "sources/prod/agent-guide.md": "2b777bbc3bb4c7c76a8681c04d366ab92255a2b62aae4e7c048b263011be9f2b",
+    "sources/prod/examples/links.json": "fd748a8b06ba7bb23aff0ceb16b9d0c375f0883ca377b0cd8d06cc8f2177e89f",
+    "sources/prod/examples/starter.json": "308dda3184be0b9e08b5fd0726d488c54363c796026b1af752af930373683e0f",
+    "sources/prod/examples/vocab.json": "db08d36f3b8c4445d9f35168f1798a4a6e32164bf6af5c0466dd7a9115378052",
     "sources/prod/openapi.json": "9c1cb4f8532ca1533cadde17bafaf536150c32b0aac428e17e32aa3106439e6c",
     "sources/prod/probes/Ability.json": "e0ec23a53e0d9e763b86917913d988d1564e85a239fb0520caeaedcb26ca46d0",
     "sources/prod/probes/Arc.json": "e85b54d51e06882a83a440f17d8a9902bb606813075dceab13205a287544979a",
@@ -87,8 +98,8 @@
     "sources/prod/probes/TriggerDefinition.json": "cfb2499eea05ad0e17a24b9bab1b184544ff6d7b54559180ce650ef59dec898f",
     "sources/prod/probes/WorldLore.json": "20add88fc062528ccc852d067a52d30747755fa0507f7840afc16d9d47551672",
     "sources/prod/probes/WorldVoice.json": "d1f2b3bf637bc01d9a9342144288a8d23d66651814c9c03aa18e178c71cf05d3",
-    "sources/prod/validate_blank_draft.json": "188d22977e57444222df4bff2c34d274bba91f6ac415120e8a8db215e8f92264",
-    "sources/prod/validate_blank_publish.json": "10e87cecd8e4e80f3b626f197d34ff981f4e0c511be995dde54171adc515f381"
+    "sources/prod/validate_blank_draft.json": "45a89f53b4948263d392a339e3d6387aa7d4487a3c6ab40522ac5cb00feddaf3",
+    "sources/prod/validate_blank_publish.json": "6fa1921f05db6264f299e4d977932575b7beed9b922dc09489bc60cf80ed6fa2"
   },
   "articles": [
     "content/engine/combat-damage.md",
@@ -100,8 +111,9 @@
     "content/engine/trigger-phases.md",
     "content/engine/trigger-scripts.md",
     "content/guides/safe-saves.md",
+    "content/guides/save-a-world.md",
     "content/guides/v38-entities.md",
     "content/reference/item-tiers.md"
   ],
-  "html_pages": 181
+  "html_pages": 185
 }

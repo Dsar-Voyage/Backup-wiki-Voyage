@@ -51,49 +51,71 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "mode0001": {
+      "id": "mode0001",
+      "components": {
+        "GameMode": {
+          "name": "Standard",
+          "description": "The usual experience.",
+          "instructions": "Keep the tone grounded and coastal."
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "askTheNarratorPrompt": {
-        "count": 19,
+        "count": 16,
         "types": {
-          "string": 19
+          "string": 16
         }
       },
       "description": {
-        "count": 19,
+        "count": 16,
         "types": {
-          "string": 19
+          "string": 16
         }
       },
       "difficulty": {
-        "count": 19,
+        "count": 16,
         "types": {
-          "string": 19
+          "string": 16
         }
       },
       "instructions": {
-        "count": 19,
+        "count": 16,
         "types": {
-          "string": 19
+          "string": 16
         }
       },
       "name": {
-        "count": 19,
+        "count": 16,
         "types": {
-          "string": 19
+          "string": 16
         }
       },
       "npcIntentInstructions": {
-        "count": 19,
+        "count": 16,
         "types": {
-          "string": 19
+          "string": 16
         }
       }
     },
-    "record_count": 19,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 16
   },
   "differences": {
     "prod->beta": {
@@ -115,6 +137,6 @@
   },
   "links": {
     "html": "../../../prod/records/GameMode.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

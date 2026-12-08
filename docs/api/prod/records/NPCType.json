@@ -71,43 +71,110 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "ntyp0001": {
+      "id": "ntyp0001",
+      "components": {
+        "NPCType": {
+          "name": "Townsfolk",
+          "description": "Ordinary people of the coast.",
+          "vulnerabilities": [],
+          "resistances": [],
+          "immunities": []
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "type",
+      "shape": "string",
+      "example_value_ids": [
+        "ntyp0001"
+      ],
+      "example_targets": [
+        "NPCType"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.type",
+          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "ntyp0001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "description": {
-        "count": 76,
+        "count": 99,
         "types": {
-          "string": 76
+          "string": 99
         }
       },
       "immunities": {
-        "count": 76,
+        "count": 99,
         "types": {
-          "array": 76
+          "array": 99
         }
       },
       "name": {
-        "count": 76,
+        "count": 99,
         "types": {
-          "string": 76
+          "string": 99
         }
       },
       "resistances": {
-        "count": 76,
+        "count": 99,
         "types": {
-          "array": 76
+          "array": 99
         }
       },
       "vulnerabilities": {
-        "count": 76,
+        "count": 99,
         "types": {
-          "array": 76
+          "array": 99
         }
       }
     },
-    "record_count": 76,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 99
   },
   "differences": {
     "prod->beta": {
@@ -129,6 +196,6 @@
   },
   "links": {
     "html": "../../../prod/records/NPCType.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

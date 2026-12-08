@@ -72,62 +72,83 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {
+    "NarrativeEvent.status": [
+      "inactive",
+      "active",
+      "stopped",
+      "completed"
+    ]
+  },
+  "starter_example": {},
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "beats": {
-        "count": 262,
+        "count": 299,
         "types": {
-          "string": 262
+          "string": 299
         }
       },
       "onCompleteEffects": {
-        "count": 262,
+        "count": 299,
         "types": {
-          "array": 262
+          "array": 299
         }
       },
       "onCompleteEffects[].key": {
-        "count": 228,
+        "count": 275,
         "types": {
-          "string": 228
+          "string": 275
         }
       },
       "onCompleteEffects[].operator": {
-        "count": 228,
+        "count": 307,
         "types": {
-          "string": 228
+          "string": 307
+        },
+        "values": {
+          "set": 307
         }
       },
       "onCompleteEffects[].type": {
-        "count": 228,
+        "count": 444,
         "types": {
-          "string": 228
+          "string": 444
         }
       },
       "onCompleteEffects[].value": {
-        "count": 228,
+        "count": 307,
         "types": {
-          "boolean": 225,
-          "number": 3
+          "string": 37,
+          "boolean": 266,
+          "number": 4
         }
       },
       "targetTurns": {
-        "count": 260,
+        "count": 299,
         "types": {
-          "number": 260
+          "number": 299
         }
       },
       "title": {
-        "count": 262,
+        "count": 299,
         "types": {
-          "string": 262
+          "string": 299
         }
       }
     },
-    "record_count": 262,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 299
   },
   "differences": {
     "prod->beta": {
@@ -149,6 +170,6 @@
   },
   "links": {
     "html": "../../../prod/records/NarrativeEvent.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

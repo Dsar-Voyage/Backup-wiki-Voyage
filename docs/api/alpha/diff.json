@@ -1,0 +1,1752 @@
+{
+  "branch": "alpha",
+  "pairs": {
+    "prod->alpha": {
+      "from": "prod",
+      "to": "alpha",
+      "versions": {
+        "prod": {
+          "document": {
+            "heroesVersion": 38,
+            "compatibilityRevision": 7
+          },
+          "savedVersion": {
+            "compatibilityRevision": 7,
+            "heroesVersion": 38
+          },
+          "pendingVersionUpgrade": null,
+          "apiVersion": "1.5.0-preview",
+          "last_checked": "2026-12-08T11:45:00Z"
+        },
+        "alpha": {
+          "document": {
+            "heroesVersion": 39,
+            "compatibilityRevision": 2
+          },
+          "savedVersion": {
+            "compatibilityRevision": 0,
+            "heroesVersion": 39
+          },
+          "pendingVersionUpgrade": {
+            "sourceVersion": {
+              "compatibilityRevision": 0,
+              "heroesVersion": 39
+            },
+            "targetVersion": {
+              "compatibilityRevision": 2,
+              "heroesVersion": 39
+            }
+          },
+          "apiVersion": "1.5.0-preview",
+          "last_checked": "2026-12-08T11:45:00Z"
+        }
+      },
+      "openapi": {
+        "paths": {
+          "added": [],
+          "removed": []
+        },
+        "operations": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            {
+              "name": "PATCH /worlds/{shortId}/order",
+              "changes": [
+                {
+                  "path": "$.requestBody.content.application/json.schema.oneOf",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "oneOf"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    {
+                      "required": [
+                        "path"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "component"
+                      ]
+                    }
+                  ],
+                  "after": [
+                    {
+                      "required": [
+                        "path"
+                      ],
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "component"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "locationId"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "required": [
+                        "component",
+                        "locationId"
+                      ],
+                      "properties": {
+                        "component": {
+                          "const": "Area"
+                        }
+                      },
+                      "not": {
+                        "required": [
+                          "path"
+                        ]
+                      }
+                    },
+                    {
+                      "required": [
+                        "component"
+                      ],
+                      "properties": {
+                        "component": {
+                          "not": {
+                            "const": "Area"
+                          }
+                        }
+                      },
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "path"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "locationId"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.component.description",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "component",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Component name of a world list, for example NPC or Location. Quest, Trait, Arc, QuestTrigger and NarrativeEvent order the world definitions (entities with Template). Areas belong to locations: reorder them with path [\"entities\", \"<locationId>\", \"components\", \"Location\", \"areas\"].",
+                  "after": "Component name of a world list, for example NPC or Location. Quest, Trait, Arc, QuestTrigger and NarrativeEvent order the world definitions (entities with Template). For Area, also send locationId."
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.component.enum",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "component",
+                    "enum"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice"
+                  ],
+                  "after": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Transform",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice",
+                    "Area"
+                  ]
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.locationId",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "locationId"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "string",
+                    "description": "Parent Location ID when component is Area."
+                  }
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.path.description",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "path",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Object path within initialGameState, for example [\"entities\", \"V9gMc4Qr\", \"components\", \"Location\", \"areas\"].",
+                  "after": "Object path within initialGameState, such as a visible settings object."
+                }
+              ]
+            },
+            {
+              "name": "POST /worlds/{shortId}/entities",
+              "changes": [
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.component.enum",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "component",
+                    "enum"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Area",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice"
+                  ],
+                  "after": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Transform",
+                    "Area",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schemas": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            {
+              "name": "CreateWorld",
+              "changes": [
+                {
+                  "path": "$.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "EditableWorld",
+              "changes": [
+                {
+                  "path": "$.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "PlaytestConfig",
+              "changes": [
+                {
+                  "path": "$.properties.emptyTraitCategories",
+                  "parts": [
+                    "properties",
+                    "emptyTraitCategories"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "array",
+                    "maxItems": 48,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "description": "Trait categories the tester's character leaves empty, by name, or by ID when another category shares the name."
+                  }
+                },
+                {
+                  "path": "$.properties.fromFeedback",
+                  "parts": [
+                    "properties",
+                    "fromFeedback"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "object",
+                    "required": [
+                      "feedbackId"
+                    ],
+                    "properties": {
+                      "feedbackId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "after",
+                          "before"
+                        ],
+                        "default": "after"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Continue a single-player feedback snapshot. Omit storyStartName and pass empty traitNames. Tester entries choose the number of independent copies."
+                  }
+                },
+                {
+                  "path": "$.properties.traitNames.description",
+                  "parts": [
+                    "properties",
+                    "traitNames",
+                    "description"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": "Traits the tester starts with. A trait category holding one of these keeps exactly the named traits; other categories get the first traits that fit, up to their limit."
+                }
+              ]
+            },
+            {
+              "name": "PlaytestRun",
+              "changes": [
+                {
+                  "path": "$.properties.report.properties.keyTurns.items.description",
+                  "parts": [
+                    "properties",
+                    "report",
+                    "properties",
+                    "keyTurns",
+                    "items",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "testerIndex, turn, level, action, story, and optional testerNote.",
+                  "after": "testerIndex, turn, level, action, story, and optional testerNote and location (where the party was when the turn ended, broadest first, like \"Realm › Region › Location › Area\")."
+                },
+                {
+                  "path": "$.properties.report.properties.testerStates",
+                  "parts": [
+                    "properties",
+                    "report",
+                    "properties",
+                    "testerStates"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "array",
+                    "description": "Each tester's character at the end of the run. Absent on runs from before it was kept.",
+                    "items": {
+                      "type": "object",
+                      "description": "testerIndex, level, optional location, traits, resources (name, current, optional max), attributes (name, value), trained skills (name, level), items (name, quantity), and quests (name, status, optional step while accepted)."
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "ValidationRequest",
+              "changes": [
+                {
+                  "path": "$.properties.world.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "world",
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            }
+          ]
+        },
+        "metadata": [
+          {
+            "path": "$.x-creator-studio-action-coverage.room.creator_studio_respond_to_playtest_confirmation",
+            "parts": [
+              "x-creator-studio-action-coverage",
+              "room",
+              "creator_studio_respond_to_playtest_confirmation"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "excluded": "studio_only"
+            }
+          }
+        ],
+        "other_components": []
+      },
+      "guide": [
+        {
+          "section": "World content shape (preview 1.5, V38 revision 4)",
+          "id": "world-content-shape-preview-1-5-v38-revision-4",
+          "kind": "changed",
+          "hunk": "--- prod\n+++ alpha\n@@ -10,5 +10,5 @@\n - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.\n - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.\n-- Areas belong to locations. A Location lists its areas as `\"areas\": {\"<areaId>\": true}`, and every Area must be listed by a location; a save that leaves one unlisted is rejected.\n+- Areas belong to locations. Set the Area’s `Transform.parentId` to the Location’s entity ID.\n - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.\n \n@@ -20,4 +20,5 @@\n | `Region` | `regions` | no | yes |\n | `Location` | `locations` | no | yes |\n+| `Transform` | `sceneObjects` | no | yes |\n | `Area` | `unassignedAreas` | no | yes |\n | `Faction` | `factions` | no | yes |",
+          "truncated": false
+        },
+        {
+          "section": "JSON key order",
+          "id": "json-key-order",
+          "kind": "changed",
+          "hunk": "--- prod\n+++ alpha\n@@ -1,5 +1,5 @@\n Full replacements preserve JSON key order. World lists are sorted by the `Order` component (`{\"order\": number}`). The order of `entities` keys has no meaning. Entities with no `Order` follow the sorted records. Omitting `Order` from an existing record preserv …\n \n-To rearrange a world list without sending values, call `PATCH /worlds/{shortId}/order` with `If-Match` and `{\"component\":\"NPC\",\"keys\":[\"J3xQ7kNp\",\"B6mT9rLs\"]}`. Listed entities come first, and unlisted entities keep their relative order afterward. Only entiti …\n+To rearrange a world list without sending values, call `PATCH /worlds/{shortId}/order` with `If-Match` and `{\"component\":\"NPC\",\"keys\":[\"J3xQ7kNp\",\"B6mT9rLs\"]}`. Listed entities come first, and unlisted entities keep their relative order afterward. Only entiti …\n \n-To rearrange object keys, send `{\"path\":[\"entities\",\"V9gMc4Qr\",\"components\",\"Location\",\"areas\"],\"keys\":[\"Q2vN8xLc\",\"T5hR1mWz\"]}` instead. The path starts inside initialGameState and must reach an object that Creator Studio can see. Parent components hold thei …\n+To rearrange object keys, send `path` and `keys`. The path starts inside initialGameState and must reach an object that Creator Studio can see. Arrays are not reorder targets. Integer-index object keys must remain in ascending numeric order. A concurrent chan …",
+          "truncated": true
+        },
+        {
+          "section": "Playtests",
+          "id": "playtests",
+          "kind": "changed",
+          "hunk": "--- prod\n+++ alpha\n@@ -1,8 +1,9 @@\n-Hosted AI testers can play a frozen copy of an owned draft on accounts allowlisted for the playtest pilot. Your own agent cannot choose gameplay actions.\n+Hosted AI testers play a frozen draft or continue a captured feedback game on accounts allowlisted for the playtest pilot. The hosted testers choose the gameplay actions.\n \n 1. Call `POST /worlds/{shortId}/playtests/estimate` with the config below (no idempotency key needed). A test uses weekly usage if it covers the full test alongside active runs, or bought Credits if they cover it. The estimate's `payment` gives the maximum co …\n 2. Start with `POST /worlds/{shortId}/playtests` and an `Idempotency-Key`. Example body: `{\"mission\":\"Test the Warden level-15 title\",\"persona\":\"questrunner\",\"traitNames\":[\"Warden\"],\"startingLevels\":[14],\"turnsPerTester\":25,\"stopWhen\":{\"type\":\"turn-limit\"},\"u …\n-3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and the opening scene is free. The run's `usage.charg …\n-4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). Start **one level below** a level trigger: Lv 14 for a Lv 15 gat …\n+   To continue a single-player report from this world, pass `fromFeedback: {feedbackId: \"ABC123\", state: \"after\"}` (`before` starts just before the reported turn). Use your own report or one shared with you as the world's creator. Omit `storyStartName` and us …\n+3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and turn 0 is free. The run's `usage.charge` shows `c …\n+4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). For draft runs, start one level below the gate, such as Lv 14 fo …\n 5. List recent runs with `GET /worlds/{shortId}/playtests?limit=20` (1–20). Stop with `POST /worlds/{shortId}/playtests/{runId}/stop` and an `Idempotency-Key`; each tester finishes its current turn.\n ",
+          "truncated": true
+        }
+      ],
+      "probes": [
+        {
+          "component": "Area",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Area.paths"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Area.description"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Description.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Name.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Place.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Transform.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Faction",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Faction requires Description.",
+                "path": "$.entities.PrObE001.components.Faction"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Faction requires Name.",
+                "path": "$.entities.PrObE001.components.Faction"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Faction.factionType"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Location",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "x must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "y must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.region"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Description.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Name.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Place.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Transform.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.invariant.invalid-reference",
+                "message": "Location \"PrObE001\" needs a containing Region.",
+                "path": "$.entities.PrObE001.components.Transform.parentId"
+              }
+            ]
+          }
+        },
+        {
+          "component": "Realm",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Realm.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Realm.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Description.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Name.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Place.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Transform.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Region",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "x must be a finite number.",
+                "path": "$.entities.PrObE001.components.Region.x"
+              },
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "y must be a finite number.",
+                "path": "$.entities.PrObE001.components.Region.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.x"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Description.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Name.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Place.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Transform.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
+      "component_catalog": {
+        "added": [
+          {
+            "name": "Transform",
+            "after": {
+              "name": "Transform",
+              "old_list": "sceneObjects",
+              "world_definition": false,
+              "creator_editable": true
+            }
+          }
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "skeleton": [
+        {
+          "path": "$.initialGameState.compatibilityRevision",
+          "parts": [
+            "initialGameState",
+            "compatibilityRevision"
+          ],
+          "kind": "changed",
+          "before_exists": true,
+          "after_exists": true,
+          "before": 7,
+          "after": 2
+        },
+        {
+          "path": "$.initialGameState.heroesVersion",
+          "parts": [
+            "initialGameState",
+            "heroesVersion"
+          ],
+          "kind": "changed",
+          "before_exists": true,
+          "after_exists": true,
+          "before": 38,
+          "after": 39
+        }
+      ],
+      "starter_records": [],
+      "world_metadata": [],
+      "validation": []
+    },
+    "beta->alpha": {
+      "from": "beta",
+      "to": "alpha",
+      "versions": {
+        "beta": {
+          "document": {
+            "heroesVersion": 38,
+            "compatibilityRevision": 7
+          },
+          "savedVersion": {
+            "compatibilityRevision": 0,
+            "heroesVersion": 38
+          },
+          "pendingVersionUpgrade": {
+            "sourceVersion": {
+              "compatibilityRevision": 0,
+              "heroesVersion": 38
+            },
+            "targetVersion": {
+              "compatibilityRevision": 7,
+              "heroesVersion": 38
+            }
+          },
+          "apiVersion": "1.5.0-preview",
+          "last_checked": "2026-12-08T11:45:00Z"
+        },
+        "alpha": {
+          "document": {
+            "heroesVersion": 39,
+            "compatibilityRevision": 2
+          },
+          "savedVersion": {
+            "compatibilityRevision": 0,
+            "heroesVersion": 39
+          },
+          "pendingVersionUpgrade": {
+            "sourceVersion": {
+              "compatibilityRevision": 0,
+              "heroesVersion": 39
+            },
+            "targetVersion": {
+              "compatibilityRevision": 2,
+              "heroesVersion": 39
+            }
+          },
+          "apiVersion": "1.5.0-preview",
+          "last_checked": "2026-12-08T11:45:00Z"
+        }
+      },
+      "openapi": {
+        "paths": {
+          "added": [],
+          "removed": []
+        },
+        "operations": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            {
+              "name": "PATCH /worlds/{shortId}/order",
+              "changes": [
+                {
+                  "path": "$.requestBody.content.application/json.schema.oneOf",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "oneOf"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    {
+                      "required": [
+                        "path"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "component"
+                      ]
+                    }
+                  ],
+                  "after": [
+                    {
+                      "required": [
+                        "path"
+                      ],
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "component"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "locationId"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "required": [
+                        "component",
+                        "locationId"
+                      ],
+                      "properties": {
+                        "component": {
+                          "const": "Area"
+                        }
+                      },
+                      "not": {
+                        "required": [
+                          "path"
+                        ]
+                      }
+                    },
+                    {
+                      "required": [
+                        "component"
+                      ],
+                      "properties": {
+                        "component": {
+                          "not": {
+                            "const": "Area"
+                          }
+                        }
+                      },
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "path"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "locationId"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.component.description",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "component",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Component name of a world list, for example NPC or Location. Quest, Trait, Arc, QuestTrigger and NarrativeEvent order the world definitions (entities with Template). Areas belong to locations: reorder them with path [\"entities\", \"<locationId>\", \"components\", \"Location\", \"areas\"].",
+                  "after": "Component name of a world list, for example NPC or Location. Quest, Trait, Arc, QuestTrigger and NarrativeEvent order the world definitions (entities with Template). For Area, also send locationId."
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.component.enum",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "component",
+                    "enum"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice"
+                  ],
+                  "after": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Transform",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice",
+                    "Area"
+                  ]
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.locationId",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "locationId"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "string",
+                    "description": "Parent Location ID when component is Area."
+                  }
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.path.description",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "path",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Object path within initialGameState, for example [\"entities\", \"V9gMc4Qr\", \"components\", \"Location\", \"areas\"].",
+                  "after": "Object path within initialGameState, such as a visible settings object."
+                }
+              ]
+            },
+            {
+              "name": "POST /worlds/{shortId}/entities",
+              "changes": [
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.component.enum",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "component",
+                    "enum"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Area",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice"
+                  ],
+                  "after": [
+                    "Realm",
+                    "Region",
+                    "Location",
+                    "Transform",
+                    "Area",
+                    "Faction",
+                    "NPC",
+                    "WorldLore",
+                    "ItemDefinition",
+                    "NPCType",
+                    "Resource",
+                    "Skill",
+                    "Ability",
+                    "StoryStart",
+                    "GameMode",
+                    "Trait",
+                    "TraitCategory",
+                    "PremadeCharacter",
+                    "Quest",
+                    "Arc",
+                    "QuestTrigger",
+                    "TriggerDefinition",
+                    "NarrativeEvent",
+                    "WorldVoice"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schemas": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            {
+              "name": "CreateWorld",
+              "changes": [
+                {
+                  "path": "$.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "EditableWorld",
+              "changes": [
+                {
+                  "path": "$.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "PlaytestConfig",
+              "changes": [
+                {
+                  "path": "$.properties.emptyTraitCategories",
+                  "parts": [
+                    "properties",
+                    "emptyTraitCategories"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "array",
+                    "maxItems": 48,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "description": "Trait categories the tester's character leaves empty, by name, or by ID when another category shares the name."
+                  }
+                },
+                {
+                  "path": "$.properties.fromFeedback",
+                  "parts": [
+                    "properties",
+                    "fromFeedback"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "object",
+                    "required": [
+                      "feedbackId"
+                    ],
+                    "properties": {
+                      "feedbackId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "after",
+                          "before"
+                        ],
+                        "default": "after"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Continue a single-player feedback snapshot. Omit storyStartName and pass empty traitNames. Tester entries choose the number of independent copies."
+                  }
+                },
+                {
+                  "path": "$.properties.traitNames.description",
+                  "parts": [
+                    "properties",
+                    "traitNames",
+                    "description"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": "Traits the tester starts with. A trait category holding one of these keeps exactly the named traits; other categories get the first traits that fit, up to their limit."
+                }
+              ]
+            },
+            {
+              "name": "PlaytestRun",
+              "changes": [
+                {
+                  "path": "$.properties.report.properties.keyTurns.items.description",
+                  "parts": [
+                    "properties",
+                    "report",
+                    "properties",
+                    "keyTurns",
+                    "items",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "testerIndex, turn, level, action, story, and optional testerNote.",
+                  "after": "testerIndex, turn, level, action, story, and optional testerNote and location (where the party was when the turn ended, broadest first, like \"Realm › Region › Location › Area\")."
+                },
+                {
+                  "path": "$.properties.report.properties.testerStates",
+                  "parts": [
+                    "properties",
+                    "report",
+                    "properties",
+                    "testerStates"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "array",
+                    "description": "Each tester's character at the end of the run. Absent on runs from before it was kept.",
+                    "items": {
+                      "type": "object",
+                      "description": "testerIndex, level, optional location, traits, resources (name, current, optional max), attributes (name, value), trained skills (name, level), items (name, quantity), and quests (name, status, optional step while accepted)."
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "ValidationRequest",
+              "changes": [
+                {
+                  "path": "$.properties.world.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "world",
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            }
+          ]
+        },
+        "metadata": [
+          {
+            "path": "$.x-creator-studio-action-coverage.room.creator_studio_respond_to_playtest_confirmation",
+            "parts": [
+              "x-creator-studio-action-coverage",
+              "room",
+              "creator_studio_respond_to_playtest_confirmation"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "excluded": "studio_only"
+            }
+          }
+        ],
+        "other_components": []
+      },
+      "guide": [
+        {
+          "section": "World content shape (preview 1.5, V38 revision 4)",
+          "id": "world-content-shape-preview-1-5-v38-revision-4",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -10,5 +10,5 @@\n - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.\n - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.\n-- Areas belong to locations. A Location lists its areas as `\"areas\": {\"<areaId>\": true}`, and every Area must be listed by a location; a save that leaves one unlisted is rejected.\n+- Areas belong to locations. Set the Area’s `Transform.parentId` to the Location’s entity ID.\n - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.\n \n@@ -20,4 +20,5 @@\n | `Region` | `regions` | no | yes |\n | `Location` | `locations` | no | yes |\n+| `Transform` | `sceneObjects` | no | yes |\n | `Area` | `unassignedAreas` | no | yes |\n | `Faction` | `factions` | no | yes |",
+          "truncated": false
+        },
+        {
+          "section": "JSON key order",
+          "id": "json-key-order",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -1,5 +1,5 @@\n Full replacements preserve JSON key order. World lists are sorted by the `Order` component (`{\"order\": number}`). The order of `entities` keys has no meaning. Entities with no `Order` follow the sorted records. Omitting `Order` from an existing record preserv …\n \n-To rearrange a world list without sending values, call `PATCH /worlds/{shortId}/order` with `If-Match` and `{\"component\":\"NPC\",\"keys\":[\"J3xQ7kNp\",\"B6mT9rLs\"]}`. Listed entities come first, and unlisted entities keep their relative order afterward. Only entiti …\n+To rearrange a world list without sending values, call `PATCH /worlds/{shortId}/order` with `If-Match` and `{\"component\":\"NPC\",\"keys\":[\"J3xQ7kNp\",\"B6mT9rLs\"]}`. Listed entities come first, and unlisted entities keep their relative order afterward. Only entiti …\n \n-To rearrange object keys, send `{\"path\":[\"entities\",\"V9gMc4Qr\",\"components\",\"Location\",\"areas\"],\"keys\":[\"Q2vN8xLc\",\"T5hR1mWz\"]}` instead. The path starts inside initialGameState and must reach an object that Creator Studio can see. Parent components hold thei …\n+To rearrange object keys, send `path` and `keys`. The path starts inside initialGameState and must reach an object that Creator Studio can see. Arrays are not reorder targets. Integer-index object keys must remain in ascending numeric order. A concurrent chan …",
+          "truncated": true
+        },
+        {
+          "section": "Playtests",
+          "id": "playtests",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -1,8 +1,9 @@\n-Hosted AI testers can play a frozen copy of an owned draft on accounts allowlisted for the playtest pilot. Your own agent cannot choose gameplay actions.\n+Hosted AI testers play a frozen draft or continue a captured feedback game on accounts allowlisted for the playtest pilot. The hosted testers choose the gameplay actions.\n \n 1. Call `POST /worlds/{shortId}/playtests/estimate` with the config below (no idempotency key needed). A test uses weekly usage if it covers the full test alongside active runs, or bought Credits if they cover it. The estimate's `payment` gives the maximum co …\n 2. Start with `POST /worlds/{shortId}/playtests` and an `Idempotency-Key`. Example body: `{\"mission\":\"Test the Warden level-15 title\",\"persona\":\"questrunner\",\"traitNames\":[\"Warden\"],\"startingLevels\":[14],\"turnsPerTester\":25,\"stopWhen\":{\"type\":\"turn-limit\"},\"u …\n-3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and the opening scene is free. The run's `usage.charg …\n-4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). Start **one level below** a level trigger: Lv 14 for a Lv 15 gat …\n+   To continue a single-player report from this world, pass `fromFeedback: {feedbackId: \"ABC123\", state: \"after\"}` (`before` starts just before the reported turn). Use your own report or one shared with you as the world's creator. Omit `storyStartName` and us …\n+3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and turn 0 is free. The run's `usage.charge` shows `c …\n+4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). For draft runs, start one level below the gate, such as Lv 14 fo …\n 5. List recent runs with `GET /worlds/{shortId}/playtests?limit=20` (1–20). Stop with `POST /worlds/{shortId}/playtests/{runId}/stop` and an `Idempotency-Key`; each tester finishes its current turn.\n ",
+          "truncated": true
+        }
+      ],
+      "probes": [
+        {
+          "component": "Area",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Area.paths"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Area.description"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Description.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Name.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Place.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Transform.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Faction",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Faction requires Description.",
+                "path": "$.entities.PrObE001.components.Faction"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Faction requires Name.",
+                "path": "$.entities.PrObE001.components.Faction"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Faction.factionType"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Location",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "x must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "y must be a finite number.",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.x"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Location.region"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Description.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Name.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Place.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Transform.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.invariant.invalid-reference",
+                "message": "Location \"PrObE001\" needs a containing Region.",
+                "path": "$.entities.PrObE001.components.Transform.parentId"
+              }
+            ]
+          }
+        },
+        {
+          "component": "Realm",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Realm.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Realm.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Description.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Name.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Place.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Realm requires Transform.",
+                "path": "$.entities.PrObE001.components.Realm"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Region",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "x must be a finite number.",
+                "path": "$.entities.PrObE001.components.Region.x"
+              },
+              {
+                "code": "game-state.invariant.invalid-map-number",
+                "message": "y must be a finite number.",
+                "path": "$.entities.PrObE001.components.Region.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.x"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.y"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.basicInfo but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.basicInfo"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Region.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Description.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Name.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Place.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Region requires Transform.",
+                "path": "$.entities.PrObE001.components.Region"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
+      "component_catalog": {
+        "added": [
+          {
+            "name": "Transform",
+            "after": {
+              "name": "Transform",
+              "old_list": "sceneObjects",
+              "world_definition": false,
+              "creator_editable": true
+            }
+          }
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "skeleton": [
+        {
+          "path": "$.initialGameState.compatibilityRevision",
+          "parts": [
+            "initialGameState",
+            "compatibilityRevision"
+          ],
+          "kind": "changed",
+          "before_exists": true,
+          "after_exists": true,
+          "before": 7,
+          "after": 2
+        },
+        {
+          "path": "$.initialGameState.heroesVersion",
+          "parts": [
+            "initialGameState",
+            "heroesVersion"
+          ],
+          "kind": "changed",
+          "before_exists": true,
+          "after_exists": true,
+          "before": 38,
+          "after": 39
+        }
+      ],
+      "starter_records": [],
+      "world_metadata": [],
+      "validation": []
+    }
+  }
+}

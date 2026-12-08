@@ -1,0 +1,682 @@
+{
+  "branch": "prod",
+  "method": "An entry with an unknown type was sent; the validator's message lists the accepted entry shapes. complete=false means the validator cut at least one line short, so the list or a shape may be missing parts. Types marked '(cut off)' were truncated inside their name.",
+  "lists": [
+    {
+      "component": "TriggerDefinition",
+      "field": "effects",
+      "message": "Expecting one of:\n    { type: \"story\", instruction: string }\n    { type: \"story\", instruction: string }\n    { type: \"quest-progress\", questId: string }\n    { type: \"quest-progress\", questId: string }\n    { type: \"quest-objective-reveal\", questId: string, objectiveId: string }\n    { type: \"quest-objective-reveal\", questId: string, objectiveId: string }\n    { type: \"quest-objective-reveal\", questId: string, objectiveId: string }\n    { type: \"quest-objective-complete\", questId: string, objectiveId: string }\n    { type: \"quest-objective-complete\", questId: string, objectiveId: string }\n    { type: \"quest-objective-complete\", questId: string, objectiveId: string }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-clear\", questId: string }\n    { type: \"quest-next-step-clear\", questId: string }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-clear\" }\n    { type: \"quest-complete\", questId: string }\n    { type: \"quest-complete\", questId: string }\n    { type: \"narrative-event-start\", eventId: string }\n    { type: \"narrative-event-start\", eventId: string }\n    { type: \"music-track-set\", trackId: string }\n    { type: \"music-track-set\", trackId: string }\n    { type: \"music-track-clear\" }\n    ({ operator: \"set\", value: string } & { type: \"party-realm\" })\n    ({ operator: \"set\", value: string } & { type: \"party-realm\" })\n    ({ operator: \"set\", value: string } & { type: \"party-realm\" })\n    ({ operator: \"set\", value: string } & { type: \"party-region\" })\n    ({ operator: \"set\", value: string } & { type: \"party-region\" })\n    ({ operator: \"set\", value: string } & { type: \"party-region\" })\n    ({ operator: \"set\", value: string } & { type: \"party-location\" })\n    ({ operator: \"set\", value: string } & { type: \"party-location\" })\n    ({ operator: \"set\", value: string } & { type: \"party-location\" })\n    ({ operator: \"set\", value: string } & { type: \"party-area\" })\n    ({ operator: \"set\", value: string } & { type: \"party-area\" })\n    ({ operator: \"set\", value: string } & { type: \"party-area\" })\n    { type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }\n    { type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }\n    { type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    ({ operator: \"set\", value: string } & { type: \"quest-init\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-init\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-init\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-accept\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-accept\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-accept\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-plan\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-plan\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-plan\" })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ type: \"win-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)\n    ({ type: \"lose-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)\n    ({ type: \"end-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)\nat entities.trig0001.components.TriggerDefinition.0.0.0.effects.0 but instead got: {\"type\":\"zzZZ9999\"}",
+      "variants": [
+        {
+          "type": "(cut off) ({ operator: (\"set\" | \"a",
+          "shapes": [
+            "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) pla",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-attr",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-expe",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-leve",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-skil",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "day",
+          "shapes": [
+            "{ type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "end-game",
+          "shapes": [
+            "({ type: \"end-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "item-add",
+          "shapes": [
+            "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "item-remove",
+          "shapes": [
+            "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "known-entity",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "location-hidden",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "location-image",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "location-move",
+          "shapes": [
+            "({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "lose-game",
+          "shapes": [
+            "({ type: \"lose-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "music-track-clear",
+          "shapes": [
+            "{ type: \"music-track-clear\" }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "music-track-set",
+          "shapes": [
+            "{ type: \"music-track-set\", trackId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "narrative-event-start",
+          "shapes": [
+            "{ type: \"narrative-event-start\", eventId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-health",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-in-party",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-placement",
+          "shapes": [
+            "{ type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }",
+            "{ type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-portrait",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-relationship",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-area",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-area\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-location",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-location\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-next-step-clear",
+          "shapes": [
+            "{ type: \"party-next-step-clear\" }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-next-step-set",
+          "shapes": [
+            "{ type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-realm",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-realm\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-region",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-region\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "player-abilities",
+          "shapes": [
+            "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-accept",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"quest-accept\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-complete",
+          "shapes": [
+            "{ type: \"quest-complete\", questId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-init",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"quest-init\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-next-step-clear",
+          "shapes": [
+            "{ type: \"quest-next-step-clear\", questId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-next-step-set",
+          "shapes": [
+            "{ type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-objective-complete",
+          "shapes": [
+            "{ type: \"quest-objective-complete\", questId: string, objectiveId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-objective-reveal",
+          "shapes": [
+            "{ type: \"quest-objective-reveal\", questId: string, objectiveId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-plan",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"quest-plan\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-progress",
+          "shapes": [
+            "{ type: \"quest-progress\", questId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "story",
+          "shapes": [
+            "{ type: \"story\", instruction: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "time-of-day",
+          "shapes": [
+            "{ type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "win-game",
+          "shapes": [
+            "({ type: \"win-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-array",
+          "shapes": [
+            "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-boolean",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-number",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-string",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"write-string\", key: string })"
+          ],
+          "truncated": false
+        }
+      ],
+      "complete": false
+    },
+    {
+      "component": "TriggerDefinition",
+      "field": "conditions",
+      "message": "Expecting ((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: string } &... at entities.trig0001.components.TriggerDefinition.0.0.0.conditions.0 but instead got: {\"type\":\"zzZZ9999\"}",
+      "variants": [],
+      "complete": false
+    },
+    {
+      "component": "QuestTrigger",
+      "field": "effects",
+      "message": "Expecting one of:\n    { type: \"story\", instruction: string }\n    { type: \"story\", instruction: string }\n    { type: \"quest-progress\", questId: string }\n    { type: \"quest-progress\", questId: string }\n    { type: \"quest-objective-reveal\", questId: string, objectiveId: string }\n    { type: \"quest-objective-reveal\", questId: string, objectiveId: string }\n    { type: \"quest-objective-reveal\", questId: string, objectiveId: string }\n    { type: \"quest-objective-complete\", questId: string, objectiveId: string }\n    { type: \"quest-objective-complete\", questId: string, objectiveId: string }\n    { type: \"quest-objective-complete\", questId: string, objectiveId: string }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"quest-next-step-clear\", questId: string }\n    { type: \"quest-next-step-clear\", questId: string }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }\n    { type: \"party-next-step-clear\" }\n    { type: \"quest-complete\", questId: string }\n    { type: \"quest-complete\", questId: string }\n    { type: \"narrative-event-start\", eventId: string }\n    { type: \"narrative-event-start\", eventId: string }\n    { type: \"music-track-set\", trackId: string }\n    { type: \"music-track-set\", trackId: string }\n    { type: \"music-track-clear\" }\n    ({ operator: \"set\", value: string } & { type: \"party-realm\" })\n    ({ operator: \"set\", value: string } & { type: \"party-realm\" })\n    ({ operator: \"set\", value: string } & { type: \"party-realm\" })\n    ({ operator: \"set\", value: string } & { type: \"party-region\" })\n    ({ operator: \"set\", value: string } & { type: \"party-region\" })\n    ({ operator: \"set\", value: string } & { type: \"party-region\" })\n    ({ operator: \"set\", value: string } & { type: \"party-location\" })\n    ({ operator: \"set\", value: string } & { type: \"party-location\" })\n    ({ operator: \"set\", value: string } & { type: \"party-location\" })\n    ({ operator: \"set\", value: string } & { type: \"party-area\" })\n    ({ operator: \"set\", value: string } & { type: \"party-area\" })\n    ({ operator: \"set\", value: string } & { type: \"party-area\" })\n    { type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }\n    { type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }\n    { type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    { type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr...\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    ({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    { type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ...\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis...\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    (Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)\n    ({ operator: \"set\", value: string } & { type: \"quest-init\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-init\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-init\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-accept\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-accept\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-accept\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-plan\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-plan\" })\n    ({ operator: \"set\", value: string } & { type: \"quest-plan\" })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: \"set\", value: string } & { type: \"write-string\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    ({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    (({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })\n    ({ type: \"win-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)\n    ({ type: \"lose-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)\n    ({ type: \"end-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)\nat entities.voc00001.components.QuestTrigger.0.0.0.effects.0 but instead got: {\"type\":\"zzZZ9999\"}",
+      "variants": [
+        {
+          "type": "(cut off) ({ operator: (\"set\" | \"a",
+          "shapes": [
+            "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satis..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) pla",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"pla..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-attr",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attr..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-expe",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-expe..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-leve",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-leve..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "(cut off) player-skil",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skil..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "day",
+          "shapes": [
+            "{ type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "end-game",
+          "shapes": [
+            "({ type: \"end-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "item-add",
+          "shapes": [
+            "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "item-remove",
+          "shapes": [
+            "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "known-entity",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "location-hidden",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "location-image",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "location-move",
+          "shapes": [
+            "({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ..."
+          ],
+          "truncated": true
+        },
+        {
+          "type": "lose-game",
+          "shapes": [
+            "({ type: \"lose-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "music-track-clear",
+          "shapes": [
+            "{ type: \"music-track-clear\" }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "music-track-set",
+          "shapes": [
+            "{ type: \"music-track-set\", trackId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "narrative-event-start",
+          "shapes": [
+            "{ type: \"narrative-event-start\", eventId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-health",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-in-party",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-placement",
+          "shapes": [
+            "{ type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }",
+            "{ type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-portrait",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "npc-relationship",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-area",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-area\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-location",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-location\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-next-step-clear",
+          "shapes": [
+            "{ type: \"party-next-step-clear\" }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-next-step-set",
+          "shapes": [
+            "{ type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-realm",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-realm\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "party-region",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"party-region\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "player-abilities",
+          "shapes": [
+            "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-accept",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"quest-accept\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-complete",
+          "shapes": [
+            "{ type: \"quest-complete\", questId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-init",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"quest-init\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-next-step-clear",
+          "shapes": [
+            "{ type: \"quest-next-step-clear\", questId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-next-step-set",
+          "shapes": [
+            "{ type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-objective-complete",
+          "shapes": [
+            "{ type: \"quest-objective-complete\", questId: string, objectiveId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-objective-reveal",
+          "shapes": [
+            "{ type: \"quest-objective-reveal\", questId: string, objectiveId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-plan",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"quest-plan\" })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "quest-progress",
+          "shapes": [
+            "{ type: \"quest-progress\", questId: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "story",
+          "shapes": [
+            "{ type: \"story\", instruction: string }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "time-of-day",
+          "shapes": [
+            "{ type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "win-game",
+          "shapes": [
+            "({ type: \"win-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-array",
+          "shapes": [
+            "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-boolean",
+          "shapes": [
+            "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-number",
+          "shapes": [
+            "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })"
+          ],
+          "truncated": false
+        },
+        {
+          "type": "write-string",
+          "shapes": [
+            "({ operator: \"set\", value: string } & { type: \"write-string\", key: string })"
+          ],
+          "truncated": false
+        }
+      ],
+      "complete": false
+    },
+    {
+      "component": "QuestTrigger",
+      "field": "conditions",
+      "message": "Expecting ((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: string } &... at entities.voc00001.components.QuestTrigger.0.0.0.conditions.0 but instead got: {\"type\":\"zzZZ9999\"}",
+      "variants": [],
+      "complete": false
+    }
+  ]
+}

@@ -71,12 +71,133 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "abil0001": {
+      "id": "abil0001",
+      "components": {
+        "Ability": {
+          "name": "Steady Hands",
+          "description": "Calm focus under pressure.",
+          "requirements": [],
+          "bonus": 1,
+          "cooldown": 3
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [
+    {
+      "record": "Trait",
+      "component": "Trait",
+      "field": "abilities",
+      "shape": "list",
+      "example_value_ids": [
+        "abil0001"
+      ],
+      "example_targets": [
+        "Ability"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.Trait.abilities",
+          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "abil0001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "bonus": {
+        "count": 2278,
+        "types": {
+          "number": 2278
+        }
+      },
+      "cooldown": {
+        "count": 2278,
+        "types": {
+          "number": 2278
+        }
+      },
+      "description": {
+        "count": 2278,
+        "types": {
+          "string": 2278
+        }
+      },
+      "name": {
+        "count": 2278,
+        "types": {
+          "string": 2278
+        }
+      },
+      "requirements": {
+        "count": 2278,
+        "types": {
+          "array": 2278
+        }
+      },
+      "requirements[].amount": {
+        "count": 5048,
+        "types": {
+          "number": 5048
+        }
+      },
+      "requirements[].type": {
+        "count": 5048,
+        "types": {
+          "string": 5048
+        },
+        "values": {
+          "trait": 2630,
+          "skill": 1777,
+          "characterLevel": 641
+        }
+      },
+      "requirements[].variable": {
+        "count": 4407,
+        "types": {
+          "string": 4407
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 2278
   },
   "differences": {
     "prod->alpha": {
@@ -98,6 +219,6 @@
   },
   "links": {
     "html": "../../../alpha/records/Ability.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

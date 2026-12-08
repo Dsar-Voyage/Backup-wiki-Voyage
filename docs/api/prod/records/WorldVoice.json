@@ -19,319 +19,386 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "voic0001": {
+      "id": "voic0001",
+      "components": {
+        "WorldVoice": {
+          "label": "Innkeeper",
+          "voiceTag": "warm older woman, coastal accent"
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [],
+  "links_in": [
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "worldVoiceId",
+      "shape": "string",
+      "example_value_ids": [
+        "voic0001"
+      ],
+      "example_targets": [
+        "WorldVoice"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.worldVoiceId",
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: voic0001."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    }
+  ],
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "effects": {
-        "count": 52,
+        "count": 199,
         "types": {
-          "object": 52
+          "object": 199
         }
       },
       "effects.distortion": {
-        "count": 5,
+        "count": 152,
         "types": {
-          "object": 5
+          "object": 152
         }
       },
       "effects.distortion.drive": {
-        "count": 5,
+        "count": 152,
         "types": {
-          "number": 5
+          "number": 152
         }
       },
       "effects.distortion.enabled": {
-        "count": 5,
+        "count": 152,
         "types": {
-          "boolean": 5
+          "boolean": 152
         }
       },
       "effects.echo": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.echo.delayMs": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.echo.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.echo.feedback": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.echo.mix": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.eq.bell1": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.eq.bell1.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.eq.bell1.frequency": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.bell1.gainDb": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.bell1.q": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.bell2": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.eq.bell2.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.eq.bell2.frequency": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.bell2.gainDb": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.bell2.q": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.eq.highPass": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.eq.highPass.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.eq.highPass.frequency": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.highShelf": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.eq.highShelf.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.eq.highShelf.frequency": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.highShelf.gainDb": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.lowPass": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.eq.lowPass.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.eq.lowPass.frequency": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.lowShelf": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.eq.lowShelf.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.eq.lowShelf.frequency": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.eq.lowShelf.gainDb": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.output": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "object": 1
+          "object": 148
         }
       },
       "effects.output.compressor": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.output.enabled": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "boolean": 1
+          "boolean": 148
         }
       },
       "effects.output.gainDb": {
-        "count": 1,
+        "count": 148,
         "types": {
-          "number": 1
+          "number": 148
         }
       },
       "effects.pitch": {
-        "count": 52,
+        "count": 199,
         "types": {
-          "object": 52
+          "object": 199
         }
       },
       "effects.pitch.enabled": {
-        "count": 52,
+        "count": 199,
         "types": {
-          "boolean": 52
+          "boolean": 199
         }
       },
       "effects.pitch.semitones": {
-        "count": 52,
+        "count": 199,
         "types": {
-          "number": 52
+          "number": 199
         }
       },
       "effects.reverb": {
-        "count": 6,
+        "count": 153,
         "types": {
-          "object": 6
+          "object": 153
         }
       },
       "effects.reverb.enabled": {
-        "count": 6,
+        "count": 153,
         "types": {
-          "boolean": 6
+          "boolean": 153
         }
       },
       "effects.reverb.mix": {
-        "count": 6,
+        "count": 153,
         "types": {
-          "number": 6
+          "number": 153
         }
       },
       "effects.reverb.space": {
-        "count": 6,
+        "count": 153,
         "types": {
-          "string": 6
+          "string": 153
+        },
+        "values": {
+          "room": 149,
+          "hall": 3,
+          "cavern": 1
         }
       },
       "exposeInCharacterCreation": {
-        "count": 146,
+        "count": 293,
         "types": {
-          "boolean": 146
+          "boolean": 293
         }
       },
       "instructions": {
-        "count": 147,
+        "count": 294,
         "types": {
-          "string": 147
+          "string": 294
         }
       },
       "label": {
-        "count": 147,
+        "count": 294,
         "types": {
-          "string": 147
+          "string": 294
         }
       },
       "speed": {
-        "count": 146,
+        "count": 293,
         "types": {
-          "number": 146
+          "number": 293
         }
       },
       "voiceTag": {
-        "count": 147,
+        "count": 294,
         "types": {
-          "string": 147
+          "string": 294
         }
       }
     },
-    "record_count": 147,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 294
   },
   "differences": {
     "prod->beta": {
@@ -353,6 +420,6 @@
   },
   "links": {
     "html": "../../../prod/records/WorldVoice.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

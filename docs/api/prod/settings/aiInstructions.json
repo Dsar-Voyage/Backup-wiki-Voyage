@@ -96,170 +96,35 @@
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "{key}": {
-        "count": 3,
+      "{id}": {
+        "count": 36,
         "types": {
-          "object": 3
+          "object": 36
         }
       },
-      "{key}.custom": {
-        "count": 1,
-        "types": {
-          "string": 1
-        }
-      },
-      "generateActionInfo": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateActionInfo.custom": {
-        "count": 1,
-        "types": {
-          "string": 1
-        }
-      },
-      "generateActionInfo.impact": {
-        "count": 1,
-        "types": {
-          "string": 1
-        }
-      },
-      "generateCharacterBackground": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateCharacterBackground.custom": {
+      "{id}.custom": {
         "count": 2,
         "types": {
           "string": 2
         }
       },
-      "generateCharacterBackground.prompt": {
-        "count": 3,
+      "{id}.prompt": {
+        "count": 2,
         "types": {
-          "string": 3
+          "string": 2
         }
       },
-      "generateConversationStarters": {
-        "count": 3,
+      "{id}.{id}": {
+        "count": 261,
         "types": {
-          "object": 3
-        }
-      },
-      "generateDialogue": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateEncounters": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateEncounters.custom": {
-        "count": 1,
-        "types": {
-          "string": 1
-        }
-      },
-      "generateInitialStart": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateLearnedAbilities": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateLocationDetails": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateLocationDetails.custom": {
-        "count": 1,
-        "types": {
-          "string": 1
-        }
-      },
-      "generateNPCDetails": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateNPCIntents": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateNPCUpdates": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateNewNPC": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateNewNPC.custom": {
-        "count": 1,
-        "types": {
-          "string": 1
-        }
-      },
-      "generateNpcChatSummary": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateRegionDetails": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "generateRegionDetails.custom": {
-        "count": 1,
-        "types": {
-          "string": 1
-        }
-      },
-      "generateStory": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "summarization": {
-        "count": 3,
-        "types": {
-          "object": 3
-        }
-      },
-      "summarization.custom": {
-        "count": 1,
-        "types": {
-          "string": 1
+          "string": 261
         }
       }
-    }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
     "prod->beta": [],

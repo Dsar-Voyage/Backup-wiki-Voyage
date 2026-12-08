@@ -19,12 +19,447 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {},
+  "starter_example": {
+    "npc00001": {
+      "id": "npc00001",
+      "components": {
+        "NPC": {
+          "name": "Mara Venn",
+          "basicInfo": "The innkeeper of the Lantern Inn.",
+          "currentLocation": "loc00001",
+          "currentArea": "area0002",
+          "faction": "fact0001",
+          "worldVoiceId": "voic0001",
+          "type": "ntyp0001"
+        }
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "currentLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.currentLocation",
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 2,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "loc00001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "currentArea",
+      "shape": "string",
+      "example_value_ids": [
+        "area0002"
+      ],
+      "example_targets": [
+        "Area"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.currentArea",
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "area0001",
+        "area0002"
+      ],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "faction",
+      "shape": "string",
+      "example_value_ids": [
+        "fact0001"
+      ],
+      "example_targets": [
+        "Faction"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.faction",
+          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > faction. Allowed IDs: Net Menders' Guild (fact0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "fact0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "worldVoiceId",
+      "shape": "string",
+      "example_value_ids": [
+        "voic0001"
+      ],
+      "example_targets": [
+        "WorldVoice"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.worldVoiceId",
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: voic0001."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "NPC",
+      "component": "NPC",
+      "field": "type",
+      "shape": "string",
+      "example_value_ids": [
+        "ntyp0001"
+      ],
+      "example_targets": [
+        "NPCType"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.npc00001.components.NPC.type",
+          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "ntyp0001"
+      ],
+      "checked": true
+    }
+  ],
+  "links_in": [
+    {
+      "record": "Quest",
+      "component": "Quest",
+      "field": "questSource",
+      "shape": "string",
+      "example_value_ids": [
+        "npc00001"
+      ],
+      "example_targets": [
+        "NPC"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    },
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "startingPartyNPCs",
+      "shape": "list",
+      "example_value_ids": [
+        "npc00001"
+      ],
+      "example_targets": [
+        "NPC"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.startingPartyNPCs",
+          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "npc00001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "alpha",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "abilities": {
+        "count": 1026,
+        "types": {
+          "array": 1026
+        }
+      },
+      "basicInfo": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        }
+      },
+      "currentArea": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        }
+      },
+      "currentLocation": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        }
+      },
+      "damageReductionModifier": {
+        "count": 384,
+        "types": {
+          "number": 384
+        }
+      },
+      "detailType": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        }
+      },
+      "faction": {
+        "count": 874,
+        "types": {
+          "string": 874
+        }
+      },
+      "gender": {
+        "count": 1026,
+        "types": {
+          "string": 1026
+        }
+      },
+      "hiddenInfo": {
+        "count": 1026,
+        "types": {
+          "string": 1026
+        }
+      },
+      "level": {
+        "count": 1030,
+        "types": {
+          "number": 1030
+        }
+      },
+      "name": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        }
+      },
+      "personality": {
+        "count": 1026,
+        "types": {
+          "array": 1026
+        }
+      },
+      "portraitUrl": {
+        "count": 1026,
+        "types": {
+          "string": 1026
+        }
+      },
+      "properName": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        }
+      },
+      "resistances": {
+        "count": 759,
+        "types": {
+          "array": 759
+        }
+      },
+      "successBonus": {
+        "count": 830,
+        "types": {
+          "number": 830
+        }
+      },
+      "tier": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        },
+        "values": {
+          "strong": 529,
+          "elite": 296,
+          "boss": 119,
+          "average": 52,
+          "mythic": 19,
+          "trivial": 15
+        }
+      },
+      "type": {
+        "count": 1030,
+        "types": {
+          "string": 1030
+        }
+      },
+      "voiceTag": {
+        "count": 1026,
+        "types": {
+          "string": 1026
+        }
+      },
+      "worldVoiceId": {
+        "count": 410,
+        "types": {
+          "string": 410
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 1034
   },
   "differences": {
     "prod->alpha": {
@@ -46,6 +481,6 @@
   },
   "links": {
     "html": "../../../alpha/records/NPC.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }

@@ -92,12 +92,229 @@
     "warnings": []
   },
   "blank_world_records": {},
+  "allowed_values": {
+    "Quest.detailType": [
+      "basic",
+      "detailed"
+    ],
+    "Quest.status": [
+      "hidden",
+      "planned",
+      "available",
+      "expired",
+      "accepted",
+      "completed",
+      "abandoned",
+      "rejected"
+    ]
+  },
+  "starter_example": {
+    "ques0001": {
+      "id": "ques0001",
+      "components": {
+        "Quest": {
+          "name": "Fresh Nets",
+          "questSource": "npc00001",
+          "questLocation": "loc00001",
+          "creationTick": 0,
+          "detailType": "basic",
+          "status": "available",
+          "mainObjective": "Bring Mara new nets."
+        },
+        "Template": {}
+      }
+    }
+  },
+  "starter_validation": {
+    "draft": true,
+    "publish": true
+  },
+  "links_out": [
+    {
+      "record": "Quest",
+      "component": "Quest",
+      "field": "questSource",
+      "shape": "string",
+      "example_value_ids": [
+        "npc00001"
+      ],
+      "example_targets": [
+        "NPC"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    },
+    {
+      "record": "Quest",
+      "component": "Quest",
+      "field": "questLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 0,
+          "mentions_bad_id": []
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": false
+    }
+  ],
+  "links_in": [
+    {
+      "record": "StoryStart",
+      "component": "StoryStart",
+      "field": "startingQuests",
+      "shape": "list",
+      "example_value_ids": [
+        "ques0001"
+      ],
+      "example_targets": [
+        "Quest"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.strt0001.components.StoryStart.startingQuests",
+          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > startingQuests. Allowed IDs: Fresh Nets (ques0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "ques0001"
+      ],
+      "checked": true
+    }
+  ],
   "field_survey": {
-    "branch": "prod",
-    "available_for_this_branch": false,
-    "fields": {},
-    "record_count": null,
-    "count_note": "Nested counts are occurrences, not distinct records."
+    "branch": "beta",
+    "available_for_this_branch": true,
+    "worlds": 2,
+    "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "fields": {
+      "completionCondition": {
+        "count": 421,
+        "types": {
+          "object": 421
+        }
+      },
+      "completionCondition.query": {
+        "count": 410,
+        "types": {
+          "string": 410
+        }
+      },
+      "completionCondition.type": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "conclusive": {
+        "count": 421,
+        "types": {
+          "boolean": 421
+        }
+      },
+      "detailType": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "mainObjective": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "name": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "questDesignBrief": {
+        "count": 181,
+        "types": {
+          "string": 181
+        }
+      },
+      "questLocation": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "questSource": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "questStatement": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "status": {
+        "count": 421,
+        "types": {
+          "string": 421
+        },
+        "values": {
+          "hidden": 421
+        }
+      }
+    },
+    "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
+    "record_count": 421
   },
   "differences": {
     "prod->beta": {
@@ -119,6 +336,6 @@
   },
   "links": {
     "html": "../../../beta/records/Quest.html",
-    "diff": "../../diff.json"
+    "diff": "../diff.json"
   }
 }
