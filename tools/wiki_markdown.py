@@ -223,7 +223,8 @@ class Markdown:
                 i += 2
                 while i < len(lines) and '|' in lines[i] and lines[i].strip():
                     row = (self.cells(lines[i]) + [''] * len(heads))[:len(heads)]
-                    out.append('<tr>' + ''.join('<td>' + self.inline(c) + '</td>' for c in row) + '</tr>')
+                    labels = [re.sub(r'[`*_]', '', h).strip() for h in heads]
+                    out.append('<tr>' + ''.join('<td data-label="' + esc(lab) + '">' + self.inline(c) + '</td>' for lab, c in zip(labels, row)) + '</tr>')
                     i += 1
                 out.append('</tbody></table></div>')
                 continue

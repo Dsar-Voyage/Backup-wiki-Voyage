@@ -1406,16 +1406,10 @@
       ],
       "example": {
         "type": "music-track-set",
-        "trackId": "trck0001"
+        "trackId": "Calm"
       },
-      "example_valid": false,
-      "example_notes": [
-        {
-          "severity": "error",
-          "code": "gameplay-music.trigger-track-missing",
-          "message": "Trigger container \"trig0001\" references music family \"trck0001\", which is not present in settings/audio.json."
-        }
-      ],
+      "example_valid": true,
+      "example_notes": [],
       "branches": [
         "prod",
         "beta",

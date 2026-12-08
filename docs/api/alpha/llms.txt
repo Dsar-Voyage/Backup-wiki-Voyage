@@ -21,10 +21,13 @@ Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Doc
 
 ## Articles for this branch
 - Portrait swaps: changing an NPC's picture during play: articles/portrait-swaps.md
+- Time and the clock: articles/time-and-clock.md
 - Studio AI Playtests: articles/ai-playtests.md
+- Character creation: articles/character-creation.md
 - Narrator instructions and NPC intents: articles/narrator-and-intents.md
 - What players control: articles/player-settings.md
 - Before you publish: a checklist: articles/publish-checklist.md
+- Quests and story arcs: articles/quests-and-arcs.md
 - Region maps and world maps: articles/region-maps.md
 - Saving and publishing safely through the API: articles/safe-saves.md
 - Building and saving a world through the Creator API: articles/save-a-world.md
@@ -32,6 +35,7 @@ Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Doc
 - Reading your world's analytics: articles/world-analytics.md
 - Glossary of Voyage terms: articles/glossary.md
 - Limits: articles/limits.md
+- Music and audio: articles/music-and-audio.md
 - Scene objects and the story header: articles/scene-objects.md
 - Voices and voice tags: articles/voices.md
 

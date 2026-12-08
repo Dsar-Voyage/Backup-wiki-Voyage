@@ -266,7 +266,7 @@ class OutputTests(unittest.TestCase):
         self.assertTrue({'story', 'write-boolean', 'npc-placement', 'player-level', 'win-game'} <= etypes)
         self.assertTrue(set(eff['not_effect_types']).isdisjoint(etypes))
         bad = [e['type'] for e in eff['effects'] if e['example'] and not e['example_valid']]
-        self.assertEqual(bad, ['music-track-set'])  # needs a music family in the world's audio settings
+        self.assertEqual(bad, [])  # every example validates (music-track-set uses the stock family Calm)
         self.assertIn('location-move', outputs['effects.html'])  # shown with its cut-short shape
         site.examples_page()
         self.assertIn('builder.html#ex-', outputs['examples.html'])

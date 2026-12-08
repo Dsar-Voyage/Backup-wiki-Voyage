@@ -835,6 +835,11 @@
     "kind": "Engine"
   },
   {
+    "title": "Time and the clock",
+    "url": "../../articles/time-and-clock.html",
+    "kind": "Engine"
+  },
+  {
     "title": "Trigger phases and same-turn order",
     "url": "../../articles/trigger-phases.html",
     "kind": "Engine"
@@ -850,8 +855,18 @@
     "kind": "Guides"
   },
   {
+    "title": "Character creation",
+    "url": "../../articles/character-creation.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Narrator instructions and NPC intents",
     "url": "../../articles/narrator-and-intents.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "When a party member or companion is missing from the scene",
+    "url": "../../articles/party-member-missing.html",
     "kind": "Guides"
   },
   {
@@ -862,6 +877,11 @@
   {
     "title": "Before you publish: a checklist",
     "url": "../../articles/publish-checklist.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Quests and story arcs",
+    "url": "../../articles/quests-and-arcs.html",
     "kind": "Guides"
   },
   {
@@ -912,6 +932,11 @@
   {
     "title": "Limits",
     "url": "../../articles/limits.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Music and audio",
+    "url": "../../articles/music-and-audio.html",
     "kind": "Reference"
   },
   {

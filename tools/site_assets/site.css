@@ -389,9 +389,11 @@ pre code{background:none;padding:0;font-size:inherit;border-radius:0}
   .table-wrap thead{display:none}
   .table-wrap tbody{display:grid;gap:10px}
   .table-wrap tr{display:block;border-radius:var(--r);background:var(--raised);border:1px solid var(--line);padding:6px 14px}
-  .table-wrap td{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:10px;min-width:0;padding:8px 0;border-top:1px solid var(--line)}
+  .table-wrap td{display:block;position:relative;min-width:0;padding:8px 0 8px calc(7.5rem + 10px);border-top:1px solid var(--line);overflow-wrap:anywhere}
   .table-wrap td:first-child{border-top:0;min-width:0}
-  .table-wrap td::before{content:attr(data-label);font:500 12.5px/1.5 var(--sans);color:var(--text-3)}
+  .table-wrap td::before{content:attr(data-label);position:absolute;left:0;top:8px;width:7.5rem;font:500 12.5px/1.5 var(--sans);color:var(--text-3);overflow-wrap:break-word}
+  .table-wrap td:not([data-label]),.table-wrap td[data-label=""]{padding-left:0}
+  .table-wrap td:not([data-label])::before,.table-wrap td[data-label=""]::before{content:none}
   .table-wrap tbody tr:hover td{background:none}
   .table-wrap td code{overflow-wrap:anywhere}
 }

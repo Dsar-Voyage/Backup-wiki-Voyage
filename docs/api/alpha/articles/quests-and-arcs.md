@@ -1,0 +1,194 @@
+---
+title: "Quests and story arcs"
+section: guides
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "Official draft validator, empty Quest, QuestTrigger and Arc components on a blank world, each branch, fetched 2026-12-08"
+  - "POST /validate probes on the starter world (draft, and publish for the full example), prod, beta and alpha, 2026-12-08: optional Quest fields, objectives, starting status, Arc fields, bad links"
+  - "Validator condition and effect lists for TriggerDefinition and QuestTrigger, each branch, 2026-12-08"
+  - "Official agent guide for each branch, World content shape section, fetched 2026-12-08"
+  - "Field survey of 2 real worlds per branch (421 quests, 505 quest triggers, 67 objectives, 0 arcs)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 26, Sep 21, Oct 5), Beta (Jun 29, Jul 7), Alpha (May 7, Jul 13, Sep 10, Sep 27, Dec 8)"
+  - "A save from an older-layout backup that validated with warnings only but stored quests, quest triggers and arcs empty, Nov 2026"
+summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
+---
+A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
+
+Since September, creators can choose when authored quests become available or accepted, make quests trigger-only, and start follow-up quests or narrative events when a quest completes ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)).
+
+## The records at a glance
+
+| Record | What it holds | Template | Reference page |
+| --- | --- | --- | --- |
+| `Quest` | Name, giver, place, starting status, objectives, completion rule | yes | [Quest](../prod/records/Quest.html) |
+| `Objective` | One step of a quest: its text and status | no | (owned by a quest) |
+| `QuestTrigger` | Conditions and effects that change a quest | yes | [QuestTrigger](../prod/records/QuestTrigger.html) |
+| `Arc` | A storyline: its theme, premise, expected ending and status | yes | [Arc](../prod/records/Arc.html) |
+
+Quests, quest triggers and arcs are world definitions: keep `"Template": {}` on each, as downloaded worlds do. Objectives in surveyed worlds carry only their `Objective` component.
+
+## Quest
+
+The validator reports these fields as missing on an empty `Quest`:
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `name` | string | The quest's title |
+| `questSource` | string | Who gives the quest; the starter world uses an NPC id |
+| `questLocation` | string | Where it happens; the starter world uses a Location id |
+| `creationTick` | number | The starter world uses `0` |
+| `detailType` | `basic` or `detailed` | |
+| `status` | see below | The quest's starting state |
+
+When the rest of a quest was filled in, leaving out `questLocation` or `creationTick` still validated on every branch, which matches the September note that `questLocation` became optional "when appropriate" ([Alpha, September 10](../alpha/changelog.html#r-1547748972137807934)). Keep both, as the starter world does, unless you have a reason not to.
+
+These optional fields are known to the validator (no unknown-field warning) on all three branches:
+
+| Field | Shape |
+| --- | --- |
+| `mainObjective` | string |
+| `questStatement` | string |
+| `questDesignBrief` | string |
+| `conclusive` | boolean |
+| `completionCondition` | `{ "type": "story", "query": "…" }` or `{ "type": "narrative-event-completed", "eventId": "…" }` |
+| `objectives` | a map of objective ids to `true`, such as `{ "obj00001": true }` |
+| `nextStep` | `{ "text": "…", "source": "objective" }` (source is `objective` or `narrative-event`) |
+| `onCompleteEffects` | a list of effects, in the same shapes as trigger effects |
+| `arcId` | string |
+
+In the surveyed worlds every quest carried `mainObjective`, `questStatement`, `completionCondition` and `conclusive`, and 181 of 421 carried `questDesignBrief`. Studio gives new quests a `completionCondition` by default ([Prod, August 26](../prod/changelog.html#r-1541961897086160986)).
+
+### Starting status
+
+`status` accepts eight values: `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned` and `rejected`. A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting value fails with `game-state.invariant.invalid-quest-starting-status` ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)).
+
+Older JSON used `initialStatus`. The validator now flags it as an unknown field that "may have no effect", so move the value to `status`.
+
+## Objectives
+
+An objective is its own entity with an `Objective` component. It needs `text` (string) and `status`: `hidden`, `active` or `completed`. The quest lists it in `objectives` as `{ "<objectiveId>": true }`. A list such as `["obj00001"]` fails validation, and an objective that no quest lists fails as "not a world record or listed by any owner".
+
+Objectives have no create operation in the API. In a full-document upload, put a new objective under any unused key and use that key in the quest's `objectives`; the server gives it an id and returns the mapping in `data.entityIds` (official agent guide).
+
+## QuestTrigger
+
+A `QuestTrigger` needs `name`, `conditions` and `effects`. It validated without `recurring`, but every surveyed quest trigger had it. Its effect list is the same one the validator gives for `TriggerDefinition`. In surveyed worlds, quest triggers used `quest-progress` (418 times), `quest-init` (62), `quest-objective-reveal` (48) and `quest-objective-complete` (25).
+
+A quest trigger with a `story` condition and a `quest-status` condition validated on every branch. The validator's full condition list for quest triggers is cut short in its answer, so we can't list every condition it takes.
+
+The server may regenerate quest-progress triggers on its own. When you check a save, compare the triggers you wrote; see [Saving and publishing safely](../guides/safe-saves.md).
+
+## Arc
+
+The validator requires all seven `Arc` fields:
+
+| Field | Type |
+| --- | --- |
+| `theme` | string |
+| `surfacePremise` | string |
+| `expectedConclusion` | string |
+| `status` | `active`, `resolved` or `dormant` |
+| `escalationLevel` | number |
+| `creationTick` | number |
+| `minQuestsForConclusion` | number |
+
+An arc has no `name`; the validator warns that it is an unknown field. A quest points at its arc with `arcId`.
+
+Patch notes describe storylines in the same terms. Abandoning a storyline's last active quest makes it dormant ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)), unresolved arcs act as continuity rather than a complication that must happen now ([Alpha, July 13](../alpha/changelog.html#r-1526332385954893985)), and finishing a conclusive storyline gives the party an extra level-up ([Alpha, May 7](../alpha/changelog.html#r-1502078625938149466)). We have not tested how an authored arc changes status, or what `escalationLevel` and `minQuestsForConclusion` do in play.
+
+The notes also mention creator triggers named `arcSurfacing_<arcId>`, which the engine no longer consumes or deletes ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)). Our sources don't say what the name does.
+
+## How a quest starts, advances and ends
+
+**Start.** A quest can start in the world with its `status`, or be listed in a story start's `startingQuests`. Triggers and `onCompleteEffects` can start quests with these effects, each `{ "operator": "set", "value": "<questId>" }`:
+
+- [`quest-accept`](../effects.html#e-quest-accept)
+- [`quest-plan`](../effects.html#e-quest-plan)
+- [`quest-init`](../effects.html#e-quest-init)
+
+The patch notes pair `quest-plan` with reserved questlines and `quest-accept` with quests that start accepted ([Alpha, September 10](../alpha/changelog.html#r-1547748972137807934)). We have not tested the exact status each of the three effects sets.
+
+**Advance.** These effects take a `questId`:
+
+- [`quest-progress`](../effects.html#e-quest-progress)
+- [`quest-objective-reveal`](../effects.html#e-quest-objective-reveal) and [`quest-objective-complete`](../effects.html#e-quest-objective-complete), which also take an `objectiveId`
+- [`quest-next-step-set`](../effects.html#e-quest-next-step-set), with `text` and `source` like the quest's `nextStep`, and [`quest-next-step-clear`](../effects.html#e-quest-next-step-clear)
+
+[`party-next-step-set`](../effects.html#e-party-next-step-set) and [`party-next-step-clear`](../effects.html#e-party-next-step-clear) work without a quest id. Players see the current objective above the action box as "Next Step" ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
+
+**End.** [`quest-complete`](../effects.html#e-quest-complete) completes a quest, and `onCompleteEffects` then lets the completion start what comes next. No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](../beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
+
+**Read.** Two conditions read quests:
+
+- [`quest-status`](../conditions.html#c-quest-status): `questId`, an operator (`equals`, `notEquals`, `contains`, `notContains` or `regex`) and a status as `value`
+- [`quests-completed`](../conditions.html#c-quests-completed): `contains` or `notContains` and a quest id as `value`
+
+The validator does not know `arc-status` or `objective-status` conditions.
+
+## A complete example
+
+This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the [starter world](../guides/save-a-world.md), which holds `npc00001` and `loc00001`.
+
+```json
+{
+  "arc00001": { "id": "arc00001", "components": { "Arc": {
+    "theme": "Trouble on the water",
+    "surfacePremise": "Boats keep going missing from Gullhaven.",
+    "expectedConclusion": "The thieves are found and the harbor is safe again.",
+    "status": "active", "escalationLevel": 0, "creationTick": 0, "minQuestsForConclusion": 2
+  }, "Template": {} } },
+  "ques0001": { "id": "ques0001", "components": { "Quest": {
+    "name": "Fresh Nets", "questSource": "npc00001", "questLocation": "loc00001",
+    "creationTick": 0, "detailType": "basic", "status": "available",
+    "mainObjective": "Bring Mara new nets.", "arcId": "arc00001",
+    "objectives": { "obj00001": true },
+    "completionCondition": { "type": "story", "query": "The player gives Mara Venn the new nets." },
+    "onCompleteEffects": [ { "type": "quest-accept", "operator": "set", "value": "ques0002" } ]
+  }, "Template": {} } },
+  "obj00001": { "id": "obj00001", "components": { "Objective": {
+    "text": "Buy new nets at the market.", "status": "active"
+  } } },
+  "ques0002": { "id": "ques0002", "components": { "Quest": {
+    "name": "The Missing Skiff", "questSource": "npc00001", "questLocation": "loc00001",
+    "creationTick": 0, "detailType": "basic", "status": "hidden",
+    "mainObjective": "Find out who took the harbor skiff.", "arcId": "arc00001"
+  }, "Template": {} } },
+  "qtrg0001": { "id": "qtrg0001", "components": { "QuestTrigger": {
+    "name": "Nets bought", "recurring": false,
+    "conditions": [
+      { "type": "quest-status", "questId": "ques0001", "operator": "equals", "value": "accepted" },
+      { "type": "story", "query": "The player buys new nets at the market." }
+    ],
+    "effects": [
+      { "type": "quest-objective-complete", "questId": "ques0001", "objectiveId": "obj00001" },
+      { "type": "quest-next-step-set", "questId": "ques0001", "text": "Take the nets to Mara Venn.", "source": "objective" }
+    ]
+  }, "Template": {} } }
+}
+```
+
+Validation shows the records are well formed. It does not show how the chain plays.
+
+## Common mistakes
+
+- **Trusting the validator on links.** A missing id in `questSource`, `questLocation` or `arcId` drew no diagnostic. A missing quest or objective id in an effect, or in `startingQuests`, is only a warning (`game-state.invariant.invalid-reference`). Check these ids yourself.
+- **Using `initialStatus`.** It is an unknown field now; use `status`.
+- **Starting a quest as `completed`, `expired`, `abandoned` or `rejected`.** That fails validation.
+- **Listing objectives as an array.** Use `{ "<id>": true }`, and list every objective in its quest.
+- **Dropping `Template`.** In testing, a quest without it failed as an unowned entity.
+- **Naming an effect or condition that doesn't exist.** `quest-fail`, `quest-abandon`, `quest-expire`, `quest-reject`, `arc-status` and `objective-status` are not in the validator's lists.
+- **Saving quests in an old layout.** A current-format upload with old top-level lists is rejected with 400 (official agent guide). Before v38, a save from an older-layout backup validated with warnings only and stored every quest, quest trigger and arc empty. Count quests and quest triggers before and after each save; see [Saving and publishing safely](../guides/safe-saves.md).
+
+## Branch differences
+
+The validator answered every probe in this guide the same way on prod, beta and alpha. Alpha's newest release changes timing: story-based quest checks wait until the player accepts the quest, and run at most once per turn ([Alpha, December 8](../alpha/changelog.html#r-1579652217672040462)). Prod and beta notes don't list this yet.
+
+## Summary
+
+- A `Quest` needs a name, giver, detail type and starting status; objectives are owned entities listed in `objectives`.
+- Start quests as `hidden`, `planned`, `available` or `accepted`, set in `status`.
+- Quest triggers and `onCompleteEffects` start, advance and complete quests; no effect fails one.
+- An `Arc` has seven required fields and no name; quests point to it with `arcId`.
+- Check quest, objective and arc ids yourself, and count quests after every save.
+- An [AI playtest](../guides/ai-playtests.md) can stop when a quest completes (`stopWhen` `quest-completed`).

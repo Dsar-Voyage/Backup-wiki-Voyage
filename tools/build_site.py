@@ -1902,8 +1902,9 @@ class Site:
              '<code>quest-init</code>, <code>quest-plan</code> and <code>quest-accept</code> take the quest id as their <code>value</code>. The next-step effects take a text '
              'and its source, an objective or a narrative event. Players see a “Next Step” line above the action box: see ' + page.a('articles/player-settings.html', 'What players control') + '.'),
             ('Events and music', 'events', ['narrative-event-start', 'music-track-set', 'music-track-clear'],
-             '<code>music-track-set</code> needs a music family that exists in your world’s audio settings; with any other id the validator rejects the world '
-             '(<code>gameplay-music.trigger-track-missing</code>).'),
+             '<code>music-track-set</code> needs a music family that exists in your world’s audio settings, such as the stock <code>Calm</code>; '
+             'with any other id the validator rejects the world (<code>gameplay-music.trigger-track-missing</code>). '
+             'See <a href="articles/music-and-audio.html">Music and audio</a>.'),
             ('Places and knowledge', 'places', ['known-entity', 'location-hidden', 'location-image', 'location-move'], ''),
             ('Ending the game', 'ending', ['win-game', 'lose-game', 'end-game'],
              'The validator accepts these with no fields; <code>endScope</code> and <code>othersOutcome</code> are optional. What each does in play is not tested here.'),
@@ -2039,7 +2040,7 @@ class Site:
                  '<p>To change a trigger you already have, open “Paste a trigger to edit it” and paste the record. To start from one of the ' +
                  page.a('examples.html', 'example worlds') + ', pick it under “Start from”; each example also links here.</p>')
         page.add('<p class="small muted">Not included: <code>location-move</code>, whose shape the validator cuts short. A <code>music-track-set</code> effect needs '
-                 'a music family that exists in your world’s audio settings. The script box is checked with the same rules as the ' +
+                 'a music family that exists in your world’s audio settings (see ' + page.a('articles/music-and-audio.html', 'Music and audio') + '). The script box is checked with the same rules as the ' +
                  page.a('script-check.html', 'Script checker') + '.</p>')
         payload = {'branches': data, 'presets': presets, 'recipes': {
             'wrap': 'articles/trigger-recipes.html#1-wrap-every-script-in-a-function',

@@ -27,12 +27,16 @@ Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Document v
 - Portrait swaps: changing an NPC's picture during play: articles/portrait-swaps.md
 - The scene strip and NPC placement (v38): articles/scene-strip.md
 - Script kills and the object budget: articles/script-kills.md
+- Time and the clock: articles/time-and-clock.md
 - Trigger phases and same-turn order: articles/trigger-phases.md
 - Trigger scripts: how they run and how they fail: articles/trigger-scripts.md
 - Studio AI Playtests: articles/ai-playtests.md
+- Character creation: articles/character-creation.md
 - Narrator instructions and NPC intents: articles/narrator-and-intents.md
+- When a party member or companion is missing from the scene: articles/party-member-missing.md
 - What players control: articles/player-settings.md
 - Before you publish: a checklist: articles/publish-checklist.md
+- Quests and story arcs: articles/quests-and-arcs.md
 - Region maps and world maps: articles/region-maps.md
 - Saving and publishing safely through the API: articles/safe-saves.md
 - Building and saving a world through the Creator API: articles/save-a-world.md
@@ -43,6 +47,7 @@ Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Document v
 - Glossary of Voyage terms: articles/glossary.md
 - Item tiers are required: articles/item-tiers.md
 - Limits: articles/limits.md
+- Music and audio: articles/music-and-audio.md
 - Voices and voice tags: articles/voices.md
 
 ## Rules for agents

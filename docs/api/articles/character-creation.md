@@ -1,0 +1,159 @@
+---
+title: "Character creation"
+section: guides
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08"
+  - "Validator probes of empty Trait, TraitCategory, PremadeCharacter and StoryStart components, and broken-link probes of the starter world, fetched 2026-12-08"
+  - "POST /validate of the starter world with added premade, story start, trait and category fields, draft and publish stages, all three branches, 2026-12-08 (nothing saved)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 12 to Dec 5), Beta (May 7 to Aug 3), Alpha (Jul 8 to Dec 8)"
+  - "Live play of a test world's character creator, Oct 2026; a premade added through a full-document save, Dec 2026"
+  - "Narrator read limit for trait narrative effects, as reported by the Voyage team (see Getting reliable behavior from the narrator)"
+summary: "What a player goes through when starting a game, and the settings and records a world author uses to shape it."
+---
+Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
+
+## What the player sees
+
+In a live test in October 2026, a new single-player game went through these steps in order: Game Settings, Story Start, Character, Review, then Start Game. At the Character step the player chose a premade character or Custom. Custom opened a step-by-step creator with a step for each trait category and an image step for the portrait.
+
+The setup screens keep changing. [Alpha, December 8](../alpha/changelog.html#r-1579652217672040462) added a setup overview that opens Story Start and Settings and shows party members. Expect the exact screens to differ by branch.
+
+Things the patch notes confirm about the creator:
+
+- Trait categories appear in the order you set in Studio, and the player's setup follows it ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
+- A category with no available options is skipped ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
+- A category's description shows above its choices ([Beta, July 27](../beta/changelog.html#r-1531368665671532575)).
+- Players can keep up to 40 starting traits. The validator returns errors for custom or premade characters that can start with more ([Alpha, July 8](../alpha/changelog.html#r-1524561466286670036)).
+
+## World settings
+
+These settings sit at the top of `initialGameState`, outside `entities`. All three branches have the same blank-world defaults.
+
+| Setting | Blank-world default | What the evidence says |
+| --- | --- | --- |
+| [`characterCreationSettings`](../prod/settings/characterCreationSettings.html)`.customizationEnabled` | `true` | `false` turns off custom characters, so players can only pick your premade characters ([Beta, July 22](../beta/changelog.html#r-1529565968207052941)). |
+| `characterCreationSettings.premadeCustomizationEnabled` | `true` | `false` stops players from changing premade characters. In those worlds, a custom character can't reuse a premade's name ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). |
+| [`attributeSettings`](../prod/settings/attributeSettings.html) | six attributes, `strength` to `charisma` | `maxStartingAttribute` (16) is the Max Starting Attribute that premade characters must stay within (see the gotchas below). Other fields: `startingAttributeValue` (8), `startingAttributePoints` (16), `lowAttributeThreshold`, `lowAttributeTraits`, `attributeBonusModifier`, and the stat, damage and damage-reduction modifier maps. |
+| [`characterArchetypes`](../prod/settings/characterArchetypes.html) | 22 named entries, each listing drives, traits, morality and relationships | The patch notes link the archetype sections to generating NPC, location and region details ([Beta, May 7](../beta/changelog.html#r-1501987890274766938)). None of our sources shows the player's creator reading them. |
+| [`characterCreationMusic`](../prod/settings/characterCreationMusic.html) | `"fantasy"` | The track that plays during character creation and the loading slideshow ([Beta, May 21](../beta/changelog.html#r-1507098036038402221)). |
+| [`progressionSettings`](../prod/settings/progressionSettings.html) | `traitPickEveryLevels` 10, `levelUpTraitPool` empty | Trait picks after creation, at level-up ([Beta, July 10](../beta/changelog.html#r-1525247313079959623)). |
+
+A World Voice with `exposeInCharacterCreation: true` is offered in the player's voice picker, according to the official agent guide. See [Voices and voice tags](../reference/voices.md).
+
+## The records
+
+All four are world definitions. Each needs `"Template": {}` next to its component, like every other world definition. See [Building and saving a world](../guides/save-a-world.md).
+
+### Trait
+
+A [`Trait`](../prod/records/Trait.html) is one choice in the creator. The validator requires every field below, but the lists may be empty.
+
+| Field | Shape |
+| --- | --- |
+| `name`, `description`, `traitNarrativeEffects` | strings |
+| `skills` | `[{ "skill": id, "modifier": number }]` |
+| `attributes` | `[{ "attribute": name, "modifier": number }]` |
+| `resources` | `[{ "resource": id, "modifier": number }]` |
+| `startingItems` | `[{ "item": id, "quantity": number }]` |
+| `abilities` | ability ids |
+| `requirements` | `{ "type": "resource" \| "attribute" \| "skill" \| "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }` |
+| `unlockedBy`, `excludedBy` | trait ids or story start ids |
+
+`resistances` and `vulnerabilities` are optional fields that the validator also accepts.
+
+`unlockedBy` and `excludedBy` make one trait depend on earlier choices. The creator shows options based on those choices and uses the same rules when it randomizes ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)). You can also unlock or exclude traits by the chosen story start ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)). The validator lists both trait and story start ids as allowed values. We saw the creator enforce `unlockedBy` in October 2026: picking one trait hid every trait whose `unlockedBy` did not include it.
+
+### TraitCategory
+
+A [`TraitCategory`](../prod/records/TraitCategory.html) is one step of the creator. It requires `name`, `maxSelections` (a number) and `traits` (trait ids). The optional `description` is shown to players. A `subcategories` list of `{ name, description, traits }` also validates without warnings. Collapsible trait groups arrived in [Beta, August 3](../beta/changelog.html#r-1533961676813242461).
+
+### PremadeCharacter
+
+A [`PremadeCharacter`](../prod/records/PremadeCharacter.html) is a ready-made hero. It requires `name`, `gender` and `description`. The validator also accepts these fields:
+
+| Field | Notes |
+| --- | --- |
+| `traits` | Trait ids. A broken id here draws no diagnostic at all. |
+| `attributes` | `{ "<attribute>": number }`. Each value must be at or below `maxStartingAttribute`. |
+| `backstory` | A string. |
+| `portraitUrl` | The premade's portrait. |
+| `worldVoiceId`, `voiceTag` | Voice. `worldVoiceId` points at a `WorldVoice` entity. |
+| `replacesNpc` | Accepted by the validator. We have not tested what it does in play. |
+
+`level` is not a premade field. The validator warns that it is unknown and may have no effect.
+
+### StoryStart
+
+A [`StoryStart`](../prod/records/StoryStart.html) is an opening the player picks. It requires `name`, `description`, `storyStart`, `locations` (location ids) and `locationAreas` (area ids). It also accepts these fields:
+
+- `startingQuests`: quest ids.
+- `startingPartyNPCs`: NPC ids.
+- `startingItems`: `{ item, quantity }` entries.
+- `isDefault`: a boolean.
+- `questGenerationGuidance`: a string.
+- `authoredOpening`: a fixed opening (described below).
+
+`storyStart` is guidance for the opening the AI writes. The blank world's own `Random` start uses it that way. A story start holds up to 8,000 characters ([Beta, June 18](../beta/changelog.html#r-1517269517967823010)), and a world can have up to 101 starts ([Prod, August 26](../prod/changelog.html#r-1541961897086160986)).
+
+To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, and `locationOpenings` adds a separate text for each starting location ([Alpha, November 17](../alpha/changelog.html#r-1572046889065644044)). Players read that prose as written, and everyone in the party sees the same opening ([Prod, November 19](../prod/changelog.html#r-1573098564966547577)). It validated on all three branches:
+
+```json
+"strt0001": {
+  "id": "strt0001",
+  "components": {
+    "StoryStart": {
+      "name": "Arrival",
+      "description": "You arrive in Gullhaven by boat.",
+      "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
+      "locations": ["loc00001"],
+      "locationAreas": ["area0001"],
+      "startingQuests": ["ques0001"],
+      "isDefault": true,
+      "authoredOpening": {
+        "text": "The ferry bumps the dock.",
+        "sceneNPCs": ["npc00001"],
+        "locationOpenings": [{ "location": "loc00001", "text": "Gulls scream overhead." }]
+      }
+    },
+    "Template": {}
+  }
+}
+```
+
+A start named `Write Your Own` is reserved. It lets the host type their own opening instructions of up to 8,000 characters and pick a starting location from its `locations` ([Alpha, August 18](../alpha/changelog.html#r-1539402429798293524); [Prod, August 24](../prod/changelog.html#r-1541504917217484951)). Games show it only when the world defines it ([Alpha, August 19](../alpha/changelog.html#r-1539765243918684195)).
+
+## How the pieces link
+
+- A category lists traits. A trait points at skills, resources, items and abilities.
+- A premade lists traits.
+- A story start points at locations, areas, quests, NPCs and items.
+- Triggers can read the outcome. The [`story-start` condition](../conditions.html) checks which start a game began from ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The `player-traits` condition and effect check, add or remove traits.
+
+In v38, records you add can get server-generated ids that differ per world, and script text is not converted to match. Use typed triggers for new traits. See [Working with the v38 entity format](../guides/v38-entities.md).
+
+## Gotchas
+
+- **Broken links still validate.** A missing id in a trait, category or story start draws only a warning, and the world stays valid at both stages. A missing id in `PremadeCharacter.traits` draws nothing at all, so check it by hand.
+- **Add the premade's traits first.** In December 2026, a full-document save added new traits and a premade that listed them under their temporary keys. The server rewrote other references to the new ids, but not the premade's `traits`, and the save failed with 400 "Create the entity first". Saving the traits first, reading back their ids, then adding the premade worked. The official guide says keys that are already valid 8-character ids are kept. We have not tested whether that avoids this case.
+- **Premade attributes are capped.** A premade attribute above `maxStartingAttribute` is a validation error (`premade-attribute-cap`) at draft and publish on all three branches. Lower the value or raise the cap. Studio has pointed this out since [Prod, December 5](../prod/changelog.html#r-1578863514242646037). Published worlds and running games are not changed.
+- **Only the first 1,000 characters of narrative effects count.** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. Put the rules first. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md#ordering-trait-narrative-effects).
+- **An empty `locations` list leaves the start to chance.** The blank world's `Random` start has empty `locations`. In a test world, a start like it opened in an arbitrary region. Give it a curated list if that matters.
+- **Customizing premades had bugs.** Customizing a premade lost its original traits until [Prod, December 3](../prod/changelog.html#r-1577843894308306964). Changing a premade's traits blocked the start until [Prod, December 5](../prod/changelog.html#r-1578863514242646037). If a player reports either, ask which branch they play on.
+
+To test a trait or start, run [Studio AI Playtests](../guides/ai-playtests.md) with `traitNames` and `storyStartName`.
+
+## Branch differences
+
+The four records have the same required fields on prod, beta and alpha. The blank-world settings above are identical on all three, and every validation result in this guide was the same on all three. Alpha runs Voyage version 39 with a new layout for place records, but its trait, premade and story start records are unchanged. Alpha shows creator changes first, such as the December 8 setup overview.
+
+## Summary
+
+- `customizationEnabled` and `premadeCustomizationEnabled` decide whether players build their own character and whether they can change your premades.
+- Traits live in trait categories, and the creator shows them in your order. `unlockedBy` and `excludedBy` accept trait ids and story start ids.
+- A premade needs `name`, `gender` and `description`. Its `attributes` must stay within `maxStartingAttribute`, and its `traits` links are not checked.
+- A story start needs `name`, `description`, `storyStart`, `locations` and `locationAreas`. `authoredOpening` replaces the generated opening with fixed text.
+- Save new traits before a premade that lists them, and keep the key rules in the first 1,000 characters of narrative effects.
+
+**Read more:** [Building and saving a world](../guides/save-a-world.md), [Working with the v38 entity format](../guides/v38-entities.md), [Limits](../reference/limits.md), [Troubleshooting](../guides/troubleshooting.md).

@@ -1247,7 +1247,7 @@
             ],
             "example": {
               "type": "music-track-set",
-              "trackId": "trck0001"
+              "trackId": "Calm"
             }
           }
         ],
@@ -3538,7 +3538,7 @@
             ],
             "example": {
               "type": "music-track-set",
-              "trackId": "trck0001"
+              "trackId": "Calm"
             }
           }
         ],
@@ -5829,7 +5829,7 @@
             ],
             "example": {
               "type": "music-track-set",
-              "trackId": "trck0001"
+              "trackId": "Calm"
             }
           }
         ],

@@ -143,6 +143,12 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 **Fix:** Use `{"type": "npc-placement", "npc": "<id>", "operation": "moveHere"}`. A state-phase trigger's moves show on the next turn. See [The scene strip and NPC placement](../engine/scene-strip.md).
 
+### A companion or a whole group is missing after the party moves
+
+**Cause:** Party membership, an NPC's stored location, and the scene strip are tracked separately. Per Voyage's notes, NPCs outside the party stay at their previous location when the party travels, and off-scene companions stay in the party without being present in the scene.
+
+**Fix:** After the party arrives, move each NPC with `{"type": "npc-placement", "npc": "<id>", "operation": "moveHere"}`, at most 10 effects per trigger, and expect state-phase moves on the next turn. In v38, compare location ids, not names. See [When a party member or companion is missing from the scene](../guides/party-member-missing.md).
+
 ## Images and maps
 
 ### Publishing fails with "Upload and approve this image before using it in Studio"

@@ -121,7 +121,7 @@ PORTRAIT_LINK = 'https://images.aidungeon.com/user_content/your-upload.png'
 FIELD_EXAMPLES = {
     'npc': 'npc00001', 'item': 'item0001', 'questId': 'ques0001', 'eventId': 'evnt0001', 'entity': 'loc00001',
     'key': 'festivalOpened', 'resource': 'stamina', 'skill': 'athletics', 'attribute': 'strength',
-    'location': 'loc00001', 'area': 'area0002', 'region': 'regn0001', 'objectiveId': 'obj1', 'trackId': 'trck0001',
+    'location': 'loc00001', 'area': 'area0002', 'region': 'regn0001', 'objectiveId': 'obj1', 'trackId': 'Calm',
     'query': 'The party reaches the docks.', 'instruction': 'Bells ring across the harbor as the festival opens.',
     'text': 'Find the harbor master.',
 }
