@@ -296,3 +296,14 @@ document.addEventListener('DOMContentLoaded', () => {
     host.addEventListener('mouseleave', () => light(n, false));
   });
 });
+
+// A link to a post inside a closed month group opens the group first.
+function openHashTarget() {
+  if (!location.hash) return;
+  let target = null;
+  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { return; }
+  const box = target && target.closest('details');
+  if (box && !box.open) { box.open = true; target.scrollIntoView(); }
+}
+document.addEventListener('DOMContentLoaded', openHashTarget);
+window.addEventListener('hashchange', openHashTarget);

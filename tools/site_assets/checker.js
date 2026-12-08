@@ -233,6 +233,31 @@
         unknown.map(name => code(name) + ' on ' + plural(byComponent[name].length, 'record')));
     }
 
+    // Required fields, from the validator's empty-record probes. Trigger conditions and effects are
+    // reported by the trigger check below instead.
+    const kindOf = value => Array.isArray(value) ? 'array' : typeof value;
+    for (const [component, fields] of Object.entries(branch.required || {})) {
+      const problems = [];
+      for (const id of byComponent[component] || []) {
+        const record = entities[id].components[component];
+        if (!isObject(record)) continue;
+        const missing = [];
+        const wrong = [];
+        for (const f of fields) {
+          if (component === 'TriggerDefinition' && (f.field === 'conditions' || f.field === 'effects')) continue;
+          const value = record[f.field];
+          if (value === undefined || value === null) missing.push(code(f.field));
+          else if (f.kind === 'enum' && f.options.length && !f.options.includes(value)) wrong.push(code(f.field) + ' must be one of ' + f.options.map(o => code(o)).join(', '));
+          else if (['string', 'number', 'array'].includes(f.kind) && kindOf(value) !== f.kind) wrong.push(code(f.field) + ' must be ' + (f.kind === 'array' ? 'a list' : 'a ' + f.kind));
+        }
+        if (missing.length || wrong.length) {
+          problems.push(label(id) + ': ' + [missing.length ? 'missing ' + missing.join(', ') : '', wrong.join('; ')].filter(Boolean).join('; '));
+        }
+      }
+      if (problems.length) add('error', 'required', plural(problems.length, component + ' record', component + ' records') + ' with missing or mistyped required fields',
+        'The validator rejects a ' + code(component) + ' without these fields (“Expecting … but instead got: undefined”).', problems);
+    }
+
     // Item tiers.
     const items = state.itemSettings;
     const tiers = isObject(items) ? items.tiers : undefined;

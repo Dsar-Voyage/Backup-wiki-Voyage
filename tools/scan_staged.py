@@ -3,7 +3,7 @@
 Checks every staged file (the index copy, not the working tree):
   - only paths under sources/, skeleton/, data/ and docs/ may be staged;
   - no API key value from the key files named in VOYAGE_KEY_FILE / WIKI_SECRET_FILES (';'-separated);
-  - no world id listed in local/skeletons.json or local/survey_worlds.json;
+  - no world id listed in the skeletons.json or survey_worlds.json files under local/;
   - no term listed in local/private_terms.txt (private repository names and the like);
   - no bearer token, email address or local/ data path.
 WIKI_SCAN_ALL=1 scans every staged path instead (for manual commits of tools and content).
@@ -24,8 +24,9 @@ PATTERNS = {
     "local/ path": re.compile(rb"(?<![A-Za-z0-9_])local/(?:skeletons|survey|explore)"),
     "Discord bot token": re.compile(rb"[MNO][A-Za-z\d_-]{23,27}\.[A-Za-z\d_-]{6}\.[A-Za-z\d_-]{27,40}"),
 }
-# Emails that are part of the official documents (placeholders in examples) are allowed.
-EMAIL_OK = re.compile(rb"@(?:example\.(?:com|org|net)|anthropic\.com)\b")
+# Emails that are part of the official documents (placeholders in examples) are allowed, and so is
+# Voyage's public support address, which the official patch notes (stored verbatim) print.
+EMAIL_OK = re.compile(rb"@(?:example\.(?:com|org|net)|anthropic\.com)\b|^support@voyage\.io$")
 
 
 def secrets():

@@ -200,6 +200,34 @@ class OutputTests(unittest.TestCase):
         data = outputs['api/checker.json']
         self.assertEqual(set(data['branches']), {'prod', 'beta', 'alpha'})
         self.assertTrue(any(l['severity'] == 'error' for l in data['branches']['prod']['links']))
+        required = data['branches']['prod']['required']
+        self.assertNotIn('creationTick', [f['field'] for f in required.get('Quest', [])])  # real worlds omit it: not required
+        self.assertTrue(all(f['kind'] in ('string', 'number', 'array', 'enum', 'any') for fs in required.values() for f in fs))
+
+    def test_changelog_history_newest_first_and_grouped(self):
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+
+        def post(n, month, extra=None):
+            e = {'id': str(1000 + n), 'posted': '2026-%02d-%02dT12:00:00Z' % (month, n), 'edited': '', 'title': 'Notes %d' % n,
+                 'source_url': '', 'body': '-# 2.%d.0\n**Bug Fixes**\n- Fixed thing %d.' % (n, n)}
+            e.update(extra or {})
+            return e
+        shared = post(20, 11, {'also': ['beta']})
+        prod = [shared] + [post(n, 10) for n in range(12, 3, -1)]
+        site.changelog = {'prod': {'branch': 'prod', 'entries': prod},
+                          'beta': {'branch': 'beta', 'entries': [dict(shared, also=['prod'])]},
+                          'alpha': {'branch': 'alpha', 'entries': []}}
+        site.changelog_pages()
+        page = outputs['prod/changelog.html']
+        self.assertEqual(page.count('<h2 id="r-'), 6)  # the newest six in full
+        self.assertIn('<details class="release-month" id="m-2026-10">', page)
+        self.assertIn('<p class="release-version">2.20.0</p>', page)  # subtext version line is its own block
+        merged = outputs['changelog.html']
+        self.assertEqual(merged.count('id="r-1020"'), 1)  # a post tagged for two branches is listed once
+        self.assertIn('rel-prod">[Prod]</span> <span class="rel-tag rel-beta">[Beta]', merged)
+        self.assertEqual(outputs['api/changelog.json']['latest'][0]['branches'], ['prod', 'beta'])
 
     def test_text_palette_meets_contrast(self):
         # All small-text roles, including branch links and status badges.

@@ -138,7 +138,442 @@
           "field": "startingItems.0.item",
           "severity": "warning"
         }
-      ]
+      ],
+      "required": {
+        "Realm": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "basicInfo",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Region": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "basicInfo",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "x",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "y",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "Location": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "basicInfo",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "x",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "y",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "region",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Area": [
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "paths",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "ItemDefinition": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "category",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "bonuses",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "NPCType": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "vulnerabilities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "resistances",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "immunities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Resource": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "initialValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "maxValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "rechargeRate",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "restRechargeMultiplier",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "color",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "gainPerLevel",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "Skill": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "attribute",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "type",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "startingItems",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "Ability": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "bonus",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "cooldown",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "StoryStart": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "storyStart",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "locations",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "locationAreas",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "GameMode": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "instructions",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Trait": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "traitNarrativeEffects",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "skills",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "attributes",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "resources",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "startingItems",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "abilities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "unlockedBy",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "excludedBy",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TraitCategory": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "maxSelections",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "traits",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "PremadeCharacter": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "gender",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Quest": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "questSource",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "questLocation",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "detailType",
+            "kind": "enum",
+            "options": [
+              "basic",
+              "detailed"
+            ]
+          },
+          {
+            "field": "status",
+            "kind": "enum",
+            "options": [
+              "hidden",
+              "planned",
+              "available",
+              "expired",
+              "accepted",
+              "completed",
+              "abandoned",
+              "rejected"
+            ]
+          }
+        ],
+        "QuestTrigger": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TriggerDefinition": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "NarrativeEvent": [
+          {
+            "field": "title",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "beats",
+            "kind": "string",
+            "options": []
+          }
+        ]
+      }
     },
     "beta": {
       "heroesVersion": 38,
@@ -278,7 +713,442 @@
           "field": "startingItems.0.item",
           "severity": "warning"
         }
-      ]
+      ],
+      "required": {
+        "Realm": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "basicInfo",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Region": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "basicInfo",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "x",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "y",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "Location": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "basicInfo",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "x",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "y",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "region",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Area": [
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "paths",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "ItemDefinition": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "category",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "bonuses",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "NPCType": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "vulnerabilities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "resistances",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "immunities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Resource": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "initialValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "maxValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "rechargeRate",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "restRechargeMultiplier",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "color",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "gainPerLevel",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "Skill": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "attribute",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "type",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "startingItems",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "Ability": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "bonus",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "cooldown",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "StoryStart": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "storyStart",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "locations",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "locationAreas",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "GameMode": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "instructions",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Trait": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "traitNarrativeEffects",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "skills",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "attributes",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "resources",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "startingItems",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "abilities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "unlockedBy",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "excludedBy",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TraitCategory": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "maxSelections",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "traits",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "PremadeCharacter": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "gender",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Quest": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "questSource",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "questLocation",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "detailType",
+            "kind": "enum",
+            "options": [
+              "basic",
+              "detailed"
+            ]
+          },
+          {
+            "field": "status",
+            "kind": "enum",
+            "options": [
+              "hidden",
+              "planned",
+              "available",
+              "expired",
+              "accepted",
+              "completed",
+              "abandoned",
+              "rejected"
+            ]
+          }
+        ],
+        "QuestTrigger": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TriggerDefinition": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "NarrativeEvent": [
+          {
+            "field": "title",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "beats",
+            "kind": "string",
+            "options": []
+          }
+        ]
+      }
     },
     "alpha": {
       "heroesVersion": 39,
@@ -417,7 +1287,379 @@
           "field": "startingItems.0.item",
           "severity": "warning"
         }
-      ]
+      ],
+      "required": {
+        "Faction": [
+          {
+            "field": "factionType",
+            "kind": "enum",
+            "options": [
+              "minor",
+              "major"
+            ]
+          }
+        ],
+        "ItemDefinition": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "category",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "bonuses",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "NPCType": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "vulnerabilities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "resistances",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "immunities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Resource": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "initialValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "maxValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "rechargeRate",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "restRechargeMultiplier",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "color",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "gainPerLevel",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "Skill": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "attribute",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "type",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "startingItems",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "Ability": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "bonus",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "cooldown",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "StoryStart": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "storyStart",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "locations",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "locationAreas",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "GameMode": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "instructions",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Trait": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "traitNarrativeEffects",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "skills",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "attributes",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "resources",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "startingItems",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "abilities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "unlockedBy",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "excludedBy",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TraitCategory": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "maxSelections",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "traits",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "PremadeCharacter": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "gender",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "description",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Quest": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "questSource",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "questLocation",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "detailType",
+            "kind": "enum",
+            "options": [
+              "basic",
+              "detailed"
+            ]
+          },
+          {
+            "field": "status",
+            "kind": "enum",
+            "options": [
+              "hidden",
+              "planned",
+              "available",
+              "expired",
+              "accepted",
+              "completed",
+              "abandoned",
+              "rejected"
+            ]
+          }
+        ],
+        "QuestTrigger": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TriggerDefinition": [
+          {
+            "field": "name",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "NarrativeEvent": [
+          {
+            "field": "title",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "beats",
+            "kind": "string",
+            "options": []
+          }
+        ]
+      }
     }
   },
   "rules": {
@@ -459,6 +1701,10 @@
     },
     "areas": {
       "url": "messages.html#game-state-invariant-area-location-required",
+      "label": "About this message"
+    },
+    "required": {
+      "url": "messages.html#game-state-schema-invalid-value",
       "label": "About this message"
     }
   },

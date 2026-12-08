@@ -173,7 +173,11 @@ def discord_markdown(text):
     text = re.sub(r'\|\|(.+?)\|\|', r'\1', text)
     lines = []
     for line in text.splitlines():
-        line = re.sub(r'^-#\s+', '', line)
+        if re.match(r'-#\s+', line):  # Discord subtext (such as the version line) is a block of its own
+            if lines and lines[-1].strip():
+                lines.append('')
+            lines += [re.sub(r'^-#\s+', '', line), '']
+            continue
         line = re.sub(r'^(#{1,6})(\s)', lambda m: '#' * min(6, len(m.group(1)) + 2) + m.group(2), line)
         lines.append(line)
     return '\n'.join(lines)
@@ -227,10 +231,48 @@ MESSAGE_NOTES = {
 
 
 def release_title(entry, branch):
-    """Release title led by a highlighted [Prod] / [Beta] / [Alpha] tag (a tag already in the title is not repeated)."""
+    """Release title led by highlighted [Prod] / [Beta] / [Alpha] tags (a tag already in the title is not repeated)."""
+    branches = [branch] if isinstance(branch, str) else list(branch)
     title = re.sub(r'^\[(?:prod|production|beta|alpha)\]\s*', '', entry['title'], flags=re.I)
-    return '<span class="rel-tag rel-' + branch + '">[' + BRANCH_TAG[branch] + ']</span> ' + esc(title)
+    return ''.join('<span class="rel-tag rel-' + b + '">[' + BRANCH_TAG[b] + ']</span> ' for b in branches) + esc(title)
 
+
+def release_version(entry):
+    """The app version a post names on its own line near the top (Discord posts open with a small "-# 2.64.0" line)."""
+    for line in entry['body'].strip().split(chr(10))[:3]:
+        m = re.fullmatch(r'\s*(?:-#\s*)?v?(\d+\.\d+(?:\.\d+)*)\s*', line)
+        if m:
+            return m.group(1)
+    return ''
+
+
+def merged_releases(changelog):
+    """Every post once, newest first, with all the branches it was posted for (posts can carry several branch tags)."""
+    seen = {}
+    for b in BRANCHES:
+        for entry in changelog[b]['entries']:
+            if entry['id'] in seen:
+                seen[entry['id']][1].append(b)
+            else:
+                seen[entry['id']] = (entry, [b])
+    return sorted(seen.values(), key=lambda x: (x[0]['posted'], x[0]['id']), reverse=True)
+
+
+def month_groups(items):
+    groups = []
+    for item in items:
+        key = item[0]['posted'][:7]
+        if not groups or groups[-1][0] != key:
+            groups.append((key, []))
+        groups[-1][1].append(item)
+    return [(key, datetime.strptime(key, '%Y-%m').strftime('%B %Y'), group) for key, group in groups]
+
+
+def plural(n, word):
+    return str(n) + ' ' + word + ('' if n == 1 else 's')
+
+
+LATEST_IN_FULL = 6  # newest posts shown open on each changelog page; older ones are grouped by month
 
 class Page:
     def __init__(self, site, path, title, branch=None, kind='Reference', lead='', machine=None):
@@ -642,10 +684,9 @@ class Site:
         page.add('<p class="shelf-note">Version labels describe the checked-in blank-world documents. Saved versions and pending upgrades are shown separately.</p></section>')
 
         page.add(shelf_head('releases', 'Latest releases', 'changelog.html', 'Full changelog'))
-        latest = sorted(((e, b) for b in BRANCHES for e in self.changelog[b]['entries']), key=lambda x: x[0]['posted'], reverse=True)[:5]
+        latest = merged_releases(self.changelog)[:5]
         if latest:
-            page.add('<ul class="entry-list">' + ''.join('<li><a href="' + esc(relative(b + '/changelog.html#r-' + slug(e['id']), page.path)) + '">' + release_title(e, b) + '</a><p>' +
-                     esc(e['posted'][:10]) + '</p></li>' for e, b in latest) + '</ul>')
+            page.add('<ul class="entry-list">' + ''.join(self.release_line(page, e, bs, 'changelog.html#r-' + slug(e['id'])) for e, bs in latest) + '</ul>')
         else:
             page.add('<p class="empty-panel">No release posts imported yet. Voyage’s release notes for each branch appear here after the daily refresh.</p>')
         page.add('</section>')
@@ -1094,7 +1135,7 @@ class Site:
             self.write(machine, article['source'])
             page.finish()
 
-    def release_html(self, page, entry, branch):
+    def release_html(self, page, entry, branch, level=2, others=()):
         meta = []
         when = entry['posted'][:10] + (' · edited ' + entry['edited'][:10] if entry.get('edited') and entry['edited'][:10] != entry['posted'][:10] else '')
         meta.append('<span>' + esc(when) + '</span>')
@@ -1103,7 +1144,12 @@ class Site:
         rendered, creator = self.release_body(entry)
         if creator:
             meta.append('<span class="creator-count">' + str(creator) + (' creator line' if creator == 1 else ' creator lines') + '</span>')
-        page.add('<h2 id="r-' + esc(slug(entry['id'])) + '" data-creator="' + str(creator) + '">' + release_title(entry, branch) + '</h2>')
+        if others:
+            meta.append('<span>Also posted for ' + ', '.join(page.a(o + '/changelog.html#r-' + slug(entry['id']), BRANCH_TAG[o]) for o in others) + '</span>')
+        if entry.get('untagged'):
+            meta.append('<span title="Posts before May 7, 2026 had no branch tag. The wiki files them under Beta unless the title says Alpha.">No branch tag (early post)</span>')
+        tag = 'h' + str(level)
+        page.add('<' + tag + ' id="r-' + esc(slug(entry['id'])) + '" class="release-title" data-creator="' + str(creator) + '">' + release_title(entry, branch) + '</' + tag + '>')
         page.add('<article class="release" data-creator="' + str(creator) + '"><p class="release-meta">' + ''.join(meta) + '</p><div class="release-body">' +
                  rendered + '</div></article>')
 
@@ -1114,6 +1160,7 @@ class Site:
         if body and entry['title'] in re.sub(r'<a?:[A-Za-z0-9_]+:\d+>|[*_~`|#]', '', body[0]).strip():
             body = body[1:]  # the first line is the heading above; the stored copy stays verbatim
         rendered = Markdown().render(discord_markdown(chr(10).join(body)))
+        rendered = re.sub(r'^<p>(v?\d+\.\d+(?:\.\d+)*)</p>', r'<p class="release-version">\1</p>', rendered)  # Discord subtext version line
         count = 0
 
         def mark(m):
@@ -1142,47 +1189,97 @@ class Site:
                  '<link rel="alternate" href="' + x(SITE_URL + path.replace('.xml', '.html')) + '"/>',
                  '<updated>' + x(updated) + '</updated>', '<author><name>Dsar</name></author>',
                  '<subtitle>Voyage release posts copied from Discord, each linked to the original.</subtitle>']
-        for entry, b in entries[:40]:
+        for entry, branches in entries[:40]:
+            branches = [branches] if isinstance(branches, str) else branches
+            b = branches[0]
             url = SITE_URL + b + '/changelog.html#r-' + slug(entry['id'])
             rendered, _ = self.release_body(entry)
-            plain_title = '[' + BRANCH_TAG[b] + '] ' + re.sub(r'^\[(?:prod|production|beta|alpha)\]\s*', '', entry['title'], flags=re.I)
+            plain_title = ''.join('[' + BRANCH_TAG[x] + '] ' for x in branches) + re.sub(r'^\[(?:prod|production|beta|alpha)\]\s*', '', entry['title'], flags=re.I)
             parts += ['<entry>', '<title>' + x(plain_title) + '</title>', '<id>' + x(url) + '</id>', '<link href="' + x(url) + '"/>',
                       '<published>' + x(entry['posted']) + '</published>', '<updated>' + x(entry['edited'] or entry['posted']) + '</updated>',
-                      '<category term="' + b + '"/>',
+                      ''.join('<category term="' + x + '"/>' for x in branches),
                       '<content type="html">' + x(rendered + ('<p><a href="' + entry['source_url'] + '">Original post on Discord</a></p>' if entry.get('source_url') else '')) + '</content>',
                       '</entry>']
         parts.append('</feed>')
         self.write(path, '\n'.join(parts) + '\n')
+
+    def release_line(self, page, entry, branches, href):
+        version = release_version(entry)
+        return ('<li><a href="' + esc(relative(href, page.path)) + '">' + release_title(entry, branches) + '</a><p>' + esc(entry['posted'][:10]) +
+                (' · version ' + esc(version) if version else '') + '</p></li>')
 
     def changelog_pages(self):
         note = ('Release posts from Voyage’s Discord, copied as posted, newest first. Each links to the original post. '
                 'Posts are Latitude’s; this community wiki only collects them per branch.')
         for b in BRANCHES:
             book = self.changelog[b]
+            entries = book['entries']
             page = Page(self, b + '/changelog.html', b.title() + ' changelog', b, 'Changelog',
                         'What changed and was fixed on ' + b + ', from Voyage’s release posts.', 'api/' + b + '/changelog.json')
             page.add('<p class="small muted">' + esc(note) + '</p>')
             self.changelog_tools(page, b + '/changelog.xml')
-            self.atom_feed(b + '/changelog.xml', 'Voyage ' + b + ' changelog', [(e, b) for e in book['entries']])
-            if not book['entries']:
+            self.atom_feed(b + '/changelog.xml', 'Voyage ' + b + ' changelog', [(e, b) for e in entries])
+            if not entries:
                 page.add('<p class="empty">No ' + b + ' release posts imported yet. New posts appear after the daily refresh.</p>')
-            for entry in book['entries']:
-                self.release_html(page, entry, b)
+            else:
+                page.add('<p class="changelog-span">' + plural(len(entries), 'post') + ', ' + esc(entries[-1]['posted'][:10]) + ' to ' +
+                         esc(entries[0]['posted'][:10]) + '. The newest ' + str(min(LATEST_IN_FULL, len(entries))) +
+                         ' are shown in full; older posts are grouped by month under Earlier releases.</p>')
+            for entry in entries[:LATEST_IN_FULL]:
+                self.release_html(page, entry, b, others=entry.get('also', ()))
+            older = [(e, [b]) for e in entries[LATEST_IN_FULL:]]
+            if older:
+                page.h('Earlier releases', 'earlier')
+                for key, label, group in month_groups(older):
+                    page.add('<details class="release-month" id="m-' + key + '"><summary><span class="month-name">' + esc(label) +
+                             '</span><span class="month-count">' + plural(len(group), 'post') + '</span></summary><div class="month-body">')
+                    for entry, _ in group:
+                        self.release_html(page, entry, b, level=3, others=entry.get('also', ()))
+                    page.add('</div></details>')
             self.write('api/' + b + '/changelog.json', book)
             page.finish()
-        merged = sorted(((e, b) for b in BRANCHES for e in self.changelog[b]['entries']), key=lambda x: x[0]['posted'], reverse=True)
+
+        merged = merged_releases(self.changelog)
         page = Page(self, 'changelog.html', 'Changelog', kind='Changelog', lead='Voyage release posts for every branch in one list, newest first.',
                     machine='api/changelog.json')
         page.add('<p class="small muted">' + esc(note) + ' Per-branch lists: ' +
                  ', '.join(page.a(b + '/changelog.html', b) for b in BRANCHES) + '.</p>')
         self.changelog_tools(page, 'changelog.xml')
         self.atom_feed('changelog.xml', 'Voyage changelog, all branches', merged)
+        newest = {b: self.changelog[b]['entries'][0]['id'] for b in BRANCHES if self.changelog[b]['entries']}
         if not merged:
             page.add('<p class="empty">No release posts imported yet. New posts appear after the daily refresh.</p>')
-        for entry, b in merged:
-            self.release_html(page, entry, b)
+        else:
+            page.h('Latest on each branch', 'latest')
+            cards = []
+            for b in BRANCHES:
+                if b not in newest:
+                    continue
+                entry = self.changelog[b]['entries'][0]
+                version = release_version(entry)
+                _, creator = self.release_body(entry)
+                facts = [('Posted', entry['posted'][:10])] + ([('Version', version)] if version else []) + [('Creator lines', str(creator))]
+                cards.append('<article class="latest-card"><p class="latest-branch"><span class="rel-tag rel-' + b + '">[' + BRANCH_TAG[b] + ']</span></p>'
+                             '<h3><a href="#r-' + esc(slug(entry['id'])) + '">' + esc(re.sub(r'^\[(?:prod|production|beta|alpha)\]\s*', '', entry['title'], flags=re.I)) +
+                             '</a></h3><dl>' + ''.join('<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>' for k, v in facts) + '</dl>' +
+                             page.a(b + '/changelog.html', 'All ' + b + ' posts', 'button-link small ghost') + '</article>')
+            page.add('<div class="latest-cards">' + ''.join(cards) + '</div>')
+            page.add('<p class="changelog-span">' + plural(len(merged), 'post') + ', ' + esc(merged[-1][0]['posted'][:10]) + ' to ' + esc(merged[0][0]['posted'][:10]) +
+                     '. The newest are shown in full; older posts are listed by month and open on their branch page.</p>')
+        # The newest posts, and the newest post of each branch (the cards above link to it), are shown in full.
+        full_ids = {e['id'] for e, _ in merged[:LATEST_IN_FULL]} | set(newest.values())
+        for entry, branches in merged:
+            if entry['id'] in full_ids:
+                self.release_html(page, entry, branches)
+        older = [item for item in merged if item[0]['id'] not in full_ids]
+        if older:
+            page.h('Earlier releases', 'earlier')
+            for key, label, group in month_groups(older):
+                page.add('<details class="release-month" id="m-' + key + '"><summary><span class="month-name">' + esc(label) +
+                         '</span><span class="month-count">' + plural(len(group), 'post') + '</span></summary><ul class="entry-list release-list">' +
+                         ''.join(self.release_line(page, e, bs, bs[0] + '/changelog.html#r-' + slug(e['id'])) for e, bs in group) + '</ul></details>')
         self.write('api/changelog.json', {'branches': {b: 'api/' + b + '/changelog.json' for b in BRANCHES},
-                                          'latest': [dict(e, branch=b) for e, b in merged[:20]]})
+                                          'latest': [dict(e, branch=bs[0], branches=bs) for e, bs in merged[:20]]})
         page.finish()
 
     def agents_page(self):
@@ -1238,15 +1335,37 @@ class Site:
                 old = links.get(key)
                 if old is None or (rank == 'error') or (rank == 'warning' and old['severity'] is None):
                     links[key] = {'component': item['component'], 'field': item['field'], 'severity': rank}
+            # A field counts as required only when the empty-record probe reports it missing AND every record of that
+            # type in the surveyed real worlds has it. (Real, validated worlds omit some probe-reported fields, such as
+            # Quest.creationTick, so the probe alone over-reports.)
+            survey = read_json(ROOT / 'data' / 'fields' / (b + '.json'))
+            required = {}
+            for name in data['components']:
+                total = (survey.get('records') or {}).get(name)
+                seen = survey.get('components', {}).get(name, {})
+                req, _ = required_issues(data['probes'].get(name, {}), name, data['validation']['draft'])
+                fields = []
+                for item in req:
+                    field = str(item['path']).split('.components.' + name + '.', 1)[-1]
+                    if '.' in field or not total or (seen.get(field) or {}).get('count') != total:
+                        continue
+                    message = str(item['message'])
+                    options = re.findall(r'^\s+"([^"]+)"$', message.split('\nat ')[0], flags=re.M)
+                    kind = ('enum' if message.startswith('Expecting one of') else 'string' if message.startswith('Expecting string')
+                            else 'number' if re.match(r'Expecting (number|Int)\b', message) else 'array' if message.startswith('Expecting Array') else 'any')
+                    fields.append({'field': field, 'kind': kind, 'options': options})
+                if fields:
+                    required[name] = fields
             v = version_summary(data)
             branches[b] = {'heroesVersion': v['document']['heroesVersion'], 'revision': v['document']['compatibilityRevision'],
                            'layout': starter.get('layout', ''), 'components': list(data['components']), 'extraComponents': names,
-                           'links': list(links.values())}
+                           'links': list(links.values()), 'required': required}
         rules = {key: self.article_ref(name) for key, name in (
             ('layout', 'safe-saves'), ('version', 'save-a-world'), ('entities', 'v38-entities'), ('item-tiers', 'item-tiers'),
             ('triggers', 'trigger-scripts'), ('scripts', 'trigger-scripts'), ('budget', 'script-kills'), ('traits', 'narrator-reliability'))}
         rules['links'] = {'url': 'messages.html#game-state-invariant-invalid-reference', 'label': 'Validator messages for links'}
         rules['areas'] = {'url': 'messages.html#game-state-invariant-area-location-required', 'label': 'About this message'}
+        rules['required'] = {'url': 'messages.html#game-state-schema-invalid-value', 'label': 'About this message'}
         rules = {k: v for k, v in rules.items() if v}
         skeleton = read_json(ROOT / 'skeleton' / 'prod' / 'world.json')['initialGameState']
         entities = json.loads(json.dumps((self.branches['prod']['starter'] or {}).get('entities') or {}))
@@ -1278,6 +1397,7 @@ class Site:
         page.add(table(['Check', 'Severity', 'Evidence'], [
             [w('File parses as JSON and has an <code>entities</code> table (not the older section layout)'), 'Error', page.a('articles/safe-saves.html', 'Saving safely')],
             [w('Document version against the branch you chose'), 'Warning or note', page.a('articles/save-a-world.html', 'Building and saving a world')],
+            [w('Every record has the fields the validator requires for its type (fields every surveyed real world also has), with the right kind of value'), 'Error', page.a('prod/index.html#records', 'Record pages')],
             [w('<code>itemSettings.tiers</code> exists and has 1 to 10 tiers'), 'Error', page.a('articles/item-tiers.html', 'Item tiers')],
             [w('Record links point at ids that exist, with the severity the validator gave in testing'), 'Error, warning or note', page.a('prod/build.html', 'Record links')],
             [w('Every Area is listed in a Location (v38 layout)'), 'Error', page.a('messages.html#game-state-invariant-area-location-required', 'Validator message')],
