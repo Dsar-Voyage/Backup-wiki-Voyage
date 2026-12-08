@@ -2,7 +2,7 @@
 
 Community-run, not affiliated with Latitude. Everything for building on the alpha branch is in this folder, except Latitude’s official agent guide (linked at its official URL) and the human HTML pages (marked ../../). Paths are relative to this file.
 
-Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Document version V39, compatibility revision 2. Sources last fetched: 2026-12-08 11:45:00 UTC.
+Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Document version V39, compatibility revision 2. Sources last fetched: 2026-12-08 15:22:00 UTC.
 
 ## Start here
 - Index of every file for this branch: index.json

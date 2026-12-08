@@ -2,7 +2,7 @@
 
 Community-run, not affiliated with Latitude. Everything for building on the beta branch is in this folder, except Latitude’s official agent guide (linked at its official URL) and the human HTML pages (marked ../../). Paths are relative to this file.
 
-Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Document version V38, compatibility revision 7. Sources last fetched: 2026-12-08 11:45:00 UTC.
+Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Document version V38, compatibility revision 7. Sources last fetched: 2026-12-08 15:21:58 UTC.
 
 ## Start here
 - Index of every file for this branch: index.json

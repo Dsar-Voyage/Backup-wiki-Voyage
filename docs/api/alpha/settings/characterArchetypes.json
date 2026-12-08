@@ -26,12 +26,12 @@
     "Slacker": "Drives:\n- avoiding work\n- finding shortcuts\n- just chilling\n\nTraits:\n- lazy\n- puts things off\n- doesn't care about success\n\nMorality: why bother?\n\nRelationships:\n- lets others do the work\n- goes along with whatever's easiest\n- surprisingly good company",
     "Coward": "Drives:\n- avoiding pain\n- escaping danger\n- hiding from threats\n\nTraits:\n- jumpy\n- quick to run\n- avoids fights\n\nMorality: staying alive trumps everything\n\nRelationships:\n- might sell you out to save themselves\n- clings to protectors\n- makes excuses"
   },
-  "last_checked": "2026-12-08T11:45:00Z",
+  "last_checked": "2026-12-08T15:22:00Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,
     "worlds": 2,
-    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "note": "Field paths seen in 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Names, types and counts; values only for enum-like fields. {id} = a map keyed by record ids.",
     "fields": {
       "{id}": {
         "count": 72,

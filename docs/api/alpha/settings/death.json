@@ -6,12 +6,12 @@
     "permadeath": false,
     "instructions": "Narrate the character getting knocked out rather than dying. The next day, they wake healed in a nearby city with their party, memories intact and every item still in their possession. The knockout should feel like a hard stop and a clean rescue, and then let them continue their adventure from the city."
   },
-  "last_checked": "2026-12-08T11:45:00Z",
+  "last_checked": "2026-12-08T15:22:00Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,
     "worlds": 2,
-    "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
+    "note": "Field paths seen in 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Names, types and counts; values only for enum-like fields. {id} = a map keyed by record ids.",
     "fields": {
       "instructions": {
         "count": 2,
