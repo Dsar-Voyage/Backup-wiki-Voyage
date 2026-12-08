@@ -905,6 +905,11 @@
     "kind": "Reference"
   },
   {
+    "title": "Limits",
+    "url": "../../articles/limits.html",
+    "kind": "Reference"
+  },
+  {
     "title": "Scene objects and the story header",
     "url": "../../articles/scene-objects.html",
     "kind": "Reference"
@@ -933,6 +938,26 @@
     "title": "Example worlds",
     "url": "../../examples.html",
     "kind": "Reference"
+  },
+  {
+    "title": "Trigger conditions",
+    "url": "../../conditions.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Image sizes",
+    "url": "../../images.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Trigger builder",
+    "url": "../../builder.html",
+    "kind": "Tool"
+  },
+  {
+    "title": "Script checker",
+    "url": "../../script-check.html",
+    "kind": "Tool"
   },
   {
     "title": "Validator messages",

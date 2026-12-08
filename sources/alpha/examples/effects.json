@@ -1,0 +1,1117 @@
+{
+  "branch": "alpha",
+  "method": "Each candidate effect type was sent alone as {\"type\": T} (and, when that named no shape, with a bogus operator) on the starter world's trigger, to POST /validate at the draft stage. shapes = the lines of the validator's answer that name the type. accepted=false means the answer did not name the type, so the validator does not know it. bare_valid=true means a bare {\"type\": T} was accepted as it is. Nothing was saved.",
+  "effects": [
+    {
+      "type": "area-hidden",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "combat-start",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "day",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "day",
+            "operator": "add",
+            "value": 1
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "end-game",
+      "accepted": true,
+      "shapes": [
+        "({ type: \"end-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+      ],
+      "message": null,
+      "bare_valid": true,
+      "examples": [
+        {
+          "entry": {
+            "type": "end-game"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "game-over",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "item-add",
+      "accepted": true,
+      "shapes": [
+        "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "item-add",
+            "item": "item0001",
+            "quantity": 1
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "item-remove",
+      "accepted": true,
+      "shapes": [
+        "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "item-remove",
+            "item": "item0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "item-tier",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "known-entity",
+      "accepted": true,
+      "shapes": [
+        "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "known-entity",
+            "entity": "loc00001",
+            "operator": "set",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "location-hidden",
+      "accepted": true,
+      "shapes": [
+        "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "location-hidden",
+            "location": "loc00001",
+            "operator": "set",
+            "value": false
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "location-image",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "location-image",
+            "location": "loc00001",
+            "operator": "set",
+            "value": "https://images.aidungeon.com/user_content/your-upload.png"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "location-move",
+      "accepted": true,
+      "shapes": [
+        "({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ..."
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": []
+    },
+    {
+      "type": "lose-game",
+      "accepted": true,
+      "shapes": [
+        "({ type: \"lose-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+      ],
+      "message": null,
+      "bare_valid": true,
+      "examples": [
+        {
+          "entry": {
+            "type": "lose-game"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "music-track-clear",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"music-track-clear\" }"
+      ],
+      "message": null,
+      "bare_valid": true,
+      "examples": [
+        {
+          "entry": {
+            "type": "music-track-clear"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "music-track-set",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"music-track-set\", trackId: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "music-track-set",
+            "trackId": "trck0001"
+          },
+          "valid": false,
+          "notes": [
+            {
+              "severity": "error",
+              "code": "gameplay-music.trigger-track-missing",
+              "message": "Trigger container \"trig0001\" references music family \"trck0001\", which is not present in settings/audio.json."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "narrative-event-complete",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "narrative-event-start",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"narrative-event-start\", eventId: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "narrative-event-start",
+            "eventId": "evnt0001"
+          },
+          "valid": true,
+          "notes": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference",
+              "message": "triggerDefinitions.trig0001 references missing narrative-events \"evnt0001\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "narrative-event-stop",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-area",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-health",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-health",
+            "npc": "npc00001",
+            "operator": "subtract",
+            "value": 10
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-health-percent",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-in-combat",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-in-party",
+      "accepted": true,
+      "shapes": [
+        "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-in-party",
+            "npc": "npc00001",
+            "operator": "set",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-level",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-location",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-placement",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }",
+        "{ type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-placement",
+            "npc": "npc00001",
+            "operation": "moveHere"
+          },
+          "valid": true,
+          "notes": []
+        },
+        {
+          "entry": {
+            "type": "npc-placement",
+            "npc": "npc00001",
+            "location": "loc00001",
+            "operation": "moveTo",
+            "area": "area0002"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-portrait",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-portrait",
+            "npc": "npc00001",
+            "operator": "set",
+            "value": "https://images.aidungeon.com/user_content/your-upload.png"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-relationship",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-relationship",
+            "npc": "npc00001",
+            "operator": "add",
+            "value": 5
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-relationship-stage",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-tier",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "party-area",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"party-area\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-area",
+            "operator": "set",
+            "value": "area0002"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-location",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"party-location\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-location",
+            "operator": "set",
+            "value": "loc00001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-next-step-clear",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"party-next-step-clear\" }"
+      ],
+      "message": null,
+      "bare_valid": true,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-next-step-clear"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-next-step-set",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-next-step-set",
+            "text": "Find the harbor master.",
+            "source": "objective"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-realm",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"party-realm\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-realm",
+            "operator": "set",
+            "value": "realm001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-region",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"party-region\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-region",
+            "operator": "set",
+            "value": "regn0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-abilities",
+      "accepted": true,
+      "shapes": [
+        "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-abilities",
+            "operator": "add",
+            "value": "abil0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-ability",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-attribute",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attribute\", attribute: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-attribute",
+            "operator": "add",
+            "value": 1,
+            "attribute": "strength"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-experience",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-experience\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-experience",
+            "operator": "add",
+            "value": 100
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-item",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-level",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-level\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-level",
+            "operator": "add",
+            "value": 1
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-resource",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-resource\", resource: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-resource",
+            "resource": "stamina",
+            "operator": "add",
+            "value": 5
+          },
+          "valid": true,
+          "notes": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference",
+              "message": "triggerDefinitions.trig0001 references missing resources \"stamina\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "player-skill",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skill\", skill: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-skill",
+            "operator": "add",
+            "value": 1,
+            "skill": "athletics"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-traits",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-traits\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-traits",
+            "operator": "add",
+            "value": "trat0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-xp",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "quest-abandon",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "quest-accept",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"quest-accept\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-accept",
+            "operator": "set",
+            "value": "ques0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-complete",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"quest-complete\", questId: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-complete",
+            "questId": "ques0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-expire",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "quest-fail",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "quest-init",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"quest-init\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-init",
+            "operator": "set",
+            "value": "ques0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-next-step-clear",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"quest-next-step-clear\", questId: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-next-step-clear",
+            "questId": "ques0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-next-step-set",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-next-step-set",
+            "questId": "ques0001",
+            "text": "Find the harbor master.",
+            "source": "objective"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-objective-complete",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"quest-objective-complete\", questId: string, objectiveId: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-objective-complete",
+            "questId": "ques0001",
+            "objectiveId": "obj1"
+          },
+          "valid": true,
+          "notes": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference",
+              "message": "triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest-objective-reveal",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"quest-objective-reveal\", questId: string, objectiveId: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-objective-reveal",
+            "questId": "ques0001",
+            "objectiveId": "obj1"
+          },
+          "valid": true,
+          "notes": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference",
+              "message": "triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest-plan",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"quest-plan\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-plan",
+            "operator": "set",
+            "value": "ques0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-progress",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"quest-progress\", questId: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-progress",
+            "questId": "ques0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-reject",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "realm-hidden",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "region-hidden",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "story",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"story\", instruction: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "story",
+            "instruction": "Bells ring across the harbor as the festival opens."
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "story-text",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "time-of-day",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "time-of-day",
+            "operator": "set",
+            "value": "evening"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "win-game",
+      "accepted": true,
+      "shapes": [
+        "({ type: \"win-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+      ],
+      "message": null,
+      "bare_valid": true,
+      "examples": [
+        {
+          "entry": {
+            "type": "win-game"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "write-array",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "write-array",
+            "key": "festivalOpened",
+            "operator": "add",
+            "value": "harbor"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "write-boolean",
+      "accepted": true,
+      "shapes": [
+        "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "write-boolean",
+            "key": "festivalOpened",
+            "operator": "set",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "write-number",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "write-number",
+            "key": "festivalOpened",
+            "operator": "add",
+            "value": 1
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "write-string",
+      "accepted": true,
+      "shapes": [
+        "({ operator: \"set\", value: string } & { type: \"write-string\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "write-string",
+            "key": "festivalOpened",
+            "operator": "set",
+            "value": "harbor"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    }
+  ]
+}

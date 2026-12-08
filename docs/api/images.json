@@ -1,0 +1,200 @@
+{
+  "note": "x-media-constraints from each branch’s Creator API description.",
+  "branches": {
+    "prod": {
+      "allowedMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/jpg",
+        "image/webp"
+      ],
+      "maxFileSizeBytes": 5242880,
+      "targets": {
+        "WORLD_COVER": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 1,
+          "minimumWidth": 1,
+          "recommendedHeight": 720,
+          "recommendedWidth": 1280
+        },
+        "AREA_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1333,
+          "recommendedWidth": 750
+        },
+        "ITEM_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 1000
+        },
+        "LOCATION_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1333,
+          "recommendedWidth": 750
+        },
+        "NPC_PORTRAIT": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 750
+        },
+        "REGION_MAP_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 1000
+        }
+      }
+    },
+    "beta": {
+      "allowedMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/jpg",
+        "image/webp"
+      ],
+      "maxFileSizeBytes": 5242880,
+      "targets": {
+        "WORLD_COVER": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 1,
+          "minimumWidth": 1,
+          "recommendedHeight": 720,
+          "recommendedWidth": 1280
+        },
+        "AREA_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1333,
+          "recommendedWidth": 750
+        },
+        "ITEM_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 1000
+        },
+        "LOCATION_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1333,
+          "recommendedWidth": 750
+        },
+        "NPC_PORTRAIT": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 750
+        },
+        "REGION_MAP_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 1000
+        }
+      }
+    },
+    "alpha": {
+      "allowedMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/jpg",
+        "image/webp"
+      ],
+      "maxFileSizeBytes": 5242880,
+      "targets": {
+        "WORLD_COVER": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 1,
+          "minimumWidth": 1,
+          "recommendedHeight": 720,
+          "recommendedWidth": 1280
+        },
+        "AREA_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1333,
+          "recommendedWidth": 750
+        },
+        "ITEM_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 1000
+        },
+        "LOCATION_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1333,
+          "recommendedWidth": 750
+        },
+        "NPC_PORTRAIT": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 750
+        },
+        "REGION_MAP_IMAGE": {
+          "aspectRatioRule": "none",
+          "maximumHeight": null,
+          "maximumWidth": null,
+          "minimumHeight": 600,
+          "minimumWidth": 600,
+          "recommendedHeight": 1000,
+          "recommendedWidth": 1000
+        }
+      }
+    }
+  }
+}

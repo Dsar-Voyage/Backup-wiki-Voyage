@@ -1,0 +1,785 @@
+{
+  "branch": "alpha",
+  "method": "Each candidate condition type was sent alone as {\"type\": T} (and, when that named no shape, with a bogus operator) on the starter world's trigger, to POST /validate at the draft stage. shapes = the lines of the validator's answer that name the type. accepted=false means the answer did not name the type, so the validator does not know it. bare_valid=true means a bare {\"type\": T} was accepted as it is. Nothing was saved.",
+  "conditions": [
+    {
+      "type": "action",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"action\", query: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "action",
+            "query": "The player asks about the festival."
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "action-text",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"action-text\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "action-text",
+            "operator": "contains",
+            "value": "festival"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "arc-status",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "day",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"day\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "day",
+            "operator": "greaterThanOrEqual",
+            "value": 3
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "game-tick",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"game-tick\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "game-tick",
+            "operator": "greaterThan",
+            "value": 10
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "in-combat",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "known-entity",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"known-entity\", entity: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "known-entity",
+            "entity": "loc00001",
+            "operator": "equals",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "location-hidden",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "narrative-event-status",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"narrative-event-status\", eventId: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "narrative-event-status",
+            "eventId": "evnt0001",
+            "operator": "equals",
+            "value": "active"
+          },
+          "valid": true,
+          "notes": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference",
+              "message": "triggerDefinitions.trig0001 references missing narrative-events \"evnt0001\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc-area",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-area\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-area",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": "area0002"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-health",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"npc-health\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-health",
+            "npc": "npc00001",
+            "operator": "lessThan",
+            "value": 20
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-health-percent",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"npc-health-percent\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-health-percent",
+            "npc": "npc00001",
+            "operator": "lessThan",
+            "value": 50
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-in-combat",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-combat\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-in-combat",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-in-party",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-party\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-in-party",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-known",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-location",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-location\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-location",
+            "npc": "npc00001",
+            "operator": "equals",
+            "value": "loc00001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-placement",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-portrait",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "npc-relationship",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"npc-relationship\", npc: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "npc-relationship",
+            "npc": "npc00001",
+            "operator": "greaterThanOrEqual",
+            "value": 50
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "npc-tier",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "objective-status",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "party-area",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-area\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-area",
+            "operator": "equals",
+            "value": "area0002"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-location",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-location\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-location",
+            "operator": "equals",
+            "value": "loc00001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-realm",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-realm\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-realm",
+            "operator": "equals",
+            "value": "realm001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-region",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-region\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "party-region",
+            "operator": "equals",
+            "value": "regn0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "party-size",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-ability",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-attribute",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-experience",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-gender",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-health",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-health-percent",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-item",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"player-item\", item: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-item",
+            "item": "item0001",
+            "operator": "greaterThanOrEqual",
+            "value": 1
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-level",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"player-level\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-level",
+            "operator": "greaterThanOrEqual",
+            "value": 5
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "player-resource",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"player-resource\", resource: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-resource",
+            "resource": "stamina",
+            "operator": "greaterThanOrEqual",
+            "value": 10
+          },
+          "valid": true,
+          "notes": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference",
+              "message": "triggerDefinitions.trig0001 references missing resources \"stamina\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "player-skill",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "player-traits",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"contains\" | \"notContains\"), value: (string | number | boolean) } & { type: \"player-traits\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "player-traits",
+            "operator": "contains",
+            "value": "trat0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quest-status",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"quest-status\", questId: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quest-status",
+            "questId": "ques0001",
+            "operator": "equals",
+            "value": "accepted"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "quests-completed",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"contains\" | \"notContains\"), value: (string | number | boolean) } & { type: \"quests-completed\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "quests-completed",
+            "operator": "contains",
+            "value": "ques0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "random",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "read-array",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"contains\" | \"notContains\"), value: (string | number | boolean) } & { type: \"read-array\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "read-array",
+            "key": "festivalOpened",
+            "operator": "contains",
+            "value": "harbor"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "read-boolean",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"read-boolean\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "read-boolean",
+            "key": "festivalOpened",
+            "operator": "equals",
+            "value": true
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "read-number",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"read-number\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "read-number",
+            "key": "festivalOpened",
+            "operator": "greaterThanOrEqual",
+            "value": 3
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "read-string",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"read-string\", key: string })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "read-string",
+            "key": "festivalOpened",
+            "operator": "equals",
+            "value": "harbor"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "season",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    },
+    {
+      "type": "story",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"story\", query: string }"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "story",
+            "query": "The party reaches the docks."
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "story-start",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"story-start\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "story-start",
+            "operator": "equals",
+            "value": "strt0001"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "story-text",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"story-text\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "story-text",
+            "operator": "contains",
+            "value": "festival"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "time-of-day",
+      "accepted": true,
+      "shapes": [
+        "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"time-of-day\" })"
+      ],
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "time-of-day",
+            "operator": "equals",
+            "value": "evening"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "weather",
+      "accepted": false,
+      "shapes": [],
+      "message": null,
+      "bare_valid": false
+    }
+  ]
+}

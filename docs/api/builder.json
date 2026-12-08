@@ -1,0 +1,6885 @@
+{
+  "branches": {
+    "prod": {
+      "conditions": {
+        "action": [
+          {
+            "fields": [
+              {
+                "name": "query",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "action",
+              "query": "The player asks about the festival."
+            }
+          }
+        ],
+        "action-text": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "action-text",
+              "operator": "contains",
+              "value": "festival"
+            }
+          }
+        ],
+        "day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "day",
+              "operator": "greaterThanOrEqual",
+              "value": 3
+            }
+          }
+        ],
+        "game-tick": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "game-tick",
+              "operator": "greaterThan",
+              "value": 10
+            }
+          }
+        ],
+        "known-entity": [
+          {
+            "fields": [
+              {
+                "name": "entity",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "known-entity",
+              "entity": "loc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "narrative-event-status": [
+          {
+            "fields": [
+              {
+                "name": "eventId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "narrative-event-status",
+              "eventId": "evnt0001",
+              "operator": "equals",
+              "value": "active"
+            }
+          }
+        ],
+        "npc-area": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-area",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "area0002"
+            }
+          }
+        ],
+        "npc-health": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health",
+              "npc": "npc00001",
+              "operator": "lessThan",
+              "value": 20
+            }
+          }
+        ],
+        "npc-health-percent": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health-percent",
+              "npc": "npc00001",
+              "operator": "lessThan",
+              "value": 50
+            }
+          }
+        ],
+        "npc-in-combat": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-combat",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "npc-in-party": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-party",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "npc-location": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-location",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "npc-relationship": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship",
+              "npc": "npc00001",
+              "operator": "greaterThanOrEqual",
+              "value": 50
+            }
+          }
+        ],
+        "party-area": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-area",
+              "operator": "equals",
+              "value": "area0002"
+            }
+          }
+        ],
+        "party-location": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-location",
+              "operator": "equals",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "party-realm": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-realm",
+              "operator": "equals",
+              "value": "realm001"
+            }
+          }
+        ],
+        "party-region": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-region",
+              "operator": "equals",
+              "value": "regn0001"
+            }
+          }
+        ],
+        "player-item": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-item",
+              "item": "item0001",
+              "operator": "greaterThanOrEqual",
+              "value": 1
+            }
+          }
+        ],
+        "player-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-level",
+              "operator": "greaterThanOrEqual",
+              "value": 5
+            }
+          }
+        ],
+        "player-resource": [
+          {
+            "fields": [
+              {
+                "name": "resource",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-resource",
+              "resource": "stamina",
+              "operator": "greaterThanOrEqual",
+              "value": 10
+            }
+          }
+        ],
+        "player-traits": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-traits",
+              "operator": "contains",
+              "value": "trat0001"
+            }
+          }
+        ],
+        "quest-status": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-status",
+              "questId": "ques0001",
+              "operator": "equals",
+              "value": "accepted"
+            }
+          }
+        ],
+        "quests-completed": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quests-completed",
+              "operator": "contains",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "read-array": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-array",
+              "key": "festivalOpened",
+              "operator": "contains",
+              "value": "harbor"
+            }
+          }
+        ],
+        "read-boolean": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-boolean",
+              "key": "festivalOpened",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "read-number": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-number",
+              "key": "festivalOpened",
+              "operator": "greaterThanOrEqual",
+              "value": 3
+            }
+          }
+        ],
+        "read-string": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-string",
+              "key": "festivalOpened",
+              "operator": "equals",
+              "value": "harbor"
+            }
+          }
+        ],
+        "story": [
+          {
+            "fields": [
+              {
+                "name": "query",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story",
+              "query": "The party reaches the docks."
+            }
+          }
+        ],
+        "story-start": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story-start",
+              "operator": "equals",
+              "value": "strt0001"
+            }
+          }
+        ],
+        "story-text": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story-text",
+              "operator": "contains",
+              "value": "festival"
+            }
+          }
+        ],
+        "time-of-day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "time-of-day",
+              "operator": "equals",
+              "value": "evening"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "day",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "end-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "end-game"
+            }
+          }
+        ],
+        "item-add": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              },
+              {
+                "name": "quantity",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "item-add",
+              "item": "item0001",
+              "quantity": 1
+            }
+          }
+        ],
+        "item-remove": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              },
+              {
+                "name": "quantity",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "item-remove",
+              "item": "item0001"
+            }
+          }
+        ],
+        "known-entity": [
+          {
+            "fields": [
+              {
+                "name": "entity",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "known-entity",
+              "entity": "loc00001",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "location-hidden": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-hidden",
+              "location": "loc00001",
+              "operator": "set",
+              "value": false
+            }
+          }
+        ],
+        "location-image": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "area",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-image",
+              "location": "loc00001",
+              "operator": "set",
+              "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "lose-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "lose-game"
+            }
+          }
+        ],
+        "music-track-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "music-track-clear"
+            }
+          }
+        ],
+        "music-track-set": [
+          {
+            "fields": [
+              {
+                "name": "trackId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "music-track-set",
+              "trackId": "trck0001"
+            }
+          }
+        ],
+        "narrative-event-start": [
+          {
+            "fields": [
+              {
+                "name": "eventId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "narrative-event-start",
+              "eventId": "evnt0001"
+            }
+          }
+        ],
+        "npc-health": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health",
+              "npc": "npc00001",
+              "operator": "subtract",
+              "value": 10
+            }
+          }
+        ],
+        "npc-in-party": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "npc-in-party",
+              "npc": "npc00001",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "npc-placement": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operation",
+                "kind": "enum",
+                "options": [
+                  "moveHere",
+                  "moveAway"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-placement",
+              "npc": "npc00001",
+              "operation": "moveHere"
+            }
+          },
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operation",
+                "kind": "enum",
+                "options": [
+                  "moveTo"
+                ],
+                "optional": false
+              },
+              {
+                "name": "area",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-placement",
+              "npc": "npc00001",
+              "location": "loc00001",
+              "operation": "moveTo",
+              "area": "area0002"
+            }
+          }
+        ],
+        "npc-portrait": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-portrait",
+              "npc": "npc00001",
+              "operator": "set",
+              "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "npc-relationship": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship",
+              "npc": "npc00001",
+              "operator": "add",
+              "value": 5
+            }
+          }
+        ],
+        "party-area": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-area",
+              "operator": "set",
+              "value": "area0002"
+            }
+          }
+        ],
+        "party-location": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-location",
+              "operator": "set",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "party-next-step-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "party-next-step-clear"
+            }
+          }
+        ],
+        "party-next-step-set": [
+          {
+            "fields": [
+              {
+                "name": "text",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "source",
+                "kind": "enum",
+                "options": [
+                  "objective",
+                  "narrative-event"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-next-step-set",
+              "text": "Find the harbor master.",
+              "source": "objective"
+            }
+          }
+        ],
+        "party-realm": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-realm",
+              "operator": "set",
+              "value": "realm001"
+            }
+          }
+        ],
+        "party-region": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-region",
+              "operator": "set",
+              "value": "regn0001"
+            }
+          }
+        ],
+        "player-abilities": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-abilities",
+              "operator": "add",
+              "value": "abil0001"
+            }
+          }
+        ],
+        "player-attribute": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "attribute",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-attribute",
+              "operator": "add",
+              "value": 1,
+              "attribute": "strength"
+            }
+          }
+        ],
+        "player-experience": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-experience",
+              "operator": "add",
+              "value": 100
+            }
+          }
+        ],
+        "player-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-level",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "player-resource": [
+          {
+            "fields": [
+              {
+                "name": "resource",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-resource",
+              "resource": "stamina",
+              "operator": "add",
+              "value": 5
+            }
+          }
+        ],
+        "player-skill": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "skill",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-skill",
+              "operator": "add",
+              "value": 1,
+              "skill": "athletics"
+            }
+          }
+        ],
+        "player-traits": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-traits",
+              "operator": "add",
+              "value": "trat0001"
+            }
+          }
+        ],
+        "quest-accept": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-accept",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-complete": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-complete",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "quest-init": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-init",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-next-step-clear": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-next-step-clear",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "quest-next-step-set": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "text",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "source",
+                "kind": "enum",
+                "options": [
+                  "objective",
+                  "narrative-event"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-next-step-set",
+              "questId": "ques0001",
+              "text": "Find the harbor master.",
+              "source": "objective"
+            }
+          }
+        ],
+        "quest-objective-complete": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "objectiveId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-objective-complete",
+              "questId": "ques0001",
+              "objectiveId": "obj1"
+            }
+          }
+        ],
+        "quest-objective-reveal": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "objectiveId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-objective-reveal",
+              "questId": "ques0001",
+              "objectiveId": "obj1"
+            }
+          }
+        ],
+        "quest-plan": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-plan",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-progress": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-progress",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "story": [
+          {
+            "fields": [
+              {
+                "name": "instruction",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story",
+              "instruction": "Bells ring across the harbor as the festival opens."
+            }
+          }
+        ],
+        "time-of-day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "enum",
+                "options": [
+                  "dawn",
+                  "morning",
+                  "noon",
+                  "afternoon",
+                  "evening",
+                  "night",
+                  "midnight"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "time-of-day",
+              "operator": "set",
+              "value": "evening"
+            }
+          }
+        ],
+        "win-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "win-game"
+            }
+          }
+        ],
+        "write-array": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-array",
+              "key": "festivalOpened",
+              "operator": "add",
+              "value": "harbor"
+            }
+          }
+        ],
+        "write-boolean": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "write-boolean",
+              "key": "festivalOpened",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "write-number": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-number",
+              "key": "festivalOpened",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "write-string": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-string",
+              "key": "festivalOpened",
+              "operator": "set",
+              "value": "harbor"
+            }
+          }
+        ]
+      }
+    },
+    "beta": {
+      "conditions": {
+        "action": [
+          {
+            "fields": [
+              {
+                "name": "query",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "action",
+              "query": "The player asks about the festival."
+            }
+          }
+        ],
+        "action-text": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "action-text",
+              "operator": "contains",
+              "value": "festival"
+            }
+          }
+        ],
+        "day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "day",
+              "operator": "greaterThanOrEqual",
+              "value": 3
+            }
+          }
+        ],
+        "game-tick": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "game-tick",
+              "operator": "greaterThan",
+              "value": 10
+            }
+          }
+        ],
+        "known-entity": [
+          {
+            "fields": [
+              {
+                "name": "entity",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "known-entity",
+              "entity": "loc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "narrative-event-status": [
+          {
+            "fields": [
+              {
+                "name": "eventId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "narrative-event-status",
+              "eventId": "evnt0001",
+              "operator": "equals",
+              "value": "active"
+            }
+          }
+        ],
+        "npc-area": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-area",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "area0002"
+            }
+          }
+        ],
+        "npc-health": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health",
+              "npc": "npc00001",
+              "operator": "lessThan",
+              "value": 20
+            }
+          }
+        ],
+        "npc-health-percent": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health-percent",
+              "npc": "npc00001",
+              "operator": "lessThan",
+              "value": 50
+            }
+          }
+        ],
+        "npc-in-combat": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-combat",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "npc-in-party": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-party",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "npc-location": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-location",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "npc-relationship": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship",
+              "npc": "npc00001",
+              "operator": "greaterThanOrEqual",
+              "value": 50
+            }
+          }
+        ],
+        "party-area": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-area",
+              "operator": "equals",
+              "value": "area0002"
+            }
+          }
+        ],
+        "party-location": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-location",
+              "operator": "equals",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "party-realm": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-realm",
+              "operator": "equals",
+              "value": "realm001"
+            }
+          }
+        ],
+        "party-region": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-region",
+              "operator": "equals",
+              "value": "regn0001"
+            }
+          }
+        ],
+        "player-item": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-item",
+              "item": "item0001",
+              "operator": "greaterThanOrEqual",
+              "value": 1
+            }
+          }
+        ],
+        "player-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-level",
+              "operator": "greaterThanOrEqual",
+              "value": 5
+            }
+          }
+        ],
+        "player-resource": [
+          {
+            "fields": [
+              {
+                "name": "resource",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-resource",
+              "resource": "stamina",
+              "operator": "greaterThanOrEqual",
+              "value": 10
+            }
+          }
+        ],
+        "player-traits": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-traits",
+              "operator": "contains",
+              "value": "trat0001"
+            }
+          }
+        ],
+        "quest-status": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-status",
+              "questId": "ques0001",
+              "operator": "equals",
+              "value": "accepted"
+            }
+          }
+        ],
+        "quests-completed": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quests-completed",
+              "operator": "contains",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "read-array": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-array",
+              "key": "festivalOpened",
+              "operator": "contains",
+              "value": "harbor"
+            }
+          }
+        ],
+        "read-boolean": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-boolean",
+              "key": "festivalOpened",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "read-number": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-number",
+              "key": "festivalOpened",
+              "operator": "greaterThanOrEqual",
+              "value": 3
+            }
+          }
+        ],
+        "read-string": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-string",
+              "key": "festivalOpened",
+              "operator": "equals",
+              "value": "harbor"
+            }
+          }
+        ],
+        "story": [
+          {
+            "fields": [
+              {
+                "name": "query",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story",
+              "query": "The party reaches the docks."
+            }
+          }
+        ],
+        "story-start": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story-start",
+              "operator": "equals",
+              "value": "strt0001"
+            }
+          }
+        ],
+        "story-text": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story-text",
+              "operator": "contains",
+              "value": "festival"
+            }
+          }
+        ],
+        "time-of-day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "time-of-day",
+              "operator": "equals",
+              "value": "evening"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "day",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "end-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "end-game"
+            }
+          }
+        ],
+        "item-add": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              },
+              {
+                "name": "quantity",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "item-add",
+              "item": "item0001",
+              "quantity": 1
+            }
+          }
+        ],
+        "item-remove": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              },
+              {
+                "name": "quantity",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "item-remove",
+              "item": "item0001"
+            }
+          }
+        ],
+        "known-entity": [
+          {
+            "fields": [
+              {
+                "name": "entity",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "known-entity",
+              "entity": "loc00001",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "location-hidden": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-hidden",
+              "location": "loc00001",
+              "operator": "set",
+              "value": false
+            }
+          }
+        ],
+        "location-image": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "area",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-image",
+              "location": "loc00001",
+              "operator": "set",
+              "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "lose-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "lose-game"
+            }
+          }
+        ],
+        "music-track-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "music-track-clear"
+            }
+          }
+        ],
+        "music-track-set": [
+          {
+            "fields": [
+              {
+                "name": "trackId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "music-track-set",
+              "trackId": "trck0001"
+            }
+          }
+        ],
+        "narrative-event-start": [
+          {
+            "fields": [
+              {
+                "name": "eventId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "narrative-event-start",
+              "eventId": "evnt0001"
+            }
+          }
+        ],
+        "npc-health": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health",
+              "npc": "npc00001",
+              "operator": "subtract",
+              "value": 10
+            }
+          }
+        ],
+        "npc-in-party": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "npc-in-party",
+              "npc": "npc00001",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "npc-placement": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operation",
+                "kind": "enum",
+                "options": [
+                  "moveHere",
+                  "moveAway"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-placement",
+              "npc": "npc00001",
+              "operation": "moveHere"
+            }
+          },
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operation",
+                "kind": "enum",
+                "options": [
+                  "moveTo"
+                ],
+                "optional": false
+              },
+              {
+                "name": "area",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-placement",
+              "npc": "npc00001",
+              "location": "loc00001",
+              "operation": "moveTo",
+              "area": "area0002"
+            }
+          }
+        ],
+        "npc-portrait": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-portrait",
+              "npc": "npc00001",
+              "operator": "set",
+              "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "npc-relationship": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship",
+              "npc": "npc00001",
+              "operator": "add",
+              "value": 5
+            }
+          }
+        ],
+        "party-area": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-area",
+              "operator": "set",
+              "value": "area0002"
+            }
+          }
+        ],
+        "party-location": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-location",
+              "operator": "set",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "party-next-step-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "party-next-step-clear"
+            }
+          }
+        ],
+        "party-next-step-set": [
+          {
+            "fields": [
+              {
+                "name": "text",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "source",
+                "kind": "enum",
+                "options": [
+                  "objective",
+                  "narrative-event"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-next-step-set",
+              "text": "Find the harbor master.",
+              "source": "objective"
+            }
+          }
+        ],
+        "party-realm": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-realm",
+              "operator": "set",
+              "value": "realm001"
+            }
+          }
+        ],
+        "party-region": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-region",
+              "operator": "set",
+              "value": "regn0001"
+            }
+          }
+        ],
+        "player-abilities": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-abilities",
+              "operator": "add",
+              "value": "abil0001"
+            }
+          }
+        ],
+        "player-attribute": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "attribute",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-attribute",
+              "operator": "add",
+              "value": 1,
+              "attribute": "strength"
+            }
+          }
+        ],
+        "player-experience": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-experience",
+              "operator": "add",
+              "value": 100
+            }
+          }
+        ],
+        "player-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-level",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "player-resource": [
+          {
+            "fields": [
+              {
+                "name": "resource",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-resource",
+              "resource": "stamina",
+              "operator": "add",
+              "value": 5
+            }
+          }
+        ],
+        "player-skill": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "skill",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-skill",
+              "operator": "add",
+              "value": 1,
+              "skill": "athletics"
+            }
+          }
+        ],
+        "player-traits": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-traits",
+              "operator": "add",
+              "value": "trat0001"
+            }
+          }
+        ],
+        "quest-accept": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-accept",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-complete": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-complete",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "quest-init": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-init",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-next-step-clear": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-next-step-clear",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "quest-next-step-set": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "text",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "source",
+                "kind": "enum",
+                "options": [
+                  "objective",
+                  "narrative-event"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-next-step-set",
+              "questId": "ques0001",
+              "text": "Find the harbor master.",
+              "source": "objective"
+            }
+          }
+        ],
+        "quest-objective-complete": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "objectiveId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-objective-complete",
+              "questId": "ques0001",
+              "objectiveId": "obj1"
+            }
+          }
+        ],
+        "quest-objective-reveal": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "objectiveId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-objective-reveal",
+              "questId": "ques0001",
+              "objectiveId": "obj1"
+            }
+          }
+        ],
+        "quest-plan": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-plan",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-progress": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-progress",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "story": [
+          {
+            "fields": [
+              {
+                "name": "instruction",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story",
+              "instruction": "Bells ring across the harbor as the festival opens."
+            }
+          }
+        ],
+        "time-of-day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "enum",
+                "options": [
+                  "dawn",
+                  "morning",
+                  "noon",
+                  "afternoon",
+                  "evening",
+                  "night",
+                  "midnight"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "time-of-day",
+              "operator": "set",
+              "value": "evening"
+            }
+          }
+        ],
+        "win-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "win-game"
+            }
+          }
+        ],
+        "write-array": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-array",
+              "key": "festivalOpened",
+              "operator": "add",
+              "value": "harbor"
+            }
+          }
+        ],
+        "write-boolean": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "write-boolean",
+              "key": "festivalOpened",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "write-number": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-number",
+              "key": "festivalOpened",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "write-string": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-string",
+              "key": "festivalOpened",
+              "operator": "set",
+              "value": "harbor"
+            }
+          }
+        ]
+      }
+    },
+    "alpha": {
+      "conditions": {
+        "action": [
+          {
+            "fields": [
+              {
+                "name": "query",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "action",
+              "query": "The player asks about the festival."
+            }
+          }
+        ],
+        "action-text": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "action-text",
+              "operator": "contains",
+              "value": "festival"
+            }
+          }
+        ],
+        "day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "day",
+              "operator": "greaterThanOrEqual",
+              "value": 3
+            }
+          }
+        ],
+        "game-tick": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "game-tick",
+              "operator": "greaterThan",
+              "value": 10
+            }
+          }
+        ],
+        "known-entity": [
+          {
+            "fields": [
+              {
+                "name": "entity",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "known-entity",
+              "entity": "loc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "narrative-event-status": [
+          {
+            "fields": [
+              {
+                "name": "eventId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "narrative-event-status",
+              "eventId": "evnt0001",
+              "operator": "equals",
+              "value": "active"
+            }
+          }
+        ],
+        "npc-area": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-area",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "area0002"
+            }
+          }
+        ],
+        "npc-health": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health",
+              "npc": "npc00001",
+              "operator": "lessThan",
+              "value": 20
+            }
+          }
+        ],
+        "npc-health-percent": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health-percent",
+              "npc": "npc00001",
+              "operator": "lessThan",
+              "value": 50
+            }
+          }
+        ],
+        "npc-in-combat": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-combat",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "npc-in-party": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-in-party",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "npc-location": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-location",
+              "npc": "npc00001",
+              "operator": "equals",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "npc-relationship": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship",
+              "npc": "npc00001",
+              "operator": "greaterThanOrEqual",
+              "value": 50
+            }
+          }
+        ],
+        "party-area": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-area",
+              "operator": "equals",
+              "value": "area0002"
+            }
+          }
+        ],
+        "party-location": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-location",
+              "operator": "equals",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "party-realm": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-realm",
+              "operator": "equals",
+              "value": "realm001"
+            }
+          }
+        ],
+        "party-region": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-region",
+              "operator": "equals",
+              "value": "regn0001"
+            }
+          }
+        ],
+        "player-item": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-item",
+              "item": "item0001",
+              "operator": "greaterThanOrEqual",
+              "value": 1
+            }
+          }
+        ],
+        "player-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-level",
+              "operator": "greaterThanOrEqual",
+              "value": 5
+            }
+          }
+        ],
+        "player-resource": [
+          {
+            "fields": [
+              {
+                "name": "resource",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-resource",
+              "resource": "stamina",
+              "operator": "greaterThanOrEqual",
+              "value": 10
+            }
+          }
+        ],
+        "player-traits": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "player-traits",
+              "operator": "contains",
+              "value": "trat0001"
+            }
+          }
+        ],
+        "quest-status": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-status",
+              "questId": "ques0001",
+              "operator": "equals",
+              "value": "accepted"
+            }
+          }
+        ],
+        "quests-completed": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quests-completed",
+              "operator": "contains",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "read-array": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "contains",
+                  "notContains"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-array",
+              "key": "festivalOpened",
+              "operator": "contains",
+              "value": "harbor"
+            }
+          }
+        ],
+        "read-boolean": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-boolean",
+              "key": "festivalOpened",
+              "operator": "equals",
+              "value": true
+            }
+          }
+        ],
+        "read-number": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-number",
+              "key": "festivalOpened",
+              "operator": "greaterThanOrEqual",
+              "value": 3
+            }
+          }
+        ],
+        "read-string": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "read-string",
+              "key": "festivalOpened",
+              "operator": "equals",
+              "value": "harbor"
+            }
+          }
+        ],
+        "story": [
+          {
+            "fields": [
+              {
+                "name": "query",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story",
+              "query": "The party reaches the docks."
+            }
+          }
+        ],
+        "story-start": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story-start",
+              "operator": "equals",
+              "value": "strt0001"
+            }
+          }
+        ],
+        "story-text": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story-text",
+              "operator": "contains",
+              "value": "festival"
+            }
+          }
+        ],
+        "time-of-day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "contains",
+                  "notContains",
+                  "regex"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "time-of-day",
+              "operator": "equals",
+              "value": "evening"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "day",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "end-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "end-game"
+            }
+          }
+        ],
+        "item-add": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              },
+              {
+                "name": "quantity",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "item-add",
+              "item": "item0001",
+              "quantity": 1
+            }
+          }
+        ],
+        "item-remove": [
+          {
+            "fields": [
+              {
+                "name": "item",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              },
+              {
+                "name": "quantity",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "item-remove",
+              "item": "item0001"
+            }
+          }
+        ],
+        "known-entity": [
+          {
+            "fields": [
+              {
+                "name": "entity",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "known-entity",
+              "entity": "loc00001",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "location-hidden": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-hidden",
+              "location": "loc00001",
+              "operator": "set",
+              "value": false
+            }
+          }
+        ],
+        "location-image": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "area",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-image",
+              "location": "loc00001",
+              "operator": "set",
+              "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "lose-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "lose-game"
+            }
+          }
+        ],
+        "music-track-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "music-track-clear"
+            }
+          }
+        ],
+        "music-track-set": [
+          {
+            "fields": [
+              {
+                "name": "trackId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "music-track-set",
+              "trackId": "trck0001"
+            }
+          }
+        ],
+        "narrative-event-start": [
+          {
+            "fields": [
+              {
+                "name": "eventId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "narrative-event-start",
+              "eventId": "evnt0001"
+            }
+          }
+        ],
+        "npc-health": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-health",
+              "npc": "npc00001",
+              "operator": "subtract",
+              "value": 10
+            }
+          }
+        ],
+        "npc-in-party": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "npc-in-party",
+              "npc": "npc00001",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "npc-placement": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operation",
+                "kind": "enum",
+                "options": [
+                  "moveHere",
+                  "moveAway"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-placement",
+              "npc": "npc00001",
+              "operation": "moveHere"
+            }
+          },
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operation",
+                "kind": "enum",
+                "options": [
+                  "moveTo"
+                ],
+                "optional": false
+              },
+              {
+                "name": "area",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-placement",
+              "npc": "npc00001",
+              "location": "loc00001",
+              "operation": "moveTo",
+              "area": "area0002"
+            }
+          }
+        ],
+        "npc-portrait": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-portrait",
+              "npc": "npc00001",
+              "operator": "set",
+              "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "npc-relationship": [
+          {
+            "fields": [
+              {
+                "name": "npc",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "npc-relationship",
+              "npc": "npc00001",
+              "operator": "add",
+              "value": 5
+            }
+          }
+        ],
+        "party-area": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-area",
+              "operator": "set",
+              "value": "area0002"
+            }
+          }
+        ],
+        "party-location": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-location",
+              "operator": "set",
+              "value": "loc00001"
+            }
+          }
+        ],
+        "party-next-step-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "party-next-step-clear"
+            }
+          }
+        ],
+        "party-next-step-set": [
+          {
+            "fields": [
+              {
+                "name": "text",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "source",
+                "kind": "enum",
+                "options": [
+                  "objective",
+                  "narrative-event"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-next-step-set",
+              "text": "Find the harbor master.",
+              "source": "objective"
+            }
+          }
+        ],
+        "party-realm": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-realm",
+              "operator": "set",
+              "value": "realm001"
+            }
+          }
+        ],
+        "party-region": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "party-region",
+              "operator": "set",
+              "value": "regn0001"
+            }
+          }
+        ],
+        "player-abilities": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-abilities",
+              "operator": "add",
+              "value": "abil0001"
+            }
+          }
+        ],
+        "player-attribute": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "attribute",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-attribute",
+              "operator": "add",
+              "value": 1,
+              "attribute": "strength"
+            }
+          }
+        ],
+        "player-experience": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-experience",
+              "operator": "add",
+              "value": 100
+            }
+          }
+        ],
+        "player-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-level",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "player-resource": [
+          {
+            "fields": [
+              {
+                "name": "resource",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-resource",
+              "resource": "stamina",
+              "operator": "add",
+              "value": 5
+            }
+          }
+        ],
+        "player-skill": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "skill",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-skill",
+              "operator": "add",
+              "value": 1,
+              "skill": "athletics"
+            }
+          }
+        ],
+        "player-traits": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "target",
+                "kind": "enum",
+                "options": [
+                  "allPlayers",
+                  "satisfyingPlayers"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "player-traits",
+              "operator": "add",
+              "value": "trat0001"
+            }
+          }
+        ],
+        "quest-accept": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-accept",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-complete": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-complete",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "quest-init": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-init",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-next-step-clear": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-next-step-clear",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "quest-next-step-set": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "text",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "source",
+                "kind": "enum",
+                "options": [
+                  "objective",
+                  "narrative-event"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-next-step-set",
+              "questId": "ques0001",
+              "text": "Find the harbor master.",
+              "source": "objective"
+            }
+          }
+        ],
+        "quest-objective-complete": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "objectiveId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-objective-complete",
+              "questId": "ques0001",
+              "objectiveId": "obj1"
+            }
+          }
+        ],
+        "quest-objective-reveal": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "objectiveId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-objective-reveal",
+              "questId": "ques0001",
+              "objectiveId": "obj1"
+            }
+          }
+        ],
+        "quest-plan": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-plan",
+              "operator": "set",
+              "value": "ques0001"
+            }
+          }
+        ],
+        "quest-progress": [
+          {
+            "fields": [
+              {
+                "name": "questId",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "quest-progress",
+              "questId": "ques0001"
+            }
+          }
+        ],
+        "story": [
+          {
+            "fields": [
+              {
+                "name": "instruction",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "story",
+              "instruction": "Bells ring across the harbor as the festival opens."
+            }
+          }
+        ],
+        "time-of-day": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "enum",
+                "options": [
+                  "dawn",
+                  "morning",
+                  "noon",
+                  "afternoon",
+                  "evening",
+                  "night",
+                  "midnight"
+                ],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "time-of-day",
+              "operator": "set",
+              "value": "evening"
+            }
+          }
+        ],
+        "win-game": [
+          {
+            "fields": [
+              {
+                "name": "endScope",
+                "kind": "enum",
+                "options": [
+                  "game",
+                  "players"
+                ],
+                "optional": true
+              },
+              {
+                "name": "othersOutcome",
+                "kind": "enum",
+                "options": [
+                  "won",
+                  "lost",
+                  "ended"
+                ],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "win-game"
+            }
+          }
+        ],
+        "write-array": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add",
+                  "remove"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "any",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-array",
+              "key": "festivalOpened",
+              "operator": "add",
+              "value": "harbor"
+            }
+          }
+        ],
+        "write-boolean": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "toggle"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "boolean",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "write-boolean",
+              "key": "festivalOpened",
+              "operator": "set",
+              "value": true
+            }
+          }
+        ],
+        "write-number": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "add",
+                  "subtract",
+                  "multiply",
+                  "divide",
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "number",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-number",
+              "key": "festivalOpened",
+              "operator": "add",
+              "value": 1
+            }
+          }
+        ],
+        "write-string": [
+          {
+            "fields": [
+              {
+                "name": "key",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "write-string",
+              "key": "festivalOpened",
+              "operator": "set",
+              "value": "harbor"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "wrap": "articles/trigger-recipes.html#1-wrap-every-script-in-a-function",
+    "push": "articles/trigger-recipes.html#2-let-the-script-decide-and-push-the-effects",
+    "cap": "articles/trigger-recipes.html#3-stay-under-10-effects-per-trigger",
+    "oneshot": "articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done",
+    "ids": "articles/trigger-recipes.html#10-add-new-v38-records-through-typed-triggers",
+    "phases": "articles/trigger-phases.html"
+  }
+}

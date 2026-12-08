@@ -29,6 +29,7 @@ step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
   step tools/probe_components.py
   step tools/build_examples.py
   step tools/build_feature_examples.py
+  step tools/probe_triggers.py
   if [ -f "$PRIVATE_DIR/survey_worlds.json" ]; then step tools/survey_worlds.py; fi
   step tools/diff_branches.py
   step tools/schema_history.py

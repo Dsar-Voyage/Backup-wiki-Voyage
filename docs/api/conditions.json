@@ -1,0 +1,1228 @@
+{
+  "note": "Trigger condition types the validator accepts (prod), with fields, operators and an example that was validated on its own. Probed by tools/probe_triggers.py.",
+  "conditions": [
+    {
+      "type": "story",
+      "group": "Story and actions",
+      "fields": [
+        {
+          "name": "query",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "story",
+        "query": "The party reaches the docks."
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "action",
+      "group": "Story and actions",
+      "fields": [
+        {
+          "name": "query",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "action",
+        "query": "The player asks about the festival."
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "story-text",
+      "group": "Story and actions",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "story-text",
+        "operator": "contains",
+        "value": "festival"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "action-text",
+      "group": "Story and actions",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "action-text",
+        "operator": "contains",
+        "value": "festival"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "story-start",
+      "group": "Story and actions",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "story-start",
+        "operator": "equals",
+        "value": "strt0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "read-boolean",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "read-boolean",
+        "key": "festivalOpened",
+        "operator": "equals",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "read-number",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "read-number",
+        "key": "festivalOpened",
+        "operator": "greaterThanOrEqual",
+        "value": 3
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "read-string",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "read-string",
+        "key": "festivalOpened",
+        "operator": "equals",
+        "value": "harbor"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "read-array",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "contains",
+            "notContains"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "any",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "read-array",
+        "key": "festivalOpened",
+        "operator": "contains",
+        "value": "harbor"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "day",
+      "group": "Time",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "day",
+        "operator": "greaterThanOrEqual",
+        "value": 3
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "time-of-day",
+      "group": "Time",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "time-of-day",
+        "operator": "equals",
+        "value": "evening"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "game-tick",
+      "group": "Time",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "game-tick",
+        "operator": "greaterThan",
+        "value": 10
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-location",
+      "group": "Where the party is",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-location",
+        "operator": "equals",
+        "value": "loc00001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-area",
+      "group": "Where the party is",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-area",
+        "operator": "equals",
+        "value": "area0002"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-region",
+      "group": "Where the party is",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-region",
+        "operator": "equals",
+        "value": "regn0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-realm",
+      "group": "Where the party is",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-realm",
+        "operator": "equals",
+        "value": "realm001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-location",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-location",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "loc00001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-area",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-area",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "area0002"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-in-party",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-in-party",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-in-combat",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-in-combat",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-health",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-health",
+        "npc": "npc00001",
+        "operator": "lessThan",
+        "value": 20
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-health-percent",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-health-percent",
+        "npc": "npc00001",
+        "operator": "lessThan",
+        "value": 50
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-relationship",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-relationship",
+        "npc": "npc00001",
+        "operator": "greaterThanOrEqual",
+        "value": 50
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-level",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "player-level",
+        "operator": "greaterThanOrEqual",
+        "value": 5
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-item",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "item",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "player-item",
+        "item": "item0001",
+        "operator": "greaterThanOrEqual",
+        "value": 1
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-resource",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "resource",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "player-resource",
+        "resource": "stamina",
+        "operator": "greaterThanOrEqual",
+        "value": 10
+      },
+      "example_valid": true,
+      "example_notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing resources \"stamina\"."
+        }
+      ],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-traits",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "contains",
+            "notContains"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "any",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "player-traits",
+        "operator": "contains",
+        "value": "trat0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-status",
+      "group": "Quests and events",
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-status",
+        "questId": "ques0001",
+        "operator": "equals",
+        "value": "accepted"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quests-completed",
+      "group": "Quests and events",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "contains",
+            "notContains"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "any",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quests-completed",
+        "operator": "contains",
+        "value": "ques0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "narrative-event-status",
+      "group": "Quests and events",
+      "fields": [
+        {
+          "name": "eventId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "narrative-event-status",
+        "eventId": "evnt0001",
+        "operator": "equals",
+        "value": "active"
+      },
+      "example_valid": true,
+      "example_notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing narrative-events \"evnt0001\"."
+        }
+      ],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "known-entity",
+      "group": "Knowledge",
+      "fields": [
+        {
+          "name": "entity",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "known-entity",
+        "entity": "loc00001",
+        "operator": "equals",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    }
+  ],
+  "not_condition_types": [
+    "arc-status",
+    "in-combat",
+    "location-hidden",
+    "npc-known",
+    "npc-placement",
+    "npc-portrait",
+    "npc-tier",
+    "objective-status",
+    "party-size",
+    "player-ability",
+    "player-attribute",
+    "player-experience",
+    "player-gender",
+    "player-health",
+    "player-health-percent",
+    "player-skill",
+    "random",
+    "season",
+    "weather"
+  ]
+}

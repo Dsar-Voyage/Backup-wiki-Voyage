@@ -117,6 +117,7 @@
     "save-a-world": "articles/save-a-world.md",
     "troubleshooting": "articles/troubleshooting.md",
     "glossary": "articles/glossary.md",
+    "limits": "articles/limits.md",
     "scene-objects": "articles/scene-objects.md",
     "voices": "articles/voices.md"
   },

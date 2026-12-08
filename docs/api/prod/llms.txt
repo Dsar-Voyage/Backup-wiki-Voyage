@@ -41,6 +41,7 @@ Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Document v
 - Working with the v38 entity format: articles/v38-entities.md
 - Glossary of Voyage terms: articles/glossary.md
 - Item tiers are required: articles/item-tiers.md
+- Limits: articles/limits.md
 - Voices and voice tags: articles/voices.md
 
 ## Rules for agents

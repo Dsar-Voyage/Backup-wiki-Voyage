@@ -33,6 +33,7 @@ Community-run, not affiliated with Latitude. A reference for building Voyage wor
 - Working with the v38 entity format [prod, beta]: api/articles/v38-entities.md
 - Glossary of Voyage terms [prod, beta, alpha]: api/articles/glossary.md
 - Item tiers are required [prod, beta]: api/articles/item-tiers.md
+- Limits [prod, beta, alpha]: api/articles/limits.md
 - Scene objects and the story header [alpha]: api/articles/scene-objects.md
 - Voices and voice tags [prod, beta, alpha]: api/articles/voices.md
 

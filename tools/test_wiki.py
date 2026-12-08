@@ -197,7 +197,7 @@ class OutputTests(unittest.TestCase):
         self.assertTrue(probe_messages <= listed)
         site.checker_page()
         html_page = outputs['checker.html']
-        self.assertEqual(html_page.count('</script>'), 3)  # site.js, the data block and checker.js: nothing breaks out
+        self.assertEqual(html_page.count('</script>'), 4)  # site.js, the data block, scriptlint.js and checker.js: nothing breaks out
         data = outputs['api/checker.json']
         self.assertEqual(set(data['branches']), {'prod', 'beta', 'alpha'})
         self.assertTrue(any(l['severity'] == 'error' for l in data['branches']['prod']['links']))
@@ -226,6 +226,39 @@ class OutputTests(unittest.TestCase):
                 world = outputs[v['document']]['initialGameState']
                 self.assertTrue(set(ex['records']) <= set(world['entities']))
         self.assertIn('download', outputs['examples.html'])
+
+    def test_trigger_reference_tools_and_shapes(self):
+        from shapes import parse_shape, example_entry
+        shape = parse_shape('(({ operator: ("set" | "toggle") } & Partial<{ value: boolean }>) & { type: "write-boolean", key: string })')
+        self.assertEqual(shape['type'], 'write-boolean')
+        self.assertEqual([(f['name'], f['kind'], f['optional']) for f in shape['fields']],
+                         [('key', 'string', False), ('operator', 'enum', False), ('value', 'boolean', True)])
+        self.assertIsNone(parse_shape('({ operator: "set" } & { type: "pla...'))  # cut short: never guessed
+        self.assertEqual(example_entry('effects', 'write-boolean', shape), {'type': 'write-boolean', 'key': 'festivalOpened', 'operator': 'set', 'value': True})
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        site.conditions_page()
+        conds = outputs['api/conditions.json']
+        types = {c['type'] for c in conds['conditions']}
+        self.assertTrue({'story', 'party-location', 'read-boolean', 'quest-status', 'npc-health'} <= types)
+        self.assertTrue(set(conds['not_condition_types']).isdisjoint(types))
+        self.assertTrue(all(c['example_valid'] for c in conds['conditions']))  # every example passed the validator
+        self.assertIn('Quest statuses', outputs['conditions.html'])
+        site.images_page()
+        self.assertEqual(outputs['api/images.json']['branches']['prod']['maxFileSizeBytes'], 5242880)
+        self.assertIn('NPC_PORTRAIT', outputs['images.html'])
+        site.builder_page()
+        builder_html = outputs['builder.html']
+        self.assertEqual(builder_html.count('</script>'), 5)  # site.js, data block, scriptlint, script-check, builder
+        blob = json.loads(re.search(r'id="builder-data">(.*?)</script>', builder_html, flags=re.S).group(1))
+        effects = blob['branches']['prod']['effects']
+        self.assertIn('npc-portrait', effects)
+        self.assertNotIn('location-move', effects)  # its shape is cut short, so it is left out
+        self.assertTrue(all(v['fields'] is not None for vs in effects.values() for v in vs))
+        site.script_check_page()
+        self.assertIn('assets/script-check.js', outputs['script-check.html'])
+        self.assertIn('#1-wrap-every-script-in-a-function', outputs['script-check.html'])
 
     def test_field_history_is_names_only_and_dated(self):
         from schema_history import fingerprint, diff
