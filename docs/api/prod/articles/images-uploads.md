@@ -57,7 +57,7 @@ When you use an `npc-portrait` effect, you must provide a full official image li
 Two behaviors control how players see your images in play:
 
 - **Area images:** Area images only show in play if the player has turned area art on in their settings. By default, players see the location image.
-- **Region map borders:** `locationSettings.regionMapBorderFeatheringEnabled` defaults to on in new worlds. Turning it off makes neighboring region maps line up as one map.
+- **Region map borders:** `locationSettings.regionMapBorderFeatheringEnabled` is off in new worlds (crisp borders since September 2026 on production), but older worlds may still have it on. Turning it off makes neighboring region maps line up as one map. See [Region maps and world maps](../guides/region-maps.md).
 
 ## Summary
 

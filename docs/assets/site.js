@@ -307,3 +307,72 @@ function openHashTarget() {
 }
 document.addEventListener('DOMContentLoaded', openHashTarget);
 window.addEventListener('hashchange', openHashTarget);
+
+// Changelog search: loads this page's branch changelog files (same origin) on first use and matches every word.
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector('[data-changelog-search]');
+  if (!form) return;
+  form.hidden = false;
+  const input = form.querySelector('input');
+  const status = form.querySelector('.changelog-search-status');
+  const list = form.querySelector('.changelog-results');
+  const sources = JSON.parse(form.dataset.changelogSearch);
+  const tag = { prod: 'Prod', beta: 'Beta', alpha: 'Alpha' };
+  const anchor = id => 'r-' + String(id).toLowerCase().replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '');
+  const plain = line => line.replace(/^\s*(?:-#|[-*•]|#{1,6})\s*/, '').replace(/[*_`|]+/g, '').replace(/<a?:(\w+):\d+>/g, ':$1:').trim();
+  let posts = null;
+  let loading = null;
+  const load = () => loading || (loading = Promise.all(sources.map(s => fetch(s.json).then(r => r.json()).then(book => ({ s, book }))))
+    .then(books => {
+      const byId = new Map();
+      books.forEach(({ s, book }) => (book.entries || []).forEach(e => {
+        const known = byId.get(e.id);
+        if (known) { known.branches.push(s.branch); return; }
+        byId.set(e.id, { e, branches: [s.branch], page: s.page, text: (e.title + '\n' + e.body).toLowerCase() });
+      }));
+      posts = [...byId.values()].sort((a, b) => b.e.posted.localeCompare(a.e.posted));
+    }));
+  const escapeRe = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function highlight(node, text, words) {
+    const re = new RegExp('(' + words.map(escapeRe).join('|') + ')', 'gi');
+    text.split(re).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2) { const m = document.createElement('mark'); m.textContent = part; node.append(m); } else node.append(part);
+    });
+  }
+  function render() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+    list.replaceChildren();
+    if (!words.length) { status.textContent = ''; return; }
+    const hits = posts.filter(p => words.every(w => p.text.includes(w)));
+    status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' post matches' : ' posts match') + (hits.length > 40 ? '; showing the newest 40' : '') : 'No post mentions all of those words.';
+    hits.slice(0, 40).forEach(p => {
+      const li = document.createElement('li');
+      const head = document.createElement('a');
+      head.href = p.page + '#' + anchor(p.e.id);
+      p.branches.forEach(b => { const t = document.createElement('span'); t.className = 'rel-tag rel-' + b; t.textContent = '[' + tag[b] + ']'; head.append(t, ' '); });
+      head.append(p.e.title.replace(/^\[(?:prod|production|beta|alpha)\]\s*/i, ''));
+      const meta = document.createElement('p');
+      meta.className = 'small muted';
+      meta.textContent = p.e.posted.slice(0, 10);
+      li.append(head, meta);
+      const lines = p.e.body.split('\n').map(plain).filter(l => l && words.some(w => l.toLowerCase().includes(w))).slice(0, 3);
+      if (lines.length) {
+        const ul = document.createElement('ul');
+        lines.forEach(l => { const item = document.createElement('li'); highlight(item, l.length > 260 ? l.slice(0, 257) + '…' : l, words); ul.append(item); });
+        li.append(ul);
+      }
+      list.append(li);
+    });
+  }
+  let timer = 0;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (posts) { render(); return; }
+      status.textContent = 'Loading the patch notes…';
+      load().then(render).catch(() => { status.textContent = 'The patch notes could not be loaded. Use your browser’s Find command instead.'; loading = null; });
+    }, 140);
+  });
+  form.addEventListener('submit', e => e.preventDefault());
+});

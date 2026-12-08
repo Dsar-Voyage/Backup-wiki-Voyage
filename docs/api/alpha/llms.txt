@@ -20,6 +20,9 @@ Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Doc
 - Small list of site pages (title, url, kind): search.json
 
 ## Articles for this branch
+- Portrait swaps: changing an NPC's picture during play: articles/portrait-swaps.md
+- Narrator instructions and NPC intents: articles/narrator-and-intents.md
+- Region maps and world maps: articles/region-maps.md
 - Saving and publishing safely through the API: articles/safe-saves.md
 - Building and saving a world through the Creator API: articles/save-a-world.md
 - Voices and voice tags: articles/voices.md

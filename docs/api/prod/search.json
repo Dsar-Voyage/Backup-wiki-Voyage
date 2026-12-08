@@ -780,6 +780,16 @@
     "kind": "Changelog"
   },
   {
+    "title": "Version timeline",
+    "url": "../../versions.html",
+    "kind": "Changelog"
+  },
+  {
+    "title": "Creator changes",
+    "url": "../../creator-changes.html",
+    "kind": "Changelog"
+  },
+  {
     "title": "Changelog",
     "url": "../../changelog.html",
     "kind": "Changelog"
@@ -805,6 +815,11 @@
     "kind": "Engine"
   },
   {
+    "title": "Portrait swaps: changing an NPC's picture during play",
+    "url": "../../articles/portrait-swaps.html",
+    "kind": "Engine"
+  },
+  {
     "title": "The scene strip and NPC placement (v38)",
     "url": "../../articles/scene-strip.html",
     "kind": "Engine"
@@ -823,6 +838,16 @@
     "title": "Trigger scripts: how they run and how they fail",
     "url": "../../articles/trigger-scripts.html",
     "kind": "Engine"
+  },
+  {
+    "title": "Narrator instructions and NPC intents",
+    "url": "../../articles/narrator-and-intents.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Region maps and world maps",
+    "url": "../../articles/region-maps.html",
+    "kind": "Guides"
   },
   {
     "title": "Saving and publishing safely through the API",

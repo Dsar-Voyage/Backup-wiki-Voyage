@@ -240,7 +240,7 @@ def release_title(entry, branch):
 def release_version(entry):
     """The app version a post names on its own line near the top (Discord posts open with a small "-# 2.64.0" line)."""
     for line in entry['body'].strip().split(chr(10))[:3]:
-        m = re.fullmatch(r'\s*(?:-#\s*)?v?(\d+\.\d+(?:\.\d+)*)\s*', line)
+        m = re.fullmatch(r'\s*(?:-#\s*)?(?:Voyage\s+)?v?(\d+\.\d+(?:\.\d+)*)\s*', line)
         if m:
             return m.group(1)
     return ''
@@ -425,7 +425,7 @@ class Site:
                 raise ValueError('Duplicate article slug: ' + article_slug)
             self.articles.append(dict(meta, slug=article_slug, body=body, source=source,
                                       source_path=path.relative_to(ROOT).as_posix(), file=path.resolve()))
-        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html'))
+        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html'))
         self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
         for branch, data in self.branches.items():
@@ -482,7 +482,8 @@ class Site:
             group(key, label, [item('articles/' + a['slug'] + '.html', a['title']) for a in self.articles
                                if a['section'] == key and (not page.branch or page.branch in a['branches'])])
         group('tools', 'Tools', [item('checker.html', 'World checker'), item('messages.html', 'Validator messages')])
-        group('site', 'All branches', [item('changelog.html', 'Changelog'), item('changes.html', 'Branch comparison'),
+        group('site', 'All branches', [item('changelog.html', 'Changelog'), item('versions.html', 'Version timeline'),
+                                       item('creator-changes.html', 'Creator changes'), item('changes.html', 'Branch comparison'),
                                        item('agents.html', 'For agents'), item('search.html', 'Search directory')])
         return ('<aside class="sidebar" id="site-nav"><details open class="nav-root"><summary>Browse the wiki</summary>'
                 '<nav aria-label="Wiki navigation">' + ''.join(groups) + '</nav></details></aside>')
@@ -1172,7 +1173,14 @@ class Site:
         rendered = re.sub(r'<li>(.*?)</li>', mark, rendered, flags=re.S)
         return rendered, count
 
-    def changelog_tools(self, page, feed):
+    def changelog_tools(self, page, feed, branches=BRANCHES):
+        sources = [{'branch': b, 'json': relative('api/' + b + '/changelog.json', page.path), 'page': relative(b + '/changelog.html', page.path)} for b in branches]
+        page.add('<form class="changelog-search" role="search" data-changelog-search="' + esc(json.dumps(sources)) + '" hidden>'
+                 '<label for="changelog-q">Search ' + ('all ' if len(branches) > 1 else 'the ' + branches[0] + ' ') + 'patch notes</label>'
+                 '<input id="changelog-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try “scene objects”, “voice”, “triggers”">'
+                 '<p class="changelog-search-status small muted" aria-live="polite"></p><ol class="changelog-results"></ol></form>')
+        page.add('<p class="small muted changelog-more">Also: ' + page.a('versions.html', 'Version timeline') + ' (when each version reached each branch) · ' +
+                 page.a('creator-changes.html', 'Creator changes') + ' (every creator line, by month).</p>')
         page.head_extra = ('<link rel="alternate" type="application/atom+xml" title="' + esc(page.title) + ' feed" href="' +
                            esc(relative(feed, page.path)) + '">')
         page.add('<div class="changelog-tools"><button type="button" class="button-link small" data-creator-filter aria-pressed="false" hidden>'
@@ -1217,7 +1225,7 @@ class Site:
             page = Page(self, b + '/changelog.html', b.title() + ' changelog', b, 'Changelog',
                         'What changed and was fixed on ' + b + ', from Voyage’s release posts.', 'api/' + b + '/changelog.json')
             page.add('<p class="small muted">' + esc(note) + '</p>')
-            self.changelog_tools(page, b + '/changelog.xml')
+            self.changelog_tools(page, b + '/changelog.xml', [b])
             self.atom_feed(b + '/changelog.xml', 'Voyage ' + b + ' changelog', [(e, b) for e in entries])
             if not entries:
                 page.add('<p class="empty">No ' + b + ' release posts imported yet. New posts appear after the daily refresh.</p>')
@@ -1278,8 +1286,94 @@ class Site:
                 page.add('<details class="release-month" id="m-' + key + '"><summary><span class="month-name">' + esc(label) +
                          '</span><span class="month-count">' + plural(len(group), 'post') + '</span></summary><ul class="entry-list release-list">' +
                          ''.join(self.release_line(page, e, bs, bs[0] + '/changelog.html#r-' + slug(e['id'])) for e, bs in group) + '</ul></details>')
+        self.versions_page(merged)
+        self.creator_page(merged)
         self.write('api/changelog.json', {'branches': {b: 'api/' + b + '/changelog.json' for b in BRANCHES},
                                           'latest': [dict(e, branch=bs[0], branches=bs) for e, bs in merged[:20]]})
+        page.finish()
+
+    def versions_page(self, merged):
+        """When each minor app version (2.64, 2.63, ...) was first posted for each branch, from the version line at the top of each post."""
+        rows = {}
+        for entry, branches in merged:
+            version = release_version(entry)
+            if not version:
+                continue
+            minor = '.'.join(version.split('.')[:2])
+            row = rows.setdefault(minor, {})
+            for b in branches:
+                cell = row.setdefault(b, {'first': entry, 'versions': set()})
+                cell['versions'].add(version)
+                if entry['posted'] < cell['first']['posted']:
+                    cell['first'] = entry
+        key = lambda v: tuple(int(x) for x in v.split('.'))
+        order = sorted(rows, key=key, reverse=True)
+        page = Page(self, 'versions.html', 'Version timeline', kind='Changelog',
+                    lead='When each Voyage app version first reached each branch, newest first.', machine='api/versions.json')
+        unversioned = sum(1 for e, _ in merged if not release_version(e))
+        page.add('<p class="small muted">Read from the version line at the top of each release post and grouped by minor version: Prod usually gets '
+                 'a patch release (such as 2.62.13) of the minor version Beta got first (2.62.0). ' + plural(unversioned, 'post') +
+                 ' name no version (most Alpha posts since August) and are not counted; see the ' + page.a('changelog.html', 'changelog') +
+                 ' for those. A date is the day the post went up, not the moment the update reached every player.</p>')
+        lags, body = [], []
+        for minor in order:
+            row = rows[minor]
+            cells = []
+            for b in ('alpha', 'beta', 'prod'):  # the order releases move in, matching the column headers
+                cell = row.get(b)
+                if not cell:
+                    cells.append('<td data-label="' + b.title() + '"><span class="muted">–</span></td>')
+                    continue
+                e = cell['first']
+                exact = sorted(cell['versions'], key=key)
+                cells.append('<td data-label="' + b.title() + '">' + page.a(b + '/changelog.html#r-' + slug(e['id']), e['posted'][:10]) + '<span class="exact">' +
+                             esc(', '.join(exact)) + '</span></td>')
+            lag = ''
+            if row.get('beta') and row.get('prod'):
+                days = (datetime.strptime(row['prod']['first']['posted'][:10], '%Y-%m-%d') -
+                        datetime.strptime(row['beta']['first']['posted'][:10], '%Y-%m-%d')).days
+                lags.append(days)
+                lag = str(days)
+            body.append('<tr><th scope="row"><code>' + esc(minor) + '</code></th>' + ''.join(cells) + '<td class="num" data-label="Beta → Prod (days)">' + (lag or '–') + '</td></tr>')
+        if lags:
+            ordered = sorted(lags)
+            page.add('<p class="changelog-span">' + plural(len(order), 'minor version') + ' named in the posts. For the ' + str(len(lags)) +
+                     ' that reached both Beta and Prod, Prod followed Beta after ' + str(ordered[len(ordered) // 2]) + ' days at the median (range ' +
+                     str(ordered[0]) + ' to ' + str(ordered[-1]) + ').</p>')
+        page.add('<div class="table-wrap"><table class="version-table"><thead><tr><th scope="col">Version</th><th scope="col">Alpha</th><th scope="col">Beta</th>'
+                 '<th scope="col">Prod</th><th scope="col" class="num">Beta → Prod (days)</th></tr></thead><tbody>' + ''.join(body) + '</tbody></table></div>')
+        self.write('api/versions.json', {'grouping': 'minor version; first post per branch',
+                                         'versions': [{'version': m, **{b: {'posted': rows[m][b]['first']['posted'], 'id': rows[m][b]['first']['id'],
+                                                                            'versions': sorted(rows[m][b]['versions'], key=key)}
+                                                                        for b in BRANCHES if b in rows[m]}} for m in order]})
+        page.finish()
+
+    def creator_page(self, merged):
+        """Every patch-note line that mentions creator topics, newest month first, each linked to its post."""
+        page = Page(self, 'creator-changes.html', 'Creator changes', kind='Changelog',
+                    lead='Every release-post line about Studio, worlds, triggers, NPCs and other creator topics, newest first.', machine='api/changelog.json')
+        page.add('<p class="small muted">Lines are picked by keyword, the same way as the changelog’s creator filter, so a creator change worded '
+                 'without those words can be missing. Each line links to its full post.</p>')
+        months = []
+        total = 0
+        for key, label, group in month_groups(merged):
+            items = []
+            for entry, branches in group:
+                rendered, count = self.release_body(entry)
+                if not count:
+                    continue
+                lines = re.findall(r'<li class="for-creators">(.*?)</li>', rendered, flags=re.S)
+                link = page.a(branches[0] + '/changelog.html#r-' + slug(entry['id']), entry['posted'][:10])
+                tags = ''.join('<span class="rel-tag rel-' + b + '">[' + BRANCH_TAG[b] + ']</span> ' for b in branches)
+                items.append('<li class="digest-post"><p class="digest-source">' + tags + link + '</p><ul>' +
+                             ''.join('<li>' + line + '</li>' for line in lines) + '</ul></li>')
+                total += len(lines)
+            if items:
+                months.append((key, label, items, sum(i.count('<li>') for i in items)))
+        page.add('<p class="changelog-span">' + plural(total, 'creator line') + ' across ' + plural(len(months), 'month') + '.</p>')
+        for n, (key, label, items, count) in enumerate(months):
+            page.add('<details class="release-month" id="m-' + key + '"' + (' open' if n == 0 else '') + '><summary><span class="month-name">' + esc(label) +
+                     '</span><span class="month-count">' + plural(count, 'line') + '</span></summary><ol class="digest">' + ''.join(items) + '</ol></details>')
         page.finish()
 
     def agents_page(self):

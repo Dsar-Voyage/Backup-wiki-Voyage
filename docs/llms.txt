@@ -16,10 +16,13 @@ Community-run, not affiliated with Latitude. A reference for building Voyage wor
 - Images, uploads and approval [prod, beta]: api/articles/images-uploads.md
 - Getting reliable behavior from the narrator [prod, beta]: api/articles/narrator-reliability.md
 - NPC records: what can change in play [prod, beta]: api/articles/npc-records.md
+- Portrait swaps: changing an NPC's picture during play [prod, beta, alpha]: api/articles/portrait-swaps.md
 - The scene strip and NPC placement (v38) [prod, beta]: api/articles/scene-strip.md
 - Script kills and the object budget [prod, beta]: api/articles/script-kills.md
 - Trigger phases and same-turn order [prod, beta]: api/articles/trigger-phases.md
 - Trigger scripts: how they run and how they fail [prod, beta]: api/articles/trigger-scripts.md
+- Narrator instructions and NPC intents [prod, beta, alpha]: api/articles/narrator-and-intents.md
+- Region maps and world maps [prod, beta, alpha]: api/articles/region-maps.md
 - Saving and publishing safely through the API [prod, beta, alpha]: api/articles/safe-saves.md
 - Building and saving a world through the Creator API [prod, beta, alpha]: api/articles/save-a-world.md
 - Trigger recipes [prod, beta]: api/articles/trigger-recipes.md

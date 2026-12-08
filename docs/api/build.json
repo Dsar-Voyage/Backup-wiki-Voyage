@@ -106,10 +106,13 @@
     "content/engine/images-uploads.md",
     "content/engine/narrator-reliability.md",
     "content/engine/npc-records.md",
+    "content/engine/portrait-swaps.md",
     "content/engine/scene-strip.md",
     "content/engine/script-kills.md",
     "content/engine/trigger-phases.md",
     "content/engine/trigger-scripts.md",
+    "content/guides/narrator-and-intents.md",
+    "content/guides/region-maps.md",
     "content/guides/safe-saves.md",
     "content/guides/save-a-world.md",
     "content/guides/trigger-recipes.md",
@@ -117,5 +120,5 @@
     "content/reference/item-tiers.md",
     "content/reference/voices.md"
   ],
-  "html_pages": 193
+  "html_pages": 198
 }

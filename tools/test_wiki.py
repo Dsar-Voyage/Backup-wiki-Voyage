@@ -228,6 +228,11 @@ class OutputTests(unittest.TestCase):
         self.assertEqual(merged.count('id="r-1020"'), 1)  # a post tagged for two branches is listed once
         self.assertIn('rel-prod">[Prod]</span> <span class="rel-tag rel-beta">[Beta]', merged)
         self.assertEqual(outputs['api/changelog.json']['latest'][0]['branches'], ['prod', 'beta'])
+        versions = outputs['api/versions.json']['versions']
+        self.assertEqual(versions[0]['version'], '2.20')  # grouped by minor version, newest first
+        self.assertEqual(versions[0]['prod']['versions'], ['2.20.0'])
+        self.assertIn('data-changelog-search=', page)
+        self.assertIn('creator-changes.html', outputs)
 
     def test_text_palette_meets_contrast(self):
         # All small-text roles, including branch links and status badges.
