@@ -134,7 +134,8 @@ h1 clamp(2.15rem → 3.25rem) serif → h2 1.75rem serif → h3 1.3rem sans → 
 
 ## Layout
 
-- **Desktop:** sticky blurred top bar (wordmark, pill search with a `/` hint, branch segmented pill, theme button). Below it, three columns: sidebar 260px, reading column up to 52rem, rail 15rem (On this page, Branch differences, For agents).
+- **Desktop:** sticky blurred top bar (wordmark, pill search with a `/` hint, branch segmented pill, theme button). Below it, three columns: sidebar 260px, reading column up to 52rem, rail 15rem (On this page, Branch differences, For agents). The top bar and the shell share one width (`--shell`: sidebar + column + rail), so the whole block is centred on wide screens instead of the rail drifting to the far edge.
+- **Home hub:** no breadcrumb, title block or rail, and no sidebar above 980px (it stays in the phone drawer). A centred hero (serif h1, lead, a 58px pill search trigger with the `/` hint, Start building plus one secondary action, a one-line facts row), then eight quick-jump tiles (icon in a sky-wash square, title, one line), then shelves with a serif h2 and a right-aligned "more" link with an arrow: Branches, Latest releases, Community articles (a 3-column card grid), What differs, Read the evidence.
 - **Below 1240px:** the rail drops under the content.
 - **Below 980px:**
   - the sidebar becomes a slide-in drawer with a scrim;
@@ -168,6 +169,7 @@ Depth comes from surface steps (ground → raised → surface → surface-2) and
 Status pills (see Named Rules). The "Key rule" note label is a filled sky pill.
 
 ### Cards / Containers
+- Article cards on the home page: raised panel, 1px hairline, title (whole card clickable), a summary clamped to three lines, and the section name with a Verified pill pinned to the bottom.
 - Branch cards on the home page: surface, 16px radius, a fact list, and actions pinned to the bottom. On phones they become a horizontal snap row, like voyage.io's shelves.
 - Tables, code, JSON trees and disclosure boxes sit on the raised panel.
 - Key-rule notes: a sky-tinted panel. Warnings: an amber-tinted panel.
@@ -176,7 +178,7 @@ Status pills (see Named Rules). The "Key rule" note label is a filled sky pill.
 The search field is a 44px pill on surface, with a sky border on focus. Results drop down in a raised 16px panel, and the selected row is washed.
 
 ### Navigation
-- The sidebar lists sections with uppercase labels. Links are muted; hovering washes them, and the current page is a filled pale-blue wash.
+- The sidebar is a stack of collapsible groups (Branch, World records, World settings, Guides, Engine notes, Reference notes, All branches). Each summary shows the group name, a count pill and a chevron. The group holding the current page starts open with a sky count pill; the Branch group is open by default; other groups remember what the reader opened (localStorage `voyage-wiki-nav`). Links sit on an indented hairline; they are muted, hovering washes them, and the current page is a filled pale-blue wash.
 - Branch tabs are a segmented pill; the current branch is filled sky.
 - On phones the dock replaces both.
 

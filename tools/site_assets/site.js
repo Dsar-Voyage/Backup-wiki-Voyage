@@ -49,6 +49,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.querySelectorAll('[data-current-branch]').forEach(label => { label.textContent = branch; });
   }
+  // Sidebar groups: the group with the current page is open; others follow what the reader opened last.
+  const navGroups = [...document.querySelectorAll('.nav-group')];
+  let openGroups = null;
+  try { openGroups = JSON.parse(preferences.get('nav') || 'null'); } catch (_) { openGroups = null; }
+  navGroups.forEach(group => {
+    const key = group.dataset.navGroup;
+    if (!group.classList.contains('has-current') && Array.isArray(openGroups)) group.open = openGroups.includes(key);
+    group.addEventListener('toggle', () => {
+      preferences.set('nav', JSON.stringify(navGroups.filter(g => g.open).map(g => g.dataset.navGroup)));
+    });
+  });
+  const currentLink = document.querySelector('.sidebar [aria-current=page]');
+  if (currentLink && window.matchMedia('(min-width: 981px)').matches) currentLink.scrollIntoView({block: 'nearest'});
   const theme = document.querySelector('.theme-toggle');
   const themeLabel = () => theme.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   themeLabel();
@@ -182,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   const openSearch = () => { root.classList.add('search-open'); setNav(false); window.scrollTo({top: 0}); input.focus(); };
+  document.querySelectorAll('[data-focus-search]').forEach(b => b.addEventListener('click', event => { event.preventDefault(); openSearch(); }));
   document.querySelectorAll('.search-toggle, .dock-search').forEach(b => b.addEventListener('click', () => {
     if (root.classList.contains('search-open') && document.activeElement === input) root.classList.remove('search-open');
     else openSearch();

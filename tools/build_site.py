@@ -146,6 +146,14 @@ ICON = {
     'build': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     'theme': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     'close': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    'records': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.6"/><path d="M7.5 7.25h4M7.5 16.75h4"/></svg>',
+    'settings': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></svg>',
+    'api': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5c-2 0-3 1-3 3V10c0 1-.8 2-2 2 1.2 0 2 1 2 2v2.5c0 2 1 3 3 3M15 4.5c2 0 3 1 3 3V10c0 1 .8 2 2 2-1.2 0-2 1-2 2v2.5c0 2-1 3-3 3"/></svg>',
+    'file': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12.5h6M9 16h6"/></svg>',
+    'clock': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    'article': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>',
+    'terminal': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M7 10l3 2-3 2M12.5 15h4.5"/></svg>',
+    'arrow': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 }
 
 
@@ -171,10 +179,17 @@ def load_changelog(branch):
     return read_json(path) if path.exists() else {'branch': branch, 'entries': []}
 
 
+
+def inline_text(text):
+    """Escape a one-line summary and render its `code` spans."""
+    return re.sub(r'`([^`]+)`', lambda m: '<code>' + m.group(1) + '</code>', esc(text))
+
+
 class Page:
     def __init__(self, site, path, title, branch=None, kind='Reference', lead='', machine=None):
         self.site, self.path, self.title, self.branch, self.kind = site, path, title, branch, kind
         self.lead, self.machine, self.parts, self.tree_number = lead, machine, [], 0
+        self.hub = False  # the home page: no breadcrumb, title block or rail; its hero carries the h1
 
     def add(self, content):
         self.parts.append(content)
@@ -244,7 +259,7 @@ class Page:
         fact_list = ('<dl class="facts">' + ''.join('<div><dt>' + esc(k) + '</dt><dd>' + esc(str(val)) + '</dd></div>' for k, val in facts) + '</dl>')
         heading = self.title if self.path != 'index.html' else SITE_NAME
         page_head = ('<header class="page-head"><h1>' + esc(heading) + '</h1>' +
-                     ('<p class="lead">' + esc(self.lead) + '</p>' if self.lead else '') + fact_list + '</header>')
+                     ('<p class="lead">' + inline_text(self.lead) + '</p>' if self.lead else '') + fact_list + '</header>')
         crumbs = self.a('index.html', 'Home') + '<span aria-hidden="true">›</span>'
         if self.branch:
             crumbs += self.a(branch + '/index.html', branch) + '<span aria-hidden="true">›</span>'
@@ -269,7 +284,12 @@ class Page:
         machine = self.machine or 'llms.txt'
         rail += ('<div class="rail-block"><h2 class="label-sm">For agents</h2>' + self.a(machine, 'This page as data') +
                  self.a('agents.html', 'Agent documentation') + '</div>')
-        description = esc(self.lead or self.title)
+        description = esc((self.lead or self.title).replace('`', ''))
+        if self.hub:
+            main_inner = '<div class="hub-body">' + body + '</div>'
+        else:
+            main_inner = ('<nav class="breadcrumb" aria-label="Breadcrumb">' + crumbs + '</nav>' + page_head +
+                          '<div class="page-body"><div class="column">' + body + '</div>\n<aside class="rail">' + rail + '</aside></div>')
         dock_branches = ''.join(l.replace('data-branch-choice', 'role="menuitem" data-branch-choice') for l in branch_links)
         build_targets = esc(json.dumps({b: relative(b + '/build.html', self.path) for b in BRANCHES}))
         output = """<!doctype html>
@@ -277,22 +297,20 @@ class Page:
 <meta name="description" content="%s"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#000000">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>%s · %s</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="%s"><script src="%s"></script></head>
-<body data-root="%s" data-branch="%s"><a class="skip" href="#main">Skip to content</a>
+<body data-root="%s" data-branch="%s"%s><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
 %s
 <div class="search" role="search"><span class="search-icon" aria-hidden="true">%s</span><label class="sr-only" for="site-search">Search the wiki</label><input id="site-search" type="search" placeholder="Search records, fields, API…" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" autocomplete="off"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div><span id="search-status" class="sr-only" role="status"></span><noscript><a href="%s">Browse the search directory</a></noscript></div>
 <div class="topbar-actions"><button type="button" class="icon-btn search-toggle js-only" aria-label="Search">%s</button>
 <nav class="branches" aria-label="Branch">%s</nav><button type="button" class="icon-btn theme-toggle js-only" aria-label="Switch to light theme">%s</button></div></div></header>
 <div class="shell">%s<div class="scrim" hidden></div>
-<main id="main" tabindex="-1"><nav class="breadcrumb" aria-label="Breadcrumb">%s</nav>%s<div class="page-body"><div class="column">%s</div>
-<aside class="rail">%s</aside></div>
+<main id="main" tabindex="-1">%s
 <footer class="site-footer"><p>Community-run reference by Dsar-Voyage. Not affiliated with Latitude or Voyage. Facts come from Voyage’s public Creator API contract, the official validator and tested play; each page says which.</p><div class="footer-links"><a href="%s">GitHub repository</a><span>Last built %s UTC</span></div></footer></main></div>
 <nav class="dock" aria-label="Quick navigation"><div class="dock-bar"><a class="dock-item" href="%s" aria-label="Home">%s</a><button type="button" class="dock-item dock-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Browse pages">%s</button><button type="button" class="dock-item dock-search" aria-label="Search">%s</button><details class="dock-branch"><summary class="dock-item" aria-label="Branch"><span data-current-branch>%s</span></summary><div class="dock-menu" role="menu">%s</div></details></div><a class="dock-build" href="%s" data-branch-links="%s" aria-label="Start building">%s</a></nav>
 <div class="toast" role="status" hidden></div></body></html>
 """ % (branch, description, esc(self.title), esc(SITE_NAME), relative('assets/site.css', self.path),
-       relative('assets/site.js', self.path), esc(root_link), self.branch or '', brand, ICON['search'],
-       relative('search.html', self.path), ICON['search'], ''.join(branch_links), ICON['theme'], sidebar, crumbs, page_head, body,
-       rail, REPO_URL, BUILT, esc(home), ICON['home'], ICON['menu'], ICON['search'], branch, dock_branches,
+       relative('assets/site.js', self.path), esc(root_link), self.branch or '', ' class="hub"' if self.hub else '', brand, ICON['search'],
+       relative('search.html', self.path), ICON['search'], ''.join(branch_links), ICON['theme'], sidebar, main_inner, REPO_URL, BUILT, esc(home), ICON['home'], ICON['menu'], ICON['search'], branch, dock_branches,
        esc(relative(branch + '/build.html', self.path)), esc(json.dumps({b: b + '/build.html' for b in BRANCHES})), ICON['build'])
         self.site.write(self.path, output)
 
@@ -337,46 +355,44 @@ class Site:
             handle.write(text)
 
     def sidebar(self, page):
+        """Navigation in collapsible groups. The group holding the current page starts open; the rest
+        remember what the reader opened (site.js). Without JavaScript every group is a plain <details>."""
         branch = page.branch or 'prod'
         data = self.branches[branch]
-        links = []
+        groups = []
 
-        order = []
-
-        def nav(target, label, branch_tail=None):
-            order.append(target)
+        def item(target, label, branch_tail=None):
             extra = 'aria-current="page"' if target == page.path else ''
             if not page.branch and branch_tail:
                 targets = {b: (b + '/' + branch_tail if b + '/' + branch_tail in self.planned else b + '/index.html') for b in BRANCHES}
                 extra += ' data-branch-links="' + esc(json.dumps(targets)) + '"'
-            links.append(page.a(target, label, extra=extra))
+            return target == page.path, page.a(target, label, extra=extra)
 
-        links.append('<p class="nav-branch">Branch <strong data-current-branch>' + branch + '</strong></p>')
-        nav(branch + '/index.html', 'Overview', 'index.html')
-        nav(branch + '/build.html', 'Start building', 'build.html')
-        nav(branch + '/api.html', 'Creator API', 'api.html')
-        nav(branch + '/skeleton.html', 'Blank world', 'skeleton.html')
-        nav(branch + '/guide.html', 'Official guide index', 'guide.html')
-        nav(branch + '/changelog.html', 'Changelog', 'changelog.html')
-        links.append('<p>World records</p>')
-        for name in data['components']:
-            nav(branch + '/records/' + name + '.html', name, 'records/' + name + '.html')
-        links.append('<p>World settings</p>')
-        for name in data['settings']:
-            nav(branch + '/settings/' + name + '.html', name, 'settings/' + name + '.html')
-        for section in ('guides', 'engine', 'reference'):
-            articles = [a for a in self.articles if a['section'] == section and (not page.branch or page.branch in a['branches'])]
-            if articles:
-                links.append('<p>' + section.title() + '</p>')
-                for article in articles:
-                    nav('articles/' + article['slug'] + '.html', article['title'])
-        links.append('<p class="section-nav">Community</p>')
-        nav('changelog.html', 'Changelog, all branches')
-        nav('changes.html', 'Branch comparison')
-        nav('agents.html', 'For agents')
-        nav('search.html', 'Search directory')
-        return ('<aside class="sidebar" id="site-nav"><details open><summary>Browse the wiki</summary>'
-                '<nav aria-label="Wiki navigation">' + ''.join(links) + '</nav></details></aside>')
+        def group(key, label, entries, default_open=False):
+            if not entries:
+                return
+            current = any(here for here, _ in entries)
+            groups.append('<details class="nav-group' + (' has-current' if current else '') + '" data-nav-group="' + key + '"' +
+                          (' open' if current or default_open else '') + (' data-default-open' if default_open else '') + '>' +
+                          '<summary><span class="nav-label">' + label + '</span><span class="nav-count">' + str(len(entries)) + '</span></summary>' +
+                          '<div class="nav-items">' + ''.join(html for _, html in entries) + '</div></details>')
+
+        group('branch', 'Branch <strong data-current-branch>' + branch + '</strong>', [
+            item(branch + '/index.html', 'Overview', 'index.html'),
+            item(branch + '/build.html', 'Start building', 'build.html'),
+            item(branch + '/api.html', 'Creator API', 'api.html'),
+            item(branch + '/skeleton.html', 'Blank world', 'skeleton.html'),
+            item(branch + '/guide.html', 'Official guide index', 'guide.html'),
+            item(branch + '/changelog.html', 'Changelog', 'changelog.html')], default_open=True)
+        group('records', 'World records', [item(branch + '/records/' + name + '.html', name, 'records/' + name + '.html') for name in data['components']])
+        group('settings', 'World settings', [item(branch + '/settings/' + name + '.html', name, 'settings/' + name + '.html') for name in data['settings']])
+        for key, label in (('guides', 'Guides'), ('engine', 'Engine notes'), ('reference', 'Reference notes')):
+            group(key, label, [item('articles/' + a['slug'] + '.html', a['title']) for a in self.articles
+                               if a['section'] == key and (not page.branch or page.branch in a['branches'])])
+        group('site', 'All branches', [item('changelog.html', 'Changelog'), item('changes.html', 'Branch comparison'),
+                                       item('agents.html', 'For agents'), item('search.html', 'Search directory')])
+        return ('<aside class="sidebar" id="site-nav"><details open class="nav-root"><summary>Browse the wiki</summary>'
+                '<nav aria-label="Wiki navigation">' + ''.join(groups) + '</nav></details></aside>')
 
     def differences(self, branch, group, name=None):
         found = []
@@ -514,12 +530,45 @@ class Site:
         return out
 
     def landing(self):
-        page = Page(self, 'index.html', SITE_NAME, kind='Start here', machine='llms.txt')
-        page.add('<p class="intro">A community reference for building Voyage worlds through the Creator API: what each record holds, how records link, what the official validator accepts, and how to save a world safely. Every page states its source and when it was checked.</p><div class="hero-actions">' +
-                 page.a('prod/build.html', 'Start building on prod', 'button-link primary', 'data-branch-links="' + esc(json.dumps({b: b + '/build.html' for b in BRANCHES})) + '"') +
-                 page.a('changes.html', 'Compare branches', 'button-link') + page.a('agents.html', 'Files for agents', 'button-link') + '</div>')
-        page.h('Branches', 'branches')
-        page.add('<p>One complete set of pages per branch, each with its own API contract, blank world, validator results and machine-readable folder.</p>')
+        page = Page(self, 'index.html', SITE_NAME, kind='Start here', machine='llms.txt',
+                    lead='Build Voyage worlds through the Creator API with facts you can check: what each record holds, how records link, '
+                         'what the official validator accepts, and how to save safely.')
+        page.hub = True
+        prod = self.branches['prod']
+
+        def per_branch(rest):
+            return 'data-branch-links="' + esc(json.dumps({b: b + '/' + rest for b in BRANCHES})) + '"'
+
+        def shelf_head(anchor, title, target=None, label=None):
+            more = ('<a class="shelf-more" href="' + esc(relative(target, page.path)) + '">' + esc(label) + ICON['arrow'] + '</a>') if target else ''
+            return '<section class="shelf" aria-labelledby="' + anchor + '"><div class="shelf-head"><h2 id="' + anchor + '">' + esc(title) + '</h2>' + more + '</div>'
+
+        actions = page.a('prod/build.html', 'Start building', 'button-link primary', per_branch('build.html'))
+        if any(a['slug'] == 'save-a-world' for a in self.articles):
+            actions += page.a('articles/save-a-world.html', 'Save a world safely', 'button-link')
+        page.add('<section class="hero" aria-labelledby="hero-title"><h1 id="hero-title">' + esc(SITE_NAME) + '</h1>' +
+                 '<p class="hero-lead">' + esc(page.lead) + '</p>' +
+                 '<a class="hero-search" href="' + esc(relative('search.html', page.path)) + '" data-focus-search>' +
+                 '<span class="hero-search-icon" aria-hidden="true">' + ICON['search'] + '</span>' +
+                 '<span class="hero-search-text">Search records, fields, settings and the API</span><kbd aria-hidden="true">/</kbd></a>' +
+                 '<div class="hero-actions">' + actions + '</div>' +
+                 '<p class="hero-facts">' + esc('Prod, beta and alpha · %d record types · %d world settings · %d API operations · every page cites its source'
+                                             % (len(prod['components']), len(prod['settings']), len(prod['operations']))) + '</p></section>')
+
+        tiles = (('prod/index.html#records', 'records', 'World records', 'What each record holds and which fields it needs.', True),
+                 ('prod/index.html#settings', 'settings', 'World settings', 'Blank-world defaults for every setting.', True),
+                 ('prod/api.html', 'api', 'Creator API', 'Endpoints, parameters and schemas.', True),
+                 ('prod/skeleton.html', 'file', 'Blank world', 'Browse and download the starter document.', True),
+                 ('changelog.html', 'clock', 'Changelog', 'Voyage release posts for each branch.', False),
+                 ('changes.html', 'branch', 'Compare branches', 'What differs between prod, beta and alpha.', False),
+                 ('#articles', 'article', 'Community articles', 'Tested notes on the engine and on saving.', False),
+                 ('agents.html', 'terminal', 'For agents', 'Small structured files for grounded answers.', False))
+        page.add('<nav class="tiles" aria-label="Jump to a section">' + ''.join(
+            '<a class="tile" href="' + esc(relative(target, page.path)) + '"' + (' ' + per_branch(target.split('/', 1)[1]) if aware else '') + '>' +
+            '<span class="tile-icon" aria-hidden="true">' + ICON[icon] + '</span><span class="tile-text"><strong>' + esc(title) + '</strong><span>' +
+            esc(text) + '</span></span></a>' for target, icon, title, text, aware in tiles) + '</nav>')
+
+        page.add(shelf_head('branches', 'Branches', 'changes.html', 'Compare branches'))
         cards = []
         for b, label in (('prod', 'Production'), ('beta', 'Beta'), ('alpha', 'Alpha')):
             data = self.branches[b]
@@ -533,41 +582,49 @@ class Site:
                          ''.join('<div><dt>' + k + '</dt><dd>' + val + '</dd></div>' for k, val in rows) + '</dl><p class="card-actions">' +
                          page.a(b + '/build.html', 'Start building', 'button-link small') + page.a('api/' + b + '/llms.txt', 'llms.txt', 'button-link small ghost') + '</p></article>')
         page.add('<div class="branch-cards">' + ''.join(cards) + '</div>')
-        page.add('<p class="small muted">Version labels describe the checked-in blank-world documents. Saved versions and pending upgrades are shown separately.</p>')
+        page.add('<p class="shelf-note">Version labels describe the checked-in blank-world documents. Saved versions and pending upgrades are shown separately.</p></section>')
+
+        page.add(shelf_head('releases', 'Latest releases', 'changelog.html', 'Full changelog'))
         latest = sorted(((e, b) for b in BRANCHES for e in self.changelog[b]['entries']), key=lambda x: x[0]['posted'], reverse=True)[:5]
-        page.h('Latest releases', 'releases')
         if latest:
             page.add('<ul class="entry-list">' + ''.join('<li>' + page.a(b + '/changelog.html#r-' + slug(e['id']), e['title']) + '<p>' + badge(b, 'branch') +
                      esc(e['posted'][:10]) + '</p></li>' for e, b in latest) + '</ul>')
         else:
-            page.add('<p class="empty">No release posts imported yet.</p>')
-        page.add('<p>' + page.a('changelog.html', 'Full changelog for every branch') + '</p>')
-        page.h('What differs in these snapshots', 'recent-changes')
-        page.add('<p>No historical timeline is available. These are differences between the current checked-in branches.</p><ul class="entry-list">')
+            page.add('<p class="empty-panel">No release posts imported yet. Voyage’s release notes for each branch appear here after the daily refresh.</p>')
+        page.add('</section>')
+
+        page.add(shelf_head('articles', 'Community articles'))
+        self.article_list(page, cards=True)
+        page.add('</section>')
+
+        page.add(shelf_head('recent-changes', 'What differs in these snapshots', 'changes.html', 'Branch comparison'))
+        page.add('<p class="shelf-note">Differences between the current checked-in branches. No historical timeline is kept.</p><ul class="entry-list">')
         for key, pair in self.diff['pairs'].items():
             ops = sum(len(x) for x in pair['openapi']['operations'].values())
             page.add('<li>' + page.a('changes.html#' + key.replace('->', '-'), key.replace('->', ' → ')) + '<p>' + esc('%d API operations · %d guide sections · %d component probes · %d setting values' % (ops, len(pair['guide']), len(pair['probes']), len(pair['skeleton']))) + '</p></li>')
-        page.add('</ul>')
-        page.h('Find your starting point', 'explore')
-        page.add('<ul class="entry-list">' + ''.join('<li><a href="' + relative(target, page.path) + '">' + esc(title) + '</a><p>' + esc(description) + '</p></li>' for target, title, description in (
-            ('prod/index.html#records', 'World records', 'Required fields, observed paths, and starter records.'),
-            ('prod/index.html#settings', 'World settings', 'Explore the official blank-world defaults.'),
-            ('prod/api.html', 'Creator API', 'Endpoints, parameters, and schema definitions.'),
-            ('agents.html', 'For agents', 'Small, structured files for grounded answers.'))) + '</ul>')
-        page.h('Community articles', 'articles')
-        self.article_list(page)
-        page.h('Read the evidence', 'evidence')
-        page.add('<p>API pages describe the checked-in contract. Record pages distinguish validator requirements from observed fields. Default values come from the blank-world snapshots. Articles carry their own verification dates and evidence.</p>')
+        page.add('</ul></section>')
+
+        page.add(shelf_head('evidence', 'Read the evidence'))
+        page.add('<p class="shelf-note">API pages describe the checked-in contract. Record pages separate validator requirements from observed fields. Default values come from the blank-world snapshots. Articles carry their own verification dates and evidence.</p>')
         page.evidence(['sources/prod/openapi.json', 'sources/prod/validate_blank_draft.json', 'skeleton/prod/world.json', 'data/fields/prod.json', 'sources/prod/examples/starter.json'])
+        page.add('</section>')
         page.finish()
 
-    def article_list(self, page, branch=None):
+    def article_list(self, page, branch=None, cards=False):
         articles = [a for a in self.articles if branch is None or branch in a['branches']]
         if not articles:
             page.add('<p class="empty">No community articles have been supplied' + (' for this branch' if branch else '') + ' yet. The reference pages are generated from the checked-in official sources.</p>')
             return
+        if cards:
+            order = {'guides': 0, 'engine': 1, 'reference': 2}
+            articles = sorted(articles, key=lambda a: order.get(a['section'], 9))
+            page.add('<div class="card-grid">' + ''.join(
+                '<article class="card"><h3>' + page.a('articles/' + a['slug'] + '.html', a['title']) + '</h3><p>' + inline_text(a['summary']) + '</p>' +
+                '<p class="card-meta"><span>' + esc(a['section'].title()) + '</span>' + badge('Verified ' + a['verified'], 'verified') + '</p></article>'
+                for a in articles) + '</div>')
+            return
         page.add('<ul class="entry-list">' + ''.join('<li>' + page.a('articles/' + a['slug'] + '.html', a['title']) +
-                 ' ' + badge('Verified ' + a['verified'], 'verified') + '<p>' + esc(a['summary']) + '</p></li>' for a in articles) + '</ul>')
+                 ' ' + badge('Verified ' + a['verified'], 'verified') + '<p>' + inline_text(a['summary']) + '</p></li>' for a in articles) + '</ul>')
 
     def overview(self, b):
         data = self.branches[b]
