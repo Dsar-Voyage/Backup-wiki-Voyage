@@ -10,3 +10,9 @@ work/RESUME.md
 work/SITE_SPEC.md
 work/gemini/
 work/logs/
+.impeccable/review/
+.impeccable/*.json.tmp
+.impeccable/answer.txt
+.impeccable/brief_body.md
+.impeccable/decision_payload.json
+.impeccable/questions/

@@ -5,8 +5,7 @@ const preferences = {
   get(key) { try { return localStorage.getItem('voyage-wiki-' + key); } catch (_) { return null; } },
   set(key, value) { try { localStorage.setItem('voyage-wiki-' + key, value); } catch (_) { /* storage is optional */ } }
 };
-const initialTheme = preferences.get('theme');
-if (initialTheme === 'light' || initialTheme === 'dark') document.documentElement.dataset.theme = initialTheme;
+if (preferences.get('theme') === 'light') document.documentElement.dataset.theme = 'light';
 
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
@@ -14,8 +13,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const explicitBranch = document.body.dataset.branch;
   const navigation = document.querySelector('.sidebar > details');
   const narrow = window.matchMedia('(max-width: 980px)');
-  navigation.open = !narrow.matches;
-  narrow.addEventListener('change', event => { navigation.open = !event.matches; });
+  navigation.open = true;
+  const scrim = document.querySelector('.scrim');
+  const navButtons = [...document.querySelectorAll('[aria-controls="site-nav"]')];
+  const setNav = open => {
+    root.classList.toggle('nav-open', open);
+    scrim.hidden = !open;
+    navButtons.forEach(b => b.setAttribute('aria-expanded', String(open)));
+    if (open) (document.querySelector('.sidebar [aria-current=page]') || document.querySelector('.sidebar a'))?.focus({preventScroll: true});
+  };
+  navButtons.forEach(b => b.addEventListener('click', () => setNav(!root.classList.contains('nav-open'))));
+  scrim.addEventListener('click', () => setNav(false));
+  narrow.addEventListener('change', () => setNav(false));
+  document.querySelector('.sidebar [aria-current=page]')?.scrollIntoView({block: 'center'});
+  const dockBranch = document.querySelector('.dock-branch');
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (root.classList.contains('nav-open')) { setNav(false); navButtons[0]?.focus(); }
+    if (dockBranch?.open) dockBranch.open = false;
+  });
+  document.addEventListener('click', event => { if (dockBranch?.open && !event.target.closest('.dock-branch')) dockBranch.open = false; });
   const remembered = preferences.get('branch');
   const branch = explicitBranch || (['prod', 'beta', 'alpha'].includes(remembered) ? remembered : 'prod');
   root.dataset.branch = branch;
@@ -33,17 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-current-branch]').forEach(label => { label.textContent = branch; });
   }
   const theme = document.querySelector('.theme-toggle');
-  const themeLabel = () => {
-    const choice = root.dataset.theme || 'auto';
-    theme.textContent = 'Theme: ' + choice;
-    theme.setAttribute('aria-label', 'Theme: ' + choice + '. Activate to use ' + ({auto: 'light', light: 'dark', dark: 'system default'}[choice]));
-  };
+  const themeLabel = () => theme.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   themeLabel();
   theme.addEventListener('click', () => {
-    const next = {auto: 'light', light: 'dark', dark: 'auto'}[root.dataset.theme || 'auto'];
-    if (next === 'auto') delete root.dataset.theme;
-    else root.dataset.theme = next;
-    preferences.set('theme', next);
+    if (root.dataset.theme === 'light') delete root.dataset.theme;
+    else root.dataset.theme = 'light';
+    preferences.set('theme', root.dataset.theme || 'dark');
     themeLabel();
   });
 
@@ -169,6 +181,11 @@ document.addEventListener('DOMContentLoaded', () => {
       input.setAttribute('aria-expanded', 'true');
     }
   }
+  const openSearch = () => { root.classList.add('search-open'); setNav(false); window.scrollTo({top: 0}); input.focus(); };
+  document.querySelectorAll('.search-toggle, .dock-search').forEach(b => b.addEventListener('click', () => {
+    if (root.classList.contains('search-open') && document.activeElement === input) root.classList.remove('search-open');
+    else openSearch();
+  }));
   input.addEventListener('input', () => { ++request; matches = []; close(); clearTimeout(timer); timer = setTimeout(search, 100); });
   input.addEventListener('focus', () => { if (input.value.trim()) search(); });
   input.addEventListener('keydown', event => {
@@ -191,4 +208,39 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.addEventListener('click', event => { if (!event.target.closest('.search')) { ++request; clearTimeout(timer); close(); } });
   input.addEventListener('blur', () => setTimeout(() => { if (!document.activeElement.closest('.search')) { ++request; clearTimeout(timer); close(); } }, 150));
+});
+
+// On this page: mark the section being read, and light a difference marker from its row in the rail (and back).
+document.addEventListener('DOMContentLoaded', () => {
+  const tocLinks = [...document.querySelectorAll('.rail nav a[href^="#"]')];
+  const targets = tocLinks.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+  if (targets.length && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+      const first = targets.find(t => visible.has(t));
+      if (first) tocLinks.forEach(a => a.classList.toggle('current', a.hash === '#' + first.id));
+    }, {rootMargin: '-80px 0px -60% 0px'});
+    targets.forEach(t => observer.observe(t));
+  }
+  function light(n, on) {
+    document.querySelectorAll('.rev[data-rev="' + n + '"]').forEach(m => m.classList.toggle('lit', on));
+    document.querySelectorAll('[data-rev-row="' + n + '"]').forEach(m => m.classList.toggle('lit', on));
+  }
+  document.querySelectorAll('[data-rev-row]').forEach(row => {
+    const n = row.dataset.revRow;
+    ['mouseenter', 'focus'].forEach(e => row.addEventListener(e, () => light(n, true)));
+    ['mouseleave', 'blur'].forEach(e => row.addEventListener(e, () => light(n, false)));
+    row.addEventListener('click', () => {
+      const mark = document.querySelector('.column .rev[data-rev="' + n + '"]');
+      const box = mark && mark.closest('details');
+      if (box) box.open = true;
+    });
+  });
+  document.querySelectorAll('.column .rev[data-rev]').forEach(mark => {
+    const n = mark.dataset.rev;
+    const host = mark.closest('summary') || mark;
+    host.addEventListener('mouseenter', () => light(n, true));
+    host.addEventListener('mouseleave', () => light(n, false));
+  });
 });

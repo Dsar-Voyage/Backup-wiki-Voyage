@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:30:00Z",
+  "title": "Design System: Voyage Community Wiki",
+  "extensions": {
+    "colorMeta": {
+      "accent": {"role": "primary", "displayName": "Voyage sky"},
+      "ground": {"role": "neutral", "displayName": "Night ground"},
+      "surface": {"role": "neutral", "displayName": "Surface"},
+      "diff": {"role": "tertiary", "displayName": "Branch-difference violet"}
+    },
+    "typographyMeta": {
+      "h1": {"displayName": "Title", "purpose": "Page titles; IBM Plex Serif as on voyage.io."},
+      "h2": {"displayName": "Section", "purpose": "Section headings."},
+      "label": {"displayName": "Label", "purpose": "Sidebar and rail section names only."}
+    },
+    "shadows": [
+      {"name": "float", "value": "0 18px 48px rgb(0 0 0 / .6)", "purpose": "Floating layers only: search results, drawer, dock, toast."}
+    ],
+    "motion": [
+      {"name": "ease-out", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Drawer slide (.32s), marker light, button press."}
+    ],
+    "breakpoints": [
+      {"name": "stack-tables", "value": "560px"},
+      {"name": "phone-dock", "value": "980px"},
+      {"name": "rail-below", "value": "1240px"}
+    ]
+  },
+  "components": [
+    {"name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Main action, such as Start building.",
+     "html": "<a class=\"ds-btn\">Start building on prod</a>",
+     "css": ".ds-btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:10px;background:#59c5ff;color:#131313;font:600 15.5px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none}"},
+    {"name": "Secondary Button", "kind": "button", "refersTo": "button-secondary", "description": "Other actions.",
+     "html": "<a class=\"ds-btn2\">Compare branches</a>",
+     "css": ".ds-btn2{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid #59c5ff;color:#59c5ff;background:transparent;font:500 15.5px/1.2 'IBM Plex Sans',sans-serif;text-decoration:none}"},
+    {"name": "Search", "kind": "input", "refersTo": "search-field", "description": "Pill search in the top bar.",
+     "html": "<input class=\"ds-search\" placeholder=\"Search records, fields, API…\">",
+     "css": ".ds-search{height:44px;width:100%;padding:8px 18px;border-radius:999px;border:1px solid transparent;background:#1b1f22;color:#fff;font:15px 'IBM Plex Sans',sans-serif}.ds-search:focus{border-color:#59c5ff;outline:none}"},
+    {"name": "Branch tabs", "kind": "nav", "refersTo": "branch-tab-current", "description": "Segmented branch switcher.",
+     "html": "<nav class=\"ds-tabs\"><a aria-current=\"true\">prod</a><a>beta</a><a>alpha</a></nav>",
+     "css": ".ds-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#1b1f22}.ds-tabs a{padding:7px 14px;border-radius:999px;color:rgb(224 240 255/.68);font:500 14px 'IBM Plex Sans',sans-serif}.ds-tabs a[aria-current]{background:#59c5ff;color:#131313;font-weight:600}"},
+    {"name": "Status pill", "kind": "chip", "refersTo": "badge", "description": "Required, warning, verified, differs.",
+     "html": "<span class=\"ds-pill\">Required</span>",
+     "css": ".ds-pill{--c:#ff7a7a;display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font:600 12.5px/1.6 'IBM Plex Sans',sans-serif}.ds-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}"},
+    {"name": "Phone dock", "kind": "custom", "refersTo": "dock", "description": "Floating glass pill with Home, Browse, Search, Branch and a round build button.",
+     "html": "<div class=\"ds-dock\"><span>⌂</span><span>☰</span><span>⌕</span><b>PROD</b></div><span class=\"ds-fab\">+</span>",
+     "css": ".ds-dock{display:inline-flex;gap:14px;align-items:center;padding:12px 20px;border-radius:999px;background:rgb(27 31 34/.82);border:1px solid rgb(199 231 255/.16);color:rgb(224 240 255/.68);font:600 13px 'IBM Plex Sans',sans-serif}.ds-dock b{color:#59c5ff}.ds-fab{display:inline-grid;place-items:center;width:56px;height:56px;margin-left:10px;border-radius:50%;background:#59c5ff;color:#131313;font-size:26px}"}
+  ],
+  "narrative": {
+    "northStar": "Beside voyage.io",
+    "overview": "A reading reference that looks like it belongs next to Voyage's own site: black ground, IBM Plex Serif over Plex Sans, a sky-blue accent, rounded surfaces, and a floating dock on phones. Community-run, with its own wordmark and a not-affiliated line on every page.",
+    "keyCharacteristics": ["Dark by default, light by choice", "Sky accent only for actions", "Tinted status pills", "Phone dock and drawer", "Tables stack into cards on phones"],
+    "rules": [
+      {"name": "Status is a tinted pill", "body": "Red required/error, amber warning, green verified, violet branch difference; never accent blue.", "section": "colors"},
+      {"name": "No eyebrows", "body": "Nothing above a page title; the kind is the first fact.", "section": "typography"}
+    ],
+    "dos": ["Match voyage.io materials", "Keep the byline and not-affiliated footer", "Design phone-first"],
+    "donts": ["No Voyage or Latitude logos or images", "No eyebrows or stat tiles", "No Drawing Sheet devices"]
+  }
+}

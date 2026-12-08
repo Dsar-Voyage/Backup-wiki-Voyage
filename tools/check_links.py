@@ -76,7 +76,10 @@ def check(root):
     for path in root.rglob('*.css'):
         for target in re.findall(r'url\([\s\"\']*([^\)\"\']+)', path.read_text(encoding='utf-8')):
             parsed = urlsplit(target)
-            if parsed.scheme:
+            if parsed.scheme == 'data':
+                if not target.startswith('data:image/svg+xml,'):
+                    errors.append('Unexpected CSS data URI: ' + target[:40])
+            elif parsed.scheme:
                 if parsed.hostname not in ('fonts.googleapis.com', 'fonts.gstatic.com'):
                     errors.append('Disallowed CSS runtime host: ' + str(parsed.hostname))
             else:
