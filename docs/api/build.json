@@ -111,14 +111,19 @@
     "content/engine/script-kills.md",
     "content/engine/trigger-phases.md",
     "content/engine/trigger-scripts.md",
+    "content/guides/ai-playtests.md",
     "content/guides/narrator-and-intents.md",
+    "content/guides/publish-checklist.md",
     "content/guides/region-maps.md",
     "content/guides/safe-saves.md",
     "content/guides/save-a-world.md",
     "content/guides/trigger-recipes.md",
+    "content/guides/troubleshooting.md",
     "content/guides/v38-entities.md",
+    "content/reference/glossary.md",
     "content/reference/item-tiers.md",
+    "content/reference/scene-objects.md",
     "content/reference/voices.md"
   ],
-  "html_pages": 198
+  "html_pages": 204
 }

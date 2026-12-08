@@ -510,3 +510,26 @@ button.button-link.primary{background:var(--accent)}
   .version-table .num{text-align:left}
   .version-table .exact{grid-column:2;margin-top:-8px}
 }
+
+/* Compare world files */
+.compare-drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.compare-drop{position:relative}
+.compare-drop.is-loaded{border-style:solid;border-color:var(--accent)}
+.compare-drop.is-loaded .compare-file{color:var(--text);font-family:var(--mono);overflow-wrap:anywhere}
+.compare-filter{margin:1.2em 0 .4em}
+.compare-filter label{flex-basis:auto}
+.compare-filter input{font:400 14px/1.5 var(--sans);color:var(--text);background:var(--raised);border:1px solid var(--line-2);border-radius:var(--r);padding:9px 12px;min-width:0;flex:1 1 200px}
+.compare-group{margin-top:1.6em}
+.compare-group h2{display:flex;align-items:baseline;gap:10px}
+.compare-list{list-style:none;padding:6px;margin:.6em 0 0;border-radius:var(--r-lg);background:var(--raised);border:1px solid var(--line)}
+.compare-list>li{padding:10px 12px;margin:0;max-width:none;border-radius:10px}
+.compare-list>li+li{border-top:1px solid var(--line)}
+.compare-list details{margin-top:6px}
+.compare-list summary{cursor:pointer;color:var(--accent);font-size:14px}
+.compare-kind{display:inline-block;font:600 12px/1.4 var(--sans);letter-spacing:.02em;padding:1px 7px;border-radius:6px;background:var(--surface-2);color:var(--text-2);margin-right:4px}
+.compare-removed .compare-list{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.compare-fields{margin:.4em 0 0;padding-left:1.2em;font-size:14.5px;color:var(--text-2)}
+.compare-fields li{margin:.3em 0;overflow-wrap:anywhere}
+.compare-filter select{font:400 14px/1.5 var(--sans);color:var(--text);background:var(--raised);border:1px solid var(--line-2);border-radius:var(--r);padding:9px 12px;min-height:44px}
+.compare-filter select:focus,.compare-filter input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.compare-group h2 .month-count{font:500 15px/1 var(--sans);color:var(--text-3);padding:3px 9px;border-radius:999px;background:var(--surface)}

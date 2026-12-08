@@ -108,10 +108,15 @@
   },
   "articles": {
     "portrait-swaps": "articles/portrait-swaps.md",
+    "ai-playtests": "articles/ai-playtests.md",
     "narrator-and-intents": "articles/narrator-and-intents.md",
+    "publish-checklist": "articles/publish-checklist.md",
     "region-maps": "articles/region-maps.md",
     "safe-saves": "articles/safe-saves.md",
     "save-a-world": "articles/save-a-world.md",
+    "troubleshooting": "articles/troubleshooting.md",
+    "glossary": "articles/glossary.md",
+    "scene-objects": "articles/scene-objects.md",
     "voices": "articles/voices.md"
   },
   "links": {

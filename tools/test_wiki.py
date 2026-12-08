@@ -1,5 +1,6 @@
 """Regression tests for source interpretation, Markdown safety and generated links."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -200,6 +201,13 @@ class OutputTests(unittest.TestCase):
         data = outputs['api/checker.json']
         self.assertEqual(set(data['branches']), {'prod', 'beta', 'alpha'})
         self.assertTrue(any(l['severity'] == 'error' for l in data['branches']['prod']['links']))
+        site.compare_page()
+        compare_html = outputs['compare.html']
+        self.assertIn('assets/compare.js', compare_html)
+        blob = re.search(r'id="compare-data">(.*?)</script>', compare_html, flags=re.S).group(1)
+        compare_data = json.loads(blob)
+        self.assertIsInstance(compare_data['components'], list)
+        self.assertTrue(compare_data['sample'])
         required = data['branches']['prod']['required']
         self.assertNotIn('creationTick', [f['field'] for f in required.get('Quest', [])])  # real worlds omit it: not required
         self.assertTrue(all(f['kind'] in ('string', 'number', 'array', 'enum', 'any') for fs in required.values() for f in fs))

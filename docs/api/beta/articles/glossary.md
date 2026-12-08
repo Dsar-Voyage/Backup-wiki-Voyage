@@ -1,0 +1,180 @@
+---
+title: "Glossary of Voyage terms"
+section: reference
+branches: [prod, beta, alpha]
+verified: 2026-12-08
+evidence:
+  - "This wiki's articles linked from each term, each verified on the date shown on its own page"
+  - "Official agent guide for each branch, component table, world edit loop, revision history and game modes sections, fetched 2026-12-08"
+  - "Starter world records and blank-world settings for production, 2026-12-08"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2 and Dec 5, 2026)"
+summary: "Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more."
+---
+These are the terms you meet when you build a Voyage world. Each definition is one or two sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
+
+## A to E
+
+**aiInstructions**:
+`initialGameState.aiInstructions` holds the world-wide instructions for each AI task, such as `generateStory`, `generateDialogue`, and `generateNPCIntents`. Each task has default sections plus a `custom` field. See [Narrator instructions and NPC intents](../guides/narrator-and-intents.md) and [aiInstructions](../prod/settings/aiInstructions.html).
+
+**Alpha, beta and prod**:
+Voyage's three branches, each with its own Creator API host. Alpha and beta can upgrade a draft beyond what production supports; on 2026-12-08 a blank world was v38 on production and beta and v39 on alpha. See [Saving and publishing safely](../guides/safe-saves.md).
+
+**alwaysRunNPCIntents**:
+`otherSettings.alwaysRunNPCIntents`, shown as "Always Run NPC Intents" in Studio's Other Settings, changes whether a separate NPC intents pass runs each turn outside combat. It is `false` in the blank world and can't change during play. See [Narrator instructions and NPC intents](../guides/narrator-and-intents.md) and [otherSettings](../prod/settings/otherSettings.html).
+
+**Area**:
+An `Area` is a place inside a location. On production and beta, a Location lists its areas as `"areas": {"<areaId>": true}`; on alpha, an Area names its Location in `Transform.parentId`. See [Area](../prod/records/Area.html) and [Building and saving a world](../guides/save-a-world.md).
+
+**Check Rating**:
+Studio's rating check. Since 2.64.0 it also rates world and mod covers, and after a moderation block, a draft that passes a rating check can be sent with "Submit for review." See the [Production changelog](../prod/changelog.html).
+
+**Compatibility revision**:
+`compatibilityRevision` is a revision number saved next to `heroesVersion`; a blank production world on 2026-12-08 was v38 revision 7. A revision bump can rewrite fields on the server, such as image links. See [Saving and publishing safely](../guides/safe-saves.md) and [compatibilityRevision](../prod/settings/compatibilityRevision.html).
+
+**Component**:
+The part of an entity that holds its record fields, under `components.<Type>`, such as `components.NPC`. Each world component replaces an older top-level list, such as `npcs`. See [Working with the v38 entity format](../guides/v38-entities.md).
+
+**Condition**:
+An entry in a trigger's `conditions` list that decides when it fires, such as `{"type": "story", "query": "..."}`. Keep gates in typed conditions, up to 5 per trigger. See [Trigger scripts](../engine/trigger-scripts.md).
+
+**Creator API**:
+A preview, server-to-server API under `/creator/v1` for editing Voyage worlds owned by the creator whose key is used. See [Building and saving a world](../guides/save-a-world.md).
+
+**Draft**:
+The saved, unpublished version of a world that Studio and the Creator API edit. A draft can change on the server without an edit from you, for example after a compatibility revision bump. See [Saving and publishing safely](../guides/safe-saves.md).
+
+**Effect**:
+An entry in a trigger's `effects` list that changes the game, such as `story`, `write-boolean`, `npc-portrait`, or `npc-placement`. One trigger applies at most 10 effects in a turn, including effects its script pushes. See [Trigger scripts](../engine/trigger-scripts.md).
+
+**Entity**:
+In v38, every world record is an entity in `initialGameState.entities`, keyed by its id and shaped as `{id, components: {...}}`. World-wide settings stay as top-level sections. See [Working with the v38 entity format](../guides/v38-entities.md).
+
+**Entity id**:
+The key of an entity. A valid id is eight ASCII letters, digits, underscores, or hyphens; ids the server generates differ per world, and `data.entityIds` maps your upload key to the new id. See [Working with the v38 entity format](../guides/v38-entities.md).
+
+**ETag and If-Match**:
+`GET /worlds/{shortId}` returns an `ETag` header; send it back as `If-Match` when you save. A stale value fails with `412 revision_conflict`. See [Building and saving a world](../guides/save-a-world.md).
+
+## G to P
+
+**Game mode**:
+A `GameMode` is a preset players can choose when starting a game. Its `instructions` guide the story while it is active, and `npcIntentInstructions` (up to 5,000 characters) guides NPC behavior planning. See [GameMode](../prod/records/GameMode.html) and [Narrator instructions and NPC intents](../guides/narrator-and-intents.md).
+
+**heroesVersion**:
+The world's engine version, such as 38 on production. Check it after every download; an older-format upload converts only if it keeps its original `heroesVersion` and `compatibilityRevision`. See [Building and saving a world](../guides/save-a-world.md) and [heroesVersion](../prod/settings/heroesVersion.html).
+
+**Idempotency-Key**:
+A header that every side-effecting `POST`, such as creating a record or upgrading a world, needs. Reuse a key only for an exact retry of the same request. See [Building and saving a world](../guides/save-a-world.md).
+
+**Item definition**:
+An `ItemDefinition` is an item type. Its `category` must match one of the world's item categories by exact id, and its `tier` names a key from `itemSettings.tiers`. See [ItemDefinition](../prod/records/ItemDefinition.html) and [Item tiers are required](../reference/item-tiers.md).
+
+**Item tier**:
+An entry in `itemSettings.tiers` with a display name, color, value range, and generation setting. Since 2.54.7 a world needs between 1 and 10 tiers. See [Item tiers are required](../reference/item-tiers.md).
+
+**Location**:
+A `Location` is a place inside a region that holds areas. Location and area images live in `images.establishingShot.imageUrl`. See [Location](../prod/records/Location.html) and [Region maps and world maps](../guides/region-maps.md).
+
+**Narrator**:
+The AI task that writes the story each turn, steered by `aiInstructions.generateStory`. It cannot reliably keep a tally or track dates over many turns on its own. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+
+**NPC**:
+An `NPC` is a character record. Its authored text (`basicInfo`, `hiddenInfo`, `personality`, `abilities`), tier, level, and max HP stay fixed in play; relationship, health, party membership, portrait, and placement can change. See [NPC](../prod/records/NPC.html) and [NPC records](../engine/npc-records.md).
+
+**NPC intents**:
+The AI task, `generateNPCIntents`, that plans what NPCs try to do. Since late 2026 it covers combat, and it returns an empty list when no fight is underway. See [Narrator instructions and NPC intents](../guides/narrator-and-intents.md).
+
+**NPC type**:
+An `NPCType` holds shared `vulnerabilities`, `resistances`, and `immunities` for NPCs. Its arrays are inherited at runtime, and an NPC-level immunity beats the type's resistance. See [NPCType](../prod/records/NPCType.html) and [How damage and healing are calculated](../engine/combat-damage.md).
+
+**Party**:
+The player's group, held in the server-managed `Party` component. Only party NPCs level with the party. See [NPC records](../engine/npc-records.md).
+
+**Phase (planning and state)**:
+When a trigger runs. Triggers with an `action`, `action-text`, or `action-success-level` condition run in the planning phase and reach the narrator the same turn; all others run in the state phase after the turn, and `phase: "planning"` moves a mechanical trigger. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
+
+**Premade character**:
+A `PremadeCharacter` is a ready-made player character with `traits` and an optional `worldVoiceId`. Premade characters converted to v38 all got generated ids. See [PremadeCharacter](../prod/records/PremadeCharacter.html) and [Working with the v38 entity format](../guides/v38-entities.md).
+
+**properName**:
+An NPC's true name behind a public name, such as a title or alias, in the `properName` field. Setting it stopped duplicate NPCs when the story used the real name. See [NPC records](../engine/npc-records.md).
+
+**Publish**:
+Making the draft the version players play. Publishing on production does not downgrade a draft, and the response always shows `visibility: private`. See [Saving and publishing safely](../guides/safe-saves.md) and [Before you publish](../guides/publish-checklist.md).
+
+## Q to S
+
+**Quest**:
+A `Quest` is a world definition with fields such as `questSource`, `questLocation`, `status`, and `mainObjective`. Quest triggers (`QuestTrigger`) are separate records, and the server may regenerate quest-progress triggers itself. See [Quest](../prod/records/Quest.html), [QuestTrigger](../prod/records/QuestTrigger.html), and [Saving and publishing safely](../guides/safe-saves.md).
+
+**Realm**:
+A `Realm` is the top level of the map. Each region names its realm in `realm`. See [Realm](../prod/records/Realm.html) and [Region maps and world maps](../guides/region-maps.md).
+
+**Recurring**:
+The trigger field `recurring`. With `recurring: false` a trigger is a one-shot; a recurring trigger can fire again on later turns. See [Trigger recipes](../guides/trigger-recipes.md#7-a-one-shot-that-retries-until-it-is-done).
+
+**Region**:
+A `Region` is one cell of the world map grid, with `name`, `basicInfo`, numeric `x` and `y`, and usually a square map image in `images.map.imageUrl`. `locationSettings.regionMapBorderFeatheringEnabled` controls the soft fade at region edges. See [Region](../prod/records/Region.html) and [Region maps and world maps](../guides/region-maps.md).
+
+**Revision**:
+An immutable saved draft, listed by `GET /worlds/{shortId}/revisions`. Restoring one is forward-only: it saves the old content as a new head revision. See the [Official guide index](../prod/guide.html).
+
+**Scene strip**:
+The row of NPC portraits shown in a scene, `partyState.sceneNPCs` in a save. In v38 an NPC joins when the story names them or an `npc-placement` effect moves them there. See [The scene strip and NPC placement](../engine/scene-strip.md).
+
+**Script**:
+JavaScript in a trigger's `script` field, run at the top level of a sandboxed isolate. Scripts in one phase share a 500 ms budget per tick, and a skipped script still leaves the trigger's typed effects to apply. See [Trigger scripts](../engine/trigger-scripts.md).
+
+**Script kill**:
+A script stopped mid-turn in a very large world ("Isolate was disposed during execution" in the logs). In testing, kills followed the number of objects loaded into the isolate, not the size in bytes. See [Script kills and the object budget](../engine/script-kills.md).
+
+**State Editor**:
+A tool for editing the entities of a running game. Production's December 2, 2026 notes say it groups entities by type and no longer fails on one entity in a large game. See the [Production changelog](../prod/changelog.html).
+
+**Storage**:
+Script data under `storage`. A value a script writes is visible to later triggers in the same turn; store each value as one JSON string per key, and clear one by setting it to `""`. See [Trigger recipes](../guides/trigger-recipes.md).
+
+**Story start**:
+A `StoryStart` is an opening players can pick, with a `description`, the opening `storyStart` text, starting `locations` and `locationAreas`, and `startingQuests`. See [StoryStart](../prod/records/StoryStart.html).
+
+**Studio**:
+Creator Studio, Voyage's world editor. Since v38 it shows a copyable ID next to each record's title. See the [Production changelog](../prod/changelog.html).
+
+## T to W
+
+**Template**:
+The empty `"Template": {}` component that marks world definitions such as items, traits, quests, triggers, and voices. The server manages it, and a `Trait` or `Quest` without it failed validation. See [Building and saving a world](../guides/save-a-world.md).
+
+**Trait**:
+A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See [Trait](../prod/records/Trait.html) and [TraitCategory](../prod/records/TraitCategory.html).
+
+**Trait narrative effects**:
+The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters, while the validator allows 6,000 for description plus narrative effects. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+
+**Trigger**:
+A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `effects`, and an optional `script`. See [TriggerDefinition](../prod/records/TriggerDefinition.html) and [Trigger recipes](../guides/trigger-recipes.md).
+
+**Usage**:
+The allowance that paid AI features draw on. AI-generated media, such as a generated region map, needs a paid plan and uses its Usage, and AI Playtests use weekly Usage or bought Credits; uploading your own image uses none. See [Region maps and world maps](../guides/region-maps.md) and [Studio AI Playtests](../guides/ai-playtests.md).
+
+**Validation**:
+`POST /validate` checks a world at the `draft` stage or the stronger `publish` stage. It never saves, and passing it does not prove a save kept your content. See [Building and saving a world](../guides/save-a-world.md) and [Validator messages](../messages.html).
+
+**World lore**:
+A `WorldLore` entry has a `name` and `text`. A lore entry named after an event, with the date written out, helped keep dates from drifting. See [WorldLore](../prod/records/WorldLore.html) and [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+
+**World voice and voiceTag**:
+A `WorldVoice` is a reusable voice for character dialogue. Its `voiceTag` names a base voice by description, and an NPC or premade character uses it through `worldVoiceId`. See [WorldVoice](../prod/records/WorldVoice.html) and [Voices and voice tags](../reference/voices.md).
+
+**write-boolean**:
+A typed effect that sets a named flag, such as `{"type": "write-boolean", "key": "festivalOpened", "operator": "set", "value": true}`. Other triggers' conditions don't see it in the same turn. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
+
+## Summary
+
+- In v38 every record is an entity with an id and components; world definitions also carry `"Template": {}`.
+- Triggers have conditions, effects, and an optional script, and run in the planning or state phase.
+- The narrator writes the story; NPC intents now plan combat.
+- Save with an `ETag` in `If-Match`, validate at both stages, and publish from the branch you work on.
+
+**Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Troubleshooting: symptom, cause, fix](../guides/troubleshooting.md), [Before you publish: a checklist](../guides/publish-checklist.md).

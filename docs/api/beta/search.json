@@ -840,8 +840,18 @@
     "kind": "Engine"
   },
   {
+    "title": "Studio AI Playtests",
+    "url": "../../articles/ai-playtests.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Narrator instructions and NPC intents",
     "url": "../../articles/narrator-and-intents.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Before you publish: a checklist",
+    "url": "../../articles/publish-checklist.html",
     "kind": "Guides"
   },
   {
@@ -865,13 +875,28 @@
     "kind": "Guides"
   },
   {
+    "title": "Troubleshooting: symptom, cause, fix",
+    "url": "../../articles/troubleshooting.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Working with the v38 entity format",
     "url": "../../articles/v38-entities.html",
     "kind": "Guides"
   },
   {
+    "title": "Glossary of Voyage terms",
+    "url": "../../articles/glossary.html",
+    "kind": "Reference"
+  },
+  {
     "title": "Item tiers are required",
     "url": "../../articles/item-tiers.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Scene objects and the story header",
+    "url": "../../articles/scene-objects.html",
     "kind": "Reference"
   },
   {
@@ -887,6 +912,11 @@
   {
     "title": "World checker",
     "url": "../../checker.html",
+    "kind": "Tool"
+  },
+  {
+    "title": "Compare world files",
+    "url": "../../compare.html",
     "kind": "Tool"
   },
   {

@@ -158,6 +158,8 @@ ICON = {
     'message': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5z"/><path d="M12 8.5v3M12 13.6v.1"/></svg>',
     'bolt': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.5L5.5 13.5H12l-1 7 7.5-10H12z"/></svg>',
     'voice': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4.5v15M16 8v8M20 10.5v3"/></svg>',
+    'compare': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h4M16 16h4M4 12h4M16 12h4"/></svg>',
+    'help': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2-2.4 3.6"/><circle cx="12" cy="17" r=".9"/></svg>',
     'feed': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 10.5a8.5 8.5 0 0 1 8.5 8.5"/><circle cx="6" cy="18" r="1.6"/></svg>',
 }
 
@@ -425,7 +427,7 @@ class Site:
                 raise ValueError('Duplicate article slug: ' + article_slug)
             self.articles.append(dict(meta, slug=article_slug, body=body, source=source,
                                       source_path=path.relative_to(ROOT).as_posix(), file=path.resolve()))
-        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html'))
+        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html', 'compare.html'))
         self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
         for branch, data in self.branches.items():
@@ -481,7 +483,7 @@ class Site:
         for key, label in (('guides', 'Guides'), ('engine', 'Engine notes'), ('reference', 'Reference notes')):
             group(key, label, [item('articles/' + a['slug'] + '.html', a['title']) for a in self.articles
                                if a['section'] == key and (not page.branch or page.branch in a['branches'])])
-        group('tools', 'Tools', [item('checker.html', 'World checker'), item('messages.html', 'Validator messages')])
+        group('tools', 'Tools', [item('checker.html', 'World checker'), item('compare.html', 'Compare world files'), item('messages.html', 'Validator messages')])
         group('site', 'All branches', [item('changelog.html', 'Changelog'), item('versions.html', 'Version timeline'),
                                        item('creator-changes.html', 'Creator changes'), item('changes.html', 'Branch comparison'),
                                        item('agents.html', 'For agents'), item('search.html', 'Search directory')])
@@ -660,9 +662,9 @@ class Site:
                  ('changes.html', 'branch', 'Compare branches', 'What differs between prod, beta and alpha.', False),
                  ('#articles', 'article', 'Community articles', 'Tested notes on the engine and on saving.', False),
                  ('agents.html', 'terminal', 'For agents', 'Small structured files for grounded answers.', False))
-        tiles += tuple(t for t in (('articles/trigger-recipes.html', 'bolt', 'Trigger recipes', 'Patterns that held up in live play.', False),
-                                   ('articles/voices.html', 'voice', 'Voices', 'World Voices, voice tags and what is known.', False))
-                       if t[0][9:-5] in slugs)
+        tiles += tuple(t for t in (('compare.html', 'compare', 'Compare world files', 'See what changed between two versions of a world.', False),
+                                   ('articles/troubleshooting.html', 'help', 'Troubleshooting', 'Common symptoms, their causes and fixes.', False))
+                       if not t[0].startswith('articles/') or t[0][9:-5] in slugs)
         page.add('<nav class="tiles" aria-label="Jump to a section">' + ''.join(
             '<a class="tile" href="' + esc(relative(target, page.path)) + '"' + (' ' + per_branch(target.split('/', 1)[1]) if aware else '') + '>' +
             '<span class="tile-icon" aria-hidden="true">' + ICON[icon] + '</span><span class="tile-text"><strong>' + esc(title) + '</strong><span>' +
@@ -1413,6 +1415,32 @@ class Site:
                 return {'url': 'articles/' + slug_name + '.html', 'label': 'Read: ' + a['title']}
         return None
 
+    def compare_page(self):
+        page = Page(self, 'compare.html', 'Compare world files', kind='Tool',
+                    lead='Choose an older and a newer copy of a world to see which records were added, removed or changed. Both files are read in your browser and never leave this page.')
+        prod = self.branches['prod']
+        sample = (prod['starter'] or {}).get('entities') or {}
+        drop = lambda side, title, hint: ('<label class="checker-drop compare-drop" for="compare-' + side + '"><span class="checker-drop-icon" aria-hidden="true">' + ICON['file'] +
+                                          '</span><strong>' + title + '</strong><span class="small muted compare-file">' + hint + '</span>'
+                                          '<input id="compare-' + side + '" type="file" accept=".json,application/json"></label>')
+        page.add('<form class="checker" data-compare><div class="compare-drops">' +
+                 drop('old', 'Older file', 'Your backup or the last published copy') + drop('new', 'Newer file', 'The copy you are about to save') +
+                 '</div><div class="checker-row"><button type="submit" class="button-link primary">Compare</button>'
+                 '<button type="button" class="button-link ghost" data-compare-sample>Try a sample</button></div></form>'
+                 '<div id="compare-results" class="checker-results" tabindex="-1" aria-live="polite" hidden></div>')
+        page.h('What it compares', 'what-it-compares')
+        page.add('<ul><li>Records are matched by entity id (or by section and key in older files). A record in only the older file is <strong>removed</strong>; one in only the newer file is <strong>added</strong>.</li>'
+                 '<li>For a changed record, each changed field is listed with its path. Long text shows the change in length rather than the text itself.</li>'
+                 '<li>Settings outside the records, such as <code>locationSettings</code> or <code>aiInstructions</code>, are listed as setting changes.</li>'
+                 '<li>It reads files from the Creator API (<code>{data: {world: …}}</code>), world save bodies and plain world documents.</li></ul>')
+        page.add('<p>Use it before a full-document save: a removed record you did not mean to remove also breaks every link and trigger that pointed at it. '
+                 'See ' + page.a('articles/save-a-world.html', 'Building and saving a world') + ' and the ' + page.a('checker.html', 'World checker') + '.</p>')
+        page.h('Privacy', 'privacy')
+        page.add('<p>The page has no upload code: the files are read with your browser’s file reader and compared on this page. The site’s security policy only lets it fetch files from this wiki.</p>')
+        data = json.dumps(public_data({'components': list(prod['components']), 'sample': sample}), ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
+        page.add('<script type="application/json" id="compare-data">' + data + '</script><script src="' + esc(relative('assets/compare.js', page.path)) + '" defer></script>')
+        page.finish()
+
     def checker_page(self):
         page = Page(self, 'checker.html', 'World checker', kind='Tool',
                     lead='Check a world file before you save it. The file is read in your browser and never leaves this page.', machine='api/checker.json')
@@ -1593,7 +1621,7 @@ class Site:
             (DOCS / name).write_bytes(value)
         if not (DOCS / '.nojekyll').exists():
             (DOCS / '.nojekyll').write_bytes(b'')
-        for name in ('site.css', 'site.js', 'checker.js'):
+        for name in ('site.css', 'site.js', 'checker.js', 'compare.js'):
             self.write('assets/' + name, (ROOT / 'tools/site_assets' / name).read_text(encoding='utf-8'))
         self.write('api/diff.json', self.diff)
         self.landing()
@@ -1610,6 +1638,7 @@ class Site:
         self.articles_pages()
         self.agents_page()
         self.checker_page()
+        self.compare_page()
         self.messages_page()
         self.search_page()
         self.write('search-index.json', self.search)
