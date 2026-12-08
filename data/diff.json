@@ -1,9 +1,9 @@
 {
   "format_version": 1,
   "source_sha256": {
-    "data/fields/alpha.json": "5a5a4749b39981038e248ae5f110a7ddd08397eca8cf8bd0297b6b8350b5245d",
-    "data/fields/beta.json": "213f79f7c54f5f56f17c75f6777a266cbcb13693a7960f7306d4b2f0ae54fc48",
-    "data/fields/prod.json": "5fd6f982c167782abf3b203691e0ca194f036d97353e005724f2187ced6e514b",
+    "data/fields/alpha.json": "67396893a033db2fc99d2f7b02b9ba56651e4c0b739bd9191c1344a7daf18e4d",
+    "data/fields/beta.json": "f5acdc6b5d99a8c4a6ab08d04f12070689f004b90528157b0b682d8b1b9bc852",
+    "data/fields/prod.json": "dd42d216c6fad7919465486c6bf79507c679ee8e12057f65119e026b15d67464",
     "skeleton/alpha/version.json": "7a65a9474831e36f9d0400accd90c0833e0073437149ed7384145de8757e425a",
     "skeleton/alpha/world.json": "b8c95bf0a0b9954baf174ff21b79d299a82b0f04234721b8ce2ed0ff227069a3",
     "skeleton/beta/version.json": "ac45490638733bc2b8a49073fb347e12857c7b087db1b7ac46fe861184fbe1cb",

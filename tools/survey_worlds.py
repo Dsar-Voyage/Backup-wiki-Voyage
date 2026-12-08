@@ -28,9 +28,10 @@ def main():
             f = out / ("%s_%d.json" % (branch, n))
             f.write_text(json.dumps(res), encoding="utf-8")
             files.append(str(f))
-        note = ("Field paths seen in %d real worlds read through the %s host, which converts a world to the branch's "
-                "current format on read. Names, types and counts; values only for enum-like fields. {id} = a map "
-                "keyed by record ids." % (len(ids), branch))
+        note = ("Field paths shared by all %d real worlds read through the %s host, which converts a world to the "
+                "branch's current format on read. Setting paths limited to those in the blank world. Names, types and "
+                "counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published)."
+                % (len(ids), branch))
         subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "field_inventory.py"), branch,
                         "--note=" + note] + files, check=True)
         print(branch, "surveyed", len(files))
