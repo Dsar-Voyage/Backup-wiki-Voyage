@@ -248,7 +248,7 @@ class Page:
         sidebar = self.site.sidebar(self)
         home = relative('index.html', self.path)
         brand = ('<a class="brand" href="' + esc(home) + '"><span class="brand-name">' + esc(SITE_NAME) +
-                 '</span><span class="brand-by">by Dsar-Voyage</span></a>')
+                 '</span><span class="brand-by">by Dsar</span></a>')
         data = self.site.branches[branch]
         v = version_summary(data)
         if self.branch:
@@ -305,7 +305,7 @@ class Page:
 <nav class="branches" aria-label="Branch">%s</nav><button type="button" class="icon-btn theme-toggle js-only" aria-label="Switch to light theme">%s</button></div></div></header>
 <div class="shell">%s<div class="scrim" hidden></div>
 <main id="main" tabindex="-1">%s
-<footer class="site-footer"><p>Community-run reference by Dsar-Voyage. Not affiliated with Latitude or Voyage. Facts come from Voyage’s public Creator API contract, the official validator and tested play; each page says which.</p><div class="footer-links"><a href="%s">GitHub repository</a><span>Last built %s UTC</span></div></footer></main></div>
+<footer class="site-footer"><p>Community-run reference by Dsar. Not affiliated with Latitude or Voyage. Facts come from Voyage’s public Creator API contract, the official validator and tested play; each page says which.</p><div class="footer-links"><a href="%s">GitHub repository</a><span>Last built %s UTC</span></div></footer></main></div>
 <nav class="dock" aria-label="Quick navigation"><div class="dock-bar"><a class="dock-item" href="%s" aria-label="Home">%s</a><button type="button" class="dock-item dock-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Browse pages">%s</button><button type="button" class="dock-item dock-search" aria-label="Search">%s</button><details class="dock-branch"><summary class="dock-item" aria-label="Branch"><span data-current-branch>%s</span></summary><div class="dock-menu" role="menu">%s</div></details></div><a class="dock-build" href="%s" data-branch-links="%s" aria-label="Start building">%s</a></nav>
 <div class="toast" role="status" hidden></div></body></html>
 """ % (branch, description, esc(self.title), esc(SITE_NAME), relative('assets/site.css', self.path),

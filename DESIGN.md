@@ -104,7 +104,7 @@ components:
 
 ## Overview
 
-The wiki should look like it belongs next to voyage.io. A creator moving between the game and the reference should feel at home in both. It is still a reading reference, so the look stays quiet behind the text. The palette and type come from Voyage's site as observed on 2026-12-08 (computed styles only; no Voyage assets, logo or wordmark are used): a black ground, IBM Plex Serif headings over IBM Plex Sans, a sky-blue accent, rounded raised surfaces, and a floating dock on phones. It is community-run: our own name, "by Dsar-Voyage", and a not-affiliated line on every page.
+The wiki should look like it belongs next to voyage.io. A creator moving between the game and the reference should feel at home in both. It is still a reading reference, so the look stays quiet behind the text. The palette and type come from Voyage's site as observed on 2026-12-08 (computed styles only; no Voyage assets, logo or wordmark are used): a black ground, IBM Plex Serif headings over IBM Plex Sans, a sky-blue accent, rounded raised surfaces, and a floating dock on phones. It is community-run: our own name, "by Dsar", and a not-affiliated line on every page.
 
 Dark is the default. Light is a reader choice, stored per browser, and is designed with the same structure. The earlier "Drawing Sheet" direction was built and rejected by Dsar on 2026-12-08. It is gone and must not come back.
 
@@ -189,7 +189,7 @@ A floating glass pill with four icon buttons (Home, Browse, Search, Branch) and 
 
 ### Do:
 - Match voyage.io's materials: black ground, Plex Serif over Plex Sans, sky accent, rounded surfaces.
-- Keep "by Dsar-Voyage" and the not-affiliated footer on every page.
+- Keep "by Dsar" and the not-affiliated footer on every page.
 - Design every new component for the phone first: stacked, thumb-reachable, no sideways page scroll.
 
 ### Don't:

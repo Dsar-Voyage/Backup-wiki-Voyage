@@ -38,7 +38,7 @@ Every fact is evidence-backed: fetched official sources, validator probes run ag
 
 ## Brand Commitments
 
-- Carries Dsar-Voyage branding (confirmed by Dsar, 2026-12-08); still clearly unofficial and not Latitude's.
+- Credited "by Dsar" (Dsar, 2026-12-08; earlier "Dsar-Voyage"); still clearly unofficial and not Latitude's.
 - Dsar's feedback: the previous look "feels like a generic codex site".
 - American spelling.
 

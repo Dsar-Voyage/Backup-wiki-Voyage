@@ -1,5 +1,5 @@
 ---
-title: "Getting reliable behaviour from the narrator"
+title: "Getting reliable behavior from the narrator"
 section: engine
 branches: [prod, beta]
 verified: 2026-11-05

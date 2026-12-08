@@ -22,7 +22,7 @@ Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Docum
 ## Articles for this branch
 - How damage and healing are calculated: articles/combat-damage.md
 - Images, uploads and approval: articles/images-uploads.md
-- Getting reliable behaviour from the narrator: articles/narrator-reliability.md
+- Getting reliable behavior from the narrator: articles/narrator-reliability.md
 - NPC records: what can change in play: articles/npc-records.md
 - The scene strip and NPC placement (v38): articles/scene-strip.md
 - Script kills and the object budget: articles/script-kills.md

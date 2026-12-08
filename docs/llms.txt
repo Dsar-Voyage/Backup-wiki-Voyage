@@ -14,7 +14,7 @@ Community-run, not affiliated with Latitude. A reference for building Voyage wor
 ## Articles (markdown source)
 - How damage and healing are calculated [prod, beta]: api/articles/combat-damage.md
 - Images, uploads and approval [prod, beta]: api/articles/images-uploads.md
-- Getting reliable behaviour from the narrator [prod, beta]: api/articles/narrator-reliability.md
+- Getting reliable behavior from the narrator [prod, beta]: api/articles/narrator-reliability.md
 - NPC records: what can change in play [prod, beta]: api/articles/npc-records.md
 - The scene strip and NPC placement (v38) [prod, beta]: api/articles/scene-strip.md
 - Script kills and the object budget [prod, beta]: api/articles/script-kills.md
