@@ -130,11 +130,12 @@
     "content/guides/trigger-recipes.md",
     "content/guides/troubleshooting.md",
     "content/guides/v38-entities.md",
+    "content/guides/world-analytics.md",
     "content/reference/glossary.md",
     "content/reference/item-tiers.md",
     "content/reference/limits.md",
     "content/reference/scene-objects.md",
     "content/reference/voices.md"
   ],
-  "html_pages": 212
+  "html_pages": 214
 }

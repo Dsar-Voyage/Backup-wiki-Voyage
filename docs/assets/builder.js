@@ -51,20 +51,20 @@
     return '<div class="builder-field">' + label + input + '</div>';
   }
 
-  function renderFields(card) {
+  function renderFields(card, values) {
     const kind = card.dataset.kind;
     const variants = spec()[kind][card.dataset.type] || [];
     const variant = variants[Number(card.querySelector('[data-variant]') ? card.querySelector('[data-variant]').value : 0)] || variants[0];
-    const example = (variant && variant.example) || {};
+    const example = values || (variant && variant.example) || {};
     card.querySelector('.builder-fields').innerHTML = variant
       ? variant.fields.map(f => control(f, example[f.name], card.dataset.uid)).join('') || '<p class="small muted">No fields.</p>'
       : '<p class="small muted">Not accepted on this branch.</p>';
   }
 
-  function addEntry(kind, type) {
-    if (lists[kind].children.length >= MAX[kind]) return;
+  function addEntry(kind, type, values) {
+    if (lists[kind].children.length >= MAX[kind]) return false;
     const variants = spec()[kind][type];
-    if (!variants) return;
+    if (!variants) return false;
     counter += 1;
     const card = document.createElement('div');
     card.className = 'builder-entry';
@@ -78,8 +78,54 @@
     card.innerHTML = '<div class="builder-entry-head"><code>' + esc(type) + '</code>' + variantSelect +
       '<button type="button" class="button-link ghost builder-remove" aria-label="Remove ' + esc(type) + '">Remove</button></div><div class="builder-fields"></div>';
     lists[kind].appendChild(card);
-    renderFields(card);
+    if (values && variants.length > 1) {
+      // Pick the shape whose fields hold every field the entry has, preferring one whose enum options fit its values.
+      const keys = Object.keys(values).filter(k => k !== 'type');
+      const fits = v => keys.every(k => v.fields.some(f => f.name === k && (f.kind !== 'enum' || f.options.includes(String(values[k])))));
+      const index = Math.max(0, variants.findIndex(fits));
+      card.querySelector('[data-variant]').value = String(index);
+    }
+    renderFields(card, values);
     update();
+    return true;
+  }
+
+  function clearEntries() {
+    lists.conditions.innerHTML = '';
+    lists.effects.innerHTML = '';
+  }
+
+  // A pasted record can be {id, components: {TriggerDefinition}}, an entities entry {"trig0101": {...}},
+  // {TriggerDefinition: {...}} or the TriggerDefinition itself.
+  function findTrigger(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    if (Array.isArray(value.conditions) || Array.isArray(value.effects)) return {def: value};
+    if (value.TriggerDefinition) return {def: value.TriggerDefinition, id: value.id};
+    if (value.components && value.components.TriggerDefinition) return {def: value.components.TriggerDefinition, id: value.id};
+    const keys = Object.keys(value);
+    if (keys.length === 1) {
+      const inner = findTrigger(value[keys[0]]);
+      if (inner) return {def: inner.def, id: inner.id || keys[0]};
+    }
+    return null;
+  }
+
+  function loadTrigger(def, id) {
+    clearEntries();
+    const skipped = [];
+    if (id) idInput.value = id;
+    nameInput.value = typeof def.name === 'string' ? def.name : '';
+    recurring.checked = def.recurring === true;
+    phase.value = def.phase === 'planning' ? 'planning' : '';
+    script.value = typeof def.script === 'string' ? def.script : '';
+    for (const kind of ['conditions', 'effects']) {
+      for (const entry of Array.isArray(def[kind]) ? def[kind] : []) {
+        const ok = entry && typeof entry.type === 'string' && addEntry(kind, entry.type, entry);
+        if (!ok) skipped.push((entry && entry.type) || '?');
+      }
+    }
+    update();
+    return skipped;
   }
 
   function readValue(input) {
@@ -159,6 +205,7 @@
     if (remove) { remove.closest('.builder-entry').remove(); update(); }
   });
   form.addEventListener('change', event => {
+    if (event.target.id === 'builder-preset' || event.target.id === 'builder-paste') return;
     if (event.target.matches('[data-variant]')) renderFields(event.target.closest('.builder-entry'));
     if (event.target === branchSelect) {
       fillPicks();
@@ -166,11 +213,49 @@
     }
     update();
   });
-  form.addEventListener('input', update);
+  form.addEventListener('input', event => { if (event.target.id !== 'builder-paste') update(); });
   form.addEventListener('submit', event => event.preventDefault());
 
+  const presetSelect = document.getElementById('builder-preset');
+  const pasteBox = document.getElementById('builder-paste');
+  const loadNote = form.querySelector('[data-load-note]');
+  const presets = Object.fromEntries((DATA.presets || []).map(p => [p.id, p]));
+
+  function sampleTrigger() {
+    clearEntries();
+    idInput.value = 'trig0101';
+    nameInput.value = 'Festival opens';
+    recurring.checked = false;
+    phase.value = '';
+    script.value = '';
+    addEntry('conditions', spec().conditions['party-location'] ? 'party-location' : Object.keys(spec().conditions)[0]);
+    addEntry('effects', spec().effects.story ? 'story' : Object.keys(spec().effects)[0]);
+    addEntry('effects', spec().effects['write-boolean'] ? 'write-boolean' : Object.keys(spec().effects)[0]);
+  }
+
+  function choosePreset(key) {
+    const preset = presets[key];
+    if (preset) loadTrigger(preset.trigger, preset.record);
+    else sampleTrigger();
+  }
+
+  presetSelect.addEventListener('change', event => {
+    event.stopPropagation();
+    choosePreset(presetSelect.value);
+    try { history.replaceState(null, '', presetSelect.value ? '#' + presetSelect.value : location.pathname); } catch (_) { /* ignore */ }
+  });
+  form.querySelector('[data-load]').addEventListener('click', () => {
+    let value;
+    try { value = JSON.parse(pasteBox.value); } catch (error) { loadNote.textContent = 'That is not valid JSON: ' + error.message; return; }
+    const found = findTrigger(value);
+    if (!found) { loadNote.textContent = 'No trigger found. Paste a record with a TriggerDefinition, or the TriggerDefinition itself.'; return; }
+    const skipped = loadTrigger(found.def, found.id);
+    presetSelect.value = '';
+    loadNote.textContent = 'Loaded.' + (skipped.length ? ' Left out, not accepted on this branch or over the limit: ' + skipped.join(', ') + '.' : '');
+  });
+
   fillPicks();
-  addEntry('conditions', spec().conditions['party-location'] ? 'party-location' : Object.keys(spec().conditions)[0]);
-  addEntry('effects', spec().effects.story ? 'story' : Object.keys(spec().effects)[0]);
-  addEntry('effects', spec().effects['write-boolean'] ? 'write-boolean' : Object.keys(spec().effects)[0]);
+  const start = decodeURIComponent(location.hash.slice(1));
+  if (presets[start]) presetSelect.value = start;
+  choosePreset(presets[start] ? start : '');
 })();

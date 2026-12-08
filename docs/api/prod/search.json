@@ -895,6 +895,11 @@
     "kind": "Guides"
   },
   {
+    "title": "Reading your world's analytics",
+    "url": "../../articles/world-analytics.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Glossary of Voyage terms",
     "url": "../../articles/glossary.html",
     "kind": "Reference"
@@ -942,6 +947,11 @@
   {
     "title": "Trigger conditions",
     "url": "../../conditions.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Trigger effects",
+    "url": "../../effects.html",
     "kind": "Reference"
   },
   {

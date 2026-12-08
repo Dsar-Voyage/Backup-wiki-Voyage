@@ -29,6 +29,7 @@ Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Doc
 - Saving and publishing safely through the API: articles/safe-saves.md
 - Building and saving a world through the Creator API: articles/save-a-world.md
 - Troubleshooting: symptom, cause, fix: articles/troubleshooting.md
+- Reading your world's analytics: articles/world-analytics.md
 - Glossary of Voyage terms: articles/glossary.md
 - Limits: articles/limits.md
 - Scene objects and the story header: articles/scene-objects.md

@@ -39,6 +39,7 @@ Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Docum
 - Trigger recipes: articles/trigger-recipes.md
 - Troubleshooting: symptom, cause, fix: articles/troubleshooting.md
 - Working with the v38 entity format: articles/v38-entities.md
+- Reading your world's analytics: articles/world-analytics.md
 - Glossary of Voyage terms: articles/glossary.md
 - Item tiers are required: articles/item-tiers.md
 - Limits: articles/limits.md

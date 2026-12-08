@@ -576,3 +576,8 @@ button.button-link.primary{background:var(--accent)}
 .builder-warnings:empty{display:none}
 .builder-warnings li+li{margin-top:6px}
 code.cond-example{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-bottom:4px}
+.builder-paste{border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 16px;background:var(--raised)}
+.builder-paste[open]{padding-bottom:16px}
+.builder-paste summary{cursor:pointer;font:500 14px/1.6 var(--sans);color:var(--text-2)}
+.builder-paste[open] summary{margin-bottom:10px}
+.builder-paste .checker-row{margin-top:10px}

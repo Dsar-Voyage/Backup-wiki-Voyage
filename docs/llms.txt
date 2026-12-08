@@ -31,6 +31,7 @@ Community-run, not affiliated with Latitude. A reference for building Voyage wor
 - Trigger recipes [prod, beta]: api/articles/trigger-recipes.md
 - Troubleshooting: symptom, cause, fix [prod, beta, alpha]: api/articles/troubleshooting.md
 - Working with the v38 entity format [prod, beta]: api/articles/v38-entities.md
+- Reading your world's analytics [prod, beta, alpha]: api/articles/world-analytics.md
 - Glossary of Voyage terms [prod, beta, alpha]: api/articles/glossary.md
 - Item tiers are required [prod, beta]: api/articles/item-tiers.md
 - Limits [prod, beta, alpha]: api/articles/limits.md

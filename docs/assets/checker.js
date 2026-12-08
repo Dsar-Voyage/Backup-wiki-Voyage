@@ -245,6 +245,38 @@
         for (const child of Array.isArray(item) ? item : Object.values(item)) if (child && typeof child === 'object') stack.push(child);
       }
     }
+    // Storage keys that conditions read but nothing writes: no write-* effect, no starting storage value, and no
+    // script that even mentions the name. Usually a typo, and the condition then never matches.
+    const reads = new Map();
+    const written = new Set(isObject(state.storage) ? Object.keys(state.storage) : []);
+    let scriptText = '';
+    for (const id of ids) {
+      const stack = [entities[id].components];
+      while (stack.length) {
+        const item = stack.pop();
+        if (!item || typeof item !== 'object') continue;
+        if (!Array.isArray(item)) {
+          if (typeof item.type === 'string' && typeof item.key === 'string') {
+            if (item.type.startsWith('read-')) {
+              if (!reads.has(item.key)) reads.set(item.key, new Set());
+              reads.get(item.key).add(label(id));
+            } else if (item.type.startsWith('write-')) written.add(item.key);
+          }
+          for (const [key, value] of Object.entries(item)) if (/script/i.test(key) && typeof value === 'string') scriptText += '\n' + value;
+        }
+        for (const child of Array.isArray(item) ? item : Object.values(item)) if (child && typeof child === 'object') stack.push(child);
+      }
+    }
+    const unwritten = [];
+    for (const [key, where] of reads) {
+      if (written.has(key)) continue;
+      const word = new RegExp('(^|[^\\w$])' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\w$])');
+      if (word.test(scriptText)) continue;
+      const list = [...where];
+      unwritten.push(code(key) + ' read by ' + list.slice(0, 3).join(', ') + (list.length > 3 ? ' and ' + (list.length - 3) + ' more' : ''));
+    }
+    if (unwritten.length) add('warning', 'storage-keys', plural(unwritten.length, 'storage key') + ' read but never written',
+      'A condition reads these keys, but no ' + code('write-*') + ' effect sets them, the world has no starting value for them, and no script mentions them. Often a typo; such a condition never matches.', unwritten);
     if (malformed.length) add('error', 'triggers', plural(malformed.length, 'trigger') + ' missing conditions or effects',
       'The validator rejects a trigger without both lists (“missing conditions or effects”). Empty lists are allowed.', malformed);
     if (returns.length) add('error', 'scripts', plural(returns.length, 'script') + ' with a top-level ' + code('return'),

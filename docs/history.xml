@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Voyage field history</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.xml</id>
+<link rel="self" href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.xml"/>
+<link rel="alternate" href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html"/>
+<updated>2026-12-02T00:00:00Z</updated>
+<author><name>Dsar</name></author>
+<subtitle>Names added to or removed from Voyage’s official sources: Creator API endpoints and schemas, components, settings and the document version.</subtitle>
+<entry>
+<title>[API description] Endpoints, Schemas, Schema fields, API version</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-02-api-copy-5</id>
+<link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-02"/>
+<published>2026-12-02T00:00:00Z</published>
+<updated>2026-12-02T00:00:00Z</updated>
+<category term="api-copy"/>
+<content type="html">&lt;p&gt;API 1.4.0-preview, 40 endpoints, 34 schemas&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Endpoints&lt;/strong&gt;: &lt;details class=&quot;history-names&quot;&gt;&lt;summary&gt;+ 13 names added&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;DELETE /feedback/{id}&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /analytics&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /feedback&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /feedback/{id}/reproduction&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /feedback/{id}/state&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /worlds/{shortId}/analytics&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /worlds/{shortId}/analytics/daily&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /worlds/{shortId}/analytics/dashboard&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /worlds/{shortId}/analytics/series&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /worlds/{shortId}/analytics/session-depth&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;GET /worlds/{shortId}/analytics/sources&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;POST /worlds/{shortId}/images/item&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;POST /worlds/{shortId}/version-upgrade&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Schemas&lt;/strong&gt;: &lt;details class=&quot;history-names&quot;&gt;&lt;summary&gt;+ 22 names added&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;CreatorRewardsBreakdown&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;CreatorRewardsScore&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;CreatorRewardsScoreSource&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;EngineVersion&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PendingVersionUpgrade&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorDayValue&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorMetric&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorMod&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorModHost&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorNewPlayerMetrics&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorOverview&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorPlaytimeBreakdown&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorRankedValue&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorRankingMetrics&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorRelease&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorRetention&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorScore&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorSeries&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorSeriesPoint&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorWorld&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;VoyageCreatorWorldDetail&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;WorldReadResponse&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Schema fields&lt;/strong&gt;: &lt;details class=&quot;history-names&quot; open&gt;&lt;summary&gt;+ 1 name added&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;ErrorResponse.error.details&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;API version&lt;/strong&gt;: &lt;code&gt;1.3.0-preview&lt;/code&gt; → &lt;code&gt;1.4.0-preview&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
+<entry>
+<title>[API description] API version</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-10-26-api-copy-4</id>
+<link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-10-26"/>
+<published>2026-10-26T00:00:00Z</published>
+<updated>2026-10-26T00:00:00Z</updated>
+<category term="api-copy"/>
+<content type="html">&lt;p&gt;API 1.3.0-preview, 27 endpoints, 12 schemas&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;API version&lt;/strong&gt;: &lt;code&gt;1.2.0-preview&lt;/code&gt; → &lt;code&gt;1.3.0-preview&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
+<entry>
+<title>[API description] Endpoints</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-10-10-api-copy-2</id>
+<link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-10-10"/>
+<published>2026-10-10T00:00:00Z</published>
+<updated>2026-10-10T00:00:00Z</updated>
+<category term="api-copy"/>
+<content type="html">&lt;p&gt;API 1.2.0-preview, 27 endpoints, 12 schemas&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Endpoints&lt;/strong&gt;: &lt;details class=&quot;history-names&quot; open&gt;&lt;summary&gt;+ 3 names added&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;PATCH /worlds/{shortId}/order&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;POST /uploads/music&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;POST /uploads/music/{uploadId}/finalize&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
+</feed>

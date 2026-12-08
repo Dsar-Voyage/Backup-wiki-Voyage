@@ -59,6 +59,8 @@ Keep every gate that can be a typed condition in typed conditions (up to 5 per t
 
 **Read more:** [Trigger scripts](../engine/trigger-scripts.md).
 
+**Try it:** open the example in the [Trigger builder](../builder.html#ex-script-decides) or download it from [Example worlds](../examples.html).
+
 ## 3. Stay under 10 effects per trigger
 
 **Use it when:** one event has to apply many effects, such as moving a whole group onto the scene strip.
@@ -81,6 +83,8 @@ A follower trigger runs the same script shape on whatever is left in `storage.pe
 A state-phase trigger's `npc-placement` moves show on the next turn.
 
 **Read more:** [Trigger scripts](../engine/trigger-scripts.md), [The scene strip and NPC placement](../engine/scene-strip.md).
+
+**Try it:** open the example in the [Trigger builder](../builder.html#ex-npc-moves-here) or download it from [Example worlds](../examples.html).
 
 ## 4. Chain triggers within one turn
 
@@ -133,6 +137,8 @@ Never put example values in a rule; they get copied into the story.
 
 **Read more:** [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
 
+**Try it:** open the example in the [Trigger builder](../builder.html#ex-step-counter-1) or download it from [Example worlds](../examples.html).
+
 ## 6. Keep the date from drifting
 
 **Use it when:** your story counts down to a dated event, or your world keeps its own day counter.
@@ -183,6 +189,8 @@ The day's note is picked before a sleep turn moves the clock, so give the note o
 To clear a storage value, set it to `""`. Deleting the key with `delete storage[key]` did not stick in testing.
 
 **Read more:** [Trigger scripts](../engine/trigger-scripts.md).
+
+**Try it:** open the example in the [Trigger builder](../builder.html#ex-one-shot-done-flag) or download it from [Example worlds](../examples.html).
 
 ## 8. Keep every-turn scripts few
 
@@ -244,6 +252,8 @@ Because a typed `write-boolean` is not seen by same-turn conditions (recipe 4), 
 If a script must name a new record, add it under your own valid key: eight ASCII letters, digits, underscores, or hyphens. Never hard-code a generated id.
 
 **Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Building and saving a world](../guides/save-a-world.md).
+
+**Try it:** open the example in the [Trigger builder](../builder.html#ex-flag-then-typed-record-1) or download it from [Example worlds](../examples.html).
 
 ## Summary
 

@@ -211,7 +211,7 @@ class OutputTests(unittest.TestCase):
         required = data['branches']['prod']['required']
         self.assertNotIn('creationTick', [f['field'] for f in required.get('Quest', [])])  # real worlds omit it: not required
         self.assertTrue(all(f['kind'] in ('string', 'number', 'array', 'enum', 'any') for fs in required.values() for f in fs))
-        self.assertTrue({'trigger-length', 'one-shot', 'portrait-url'} <= set(data['rules']))
+        self.assertTrue({'trigger-length', 'one-shot', 'portrait-url', 'storage-keys'} <= set(data['rules']))
         sample_effects = [x for e in data['sample']['initialGameState']['entities'].values()
                           for x in (e['components'].get('TriggerDefinition') or {}).get('effects') or []]
         self.assertTrue(any(x.get('type') == 'npc-portrait' for x in sample_effects))  # the sample shows the portrait check
@@ -256,6 +256,20 @@ class OutputTests(unittest.TestCase):
         self.assertIn('npc-portrait', effects)
         self.assertNotIn('location-move', effects)  # its shape is cut short, so it is left out
         self.assertTrue(all(v['fields'] is not None for vs in effects.values() for v in vs))
+        presets = blob['presets']
+        self.assertGreaterEqual(len(presets), 5)
+        self.assertTrue(all(re.fullmatch(r'ex-[a-z0-9-]+', p['id']) for p in presets))  # plain anchors only
+        self.assertTrue(all('<option id="' + p['id'] + '"' in builder_html for p in presets))  # "Open in builder" links resolve
+        site.effects_page()
+        eff = outputs['api/effects.json']
+        etypes = {e['type'] for e in eff['effects']}
+        self.assertTrue({'story', 'write-boolean', 'npc-placement', 'player-level', 'win-game'} <= etypes)
+        self.assertTrue(set(eff['not_effect_types']).isdisjoint(etypes))
+        bad = [e['type'] for e in eff['effects'] if e['example'] and not e['example_valid']]
+        self.assertEqual(bad, ['music-track-set'])  # needs a music family in the world's audio settings
+        self.assertIn('location-move', outputs['effects.html'])  # shown with its cut-short shape
+        site.examples_page()
+        self.assertIn('builder.html#ex-', outputs['examples.html'])
         site.script_check_page()
         self.assertIn('assets/script-check.js', outputs['script-check.html'])
         self.assertIn('#1-wrap-every-script-in-a-function', outputs['script-check.html'])
@@ -282,6 +296,11 @@ class OutputTests(unittest.TestCase):
         self.assertEqual(events, sorted(events, key=lambda e: e['date'], reverse=True))
         self.assertEqual({e['scope'] for e in events if e['kind'] == 'baseline'} - {'api-copy'}, {'prod', 'beta', 'alpha'})
         self.assertIn('Field history', outputs['history.html'])
+        import xml.etree.ElementTree as ET
+        feed = ET.fromstring(outputs['history.xml'])
+        entries = feed.findall('{http://www.w3.org/2005/Atom}entry')
+        self.assertEqual(len(entries), len([e for e in events if e['kind'] == 'change'][:40]))
+        self.assertIn('history.xml', outputs['history.html'])
 
     def test_changelog_history_newest_first_and_grouped(self):
         site = Site()

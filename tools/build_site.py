@@ -439,7 +439,7 @@ class Site:
                 raise ValueError('Duplicate article slug: ' + article_slug)
             self.articles.append(dict(meta, slug=article_slug, body=body, source=source,
                                       source_path=path.relative_to(ROOT).as_posix(), file=path.resolve()))
-        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html', 'compare.html', 'history.html', 'examples.html', 'conditions.html', 'images.html', 'builder.html', 'script-check.html'))
+        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html', 'compare.html', 'history.html', 'examples.html', 'conditions.html', 'effects.html', 'images.html', 'builder.html', 'script-check.html'))
         self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
         for branch, data in self.branches.items():
@@ -493,7 +493,7 @@ class Site:
         group('records', 'World records', [item(branch + '/records/' + name + '.html', name, 'records/' + name + '.html') for name in data['components']])
         group('settings', 'World settings', [item(branch + '/settings/' + name + '.html', name, 'settings/' + name + '.html') for name in data['settings']])
         for key, label in (('guides', 'Guides'), ('engine', 'Engine notes'), ('reference', 'Reference notes')):
-            extra = [item('conditions.html', 'Trigger conditions'), item('images.html', 'Image sizes')] if key == 'reference' else []
+            extra = [item('conditions.html', 'Trigger conditions'), item('effects.html', 'Trigger effects'), item('images.html', 'Image sizes')] if key == 'reference' else []
             group(key, label, [item('articles/' + a['slug'] + '.html', a['title']) for a in self.articles
                                if a['section'] == key and (not page.branch or page.branch in a['branches'])] + extra)
         group('tools', 'Tools', [item('checker.html', 'World checker'), item('builder.html', 'Trigger builder'), item('script-check.html', 'Script checker'),
@@ -1439,6 +1439,8 @@ class Site:
                     downloads.append(page.a('api/' + b + '/examples/' + f['slug'] + '-world.json', b + ' world ↓', 'button-link', 'download'))
             page.add('<ul class="example-verdicts">' + ''.join(verdicts) + '</ul>')
             page.add('<pre class="example-records"><code>' + esc(json.dumps(f['records'], indent=2, ensure_ascii=False)) + '</code></pre>')
+            downloads += [page.a('builder.html#' + p['id'], 'Open ' + ('trigger ' + p['label'].rsplit('(', 1)[-1].split(' of ')[0] + ' ' if '(' in p['label'] else '') + 'in the builder', 'button-link ghost')
+                          for p in self.builder_presets() if p['example'] == f['slug']]
             if downloads:
                 page.add('<div class="hero-actions">' + ''.join(downloads) + '</div>')
             catalog.append(entry)
@@ -1505,6 +1507,28 @@ class Site:
                     body += ('<p>Compared with the newest saved copy of the API description' + (' (same on ' + ', '.join(same) + ')' if len(same) > 1 else '') +
                              ':</p><ul class="history-changes">' + ''.join(change_html(c) for c in since) + '</ul>')
                 page.add('<section class="history-entry"><h3>' + tag + esc(title) + '</h3>' + body + '</section>')
+        # Atom feed: one entry per dated change, newest first.
+        x = html.escape
+        changes = [e for e in events if e['kind'] == 'change'][:40]
+        stamp = lambda d: d + 'T00:00:00Z'
+        parts = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">',
+                 '<title>Voyage field history</title>', '<id>' + x(SITE_URL + 'history.xml') + '</id>',
+                 '<link rel="self" href="' + x(SITE_URL + 'history.xml') + '"/>', '<link rel="alternate" href="' + x(SITE_URL + 'history.html') + '"/>',
+                 '<updated>' + x(stamp(changes[0]['date']) if changes else BUILT + 'T00:00:00Z') + '</updated>', '<author><name>Dsar</name></author>',
+                 '<subtitle>Names added to or removed from Voyage’s official sources: Creator API endpoints and schemas, components, settings and the document version.</subtitle>']
+        for n, e in enumerate(changes):
+            scope = scope_label.get(e['scope'], BRANCH_TAG.get(e['scope'], e['scope']))
+            url = SITE_URL + 'history.html#d-' + e['date']
+            areas = ', '.join(c['area'] for c in e['changes']) or 'changes'
+            content = '<p>' + esc(e['summary']) + '</p>' + ('<ul>' + ''.join(change_html(c) for c in e['changes']) + '</ul>' if e['changes'] else '')
+            parts += ['<entry>', '<title>' + x('[' + scope + '] ' + areas) + '</title>',
+                      '<id>' + x(url + '-' + e['scope'] + '-' + str(e.get('order', n))) + '</id>', '<link href="' + x(url) + '"/>',
+                      '<published>' + x(stamp(e['date'])) + '</published>', '<updated>' + x(stamp(e['date'])) + '</updated>',
+                      '<category term="' + x(e['scope']) + '"/>', '<content type="html">' + x(content) + '</content>', '</entry>']
+        parts.append('</feed>')
+        self.write('history.xml', '\n'.join(parts) + '\n')
+        page.head_extra = '<link rel="alternate" type="application/atom+xml" title="Field history feed" href="' + esc(relative('history.xml', page.path)) + '">'
+        page.parts.insert(2, '<p><a class="button-link small ghost" href="' + esc(relative('history.xml', page.path)) + '">' + ICON['feed'] + 'Atom feed</a></p>')
         page.finish()
 
     def agents_page(self):
@@ -1622,6 +1646,7 @@ class Site:
         rules['one-shot'] = {'url': 'articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done',
                              'label': 'Recipe: a one-shot that retries until it is done'}
         rules['portrait-url'] = self.article_ref('portrait-swaps')
+        rules['storage-keys'] = {'url': 'conditions.html#storage', 'label': 'Storage conditions'}
         rules = {k: v for k, v in rules.items() if v}
         skeleton = read_json(ROOT / 'skeleton' / 'prod' / 'world.json')['initialGameState']
         entities = json.loads(json.dumps((self.branches['prod']['starter'] or {}).get('entities') or {}))
@@ -1631,6 +1656,7 @@ class Site:
                 c['NPC']['currentLocation'] = 'loc09999'
             if 'TriggerDefinition' in c:
                 c['TriggerDefinition']['script'] = "if (!storage.welcomed) return;\nstorage.welcomed = true;"
+                c['TriggerDefinition'].setdefault('conditions', []).append({'type': 'read-boolean', 'key': 'festivalOpend', 'operator': 'equals', 'value': True})
                 npc = next((k for k, e in entities.items() if 'NPC' in e['components']), None)
                 if npc and not any(x.get('type') == 'npc-portrait' for x in c['TriggerDefinition'].get('effects') or []):
                     c['TriggerDefinition'].setdefault('effects', []).append(
@@ -1668,6 +1694,7 @@ class Site:
             [w('Triggers over 10,000 characters (checked by Voyage only at publish)'), 'Warning', page.a('articles/troubleshooting.html#a-trigger-passes-draft-validation-but-publishing-fails', 'Troubleshooting')],
             [w('One-shot (non-recurring) triggers whose script sets <code>skip = true</code>'), 'Warning', page.a('articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done', 'Trigger recipes')],
             [w('<code>npc-portrait</code> effects with a short, foreign or over-long image link'), 'Error', page.a('articles/portrait-swaps.html', 'Portrait swaps')],
+            [w('Storage keys a condition reads that nothing writes: no <code>write-*</code> effect, no starting value, no script that names them'), 'Warning', page.a('conditions.html#storage', 'Storage conditions')],
         ], 'Checks the world checker runs'))
         page.add('<p>The script check reads code without running it, so it can miss a stray <code>return</code> or flag one inside an unusual construct. '
                  'For the final word, send the world to the official validator, <code>POST /validate</code>, described on each branch’s ' +
@@ -1716,6 +1743,64 @@ class Site:
                     found[name] = values
         return found
 
+    def trigger_groups(self, page, specs, kind, groups):
+        """One table per group of condition or effect types (prod shapes), with branch differences; returns the API rows."""
+        def field_cell(fields):
+            names = [f for f in fields if f['name'] not in ('operator', 'value')]
+            return '<br>'.join('<code>' + esc(f['name']) + '</code> ' + (' '.join('<code>' + esc(o) + '</code>' for o in f['options']) if f['options'] else esc(f['kind'])) +
+                               (' (optional)' if f['optional'] else '') for f in names) or '<span class="muted">none</span>'
+
+        def ops_cell(fields):
+            ops = next((f['options'] for f in fields if f['name'] == 'operator'), [])
+            return ' '.join('<code>' + esc(o) + '</code>' for o in ops) or '<span class="muted">none</span>'
+
+        def value_cell_(fields):
+            v = next((f for f in fields if f['name'] == 'value'), None)
+            if not v:
+                return '<span class="muted">none</span>'
+            return esc(v['kind'] if v['kind'] != 'any' else 'text, number or true/false') + (
+                ': ' + ' '.join('<code>' + esc(o) + '</code>' for o in v['options']) if v['options'] else '')
+
+        def example_cell(variant):
+            ex = variant.get('example')
+            if not ex:
+                return ''
+            warn = [n for n in variant['notes'] if n['severity'] == 'warning']
+            note = ''
+            if not variant.get('valid'):
+                note = '<span class="small muted">Rejected: ' + esc(next((n['message'] for n in variant['notes']), '')) + '</span>'
+            elif warn:
+                note = '<span class="small muted">Valid; warns until the id is one of your records.</span>'
+            return '<code class="cond-example">' + esc(json.dumps(ex, ensure_ascii=False)) + '</code>' + note
+
+        prod = specs['prod'][kind]
+        api = []
+        for title, anchor, types, about in groups:
+            rows = []
+            for t in types:
+                if t not in prod:
+                    continue
+                if not prod[t]['variants']:  # the validator cut the shape short: show its words as given
+                    rows.append(['<code id="' + kind[0] + '-' + esc(t) + '">' + esc(t) + '</code>',
+                                 '<code class="cond-example">' + esc(prod[t]['raw'][0] if prod[t]['raw'] else '') + '</code><span class="small muted">The validator cuts this shape short.</span>',
+                                 '', '', ''])
+                    continue
+                for vi, variant in enumerate(prod[t]['variants']):
+                    diff = [b for b in BRANCHES if b != 'prod' and
+                            [v['fields'] for v in specs.get(b, {}).get(kind, {}).get(t, {}).get('variants', [])] != [v['fields'] for v in prod[t]['variants']]]
+                    rows.append([('<code id="' + kind[0] + '-' + esc(t) + '">' if vi == 0 else '<code>') + esc(t) + '</code>' + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else ''),
+                                 field_cell(variant['fields']), ops_cell(variant['fields']), value_cell_(variant['fields']), example_cell(variant)])
+                    api.append({'type': t, 'group': title, 'fields': variant['fields'], 'example': variant.get('example'),
+                                'example_valid': variant.get('valid'), 'example_notes': variant['notes'],
+                                'branches': [b for b in BRANCHES if t in specs.get(b, {}).get(kind, {})]})
+            if not rows:
+                continue
+            page.h(title, anchor)
+            if about:
+                page.add('<p>' + about + '</p>')
+            page.add(table(['Type', 'Fields', 'Operators', 'Value', 'Example'], rows, title + ' ' + kind))
+        return api
+
     def conditions_page(self):
         specs = self.trigger_specs()
         if 'prod' not in specs:
@@ -1761,61 +1846,15 @@ class Site:
         if rest:
             groups.append(('Other', 'other', rest, ''))
 
-        def field_cell(fields):
-            names = [f for f in fields if f['name'] not in ('operator', 'value')]
-            return '<br>'.join('<code>' + esc(f['name']) + '</code> ' + esc(f['kind']) + (' (optional)' if f['optional'] else '') for f in names) or '<span class="muted">none</span>'
-
-        def ops_cell(fields):
-            ops = next((f['options'] for f in fields if f['name'] == 'operator'), [])
-            return ' '.join('<code>' + esc(o) + '</code>' for o in ops) or '<span class="muted">none</span>'
-
-        def value_cell_(fields):
-            v = next((f for f in fields if f['name'] == 'value'), None)
-            if not v:
-                return '<span class="muted">none</span>'
-            return esc(v['kind'] if v['kind'] != 'any' else 'text, number or true/false') + (
-                ': ' + ' '.join('<code>' + esc(o) + '</code>' for o in v['options']) if v['options'] else '')
-
-        def example_cell(variant):
-            ex = variant.get('example')
-            if not ex:
-                return ''
-            warn = [n for n in variant['notes'] if n['severity'] == 'warning']
-            note = ''
-            if not variant.get('valid'):
-                note = '<span class="small muted">Rejected: ' + esc(next((n['message'] for n in variant['notes']), '')) + '</span>'
-            elif warn:
-                note = '<span class="small muted">Valid; warns until the id is one of your records.</span>'
-            return '<code class="cond-example">' + esc(json.dumps(ex, ensure_ascii=False)) + '</code>' + note
-
-        api = []
-        for title, anchor, types, about in groups:
-            rows = []
-            for t in types:
-                if t not in prod:
-                    continue
-                for variant in prod[t]['variants']:
-                    diff = [b for b in BRANCHES if b != 'prod' and
-                            [v['fields'] for v in specs.get(b, {}).get('conditions', {}).get(t, {}).get('variants', [])] != [v['fields'] for v in prod[t]['variants']]]
-                    rows.append(['<code id="c-' + esc(t) + '">' + esc(t) + '</code>' + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else ''),
-                                 field_cell(variant['fields']), ops_cell(variant['fields']), value_cell_(variant['fields']), example_cell(variant)])
-                    api.append({'type': t, 'group': title, 'fields': variant['fields'], 'example': variant.get('example'),
-                                'example_valid': variant.get('valid'), 'example_notes': variant['notes'],
-                                'branches': [b for b in BRANCHES if t in specs.get(b, {}).get('conditions', {})]})
-            if not rows:
-                continue
-            page.h(title, anchor)
-            if about:
-                page.add('<p>' + about + '</p>')
-            page.add(table(['Type', 'Fields', 'Operators', 'Value', 'Example'], rows, title + ' conditions'))
+        api = self.trigger_groups(page, specs, 'conditions', groups)
         page.h('Ids in real worlds', 'ids')
         page.add('<p>The validator checks the shape, and for many fields whether the id exists: a missing record gives the warning '
                  '<code>game-state.invariant.invalid-reference</code> (see ' + page.a('messages.html#game-state-invariant-invalid-reference', 'Validator messages') +
                  '). Surveyed real worlds use record ids in these fields, such as a Location id in <code>party-location</code> and a Quest id in <code>questId</code>.</p>')
         rejected = specs['prod']['conditions_rejected']
         page.h('Names that are not condition types', 'not-conditions')
-        page.add('<p>These names were tried and the validator did not accept them as conditions on any branch. Some are effects (see the ' +
-                 page.a('builder.html', 'Trigger builder') + '); to test one of them inside a condition, read it from storage that a script or effect wrote.</p>')
+        page.add('<p>These names were tried and the validator did not accept them as conditions on any branch. Some are effects (see ' +
+                 page.a('effects.html', 'Trigger effects') + '); to test one of them inside a condition, read it from storage that a script or effect wrote.</p>')
         page.add('<p>' + ' '.join('<code>' + esc(t) + '</code>' for t in rejected) + '</p>')
         same = all(specs.get(b, {}).get('conditions', {}).keys() == prod.keys() for b in BRANCHES)
         page.add('<p class="small muted">' + ('The same ' + str(len(prod)) + ' types are accepted on all three branches.' if same else
@@ -1824,6 +1863,68 @@ class Site:
                                                    'that was validated on its own. Probed by tools/probe_triggers.py.',
                                            'conditions': api, 'not_condition_types': rejected})
         page.evidence(['sources/' + b + '/examples/conditions.json' for b in BRANCHES] + ['tools/probe_triggers.py'],
+                      'Each type and each example was sent on its own to POST /validate at the draft stage on each branch. Nothing was saved.')
+        page.finish()
+
+    def effects_page(self):
+        specs = self.trigger_specs()
+        if 'prod' not in specs:
+            return
+        page = Page(self, 'effects.html', 'Trigger effects', kind='Reference',
+                    lead='Every effect type the validator accepts, with its fields, operators and a checked example.',
+                    machine='api/effects.json')
+        prod = specs['prod']['effects']
+        page.add('<p>Effects are what a trigger does when its conditions are true. As on ' + page.a('conditions.html', 'Trigger conditions') +
+                 ', each type was sent to the official validator, <code>POST /validate</code>, on its own, and each example was then validated on its own '
+                 'with the ' + page.a('prod/build.html', 'starter world') + '’s records. One trigger applies at most 10 effects in a turn, counting the ones its '
+                 'script pushes: see ' + page.a('articles/trigger-recipes.html#3-stay-under-10-effects-per-trigger', 'Recipe 3') +
+                 '. Build a trigger with the ' + page.a('builder.html', 'Trigger builder') + '.</p>'
+                 '<p>Many player effects take an optional <code>target</code>: <code>allPlayers</code> or <code>satisfyingPlayers</code>. '
+                 'The validator lists it; which players each value reaches in a multiplayer game is not tested here.</p>')
+        groups = [
+            ('Story', 'story', ['story'],
+             'A note for the narrator. From a trigger in the state phase it reaches the narrator on the following turn; from the planning phase, the same turn. See ' +
+             page.a('articles/trigger-phases.html', 'Trigger phases') + '.'),
+            ('Storage', 'storage', ['write-boolean', 'write-number', 'write-string', 'write-array'],
+             'Write a value under a <code>key</code> for <code>read-*</code> conditions and scripts. A typed <code>write-boolean</code> is not seen by other triggers’ conditions in the same turn: see ' +
+             page.a('articles/trigger-phases.html#sharing-values-between-triggers-in-the-same-turn', 'Sharing values') + '.'),
+            ('Time', 'time', ['day', 'time-of-day'], ''),
+            ('Moving the party', 'party', ['party-location', 'party-area', 'party-region', 'party-realm'], 'The value is the id of the place to move the party to.'),
+            ('NPCs', 'npcs', ['npc-placement', 'npc-in-party', 'npc-health', 'npc-relationship', 'npc-portrait'],
+             '<code>npc-placement</code> puts an NPC on or off the scene strip, or moves it to a place: see ' +
+             page.a('articles/scene-strip.html#using-the-npc-placement-effect', 'The scene strip') + '. <code>npc-portrait</code> needs the full image link: see ' +
+             page.a('articles/portrait-swaps.html#use-the-full-official-link', 'Portrait swaps') + '.'),
+            ('The player', 'player', ['player-level', 'player-experience', 'player-skill', 'player-attribute', 'player-resource', 'player-traits',
+                                      'player-abilities', 'item-add', 'item-remove'],
+             'Skills, attributes and resources are named by your world’s own ids; the examples use placeholder names.'),
+            ('Quests and next steps', 'quests', ['quest-init', 'quest-plan', 'quest-accept', 'quest-progress', 'quest-objective-reveal', 'quest-objective-complete',
+                                                 'quest-complete', 'quest-next-step-set', 'quest-next-step-clear', 'party-next-step-set', 'party-next-step-clear'],
+             '<code>quest-init</code>, <code>quest-plan</code> and <code>quest-accept</code> take the quest id as their <code>value</code>. The next-step effects take a text '
+             'and its source, an objective or a narrative event. Players see a “Next Step” line above the action box: see ' + page.a('articles/player-settings.html', 'What players control') + '.'),
+            ('Events and music', 'events', ['narrative-event-start', 'music-track-set', 'music-track-clear'],
+             '<code>music-track-set</code> needs a music family that exists in your world’s audio settings; with any other id the validator rejects the world '
+             '(<code>gameplay-music.trigger-track-missing</code>).'),
+            ('Places and knowledge', 'places', ['known-entity', 'location-hidden', 'location-image', 'location-move'], ''),
+            ('Ending the game', 'ending', ['win-game', 'lose-game', 'end-game'],
+             'The validator accepts these with no fields; <code>endScope</code> and <code>othersOutcome</code> are optional. What each does in play is not tested here.'),
+        ]
+        placed = {t for _, _, ts, _ in groups for t in ts}
+        rest = sorted(t for t in prod if t not in placed)
+        if rest:
+            groups.append(('Other', 'other', rest, ''))
+        api = self.trigger_groups(page, specs, 'effects', groups)
+        rejected = specs['prod']['effects_rejected']
+        page.h('Names that are not effect types', 'not-effects')
+        page.add('<p>These names were tried and the validator did not accept them as effects. Some are conditions; for the rest, '
+                 'write a value to storage and let a script or another trigger act on it.</p>')
+        page.add('<p>' + ' '.join('<code>' + esc(t) + '</code>' for t in rejected) + '</p>')
+        same = all(specs.get(b, {}).get('effects', {}).keys() == prod.keys() for b in BRANCHES)
+        page.add('<p class="small muted">' + ('The same ' + str(len(prod)) + ' types are accepted on all three branches.' if same else
+                                              'The accepted types differ between branches; see the “differs on” notes.') + '</p>')
+        self.write('api/effects.json', {'note': 'Trigger effect types the validator accepts (prod), with fields, operators and an example '
+                                                'that was validated on its own. Probed by tools/probe_triggers.py.',
+                                        'effects': api, 'not_effect_types': rejected})
+        page.evidence(['sources/' + b + '/examples/effects.json' for b in BRANCHES] + ['tools/probe_triggers.py'],
                       'Each type and each example was sent on its own to POST /validate at the draft stage on each branch. Nothing was saved.')
         page.finish()
 
@@ -1886,6 +1987,20 @@ class Site:
                                  for t, s in sorted(spec[kind].items()) if s['variants']}
         return data
 
+    def builder_presets(self):
+        """The example worlds' triggers (features.json, prod), each as a builder starting point with a plain #anchor."""
+        path = ROOT / 'sources' / 'prod' / 'examples' / 'features.json'
+        if not path.exists():
+            return []
+        out = []
+        for f in read_json(path)['features']:
+            triggers = [(rid, comps['TriggerDefinition']) for rid, comps in f['records'].items() if 'TriggerDefinition' in comps]
+            for n, (rid, trig) in enumerate(triggers, 1):
+                suffix = '' if len(triggers) == 1 else '-' + str(n)
+                out.append({'id': 'ex-' + f['slug'] + suffix, 'record': rid, 'trigger': trig, 'example': f['slug'],
+                            'label': f['title'] + ('' if len(triggers) == 1 else ' (' + str(n) + ' of ' + str(len(triggers)) + ')')})
+        return out
+
     def builder_page(self):
         data = self.builder_data()
         if 'prod' not in data:
@@ -1893,7 +2008,14 @@ class Site:
         page = Page(self, 'builder.html', 'Trigger builder', kind='Tool',
                     lead='Pick conditions and effects, fill in the fields, and copy out a trigger record that fits the validator’s shapes.')
         options = ''.join('<option value="' + b + '"' + (' selected' if b == 'prod' else '') + '>' + b + '</option>' for b in BRANCHES if b in data)
+        presets = self.builder_presets()
+        preset_options = ''.join('<option id="' + esc(p['id']) + '" value="' + esc(p['id']) + '">' + esc(p['label']) + '</option>' for p in presets)
         page.add('<form class="checker builder" data-builder>'
+                 '<div class="builder-meta"><div class="builder-field builder-wide"><label for="builder-preset">Start from</label><select id="builder-preset">'
+                 '<option value="">The sample trigger</option>' + preset_options + '</select></div></div>'
+                 '<details class="builder-paste"><summary>Paste a trigger to edit it</summary><div class="checker-paste"><label for="builder-paste">A trigger record, '
+                 'an entities entry, or just its TriggerDefinition</label><textarea id="builder-paste" rows="6" spellcheck="false"></textarea></div>'
+                 '<div class="checker-row"><button type="button" class="button-link ghost" data-load>Load it</button><span class="small muted" data-load-note aria-live="polite"></span></div></details>'
                  '<div class="builder-meta"><div class="builder-field"><label for="builder-branch">Branch</label><select id="builder-branch">' + options + '</select></div>'
                  '<div class="builder-field"><label for="builder-id">Record id</label><input id="builder-id" type="text" value="trig0101" spellcheck="false"></div>'
                  '<div class="builder-field"><label for="builder-name">Name</label><input id="builder-name" type="text" value="Festival opens" spellcheck="false"></div>'
@@ -1913,11 +2035,13 @@ class Site:
         page.add('<p>The output is one entry for your world’s <code>entities</code> table. Paste it into the table (or into the Studio JSON view), change the record id if '
                  'you already use it, and replace the example ids with your own records’ ids. Then run the ' + page.a('checker.html', 'World checker') +
                  ' and the official validator before you save. Field lists and the starting values come from the validator: see ' +
-                 page.a('conditions.html', 'Trigger conditions') + '.</p>')
+                 page.a('conditions.html', 'Trigger conditions') + ' and ' + page.a('effects.html', 'Trigger effects') + '.</p>'
+                 '<p>To change a trigger you already have, open “Paste a trigger to edit it” and paste the record. To start from one of the ' +
+                 page.a('examples.html', 'example worlds') + ', pick it under “Start from”; each example also links here.</p>')
         page.add('<p class="small muted">Not included: <code>location-move</code>, whose shape the validator cuts short. A <code>music-track-set</code> effect needs '
                  'a music family that exists in your world’s audio settings. The script box is checked with the same rules as the ' +
                  page.a('script-check.html', 'Script checker') + '.</p>')
-        payload = {'branches': data, 'recipes': {
+        payload = {'branches': data, 'presets': presets, 'recipes': {
             'wrap': 'articles/trigger-recipes.html#1-wrap-every-script-in-a-function',
             'push': 'articles/trigger-recipes.html#2-let-the-script-decide-and-push-the-effects',
             'cap': 'articles/trigger-recipes.html#3-stay-under-10-effects-per-trigger',
@@ -2066,6 +2190,7 @@ class Site:
         self.compare_page()
         self.examples_page()
         self.conditions_page()
+        self.effects_page()
         self.images_page()
         self.builder_page()
         self.script_check_page()

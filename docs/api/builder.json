@@ -6874,6 +6874,180 @@
       }
     }
   },
+  "presets": [
+    {
+      "id": "ex-script-decides",
+      "record": "exmp0001",
+      "trigger": {
+        "name": "Night market opens",
+        "recurring": true,
+        "conditions": [
+          {
+            "type": "story",
+            "query": "The party reaches the town square after dark."
+          }
+        ],
+        "effects": [],
+        "script": "(function () {\n  if (storage.marketOpen === \"yes\") return;\n  storage.marketOpen = \"yes\";\n  effects.push({ type: \"story\", instruction: \"Lanterns go up over the night market.\" });\n})();"
+      },
+      "example": "script-decides",
+      "label": "A script decides and pushes the effects"
+    },
+    {
+      "id": "ex-one-shot-done-flag",
+      "record": "exmp0101",
+      "trigger": {
+        "name": "Festival bells",
+        "recurring": true,
+        "conditions": [
+          {
+            "type": "story",
+            "query": "The festival begins in Gullhaven."
+          },
+          {
+            "type": "read-boolean",
+            "operator": "equals",
+            "value": false,
+            "key": "festivalOpened"
+          }
+        ],
+        "effects": [],
+        "script": "(function () {\n  effects.push({ type: \"story\", instruction: \"The festival bells ring for the first time.\" });\n  effects.push({ type: \"write-boolean\", key: \"festivalOpened\", operator: \"set\", value: true });\n})();"
+      },
+      "example": "one-shot-done-flag",
+      "label": "A one-shot that retries until it is done"
+    },
+    {
+      "id": "ex-step-counter-1",
+      "record": "exmp0201",
+      "trigger": {
+        "name": "Round 2 ends",
+        "recurring": false,
+        "conditions": [
+          {
+            "type": "story",
+            "query": "The second boat race ends in the story. A recap of an earlier race does not count."
+          },
+          {
+            "type": "read-number",
+            "operator": "equals",
+            "value": 2,
+            "key": "round"
+          }
+        ],
+        "effects": [
+          {
+            "type": "write-number",
+            "key": "round",
+            "operator": "set",
+            "value": 3
+          }
+        ]
+      },
+      "example": "step-counter",
+      "label": "Count steps across turns (1 of 2)"
+    },
+    {
+      "id": "ex-step-counter-2",
+      "record": "exmp0202",
+      "trigger": {
+        "name": "Round 3 note",
+        "recurring": false,
+        "conditions": [
+          {
+            "type": "read-number",
+            "operator": "equals",
+            "value": 3,
+            "key": "round"
+          }
+        ],
+        "effects": [
+          {
+            "type": "story",
+            "instruction": "The third and last boat race starts now: the Gullhaven crew against the harbor guard. After it, the regatta is over."
+          }
+        ]
+      },
+      "example": "step-counter",
+      "label": "Count steps across turns (2 of 2)"
+    },
+    {
+      "id": "ex-npc-moves-here",
+      "record": "exmp0301",
+      "trigger": {
+        "name": "Mara comes down to the docks",
+        "recurring": false,
+        "conditions": [
+          {
+            "type": "story",
+            "query": "The player sends for Mara Venn while at the docks."
+          }
+        ],
+        "effects": [
+          {
+            "type": "story",
+            "instruction": "Mara Venn hurries down from the inn, drying her hands."
+          },
+          {
+            "type": "npc-placement",
+            "npc": "npc00001",
+            "operation": "moveHere"
+          }
+        ]
+      },
+      "example": "npc-moves-here",
+      "label": "Bring an NPC onto the scene"
+    },
+    {
+      "id": "ex-flag-then-typed-record-1",
+      "record": "exmp0401",
+      "trigger": {
+        "name": "Mara decides to arm the player",
+        "recurring": false,
+        "conditions": [
+          {
+            "type": "story",
+            "query": "Mara Venn agrees to lend the player a knife."
+          }
+        ],
+        "effects": [],
+        "script": "(function () {\n  effects.push({ type: \"write-boolean\", key: \"giveKnife\", operator: \"set\", value: true });\n})();"
+      },
+      "example": "flag-then-typed-record",
+      "label": "A script sets a flag, a typed trigger names the record (1 of 2)"
+    },
+    {
+      "id": "ex-flag-then-typed-record-2",
+      "record": "exmp0402",
+      "trigger": {
+        "name": "Give the knife",
+        "recurring": true,
+        "conditions": [
+          {
+            "type": "read-boolean",
+            "operator": "equals",
+            "value": true,
+            "key": "giveKnife"
+          }
+        ],
+        "effects": [
+          {
+            "type": "item-add",
+            "item": "item0001",
+            "quantity": 1
+          },
+          {
+            "type": "write-boolean",
+            "key": "giveKnife",
+            "operator": "set",
+            "value": false
+          }
+        ]
+      },
+      "example": "flag-then-typed-record",
+      "label": "A script sets a flag, a typed trigger names the record (2 of 2)"
+    }
+  ],
   "recipes": {
     "wrap": "articles/trigger-recipes.html#1-wrap-every-script-in-a-function",
     "push": "articles/trigger-recipes.html#2-let-the-script-decide-and-push-the-effects",

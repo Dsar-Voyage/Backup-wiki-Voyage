@@ -1718,6 +1718,10 @@
     "portrait-url": {
       "url": "articles/portrait-swaps.html",
       "label": "Read: Portrait swaps: changing an NPC's picture during play"
+    },
+    "storage-keys": {
+      "url": "conditions.html#storage",
+      "label": "Storage conditions"
     }
   },
   "sample": {
@@ -1942,6 +1946,12 @@
                 {
                   "type": "story",
                   "query": "The player enters the Lantern Inn"
+                },
+                {
+                  "type": "read-boolean",
+                  "key": "festivalOpend",
+                  "operator": "equals",
+                  "value": true
                 }
               ],
               "effects": [

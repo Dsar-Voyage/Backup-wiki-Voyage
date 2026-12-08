@@ -1,0 +1,1696 @@
+{
+  "note": "Trigger effect types the validator accepts (prod), with fields, operators and an example that was validated on its own. Probed by tools/probe_triggers.py.",
+  "effects": [
+    {
+      "type": "story",
+      "group": "Story",
+      "fields": [
+        {
+          "name": "instruction",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "story",
+        "instruction": "Bells ring across the harbor as the festival opens."
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "write-boolean",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "toggle"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "write-boolean",
+        "key": "festivalOpened",
+        "operator": "set",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "write-number",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "write-number",
+        "key": "festivalOpened",
+        "operator": "add",
+        "value": 1
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "write-string",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "write-string",
+        "key": "festivalOpened",
+        "operator": "set",
+        "value": "harbor"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "write-array",
+      "group": "Storage",
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "add",
+            "remove"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "any",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "write-array",
+        "key": "festivalOpened",
+        "operator": "add",
+        "value": "harbor"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "day",
+      "group": "Time",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "day",
+        "operator": "add",
+        "value": 1
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "time-of-day",
+      "group": "Time",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "enum",
+          "options": [
+            "dawn",
+            "morning",
+            "noon",
+            "afternoon",
+            "evening",
+            "night",
+            "midnight"
+          ],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "time-of-day",
+        "operator": "set",
+        "value": "evening"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-location",
+      "group": "Moving the party",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-location",
+        "operator": "set",
+        "value": "loc00001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-area",
+      "group": "Moving the party",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-area",
+        "operator": "set",
+        "value": "area0002"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-region",
+      "group": "Moving the party",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-region",
+        "operator": "set",
+        "value": "regn0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-realm",
+      "group": "Moving the party",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-realm",
+        "operator": "set",
+        "value": "realm001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-placement",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operation",
+          "kind": "enum",
+          "options": [
+            "moveHere",
+            "moveAway"
+          ],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-placement",
+        "npc": "npc00001",
+        "operation": "moveHere"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-placement",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "location",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operation",
+          "kind": "enum",
+          "options": [
+            "moveTo"
+          ],
+          "optional": false
+        },
+        {
+          "name": "area",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-placement",
+        "npc": "npc00001",
+        "location": "loc00001",
+        "operation": "moveTo",
+        "area": "area0002"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-in-party",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "toggle"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "npc-in-party",
+        "npc": "npc00001",
+        "operator": "set",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-health",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-health",
+        "npc": "npc00001",
+        "operator": "subtract",
+        "value": 10
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-relationship",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-relationship",
+        "npc": "npc00001",
+        "operator": "add",
+        "value": 5
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "npc-portrait",
+      "group": "NPCs",
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-portrait",
+        "npc": "npc00001",
+        "operator": "set",
+        "value": "https://images.aidungeon.com/user_content/your-upload.png"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-level",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-level",
+        "operator": "add",
+        "value": 1
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-experience",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-experience",
+        "operator": "add",
+        "value": 100
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-skill",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "skill",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-skill",
+        "operator": "add",
+        "value": 1,
+        "skill": "athletics"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-attribute",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "attribute",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-attribute",
+        "operator": "add",
+        "value": 1,
+        "attribute": "strength"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-resource",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "resource",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-resource",
+        "resource": "stamina",
+        "operator": "add",
+        "value": 5
+      },
+      "example_valid": true,
+      "example_notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing resources \"stamina\"."
+        }
+      ],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-traits",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "add",
+            "remove"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "any",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-traits",
+        "operator": "add",
+        "value": "trat0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "player-abilities",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "remove"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-abilities",
+        "operator": "add",
+        "value": "abil0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "item-add",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "item",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        },
+        {
+          "name": "quantity",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "item-add",
+        "item": "item0001",
+        "quantity": 1
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "item-remove",
+      "group": "The player",
+      "fields": [
+        {
+          "name": "item",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        },
+        {
+          "name": "quantity",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "item-remove",
+        "item": "item0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-init",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-init",
+        "operator": "set",
+        "value": "ques0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-plan",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-plan",
+        "operator": "set",
+        "value": "ques0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-accept",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-accept",
+        "operator": "set",
+        "value": "ques0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-progress",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-progress",
+        "questId": "ques0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-objective-reveal",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "objectiveId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-objective-reveal",
+        "questId": "ques0001",
+        "objectiveId": "obj1"
+      },
+      "example_valid": true,
+      "example_notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\"."
+        }
+      ],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-objective-complete",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "objectiveId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-objective-complete",
+        "questId": "ques0001",
+        "objectiveId": "obj1"
+      },
+      "example_valid": true,
+      "example_notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\"."
+        }
+      ],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-complete",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-complete",
+        "questId": "ques0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-next-step-set",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "text",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "source",
+          "kind": "enum",
+          "options": [
+            "objective",
+            "narrative-event"
+          ],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-next-step-set",
+        "questId": "ques0001",
+        "text": "Find the harbor master.",
+        "source": "objective"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "quest-next-step-clear",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-next-step-clear",
+        "questId": "ques0001"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-next-step-set",
+      "group": "Quests and next steps",
+      "fields": [
+        {
+          "name": "text",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "source",
+          "kind": "enum",
+          "options": [
+            "objective",
+            "narrative-event"
+          ],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-next-step-set",
+        "text": "Find the harbor master.",
+        "source": "objective"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "party-next-step-clear",
+      "group": "Quests and next steps",
+      "fields": [],
+      "example": {
+        "type": "party-next-step-clear"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "narrative-event-start",
+      "group": "Events and music",
+      "fields": [
+        {
+          "name": "eventId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "narrative-event-start",
+        "eventId": "evnt0001"
+      },
+      "example_valid": true,
+      "example_notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing narrative-events \"evnt0001\"."
+        }
+      ],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "music-track-set",
+      "group": "Events and music",
+      "fields": [
+        {
+          "name": "trackId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "music-track-set",
+        "trackId": "trck0001"
+      },
+      "example_valid": false,
+      "example_notes": [
+        {
+          "severity": "error",
+          "code": "gameplay-music.trigger-track-missing",
+          "message": "Trigger container \"trig0001\" references music family \"trck0001\", which is not present in settings/audio.json."
+        }
+      ],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "music-track-clear",
+      "group": "Events and music",
+      "fields": [],
+      "example": {
+        "type": "music-track-clear"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "known-entity",
+      "group": "Places and knowledge",
+      "fields": [
+        {
+          "name": "entity",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "toggle"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "known-entity",
+        "entity": "loc00001",
+        "operator": "set",
+        "value": true
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "location-hidden",
+      "group": "Places and knowledge",
+      "fields": [
+        {
+          "name": "location",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "toggle"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "location-hidden",
+        "location": "loc00001",
+        "operator": "set",
+        "value": false
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "location-image",
+      "group": "Places and knowledge",
+      "fields": [
+        {
+          "name": "location",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "area",
+          "kind": "string",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "location-image",
+        "location": "loc00001",
+        "operator": "set",
+        "value": "https://images.aidungeon.com/user_content/your-upload.png"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "win-game",
+      "group": "Ending the game",
+      "fields": [
+        {
+          "name": "endScope",
+          "kind": "enum",
+          "options": [
+            "game",
+            "players"
+          ],
+          "optional": true
+        },
+        {
+          "name": "othersOutcome",
+          "kind": "enum",
+          "options": [
+            "won",
+            "lost",
+            "ended"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "win-game"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "lose-game",
+      "group": "Ending the game",
+      "fields": [
+        {
+          "name": "endScope",
+          "kind": "enum",
+          "options": [
+            "game",
+            "players"
+          ],
+          "optional": true
+        },
+        {
+          "name": "othersOutcome",
+          "kind": "enum",
+          "options": [
+            "won",
+            "lost",
+            "ended"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "lose-game"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
+      "type": "end-game",
+      "group": "Ending the game",
+      "fields": [
+        {
+          "name": "endScope",
+          "kind": "enum",
+          "options": [
+            "game",
+            "players"
+          ],
+          "optional": true
+        },
+        {
+          "name": "othersOutcome",
+          "kind": "enum",
+          "options": [
+            "won",
+            "lost",
+            "ended"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "end-game"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    }
+  ],
+  "not_effect_types": [
+    "area-hidden",
+    "combat-start",
+    "game-over",
+    "item-tier",
+    "narrative-event-complete",
+    "narrative-event-stop",
+    "npc-area",
+    "npc-health-percent",
+    "npc-in-combat",
+    "npc-level",
+    "npc-location",
+    "npc-relationship-stage",
+    "npc-tier",
+    "player-ability",
+    "player-item",
+    "player-xp",
+    "quest-abandon",
+    "quest-expire",
+    "quest-fail",
+    "quest-reject",
+    "realm-hidden",
+    "region-hidden",
+    "story-text"
+  ]
+}
