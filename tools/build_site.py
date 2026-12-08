@@ -185,6 +185,16 @@ def inline_text(text):
     return re.sub(r'`([^`]+)`', lambda m: '<code>' + m.group(1) + '</code>', esc(text))
 
 
+
+BRANCH_TAG = {'prod': 'Prod', 'beta': 'Beta', 'alpha': 'Alpha'}
+
+
+def release_title(entry, branch):
+    """Release title led by a highlighted [Prod] / [Beta] / [Alpha] tag (a tag already in the title is not repeated)."""
+    title = re.sub(r'^\[(?:prod|production|beta|alpha)\]\s*', '', entry['title'], flags=re.I)
+    return '<span class="rel-tag rel-' + branch + '">[' + BRANCH_TAG[branch] + ']</span> ' + esc(title)
+
+
 class Page:
     def __init__(self, site, path, title, branch=None, kind='Reference', lead='', machine=None):
         self.site, self.path, self.title, self.branch, self.kind = site, path, title, branch, kind
@@ -587,7 +597,7 @@ class Site:
         page.add(shelf_head('releases', 'Latest releases', 'changelog.html', 'Full changelog'))
         latest = sorted(((e, b) for b in BRANCHES for e in self.changelog[b]['entries']), key=lambda x: x[0]['posted'], reverse=True)[:5]
         if latest:
-            page.add('<ul class="entry-list">' + ''.join('<li>' + page.a(b + '/changelog.html#r-' + slug(e['id']), e['title']) + '<p>' + badge(b, 'branch') +
+            page.add('<ul class="entry-list">' + ''.join('<li><a href="' + esc(relative(b + '/changelog.html#r-' + slug(e['id']), page.path)) + '">' + release_title(e, b) + '</a><p>' +
                      esc(e['posted'][:10]) + '</p></li>' for e, b in latest) + '</ul>')
         else:
             page.add('<p class="empty-panel">No release posts imported yet. Voyage’s release notes for each branch appear here after the daily refresh.</p>')
@@ -1037,13 +1047,13 @@ class Site:
             self.write(machine, article['source'])
             page.finish()
 
-    def release_html(self, page, entry, branch=None):
-        meta = [badge(branch, 'branch')] if branch else []
+    def release_html(self, page, entry, branch):
+        meta = []
         when = entry['posted'][:10] + (' · edited ' + entry['edited'][:10] if entry.get('edited') and entry['edited'][:10] != entry['posted'][:10] else '')
         meta.append('<span>' + esc(when) + '</span>')
         if entry.get('source_url'):
             meta.append('<a href="' + esc(entry['source_url']) + '">Original post on Discord</a>')
-        page.h(entry['title'], 'r-' + slug(entry['id']))
+        page.add('<h2 id="r-' + esc(slug(entry['id'])) + '">' + release_title(entry, branch) + '</h2>')
         body = entry['body'].strip().split(chr(10))
         if body and entry['title'] in re.sub(r'<a?:[A-Za-z0-9_]+:\d+>|[*_~`|#]', '', body[0]).strip():
             body = body[1:]  # the first line is the heading above; the stored copy stays verbatim
@@ -1061,7 +1071,7 @@ class Site:
             if not book['entries']:
                 page.add('<p class="empty">No ' + b + ' release posts imported yet. New posts appear after the daily refresh.</p>')
             for entry in book['entries']:
-                self.release_html(page, entry)
+                self.release_html(page, entry, b)
             self.write('api/' + b + '/changelog.json', book)
             page.finish()
         merged = sorted(((e, b) for b in BRANCHES for e in self.changelog[b]['entries']), key=lambda x: x[0]['posted'], reverse=True)

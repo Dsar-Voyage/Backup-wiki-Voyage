@@ -237,6 +237,12 @@ pre code{background:none;padding:0;font-size:inherit;border-radius:0}
 .endpoint{font-family:var(--mono)}
 
 /* ---------- changelog ---------- */
+.rel-tag{--c:var(--accent);display:inline-block;padding:.08em .42em .12em;margin-right:.08em;border-radius:8px;font:600 .82em/1.2 var(--sans);letter-spacing:.01em;vertical-align:.08em;
+  color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.rel-tag.rel-beta{--c:var(--warn)}
+.rel-tag.rel-alpha{--c:var(--diff)}
+.entry-list a .rel-tag{font-size:.8em}
+.rail-block .rel-tag{padding:0;background:none;box-shadow:none;font-size:inherit}
 .release{margin:0 0 2.4em}
 .release-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-.2em 0 1em;font-size:14px;color:var(--text-3)}
 .release-meta .badge{margin:0}
