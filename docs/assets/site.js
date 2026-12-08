@@ -62,6 +62,44 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   const currentLink = document.querySelector('.sidebar [aria-current=page]');
   if (currentLink && window.matchMedia('(min-width: 981px)').matches) currentLink.scrollIntoView({block: 'nearest'});
+  // Changelog: show only the lines marked for creators.
+  const creatorButton = document.querySelector('[data-creator-filter]');
+  if (creatorButton) {
+    creatorButton.hidden = false;
+    const apply = on => {
+      document.body.classList.toggle('creators-only', on);
+      creatorButton.setAttribute('aria-pressed', String(on));
+      creatorButton.textContent = on ? 'Show every change' : 'Show creator changes only';
+    };
+    apply(preferences.get('creators') === '1');
+    creatorButton.addEventListener('click', () => {
+      const on = !document.body.classList.contains('creators-only');
+      preferences.set('creators', on ? '1' : '0');
+      apply(on);
+    });
+  }
+  // Validator messages: filter the sections by code or message text.
+  const messageFilter = document.getElementById('message-filter');
+  if (messageFilter) {
+    const sections = [...document.querySelectorAll('.message[data-search]')];
+    const count = document.querySelector('[data-filter-count]');
+    const empty = document.querySelector('[data-filter-empty]');
+    // A pasted message carries the reader's own ids and names: drop quoted text, the allowed-id list and tokens with digits.
+    const normalize = text => text.toLowerCase().split(/allowed ids/)[0].replace(/"[^"]*"/g, ' ').replace(/[^a-z0-9.\- ]+/g, ' ')
+      .split(/\s+/).map(w => w.replace(/^[.-]+|[.-]+$/g, '')).filter(w => w.length > 1 && !/\d/.test(w));
+    const run = () => {
+      const words = normalize(messageFilter.value);
+      let shown = 0;
+      sections.forEach(section => {
+        const hit = words.every(w => section.dataset.search.includes(w));
+        section.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      count.textContent = words.length ? shown + ' of ' + sections.length + ' match' : '';
+      empty.hidden = shown > 0;
+    };
+    messageFilter.addEventListener('input', run);
+  }
   const theme = document.querySelector('.theme-toggle');
   const themeLabel = () => theme.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   themeLabel();

@@ -30,8 +30,10 @@ Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Document v
 - Trigger scripts: how they run and how they fail: articles/trigger-scripts.md
 - Saving and publishing safely through the API: articles/safe-saves.md
 - Building and saving a world through the Creator API: articles/save-a-world.md
+- Trigger recipes: articles/trigger-recipes.md
 - Working with the v38 entity format: articles/v38-entities.md
 - Item tiers are required: articles/item-tiers.md
+- Voices and voice tags: articles/voices.md
 
 ## Rules for agents
 Use production unless the creator chose another environment, and send every call for one world to one host. Alpha and beta can upgrade a shared draft beyond what production supports, and there is no downgrade. Check data.savedVersion and data.pendingVersionUpgrade before editing, and upgrade only with the creator’s explicit approval.

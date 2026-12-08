@@ -1,0 +1,847 @@
+{
+  "branches": {
+    "prod": {
+      "heroesVersion": 38,
+      "revision": 7,
+      "layout": "v38-components",
+      "components": [
+        "Realm",
+        "Region",
+        "Location",
+        "Area",
+        "Faction",
+        "NPC",
+        "WorldLore",
+        "ItemDefinition",
+        "NPCType",
+        "Resource",
+        "Skill",
+        "Ability",
+        "StoryStart",
+        "GameMode",
+        "Trait",
+        "TraitCategory",
+        "PremadeCharacter",
+        "Quest",
+        "Arc",
+        "QuestTrigger",
+        "TriggerDefinition",
+        "NarrativeEvent",
+        "WorldVoice"
+      ],
+      "extraComponents": [
+        "Template"
+      ],
+      "links": [
+        {
+          "component": "Region",
+          "field": "realm",
+          "severity": "warning"
+        },
+        {
+          "component": "Region",
+          "field": "factions",
+          "severity": "warning"
+        },
+        {
+          "component": "Location",
+          "field": "region",
+          "severity": "warning"
+        },
+        {
+          "component": "Location",
+          "field": "areas.{id}",
+          "severity": "error"
+        },
+        {
+          "component": "Area",
+          "field": "paths",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "currentLocation",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "currentArea",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "faction",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "worldVoiceId",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "type",
+          "severity": "warning"
+        },
+        {
+          "component": "Trait",
+          "field": "startingItems.0.item",
+          "severity": "warning"
+        },
+        {
+          "component": "Trait",
+          "field": "abilities",
+          "severity": "warning"
+        },
+        {
+          "component": "TraitCategory",
+          "field": "traits",
+          "severity": "warning"
+        },
+        {
+          "component": "PremadeCharacter",
+          "field": "traits",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questSource",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questLocation",
+          "severity": null
+        },
+        {
+          "component": "StoryStart",
+          "field": "locations",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "locationAreas",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingQuests",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingPartyNPCs",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingItems.0.item",
+          "severity": "warning"
+        }
+      ]
+    },
+    "beta": {
+      "heroesVersion": 38,
+      "revision": 7,
+      "layout": "v38-components",
+      "components": [
+        "Realm",
+        "Region",
+        "Location",
+        "Area",
+        "Faction",
+        "NPC",
+        "WorldLore",
+        "ItemDefinition",
+        "NPCType",
+        "Resource",
+        "Skill",
+        "Ability",
+        "StoryStart",
+        "GameMode",
+        "Trait",
+        "TraitCategory",
+        "PremadeCharacter",
+        "Quest",
+        "Arc",
+        "QuestTrigger",
+        "TriggerDefinition",
+        "NarrativeEvent",
+        "WorldVoice"
+      ],
+      "extraComponents": [
+        "Template"
+      ],
+      "links": [
+        {
+          "component": "Region",
+          "field": "realm",
+          "severity": "warning"
+        },
+        {
+          "component": "Region",
+          "field": "factions",
+          "severity": "warning"
+        },
+        {
+          "component": "Location",
+          "field": "region",
+          "severity": "warning"
+        },
+        {
+          "component": "Location",
+          "field": "areas.{id}",
+          "severity": "error"
+        },
+        {
+          "component": "Area",
+          "field": "paths",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "currentLocation",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "currentArea",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "faction",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "worldVoiceId",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "type",
+          "severity": "warning"
+        },
+        {
+          "component": "Trait",
+          "field": "startingItems.0.item",
+          "severity": "warning"
+        },
+        {
+          "component": "Trait",
+          "field": "abilities",
+          "severity": "warning"
+        },
+        {
+          "component": "TraitCategory",
+          "field": "traits",
+          "severity": "warning"
+        },
+        {
+          "component": "PremadeCharacter",
+          "field": "traits",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questSource",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questLocation",
+          "severity": null
+        },
+        {
+          "component": "StoryStart",
+          "field": "locations",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "locationAreas",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingQuests",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingPartyNPCs",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingItems.0.item",
+          "severity": "warning"
+        }
+      ]
+    },
+    "alpha": {
+      "heroesVersion": 39,
+      "revision": 2,
+      "layout": "v39-split-places",
+      "components": [
+        "Realm",
+        "Region",
+        "Location",
+        "Transform",
+        "Area",
+        "Faction",
+        "NPC",
+        "WorldLore",
+        "ItemDefinition",
+        "NPCType",
+        "Resource",
+        "Skill",
+        "Ability",
+        "StoryStart",
+        "GameMode",
+        "Trait",
+        "TraitCategory",
+        "PremadeCharacter",
+        "Quest",
+        "Arc",
+        "QuestTrigger",
+        "TriggerDefinition",
+        "NarrativeEvent",
+        "WorldVoice"
+      ],
+      "extraComponents": [
+        "CircleCollider2D",
+        "Description",
+        "DetailGeneration",
+        "Discovery",
+        "Name",
+        "Place",
+        "PlacePaths",
+        "Secrets",
+        "Template"
+      ],
+      "links": [
+        {
+          "component": "Transform",
+          "field": "parentId",
+          "severity": "error"
+        },
+        {
+          "component": "Location",
+          "field": "entryAreaId",
+          "severity": "error"
+        },
+        {
+          "component": "PlacePaths",
+          "field": "placeIds",
+          "severity": "error"
+        },
+        {
+          "component": "NPC",
+          "field": "currentLocation",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "currentArea",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "faction",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "worldVoiceId",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "type",
+          "severity": "warning"
+        },
+        {
+          "component": "Trait",
+          "field": "startingItems.0.item",
+          "severity": "warning"
+        },
+        {
+          "component": "Trait",
+          "field": "abilities",
+          "severity": "warning"
+        },
+        {
+          "component": "TraitCategory",
+          "field": "traits",
+          "severity": "warning"
+        },
+        {
+          "component": "PremadeCharacter",
+          "field": "traits",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questSource",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questLocation",
+          "severity": null
+        },
+        {
+          "component": "StoryStart",
+          "field": "locations",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "locationAreas",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingQuests",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingPartyNPCs",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingItems.0.item",
+          "severity": "warning"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "layout": {
+      "url": "articles/safe-saves.html",
+      "label": "Read: Saving and publishing safely through the API"
+    },
+    "version": {
+      "url": "articles/save-a-world.html",
+      "label": "Read: Building and saving a world through the Creator API"
+    },
+    "entities": {
+      "url": "articles/v38-entities.html",
+      "label": "Read: Working with the v38 entity format"
+    },
+    "item-tiers": {
+      "url": "articles/item-tiers.html",
+      "label": "Read: Item tiers are required"
+    },
+    "triggers": {
+      "url": "articles/trigger-scripts.html",
+      "label": "Read: Trigger scripts: how they run and how they fail"
+    },
+    "scripts": {
+      "url": "articles/trigger-scripts.html",
+      "label": "Read: Trigger scripts: how they run and how they fail"
+    },
+    "budget": {
+      "url": "articles/script-kills.html",
+      "label": "Read: Script kills and the object budget"
+    },
+    "traits": {
+      "url": "articles/narrator-reliability.html",
+      "label": "Read: Getting reliable behavior from the narrator"
+    },
+    "links": {
+      "url": "messages.html#game-state-invariant-invalid-reference",
+      "label": "Validator messages for links"
+    },
+    "areas": {
+      "url": "messages.html#game-state-invariant-area-location-required",
+      "label": "About this message"
+    }
+  },
+  "sample": {
+    "initialGameState": {
+      "heroesVersion": 38,
+      "compatibilityRevision": 7,
+      "itemSettings": {
+        "currencyName": "mark",
+        "tiers": {
+          "mundane": {
+            "displayName": "Mundane",
+            "color": "#bcbcbc",
+            "description": "Ordinary items appropriate to the setting.\n\nNew equippable items may have up to 1 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+            "rarityGuidance": "Common everyday goods, broadly available in this world.",
+            "generationAllowed": true,
+            "valueRange": {
+              "min": 1,
+              "max": 100
+            },
+            "bonusPolicy": {
+              "initialMaximumPicks": 1
+            }
+          },
+          "artisan": {
+            "displayName": "Artisan",
+            "color": "#2fb6ff",
+            "description": "Exceptional craftsmanship or quality without extraordinary properties.\n\nNew equippable items may have up to 2 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+            "rarityGuidance": "Uncommon goods made by skilled craftspeople or specialists.",
+            "generationAllowed": true,
+            "valueRange": {
+              "min": 30,
+              "max": 500
+            },
+            "bonusPolicy": {
+              "initialMaximumPicks": 2
+            }
+          },
+          "special": {
+            "displayName": "Special",
+            "color": "#ce85ff",
+            "description": "Meaningful magical, supernatural, advanced-technological, or equivalent extraordinary properties relative to this world.\n\nNew equippable items may have up to 3 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+            "rarityGuidance": "Rare extraordinary items found in exceptional places or circumstances.",
+            "generationAllowed": true,
+            "valueRange": {
+              "min": 300,
+              "max": 3000
+            },
+            "bonusPolicy": {
+              "initialMaximumPicks": 3
+            }
+          },
+          "legendary": {
+            "displayName": "Legendary",
+            "color": "#ff7865",
+            "description": "Artifacts or significant items at the upper end of this world’s hierarchy.\n\nNew equippable items may have up to 4 bonus picks. Prefer suitable bonuses; zero bonuses is valid. Never invent unsupported mechanics. Non-equippable items receive no equipment bonuses. Use low-to-mid world trait examples for the same type and target; explicit creator limits take priority.",
+            "rarityGuidance": "Unique or exceedingly rare artifacts, placed deliberately by the creator.",
+            "generationAllowed": false,
+            "valueRange": {
+              "min": 3000,
+              "max": 10000
+            },
+            "bonusPolicy": {
+              "initialMaximumPicks": 4
+            }
+          }
+        },
+        "tierGenerationEnabled": true,
+        "imageGenerationEnabled": true,
+        "itemSlots": [
+          {
+            "slot": "head",
+            "category": "Armor",
+            "quantity": 1
+          },
+          {
+            "slot": "body",
+            "category": "Armor",
+            "quantity": 1
+          },
+          {
+            "slot": "legs",
+            "category": "Armor",
+            "quantity": 1
+          },
+          {
+            "slot": "feet",
+            "category": "Armor",
+            "quantity": 1
+          },
+          {
+            "slot": "hands",
+            "category": "Armor",
+            "quantity": 1
+          }
+        ],
+        "itemCategories": [
+          "Currency",
+          "Armor",
+          "Weapon",
+          "Tool",
+          "Consumable"
+        ],
+        "startingItems": []
+      },
+      "entities": {
+        "realm001": {
+          "id": "realm001",
+          "components": {
+            "Realm": {
+              "name": "The Known Lands",
+              "basicInfo": "The only realm in this starter world."
+            }
+          }
+        },
+        "regn0001": {
+          "id": "regn0001",
+          "components": {
+            "Region": {
+              "name": "Saltmarsh Coast",
+              "basicInfo": "A windy coast of marsh and fishing villages.",
+              "x": 0,
+              "y": 0,
+              "realm": "realm001",
+              "factions": [
+                "fact0001"
+              ]
+            }
+          }
+        },
+        "loc00001": {
+          "id": "loc00001",
+          "components": {
+            "Location": {
+              "name": "Gullhaven",
+              "basicInfo": "A small fishing town on stilts.",
+              "hiddenInfo": "The innkeeper smuggles salt.",
+              "x": 10,
+              "y": 10,
+              "region": "regn0001",
+              "areas": {
+                "area0001": true,
+                "area0002": true
+              }
+            }
+          }
+        },
+        "area0001": {
+          "id": "area0001",
+          "components": {
+            "Area": {
+              "name": "The Docks",
+              "description": "Creaking piers and drying nets.",
+              "paths": [
+                "area0002"
+              ]
+            }
+          }
+        },
+        "area0002": {
+          "id": "area0002",
+          "components": {
+            "Area": {
+              "name": "The Lantern Inn",
+              "description": "A warm inn above the harbor.",
+              "paths": [
+                "area0001"
+              ]
+            }
+          }
+        },
+        "fact0001": {
+          "id": "fact0001",
+          "components": {
+            "Faction": {
+              "name": "Net Menders' Guild",
+              "basicInfo": "The fishers' guild that runs the town.",
+              "factionType": "minor"
+            }
+          }
+        },
+        "npc00001": {
+          "id": "npc00001",
+          "components": {
+            "NPC": {
+              "name": "Mara Venn",
+              "basicInfo": "The innkeeper of the Lantern Inn.",
+              "currentLocation": "loc09999",
+              "currentArea": "area0002",
+              "faction": "fact0001",
+              "worldVoiceId": "voic0001",
+              "type": "ntyp0001"
+            }
+          }
+        },
+        "lore0001": {
+          "id": "lore0001",
+          "components": {
+            "WorldLore": {
+              "name": "The Grey Tide",
+              "text": "Once a year the sea turns grey and the fish vanish for a week."
+            }
+          }
+        },
+        "item0001": {
+          "id": "item0001",
+          "components": {
+            "ItemDefinition": {
+              "name": "Gutting Knife",
+              "category": "Weapon",
+              "description": "A short, sharp fishing knife.",
+              "bonuses": []
+            },
+            "Template": {}
+          }
+        },
+        "trig0001": {
+          "id": "trig0001",
+          "components": {
+            "TriggerDefinition": {
+              "name": "Inn welcome",
+              "conditions": [
+                {
+                  "type": "story",
+                  "query": "The player enters the Lantern Inn"
+                }
+              ],
+              "effects": [
+                {
+                  "type": "story",
+                  "instruction": "Mara greets the player by the fire."
+                }
+              ],
+              "script": "if (!storage.welcomed) return;\nstorage.welcomed = true;"
+            },
+            "Template": {}
+          }
+        },
+        "voic0001": {
+          "id": "voic0001",
+          "components": {
+            "WorldVoice": {
+              "label": "Innkeeper",
+              "voiceTag": "warm older woman, coastal accent"
+            },
+            "Template": {}
+          }
+        },
+        "ntyp0001": {
+          "id": "ntyp0001",
+          "components": {
+            "NPCType": {
+              "name": "Townsfolk",
+              "description": "Ordinary people of the coast.",
+              "vulnerabilities": [],
+              "resistances": [],
+              "immunities": []
+            },
+            "Template": {}
+          }
+        },
+        "abil0001": {
+          "id": "abil0001",
+          "components": {
+            "Ability": {
+              "name": "Steady Hands",
+              "description": "Calm focus under pressure.",
+              "requirements": [],
+              "bonus": 1,
+              "cooldown": 3
+            },
+            "Template": {}
+          }
+        },
+        "trat0001": {
+          "id": "trat0001",
+          "components": {
+            "Trait": {
+              "name": "Sea-Born",
+              "description": "Raised on the water.",
+              "traitNarrativeEffects": "Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list. Sample text standing in for a long rule list.",
+              "skills": [],
+              "attributes": [],
+              "resources": [],
+              "startingItems": [
+                {
+                  "item": "item0001",
+                  "quantity": 1
+                }
+              ],
+              "abilities": [
+                "abil0001"
+              ],
+              "requirements": [],
+              "unlockedBy": [],
+              "excludedBy": []
+            },
+            "Template": {}
+          }
+        },
+        "tcat0001": {
+          "id": "tcat0001",
+          "components": {
+            "TraitCategory": {
+              "name": "Upbringing",
+              "maxSelections": 1,
+              "traits": [
+                "trat0001"
+              ]
+            },
+            "Template": {}
+          }
+        },
+        "prem0001": {
+          "id": "prem0001",
+          "components": {
+            "PremadeCharacter": {
+              "name": "Tobin Reed",
+              "gender": "male",
+              "description": "A young deckhand looking for work.",
+              "traits": [
+                "trat0001"
+              ]
+            },
+            "Template": {}
+          }
+        },
+        "mode0001": {
+          "id": "mode0001",
+          "components": {
+            "GameMode": {
+              "name": "Standard",
+              "description": "The usual experience.",
+              "instructions": "Keep the tone grounded and coastal."
+            },
+            "Template": {}
+          }
+        },
+        "ques0001": {
+          "id": "ques0001",
+          "components": {
+            "Quest": {
+              "name": "Fresh Nets",
+              "questSource": "npc00001",
+              "questLocation": "loc00001",
+              "creationTick": 0,
+              "detailType": "basic",
+              "status": "available",
+              "mainObjective": "Bring Mara new nets."
+            },
+            "Template": {}
+          }
+        },
+        "strt0001": {
+          "id": "strt0001",
+          "components": {
+            "StoryStart": {
+              "name": "Arrival",
+              "description": "You arrive in Gullhaven by boat.",
+              "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
+              "locations": [
+                "loc00001"
+              ],
+              "locationAreas": [
+                "area0001"
+              ],
+              "startingQuests": [
+                "ques0001"
+              ],
+              "startingPartyNPCs": [
+                "npc00001"
+              ],
+              "startingItems": [
+                {
+                  "item": "item0001",
+                  "quantity": 1
+                }
+              ]
+            },
+            "Template": {}
+          }
+        }
+      }
+    }
+  }
+}

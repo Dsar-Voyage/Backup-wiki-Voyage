@@ -1,0 +1,1197 @@
+{
+  "note": "Validator codes seen in this wiki’s probes, with verbatim messages. Meanings restate the messages; fixes are advice.",
+  "codes": [
+    {
+      "code": "game-state.entity.invariant",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform).",
+      "fix": "Add the component named in the message, or point the link at a record that has it.",
+      "messages": [
+        {
+          "message": "Area requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Area requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Area requires Place.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Area requires Transform.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expected zzZZ9999 to reference an entity with Area.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expected zzZZ9999 to reference an entity with Place.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expected zzZZ9999 to reference an entity with Transform.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Faction requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Faction requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Location requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Location requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Location requires Place.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Location requires Transform.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Realm requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Realm requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Realm requires Place.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Realm requires Transform.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Region requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Region requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Region requires Place.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Region requires Transform.",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/examples/links.json",
+        "sources/alpha/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.area-location-required",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An Area is not listed in any Location.",
+      "fix": "Add the Area’s id to a Location’s areas map, or remove the Area.",
+      "messages": [
+        {
+          "message": "Area \"PrObE001\" has no Location. Assign it to a Location before saving or publishing.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/probes/",
+        "sources/beta/probes/",
+        "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.entity-reference",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta"
+      ],
+      "meaning": "A map key names a record that does not exist (seen on a Location’s areas).",
+      "fix": "Add the missing record or remove the key.",
+      "messages": [
+        {
+          "message": "Entity reference \"zzZZ9999\" has no record in GameState.entities.",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/beta/examples/links.json",
+        "sources/prod/examples/links.json"
+      ]
+    },
+    {
+      "code": "game-state.invariant.invalid-map-number",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta"
+      ],
+      "meaning": "A map position is not a number.",
+      "fix": "Set x and y to finite numbers.",
+      "messages": [
+        {
+          "message": "x must be a finite number.",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "y must be a finite number.",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/beta/probes/",
+        "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.location-entry-area",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "A v39 Location’s entry area is not one of its own Area children.",
+      "fix": "Point entryAreaId at an Area whose parent is this Location.",
+      "messages": [
+        {
+          "message": "Entry area \"zzZZ9999\" must be a direct Area child of \"loc00001\".",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/examples/links.json"
+      ]
+    },
+    {
+      "code": "game-state.invariant.place-role",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "A v39 place needs a Place component, exactly one place role, and a Transform.",
+      "fix": "Give the record Place, one role and Transform.",
+      "messages": [
+        {
+          "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.trigger-malformed",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A trigger has no conditions list or no effects list.",
+      "fix": "Give the trigger both lists. Empty lists are allowed.",
+      "messages": [
+        {
+          "message": "Trigger \"PrObE001\" is malformed (missing conditions or effects)",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/probes/",
+        "sources/beta/probes/",
+        "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.unowned-entity",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A record in the entities table is not a world record and nothing lists it as its own.",
+      "fix": "Give the record its world component, or list it from the record that owns it (for example an Area in its Location’s areas).",
+      "messages": [
+        {
+          "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/probes/",
+        "sources/beta/probes/",
+        "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.schema.invalid-value",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A field is missing or has the wrong type. “undefined” means the field is not set at all.",
+      "fix": "Set the field at the path named in the message to the type after “Expecting”. The record page for that component lists its required fields.",
+      "messages": [
+        {
+          "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.QuestTrigger.0.0.0.conditions but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.QuestTrigger.0.0.0.effects but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Ability.0.0.requirements but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Trait.0.0.0.requirements but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.immunities but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.resistances but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.vulnerabilities but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locationAreas but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locations but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.abilities but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.excludedBy but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.unlockedBy but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<{ attribute: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.attributes but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Trait.0.0.0.startingItems but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<{ resource: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.resources but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<{ skill: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.skills but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Ability.0.0.bonus but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Ability.0.0.cooldown but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Quest.0.0.creationTick but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.0.detailType but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.0.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Ability.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Ability.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.instructions but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questLocation but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questSource but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.QuestTrigger.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.storyStart but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.traitNarrativeEffects but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.basicInfo but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/probes/",
+        "sources/beta/probes/",
+        "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.invariant.invalid-map",
+      "severity": "warning",
+      "branches": [
+        "prod",
+        "beta"
+      ],
+      "meaning": "An Area’s paths name an area that does not exist. The message lists the allowed ids.",
+      "fix": "Use an allowed area id or remove the path.",
+      "messages": [
+        {
+          "message": "Invalid paths \"zzZZ9999\" at entities > area0001 > paths. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/beta/examples/links.json",
+        "sources/prod/examples/links.json"
+      ]
+    },
+    {
+      "code": "game-state.invariant.invalid-reference",
+      "severity": "warning",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A link points at an id that is not in the entities table. The message lists the ids it accepts. The world still saves, but the link points nowhere.",
+      "fix": "Use one of the allowed ids from the message, or clear the field.",
+      "messages": [
+        {
+          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > faction. Allowed IDs: Net Menders' Guild (fact0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > locations. Allowed IDs: Gullhaven (loc00001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > startingQuests. Allowed IDs: Fresh Nets (ques0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: voic0001.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid factions \"zzZZ9999\" at entities > regn0001 > factions. Allowed IDs: Net Menders' Guild (fact0001).",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Invalid realm \"zzZZ9999\" at entities > regn0001 > realm. Allowed IDs: The Known Lands (realm001).",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Invalid region \"zzZZ9999\" at entities > loc00001 > region. Allowed IDs: Saltmarsh Coast (regn0001).",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Location \"PrObE001\" needs a containing Region.",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "sources": [
+        "sources/alpha/examples/links.json",
+        "sources/alpha/probes/",
+        "sources/beta/examples/links.json",
+        "sources/prod/examples/links.json"
+      ]
+    }
+  ]
+}

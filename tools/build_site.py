@@ -154,6 +154,11 @@ ICON = {
     'article': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>',
     'terminal': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M7 10l3 2-3 2M12.5 15h4.5"/></svg>',
     'arrow': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    'check': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 14l2.2 2.2L15.5 12"/></svg>',
+    'message': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5z"/><path d="M12 8.5v3M12 13.6v.1"/></svg>',
+    'bolt': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.5L5.5 13.5H12l-1 7 7.5-10H12z"/></svg>',
+    'voice': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4.5v15M16 8v8M20 10.5v3"/></svg>',
+    'feed': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 10.5a8.5 8.5 0 0 1 8.5 8.5"/><circle cx="6" cy="18" r="1.6"/></svg>',
 }
 
 
@@ -187,6 +192,38 @@ def inline_text(text):
 
 
 BRANCH_TAG = {'prod': 'Prod', 'beta': 'Beta', 'alpha': 'Alpha'}
+SITE_URL = 'https://dsar-voyage.github.io/Backup-wiki-Voyage/'
+
+# Patch-note lines that matter to world creators, matched by keyword (a reading aid, not a judgment).
+CREATOR_TERMS = re.compile(r'\b(creators?|studio|creator api|world files?|your (?:own )?worlds?|world updates?|world instructions|triggers?|scripts?|'
+                           r'validat\w*|check rating|publish\w*|drafts?|mods?|premade|world voices?|voice ?tags?|story starts?|playtests?|'
+                           r'state editor|assets|lore|npcs?|game modes?|remix\w*|scene ?objects?|entit(?:y|ies)|areas?|paths?|quest objectives?)\b', re.I)
+
+# Plain-language notes for validator codes. Meanings restate the official messages; fixes are the
+# wiki's advice and say so on the page.
+MESSAGE_NOTES = {
+    'game-state.schema.invalid-value': ('A field is missing or has the wrong type. “undefined” means the field is not set at all.',
+                                        'Set the field at the path named in the message to the type after “Expecting”. The record page for that component lists its required fields.'),
+    'game-state.invariant.unowned-entity': ('A record in the entities table is not a world record and nothing lists it as its own.',
+                                            'Give the record its world component, or list it from the record that owns it (for example an Area in its Location’s areas).'),
+    'game-state.invariant.area-location-required': ('An Area is not listed in any Location.',
+                                                    'Add the Area’s id to a Location’s areas map, or remove the Area.'),
+    'game-state.invariant.invalid-map-number': ('A map position is not a number.', 'Set x and y to finite numbers.'),
+    'game-state.invariant.trigger-malformed': ('A trigger has no conditions list or no effects list.',
+                                               'Give the trigger both lists. Empty lists are allowed.'),
+    'game-state.invariant.invalid-reference': ('A link points at an id that is not in the entities table. The message lists the ids it accepts. The world still saves, but the link points nowhere.',
+                                               'Use one of the allowed ids from the message, or clear the field.'),
+    'game-state.invariant.entity-reference': ('A map key names a record that does not exist (seen on a Location’s areas).',
+                                              'Add the missing record or remove the key.'),
+    'game-state.invariant.invalid-map': ('An Area’s paths name an area that does not exist. The message lists the allowed ids.',
+                                         'Use an allowed area id or remove the path.'),
+    'game-state.entity.invariant': ('A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform).',
+                                    'Add the component named in the message, or point the link at a record that has it.'),
+    'game-state.invariant.place-role': ('A v39 place needs a Place component, exactly one place role, and a Transform.',
+                                        'Give the record Place, one role and Transform.'),
+    'game-state.invariant.location-entry-area': ('A v39 Location’s entry area is not one of its own Area children.',
+                                                 'Point entryAreaId at an Area whose parent is this Location.'),
+}
 
 
 def release_title(entry, branch):
@@ -200,6 +237,7 @@ class Page:
         self.site, self.path, self.title, self.branch, self.kind = site, path, title, branch, kind
         self.lead, self.machine, self.parts, self.tree_number = lead, machine, [], 0
         self.hub = False  # the home page: no breadcrumb, title block or rail; its hero carries the h1
+        self.head_extra = ''
 
     def add(self, content):
         self.parts.append(content)
@@ -322,6 +360,8 @@ class Page:
        relative('assets/site.js', self.path), esc(root_link), self.branch or '', ' class="hub"' if self.hub else '', brand, ICON['search'],
        relative('search.html', self.path), ICON['search'], ''.join(branch_links), ICON['theme'], sidebar, main_inner, REPO_URL, BUILT, esc(home), ICON['home'], ICON['menu'], ICON['search'], branch, dock_branches,
        esc(relative(branch + '/build.html', self.path)), esc(json.dumps({b: b + '/build.html' for b in BRANCHES})), ICON['build'])
+        if self.head_extra:
+            output = output.replace('</head>', self.head_extra + '</head>', 1)
         self.site.write(self.path, output)
 
 
@@ -343,7 +383,7 @@ class Site:
                 raise ValueError('Duplicate article slug: ' + article_slug)
             self.articles.append(dict(meta, slug=article_slug, body=body, source=source,
                                       source_path=path.relative_to(ROOT).as_posix(), file=path.resolve()))
-        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html'))
+        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html'))
         self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
         for branch, data in self.branches.items():
@@ -399,6 +439,7 @@ class Site:
         for key, label in (('guides', 'Guides'), ('engine', 'Engine notes'), ('reference', 'Reference notes')):
             group(key, label, [item('articles/' + a['slug'] + '.html', a['title']) for a in self.articles
                                if a['section'] == key and (not page.branch or page.branch in a['branches'])])
+        group('tools', 'Tools', [item('checker.html', 'World checker'), item('messages.html', 'Validator messages')])
         group('site', 'All branches', [item('changelog.html', 'Changelog'), item('changes.html', 'Branch comparison'),
                                        item('agents.html', 'For agents'), item('search.html', 'Search directory')])
         return ('<aside class="sidebar" id="site-nav"><details open class="nav-root"><summary>Browse the wiki</summary>'
@@ -565,7 +606,10 @@ class Site:
                  '<p class="hero-facts">' + esc('Prod, beta and alpha · %d record types · %d world settings · %d API operations · every page cites its source'
                                              % (len(prod['components']), len(prod['settings']), len(prod['operations']))) + '</p></section>')
 
-        tiles = (('prod/index.html#records', 'records', 'World records', 'What each record holds and which fields it needs.', True),
+        slugs = {a['slug'] for a in self.articles}
+        tiles = (('checker.html', 'check', 'World checker', 'Check a world file in your browser before you save.', False),
+                 ('messages.html', 'message', 'Validator messages', 'What each validator code means and how to fix it.', False),
+                 ('prod/index.html#records', 'records', 'World records', 'What each record holds and which fields it needs.', True),
                  ('prod/index.html#settings', 'settings', 'World settings', 'Blank-world defaults for every setting.', True),
                  ('prod/api.html', 'api', 'Creator API', 'Endpoints, parameters and schemas.', True),
                  ('prod/skeleton.html', 'file', 'Blank world', 'Browse and download the starter document.', True),
@@ -573,6 +617,9 @@ class Site:
                  ('changes.html', 'branch', 'Compare branches', 'What differs between prod, beta and alpha.', False),
                  ('#articles', 'article', 'Community articles', 'Tested notes on the engine and on saving.', False),
                  ('agents.html', 'terminal', 'For agents', 'Small structured files for grounded answers.', False))
+        tiles += tuple(t for t in (('articles/trigger-recipes.html', 'bolt', 'Trigger recipes', 'Patterns that held up in live play.', False),
+                                   ('articles/voices.html', 'voice', 'Voices', 'World Voices, voice tags and what is known.', False))
+                       if t[0][9:-5] in slugs)
         page.add('<nav class="tiles" aria-label="Jump to a section">' + ''.join(
             '<a class="tile" href="' + esc(relative(target, page.path)) + '"' + (' ' + per_branch(target.split('/', 1)[1]) if aware else '') + '>' +
             '<span class="tile-icon" aria-hidden="true">' + ICON[icon] + '</span><span class="tile-text"><strong>' + esc(title) + '</strong><span>' +
@@ -1053,12 +1100,59 @@ class Site:
         meta.append('<span>' + esc(when) + '</span>')
         if entry.get('source_url'):
             meta.append('<a href="' + esc(entry['source_url']) + '">Original post on Discord</a>')
-        page.add('<h2 id="r-' + esc(slug(entry['id'])) + '">' + release_title(entry, branch) + '</h2>')
+        rendered, creator = self.release_body(entry)
+        if creator:
+            meta.append('<span class="creator-count">' + str(creator) + (' creator line' if creator == 1 else ' creator lines') + '</span>')
+        page.add('<h2 id="r-' + esc(slug(entry['id'])) + '" data-creator="' + str(creator) + '">' + release_title(entry, branch) + '</h2>')
+        page.add('<article class="release" data-creator="' + str(creator) + '"><p class="release-meta">' + ''.join(meta) + '</p><div class="release-body">' +
+                 rendered + '</div></article>')
+
+    @staticmethod
+    def release_body(entry):
+        """The post rendered as HTML, with list items that mention creator topics marked, and their count."""
         body = entry['body'].strip().split(chr(10))
         if body and entry['title'] in re.sub(r'<a?:[A-Za-z0-9_]+:\d+>|[*_~`|#]', '', body[0]).strip():
             body = body[1:]  # the first line is the heading above; the stored copy stays verbatim
-        page.add('<article class="release"><p class="release-meta">' + ''.join(meta) + '</p><div class="release-body">' +
-                 Markdown().render(discord_markdown(chr(10).join(body))) + '</div></article>')
+        rendered = Markdown().render(discord_markdown(chr(10).join(body)))
+        count = 0
+
+        def mark(m):
+            nonlocal count
+            if CREATOR_TERMS.search(re.sub(r'<[^>]+>', '', m.group(1))):
+                count += 1
+                return '<li class="for-creators">' + m.group(1) + '</li>'
+            return m.group(0)
+        rendered = re.sub(r'<li>(.*?)</li>', mark, rendered, flags=re.S)
+        return rendered, count
+
+    def changelog_tools(self, page, feed):
+        page.head_extra = ('<link rel="alternate" type="application/atom+xml" title="' + esc(page.title) + ' feed" href="' +
+                           esc(relative(feed, page.path)) + '">')
+        page.add('<div class="changelog-tools"><button type="button" class="button-link small" data-creator-filter aria-pressed="false" hidden>'
+                 'Show creator changes only</button><a class="button-link small ghost" href="' + esc(relative(feed, page.path)) + '">' +
+                 ICON['feed'] + 'Atom feed</a><p class="small muted">Creator lines are picked by keyword (Studio, worlds, triggers, NPCs and the like), '
+                 'so check the full post before relying on a gap.</p></div>')
+
+    def atom_feed(self, path, title, entries):
+        updated = max((e['edited'] or e['posted'] for e, _ in entries), default=BUILT + 'T00:00:00Z')
+        x = html.escape
+        parts = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">',
+                 '<title>' + x(title) + '</title>', '<id>' + x(SITE_URL + path) + '</id>',
+                 '<link rel="self" href="' + x(SITE_URL + path) + '"/>',
+                 '<link rel="alternate" href="' + x(SITE_URL + path.replace('.xml', '.html')) + '"/>',
+                 '<updated>' + x(updated) + '</updated>', '<author><name>Dsar</name></author>',
+                 '<subtitle>Voyage release posts copied from Discord, each linked to the original.</subtitle>']
+        for entry, b in entries[:40]:
+            url = SITE_URL + b + '/changelog.html#r-' + slug(entry['id'])
+            rendered, _ = self.release_body(entry)
+            plain_title = '[' + BRANCH_TAG[b] + '] ' + re.sub(r'^\[(?:prod|production|beta|alpha)\]\s*', '', entry['title'], flags=re.I)
+            parts += ['<entry>', '<title>' + x(plain_title) + '</title>', '<id>' + x(url) + '</id>', '<link href="' + x(url) + '"/>',
+                      '<published>' + x(entry['posted']) + '</published>', '<updated>' + x(entry['edited'] or entry['posted']) + '</updated>',
+                      '<category term="' + b + '"/>',
+                      '<content type="html">' + x(rendered + ('<p><a href="' + entry['source_url'] + '">Original post on Discord</a></p>' if entry.get('source_url') else '')) + '</content>',
+                      '</entry>']
+        parts.append('</feed>')
+        self.write(path, '\n'.join(parts) + '\n')
 
     def changelog_pages(self):
         note = ('Release posts from Voyage’s Discord, copied as posted, newest first. Each links to the original post. '
@@ -1068,6 +1162,8 @@ class Site:
             page = Page(self, b + '/changelog.html', b.title() + ' changelog', b, 'Changelog',
                         'What changed and was fixed on ' + b + ', from Voyage’s release posts.', 'api/' + b + '/changelog.json')
             page.add('<p class="small muted">' + esc(note) + '</p>')
+            self.changelog_tools(page, b + '/changelog.xml')
+            self.atom_feed(b + '/changelog.xml', 'Voyage ' + b + ' changelog', [(e, b) for e in book['entries']])
             if not book['entries']:
                 page.add('<p class="empty">No ' + b + ' release posts imported yet. New posts appear after the daily refresh.</p>')
             for entry in book['entries']:
@@ -1079,6 +1175,8 @@ class Site:
                     machine='api/changelog.json')
         page.add('<p class="small muted">' + esc(note) + ' Per-branch lists: ' +
                  ', '.join(page.a(b + '/changelog.html', b) for b in BRANCHES) + '.</p>')
+        self.changelog_tools(page, 'changelog.xml')
+        self.atom_feed('changelog.xml', 'Voyage changelog, all branches', merged)
         if not merged:
             page.add('<p class="empty">No release posts imported yet. New posts appear after the daily refresh.</p>')
         for entry, b in merged:
@@ -1118,6 +1216,141 @@ class Site:
                   'Last built ' + BUILT + ' UTC.', '']
         self.write('llms.txt', '\n'.join(lines))
 
+    def article_ref(self, slug_name):
+        for a in self.articles:
+            if a['slug'] == slug_name:
+                return {'url': 'articles/' + slug_name + '.html', 'label': 'Read: ' + a['title']}
+        return None
+
+    def checker_page(self):
+        page = Page(self, 'checker.html', 'World checker', kind='Tool',
+                    lead='Check a world file before you save it. The file is read in your browser and never leaves this page.', machine='api/checker.json')
+        branches = {}
+        for b in BRANCHES:
+            data = self.branches[b]
+            starter = data['starter'] or {}
+            names = sorted({n for e in (starter.get('entities') or {}).values() for n in e.get('components', {})} - set(data['components']))
+            links = {}
+            for item in read_json(ROOT / 'sources' / b / 'examples' / 'links.json')['links']:
+                sev = {v['severity'] for v in item.get('validator') or []}
+                rank = 'error' if 'error' in sev else 'warning' if 'warning' in sev else None
+                key = (item['component'], item['field'])
+                old = links.get(key)
+                if old is None or (rank == 'error') or (rank == 'warning' and old['severity'] is None):
+                    links[key] = {'component': item['component'], 'field': item['field'], 'severity': rank}
+            v = version_summary(data)
+            branches[b] = {'heroesVersion': v['document']['heroesVersion'], 'revision': v['document']['compatibilityRevision'],
+                           'layout': starter.get('layout', ''), 'components': list(data['components']), 'extraComponents': names,
+                           'links': list(links.values())}
+        rules = {key: self.article_ref(name) for key, name in (
+            ('layout', 'safe-saves'), ('version', 'save-a-world'), ('entities', 'v38-entities'), ('item-tiers', 'item-tiers'),
+            ('triggers', 'trigger-scripts'), ('scripts', 'trigger-scripts'), ('budget', 'script-kills'), ('traits', 'narrator-reliability'))}
+        rules['links'] = {'url': 'messages.html#game-state-invariant-invalid-reference', 'label': 'Validator messages for links'}
+        rules['areas'] = {'url': 'messages.html#game-state-invariant-area-location-required', 'label': 'About this message'}
+        rules = {k: v for k, v in rules.items() if v}
+        skeleton = read_json(ROOT / 'skeleton' / 'prod' / 'world.json')['initialGameState']
+        entities = json.loads(json.dumps((self.branches['prod']['starter'] or {}).get('entities') or {}))
+        for entity in entities.values():
+            c = entity['components']
+            if 'NPC' in c:
+                c['NPC']['currentLocation'] = 'loc09999'
+            if 'TriggerDefinition' in c:
+                c['TriggerDefinition']['script'] = "if (!storage.welcomed) return;\nstorage.welcomed = true;"
+            if 'Trait' in c:
+                c['Trait']['traitNarrativeEffects'] = ('Sample text standing in for a long rule list. ' * 30).strip()
+        sample = {'initialGameState': {'heroesVersion': skeleton['heroesVersion'], 'compatibilityRevision': skeleton['compatibilityRevision'],
+                                       'itemSettings': skeleton['itemSettings'], 'entities': entities}}
+        payload = {'branches': branches, 'rules': rules, 'sample': sample}
+        self.write('api/checker.json', payload)
+        options = ''.join('<option value="' + b + '"' + (' selected' if b == 'prod' else '') + '>' + b + ' (V' + esc(branches[b]['heroesVersion']) + ')</option>' for b in BRANCHES)
+        page.add('<form class="checker" data-checker><label class="checker-drop" for="checker-file"><span class="checker-drop-icon" aria-hidden="true">' + ICON['check'] +
+                 '</span><strong>Choose a world file</strong><span class="small muted">or drop it here. JSON from the Creator API or a Studio download.</span>'
+                 '<input id="checker-file" type="file" accept=".json,application/json"></label>'
+                 '<div class="checker-paste"><label for="checker-text">Or paste the JSON</label><textarea id="checker-text" rows="6" spellcheck="false" placeholder="{ &quot;initialGameState&quot;: { … } }"></textarea></div>'
+                 '<div class="checker-row"><label for="checker-branch">Branch you will save to</label><select id="checker-branch">' + options + '</select>'
+                 '<button type="submit" class="button-link primary">Check the world</button><button type="button" class="button-link ghost" data-checker-sample>Try a sample with problems</button></div>'
+                 '<noscript><p class="empty">The checker needs JavaScript. It runs only in your browser.</p></noscript></form>'
+                 '<div id="checker-results" class="checker-results" tabindex="-1" aria-live="polite" hidden></div>')
+        page.h('What it checks', 'checks')
+
+        def w(cell):
+            return '<span>' + cell + '</span>'
+        page.add(table(['Check', 'Severity', 'Evidence'], [
+            [w('File parses as JSON and has an <code>entities</code> table (not the older section layout)'), 'Error', page.a('articles/safe-saves.html', 'Saving safely')],
+            [w('Document version against the branch you chose'), 'Warning or note', page.a('articles/save-a-world.html', 'Building and saving a world')],
+            [w('<code>itemSettings.tiers</code> exists and has 1 to 10 tiers'), 'Error', page.a('articles/item-tiers.html', 'Item tiers')],
+            [w('Record links point at ids that exist, with the severity the validator gave in testing'), 'Error, warning or note', page.a('prod/build.html', 'Record links')],
+            [w('Every Area is listed in a Location (v38 layout)'), 'Error', page.a('messages.html#game-state-invariant-area-location-required', 'Validator message')],
+            [w('Triggers have conditions and effects lists; at most 10 effects and 5 conditions'), 'Error or warning', page.a('articles/trigger-scripts.html', 'Trigger scripts')],
+            [w('Scripts with a <code>return</code> outside any function'), 'Error', page.a('articles/trigger-scripts.html', 'Trigger scripts')],
+            [w('Trigger and storage size in arrays and objects'), 'Note, warning over 4,500', page.a('articles/script-kills.html', 'Script kills')],
+            [w('Trait narrative effects over 1,000 characters; description plus narrative over 6,000'), 'Warning or error', page.a('articles/narrator-reliability.html', 'Narrator reliability')],
+        ], 'Checks the world checker runs'))
+        page.add('<p>The script check reads code without running it, so it can miss a stray <code>return</code> or flag one inside an unusual construct. '
+                 'For the final word, send the world to the official validator, <code>POST /validate</code>, described on each branch’s ' +
+                 page.a('prod/api.html', 'Creator API page') + '.</p>')
+        page.h('Privacy', 'privacy')
+        page.add('<p>The checker is a script on this page. It reads the file you choose with your browser’s file reader and sends nothing anywhere; '
+                 'the page’s security policy allows no outside connections. Closing the tab discards it.</p>')
+        data = json.dumps(public_data(payload), ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
+        page.add('<script type="application/json" id="checker-data">' + data + '</script><script src="' + esc(relative('assets/checker.js', page.path)) + '" defer></script>')
+        page.finish()
+
+    def messages_page(self):
+        page = Page(self, 'messages.html', 'Validator messages', kind='Lookup',
+                    lead='Find a validator code or message, see what it means, and how to fix it. Every example is copied from a validator response.', machine='api/messages.json')
+        found = {}
+
+        def note(code, severity, message, branch, source):
+            item = found.setdefault(code, {'code': code, 'severity': set(), 'branches': set(), 'examples': {}, 'sources': set()})
+            item['severity'].add(severity)
+            item['branches'].add(branch)
+            item['sources'].add(source)
+            item['examples'].setdefault(message, set()).add(branch)
+
+        for b in BRANCHES:
+            for path in sorted((ROOT / 'sources' / b / 'probes').glob('*.json')):
+                probe = read_json(path)
+                for key in ('errors', 'warnings'):
+                    for e in probe.get(key) or []:
+                        note(e['code'], key[:-1], e['message'], b, 'sources/' + b + '/probes/')
+            for item in read_json(ROOT / 'sources' / b / 'examples' / 'links.json')['links']:
+                for v in item.get('validator') or []:
+                    note(v['code'], v['severity'], v['message'], b, 'sources/' + b + '/examples/links.json')
+        records = []
+        page.add('<div class="message-filter"><label for="message-filter">Filter by code or message</label><input id="message-filter" type="search" '
+                 'placeholder="Paste a message, e.g. Invalid currentLocation" autocomplete="off"><p class="small muted" data-filter-count aria-live="polite"></p></div>')
+        page.add('<p class="small muted">Meanings restate the official messages. Fixes are this wiki’s advice. Ids such as <code>PrObE001</code> and <code>zzZZ9999</code> are test ids from the probes.</p>')
+        order = sorted(found.values(), key=lambda i: (0 if 'error' in i['severity'] else 1, i['code']))
+        for item in order:
+            meaning, fix = MESSAGE_NOTES.get(item['code'], ('', ''))
+            sev = 'error' if 'error' in item['severity'] else 'warning'
+            examples = sorted(item['examples'].items(), key=lambda kv: (-len(kv[1]), kv[0]))
+            shown = examples[:6]
+            anchor = slug(item['code'])
+            search = ' '.join([item['code'], meaning] + [m for m, _ in examples]).lower()
+            page.add('<section class="message" data-search="' + esc(search) + '"><h2 id="' + anchor + '"><code>' + esc(item['code']) + '</code></h2>' +
+                     '<p class="message-meta">' + badge(sev.title(), 'warn' if sev == 'warning' else 'error') + '<span>Seen on ' + esc(', '.join(b for b in BRANCHES if b in item['branches'])) + '</span>' +
+                     '<span>' + str(len(examples)) + (' distinct message' if len(examples) == 1 else ' distinct messages') + '</span></p>' +
+                     ('<p><strong>Meaning.</strong> ' + esc(meaning) + '</p>' if meaning else '') + ('<p><strong>Fix.</strong> ' + esc(fix) + '</p>' if fix else '') +
+                     '<ul class="message-examples">' + ''.join('<li><code>' + esc(m) + '</code> <span class="small muted">' + esc(', '.join(b for b in BRANCHES if b in bs)) + '</span></li>' for m, bs in shown) + '</ul>' +
+                     ('<p class="small muted">' + str(len(examples) - len(shown)) + ' more in ' + page.a('api/messages.json', 'messages.json') + '.</p>' if len(examples) > len(shown) else '') +
+                     '</section>')
+            records.append({'code': item['code'], 'severity': sev, 'branches': [b for b in BRANCHES if b in item['branches']], 'meaning': meaning, 'fix': fix,
+                            'messages': [{'message': m, 'branches': [b for b in BRANCHES if b in bs]} for m, bs in examples], 'sources': sorted(item['sources'])})
+        if any(a['slug'] == 'item-tiers' for a in self.articles):
+            page.add('<section class="message" data-search="item tiers must be an object configure between 1 and 10 item tiers itemsettings"><h2 id="item-tiers">Item tier messages</h2>'
+                     '<p class="message-meta">' + badge('Error', 'error') + '<span>Code not recorded</span></p>'
+                     '<p><strong>Meaning.</strong> The world has no <code>itemSettings.tiers</code> object, or not 1 to 10 tiers.</p>'
+                     '<p><strong>Fix.</strong> Add tiers as described in ' + page.a('articles/item-tiers.html', 'Item tiers') + '.</p>'
+                     '<ul class="message-examples"><li><code>Item tiers must be an object</code></li><li><code>Configure between 1 and 10 item tiers</code></li></ul></section>')
+        page.add('<p class="empty" data-filter-empty hidden>No message matches. Try a shorter part of the message, or the code.</p>')
+        page.evidence(['sources/prod/probes', 'sources/prod/examples/links.json', 'sources/alpha/probes'],
+                      'Probes validate one empty record of each type; link probes point each id field at an id that does not exist.')
+        self.write('api/messages.json', {'note': 'Validator codes seen in this wiki’s probes, with verbatim messages. Meanings restate the messages; fixes are advice.',
+                                         'codes': records})
+        page.finish()
+
     def search_page(self):
         page = Page(self, 'search.html', 'Search directory', kind='Find a reference',
                     lead='Browse all page titles, or use your browser’s Find command. The header search also matches headings, field paths, and API paths.', machine='search-index.json')
@@ -1146,7 +1379,7 @@ class Site:
             (DOCS / name).write_bytes(value)
         if not (DOCS / '.nojekyll').exists():
             (DOCS / '.nojekyll').write_bytes(b'')
-        for name in ('site.css', 'site.js'):
+        for name in ('site.css', 'site.js', 'checker.js'):
             self.write('assets/' + name, (ROOT / 'tools/site_assets' / name).read_text(encoding='utf-8'))
         self.write('api/diff.json', self.diff)
         self.landing()
@@ -1162,6 +1395,8 @@ class Site:
         self.changelog_pages()
         self.articles_pages()
         self.agents_page()
+        self.checker_page()
+        self.messages_page()
         self.search_page()
         self.write('search-index.json', self.search)
         for b in BRANCHES:

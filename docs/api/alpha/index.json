@@ -108,7 +108,8 @@
   },
   "articles": {
     "safe-saves": "articles/safe-saves.md",
-    "save-a-world": "articles/save-a-world.md"
+    "save-a-world": "articles/save-a-world.md",
+    "voices": "articles/voices.md"
   },
   "links": {
     "openapi": "openapi.json",

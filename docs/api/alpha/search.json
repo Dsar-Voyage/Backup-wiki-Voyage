@@ -840,6 +840,11 @@
     "kind": "Guides"
   },
   {
+    "title": "Trigger recipes",
+    "url": "../../articles/trigger-recipes.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Working with the v38 entity format",
     "url": "../../articles/v38-entities.html",
     "kind": "Guides"
@@ -850,9 +855,24 @@
     "kind": "Reference"
   },
   {
+    "title": "Voices and voice tags",
+    "url": "../../articles/voices.html",
+    "kind": "Reference"
+  },
+  {
     "title": "A reference for your agents",
     "url": "../../agents.html",
     "kind": "Machine-readable reference"
+  },
+  {
+    "title": "World checker",
+    "url": "../../checker.html",
+    "kind": "Tool"
+  },
+  {
+    "title": "Validator messages",
+    "url": "../../messages.html",
+    "kind": "Lookup"
   },
   {
     "title": "Search directory",

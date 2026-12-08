@@ -170,6 +170,37 @@ class OutputTests(unittest.TestCase):
         self.assertIn('Required fields are unknown', page)
         self.assertIn('href="../../prod/index.html" data-branch-choice="prod"', page)
 
+    def test_tool_pages_feeds_and_creator_marks(self):
+        import xml.etree.ElementTree as ET
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        entry = {'id': 'fixture-1', 'posted': '2026-12-05T00:00:00Z', 'edited': '', 'title': 'Fixture notes', 'source_url': '',
+                 'body': '## Fixture notes\n\n**Improvements**\n- Studio now shows trigger errors.\n- Settings are reorganized for players.\n- A <b> & "quote".'}
+        site.changelog = {b: {'branch': b, 'entries': [entry] if b == 'prod' else []} for b in ('prod', 'beta', 'alpha')}
+        site.changelog_pages()
+        page = outputs['prod/changelog.html']
+        self.assertEqual(page.count('class="for-creators"'), 1)
+        self.assertIn('data-creator="1"', page)
+        self.assertIn('type="application/atom+xml"', page)
+        feed = ET.fromstring(outputs['prod/changelog.xml'])
+        ns = '{http://www.w3.org/2005/Atom}'
+        self.assertEqual(feed.find(ns + 'entry/' + ns + 'title').text, '[Prod] Fixture notes')
+        ET.fromstring(outputs['changelog.xml'])
+        site.messages_page()
+        codes = {c['code']: c for c in outputs['api/messages.json']['codes']}
+        self.assertIn('game-state.invariant.invalid-reference', codes)
+        probe_messages = {e['message'] for p in (ROOT / 'sources/prod/probes').glob('*.json')
+                          for e in json.loads(p.read_text(encoding='utf-8')).get('errors') or []}
+        listed = {m['message'] for c in codes.values() for m in c['messages']}
+        self.assertTrue(probe_messages <= listed)
+        site.checker_page()
+        html_page = outputs['checker.html']
+        self.assertEqual(html_page.count('</script>'), 3)  # site.js, the data block and checker.js: nothing breaks out
+        data = outputs['api/checker.json']
+        self.assertEqual(set(data['branches']), {'prod', 'beta', 'alpha'})
+        self.assertTrue(any(l['severity'] == 'error' for l in data['branches']['prod']['links']))
+
     def test_text_palette_meets_contrast(self):
         # All small-text roles, including branch links and status badges.
         palettes = [

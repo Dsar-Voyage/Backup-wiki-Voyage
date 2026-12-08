@@ -1,0 +1,257 @@
+---
+title: "Trigger recipes"
+section: guides
+branches: [prod, beta]
+verified: 2026-12-08
+evidence:
+  - "Live play logs: scripts with a bare top-level return never ran (431 of 436 scripts in one large world), Oct 2026"
+  - "Live play logs: a trigger that pushed 11 effects applied 10; the 11th was lost (same turn) or applied a tick later, Sep and Dec 2026"
+  - "25-tester rounds on one event chain: a typed write-boolean was not seen by same-turn conditions, Nov 2026"
+  - "About 50 test games of a multi-round tournament event, Nov 2026"
+  - "Date-tracking tests over 25 tester runs, Oct-Nov 2026"
+  - "Live play logs: a killed clock script left the world clock about 20 days behind the story; a one-shot trigger whose script set skip ran every turn, Oct 2026"
+  - "Playtests with ~150 per-turn scripts vs ~20, Oct 2026"
+  - "Same 20-turn route replayed on a large world with 9 builds of different trigger/storage shapes, Oct 2026"
+  - "A trait added by PUT to two copies of the same world got a different id in each, and a script that named it did nothing, Dec 2026"
+  - "Effect shapes from the validator's TriggerDefinition effect list in this wiki's production build kit, 2026-12-08"
+summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
+---
+These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Effect shapes are copied from the validator's effect list. Where a condition's exact shape is not in our sources, the recipe describes it in words instead of guessing.
+
+The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](../guides/save-a-world.md); use ids from your own world.
+
+## 1. Wrap every script in a function
+
+**Use it when:** you write any trigger script.
+
+```js
+(function () {
+  if (check({ type: "party-location" }) !== "loc00001") return;
+  effects.push({ type: "story", instruction: "Mara looks up from the fire." });
+})();
+```
+
+**Why it works:** Voyage runs each script at the top level of a sandboxed JavaScript isolate. A bare `return` outside a function is a syntax error ("Illegal return statement"), so the whole script never runs and Studio shows no error. Inside a function, `return` is legal. In one large world, 431 of 436 scripts had a bare `return` and never ran.
+
+Compile-check scripts at the top level before you save, for example with Node's `vm.Script`. Testing them with `new Function(...)` hides this error.
+
+**Read more:** [Trigger scripts](../engine/trigger-scripts.md).
+
+## 2. Let the script decide, and push the effects
+
+**Use it when:** a script decides whether something should happen.
+
+```json
+{
+  "name": "Night market opens",
+  "recurring": true,
+  "conditions": [
+    { "type": "story", "query": "The party reaches the town square after dark." }
+  ],
+  "effects": [],
+  "script": "(function () { ... effects.push({ type: \"story\", instruction: \"...\" }); })();"
+}
+```
+
+**Why it works:** when a script is skipped (the phase's 500 ms budget ran out) or throws, the trigger's typed effects still apply. If the typed `effects` list is empty and the script pushes the effects itself, a skipped script does nothing instead of applying half the work.
+
+Keep every gate that can be a typed condition in typed conditions (up to 5 per trigger), and split a trigger per case instead of OR-ing cases inside a script.
+
+**Read more:** [Trigger scripts](../engine/trigger-scripts.md).
+
+## 3. Stay under 10 effects per trigger
+
+**Use it when:** one event has to apply many effects, such as moving a whole group onto the scene strip.
+
+```js
+(function () {
+  var ids = JSON.parse(storage.pendingMoves || "[]");
+  effects.push({ type: "story", instruction: "The rest of the crew arrives." });
+  ids.slice(0, 9).forEach(function (id) {
+    effects.push({ type: "npc-placement", npc: id, operation: "moveHere" });
+  });
+  storage.pendingMoves = JSON.stringify(ids.slice(9));
+})();
+```
+
+A follower trigger runs the same script shape on whatever is left in `storage.pendingMoves`.
+
+**Why it works:** one trigger applies at most 10 effects in a turn, and effects pushed by its script count toward that cap. In live play, a script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. Putting the story note first protects the most important effect, and follower triggers pick up the rest from `storage`.
+
+A state-phase trigger's `npc-placement` moves show on the next turn.
+
+**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [The scene strip and NPC placement](../engine/scene-strip.md).
+
+## 4. Chain triggers within one turn
+
+**Use it when:** a starter trigger should set off follow-up triggers.
+
+- Gate each follow-up trigger on the **same conditions as the starter**, not on a flag the starter writes.
+- If the starter is a script, pass data through `storage`, which later triggers in the same turn can read.
+- If the follow-up can wait a turn, write the flag and let the follow-up read it next turn.
+
+**Why it works:** a flag written with a typed `write-boolean` effect is not visible to other triggers' conditions in the same turn, so a follow-up gated on it sees the flag as still false. In the same tests, a flag set by a dispatcher script did chain within the turn.
+
+> **Warning**: In one earlier test, a handoff from one script to another script in the same phase failed. If a same-turn handoff matters, check it in your logs, or hand off across turns. A value saved by a state-phase script was read on the next turn by planning-phase triggers without trouble.
+
+Two more ordering facts help here:
+
+- A planning-phase script could not read the story text: `check({ type: "story-text" })` came back empty. Anything that must see the narration belongs in the state phase.
+- The engine applies the player's own movement before triggers run, so key one-shot moves on `party-location` rather than on the old `party-area`.
+
+**Read more:** [Trigger phases and same-turn order](../engine/trigger-phases.md).
+
+## 5. Count steps across turns
+
+**Use it when:** an event has rounds, turns, or a rotation that must happen in order, such as a tournament.
+
+Drive the event with a step counter and fixed notes instead of asking the narrator to keep count:
+
+1. Fix the teams and the order before the event starts.
+2. Add one end-of-step trigger per step. It has a `story` condition that asks whether *that* step ended (never a recap) plus a typed condition that the counter equals that step, and it sets the counter to the next step:
+
+```json
+{
+  "name": "Round 2 ends",
+  "recurring": false,
+  "conditions": [
+    { "type": "story", "query": "The second match, Team B against Team C, ends in the story. A recap of an earlier match does not count." }
+  ],
+  "effects": [
+    { "type": "write-number", "key": "round", "operator": "set", "value": 3 }
+  ]
+}
+```
+
+3. Add one note trigger per step, gated on the counter, whose `story` effect says exactly what happens now and previews the next step.
+4. Announce the next step only on the turn after a step ends.
+5. Close the sequence with a final note that says the event is over.
+
+**Why it works:** the narrator cannot keep a tally over many turns. Rules like "each team fights once" did not hold: it redrew teams, copied example text, stopped early, or ran on. A narrator-judged counter double-counted on recap turns. The fixed setup above passed 3 of 3 runs. Every remaining failure was a same-turn announcement made under the old note, which is why the next step waits a turn.
+
+Never put example values in a rule; they get copied into the story.
+
+**Read more:** [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+
+## 6. Keep the date from drifting
+
+**Use it when:** your story counts down to a dated event, or your world keeps its own day counter.
+
+For the narrator, put the date in writing:
+
+- A lore entry named after the event, with the date written out.
+- A day-by-day "days left" table.
+- Short notes such as:
+
+```text
+the raid is on the evening of Saturday, August 3. Today is Saturday, July 27: the raid is 7 days from today.
+```
+
+For the world clock, add a catch-up path. The `day` effect moves the world day:
+
+```json
+{ "type": "day", "operator": "add", "value": 1 }
+```
+
+One large world added a state-phase script that reads the story text and, when the narration says days have passed, pushes a `day` effect to bring the clock forward, capped at 31 days. It has to run in the state phase, because a planning-phase script sees no story text (recipe 4).
+
+**Why it works:** naming today's weekday next to the target date bled into it, and "the next day it is N-1" got subtracted twice; the written-out date and table held. On the clock side, a script killed mid-turn once left the world clock about 20 days behind the story for the rest of the game. Any clock change that the narration also shows needs a way to catch up.
+
+The day's note is picked before a sleep turn moves the clock, so give the note on the eve of the event only the date.
+
+**Read more:** [Getting reliable behavior from the narrator](../engine/narrator-reliability.md), [Script kills and the object budget](../engine/script-kills.md).
+
+## 7. A one-shot that retries until it is done
+
+**Use it when:** something must happen exactly once, and its script could be skipped or killed.
+
+- Make the trigger `recurring: true`.
+- Gate it with a typed condition that its done flag is not yet true.
+- Set the done flag inside the script, in the same run that does the work:
+
+```js
+(function () {
+  effects.push({ type: "story", instruction: "The festival bells ring for the first time." });
+  effects.push({ type: "write-boolean", key: "festivalOpened", operator: "set", value: true });
+})();
+```
+
+**Why it works:** a skipped script pushes nothing, so neither the work nor the flag lands, and the recurring trigger tries again next turn until both land together. A script killed mid-run also kept none of its storage writes, so a trigger like this retries while the kills last.
+
+> **Warning**: Do not end a one-shot by setting `skip = true` in its script. A non-recurring trigger whose script skipped itself was never counted as fired, so it ran every turn for the rest of the game.
+
+To clear a storage value, set it to `""`. Deleting the key with `delete storage[key]` did not stick in testing.
+
+**Read more:** [Trigger scripts](../engine/trigger-scripts.md).
+
+## 8. Keep every-turn scripts few
+
+**Use it when:** your world has many events, characters, or schedules that each want a script every turn.
+
+- Replace many per-event scripts with one dispatcher script that decides what is due and sets flags.
+- Give the work to script-free triggers gated by typed conditions on those flags; they clear the flag with a typed effect.
+- Give the dispatcher itself typed gates, so it runs only when it has work.
+
+**Why it works:** all scripts in one phase share a 500 ms budget per tick, and scripts past it are skipped. In one large world, about 150 scripts a turn came with mid-turn script kills; that world now aims for about 20 scripts on an ordinary turn.
+
+Do not go the other way: folding script-less typed triggers into every-turn scripts made script kills worse, and so did any collector or interpreter script that runs every turn.
+
+**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [Script kills and the object budget](../engine/script-kills.md).
+
+## 9. Pack storage into strings
+
+**Use it when:** a large world loses scripts mid-turn ("Isolate was disposed during execution" in the logs), or you keep a lot of data in `storage`.
+
+```js
+(function () {
+  var state = JSON.parse(storage.eventState || "{}");
+  // read and change state here
+  storage.eventState = JSON.stringify(state);
+})();
+```
+
+- Store each value as one JSON string per key, and parse it only when a script needs it.
+- Keep an event's follow-up triggers packed in storage and add them only while the event is active.
+
+**Why it works:** script kills followed the number of objects loaded into the script isolate (trigger records plus storage arrays and objects), not the size in bytes. Adding ~470 KB of storage as many small arrays raised kills to 0.94 per turn; adding ~600 KB as long strings stayed at 0.24. Packing storage, gated dispatchers, and on-demand follow-up triggers took a full story route from 0.92 to about 0.12 kills per turn.
+
+Keep each trigger under the 10,000-character limit checked at publish; long packed data in one trigger can pass draft validation and fail at publish. Measure kills with one test game at a time: 8 games at once on one account roughly tripled the counts.
+
+**Read more:** [Script kills and the object budget](../engine/script-kills.md), [Saving and publishing safely](../guides/safe-saves.md).
+
+## 10. Add new v38 records through typed triggers
+
+**Use it when:** a full-document upload adds a record (a trait, an item, a quest) and a script needs to add, remove, or check it.
+
+Let the script decide and set a flag, without naming the new record:
+
+```js
+(function () {
+  effects.push({ type: "write-boolean", key: "grantSeaBorn", operator: "set", value: true });
+})();
+```
+
+Then a typed trigger, gated by a typed condition on `grantSeaBorn`, adds the record with a typed effect that names it and clears the flag:
+
+```json
+{ "type": "write-boolean", "key": "grantSeaBorn", "operator": "set", "value": false }
+```
+
+Because a typed `write-boolean` is not seen by same-turn conditions (recipe 4), the typed trigger acts on the next turn.
+
+**Why it works:** a record added under a key that is not a valid id gets a server-generated 8-character id, and that id is different in every world. On save, typed conditions and effects that name the record are converted to its id; text inside scripts is not. In testing, a script that pushed a new trait by name silently did nothing, and the same trait got a different id in two copies of the same world.
+
+If a script must name a new record, add it under your own valid key: eight ASCII letters, digits, underscores, or hyphens. Never hard-code a generated id.
+
+**Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Building and saving a world](../guides/save-a-world.md).
+
+## Summary
+
+- Wrap every script in `(function () { ... })();`, push conditional effects from the script, and leave the typed `effects` list empty.
+- Put the story note first, apply at most 10 effects per trigger, and hand leftovers to follower triggers through `storage`.
+- A typed `write-boolean` is not seen by same-turn conditions: gate follow-ups on the starter's conditions, or let them act next turn.
+- Run multi-turn events from a step counter, per-step notes, and an AI story check on each step's end, never a narrator rule.
+- Keep dates in a lore entry and a "days left" table, and give the world clock a catch-up path with the `day` effect.
+- Make one-shots recurring with a done flag set in the same run; never end them with `skip = true`.
+- Keep every-turn scripts near 20, use gated dispatchers, and pack storage as one JSON string per key.
+- In v38, add, remove, and check records added by an upload through typed triggers, or give them your own valid 8-character keys.

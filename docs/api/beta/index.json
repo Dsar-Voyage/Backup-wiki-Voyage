@@ -116,8 +116,10 @@
     "trigger-scripts": "articles/trigger-scripts.md",
     "safe-saves": "articles/safe-saves.md",
     "save-a-world": "articles/save-a-world.md",
+    "trigger-recipes": "articles/trigger-recipes.md",
     "v38-entities": "articles/v38-entities.md",
-    "item-tiers": "articles/item-tiers.md"
+    "item-tiers": "articles/item-tiers.md",
+    "voices": "articles/voices.md"
   },
   "links": {
     "openapi": "openapi.json",
