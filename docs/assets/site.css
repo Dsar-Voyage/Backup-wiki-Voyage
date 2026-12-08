@@ -533,3 +533,22 @@ button.button-link.primary{background:var(--accent)}
 .compare-filter select{font:400 14px/1.5 var(--sans);color:var(--text);background:var(--raised);border:1px solid var(--line-2);border-radius:var(--r);padding:9px 12px;min-height:44px}
 .compare-filter select:focus,.compare-filter input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .compare-group h2 .month-count{font:500 15px/1 var(--sans);color:var(--text-3);padding:3px 9px;border-radius:999px;background:var(--surface)}
+
+/* Field history */
+.rel-tag.rel-api-copy{--c:var(--text-2)}
+.history-entry{margin:0 0 1.4em;padding:14px 16px;border-radius:12px;background:var(--surface)}
+.history-entry h3{margin:0 0 .2em;font-size:17px}
+.history-entry > p{margin:.2em 0 .5em}
+.history-changes{margin:.3em 0 0;padding-left:1.2em}
+.history-changes > li{margin:.35em 0}
+.history-names{display:inline-block;margin:0 .6em 0 .2em;vertical-align:top}
+.history-names summary{cursor:pointer;color:var(--text-2)}
+.history-names ul{margin:.3em 0 .2em;padding-left:1.2em;columns:2 16em;column-gap:2em}
+.history-names li{break-inside:avoid;margin:.1em 0}
+.history-names code{overflow-wrap:anywhere}
+
+/* Example worlds */
+.example-verdicts{list-style:none;margin:.4em 0 .8em;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--text-2)}
+.example-records{max-height:22em;overflow:auto}
+.example-records{background:var(--surface);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.55}
+.history-names{display:block;margin:.15em 0 0}

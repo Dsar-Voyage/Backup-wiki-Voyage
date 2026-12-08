@@ -1,0 +1,281 @@
+{
+  "note": "Example worlds: the starter plus one trigger recipe each, validated at draft and publish on each branch.",
+  "examples": [
+    {
+      "slug": "script-decides",
+      "title": "A script decides and pushes the effects",
+      "about": "The typed effects list is empty and the script, wrapped in a function, pushes the story note. If the script is skipped or throws, nothing applies instead of half the work.",
+      "recipe": "articles/trigger-recipes.html#2-let-the-script-decide-and-push-the-effects",
+      "records": {
+        "exmp0001": {
+          "TriggerDefinition": {
+            "name": "Night market opens",
+            "recurring": true,
+            "conditions": [
+              {
+                "type": "story",
+                "query": "The party reaches the town square after dark."
+              }
+            ],
+            "effects": [],
+            "script": "(function () {\n  if (storage.marketOpen === \"yes\") return;\n  storage.marketOpen = \"yes\";\n  effects.push({ type: \"story\", instruction: \"Lanterns go up over the night market.\" });\n})();"
+          },
+          "Template": {}
+        }
+      },
+      "branches": {
+        "prod": {
+          "draft": true,
+          "publish": true,
+          "document": "api/prod/examples/script-decides-world.json"
+        },
+        "beta": {
+          "draft": true,
+          "publish": true,
+          "document": "api/beta/examples/script-decides-world.json"
+        },
+        "alpha": {
+          "draft": true,
+          "publish": true,
+          "document": "api/alpha/examples/script-decides-world.json"
+        }
+      }
+    },
+    {
+      "slug": "one-shot-done-flag",
+      "title": "A one-shot that retries until it is done",
+      "about": "A recurring trigger gated on a done flag. The script does the work and sets the flag in the same run, so a skipped run lands neither and the trigger tries again next turn.",
+      "recipe": "articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done",
+      "records": {
+        "exmp0101": {
+          "TriggerDefinition": {
+            "name": "Festival bells",
+            "recurring": true,
+            "conditions": [
+              {
+                "type": "story",
+                "query": "The festival begins in Gullhaven."
+              },
+              {
+                "type": "read-boolean",
+                "operator": "equals",
+                "value": false,
+                "key": "festivalOpened"
+              }
+            ],
+            "effects": [],
+            "script": "(function () {\n  effects.push({ type: \"story\", instruction: \"The festival bells ring for the first time.\" });\n  effects.push({ type: \"write-boolean\", key: \"festivalOpened\", operator: \"set\", value: true });\n})();"
+          },
+          "Template": {}
+        }
+      },
+      "branches": {
+        "prod": {
+          "draft": true,
+          "publish": true,
+          "document": "api/prod/examples/one-shot-done-flag-world.json"
+        },
+        "beta": {
+          "draft": true,
+          "publish": true,
+          "document": "api/beta/examples/one-shot-done-flag-world.json"
+        },
+        "alpha": {
+          "draft": true,
+          "publish": true,
+          "document": "api/alpha/examples/one-shot-done-flag-world.json"
+        }
+      }
+    },
+    {
+      "slug": "step-counter",
+      "title": "Count steps across turns",
+      "about": "An end-of-step trigger asks whether that step ended and moves a counter on; a note trigger gated on the counter tells the narrator exactly what happens next.",
+      "recipe": "articles/trigger-recipes.html#5-count-steps-across-turns",
+      "records": {
+        "exmp0201": {
+          "TriggerDefinition": {
+            "name": "Round 2 ends",
+            "recurring": false,
+            "conditions": [
+              {
+                "type": "story",
+                "query": "The second boat race ends in the story. A recap of an earlier race does not count."
+              },
+              {
+                "type": "read-number",
+                "operator": "equals",
+                "value": 2,
+                "key": "round"
+              }
+            ],
+            "effects": [
+              {
+                "type": "write-number",
+                "key": "round",
+                "operator": "set",
+                "value": 3
+              }
+            ]
+          },
+          "Template": {}
+        },
+        "exmp0202": {
+          "TriggerDefinition": {
+            "name": "Round 3 note",
+            "recurring": false,
+            "conditions": [
+              {
+                "type": "read-number",
+                "operator": "equals",
+                "value": 3,
+                "key": "round"
+              }
+            ],
+            "effects": [
+              {
+                "type": "story",
+                "instruction": "The third and last boat race starts now: the Gullhaven crew against the harbor guard. After it, the regatta is over."
+              }
+            ]
+          },
+          "Template": {}
+        }
+      },
+      "branches": {
+        "prod": {
+          "draft": true,
+          "publish": true,
+          "document": "api/prod/examples/step-counter-world.json"
+        },
+        "beta": {
+          "draft": true,
+          "publish": true,
+          "document": "api/beta/examples/step-counter-world.json"
+        },
+        "alpha": {
+          "draft": true,
+          "publish": true,
+          "document": "api/alpha/examples/step-counter-world.json"
+        }
+      }
+    },
+    {
+      "slug": "npc-moves-here",
+      "title": "Bring an NPC onto the scene",
+      "about": "A typed npc-placement effect moves an NPC to the party; the story note goes first, because a trigger applies at most 10 effects in a turn.",
+      "recipe": "articles/trigger-recipes.html#3-stay-under-10-effects-per-trigger",
+      "records": {
+        "exmp0301": {
+          "TriggerDefinition": {
+            "name": "Mara comes down to the docks",
+            "recurring": false,
+            "conditions": [
+              {
+                "type": "story",
+                "query": "The player sends for Mara Venn while at the docks."
+              }
+            ],
+            "effects": [
+              {
+                "type": "story",
+                "instruction": "Mara Venn hurries down from the inn, drying her hands."
+              },
+              {
+                "type": "npc-placement",
+                "npc": "npc00001",
+                "operation": "moveHere"
+              }
+            ]
+          },
+          "Template": {}
+        }
+      },
+      "branches": {
+        "prod": {
+          "draft": true,
+          "publish": true,
+          "document": "api/prod/examples/npc-moves-here-world.json"
+        },
+        "beta": {
+          "draft": true,
+          "publish": true,
+          "document": "api/beta/examples/npc-moves-here-world.json"
+        },
+        "alpha": {
+          "draft": true,
+          "publish": true,
+          "document": "api/alpha/examples/npc-moves-here-world.json"
+        }
+      }
+    },
+    {
+      "slug": "flag-then-typed-record",
+      "title": "A script sets a flag, a typed trigger names the record",
+      "about": "The script never names a record. It sets a flag; a typed trigger gated on the flag adds the item by its id and clears the flag, so the id is converted correctly when the world is saved.",
+      "recipe": "articles/trigger-recipes.html#10-add-new-v38-records-through-typed-triggers",
+      "records": {
+        "exmp0401": {
+          "TriggerDefinition": {
+            "name": "Mara decides to arm the player",
+            "recurring": false,
+            "conditions": [
+              {
+                "type": "story",
+                "query": "Mara Venn agrees to lend the player a knife."
+              }
+            ],
+            "effects": [],
+            "script": "(function () {\n  effects.push({ type: \"write-boolean\", key: \"giveKnife\", operator: \"set\", value: true });\n})();"
+          },
+          "Template": {}
+        },
+        "exmp0402": {
+          "TriggerDefinition": {
+            "name": "Give the knife",
+            "recurring": true,
+            "conditions": [
+              {
+                "type": "read-boolean",
+                "operator": "equals",
+                "value": true,
+                "key": "giveKnife"
+              }
+            ],
+            "effects": [
+              {
+                "type": "item-add",
+                "item": "item0001",
+                "quantity": 1
+              },
+              {
+                "type": "write-boolean",
+                "key": "giveKnife",
+                "operator": "set",
+                "value": false
+              }
+            ]
+          },
+          "Template": {}
+        }
+      },
+      "branches": {
+        "prod": {
+          "draft": true,
+          "publish": true,
+          "document": "api/prod/examples/flag-then-typed-record-world.json"
+        },
+        "beta": {
+          "draft": true,
+          "publish": true,
+          "document": "api/beta/examples/flag-then-typed-record-world.json"
+        },
+        "alpha": {
+          "draft": true,
+          "publish": true,
+          "document": "api/alpha/examples/flag-then-typed-record-world.json"
+        }
+      }
+    }
+  ]
+}

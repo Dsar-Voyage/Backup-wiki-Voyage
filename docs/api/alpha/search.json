@@ -795,6 +795,11 @@
     "kind": "Changelog"
   },
   {
+    "title": "Field history",
+    "url": "../../history.html",
+    "kind": "Changelog"
+  },
+  {
     "title": "Changelog",
     "url": "../../changelog.html",
     "kind": "Changelog"
@@ -852,6 +857,11 @@
   {
     "title": "Narrator instructions and NPC intents",
     "url": "../../articles/narrator-and-intents.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "What players control",
+    "url": "../../articles/player-settings.html",
     "kind": "Guides"
   },
   {
@@ -923,6 +933,11 @@
     "title": "Compare world files",
     "url": "../../compare.html",
     "kind": "Tool"
+  },
+  {
+    "title": "Example worlds",
+    "url": "../../examples.html",
+    "kind": "Reference"
   },
   {
     "title": "Validator messages",

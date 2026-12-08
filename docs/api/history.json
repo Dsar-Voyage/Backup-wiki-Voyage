@@ -1,0 +1,270 @@
+{
+  "about": "Dated changes to Voyage's official sources, built by tools/schema_history.py. Names only.",
+  "events": [
+    {
+      "apiVersion": "1.5.0-preview",
+      "changes": [],
+      "date": "2026-12-08",
+      "kind": "baseline",
+      "order": 0,
+      "scope": "prod",
+      "since_copy": [
+        {
+          "added": [
+            "DELETE /worlds/{shortId}",
+            "DELETE /worlds/{shortId}/trailer",
+            "GET /mods/{shortId}/changes",
+            "GET /mods/{shortId}/consumer-count",
+            "GET /saves",
+            "GET /saves/{saveId}/video-creator",
+            "GET /saves/{saveId}/videos",
+            "GET /worlds/{shortId}/playtests",
+            "GET /worlds/{shortId}/playtests/{runId}",
+            "GET /worlds/{shortId}/trailer",
+            "POST /saves/{saveId}/videos",
+            "POST /worlds/{shortId}/entities",
+            "POST /worlds/{shortId}/mod-impact",
+            "POST /worlds/{shortId}/music",
+            "POST /worlds/{shortId}/playtests",
+            "POST /worlds/{shortId}/playtests/estimate",
+            "POST /worlds/{shortId}/playtests/{runId}/stop",
+            "POST /worlds/{shortId}/restore",
+            "POST /worlds/{shortId}/trailer/uploads",
+            "POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete"
+          ],
+          "area": "Endpoints",
+          "removed": []
+        },
+        {
+          "added": [
+            "PlaytestConfig",
+            "PlaytestEstimate",
+            "PlaytestRun"
+          ],
+          "area": "Schemas",
+          "removed": []
+        },
+        {
+          "area": "API version",
+          "from": "1.4.0-preview",
+          "to": "1.5.0-preview"
+        }
+      ],
+      "summary": "API 1.5.0-preview, 60 endpoints, 37 schemas, 23 creator-editable components, 26 world settings, blank world V38 rev 7"
+    },
+    {
+      "apiVersion": "1.5.0-preview",
+      "changes": [],
+      "date": "2026-12-08",
+      "kind": "baseline",
+      "order": 1,
+      "scope": "beta",
+      "since_copy": [
+        {
+          "added": [
+            "DELETE /worlds/{shortId}",
+            "DELETE /worlds/{shortId}/trailer",
+            "GET /mods/{shortId}/changes",
+            "GET /mods/{shortId}/consumer-count",
+            "GET /saves",
+            "GET /saves/{saveId}/video-creator",
+            "GET /saves/{saveId}/videos",
+            "GET /worlds/{shortId}/playtests",
+            "GET /worlds/{shortId}/playtests/{runId}",
+            "GET /worlds/{shortId}/trailer",
+            "POST /saves/{saveId}/videos",
+            "POST /worlds/{shortId}/entities",
+            "POST /worlds/{shortId}/mod-impact",
+            "POST /worlds/{shortId}/music",
+            "POST /worlds/{shortId}/playtests",
+            "POST /worlds/{shortId}/playtests/estimate",
+            "POST /worlds/{shortId}/playtests/{runId}/stop",
+            "POST /worlds/{shortId}/restore",
+            "POST /worlds/{shortId}/trailer/uploads",
+            "POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete"
+          ],
+          "area": "Endpoints",
+          "removed": []
+        },
+        {
+          "added": [
+            "PlaytestConfig",
+            "PlaytestEstimate",
+            "PlaytestRun"
+          ],
+          "area": "Schemas",
+          "removed": []
+        },
+        {
+          "area": "API version",
+          "from": "1.4.0-preview",
+          "to": "1.5.0-preview"
+        }
+      ],
+      "summary": "API 1.5.0-preview, 60 endpoints, 37 schemas, 23 creator-editable components, 26 world settings, blank world V38 rev 7"
+    },
+    {
+      "apiVersion": "1.5.0-preview",
+      "changes": [],
+      "date": "2026-12-08",
+      "kind": "baseline",
+      "order": 2,
+      "scope": "alpha",
+      "since_copy": [
+        {
+          "added": [
+            "DELETE /worlds/{shortId}",
+            "DELETE /worlds/{shortId}/trailer",
+            "GET /mods/{shortId}/changes",
+            "GET /mods/{shortId}/consumer-count",
+            "GET /saves",
+            "GET /saves/{saveId}/video-creator",
+            "GET /saves/{saveId}/videos",
+            "GET /worlds/{shortId}/playtests",
+            "GET /worlds/{shortId}/playtests/{runId}",
+            "GET /worlds/{shortId}/trailer",
+            "POST /saves/{saveId}/videos",
+            "POST /worlds/{shortId}/entities",
+            "POST /worlds/{shortId}/mod-impact",
+            "POST /worlds/{shortId}/music",
+            "POST /worlds/{shortId}/playtests",
+            "POST /worlds/{shortId}/playtests/estimate",
+            "POST /worlds/{shortId}/playtests/{runId}/stop",
+            "POST /worlds/{shortId}/restore",
+            "POST /worlds/{shortId}/trailer/uploads",
+            "POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete"
+          ],
+          "area": "Endpoints",
+          "removed": []
+        },
+        {
+          "added": [
+            "PlaytestConfig",
+            "PlaytestEstimate",
+            "PlaytestRun"
+          ],
+          "area": "Schemas",
+          "removed": []
+        },
+        {
+          "area": "API version",
+          "from": "1.4.0-preview",
+          "to": "1.5.0-preview"
+        }
+      ],
+      "summary": "API 1.5.0-preview, 60 endpoints, 37 schemas, 24 creator-editable components, 26 world settings, blank world V39 rev 2"
+    },
+    {
+      "apiVersion": "1.4.0-preview",
+      "changes": [
+        {
+          "added": [
+            "DELETE /feedback/{id}",
+            "GET /analytics",
+            "GET /feedback",
+            "GET /feedback/{id}/reproduction",
+            "GET /feedback/{id}/state",
+            "GET /worlds/{shortId}/analytics",
+            "GET /worlds/{shortId}/analytics/daily",
+            "GET /worlds/{shortId}/analytics/dashboard",
+            "GET /worlds/{shortId}/analytics/series",
+            "GET /worlds/{shortId}/analytics/session-depth",
+            "GET /worlds/{shortId}/analytics/sources",
+            "POST /worlds/{shortId}/images/item",
+            "POST /worlds/{shortId}/version-upgrade"
+          ],
+          "area": "Endpoints",
+          "removed": []
+        },
+        {
+          "added": [
+            "CreatorRewardsBreakdown",
+            "CreatorRewardsScore",
+            "CreatorRewardsScoreSource",
+            "EngineVersion",
+            "PendingVersionUpgrade",
+            "VoyageCreatorDayValue",
+            "VoyageCreatorMetric",
+            "VoyageCreatorMod",
+            "VoyageCreatorModHost",
+            "VoyageCreatorNewPlayerMetrics",
+            "VoyageCreatorOverview",
+            "VoyageCreatorPlaytimeBreakdown",
+            "VoyageCreatorRankedValue",
+            "VoyageCreatorRankingMetrics",
+            "VoyageCreatorRelease",
+            "VoyageCreatorRetention",
+            "VoyageCreatorScore",
+            "VoyageCreatorSeries",
+            "VoyageCreatorSeriesPoint",
+            "VoyageCreatorWorld",
+            "VoyageCreatorWorldDetail",
+            "WorldReadResponse"
+          ],
+          "area": "Schemas",
+          "removed": []
+        },
+        {
+          "added": [
+            "ErrorResponse.error.details"
+          ],
+          "area": "Schema fields",
+          "removed": []
+        },
+        {
+          "area": "API version",
+          "from": "1.3.0-preview",
+          "to": "1.4.0-preview"
+        }
+      ],
+      "date": "2026-12-02",
+      "kind": "change",
+      "order": 5,
+      "scope": "api-copy",
+      "summary": "API 1.4.0-preview, 40 endpoints, 34 schemas"
+    },
+    {
+      "apiVersion": "1.3.0-preview",
+      "changes": [
+        {
+          "area": "API version",
+          "from": "1.2.0-preview",
+          "to": "1.3.0-preview"
+        }
+      ],
+      "date": "2026-10-26",
+      "kind": "change",
+      "order": 4,
+      "scope": "api-copy",
+      "summary": "API 1.3.0-preview, 27 endpoints, 12 schemas"
+    },
+    {
+      "apiVersion": "1.2.0-preview",
+      "changes": [
+        {
+          "added": [
+            "PATCH /worlds/{shortId}/order",
+            "POST /uploads/music",
+            "POST /uploads/music/{uploadId}/finalize"
+          ],
+          "area": "Endpoints",
+          "removed": []
+        }
+      ],
+      "date": "2026-10-10",
+      "kind": "change",
+      "order": 2,
+      "scope": "api-copy",
+      "summary": "API 1.2.0-preview, 27 endpoints, 12 schemas"
+    },
+    {
+      "apiVersion": "1.2.0-preview",
+      "changes": [],
+      "date": "2026-09-13",
+      "kind": "baseline",
+      "order": 0,
+      "scope": "api-copy",
+      "summary": "API 1.2.0-preview, 24 endpoints, 12 schemas"
+    }
+  ]
+}

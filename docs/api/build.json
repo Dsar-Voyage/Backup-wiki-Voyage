@@ -11,6 +11,7 @@
     "skeleton/prod/version.json": "44e23ff32d085c0cfd0e2485a06ea41e477147322d0a8516e72965e49263a490",
     "skeleton/prod/world.json": "335b6ae635b94212785f3f37734a7d2459ef87ceeb67ffc198152cbc9db6b055",
     "sources/alpha/agent-guide.md": "94048ca12f621313b89f5b5e6889e0b1c9778b81e4b2af5d0286028a700ba225",
+    "sources/alpha/examples/features.json": "a163de9150a2bdb08f402bf5824f8b8082715d73bd47d197e370103bb6ace873",
     "sources/alpha/examples/links.json": "7dfb94f2e1fe24996a17e4508ae631c006562c8c8062651f6228eade737f11e9",
     "sources/alpha/examples/starter.json": "392451be02c4a9ac22ae0c4c227eac660ea8546f4991f4dc826ab3898854616f",
     "sources/alpha/examples/vocab.json": "a246793471755dc5b087e24d0b93d4e53e86b73eff6833bf5ebd415a8bb9b385",
@@ -41,6 +42,7 @@
     "sources/alpha/validate_blank_draft.json": "45a89f53b4948263d392a339e3d6387aa7d4487a3c6ab40522ac5cb00feddaf3",
     "sources/alpha/validate_blank_publish.json": "6fa1921f05db6264f299e4d977932575b7beed9b922dc09489bc60cf80ed6fa2",
     "sources/beta/agent-guide.md": "2b777bbc3bb4c7c76a8681c04d366ab92255a2b62aae4e7c048b263011be9f2b",
+    "sources/beta/examples/features.json": "875415607234944082423372c1e260b7d0f38b9494cb8613e716e8b19ce9f4ab",
     "sources/beta/examples/links.json": "d73798e854cf932374ac0622567e64ffdfdac4b99c8ceda405f49e8d6e68f7c2",
     "sources/beta/examples/starter.json": "4ba2f99acd8a3437190124e4b16e13c0ecba19b488e75510445d47fd49bf6abb",
     "sources/beta/examples/vocab.json": "b332940cb5d8cd52d5aadaee4230394ee1e4df55fbc1089d1305c3262ba24121",
@@ -71,6 +73,7 @@
     "sources/beta/validate_blank_draft.json": "45a89f53b4948263d392a339e3d6387aa7d4487a3c6ab40522ac5cb00feddaf3",
     "sources/beta/validate_blank_publish.json": "6fa1921f05db6264f299e4d977932575b7beed9b922dc09489bc60cf80ed6fa2",
     "sources/prod/agent-guide.md": "2b777bbc3bb4c7c76a8681c04d366ab92255a2b62aae4e7c048b263011be9f2b",
+    "sources/prod/examples/features.json": "b0cc272e74ad099c19ce3ceccbc716af5ac871cb5416f7992430fcadc3bf43b4",
     "sources/prod/examples/links.json": "fd748a8b06ba7bb23aff0ceb16b9d0c375f0883ca377b0cd8d06cc8f2177e89f",
     "sources/prod/examples/starter.json": "308dda3184be0b9e08b5fd0726d488c54363c796026b1af752af930373683e0f",
     "sources/prod/examples/vocab.json": "db08d36f3b8c4445d9f35168f1798a4a6e32164bf6af5c0466dd7a9115378052",
@@ -113,6 +116,7 @@
     "content/engine/trigger-scripts.md",
     "content/guides/ai-playtests.md",
     "content/guides/narrator-and-intents.md",
+    "content/guides/player-settings.md",
     "content/guides/publish-checklist.md",
     "content/guides/region-maps.md",
     "content/guides/safe-saves.md",
@@ -125,5 +129,5 @@
     "content/reference/scene-objects.md",
     "content/reference/voices.md"
   ],
-  "html_pages": 204
+  "html_pages": 207
 }

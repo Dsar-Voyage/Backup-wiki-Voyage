@@ -1706,6 +1706,18 @@
     "required": {
       "url": "messages.html#game-state-schema-invalid-value",
       "label": "About this message"
+    },
+    "trigger-length": {
+      "url": "articles/troubleshooting.html#a-trigger-passes-draft-validation-but-publishing-fails",
+      "label": "Troubleshooting: publish fails after draft passed"
+    },
+    "one-shot": {
+      "url": "articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done",
+      "label": "Recipe: a one-shot that retries until it is done"
+    },
+    "portrait-url": {
+      "url": "articles/portrait-swaps.html",
+      "label": "Read: Portrait swaps: changing an NPC's picture during play"
     }
   },
   "sample": {
@@ -1936,6 +1948,12 @@
                 {
                   "type": "story",
                   "instruction": "Mara greets the player by the fire."
+                },
+                {
+                  "type": "npc-portrait",
+                  "npc": "npc00001",
+                  "operator": "set",
+                  "value": "uploads/sample/portrait.png"
                 }
               ],
               "script": "if (!storage.welcomed) return;\nstorage.welcomed = true;"

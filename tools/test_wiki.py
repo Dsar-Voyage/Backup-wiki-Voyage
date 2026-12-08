@@ -211,6 +211,44 @@ class OutputTests(unittest.TestCase):
         required = data['branches']['prod']['required']
         self.assertNotIn('creationTick', [f['field'] for f in required.get('Quest', [])])  # real worlds omit it: not required
         self.assertTrue(all(f['kind'] in ('string', 'number', 'array', 'enum', 'any') for fs in required.values() for f in fs))
+        self.assertTrue({'trigger-length', 'one-shot', 'portrait-url'} <= set(data['rules']))
+        sample_effects = [x for e in data['sample']['initialGameState']['entities'].values()
+                          for x in (e['components'].get('TriggerDefinition') or {}).get('effects') or []]
+        self.assertTrue(any(x.get('type') == 'npc-portrait' for x in sample_effects))  # the sample shows the portrait check
+        # Every page offers a prefilled "report a mistake" issue that carries only the title and address.
+        self.assertIn('/issues/new?title=Mistake%20on%3A%20World%20checker', html_page)
+        site.examples_page()
+        examples = outputs['api/examples.json']['examples']
+        self.assertGreaterEqual(len(examples), 5)
+        for ex in examples:
+            for b, v in ex['branches'].items():
+                self.assertTrue(v['draft'] and v['publish'], (ex['slug'], b))
+                world = outputs[v['document']]['initialGameState']
+                self.assertTrue(set(ex['records']) <= set(world['entities']))
+        self.assertIn('download', outputs['examples.html'])
+
+    def test_field_history_is_names_only_and_dated(self):
+        from schema_history import fingerprint, diff
+        old = fingerprint({'info': {'version': '1'}, 'paths': {'/a': {'get': {}}},
+                           'components': {'schemas': {'S': {'type': 'object', 'properties': {'x': {'type': 'string', 'description': 'text'}}}}}})
+        new = fingerprint({'info': {'version': '2'}, 'paths': {'/a': {'get': {}}, '/b': {'post': {}}},
+                           'components': {'schemas': {'S': {'type': 'object', 'properties': {'y': {'type': 'string'}}},
+                                                      'T': {'type': 'object', 'properties': {'z': {'type': 'number'}}}}}})
+        changes = {c['area']: c for c in diff(old, new)}
+        self.assertEqual(changes['Endpoints']['added'], ['POST /b'])
+        self.assertEqual(changes['Schemas']['added'], ['T'])
+        self.assertEqual(changes['Schema fields']['added'], ['S.y'])  # T.z is listed with its schema, not on its own
+        self.assertEqual(changes['Schema fields']['removed'], ['S.x'])
+        self.assertEqual(changes['API version']['to'], '2')
+        self.assertNotIn('text', json.dumps(new))  # descriptions are never kept
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        site.history_page()
+        events = outputs['api/history.json']['events']
+        self.assertEqual(events, sorted(events, key=lambda e: e['date'], reverse=True))
+        self.assertEqual({e['scope'] for e in events if e['kind'] == 'baseline'} - {'api-copy'}, {'prod', 'beta', 'alpha'})
+        self.assertIn('Field history', outputs['history.html'])
 
     def test_changelog_history_newest_first_and_grouped(self):
         site = Site()

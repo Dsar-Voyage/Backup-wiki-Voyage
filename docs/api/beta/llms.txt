@@ -31,6 +31,7 @@ Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Docum
 - Trigger scripts: how they run and how they fail: articles/trigger-scripts.md
 - Studio AI Playtests: articles/ai-playtests.md
 - Narrator instructions and NPC intents: articles/narrator-and-intents.md
+- What players control: articles/player-settings.md
 - Before you publish: a checklist: articles/publish-checklist.md
 - Region maps and world maps: articles/region-maps.md
 - Saving and publishing safely through the API: articles/safe-saves.md

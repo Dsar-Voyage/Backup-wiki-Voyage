@@ -23,6 +23,7 @@ Community-run, not affiliated with Latitude. A reference for building Voyage wor
 - Trigger scripts: how they run and how they fail [prod, beta]: api/articles/trigger-scripts.md
 - Studio AI Playtests [prod, beta, alpha]: api/articles/ai-playtests.md
 - Narrator instructions and NPC intents [prod, beta, alpha]: api/articles/narrator-and-intents.md
+- What players control [prod, beta, alpha]: api/articles/player-settings.md
 - Before you publish: a checklist [prod, beta, alpha]: api/articles/publish-checklist.md
 - Region maps and world maps [prod, beta, alpha]: api/articles/region-maps.md
 - Saving and publishing safely through the API [prod, beta, alpha]: api/articles/safe-saves.md

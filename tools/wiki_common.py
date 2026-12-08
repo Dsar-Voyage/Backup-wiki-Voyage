@@ -162,7 +162,7 @@ def input_manifest():
     """Explicit public allowlist. Never traverse the repository or local/."""
     paths = [ROOT / 'data' / 'fields' / (b + '.json') for b in BRANCHES if (ROOT / 'data' / 'fields' / (b + '.json')).exists()]
     for branch in BRANCHES:
-        paths += [p for p in (ROOT / 'sources' / branch / 'examples' / n for n in ('starter.json', 'links.json', 'vocab.json')) if p.exists()]
+        paths += [p for p in (ROOT / 'sources' / branch / 'examples' / n for n in ('starter.json', 'links.json', 'vocab.json', 'features.json')) if p.exists()]
         paths += [ROOT / 'sources' / branch / name for name in
                   ('openapi.json', 'agent-guide.md', 'validate_blank_draft.json', 'validate_blank_publish.json')]
         paths += list((ROOT / 'sources' / branch / 'probes').glob('*.json'))

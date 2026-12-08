@@ -9,7 +9,7 @@
 # It runs ONLY in a dedicated clone that holds the marker file local/REFRESH_CLONE (never in a working checkout),
 # because when nothing changed it resets that clone with `git reset --hard` and `git clean`. Setup, once:
 #   git clone https://github.com/Dsar-Voyage/Backup-wiki-Voyage.git <dir>
-#   copy local/skeletons.json and local/survey_worlds.json into <dir>/local/ and create <dir>/local/REFRESH_CLONE
+#   copy the private skeleton and survey lists from the local folder into <dir>/local/ and create <dir>/local/REFRESH_CLONE
 # Key files stay outside the repo (VOYAGE_KEY_FILE, WIKI_SECRET_FILES). Log: work/logs/refresh.log (git-ignored).
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p work/logs
@@ -17,6 +17,7 @@ PY="${WIKI_PY:-C:/Users/Dsar/Documents/Voyage Projects/Astravael/Astravael - Nex
 export VOYAGE_KEY_FILE="${VOYAGE_KEY_FILE:-E:/MHA_Dev_Build/mha/.key_test}"
 export WIKI_SECRET_FILES="${WIKI_SECRET_FILES:-E:/MHA_Dev_Build/mha/.key}"
 PUBLISHED=(sources skeleton data docs)
+PRIVATE_DIR=local  # git-ignored; holds the private world lists the survey reads
 step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
 {
   echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -27,8 +28,10 @@ step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
   step tools/fetch_changelog.py
   step tools/probe_components.py
   step tools/build_examples.py
-  if [ -f local/survey_worlds.json ]; then step tools/survey_worlds.py; fi
+  step tools/build_feature_examples.py
+  if [ -f "$PRIVATE_DIR/survey_worlds.json" ]; then step tools/survey_worlds.py; fi
   step tools/diff_branches.py
+  step tools/schema_history.py
   step tools/build_site.py
   step tools/check_links.py
   step tools/test_wiki.py

@@ -200,6 +200,14 @@ def inline_text(text):
 BRANCH_TAG = {'prod': 'Prod', 'beta': 'Beta', 'alpha': 'Alpha'}
 SITE_URL = 'https://dsar-voyage.github.io/Backup-wiki-Voyage/'
 
+
+def report_url(title, path):
+    """A prefilled public GitHub issue for this page. Carries only the page title and address."""
+    body = ('Page: ' + SITE_URL + ('' if path == 'index.html' else path) + '\n\nWhat is wrong:\n\n\n'
+            'What it should say, and how you know (a patch note, a validator message, a test):\n\n')
+    return (REPO_URL + '/issues/new?title=' + quote('Mistake on: ' + title, safe='') +
+            '&body=' + quote(body, safe=''))
+
 # Patch-note lines that matter to world creators, matched by keyword (a reading aid, not a judgment).
 CREATOR_TERMS = re.compile(r'\b(creators?|studio|creator api|world files?|your (?:own )?worlds?|world updates?|world instructions|triggers?|scripts?|'
                            r'validat\w*|check rating|publish\w*|drafts?|mods?|premade|world voices?|voice ?tags?|story starts?|playtests?|'
@@ -376,6 +384,9 @@ class Page:
         machine = self.machine or 'llms.txt'
         rail += ('<div class="rail-block"><h2 class="label-sm">For agents</h2>' + self.a(machine, 'This page as data') +
                  self.a('agents.html', 'Agent documentation') + '</div>')
+        report = report_url(self.title, self.path)
+        rail += ('<div class="rail-block"><h2 class="label-sm">Something wrong?</h2><a href="' + esc(report) +
+                 '" rel="noopener">Report a mistake</a></div>')
         description = esc((self.lead or self.title).replace('`', ''))
         if self.hub:
             main_inner = '<div class="hub-body">' + body + '</div>'
@@ -397,12 +408,12 @@ class Page:
 <nav class="branches" aria-label="Branch">%s</nav><button type="button" class="icon-btn theme-toggle js-only" aria-label="Switch to light theme">%s</button></div></div></header>
 <div class="shell">%s<div class="scrim" hidden></div>
 <main id="main" tabindex="-1">%s
-<footer class="site-footer"><p>Community-run reference by Dsar. Not affiliated with Latitude or Voyage. Facts come from Voyage’s public Creator API contract, the official validator and tested play; each page says which.</p><div class="footer-links"><a href="%s">GitHub repository</a><span>Last built %s UTC</span></div></footer></main></div>
+<footer class="site-footer"><p>Community-run reference by Dsar. Not affiliated with Latitude or Voyage. Facts come from Voyage’s public Creator API contract, the official validator and tested play; each page says which.</p><div class="footer-links"><a href="%s">GitHub repository</a><a href="%s" rel="noopener">Report a mistake on this page</a><span>Last built %s UTC</span></div></footer></main></div>
 <nav class="dock" aria-label="Quick navigation"><div class="dock-bar"><a class="dock-item" href="%s" aria-label="Home">%s</a><button type="button" class="dock-item dock-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Browse pages">%s</button><button type="button" class="dock-item dock-search" aria-label="Search">%s</button><details class="dock-branch"><summary class="dock-item" aria-label="Branch"><span data-current-branch>%s</span></summary><div class="dock-menu" role="menu">%s</div></details></div><a class="dock-build" href="%s" data-branch-links="%s" aria-label="Start building">%s</a></nav>
 <div class="toast" role="status" hidden></div></body></html>
 """ % (branch, description, esc(self.title), esc(SITE_NAME), relative('assets/site.css', self.path),
        relative('assets/site.js', self.path), esc(root_link), self.branch or '', ' class="hub"' if self.hub else '', brand, ICON['search'],
-       relative('search.html', self.path), ICON['search'], ''.join(branch_links), ICON['theme'], sidebar, main_inner, REPO_URL, BUILT, esc(home), ICON['home'], ICON['menu'], ICON['search'], branch, dock_branches,
+       relative('search.html', self.path), ICON['search'], ''.join(branch_links), ICON['theme'], sidebar, main_inner, REPO_URL, esc(report), BUILT, esc(home), ICON['home'], ICON['menu'], ICON['search'], branch, dock_branches,
        esc(relative(branch + '/build.html', self.path)), esc(json.dumps({b: b + '/build.html' for b in BRANCHES})), ICON['build'])
         if self.head_extra:
             output = output.replace('</head>', self.head_extra + '</head>', 1)
@@ -427,7 +438,7 @@ class Site:
                 raise ValueError('Duplicate article slug: ' + article_slug)
             self.articles.append(dict(meta, slug=article_slug, body=body, source=source,
                                       source_path=path.relative_to(ROOT).as_posix(), file=path.resolve()))
-        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html', 'compare.html'))
+        self.planned.update(('index.html', 'changes.html', 'agents.html', 'search.html', 'changelog.html', 'checker.html', 'messages.html', 'versions.html', 'creator-changes.html', 'compare.html', 'history.html', 'examples.html'))
         self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
         for branch, data in self.branches.items():
@@ -483,9 +494,9 @@ class Site:
         for key, label in (('guides', 'Guides'), ('engine', 'Engine notes'), ('reference', 'Reference notes')):
             group(key, label, [item('articles/' + a['slug'] + '.html', a['title']) for a in self.articles
                                if a['section'] == key and (not page.branch or page.branch in a['branches'])])
-        group('tools', 'Tools', [item('checker.html', 'World checker'), item('compare.html', 'Compare world files'), item('messages.html', 'Validator messages')])
+        group('tools', 'Tools', [item('checker.html', 'World checker'), item('compare.html', 'Compare world files'), item('examples.html', 'Example worlds'), item('messages.html', 'Validator messages')])
         group('site', 'All branches', [item('changelog.html', 'Changelog'), item('versions.html', 'Version timeline'),
-                                       item('creator-changes.html', 'Creator changes'), item('changes.html', 'Branch comparison'),
+                                       item('creator-changes.html', 'Creator changes'), item('history.html', 'Field history'), item('changes.html', 'Branch comparison'),
                                        item('agents.html', 'For agents'), item('search.html', 'Search directory')])
         return ('<aside class="sidebar" id="site-nav"><details open class="nav-root"><summary>Browse the wiki</summary>'
                 '<nav aria-label="Wiki navigation">' + ''.join(groups) + '</nav></details></aside>')
@@ -1182,7 +1193,8 @@ class Site:
                  '<input id="changelog-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try “scene objects”, “voice”, “triggers”">'
                  '<p class="changelog-search-status small muted" aria-live="polite"></p><ol class="changelog-results"></ol></form>')
         page.add('<p class="small muted changelog-more">Also: ' + page.a('versions.html', 'Version timeline') + ' (when each version reached each branch) · ' +
-                 page.a('creator-changes.html', 'Creator changes') + ' (every creator line, by month).</p>')
+                 page.a('creator-changes.html', 'Creator changes') + ' (every creator line, by month) · ' +
+                 page.a('history.html', 'Field history') + ' (what changed in the official sources).</p>')
         page.head_extra = ('<link rel="alternate" type="application/atom+xml" title="' + esc(page.title) + ' feed" href="' +
                            esc(relative(feed, page.path)) + '">')
         page.add('<div class="changelog-tools"><button type="button" class="button-link small" data-creator-filter aria-pressed="false" hidden>'
@@ -1290,6 +1302,7 @@ class Site:
                          ''.join(self.release_line(page, e, bs, bs[0] + '/changelog.html#r-' + slug(e['id'])) for e, bs in group) + '</ul></details>')
         self.versions_page(merged)
         self.creator_page(merged)
+        self.history_page()
         self.write('api/changelog.json', {'branches': {b: 'api/' + b + '/changelog.json' for b in BRANCHES},
                                           'latest': [dict(e, branch=bs[0], branches=bs) for e, bs in merged[:20]]})
         page.finish()
@@ -1376,6 +1389,119 @@ class Site:
         for n, (key, label, items, count) in enumerate(months):
             page.add('<details class="release-month" id="m-' + key + '"' + (' open' if n == 0 else '') + '><summary><span class="month-name">' + esc(label) +
                      '</span><span class="month-count">' + plural(count, 'line') + '</span></summary><ol class="digest">' + ''.join(items) + '</ol></details>')
+        page.finish()
+
+    def examples_page(self):
+        """Example worlds: the starter plus one trigger recipe each, validated on every branch (build_feature_examples.py)."""
+        found = {b: read_json(ROOT / 'sources' / b / 'examples' / 'features.json') for b in BRANCHES
+                 if (ROOT / 'sources' / b / 'examples' / 'features.json').exists() and self.branches[b]['starter']}
+        if not found:
+            return
+        page = Page(self, 'examples.html', 'Example worlds', kind='Reference',
+                    lead='Small worlds you can download, each showing one trigger pattern. Every document was sent to the official validator on each branch.',
+                    machine='api/examples.json')
+        page.add('<p>Each example is the ' + page.a('prod/build.html', 'starter world') + ' plus a few records that show one pattern from the ' +
+                 page.a('articles/trigger-recipes.html', 'Trigger recipes') + '. The download is the exact document that was sent to '
+                 '<code>POST /validate</code> at the draft and publish stages; nothing was saved. Copy the example’s records into your own world, '
+                 'then use the ' + page.a('compare.html', 'compare tool') + ' to see what you added.</p>')
+        page.add('<p class="small muted">Validation shows the records are well formed. How each pattern behaves in play is the tested evidence in its recipe, '
+                 'not something the validator checks.</p>')
+        catalog = []
+        first = found[next(iter(found))]['features']
+        for f in first:
+            page.h(f['title'], f['slug'])
+            page.add('<p>' + inline_text(f['about']) + ' ' + page.a('articles/trigger-recipes.html#' + f['recipe'], 'Read the recipe') + '</p>')
+            verdicts, downloads, entry = [], [], {'slug': f['slug'], 'title': f['title'], 'about': f['about'],
+                                                  'recipe': 'articles/trigger-recipes.html#' + f['recipe'], 'records': f['records'], 'branches': {}}
+            for b, doc in found.items():
+                match = next((x for x in doc['features'] if x['slug'] == f['slug']), None)
+                if not match:
+                    continue
+                v = match['validation']
+                ok = all(v[s]['valid'] for s in ('draft', 'publish'))
+                counts = '; '.join(s + ' ' + ('valid' if v[s]['valid'] else 'invalid') + (', ' + plural(len(v[s]['warnings']), 'warning') if v[s]['warnings'] else '')
+                                   for s in ('draft', 'publish'))
+                verdicts.append('<li><span class="rel-tag rel-' + b + '">[' + BRANCH_TAG[b] + ']</span> ' + esc(counts) + '</li>')
+                entry['branches'][b] = {'draft': v['draft']['valid'], 'publish': v['publish']['valid'],
+                                        'document': 'api/' + b + '/examples/' + f['slug'] + '-world.json'}
+                if ok:
+                    igs = json.loads(json.dumps(self.branches[b]['state']))
+                    igs.setdefault('entities', {}).update(json.loads(json.dumps(self.branches[b]['starter']['entities'])))
+                    for rid, comps in match['records'].items():
+                        igs['entities'][rid] = {'id': rid, 'components': comps}
+                    self.write('api/' + b + '/examples/' + f['slug'] + '-world.json',
+                               {'note': 'The exact document sent to POST /validate for the "' + f['title'] + '" example on ' + b +
+                                        ': the blank world, the starter records and this example’s records. Nothing was saved.',
+                                'initialGameState': igs})
+                    downloads.append(page.a('api/' + b + '/examples/' + f['slug'] + '-world.json', b + ' world ↓', 'button-link', 'download'))
+            page.add('<ul class="example-verdicts">' + ''.join(verdicts) + '</ul>')
+            page.add('<pre class="example-records"><code>' + esc(json.dumps(f['records'], indent=2, ensure_ascii=False)) + '</code></pre>')
+            if downloads:
+                page.add('<div class="hero-actions">' + ''.join(downloads) + '</div>')
+            catalog.append(entry)
+        self.write('api/examples.json', {'note': 'Example worlds: the starter plus one trigger recipe each, validated at draft and publish on each branch.',
+                                         'examples': catalog})
+        page.evidence(['sources/' + b + '/examples/features.json' for b in found] + ['tools/build_feature_examples.py'])
+        page.finish()
+
+    def history_page(self):
+        """Dated changes to the official sources (data/history.json from tools/schema_history.py), newest first."""
+        path = ROOT / 'data' / 'history.json'
+        if not path.exists():
+            return
+        history = read_json(path)
+        events = sorted(history['events'], key=lambda e: (e['date'], -e.get('order', 0)), reverse=True)
+        self.write('api/history.json', {'about': history.get('about'), 'events': events})
+        page = Page(self, 'history.html', 'Field history', kind='Changelog',
+                    lead='What changed in Voyage’s official sources, and when: Creator API endpoints and schemas, creator-editable components, '
+                         'world settings and the blank world’s document version.', machine='api/history.json')
+        page.add('<p>The daily refresh compares each branch’s ' + page.a('prod/api.html', 'Creator API description') + ', the component table in the '
+                 + page.a('prod/guide.html', 'official agent guide') + ' and the ' + page.a('prod/skeleton.html', 'blank world') +
+                 ' with the day before, and adds an entry here when a name appears or disappears. Only names are compared; a change '
+                 'in wording alone is not listed. For what a change means in play, read the ' + page.a('changelog.html', 'changelog') + '.</p>')
+        page.add('<p class="small muted">Entries before this wiki started come from dated copies of the official API description that were saved '
+                 'while building worlds. Which host each copy came from was not recorded, so they are marked “API description” instead of a branch. '
+                 'Copies with no change in names are left out.</p>')
+        scope_label = {'api-copy': 'API description'}
+
+        def change_html(c):
+            if 'added' not in c:
+                return ('<li><strong>' + esc(c['area']) + '</strong>: ' + '<code>' + esc(str(c['from'])) + '</code> → <code>' +
+                        esc(str(c['to'])) + '</code></li>')
+            out = '<li><strong>' + esc(c['area']) + '</strong>: '
+            bits = []
+            for key, sign, word in (('added', '+', 'added'), ('removed', '−', 'removed')):
+                names = c[key]
+                if not names:
+                    continue
+                listing = ''.join('<li><code>' + esc(n) + '</code></li>' for n in names)
+                bits.append('<details class="history-names"' + (' open' if len(names) <= 8 else '') + '><summary>' + sign + ' ' +
+                            plural(len(names), 'name') + ' ' + word + '</summary><ul>' + listing + '</ul></details>')
+            return out + ''.join(bits) + '</li>'
+
+        by_date = {}
+        for e in events:
+            by_date.setdefault(e['date'], []).append(e)
+        total = sum(1 for e in events if e['kind'] == 'change')
+        page.add('<p class="changelog-span">' + plural(total, 'change') + ' since ' + esc(min(by_date)) + ', plus the starting point of each branch.</p>')
+        for date, group in by_date.items():
+            page.h(date, 'd-' + date)
+            seen_since = set()
+            for e in group:
+                tag = '<span class="rel-tag rel-' + esc(e['scope']) + '">[' + esc(scope_label.get(e['scope'], BRANCH_TAG.get(e['scope'], e['scope']))) + ']</span> '
+                title = 'Tracking started' if e['kind'] == 'baseline' and e['scope'] != 'api-copy' else (
+                    'Earliest saved copy' if e['kind'] == 'baseline' else 'Changed')
+                body = '<p class="small muted">' + esc(e['summary']) + '</p>'
+                if e['changes']:
+                    body += '<ul class="history-changes">' + ''.join(change_html(c) for c in e['changes']) + '</ul>'
+                since = e.get('since_copy') or []
+                key = json.dumps(since, sort_keys=True)
+                if since and key not in seen_since:
+                    seen_since.add(key)
+                    same = [x['scope'] for x in group if json.dumps(x.get('since_copy') or [], sort_keys=True) == key]
+                    body += ('<p>Compared with the newest saved copy of the API description' + (' (same on ' + ', '.join(same) + ')' if len(same) > 1 else '') +
+                             ':</p><ul class="history-changes">' + ''.join(change_html(c) for c in since) + '</ul>')
+                page.add('<section class="history-entry"><h3>' + tag + esc(title) + '</h3>' + body + '</section>')
         page.finish()
 
     def agents_page(self):
@@ -1488,6 +1614,11 @@ class Site:
         rules['links'] = {'url': 'messages.html#game-state-invariant-invalid-reference', 'label': 'Validator messages for links'}
         rules['areas'] = {'url': 'messages.html#game-state-invariant-area-location-required', 'label': 'About this message'}
         rules['required'] = {'url': 'messages.html#game-state-schema-invalid-value', 'label': 'About this message'}
+        rules['trigger-length'] = {'url': 'articles/troubleshooting.html#a-trigger-passes-draft-validation-but-publishing-fails',
+                                   'label': 'Troubleshooting: publish fails after draft passed'}
+        rules['one-shot'] = {'url': 'articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done',
+                             'label': 'Recipe: a one-shot that retries until it is done'}
+        rules['portrait-url'] = self.article_ref('portrait-swaps')
         rules = {k: v for k, v in rules.items() if v}
         skeleton = read_json(ROOT / 'skeleton' / 'prod' / 'world.json')['initialGameState']
         entities = json.loads(json.dumps((self.branches['prod']['starter'] or {}).get('entities') or {}))
@@ -1497,6 +1628,10 @@ class Site:
                 c['NPC']['currentLocation'] = 'loc09999'
             if 'TriggerDefinition' in c:
                 c['TriggerDefinition']['script'] = "if (!storage.welcomed) return;\nstorage.welcomed = true;"
+                npc = next((k for k, e in entities.items() if 'NPC' in e['components']), None)
+                if npc and not any(x.get('type') == 'npc-portrait' for x in c['TriggerDefinition'].get('effects') or []):
+                    c['TriggerDefinition'].setdefault('effects', []).append(
+                        {'type': 'npc-portrait', 'npc': npc, 'operator': 'set', 'value': 'uploads/sample/portrait.png'})
             if 'Trait' in c:
                 c['Trait']['traitNarrativeEffects'] = ('Sample text standing in for a long rule list. ' * 30).strip()
         sample = {'initialGameState': {'heroesVersion': skeleton['heroesVersion'], 'compatibilityRevision': skeleton['compatibilityRevision'],
@@ -1527,6 +1662,9 @@ class Site:
             [w('Scripts with a <code>return</code> outside any function'), 'Error', page.a('articles/trigger-scripts.html', 'Trigger scripts')],
             [w('Trigger and storage size in arrays and objects'), 'Note, warning over 4,500', page.a('articles/script-kills.html', 'Script kills')],
             [w('Trait narrative effects over 1,000 characters; description plus narrative over 6,000'), 'Warning or error', page.a('articles/narrator-reliability.html', 'Narrator reliability')],
+            [w('Triggers over 10,000 characters (checked by Voyage only at publish)'), 'Warning', page.a('articles/troubleshooting.html#a-trigger-passes-draft-validation-but-publishing-fails', 'Troubleshooting')],
+            [w('One-shot (non-recurring) triggers whose script sets <code>skip = true</code>'), 'Warning', page.a('articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done', 'Trigger recipes')],
+            [w('<code>npc-portrait</code> effects with a short, foreign or over-long image link'), 'Error', page.a('articles/portrait-swaps.html', 'Portrait swaps')],
         ], 'Checks the world checker runs'))
         page.add('<p>The script check reads code without running it, so it can miss a stray <code>return</code> or flag one inside an unusual construct. '
                  'For the final word, send the world to the official validator, <code>POST /validate</code>, described on each branch’s ' +
@@ -1639,6 +1777,7 @@ class Site:
         self.agents_page()
         self.checker_page()
         self.compare_page()
+        self.examples_page()
         self.messages_page()
         self.search_page()
         self.write('search-index.json', self.search)
