@@ -9,7 +9,8 @@ evidence:
   - "Server rewrite of image links seen on GET after compatibility revision 22, Nov 2026"
   - "Official OpenAPI for each branch: /uploads, /uploads/{uploadId}, /worlds/{shortId}/uploads/{uploadId}/moderate, /worlds/{shortId}/images/*, /usage and x-media-constraints, fetched 2026-12-08 (identical on all three branches)"
   - "Official agent guide for each branch, Direct image upload flow and Endpoint families sections, fetched 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, Dec 5), Alpha (Nov 30, 2026)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Nov 19, Dec 2, Dec 5), Beta (Nov 18, Dec 3), Alpha (Nov 18, Nov 30, Dec 1, 2026)"
+  - "Tests on test worlds, Nov 2026: a draft PUT with another world's image from the same account succeeded while publish refused it; another account's upload could not be moderated (404 world_not_found) and its approved image was refused on PUT (403 unapproved_image_upload); a world over the image limit got the 403 with no field named"
 summary: "When you add images to a world in Voyage, you need to account for how approval, uploads, link formats, and display settings work."
 ---
 When you add images to a world in Voyage, you need to account for how approval, uploads, link formats, and display settings work. Knowing these rules helps you avoid publish errors, rate limits, and failed validation.
@@ -34,9 +35,16 @@ Keep these details in mind when fixing publish errors:
 
 We saw this in November 2026, before the Assets library below. We have not retested it since.
 
+Where each check happens, from our November 2026 tests:
+
+- **Same account, another world.** Saving the draft (`PUT`) with such an image succeeded. Only publish refused it, so a successful draft save proves nothing about approval.
+- **Another account's image.** Moderating another account's upload under your world failed with 404 `world_not_found`, and a draft save that used an image approved under the other account's world failed with 403 `unapproved_image_upload`.
+
+The notes match the second case: Studio and the Creator API reject images that haven't been approved or that belong to another creator, and name the image they rejected ([Prod, November 19](../prod/changelog.html#r-1573098564966547577); [Beta, November 18](../beta/changelog.html#r-1572725830927392818); [Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)).
+
 When you publish, the publish response always shows `visibility: private`. That is normal.
 
-Worlds with more than 2,048 uploaded images could not be published until [Prod, December 5](../prod/changelog.html#r-1578863514242646037) fixed it.
+Worlds with more than 2,048 uploaded images could not be published until [Prod, December 5](../prod/changelog.html#r-1578863514242646037) and [Beta, December 3](../beta/changelog.html#r-1578170987114004714) fixed it. Alpha's note adds that such worlds still have to meet the approval rules and stay within the world size limit ([Alpha, December 1](../alpha/changelog.html#r-1577474746293952684)). In our test, this limit showed as the same 403 "Upload and approve this image before using it in Studio." with no image field named, even after every image had been approved under the world. If that error names no field on a large world, count the world's distinct images first.
 
 ## The Assets library
 
@@ -127,7 +135,7 @@ Two behaviors control how players see your images in play:
 
 ## Summary
 
-- Image approval belonged to ONE world in our November 2026 tests; reusing an image from another world failed publish with 403 `studio_action_failed`. Whether the new Assets library changes this is untested.
+- Image approval belonged to ONE world in our November 2026 tests; reusing an image from another world failed publish with 403 `studio_action_failed`, although the draft save passed. Another account's images are refused already on save. Whether the new Assets library changes this is untested.
 - Uploads are capped at 2,000 images per account per day (429 `upload_rate_limited`), and parallel uploads also hit the general rate limit (about 3 workers with back-off worked; 8 did not).
 - Through the API: `POST /uploads`, PUT the bytes before `expiresAt`, then `.../moderate` under the target world and place `data.imageUrl` in the world. Generation needs a paid plan and Usage; check `GET /usage` first.
 - Since compatibility revision 22, record image fields store `uploads/<uid>/<file>` and re-shorten on every save, while trigger effect values and script text keep full links and `npc-portrait` requires a full official image link.

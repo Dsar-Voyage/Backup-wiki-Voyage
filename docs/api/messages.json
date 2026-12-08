@@ -179,6 +179,32 @@
       ]
     },
     {
+      "code": "game-state.entity.schema",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A record uses a component name the validator does not know (for example Hidden).",
+      "fix": "Use the component names on the record pages; on alpha, hidden and known flags live in Discovery.",
+      "article": "articles/places.html",
+      "messages": [
+        {
+          "message": "Unknown component: Hidden",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
       "code": "game-state.invariant.area-location-required",
       "severity": "error",
       "branches": [
@@ -558,6 +584,72 @@
       ]
     },
     {
+      "code": "game-state.invariant.scene-image-transform-missing",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "An Image in an alpha scene has no Transform.",
+      "fix": "Give the image entity a Transform.",
+      "article": "articles/scene-objects.html",
+      "messages": [
+        {
+          "message": "Scene image \"img00001\" needs a Transform to be drawn.",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (alpha only)"
+      ]
+    },
+    {
+      "code": "game-state.invariant.scene-member-missing",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "An alpha Scene lists an entity id that does not exist.",
+      "fix": "Remove the id from entityIds or create the entity.",
+      "article": "articles/scene-objects.html",
+      "messages": [
+        {
+          "message": "Scene \"loc00001\" refers to missing entity \"zzzz0001\".",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (alpha only)"
+      ]
+    },
+    {
+      "code": "game-state.invariant.scene-mesh-url",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "A MeshFilter points at a file that is not an official Latitude asset.",
+      "fix": "Use an official Latitude asset URL.",
+      "article": "articles/scene-objects.html",
+      "messages": [
+        {
+          "message": "MeshFilter on \"msh00001\" must use an official Latitude asset URL.",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (alpha only)"
+      ]
+    },
+    {
       "code": "game-state.invariant.trigger-action-success-level-story",
       "severity": "error",
       "branches": [
@@ -664,6 +756,32 @@
       ]
     },
     {
+      "code": "game-state.invariant.trigger-npc-placement",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An npc-placement moveTo names no area, or an area that is not in the named location.",
+      "fix": "Give both location and an area of that location.",
+      "article": "articles/scene-strip.html",
+      "messages": [
+        {
+          "message": "triggerDefinitions.trig0203 npc-placement destination is unusable: Area \"\" not found in location \"loc00001\".",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
       "code": "game-state.invariant.trigger-npc-selector",
       "severity": "error",
       "branches": [
@@ -715,6 +833,58 @@
         "sources/alpha/probes/",
         "sources/beta/probes/",
         "sources/prod/probes/"
+      ]
+    },
+    {
+      "code": "game-state.limit.ability-count",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The world has more than 1,500 abilities.",
+      "fix": "Remove or merge abilities.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Abilities exceeds the limit of 1,500 by 1",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.ability-description",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An ability description is over the limit (2,000 at publish, 3,000 in a draft).",
+      "fix": "Shorten the description.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Ability \"Steady Hands\" description exceeds the 3,000 character limit by 7,000 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
       ]
     },
     {
@@ -940,6 +1110,84 @@
       ]
     },
     {
+      "code": "game-state.limit.items",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "All item records together are over 350,000 characters as JSON (525,000 in a draft).",
+      "fix": "Shorten item texts or remove items.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Items exceeds the 350,000 character limit by 15,591 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.locations",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "All location records together are over 2,000,000 characters as JSON (3,000,000 in a draft).",
+      "fix": "Shorten location texts or remove locations.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Locations exceeds the 2,000,000 character limit by 73,731 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.mechanical-trigger-count",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The world has more than 4,000 mechanical triggers (no story condition). Checked at publish only.",
+      "fix": "Merge triggers, or move logic into fewer scripted triggers.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Mechanical trigger count exceeds the limit of 4,000 by 1",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
       "code": "game-state.limit.narrator-style",
       "severity": "error",
       "branches": [
@@ -971,6 +1219,136 @@
       "message_recorded": true,
       "sources": [
         "Validator probe for the AI instructions article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.npc",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "One NPC record is over 8,000 characters as JSON (12,000 in a draft).",
+      "fix": "Shorten the NPC’s texts.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "NPC \"N0\" exceeds the 8,000 character limit by 2,099 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.npc-type-description",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An NPC type description is over 8,000 characters.",
+      "fix": "Shorten the description.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "NPC type \"Townsfolk\" description exceeds the 8,000 character limit by 2,000 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.npcs",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "All NPC records together are over 2,000,000 characters as JSON (3,000,000 in a draft).",
+      "fix": "Shorten NPC texts or remove NPCs.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "NPCs exceeds the 2,000,000 character limit by 72,343 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.semantic-trigger-count",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The world has more than 500 semantic triggers (with a story condition). Checked at publish only.",
+      "fix": "Merge story-checking triggers, or check text in scripts.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Semantic trigger count exceeds the limit of 500 by 10",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.skill-count",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The world has more than 250 skills.",
+      "fix": "Remove or merge skills.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Skills exceeds the limit of 250 by 1",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
       ]
     },
     {
@@ -1008,6 +1386,58 @@
       ]
     },
     {
+      "code": "game-state.limit.story-start",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "One story start record is over 8,000 characters as JSON (12,000 in a draft).",
+      "fix": "Shorten the start’s texts; the whole record counts.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Story start \"Long\" exceeds the 8,000 character limit by 166 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.story-start-count",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The world has more than 101 story starts.",
+      "fix": "Remove story starts.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Story starts exceeds the limit of 101 by 2",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
       "code": "game-state.limit.story-world-background",
       "severity": "error",
       "branches": [
@@ -1042,6 +1472,84 @@
       ]
     },
     {
+      "code": "game-state.limit.total-size",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The whole authored world is over 12,500,000 characters as JSON (18,750,000 in a draft).",
+      "fix": "Shorten texts across the world; see the per-kind totals.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Total authored GameState size exceeds the 12,500,000 character limit by 469,628 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.trait-text-total",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A trait’s description plus traitNarrativeEffects is over 6,000 characters (9,000 in a draft).",
+      "fix": "Shorten them; the narrator reportedly reads only the first 1,000 characters of narrative effects.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Trait \"Long\" combined description and traitNarrativeEffects exceeds the 6,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.traits",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "All trait records together are over 1,750,000 characters as JSON (2,625,000 in a draft).",
+      "fix": "Shorten trait texts or remove traits.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Traits exceeds the 1,750,000 character limit by 79,593 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
       "code": "game-state.limit.trigger-condition-count",
       "severity": "error",
       "branches": [
@@ -1065,6 +1573,58 @@
       "message_recorded": true,
       "sources": [
         "Validator probe at publish on prod, beta and alpha, 2026-12-08 (identical text)"
+      ]
+    },
+    {
+      "code": "game-state.limit.trigger-item-text",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A trigger’s story instruction or query is over 1,000 characters. Checked at publish only.",
+      "fix": "Shorten the text or split it over triggers.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Trigger \"trig0101\" effect 1 text exceeds the 1,000 character limit by 2,000 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.trigger-item-value",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A trigger value is over its limit, counted with quotes: write-string 100, an npc-portrait link 512. Checked at publish only.",
+      "fix": "Shorten the value.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "Trigger \"trig0101\" effect 0 value exceeds the 512 character limit by 2 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
       ]
     },
     {
@@ -1117,6 +1677,58 @@
       "message_recorded": true,
       "sources": [
         "Validator probe for the AI instructions article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.limit.world-lore",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "All world lore together is over 1,000,000 characters as JSON (1,500,000 in a draft).",
+      "fix": "Shorten or remove lore entries.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "World lore exceeds the 1,000,000 character limit by 11,900 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.world-lore-text",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "One lore entry’s text is over 4,000 characters (6,000 in a draft).",
+      "fix": "Shorten the entry or split it.",
+      "article": "articles/limits.html",
+      "messages": [
+        {
+          "message": "World lore \"L0\" text exceeds the 6,000 character limit by 4,000 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
       ]
     },
     {

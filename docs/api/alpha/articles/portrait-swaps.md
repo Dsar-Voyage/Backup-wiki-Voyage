@@ -11,6 +11,8 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Jul 13, Sep 14, Sep 15 and Oct 21, 2026), Production (Sep 21 and Oct 26, 2026)"
   - "Validator condition probe (conditions.json) on prod, beta and alpha, 2026-12-08, and POST /validate of a time-of-day swap and an npc-relationship-stage condition on the starter world, draft and publish, all three branches, 2026-12-08"
   - "Validator runs at the draft and publish stages on npc-portrait operators and link forms, Oct 2026"
+  - "POST /validate of the NPC portraits field and npc-portrait effects that name a key, starter world, draft and publish, prod, beta and alpha, 2026-12-08: object of strings, at most 8, exact keys, 8 candidate starting-portrait field names unknown"
+  - "Voyage patch notes on named portraits: Production (Oct 26, Nov 2, Nov 17), Beta (Oct 23, Nov 16), Alpha (Oct 23, Nov 16, 2026)"
   - "Server rewrite of record image links to short uploads/ links seen on GET after compatibility revision 22, Nov 2026"
   - "Player reports of outfits that stopped changing, compared by branch, Nov 2026"
 summary: "How the npc-portrait trigger effect changes an NPC's picture in play, what link it needs, and how to pair a swap with the story."
@@ -38,19 +40,56 @@ In a world document, that looks like this:
 
 - `npc` is the NPC's entity id.
 - `operator` is always `"set"`. In our October 2026 validator runs, `"clear"` and `"reset"` were rejected.
-- `value` is the new picture's link.
+- `value` is the new picture's link, or the key of one of the NPC's named portraits (below).
 
 Patch notes added the effect on alpha on [September 14](../alpha/changelog.html#r-1549224253537263636) and on production on [September 21](../prod/changelog.html#r-1551680245076074636), 2026. Since [September 15](../alpha/changelog.html#r-1549575096572842184) (alpha), the link can be up to 512 characters.
 
-Studio can also hold up to eight named portraits per NPC, with a starting portrait, and triggers can switch between them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). We have not checked how a named portrait is stored in the world file.
-
 There is no undo. To go back, set the original picture again with a second swap.
+
+## Named portraits
+
+Studio can hold up to eight named portraits per NPC, with a starting portrait, and triggers can switch between them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); [Beta, October 23](../beta/changelog.html#r-1563307165496770641); [Alpha, October 23](../alpha/changelog.html#r-1563344169684967454)). In the world file they are the NPC's `portraits` field, an object that maps each portrait's name to its link. A trigger then switches by name:
+
+```json
+"npc00001": {
+  "id": "npc00001",
+  "components": {
+    "NPC": {
+      "name": "Mara Venn",
+      "basicInfo": "The innkeeper of the Lantern Inn.",
+      "currentLocation": "loc00001",
+      "currentArea": "area0002",
+      "faction": "fact0001",
+      "worldVoiceId": "voic0001",
+      "type": "ntyp0001",
+      "portraits": {
+        "Evening": "https://images.aidungeon.com/user_content/<evening look>"
+      }
+    }
+  }
+}
+```
+
+```json
+{ "type": "npc-portrait", "npc": "npc00001", "operator": "set", "value": "Evening" }
+```
+
+This NPC and a trigger with that effect validated at draft and publish on prod, beta and alpha with no errors or warnings. What else the validator said, the same on all three branches:
+
+- **Shape.** `portraits` is an object of strings. An array or a number fails with ``Expecting NPCPortraits (at most 8 named portraits)``, and an object as a value fails with ``Expecting string``. An empty object validated.
+- **At most eight.** Eight entries validated; nine failed with the same "at most 8" error.
+- **Keys must match exactly.** A key the NPC does not have, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Keys may contain spaces. A full link still works on an NPC that has named portraits.
+- **The links inside are not checked.** A short `uploads/...` link, a link on another host and an empty string all validated as `portraits` values. Validation does not prove they display, so use uploaded, approved images as for any portrait.
+- **No starting-portrait field found.** Eight likely names, such as `startingPortrait`, `defaultPortrait` and `activePortrait`, each drew `game-state.schema.unknown-field`. We did not find how the file marks the starting portrait.
+- **NPCs only.** `portraits` on a `PremadeCharacter` drew `unknown-field`.
+
+Publishing prepares visual novel cutouts for named portraits ahead of time, so the first switch does not wait; existing worlds get this when they are republished ([Prod, November 17](../prod/changelog.html#r-1572338754666889256); [Beta, November 16](../beta/changelog.html#r-1572029541562716392); [Alpha, November 16](../alpha/changelog.html#r-1572046889065644044)). The Studio Agent can create and switch named portraits too ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). We have not tested a switch by key in play.
 
 ## Use the full official link
 
-The `value` must be a full Latitude-hosted image link that starts with `https://images.aidungeon.com/user_content/`. In October 2026, a short `uploads/...` link and links on any other host failed validation at both the draft and publish stages. The validator reported the invariant `trigger-npc-portrait-url`.
+When `value` is a link rather than a named-portrait key, it must be a full Latitude-hosted image link that starts with `https://images.aidungeon.com/user_content/`. In October 2026, a short `uploads/...` link and links on any other host failed validation at both the draft and publish stages. The validator reported the invariant `trigger-npc-portrait-url`.
 
-This matters when you swap back. An NPC's own picture lives in its record's `portraitUrl` field. Record image fields are stored as short links, but the effect needs the full link. Write the full form of the original picture into the swap-back effect.
+This matters when you swap back. An NPC's own picture lives in its record's `portraitUrl` field. Record image fields are stored as short links, but the effect needs the full link. Write the full form of the original picture into the swap-back effect, or store the everyday picture as a named portrait too and swap back by its key.
 
 The image must also be uploaded and approved for this world first. Use the `NPC_PORTRAIT` upload target, which needs at least 600 x 600 pixels and recommends 750 x 1000. Approval is per world, and uploads have a daily cap. See [Images and uploads](../engine/images-uploads.md).
 
@@ -139,7 +178,8 @@ In November 2026, players on beta and alpha reported outfits that stopped changi
 
 - `{"type": "npc-portrait", "npc": "<npc id>", "operator": "set", "value": "<image link>"}` changes an NPC's picture. `"set"` is the only operator.
 - The link must be a full `https://images.aidungeon.com/user_content/...` link, up to 512 characters, uploaded and approved for this world. Short `uploads/...` links fail validation.
-- To swap back, set the original picture again, using its full link.
+- Named portraits are the NPC's `portraits` object (name to link, at most eight). An `npc-portrait` effect can set one by its exact key instead of a link.
+- To swap back, set the original picture again, using its full link or a named-portrait key.
 - Pair each swap with a `story` note that names the NPC, so the narrator shows the change once.
 - For text, level, or tier changes, swap in a stage record. Keep every-turn checks few, and ask which branch a player is on when a swap seems stuck.
 

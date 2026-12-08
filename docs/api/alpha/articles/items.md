@@ -60,7 +60,7 @@ Each entry in `bonuses` has this shape, from the validator's message:
 { "type": "skill", "variable": "athletics", "value": 1, "pickCount": 1 }
 ```
 
-`type` is one of `resource`, `stat`, `attribute` or `skill`. Any other type is an error. `pickCount` is optional. The validator accepts it, but no source we have explains what it does.
+`type` is one of `resource`, `stat`, `attribute` or `skill`. Any other type is an error. `pickCount` is optional. The validator accepts it, but no source we have explains what it does, and none of the 218 bonuses in the surveyed worlds sets it.
 
 `variable` must name something the world defines. A wrong name is only a warning, and the warning lists what is allowed. In the blank world:
 

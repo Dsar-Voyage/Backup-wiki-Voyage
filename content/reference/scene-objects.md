@@ -8,9 +8,10 @@ evidence:
   - "Official agent guide for alpha, entity component table, fetched 2026-12-08"
   - "Official OpenAPI contract for each branch, searched for scene fields, fetched 2026-12-08"
   - "Alpha starter world, link probes and field survey of Transform and SceneImages fields, 2026-12-08"
-summary: "What the December 2026 Alpha patch notes say about sceneObjects and scene in Studio files, and what the official sources do and do not show yet."
+  - "Our own POST /validate runs, 2026-12-08: sceneObjects, scene, scenes and sceneSettings at the top of initialGameState (prod, beta, alpha); 43 guessed component names on alpha; Scene, Camera, Label, Image, MeshFilter and MeshRenderer sent empty or as numbers so the validator prints their types; the example on this page at draft and publish on alpha; Scene member counts 128 and 129; the same records on prod and beta"
+summary: "What the December 2026 Alpha patch notes say about sceneObjects and scene in Studio files, and the Scene, Camera, Label, Image and mesh components the alpha validator already accepts."
 ---
-**Alpha only.** As of December 8, 2026, scene objects appear only in the Alpha patch notes. The published API contract has no schema for them yet.
+**Alpha only.** As of December 8, 2026, scene objects appear only in the Alpha patch notes. The published API contract and agent guide have no schema for them yet, but the alpha validator already knows a set of scene components. Prod and beta reject all of them except `Image`.
 
 ## What the patch notes say
 
@@ -18,7 +19,7 @@ The Alpha patch notes for December 7, 2026 add two things you can use in Studio 
 
 A world can hold more than one scene set. Players see the most specific one for the party's current location.
 
-The notes say nothing more. They do not give the field names inside a scene object or a scene, how "most specific" is decided, or limits on size or count.
+The notes say nothing more. They do not give the field names, how "most specific" is decided, or limits on size or count.
 
 The story header is the panel at the top of the story. Since August 2026, on all three branches, it collapses as you scroll away from the latest turn and comes back at the live edge.
 
@@ -28,13 +29,57 @@ We searched every official source checked into this wiki for `sceneObjects` and 
 
 - **API contract:** None of the three branches' OpenAPI files has a `sceneObjects` or `scene` field.
 - **Agent guide:** Only the alpha guide mentions `sceneObjects`. Its component table lists `Transform` as the entity component that replaces an older list named `sceneObjects`. `Transform` is creator-editable and is not a world definition.
-- **Validator probes and starter worlds:** No probe or starter world has a `sceneObjects` or `scene` record.
+- **Validator probes and starter worlds:** No stored probe or starter world has a `sceneObjects` or `scene` record.
 
 The guide does not say whether that older list is the same thing as the Studio-file `sceneObjects` in the patch notes. Don't assume they match.
 
+## What the alpha validator accepts
+
+`sceneObjects`, `scene`, `scenes` and `sceneSettings` placed at the top of `initialGameState` are only `game-state.schema.unknown-field` warnings ("may have no effect") on all three branches. As entity components, though, the alpha validator knows these. Each shape below is what the validator printed when we sent the component empty or as a number:
+
+| Component | Fields the validator requires | Rules we saw |
+| --- | --- | --- |
+| `Scene` | `entityIds` (a list of entity ids), `cameraId` (string) | `cameraId` must name an entity with a `Camera`. Every member needs a `Transform` and must exist (`game-state.invariant.scene-member-missing`). An empty list validated. 128 members passed at draft and publish; 129 failed. |
+| `Camera` | `nearClipPlane`, `farClipPlane` (numbers), plus either `projection: "perspective"` with `fieldOfView`, or `projection: "orthographic"` with `orthographicSize` | Requires a `Transform`. A `fieldOfView` of 60 passed; 0 and 180 failed. |
+| `Label` | `text` (string) | Requires a `Transform`. |
+| `Image` | `url` (string) | A scene image needs a `Transform` "to be drawn" (`game-state.invariant.scene-image-transform-missing`). A link on another host validated. |
+| `MeshFilter` | `meshUrl` (string) | `MeshRenderer` requires it. The link "must use an official Latitude asset URL" (`game-state.invariant.scene-mesh-url`); an outside `.glb` link failed. |
+| `MeshRenderer` | none (an empty object) | Requires `Transform` and `MeshFilter`. |
+
+The other 38 names we tried, such as `SceneObject`, `SceneObjects`, `Model`, `Sprite`, `Text` and `Light`, are `game-state.entity.schema` errors ("Unknown component"). On prod and beta, `Scene`, `Camera`, `Label`, `MeshFilter`, `MeshRenderer` and `Transform` are unknown components. An `Image` with a `url` passed on prod and beta as well, but without `Scene` nothing there can use it.
+
+A `Scene` validated both as a component on the starter location and as an entity of its own. No source says which of these the game reads, or how a scene on a location relates to "the most specific scene set". The component names fit what the notes describe (text labels, images and static 3D models), but no official source ties them to the header by name yet.
+
+### Example
+
+These records, added to the alpha starter world, validated with no errors or warnings at draft and publish on alpha on 2026-12-08. They put a label and an image in a scene on the location `loc00001`. Validation shows the shape is accepted; we have not seen it in play.
+
+```json
+"cam00001": { "id": "cam00001", "components": {
+  "Camera": { "nearClipPlane": 0.1, "farClipPlane": 100, "projection": "perspective", "fieldOfView": 60 },
+  "Transform": { "position": { "x": 0, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "loc00001" }
+} },
+"lab00001": { "id": "lab00001", "components": {
+  "Label": { "text": "Gullhaven" },
+  "Transform": { "position": { "x": 1, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "loc00001" }
+} },
+"img00001": { "id": "img00001", "components": {
+  "Image": { "url": "https://example.com/scene/harbor-sign.png" },
+  "Transform": { "position": { "x": 2, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "loc00001" }
+} }
+```
+
+And on the existing location `loc00001`, next to its other components:
+
+```json
+"Scene": { "entityIds": ["lab00001", "img00001"], "cameraId": "cam00001" }
+```
+
+An orthographic camera (`"projection": "orthographic", "orthographicSize": 5` instead of `fieldOfView`) validated too.
+
 ## The Transform component on alpha
 
-What the sources do show is the `Transform` component itself. In the alpha starter world, the realm, region, location, areas and faction each carry one:
+In the alpha starter world, the realm, region, location, areas and faction each carry a `Transform`:
 
 ```json
 "Transform": {
@@ -46,24 +91,23 @@ What the sources do show is the `Transform` component itself. In the alpha start
 
 Most real records also carry a `parentId`. The alpha guide says an Area's `Transform.parentId` holds its Location's entity ID. The alpha link probes show the same for a Region under a Realm and a Location under a Region.
 
-A `parentId` that points at an entity without a `Transform` fails validation at both stages. The error code is `game-state.entity.invariant`.
-
-None of this proves how a header scene object is built. It shows only the component the alpha guide maps to the old `sceneObjects` list.
+A `parentId` that points at an entity without a `Transform` fails validation at both stages. The error code is `game-state.entity.invariant`. Scene cameras, labels, images and meshes need a `Transform` as well; ours used the location as `parentId`.
 
 ## Don't confuse these
 
-- **Location images:** The alpha field survey shows a `SceneImages` component on places. It holds an `establishingShot` and a `map`, each with an `imageUrl` and a crop. No source links it to story-header scene objects.
+- **Location images:** The alpha field survey shows a `SceneImages` component on places. It holds an `establishingShot` and a `map`, each with an `imageUrl` and a crop. No source links it to story-header scene objects, and it is a different component from `Scene` and `Image`.
 - **The scene strip:** The row of NPC portraits in a scene is a separate system. See [The scene strip and NPC placement (v38)](../engine/scene-strip.md).
 
 ## Until the schema is published
 
-Build scene objects in Studio, where the feature was announced. Don't hand-write `sceneObjects` or `scene` into a world you save through the Creator API yet. Run the validator on a copy first if you try. The wiki will add field details here once the schema is published.
+The alpha validator accepts the components above, but neither the contract nor the agent guide documents them, and we have not seen a scene in play. Build scene objects in Studio, where the feature was announced, and compare what Studio saves with this page before you hand-write them into a world you save through the Creator API. Run the validator on a copy first. Prod and beta reject these components (all but `Image`), so don't add them to a world on those branches.
 
 ## Summary
 
-- Since December 7, 2026 on alpha, `sceneObjects` and `scene` in Studio files can add images, text labels and static 3D models to the story header.
-- Players see the most specific scene set for the party's current location.
-- No published API contract, probe or starter world has a schema for them yet.
+- Since December 7, 2026 on alpha, `sceneObjects` and `scene` in Studio files can add images, text labels and static 3D models to the story header. Players see the most specific scene set for the party's current location.
+- No published API contract, guide, probe or starter world has a schema for them yet.
+- The alpha validator already knows `Scene` (`entityIds` up to 128, `cameraId`), `Camera`, `Label`, `Image`, `MeshFilter` and `MeshRenderer`. Each member needs a `Transform`, and mesh links must be official Latitude asset URLs. Prod and beta reject all of them except `Image`.
+- Top-level `sceneObjects` or `scene` fields are only unknown-field warnings on every branch.
 - The alpha agent guide maps an older `sceneObjects` list to the `Transform` component (position, rotation, scale, and usually `parentId`), but it does not say this is the header feature.
 
-**Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Images, uploads and approval](../engine/images-uploads.md), [The scene strip and NPC placement (v38)](../engine/scene-strip.md).
+**Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Images, uploads and approval](../engine/images-uploads.md), [The scene strip and NPC placement (v38)](../engine/scene-strip.md), [Places](../guides/places.md).

@@ -15,6 +15,7 @@ evidence:
   - "A trait added by PUT to two copies of the same world got a different id in each, and a script that named it did nothing, Dec 2026"
   - "Effect shapes from the validator's TriggerDefinition effect list in this wiki's production build kit, 2026-12-08"
   - "POST /validate of the starter world with the recipe 5, 7, 10 and 11 triggers, draft and publish, prod, beta and alpha, 2026-12-08: all valid with no warnings; satisfyingNPCs without an anySceneNPC/anyPartyNPC condition is error trigger-npc-selector"
+  - "POST /validate of the starter world trigger with 5 and 6 read-boolean conditions, draft and publish, prod, beta and alpha, 2026-12-08: 6 fails at publish only, game-state.limit.trigger-condition-count"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 16), Production (Oct 23, 2026)"
   - "Live play evidence comes from prod and beta worlds; alpha is covered by validation only"
 summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
@@ -58,7 +59,7 @@ Compile-check scripts at the top level before you save, for example with Node's 
 
 **Why it works:** when a script is skipped (the phase's time budget, reported as 500 ms, ran out) or throws, the trigger's typed effects still apply. If the typed `effects` list is empty and the script pushes the effects itself, a skipped script does nothing instead of applying half the work.
 
-Keep every gate that can be a typed condition in typed conditions (the reported limit is 5 per trigger; we have not measured it), and split a trigger per case instead of OR-ing cases inside a script.
+Keep every gate that can be a typed condition in typed conditions (at most 5 per trigger: a sixth passes draft validation and fails at publish with `game-state.limit.trigger-condition-count`, "condition count exceeds the limit of 5 by 1", on prod, beta and alpha), and split a trigger per case instead of OR-ing cases inside a script.
 
 **Read more:** [Trigger scripts](../engine/trigger-scripts.md).
 

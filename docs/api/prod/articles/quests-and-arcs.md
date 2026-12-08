@@ -98,7 +98,7 @@ An arc has no `name`; the validator warns that it is an unknown field. A quest p
 
 Patch notes describe storylines in the same terms. Abandoning a storyline's last active quest makes it dormant ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)), unresolved arcs act as continuity rather than a complication that must happen now ([Alpha, July 13](../alpha/changelog.html#r-1526332385954893985)), and finishing a conclusive storyline gives the party an extra level-up ([Alpha, May 7](../alpha/changelog.html#r-1502078625938149466)). We have not tested how an authored arc changes status, or what `escalationLevel` and `minQuestsForConclusion` do in play.
 
-The notes also mention creator triggers named `arcSurfacing_<arcId>`, which the engine no longer consumes or deletes ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)). Our sources don't say what the name does.
+The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine no longer consumes or deletes them ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)), and recurring ones no longer stop after their first use ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). Neither note, the agent guide nor the OpenAPI says what the name itself does.
 
 ## How a quest starts, advances and ends
 

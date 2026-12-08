@@ -9,7 +9,7 @@ evidence:
   - "Blank worlds created on all three branches on 2026-12-08: production v38 rev 7, beta v38 (pending upgrade to rev 7), alpha v39 (pending upgrade to rev 2)"
   - "Official agent guide for each branch, sections Revision history and restore, Older worlds and World deletion and trash, fetched 2026-12-08"
   - "OpenAPI contract for each branch: revisions, DELETE /worlds/{shortId}, GET /worlds?deleted=true and POST /worlds/{shortId}/restore, fetched 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 27, Nov 9, Nov 17, Dec 2 and Dec 5, 2026), Beta (Nov 20, 2026), Alpha (Nov 18, 2026)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Nov 20, 2026), Alpha (Oct 28 and Nov 18, 2026)"
 summary: "Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact."
 ---
 Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact. Validation passing does not prove that a save kept your content, and drafts can change on the server without an edit from you. Following the steps below helps you catch missing data, avoid branch upgrades you cannot undo, and prevent publish failures.
@@ -86,7 +86,7 @@ The patch notes describe how an update reaches games that players already have; 
 
 - Skills, resources, locations and areas you rename show their new names in the game and keep their progress and mechanics ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)).
 - A world update no longer changes the resources in adventures already in progress, including the ones behind health bars ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)).
-- Characters created after an update get the updated traits, abilities, skills, items and voices ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). The note does not say what happens to characters made before the update.
+- Characters created after an update get the updated traits, abilities, skills, items and voices ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). For characters made before the update, the notes cover only voices and resources: characters that already have a voice in existing saves keep it ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)), and existing characters' saved resources stay unchanged ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). No note says whether they pick up changed traits, abilities, skills or items.
 
 ## Summary
 

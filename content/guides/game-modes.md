@@ -8,7 +8,7 @@ evidence:
   - "OpenAPI description for each branch: initialGameState note on game mode presets, GET /feedback context field, fetched 2026-12-08"
   - "Official draft validator, empty GameMode component on a blank world, and the starter world's GameMode, each branch, fetched 2026-12-08"
   - "Blank-world snapshot for each branch: no GameMode records, death.permadeath, otherSettings, 2026-12-08"
-  - "Field survey of 16 GameMode records in 2 real worlds per branch, 2026-12-08"
+  - "Field survey of 16 GameMode records in 2 real worlds per branch, 2026-12-08, including the difficulty value each mode stores"
   - "POST /validate probes on the starter world, draft and publish stages, prod, beta and alpha, 2026-12-08 (nothing saved): 29 difficulty, Template, ordering and extra-field cases, 26 length cases, 5 world-setting cases, and the example below"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 12, Sep 14, Sep 28, Nov 9, Nov 13, Nov 19), Beta (Apr 26, Jun 4, Jun 12, Jun 29, Aug 13), Alpha (May 1, Jun 2, Sep 2, Sep 21, Sep 23, Nov 7, Nov 13, Nov 18, Dec 7)"
   - "One test world, Nov 2026: a game mode's npcIntentInstructions turned out to be why NPCs ignored a world-wide attack rule"
@@ -51,7 +51,7 @@ Required fields come from the validator's answer for an empty GameMode ("Expecti
 
 The total for all modes counts more than your text. Ten modes with 5,000 characters each of `instructions` and `npcIntentInstructions` failed at publish with "Game modes config exceeds the 100,000 character limit by 1,122 characters" (code `game-state.limit.game-modes`). Nine such modes passed. The per-field codes are `game-state.limit.game-mode-name`, `-description`, `-instructions`, `-npc-intent-instructions` and `-ask-the-narrator-prompt`, each naming the mode, for example `Game mode "Standard" instructions exceeds the 5,000 character limit by 1 character`.
 
-The field survey found 16 GameMode records in the two surveyed worlds, the same on every branch. All 16 use all six fields, and every value is a string.
+The field survey found 16 GameMode records in the two surveyed worlds, the same on every branch. All 16 use all six fields, and every value is a string. Their `difficulty` values are `medium` (8), `hard` (3), `very easy` (2), `very hard` (2) and `easy` (1).
 
 **How modes appear to players.** According to the notes, worlds without custom modes skip the mode step when a game starts ([Alpha, June 2](../alpha/changelog.html#r-1511483356800487544); [Beta, June 4](../beta/changelog.html#r-1512203450996359219)). Player setup lists modes in the order you set in Studio ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)). The alpha note adds that previously published worlds must be republished to use the new ordering ([Alpha, September 23](../alpha/changelog.html#r-1552452221453737997)). Through the API, order comes from each record's `Order` component. The agent guide's [`PATCH /worlds/{shortId}/order`](../prod/api.html#endpoint-patch-worlds-shortid-order) reorders a list by component name. We have not called it, because this wiki only validates.
 
@@ -94,7 +94,7 @@ Two modes, Story and Standard, built on the [starter world](../examples.html) wi
 }
 ```
 
-This validated at the draft and publish stages on prod, beta and alpha with 0 errors and 0 warnings. Validation shows the records are well formed. It does not show how the narrator plays each mode. We did not confirm that `easy` and `medium` are the values the engine stores for those levels (see the next section).
+This validated at the draft and publish stages on prod, beta and alpha with 0 errors and 0 warnings. Validation shows the records are well formed. It does not show how the narrator plays each mode. `easy` and `medium` are spellings that real worlds store (see the next section).
 
 A GameMode without `"Template": {}` also validated on all three branches in our probe. Keep it anyway, because downloaded worlds carry it on every world definition (see [Building and saving a world through the Creator API](../guides/save-a-world.md)).
 
@@ -104,7 +104,8 @@ What the evidence says:
 
 - A mode's `difficulty` sets the difficulty when a player picks that mode (agent guide). The notes put it as "Narration modes can also set mechanical difficulty" ([Beta, June 4](../beta/changelog.html#r-1512203450996359219)).
 - **The validator does not check the value.** `easy`, `medium`, `hard`, `Easy`, `very-easy`, `very_easy`, `veryEasy`, `very-hard`, `normal`, `nightmare`, `custom` and an empty string all validated at both stages on all three branches. A number or `null` fails with `game-state.schema.invalid-value` ("Expecting string at ... difficulty but instead got: 3").
-- On alpha, Studio's Game Modes editor offers five supported difficulty levels, and "Use default (Medium)" resets a mode to Medium ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)). The note doesn't give the stored spelling of each level. Because the validator accepts anything, a typo saves without complaint. The safest way to get a value the engine knows is to set it in Studio and copy it from a download.
+- On alpha, Studio's Game Modes editor offers five supported difficulty levels, and "Use default (Medium)" resets a mode to Medium ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)).
+- **The stored spellings.** The 16 surveyed GameMode records use exactly five values, the same on every branch: `very easy`, `easy`, `medium`, `hard` and `very hard`, lowercase, with a space in the two-word levels (field survey, December 8, 2026). Five matches the alpha note's count. Hyphen, underscore and camelCase spellings such as `very-easy` validate too, but no surveyed world uses them, so use the spaced form. Because the validator accepts anything, a typo saves without complaint.
 - None of the notes say which numbers difficulty changes. Damage, XP and check rules are in [How damage and healing are calculated](../engine/combat-damage.md), [Levels, XP, abilities and resources](../reference/progression.md) and [Skill checks, success tiers and skills](../engine/skill-checks.md). A skill check's own difficulty, such as the medium-difficulty fallback check on alpha, is a separate thing from the game's difficulty level.
 
 Players can change difficulty and game mode after the game has started. They ask the Assistant or in-game Studio, and the change can be undone ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)). On alpha, the note says game owners can change difficulty, game mode, timers and player limits this way during an active game ([Alpha, September 2](../alpha/changelog.html#r-1544874259526983750)).
@@ -140,7 +141,7 @@ The only mention in the sources is an alpha note: "Combat XP no longer uses the 
 - A world's play modes are `GameMode` records. The blank world has none, and a world with none skips the mode step.
 - `name`, `description` and `instructions` are required. `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt` are optional.
 - Publish limits: name 120, description 500, instructions 5,000, NPC intents 5,000, Ask the Narrator 1,000, all modes 100,000 characters. Drafts allow one and a half times as much.
-- The validator accepts any string as `difficulty`. Set it in Studio and copy the stored value.
+- The validator accepts any string as `difficulty`. Real worlds store `very easy`, `easy`, `medium`, `hard` or `very hard`.
 - Mode text can override world-wide rules. Check it first when NPCs or the narrator ignore a rule.
 - Solo or multiplayer, public or private, player limits, turn timers and Creative mode belong to players and hosts. The multiplayer details are untested here.
 

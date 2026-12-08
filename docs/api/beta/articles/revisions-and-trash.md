@@ -11,7 +11,7 @@ evidence:
   - "A restore through the alpha host saved the draft at alpha's version and beta then refused the world with 409 studio_version_mismatch, Oct 2026"
   - "A PUT returned 412 revision_conflict after a Studio re-save that left the content byte-identical, Oct 2026"
   - "Publish responses showed visibility private while the world stayed public, Nov 2026"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 28, Oct 12, Oct 19, Oct 23, Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Apr 24, Apr 28, May 13, May 21 and Jun 4, 2026), Alpha (Sep 23, Oct 19, Oct 28, Nov 30, Dec 1 and Dec 3, 2026)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 28, Oct 12, Oct 19, Oct 23, Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Apr 24, Apr 28, May 13, May 21 and Jun 4, 2026), Alpha (Sep 23, Oct 19, Oct 28, Oct 31, Nov 30, Dec 1 and Dec 3, 2026)"
 summary: "How a world's draft and published version relate, what publishing, visibility, unpublishing, restores and deletes mean for players, and a safe order of steps for updating a live world."
 ---
 Every Voyage world has one live draft that Studio and the Creator API edit, and, once you publish, a published version that players get. This page covers how the two relate: publishing, visibility, unpublishing, what restores and deletes mean for a published world, test copies, what an update does to saves players already have, and a safe order for updating a live world. The save mechanics, the revision calls and the trash calls are in [Building and saving a world](../guides/save-a-world.md) and [Saving and publishing safely](../guides/safe-saves.md).
@@ -65,7 +65,7 @@ In Studio, the notes say changing visibility asks you to confirm first, and Unli
 - Creators no longer lose a month of mod or remix credit after unpublishing, deleting or replacing a mod or remixed world ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)).
 - On alpha, players can no longer load old published copies of worlds that are unpublished or blocked ([Alpha, October 19](../alpha/changelog.html#r-1561894540066168963)), and a publish or unpublish request that timed out can be retried, with Studio keeping your latest choice ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)).
 
-Neither the contract nor the notes say what happens to saves players already have when a world is unpublished. We have not tested it.
+No note covers players' saves after an ordinary unpublish, and we have not tested it. Two alpha notes come close: when a full account ban unpublishes public and unlisted creations, other players' saves are preserved ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)), and creators can find and resume saves of their own unpublished private world from its Details page ([Alpha, October 31](../alpha/changelog.html#r-1566135086330675313)).
 
 ## Revisions and publishing
 
@@ -89,7 +89,7 @@ The trash calls and the 30-day window are covered in [Trash and restoring a dele
 - A world that was ever published is kept rather than deleted for good after 30 days ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)).
 - In the app, Empty Trash deletes only the items shown, names them in its confirmation, and explains why any worlds were kept ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)). The API has no permanent delete (agent guide, "World deletion and trash").
 
-We have not tested whether players can keep playing a published world while it sits in the trash. To take a world down without deleting it, unpublish it (above).
+The agent guide says the delete call closes the world's live room. On alpha, old game links to a deleted world show "Room not found" to new participants, while existing participants can still rejoin ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)). We have not tested either in play, or whether players can start new games from their saves while the world sits in the trash. To take a world down without deleting it, unpublish it (above).
 
 ## Test copies
 
@@ -143,7 +143,7 @@ The notes describe how players are handled across versions:
 
 - The API edits the draft only; players get changes when you publish, and unpublished edits stay private.
 - `visibility` accepts `private` or `unlisted`; there is no `public` value, and a publish response showing `private` is normal.
-- Unpublish is the API's take-down call; what it does to players' existing saves is undocumented and untested.
+- Unpublish is the API's take-down call. Outside an account ban, what it does to players' existing saves is undocumented and untested.
 - Revisions record the draft. A restore changes only the draft, on the host you call (a restore through alpha upgraded a world beyond beta in our test); publish again to ship it.
 - Deleting a published world keeps players' saves, and a world that was ever published is not purged after 30 days.
 - Try updates on a duplicate, and test them in a new game: existing saves kept the triggers they started with in our tests. An engine upgrade can stop older environments from playing the published world.

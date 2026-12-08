@@ -18,6 +18,9 @@ These are the terms you meet when you build a Voyage world. Each definition is o
 **Ability**:
 An `Ability` is a world definition with `name`, `description`, `requirements`, `bonus` and `cooldown`, all required. All requirements are enforced together, and the bonus is withheld during the cooldown. See [Ability](../prod/records/Ability.html) and [Levels, XP, abilities and resources](../reference/progression.md#abilities).
 
+**Ability tier**:
+A named band in `combatSettings.abilityTiers` with a fixed skill-check `bonus` and `cooldown` for learned abilities; 1 to 10 tiers, with `defaultTierId` naming one. The optional `abilityLearningInterval` (whole turns) sets how often abilities can be learned. See [Learned abilities and ability tiers](../reference/progression.md#learned-abilities-and-ability-tiers).
+
 **aiInstructions**:
 `initialGameState.aiInstructions` holds the world-wide instructions for each of 17 AI tasks, such as `generateStory`, `generateDialogue`, and `generateNPCIntents`. Each task has default sections plus a `custom` field; sections and task totals have size limits, counted as JSON. See [AI task instructions and generation settings](../reference/ai-instructions.md), [Narrator instructions and NPC intents](../guides/narrator-and-intents.md) and [aiInstructions](../prod/settings/aiInstructions.html).
 
@@ -184,6 +187,9 @@ A `Resource` is a world definition, such as the blank world's `health`, with sev
 **Revision**:
 An immutable saved draft, listed by `GET /worlds/{shortId}/revisions`. Restoring one is forward-only: it saves the old content as a new head revision and changes only the draft. See [Saving and publishing safely](../guides/safe-saves.md#go-back-to-an-earlier-draft) and [Drafts, publishing and updating a live world](../guides/revisions-and-trash.md#revisions-and-publishing).
 
+**Scene objects**:
+Alpha-only images, text labels and static 3D models in the story header, announced December 7, 2026. The alpha validator accepts a `Scene` component (`entityIds`, `cameraId`) with `Camera`, `Label`, `Image` and mesh components; no official schema is published yet. See [Scene objects and the story header](../reference/scene-objects.md).
+
 **Scene strip**:
 The row of NPC portraits shown in a scene, `partyState.sceneNPCs` in a save. In v38 an NPC joins when the story names them or an `npc-placement` effect moves them there. See [The scene strip and NPC placement](../engine/scene-strip.md).
 
@@ -226,7 +232,7 @@ The empty `"Template": {}` component that marks world definitions such as items,
 A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See [Trait](../prod/records/Trait.html) and [TraitCategory](../prod/records/TraitCategory.html).
 
 **Trait narrative effects**:
-The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters, while the validator allows 6,000 for description plus narrative effects. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters, while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
 
 **Transform**:
 On alpha (v39), the component that places an entity: `position`, `rotation` and `scale`, each `{x, y, z}`, plus `parentId`. An Area names its Location in `parentId`. See [Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts) and [Scene objects](../reference/scene-objects.md#the-transform-component-on-alpha).

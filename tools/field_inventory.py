@@ -26,6 +26,11 @@ FIELD = re.compile(r"^[a-z][A-Za-z0-9]*$")
 TOKEN = re.compile(r"^[a-z][a-z0-9]*(?:[-A-Z][a-z0-9]+)*$")
 MAX_VALUES = 40
 MIN_USES = 20
+# Picker values that are plain words with spaces ("very easy"). Each listed field may use them; nothing else may.
+SPACED = re.compile(r"^[a-z]+(?: [a-z]+){0,2}$")
+SPACED_FIELDS = {("GameMode", "difficulty")}
+# Fields with a small fixed picker, published from fewer uses than MIN_USES.
+MIN_USES_BY_FIELD = {("GameMode", "difficulty"): 10}
 # Dicts keyed by record ids, labels or authored names.
 MAP_PATHS = {("Location", "areas"), ("NPC", "portraits"), ("Quest", "objectives")}
 # Engine vocabulary fields whose values may be published (component, dotted path).
@@ -44,7 +49,7 @@ VALUE_FIELDS = {
     ("NarrativeEvent", "onCompleteEffects[].type"), ("NarrativeEvent", "onCompleteEffects[].operator"),
     ("NarrativeEvent", "onCompleteEffects[].source"),
     ("Ability", "requirements[].type"), ("Trait", "requirements[].type"), ("ItemDefinition", "bonuses[].type"),
-    ("WorldVoice", "effects.reverb.space"),
+    ("WorldVoice", "effects.reverb.space"), ("GameMode", "difficulty"),
 }
 
 
@@ -80,7 +85,7 @@ def walk(obj, root, prefix, out, world, depth=0):
         return
     for k, v in obj.items():
         p = prefix + k
-        add(out, p, v, world)
+        add(out, p, v, world, (root, p) in SPACED_FIELDS)
         if isinstance(v, dict):
             walk(v, root, p + ".", out, world, depth + 1)
         elif isinstance(v, list):
@@ -89,22 +94,23 @@ def walk(obj, root, prefix, out, world, depth=0):
                     walk(item, root, p + "[].", out, world, depth + 1)
 
 
-def add(out, path, v, world):
+def add(out, path, v, world, spaced=False):
     rec = out[path]
     rec["types"][kind(v)] += 1
     rec["count"] += 1
     rec["worlds"].add(world)
     if isinstance(v, str):
-        rec["values"][v if TOKEN.match(v) and len(v) <= 32 and not IDKEY.match(v) else None] += 1
+        ok = TOKEN.match(v) or (spaced and SPACED.match(v))
+        rec["values"][v if ok and len(v) <= 32 and not IDKEY.match(v) else None] += 1
 
 
 def new():
     return defaultdict(lambda: {"count": 0, "types": defaultdict(int), "values": defaultdict(int), "worlds": set()})
 
 
-def enum_values(r, allowed=True):
+def enum_values(r, allowed=True, min_uses=MIN_USES):
     vals = r["values"]
-    if not allowed or None in vals or not vals or sum(vals.values()) < MIN_USES or len(vals) > MAX_VALUES:
+    if not allowed or None in vals or not vals or sum(vals.values()) < min_uses or len(vals) > MAX_VALUES:
         return None
     return dict(sorted(vals.items(), key=lambda kv: -kv[1]))
 
@@ -146,7 +152,7 @@ def main():
 
     def one(name, path, r):
         o = {"count": r["count"], "types": dict(r["types"])}
-        ev = enum_values(r, (name, path) in VALUE_FIELDS)
+        ev = enum_values(r, (name, path) in VALUE_FIELDS, MIN_USES_BY_FIELD.get((name, path), MIN_USES))
         if ev:
             o["values"] = ev
         return o

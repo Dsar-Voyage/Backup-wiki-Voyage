@@ -1557,6 +1557,58 @@
       ]
     },
     {
+      "type": "location-move",
+      "group": "Places and knowledge",
+      "fields": [
+        {
+          "name": "location",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "add"
+          ],
+          "optional": false
+        },
+        {
+          "name": "x",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        },
+        {
+          "name": "y",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        },
+        {
+          "name": "region",
+          "kind": "string",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "location-move",
+        "location": "loc00001",
+        "operator": "add",
+        "x": 1
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ]
+    },
+    {
       "type": "win-game",
       "group": "Ending the game",
       "fields": [

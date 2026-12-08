@@ -7,7 +7,7 @@ evidence:
   - "OpenAPI contract for each branch: GET /worlds (type), POST /worlds (CreateWorld isMod, isUnremixable), EditableWorld, GET /mods, GET /mods/{shortId}/changes, GET /mods/{shortId}/consumer-count, POST /worlds/{shortId}/mod-impact, POST /worlds/{shortId}/duplicate, the Studio action coverage map, and the analytics schemas VoyageCreatorMod, VoyageCreatorModHost, CreatorRewardsScore, CreatorRewardsBreakdown, CreatorRewardsScoreSource and VoyageCreatorPlaytimeBreakdown, fetched 2026-12-08; identical on all three branches"
   - "Official agent guide for each branch, sections Endpoint families, Mod previews, Revision history and restore, and World deletion and trash, fetched 2026-12-08; same text on all three branches"
   - "Blank world snapshot for each branch: isMod false, isUnremixable false, mods [] at the top level and in initialGameState, 2026-12-08"
-  - "POST /validate on the starter world, prod, beta and alpha, draft and publish stages, 2026-12-08: isMod true, isUnremixable true, a mods entry, and a repeated mods entry all valid; a bare string in mods rejected with game-state.schema.invalid-value"
+  - "POST /validate on the starter world, prod, beta and alpha, draft and publish stages, 2026-12-08: isMod true, isUnremixable true, a mods entry, a repeated mods entry and a list of 101 distinct entries all valid; a bare string in mods rejected with game-state.schema.invalid-value"
   - "A downloaded world's mods list held one { shortId, version } reference, the same in both places, 2026-12"
   - "A mod applied in Studio to a throwaway test world overwrote the world's matching entries, read back through the API, Nov 2026 (engine v37)"
   - "A mod with empty sections wiped those sections in worlds that adopted it, Nov 2026 (engine v37)"
@@ -51,9 +51,10 @@ What the validator checks in `initialGameState.mods` (draft and publish stages, 
 | --- | --- |
 | One `{ shortId, version }` entry | Valid |
 | The same entry twice | Valid |
+| 101 different entries | Valid |
 | A bare string instead of an object | Invalid: `game-state.schema.invalid-value` at `$.mods[0]`, "Expecting { shortId: string, version: (number \| null) }" |
 
-The validator checks only the shape. It did not check that the mod exists, and it did not reject a repeated entry. The alpha notes say create and replace requests reject repeated mod references and lists of more than 100 mods ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). We have not tested this on any branch. Validation does not show what a mod does in play.
+The validator checks only the shape. It did not check that the mod exists, and it did not reject a repeated entry or a list of 101 mods. The alpha notes say create and replace requests reject repeated mod references and lists of more than 100 mods ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)), so `POST /validate` passing does not mean a save will. We have not sent a create or replace request to check this, because this wiki only validates. Validation does not show what a mod does in play.
 
 `version` is a mod's publication number. A world can stay on an older publication: we saw a world that kept version 1 of a mod after the mod published version 2. The schema also allows `null`, but no source explains what `null` means.
 
@@ -151,7 +152,7 @@ Alpha uses document V39. We did not test mod references in its layout beyond the
 ## Summary
 
 - A mod is a world with `isMod: true`. Worlds import it through `mods`: `[{ "shortId": "...", "version": n }]`, which pins a publication.
-- The validator checks only the shape of `mods`. It did not check that the mod exists or reject a repeated entry.
+- The validator checks only the shape of `mods`. It did not check that the mod exists, reject a repeated entry, or reject a list of 101 mods.
 - A published world uses the published versions of its mods, and publishing fails while any mod or remix source is still a draft.
 - In our v37 tests, applying a mod overwrote the world's matching entries, a mod with empty sections wiped them in adopting worlds, and removing a mod by PUT reset some settings.
 - The API can preview a mod (`/mods/{shortId}/changes`, `mod-impact`) but cannot apply one or create a remix. Duplicate copies only worlds you own.

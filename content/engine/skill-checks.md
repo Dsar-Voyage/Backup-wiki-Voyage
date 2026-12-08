@@ -8,7 +8,7 @@ evidence:
   - "Validator probe of an empty Skill component, all three branches"
   - "POST /validate of the starter world with custom tier sets, Skill records, action-success-level and skill-value conditions, and NPC and NPC type bonus fields: 107 cases, draft (and publish where stated), all three branches, 2026-12-08 (nothing saved)"
   - "Field survey of 2 real worlds per branch (NPC and Skill field counts)"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 14 to Nov 17), Beta (Apr 24 to Jul 20), Alpha (Sep 5 to Nov 13)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 14 to Nov 17), Beta (Apr 24 to Jul 20), Alpha (Sep 5 to Nov 13); skill training: Production (Oct 27), Alpha (Oct 26, 2026)"
   - "Validator test of action-success-level values on a test world, Nov 2026"
 summary: "How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls."
 ---
@@ -199,6 +199,8 @@ A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`
 | `additionalXPRequiredPerSkillLevel` | 40 | Not explained in the notes. |
 | `baseChanceToLearnNewSkill` | 0.1 | Not explained in the notes. |
 | `skillLearningBonusModifier` | 0.01 | Not explained in the notes. |
+
+The notes describe the systems behind several of these keys without naming the keys: players train skills, training costs XP, and training stops at a level cap. Equipment with skill bonuses no longer raises the XP needed to train that skill ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). On alpha, equipment and temporary skill bonuses no longer increase training costs or block training early at the level cap, and newly learned skills receive matching bonuses that are already active ([Alpha, October 26](../alpha/changelog.html#r-1564429269382471841)). No note says which key sets which number, so the table leaves those rows open.
 
 The validator checks the types. `"maxSkillLevel": "25"` was an error ("Expecting number"), and leaving out `newSkillGenerationEnabled` was an error ("Expecting boolean"). An unknown key drew `game-state.schema.unknown-field`.
 

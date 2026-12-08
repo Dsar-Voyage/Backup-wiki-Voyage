@@ -8,6 +8,7 @@
       "shapes": [
         "{ type: \"action\", query: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -25,11 +26,22 @@
       "type": "action-success-level",
       "accepted": true,
       "shapes": [
-        "({ type: \"action-success-level\", operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\") } & Partial<{ val..."
+        "({ type: \"action-success-level\", operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\") } & Partial<{ value: string }>)"
       ],
+      "completed": true,
       "message": null,
       "bare_valid": false,
-      "examples": []
+      "examples": [
+        {
+          "entry": {
+            "type": "action-success-level",
+            "operator": "equals",
+            "value": "great success"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
     },
     {
       "type": "action-text",
@@ -37,6 +49,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"action-text\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -55,6 +68,7 @@
       "type": "arc-status",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -64,6 +78,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"day\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -84,6 +99,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"game-tick\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -102,6 +118,7 @@
       "type": "in-combat",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -111,6 +128,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"known-entity\", entity: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -130,6 +148,7 @@
       "type": "location-hidden",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -139,6 +158,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"narrative-event-status\", eventId: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -166,6 +186,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-area\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -187,6 +208,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"npc-health\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -208,6 +230,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"npc-health-percent\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -229,6 +252,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-combat\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -250,6 +274,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-party\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -271,6 +296,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-scene\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -290,6 +316,7 @@
       "type": "npc-known",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -297,6 +324,7 @@
       "type": "npc-level",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -306,6 +334,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-location\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -325,6 +354,7 @@
       "type": "npc-placement",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -332,6 +362,7 @@
       "type": "npc-portrait",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -341,6 +372,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-realm\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -362,6 +394,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-region\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -383,6 +416,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"npc-relationship\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -404,6 +438,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-relationship-stage\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -423,6 +458,7 @@
       "type": "npc-tier",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -432,6 +468,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-type\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -451,6 +488,7 @@
       "type": "objective-status",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -460,6 +498,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-area\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -480,6 +519,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-location\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -500,6 +540,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-realm\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -520,6 +561,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"party-region\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -538,6 +580,7 @@
       "type": "party-size",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -545,6 +588,7 @@
       "type": "player-abilities",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -552,6 +596,7 @@
       "type": "player-ability",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -559,6 +604,7 @@
       "type": "player-attribute",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -566,6 +612,7 @@
       "type": "player-experience",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -573,6 +620,7 @@
       "type": "player-gender",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -580,6 +628,7 @@
       "type": "player-health",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -587,6 +636,7 @@
       "type": "player-health-percent",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -596,6 +646,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"player-item\", item: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -617,6 +668,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"player-level\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -637,6 +689,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"player-resource\", resource: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -662,6 +715,7 @@
       "type": "player-skill",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -671,6 +725,7 @@
       "shapes": [
         "({ operator: (\"contains\" | \"notContains\"), value: (string | number | boolean) } & { type: \"player-traits\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -691,6 +746,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"quest-status\", questId: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -712,6 +768,7 @@
       "shapes": [
         "({ operator: (\"contains\" | \"notContains\"), value: (string | number | boolean) } & { type: \"quests-completed\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -730,6 +787,7 @@
       "type": "random",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -739,6 +797,7 @@
       "shapes": [
         "({ operator: (\"contains\" | \"notContains\"), value: (string | number | boolean) } & { type: \"read-array\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -760,6 +819,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"read-boolean\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -781,6 +841,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"read-number\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -802,6 +863,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"read-string\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -821,6 +883,7 @@
       "type": "season",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -830,6 +893,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"skill-value\", skill: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -851,6 +915,7 @@
       "shapes": [
         "{ type: \"story\", query: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -870,6 +935,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"story-start\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -890,6 +956,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"story-text\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -910,6 +977,7 @@
       "shapes": [
         "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"time-of-day\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -928,6 +996,7 @@
       "type": "weather",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     }

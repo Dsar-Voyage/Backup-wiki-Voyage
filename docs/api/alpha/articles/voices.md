@@ -10,6 +10,7 @@ evidence:
   - "Field survey of WorldVoice fields in 2 real worlds read through the production host, 2026-12-08"
   - "Creator report that Voyage voices are Inworld TTS 1.5 voices, matched against Inworld's public voice descriptions, Oct 2026"
   - "Live play in one large world: a character re-voiced after the first tag sounded too raspy, Oct 2026"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-08: a World Voice with tags, with tags as a string, with an exact: voiceTag, and with wrong-typed effects (the validator prints each effect's type); a semitones value of 999 and speed 50 on prod"
 summary: "How Voyage picks a character's voice: World Voice records, the voiceTag that names a base voice, and the voice changes in the December 2026 patch notes."
 ---
 Voyage speaks character dialogue with voices from Inworld's text-to-speech service. In a world, you define reusable voices as World Voice records and assign them to characters. Each World Voice's `voiceTag` names the base voice, and its other fields shape delivery and playback.
@@ -77,7 +78,7 @@ Pick tags by how they sound, not only by their words. In one large world, a huma
 
 Inworld's TTS 1.5 offers a choice of voice, a speaking rate, and a fixed set of inline markups. It does not take free-text style directions. How Voyage uses a World Voice's `instructions` is not documented, so the dependable levers are the base `voiceTag`, `speed`, and the playback `effects`.
 
-These `effects` fields appeared in the 2 real worlds of our field survey:
+These `effects` fields appeared in the 2 real worlds of our field survey. The validator's type for each effect shows the same fields, as far as its message goes before it is cut off (only `eq` is cut short):
 
 | Effect | Fields seen |
 | --- | --- |
@@ -86,9 +87,9 @@ These `effects` fields appeared in the 2 real worlds of our field survey:
 | `echo` | `enabled`, `delayMs`, `feedback`, `mix` |
 | `eq` | `enabled`; bands `highPass` and `lowPass` (`enabled`, `frequency`), `lowShelf` and `highShelf` (`enabled`, `frequency`, `gainDb`), `bell1` and `bell2` (`enabled`, `frequency`, `gainDb`, `q`) |
 | `distortion` | `enabled`, `drive` |
-| `output` | `enabled`, `gainDb`, `compressor` |
+| `output` | `enabled`, `gainDb`, `compressor` (a boolean) |
 
-The survey records field names and types only, not allowed ranges.
+The validator checks types, not ranges. Every field it shows is a boolean or a number, except `reverb.space`, which must be `room`, `hall` or `cavern`. A `pitch.semitones` of 999 and a `speed` of 50 both validated at publish on prod, so the validator will not tell you a value is too large. What ranges the player's audio honors is untested.
 
 Players can switch to Gemini TTS in their own settings. World Voice settings do not adjust Gemini voices.
 
@@ -112,12 +113,46 @@ The same release fixed a voice mix-up:
 
 > "Creators can use `exact: <description>` in a World Voice's `voiceTag` to give every character who uses it the same base voice."
 
-The alpha note names the field: `tags` on a World Voice (`worldVoices` is the older section name; in the v38 layout that is the `WorldVoice` component). The production and beta notes describe the same feature without naming the field. The agent guide snapshots from 2026-12-08 do not describe `tags` or the `exact:` form yet. We have not tested either. The `exact:` form is on alpha only as of December 7, 2026.
+The alpha note names the field: `tags` on a World Voice (`worldVoices` is the older section name; in the v38 layout that is the `WorldVoice` component). The production and beta notes describe the same feature without naming the field. The agent guide snapshots from 2026-12-08 do not describe `tags` or the `exact:` form yet.
+
+The validator already knows the field on all three branches. Its type for `WorldVoice` includes an optional `tags: Array<string>`. This World Voice, with an NPC that uses it, validated at draft and publish on prod, beta and alpha:
+
+```json
+"voic0002": {
+  "id": "voic0002",
+  "components": {
+    "WorldVoice": {
+      "label": "Dwarf",
+      "voiceTag": "male deep raspy",
+      "tags": ["dwarf", "female"]
+    },
+    "Template": {}
+  }
+},
+"npc00002": {
+  "id": "npc00002",
+  "components": {
+    "NPC": {
+      "name": "Brokk",
+      "basicInfo": "A dwarf smith.",
+      "currentLocation": "loc00001",
+      "currentArea": "area0001",
+      "worldVoiceId": "voic0002",
+      "type": "ntyp0001"
+    }
+  }
+}
+```
+
+`"tags": "dwarf"` (a string, not a list) fails with `game-state.schema.invalid-value`. A `voiceTag` of `"exact: male deep raspy"` validated on all three branches too, but it is an ordinary string to the validator, so that shows nothing about the `exact:` behavior. The notes announce `exact:` on alpha only, as of December 7, 2026. We have not tested either feature in play, so we can't say how tags are matched to new characters.
 
 ## Summary
 
 - A World Voice has a `label` and a `voiceTag`, plus optional `instructions`, `speed`, and `effects`; assign it with an NPC's or premade character's `worldVoiceId`, and set `exposeInCharacterCreation: true` to offer it to players.
 - Voice tags name Inworld TTS voices by description. The tag-to-voice matches above are likely, not confirmed, so listen before you commit to a tag.
 - Inworld's TTS 1.5 takes no free-text style directions, so rely on `voiceTag`, `speed`, and the playback `effects` (`pitch`, `reverb`, `echo`, `eq`, `distortion`, `output`).
-- Since 2.64.0 on production and beta, World Voice tags give matching characters generated in play that voice, and a mismatched-voice bug in worlds with many characters was fixed. Alpha's notes name the field `tags`; it is untested.
+- Since 2.64.0 on production and beta, World Voice tags give matching characters generated in play that voice, and a mismatched-voice bug in worlds with many characters was fixed. The field is `tags`, a list of strings; the validator accepts it on all three branches. How tags match characters in play is untested.
 - On alpha since December 7, 2026, `exact: <description>` in a `voiceTag` gives every character who uses the voice the same base voice.
+- The validator checks the playback `effects` for types only; `reverb.space` must be `room`, `hall` or `cavern`.
+
+**Read more:** [Music and audio](../reference/music-and-audio.md), [Character creation](../guides/character-creation.md), [What players control](../guides/player-settings.md), [WorldVoice](../prod/records/WorldVoice.html).

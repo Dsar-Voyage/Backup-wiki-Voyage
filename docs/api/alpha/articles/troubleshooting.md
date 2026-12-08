@@ -65,7 +65,7 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 
 **Cause:** Many text limits allow one and a half times as much in a draft as at publish. Game mode fields fail with `game-state.limit.game-mode-name`, `-description`, `-instructions`, `-npc-intent-instructions` or `-ask-the-narrator-prompt`, and all modes together with `game-state.limit.game-modes`. Items fail with `game-state.limit.item-name`, `item-description` or `item-media-content`.
 
-**Fix:** Write to the publish limits: game mode `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000, `askTheNarratorPrompt` 1,000, all modes 100,000; item `name` 120, description and Media Content 4,000. See [Game modes and difficulty](../guides/game-modes.md#game-modes), [Items](../guides/items.md#required-fields) and [Limits](../reference/limits.md#text-fields).
+**Fix:** Write to the publish limits: game mode `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000, `askTheNarratorPrompt` 1,000, all modes 100,000; item `name` 120, description and Media Content 4,000; a trigger `story` instruction or query 1,000, a `write-string` value 98; place, lore and faction texts 4,000; an NPC record 8,000 as JSON. See [Game modes and difficulty](../guides/game-modes.md#game-modes), [Items](../guides/items.md#required-fields) and [Limits](../reference/limits.md#text-fields).
 
 ### An AI instruction section fails at publish though it looks shorter than the limit
 

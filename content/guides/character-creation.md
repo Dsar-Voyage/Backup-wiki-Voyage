@@ -7,6 +7,7 @@ evidence:
   - "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08"
   - "Validator probes of empty Trait, TraitCategory, PremadeCharacter and StoryStart components, and broken-link probes of the starter world, fetched 2026-12-08"
   - "POST /validate of the starter world with added premade, story start, trait and category fields, draft and publish stages, all three branches, 2026-12-08 (nothing saved)"
+  - "POST /validate, draft and publish, prod, beta and alpha, 2026-12-08: Trait subcategory and subcategoryDescription (unknown-field warnings); PremadeCharacter replacesNpc with a valid and a missing NPC id (no diagnostic)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 12 to Dec 5), Beta (May 7 to Aug 3), Alpha (Jul 8 to Dec 7)"
   - "Live play of a test world's character creator, Oct 2026; a premade added through a full-document save, Dec 2026"
   - "Field survey of TraitCategory and Trait fields in 2 real worlds per branch, 2026-12-08 (subcategories on 10 of 32 categories; no trait-level subcategory)"
@@ -70,7 +71,7 @@ A [`Trait`](../prod/records/Trait.html) is one choice in the creator. The valida
 
 A [`TraitCategory`](../prod/records/TraitCategory.html) is one step of the creator. It requires `name`, `maxSelections` (a number) and `traits` (trait ids). The optional `description` is shown to players. A `subcategories` list of `{ name, description, traits }` also validates without warnings.
 
-Collapsible trait groups arrived in [Beta, August 3](../beta/changelog.html#r-1533961676813242461). That note names two fields on each trait, `subcategory` and an optional `subcategoryDescription`, and says traits without a `subcategory` appear under Other. The surveyed worlds do it the other way: 10 of 32 trait categories carry `TraitCategory.subcategories`, and no surveyed trait has a `subcategory` field. We have not tested the per-trait fields.
+Collapsible trait groups arrived in [Beta, August 3](../beta/changelog.html#r-1533961676813242461). That note names two fields on each trait, `subcategory` and an optional `subcategoryDescription`, and says traits without a `subcategory` appear under Other. The surveyed worlds do it the other way: 10 of 32 trait categories carry `TraitCategory.subcategories`, and no surveyed trait has a `subcategory` field. Today's validator agrees: on a `Trait`, both `subcategory` and `subcategoryDescription` draw `game-state.schema.unknown-field` ("may have no effect") at draft and publish on prod, beta and alpha. Group traits with `TraitCategory.subcategories` instead.
 
 ### PremadeCharacter
 
@@ -83,7 +84,7 @@ A [`PremadeCharacter`](../prod/records/PremadeCharacter.html) is a ready-made he
 | `backstory` | A string. |
 | `portraitUrl` | The premade's portrait. |
 | `worldVoiceId`, `voiceTag` | Voice. `worldVoiceId` points at a `WorldVoice` entity. |
-| `replacesNpc` | Accepted by the validator. We have not tested what it does in play. |
+| `replacesNpc` | Accepted by the validator. A missing NPC id here drew no diagnostic at either stage on any branch, so check it by hand. We have not tested what it does in play. |
 
 `level` is not a premade field. The validator warns that it is unknown and may have no effect.
 
@@ -98,7 +99,7 @@ A [`StoryStart`](../prod/records/StoryStart.html) is an opening the player picks
 - `questGenerationGuidance`: a string.
 - `authoredOpening`: a fixed opening (described below).
 
-`storyStart` is guidance for the opening the AI writes. The blank world's own `Random` start uses it that way. A story start holds up to 8,000 characters ([Beta, June 18](../beta/changelog.html#r-1517269517967823010)), and a world can have up to 101 starts ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
+`storyStart` is guidance for the opening the AI writes. The blank world's own `Random` start uses it that way. A story start holds up to 8,000 characters at publish ([Beta, June 18](../beta/changelog.html#r-1517269517967823010)); the validator counts the whole StoryStart record as JSON, so the text itself gets a little less (see [Limits](../reference/limits.md#text-fields)), and a world can have up to 101 starts ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
 
 To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, and `locationOpenings` adds a separate text for each starting location ([Alpha, November 16](../alpha/changelog.html#r-1572046889065644044)). Players read that prose as written, and everyone in the party sees the same opening ([Prod, November 19](../prod/changelog.html#r-1573098564966547577)). It validated on all three branches:
 
@@ -155,7 +156,7 @@ The four records have the same required fields on prod, beta and alpha. The blan
 
 - `customizationEnabled` and `premadeCustomizationEnabled` decide whether players build their own character and whether they can change your premades.
 - Traits live in trait categories, and the creator shows them in your order. `unlockedBy` and `excludedBy` accept trait ids and story start ids.
-- A premade needs `name`, `gender` and `description`. Its `attributes` must stay within `maxStartingAttribute`, and its `traits` links are not checked.
+- A premade needs `name`, `gender` and `description`. Its `attributes` must stay within `maxStartingAttribute`, and its `traits` and `replacesNpc` links are not checked.
 - A story start needs `name`, `description`, `storyStart`, `locations` and `locationAreas`. `authoredOpening` replaces the generated opening with fixed text.
 - Save new traits before a premade that lists them, and keep the key rules in the first 1,000 characters of narrative effects.
 

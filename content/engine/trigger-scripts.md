@@ -11,7 +11,7 @@ evidence:
   - "The 500 ms phase budget is reported in community documentation; we have not measured it"
   - "Our own POST /validate runs on the starter world, prod, beta and alpha, 2026-12-08: a trigger with 6 conditions passes draft and fails publish (game-state.limit.trigger-condition-count)"
   - "Test rounds, Nov-Dec 2026: a flag set by a script-based dispatcher chained to other triggers within the turn; a value a state-phase script saved in storage was read by planning-phase triggers the next turn; a planning-phase script read story-text as empty"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Nov 13, Nov 18), Production (Nov 19, 2026)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 21, Nov 13, Nov 18), Beta (Oct 23, Nov 18), Production (Oct 26, Nov 19, 2026)"
 summary: "Voyage runs trigger scripts at the top level of a sandboxed JavaScript isolate with a shared time budget and a per-trigger effect cap."
 ---
 Voyage runs trigger scripts at the top level of a sandboxed JavaScript isolate with a shared time budget and a per-trigger effect cap. When a script cannot run or is skipped, the trigger's typed effects still apply, and extra effects can be dropped or slip to a later tick. Understanding these rules helps you avoid applying half the work or losing effects.
@@ -32,9 +32,11 @@ Compile-check your scripts at the top level before saving, for example with Node
 
 All scripts in one phase share one time budget per tick. It is reported as 500 ms; we have not measured it. When that budget is used up, the remaining scripts are skipped. A script that throws is also skipped. In both cases, the trigger's typed effects still apply.
 
+The notes confirm this from Voyage's side. On alpha, when scripts fail or are skipped, the game log can warn which triggers are affected, and explain that some effects may still run or that one-time triggers may still be used up ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). So a skipped script can still spend a one-shot trigger. The same alpha note says fast scripts in large worlds are less likely to time out or cause later scripts to be skipped, because of less unnecessary data copying. Prod and beta list the matching fix as "Fixed trigger scripts sometimes stopping in large worlds" ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); [Beta, October 23](../beta/changelog.html#r-1563307165496770641)).
+
 What we did see: on busy turns in October 2026, shop scripts placed last in the planning phase were skipped while scripts earlier in the list ran. Put player-facing scripts first. A timing probe on a test world measured whole phases under 100 ms, so mid-turn script kills in large worlds have another cause; see [Script kills and the object budget](../engine/script-kills.md).
 
-> **Warning**: Even when a script never runs or is skipped, the trigger's typed effects still apply. If a script decides whether something should happen, push the effect from the script (`effects.push(...)`) and leave the typed effects empty. A skipped script then does nothing instead of applying half the work.
+> **Warning**: Even when a script never runs or is skipped, the trigger's typed effects still apply, and a one-time trigger may still be used up. If a script decides whether something should happen, push the effect from the script (`effects.push(...)`) and leave the typed effects empty. A skipped script then does nothing instead of applying half the work. For one-shots, make the trigger recurring and gate it on a done flag the script sets, as in [Trigger recipes](../guides/trigger-recipes.md#7-a-one-shot-that-retries-until-it-is-done).
 
 A world with many every-turn scripts is fragile. Cutting every-turn scripts from about 150 to about 20 removed skipped work in testing. Keep gating logic out of scripts when you can:
 
@@ -58,7 +60,7 @@ One trigger applies at most 10 effects in a turn, and that cap includes effects 
 
 ## Reading each character's action (multiplayer)
 
-On alpha, multiplayer trigger scripts can call `check()` for `action` or `action-text` with `perCharacter: true` to read each character's action. Characters who submit nothing return a blank entry ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). Prod's notes say multiplayer scripts can now tell which player typed each action ([Prod, November 19](../prod/changelog.html#r-1573098564966547577)). The notes do not show the full call or what it returns, and we do not test multiplayer, so this is untested here.
+On alpha, multiplayer trigger scripts can call `check()` for `action` or `action-text` with `perCharacter: true` to read each character's action. Characters who submit nothing return a blank entry ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). Prod's and beta's notes say multiplayer scripts can now tell which player typed each action ([Prod, November 19](../prod/changelog.html#r-1573098564966547577); [Beta, November 18](../beta/changelog.html#r-1572725830927392818)). The notes do not show the full call or what it returns, and we do not test multiplayer, so this is untested here.
 
 ## Trigger names and fire counts
 

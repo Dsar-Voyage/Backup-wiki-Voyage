@@ -7,6 +7,7 @@ evidence:
   - "Damage and heal lines in game logs (damageCalculation entries), Sep-Nov 2026"
   - "Creator explanation cross-checked against logs, Oct 2026"
   - "Blank-world aiInstructions.generateActionInfo.impact on prod, beta and alpha, fetched 2026-12-08"
+  - "POST /validate of impact texts of 600, 601, 2,000 and 10,000 characters on the starter world, draft and publish, prod, beta and alpha, 2026-12-08"
   - "NPC bonus fields: POST /validate results in Skill checks, all three branches, 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jun 29, Oct 27), Alpha (Sep 10, Oct 26, Nov 16, Nov 30), Production (Sep 21, Oct 5, Oct 19, Oct 26, Oct 27, Nov 19, 2026)"
 summary: "Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target."
@@ -29,10 +30,13 @@ A hit combines four inputs before the target reduces it. Skill level is not one 
 The `50-200` impact range comes from the default guidance, not from a fixed engine rule. The blank world on prod, beta and alpha has this text in `aiInstructions.generateActionInfo.impact` (the task and its limits are in [AI task instructions](../reference/ai-instructions.md#the-17-ai-tasks)):
 
 ```text
+## Impact
 Rate impact: 50-90 (low), 100 (normal), 120-150 (high), 150-200 (extreme) based on weapon power and action intensity.
 ```
 
-You can rewrite it. The notes describe the limit in two ways. [Prod, September 21](../prod/changelog.html#r-1551680245076074636) adds editable Impact guidance under AI, Advanced, Action Info, "up to 600 characters". [Alpha, September 10](../alpha/changelog.html#r-1547748972137807934) says custom impact guidance lets custom abilities deal up to 600 damage, and that existing worlds keep their current behavior. We have not tested impact values above 200.
+You can rewrite it. The notes describe the limit in two ways. [Prod, September 21](../prod/changelog.html#r-1551680245076074636) adds editable Impact guidance under AI, Advanced, Action Info, "up to 600 characters". [Alpha, September 10](../alpha/changelog.html#r-1547748972137807934) says custom impact guidance lets custom abilities deal up to 600 damage, and that existing worlds keep their current behavior.
+
+The validator does not hold the text to 600 characters. On prod, beta and alpha, `impact` texts of 600, 601 and 2,000 characters validated at the draft and publish stages. A 10,000-character text failed with `game-state.limit.ai-instruction`, the general limit for one AI instruction section: 7,500 characters in a draft and 5,000 at publish (see [Limits](../reference/limits.md)). We have not tested impact values above 200 in play.
 
 ## How targets reduce damage
 
@@ -84,7 +88,7 @@ The damage and heal log lines above were read on prod and beta. The default impa
 
 - A hit is built from four inputs: level, weapon damage, impact, and attribute (combat skills only; spells get no attribute bonus). Skill level is not one of them.
 - Level is the largest steady source of damage (`+2.5` per level, plus `+2` more every 5 levels), and each point of an item's weapon damage adds `+10%` to everything dealt.
-- Impact `50-200` is the default guidance in `generateActionInfo.impact`, which you can edit.
+- Impact `50-200` is the default guidance in `generateActionInfo.impact`, which you can edit. The validator does not enforce the 600-character figure from the notes; the usual 5,000-character publish limit applies.
 - Targets reduce damage through level gaps (5% at one level apart, capped at 27.5%), NPC-level resistances, and inherited NPC-type arrays (`x 0.50 (typeModifier)`). The notes give immune 0, resisted 50% and vulnerable 150%.
 - NPCs take `successBonus`, `damageModifier` and `damageReductionModifier`; see [Skill checks](../engine/skill-checks.md).
 - Heals use the same formula and need a wound in the story. Our November 2026 heal sizes predate the heal-strength change and are untested since.

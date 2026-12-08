@@ -42,7 +42,7 @@ We have not tested whether one game tick always equals one player turn. Do not b
 | [`day`](../effects.html#e-day) | `add`, `subtract`, `set` | number | `{"type": "day", "operator": "add", "value": 1}` |
 | [`time-of-day`](../effects.html#e-time-of-day) | `set` only | one of the seven values | `{"type": "time-of-day", "operator": "set", "value": "evening"}` |
 
-The validator's shape line for `day` also lists a function as a value. We have not tested what a function value does.
+The validator's shape line for `day` also lists a function as a value (`value: (number | <function1>)`), as it does for `item-add` quantities and the `player-level`, `player-experience`, `player-skill` and `player-attribute` values. JSON has no function type, so a world file can only send a number there. We have not tested whether a script can push a function value, or what it would do.
 
 ## Example triggers
 
@@ -87,7 +87,7 @@ These three triggers use the [starter world's](../guides/save-a-world.md) ids. T
 }
 ```
 
-We have not tested whether a night image switches back by itself. Pair it with a daytime trigger that sets the day image again. The `location-image` errors are in [Places](../guides/places.md#changing-a-place-s-image), and the same `time-of-day` condition can swap an NPC's portrait for the evening ([Portrait swaps](../engine/portrait-swaps.md#when-to-swap)). Area art shows only when the player turns it on in their settings. See [Region maps](../guides/region-maps.md#location-and-area-art-in-play).
+We have not tested whether a night image switches back by itself. The `location-image` effect has only the `set` operator on all three branches, so there is no reset effect. Pair the night trigger with a daytime trigger that sets the day image again. The `location-image` errors are in [Places](../guides/places.md#changing-a-place-s-image), and the same `time-of-day` condition can swap an NPC's portrait for the evening ([Portrait swaps](../engine/portrait-swaps.md#when-to-swap)). Area art shows only when the player turns it on in their settings. See [Region maps](../guides/region-maps.md#location-and-area-art-in-play).
 
 ## How time passes in play
 

@@ -10,6 +10,7 @@ evidence:
   - "Field survey of real worlds (Ability, Resource, NPC tier, progressionSettings, combatSettings)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 20 to Dec 5), Beta (Jun 4 to Jul 10), Alpha (May 7 to Dec 1)"
   - "Live play of test worlds, Sep and Nov 2026 (level-up rewards, ability requirements and cooldowns, XP pace, Level Up cards)"
+  - "POST /validate gap probes, 2026-12-08, prod, beta and alpha: combatSettings sent as a number on prod (the validator prints its type), 54 guessed setting names in combatSettings on all three branches (only abilityLearningInterval is a real field), abilityLearningInterval values 5, 0, -1 and 1.5 with and without tiers, and player-level effects with a string or object value"
 summary: "The settings that shape character growth, the Ability and Resource records, and the trigger effects and conditions that read or change level, XP, skills, attributes, abilities and resources."
 ---
 Character growth in a Voyage world comes from two settings blocks and two record types. [`progressionSettings`](../prod/settings/progressionSettings.html) sets the XP curve and what each level grants. [`combatSettings`](../prod/settings/combatSettings.html) sets combat XP and ability tiers. [`Ability`](../prod/records/Ability.html) and [`Resource`](../prod/records/Resource.html) records define what characters can use and spend. Triggers can read and change all of it.
@@ -25,7 +26,7 @@ Both settings blocks sit at the top of `initialGameState`, outside `entities`. A
 | `maxCharacterLevel` | `100` | The level cap. The official agent guide says AI playtests can start testers at levels 1 to 100 "within the world's level cap". |
 | `abilityPointEveryLevels`, `abilityPointsPerGrant` | `1`, `1` | How often a level grants ability points, and how many. |
 | `attributePointEveryLevels`, `attributePointsPerGrant` | `5`, `1` | The same for attribute points. |
-| `maxAttributeValue` | `999` | Default only. No note or test of ours describes it further. |
+| `maxAttributeValue` | `999` | Default only. No note or test of ours describes it further. It is a separate field from `attributeSettings.maxStartingAttribute` (default 16), the cap on premade characters' starting attributes; see [Character creation](../guides/character-creation.md). |
 | `traitPickEveryLevels`, `traitPicksPerGrant` | `10`, `1` | How often a level grants trait picks, and how many. |
 | `levelUpTraitPool` | `[]` | Trait ids offered at those picks. See below. |
 | `milestoneTitles` | 6 titles, see below | `{ "levelGranted", "title" }` pairs. |
@@ -116,7 +117,8 @@ Ability tiers were announced in [Alpha, November 11](../alpha/changelog.html#r-1
       { "id": "minor", "name": "Minor", "cooldown": 3, "bonus": 2, "guidance": "Small, everyday tricks." },
       { "id": "major", "name": "Major", "cooldown": 10, "bonus": 6 }
     ],
-    "defaultTierId": "minor"
+    "defaultTierId": "minor",
+    "abilityLearningInterval": 5
   }
 }
 ```
@@ -126,9 +128,12 @@ This validated at draft and publish on prod, beta and alpha when merged into the
 - `abilityTiers` is an array of `{ id, name, cooldown, bonus }` with optional `guidance`, and it holds 1 to 10 tiers.
 - Each `name` must be unique, nonblank and at most 120 characters.
 - `defaultTierId` must name an existing tier. Without it, or with an unknown id, validation fails.
-- The flat `abilityBonus` (default `10`) and `abilityCooldown` (default `20`) stay required even when tiers exist. None of our sources says how the engine uses them next to tiers.
+- The flat `abilityBonus` (default `10`) and `abilityCooldown` (default `20`) stay required even when tiers exist. Alpha's notes say AI-created abilities follow these two world defaults ([Alpha, August 18](../alpha/changelog.html#r-1539402429798293524)). That note came before tiers, and no source says which one the engine uses once tiers exist.
+- `abilityLearningInterval` is optional. It must be a whole number, 0 or more: `-1` and `1.5` fail with `ability-tier-settings`, "Use a non-negative whole-turn learning interval." `5` and `0` validated at draft and publish, with tiers and without them.
 
-We could not find the setting for how often abilities are learned, and the Ability record has no tier field: `tier` and `tierId` both draw an `unknown-field` warning.
+The November notes describe a Studio setting for "how often abilities are learned", and `abilityLearningInterval` is the only `combatSettings` field we found for it. It is not in the blank world. When `combatSettings` is sent as a number, the validator prints its type, which lists `abilityTiers`, `defaultTierId` and then a field starting with `abilit` before the message is cut off. Of 54 names we tried on all three branches, only `abilityLearningInterval` gave a type error; the rest were `unknown-field` warnings. The validator's message calls it a "whole-turn learning interval", so the value counts turns. Alpha's notes say the default tier and the interval apply to newly learned abilities ([Alpha, November 11](../alpha/changelog.html#r-1570236222742208573)). How the engine applies the interval in play is untested.
+
+The Ability record has no tier field: `tier` and `tierId` both draw an `unknown-field` warning.
 
 Other notes on learned abilities:
 
@@ -175,7 +180,7 @@ Narrator-applied resource changes land after state-phase triggers, so a clamp on
 
 ### Effects
 
-Every effect below takes an optional `target` of `"allPlayers"` or `"satisfyingPlayers"`. We have not tested which players an effect reaches when `target` is left out.
+Every effect below takes an optional `target` of `"allPlayers"` or `"satisfyingPlayers"`. No source says which players an effect reaches when `target` is left out. The choice only matters with more than one player, and we do not test multiplayer.
 
 | Effect | Fields | Operators |
 | --- | --- | --- |
@@ -186,7 +191,7 @@ Every effect below takes an optional `target` of `"allPlayers"` or `"satisfyingP
 | [`player-abilities`](../effects.html#e-player-abilities) | `value` (an ability id) | `add`, `remove` |
 | [`player-resource`](../effects.html#e-player-resource) | `resource`, `value` (number) | `add`, `subtract`, `multiply`, `divide`, `set` |
 
-For level, experience, skill and attribute, the validator's shape also allows a function as `value`. We have not tested that form.
+For level, experience, skill and attribute, the validator's type also lists a function (`<function1>`) as `value`. JSON has no function type, so a world file can only use a number. A `player-level` effect with a string `value` (`"1"`) or an object `value` failed with `game-state.schema.invalid-value` on all three branches.
 
 What the patch notes say about them:
 
@@ -284,7 +289,7 @@ Both blocks together, added to the starter world, validated with no errors or wa
 ## Summary
 
 - `progressionSettings` sets the curve (default 1,000 XP for level 2, then 400 more per level) and the point, trait-pick and title rewards. In play, the bar counted XP within the level and rewards matched the settings exactly.
-- `combatSettings.tierXPRewards` needs all seven tiers. `abilityTiers` (1 to 10, unique names) needs a valid `defaultTierId`, and `abilityBonus` and `abilityCooldown` stay required.
+- `combatSettings.tierXPRewards` needs all seven tiers. `abilityTiers` (1 to 10, unique names) needs a valid `defaultTierId`, and `abilityBonus` and `abilityCooldown` stay required. The optional `abilityLearningInterval` (a whole number of turns, 0 or more) sets how often abilities are learned.
 - An Ability needs `name`, `description`, `requirements`, `bonus` and `cooldown`. All requirements are enforced together, and the bonus is withheld during cooldown.
 - A Resource needs seven fields, with an integer `rechargeRate`. `description` is for players and `usageInstructions` is for the AI. Reference ids in their exact case.
 - Effects: `player-level`, `player-experience`, `player-skill`, `player-attribute`, `player-abilities` and `player-resource`. Conditions: `player-level`, `skill-value` and `player-resource`.

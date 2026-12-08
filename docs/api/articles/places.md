@@ -177,7 +177,7 @@ There is no `region-move` or `area-move` effect. Both failed as unknown types. T
 
 ## On alpha (V39)
 
-Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). For this page, two components matter:
+Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](../reference/scene-objects.md). For this page, two components matter:
 
 - **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The alpha starter world puts `Discovery` on the realm, region, location and faction. It is optional: the location and region validated without it.
 - **`PlacePaths`** holds `placeIds`, the places an area connects to. An empty one failed ("Expecting Array<string>"), and an id that is not a place failed with `game-state.entity.invariant` ("Expected … to reference an entity with Place").

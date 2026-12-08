@@ -6,7 +6,7 @@ verified: 2026-12-08
 evidence:
   - "Official OpenAPI contract for each branch (ErrorResponse, ValidationResponse, components/responses, securitySchemes, Idempotency-Key and If-Match parameters, per-operation error descriptions), fetched 2026-12-08; the error parts are identical on all three branches"
   - "Official agent guide for each branch, sections Discover the contract, Safe world edit loop, Measure a change, Direct music upload flow, Trailer upload and removal and Mutation and failure rules, fetched 2026-12-08; those sections are identical on all three branches"
-  - "Our own read-only requests on prod, beta and alpha, 2026-12-08: GET /openapi.json without a key, and POST /validate with malformed JSON, an empty object, a bad stage, a world without initialGameState, a text/plain body, a valid starter world and no Authorization header"
+  - "Our own read-only requests on prod, beta and alpha, 2026-12-08: GET /openapi.json without a key, and POST /validate with malformed JSON, an empty object, a bad stage, a world without initialGameState, a text/plain body, a valid starter world, no Authorization header, a made-up key, an Origin header and a 65 MiB body"
   - "Bulk image uploads, Nov 2026: 3 parallel workers with back-off worked, 8 hit a 429 'Creator API rate limit exceeded'"
   - "A world PUT answered 412 revision_conflict after a Studio or platform re-save left the content byte-identical, Nov 2026"
   - "Voyage patch notes stored verbatim in this wiki's changelog (linked where used)"
@@ -44,10 +44,13 @@ We sent these on 2026-12-08 to prod, beta and alpha. Nothing was saved. Every br
 | `POST /validate`, `{"stage": "bogus", ...}` | 400 | `invalid_request`: "stage must be draft or publish" |
 | `POST /validate`, body sent as `text/plain` | 415 | `unsupported_media_type`: "Content-Type must be application/json" |
 | `POST /validate`, no `Authorization` header | 401 | `unauthenticated`: "Authorization bearer token is required" |
+| `POST /validate`, a made-up key in the right format | 401 | `unauthenticated`: "Authorization bearer token is invalid" |
+| `POST /validate` with an `Origin` header | 403 | `browser_origin_forbidden`: "Browser-origin requests are not supported" |
+| `POST /validate`, a 65 MiB body | 413 | `request_too_large`: "Request body exceeds 64 MiB" |
 | `POST /validate`, `{}` or `{"world": {}}` | 200 | `valid: false`, 30 errors, all [`game-state.schema.invalid-value`](../messages.html#game-state-schema-invalid-value) |
 | `POST /validate`, the starter world at `draft` | 200 | `valid: true` |
 
-The contract's status lists are not complete. It lists only `200` for [`POST /validate`](../prod/api.html#endpoint-post-validate), and it lists `401` and `415` for no operation at all. It also marks `world` and `world.initialGameState` as required, yet a body without them was validated as an empty world instead of being rejected. Handle any status, not only the ones the contract lists.
+The contract's status lists are not complete. It lists only `200` for [`POST /validate`](../prod/api.html#endpoint-post-validate), and it lists `401`, `413` and `415` for no operation at all. Neither the contract nor the guide names `browser_origin_forbidden` or `request_too_large`. It also marks `world` and `world.initialGameState` as required, yet a body without them was validated as an empty world instead of being rejected. Handle any status, not only the ones the contract lists.
 
 ## Status codes
 
@@ -56,11 +59,12 @@ The middle column summarizes the contract's response descriptions across all 60 
 | Status | What the contract uses it for | Codes named | What to do |
 | --- | --- | --- | --- |
 | 400 | Bad request body, query or header | `invalid_request`, `invalid_game_state` (the message names the failing paths), `invalid_revision` (If-Match is not a quoted revision), `short_id_mismatch`, `invalid_range`, `invalid_analytics_view`, `invalid_query`, `invalid-config` | Fix the request. Don't resend it unchanged. |
-| 401 | Not in the contract. We got it with no `Authorization` header. | `unauthenticated` | Send `Authorization: Bearer <key>`. |
-| 403 | Feature, plan, pilot or account not eligible | `paid_plan_required`, `analytics_not_enabled`, `not-allowed` (playtest pilot); also "Account is less than 48 hours old" (music), "Account is not yet eligible to upload" | Tell the creator. Retrying will not help. |
+| 401 | Not in the contract. We got it with no `Authorization` header and with a made-up key. | `unauthenticated` | Send `Authorization: Bearer <key>` with a key that exists. |
+| 403 | Feature, plan, pilot or account not eligible | `paid_plan_required`, `analytics_not_enabled`, `not-allowed` (playtest pilot); also "Account is less than 48 hours old" (music), "Account is not yet eligible to upload"; we also got `browser_origin_forbidden` for a request with an `Origin` header | Tell the creator. Retrying will not help. For `browser_origin_forbidden`, drop the `Origin` header. |
 | 404 | Not found **or not owned** | `world-not-found`, `run-not-found` | Check the id and the account. Another creator's world answers 404, not 403. |
 | 409 | State conflict | `studio_version_mismatch`, `studio_version_upgrade_required`, `revision_version_mismatch`, `world_changed`, `version_upgrade_mismatch`, `request_in_progress`, `run-already-active`, `limit-reached`, `draft-unavailable` | Depends on the code; see the retry policy below. |
 | 412 | The world changed since your read | `revision_conflict` | Read again, redo the change, then save. |
+| 413 | Not in the contract. We got it for a body over 64 MiB. | `request_too_large` | Send less. Don't resend it unchanged. |
 | 415 | Not in the contract. We got it for a non-JSON body. | `unsupported_media_type` | Send `Content-Type: application/json`. |
 | 422 | Validation, generation or media rejected | `studio_media_failed`, `invalid_image_dimensions` | Fix the input. For a rejected image, use a new upload and a new key. |
 | 428 | `If-Match` missing | `revision_required` | Read the world and send its `ETag`. |
@@ -144,8 +148,8 @@ A `412` doesn't always mean someone edited the world. In one of our saves it cam
 
 - **Header.** Send `Authorization: Bearer <key>` on every call except `GET /openapi.json` and `GET /agent-guide.md`. The contract's one security scheme is `creatorApiKey`, HTTP bearer, format `sk-voyage-v1-<token>`.
 - **Keys.** Creators make keys in Studio under Settings > API keys ([Prod, September 14](../prod/changelog.html#r-1549167909933293568); [Alpha, September 3](../alpha/changelog.html#r-1545220185500418202)), and a key needs a name ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)).
-- **When a key works.** The guide says only while it exists in that environment's key store, "has the required scope", belongs to an active account, and the account is a developer or has both Creator Studio and Creator API rollout access. The contract names no scopes: every operation lists `creatorApiKey` with an empty scope list. Which status a missing scope, a deleted key or a lost rollout returns is not documented, and we did not test it. We only saw `401 unauthenticated` for a missing header.
-- **No `Origin` header.** "Browser-origin requests are rejected." The status is not documented.
+- **When a key works.** The guide says only while it exists in that environment's key store, "has the required scope", belongs to an active account, and the account is a developer or has both Creator Studio and Creator API rollout access. The contract names no scopes: every operation lists `creatorApiKey` with an empty scope list. A missing header and a made-up key both answered `401 unauthenticated` ("is required" and "is invalid"). Which status a missing scope, a deleted key or a lost rollout returns is not documented, and we did not test it.
+- **No `Origin` header.** "Browser-origin requests are rejected." The status is not documented. In our test, a `POST /validate` with an `Origin` header answered `403 browser_origin_forbidden` on all three branches.
 - **Owner only.** World operations are owner-only, even for developers, and foreign worlds answer `404`. Keys "never inherit staff access to foreign drafts".
 - **Past fix.** The alpha notes fixed wrong access-denied errors for eligible open-beta creators using keys ([Alpha, October 31](../alpha/changelog.html#r-1566135086330675313)).
 
@@ -153,7 +157,7 @@ Keys are secrets. Keep them out of files you share or commit.
 
 ## Request size and format
 
-- The JSON request limit is 64 MiB (guide, "Mutation and failure rules"). Which status a larger body gets is not documented, and we did not test it.
+- The JSON request limit is 64 MiB (guide, "Mutation and failure rules"). The guide does not say which status a larger body gets. Our 65 MiB `POST /validate` answered `413 request_too_large` ("Request body exceeds 64 MiB") on all three branches.
 - Send `Content-Type: application/json`; a `text/plain` body got `415` (see above).
 - Uploaded files have their own limits (images 5 MiB, music 25 MiB, trailers 250 MB); see [Limits](../reference/limits.md#images-music-and-trailers).
 - The alpha notes say world create and replace requests reject duplicate mod references and lists of more than 100 mods ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). We found no matching beta or prod note.
@@ -169,7 +173,7 @@ This follows the guide's failure rules. It is not something Voyage publishes as 
 5. **Wait on the same key:** `409 request_in_progress`. Recheck after `Retry-After`. Don't swap in a new key.
 6. **Re-read and redo:** `412 revision_conflict` (new `ETag`, redo the change on the fresh copy); `409 world_changed` (read again and confirm the version pair with the creator).
 7. **Stop and ask the creator:** `409 studio_version_mismatch`, `409 revision_version_mismatch` and `409 studio_version_upgrade_required` need the creator's choice of environment or their approval to upgrade. Also stop on `403` plan, pilot, analytics or eligibility errors.
-8. **Fix the request, then send it with a new key:** `400`, `415`, `422` and `428`. For `422 studio_media_failed`, make a new upload as well.
+8. **Fix the request, then send it with a new key:** `400`, `413`, `415`, `422` and `428`. For `422 studio_media_failed`, make a new upload as well.
 9. **Check access:** `401` (key header) and `404` (wrong id or not your world).
 
 ## Branch differences
@@ -179,7 +183,7 @@ None for errors. The contract's error schema, shared responses, per-operation er
 ## Summary
 
 - Errors are `{"error": {"code", "message", "details?"}, "requestId"}`. Act on `code`, and keep the `requestId` (also in `x-request-id`).
-- A failed validation is a `200` with `valid: false`, not an HTTP error. Missing or bad JSON gets `400`, a non-JSON content type `415`, and no key `401 unauthenticated`; the contract lists none of these for `/validate`.
+- A failed validation is a `200` with `valid: false`, not an HTTP error. Missing or bad JSON gets `400`, a non-JSON content type `415`, a body over 64 MiB `413`, an `Origin` header `403 browser_origin_forbidden`, and no key or a made-up key `401 unauthenticated`; the contract lists none of these for `/validate`.
 - Responses carried `RateLimit-Limit: 480`, `RateLimit-Remaining` and `RateLimit-Reset` (seconds, about a one-minute window). Publishing, analytics, playtest starts, Video Creator reads and feedback reads share a separate costly-request limit of unpublished size.
 - Use a unique `Idempotency-Key` for every side-effecting `POST` and world or trailer `DELETE`, at most 128 characters, and reuse it only for an exact retry. Clean failures release it; `request_in_progress` and `request_status_unknown` keep it for 24 hours.
 - Writes need the latest `ETag` as `If-Match`: `428` if missing, `400` if unquoted, `412` if stale. A `412` can follow a Studio or platform re-save with no content change.

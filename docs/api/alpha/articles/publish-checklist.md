@@ -92,7 +92,7 @@ Work through this list before every publish. Each item is one check, with a link
 ## Summary
 
 - Validate at both stages, read the warnings, and run the [World checker](../checker.html).
-- Respect the limits: 1,000 characters of trait rules read, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, and 10 effects per trigger. All of them are on [Limits](../reference/limits.md).
+- Respect the limits: 1,000 characters of trait rules read, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on [Limits](../reference/limits.md).
 - Check `Quest.arcId` and the other unchecked links by hand, and decide on the nine starter social triggers.
 - Test with Save & Play when you need a fresh opening; Save & Quick Play can reuse the last one.
 - Upload every image under this world, and run Check Rating before you publish.

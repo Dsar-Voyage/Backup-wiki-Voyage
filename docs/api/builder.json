@@ -18,6 +18,36 @@
             }
           }
         ],
+        "action-success-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "action-success-level",
+              "operator": "equals",
+              "value": "great success"
+            }
+          }
+        ],
         "action-text": [
           {
             "fields": [
@@ -1410,6 +1440,51 @@
               "location": "loc00001",
               "operator": "set",
               "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "location-move": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add"
+                ],
+                "optional": false
+              },
+              {
+                "name": "x",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              },
+              {
+                "name": "y",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              },
+              {
+                "name": "region",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-move",
+              "location": "loc00001",
+              "operator": "add",
+              "x": 1
             }
           }
         ],
@@ -2523,6 +2598,36 @@
             }
           }
         ],
+        "action-success-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "action-success-level",
+              "operator": "equals",
+              "value": "great success"
+            }
+          }
+        ],
         "action-text": [
           {
             "fields": [
@@ -3915,6 +4020,51 @@
               "location": "loc00001",
               "operator": "set",
               "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "location-move": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add"
+                ],
+                "optional": false
+              },
+              {
+                "name": "x",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              },
+              {
+                "name": "y",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              },
+              {
+                "name": "region",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-move",
+              "location": "loc00001",
+              "operator": "add",
+              "x": 1
             }
           }
         ],
@@ -5028,6 +5178,36 @@
             }
           }
         ],
+        "action-success-level": [
+          {
+            "fields": [
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "equals",
+                  "notEquals",
+                  "greaterThan",
+                  "lessThan",
+                  "greaterThanOrEqual",
+                  "lessThanOrEqual"
+                ],
+                "optional": false
+              },
+              {
+                "name": "value",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "action-success-level",
+              "operator": "equals",
+              "value": "great success"
+            }
+          }
+        ],
         "action-text": [
           {
             "fields": [
@@ -6420,6 +6600,51 @@
               "location": "loc00001",
               "operator": "set",
               "value": "https://images.aidungeon.com/user_content/your-upload.png"
+            }
+          }
+        ],
+        "location-move": [
+          {
+            "fields": [
+              {
+                "name": "location",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              },
+              {
+                "name": "operator",
+                "kind": "enum",
+                "options": [
+                  "set",
+                  "add"
+                ],
+                "optional": false
+              },
+              {
+                "name": "x",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              },
+              {
+                "name": "y",
+                "kind": "number",
+                "options": [],
+                "optional": true
+              },
+              {
+                "name": "region",
+                "kind": "string",
+                "options": [],
+                "optional": true
+              }
+            ],
+            "example": {
+              "type": "location-move",
+              "location": "loc00001",
+              "operator": "add",
+              "x": 1
             }
           }
         ],

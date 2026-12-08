@@ -214,6 +214,13 @@
     "count": 16,
     "types": {
      "string": 16
+    },
+    "values": {
+     "medium": 8,
+     "hard": 3,
+     "very easy": 2,
+     "very hard": 2,
+     "easy": 1
     }
    },
    "instructions": {

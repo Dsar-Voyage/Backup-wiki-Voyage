@@ -13,7 +13,7 @@ from wiki_common import (ROOT, BRANCHES, SITE_NAME, REPO_URL, load_branch, read_
                          json_text, public_data, public_text, slug, version_summary,
                          input_manifest, issue_list, required_issues, schema_refs)
 from wiki_markdown import Markdown, front_matter, code_block, esc
-from shapes import parse_shape
+from shapes import COMPLETIONS, parse_shape
 
 DOCS = ROOT / 'docs'
 BUILT = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -290,6 +290,54 @@ MESSAGE_NOTES = {
     'game-state.invariant.invalid-choice': ('A value is not one of the ids this world allows, such as an item category or slot, a bonus variable or a skill’s attribute. '
                                             'The message lists the allowed ids. Matching is exact, so <code>weapon</code> is not <code>Weapon</code>.',
                                             'Use one of the allowed ids from the message, written exactly as listed.', 'items'),
+    'game-state.entity.schema': ('A record uses a component name the validator does not know (for example <code>Hidden</code>).',
+        'Use the component names on the record pages; on alpha, hidden and known flags live in <code>Discovery</code>.', 'places'),
+    'game-state.invariant.scene-image-transform-missing': ('An <code>Image</code> in an alpha scene has no <code>Transform</code>.',
+        'Give the image entity a <code>Transform</code>.', 'scene-objects'),
+    'game-state.invariant.scene-member-missing': ('An alpha <code>Scene</code> lists an entity id that does not exist.',
+        'Remove the id from <code>entityIds</code> or create the entity.', 'scene-objects'),
+    'game-state.invariant.scene-mesh-url': ('A <code>MeshFilter</code> points at a file that is not an official Latitude asset.',
+        'Use an official Latitude asset URL.', 'scene-objects'),
+    'game-state.invariant.trigger-npc-placement': ('An <code>npc-placement</code> <code>moveTo</code> names no area, or an area that is not in the named location.',
+        'Give both <code>location</code> and an <code>area</code> of that location.', 'scene-strip'),
+    'game-state.limit.ability-count': ('The world has more than 1,500 abilities.',
+        'Remove or merge abilities.', 'limits'),
+    'game-state.limit.ability-description': ('An ability description is over the limit (2,000 at publish, 3,000 in a draft).',
+        'Shorten the description.', 'limits'),
+    'game-state.limit.items': ('All item records together are over 350,000 characters as JSON (525,000 in a draft).',
+        'Shorten item texts or remove items.', 'limits'),
+    'game-state.limit.locations': ('All location records together are over 2,000,000 characters as JSON (3,000,000 in a draft).',
+        'Shorten location texts or remove locations.', 'limits'),
+    'game-state.limit.mechanical-trigger-count': ('The world has more than 4,000 mechanical triggers (no <code>story</code> condition). Checked at publish only.',
+        'Merge triggers, or move logic into fewer scripted triggers.', 'limits'),
+    'game-state.limit.npc': ('One NPC record is over 8,000 characters as JSON (12,000 in a draft).',
+        'Shorten the NPC’s texts.', 'limits'),
+    'game-state.limit.npc-type-description': ('An NPC type description is over 8,000 characters.',
+        'Shorten the description.', 'limits'),
+    'game-state.limit.npcs': ('All NPC records together are over 2,000,000 characters as JSON (3,000,000 in a draft).',
+        'Shorten NPC texts or remove NPCs.', 'limits'),
+    'game-state.limit.semantic-trigger-count': ('The world has more than 500 semantic triggers (with a <code>story</code> condition). Checked at publish only.',
+        'Merge story-checking triggers, or check text in scripts.', 'limits'),
+    'game-state.limit.skill-count': ('The world has more than 250 skills.',
+        'Remove or merge skills.', 'limits'),
+    'game-state.limit.story-start': ('One story start record is over 8,000 characters as JSON (12,000 in a draft).',
+        'Shorten the start’s texts; the whole record counts.', 'limits'),
+    'game-state.limit.story-start-count': ('The world has more than 101 story starts.',
+        'Remove story starts.', 'limits'),
+    'game-state.limit.total-size': ('The whole authored world is over 12,500,000 characters as JSON (18,750,000 in a draft).',
+        'Shorten texts across the world; see the per-kind totals.', 'limits'),
+    'game-state.limit.trait-text-total': ('A trait’s description plus <code>traitNarrativeEffects</code> is over 6,000 characters (9,000 in a draft).',
+        'Shorten them; the narrator reportedly reads only the first 1,000 characters of narrative effects.', 'limits'),
+    'game-state.limit.traits': ('All trait records together are over 1,750,000 characters as JSON (2,625,000 in a draft).',
+        'Shorten trait texts or remove traits.', 'limits'),
+    'game-state.limit.trigger-item-text': ('A trigger’s <code>story</code> instruction or query is over 1,000 characters. Checked at publish only.',
+        'Shorten the text or split it over triggers.', 'limits'),
+    'game-state.limit.trigger-item-value': ('A trigger value is over its limit, counted with quotes: <code>write-string</code> 100, an <code>npc-portrait</code> link 512. Checked at publish only.',
+        'Shorten the value.', 'limits'),
+    'game-state.limit.world-lore': ('All world lore together is over 1,000,000 characters as JSON (1,500,000 in a draft).',
+        'Shorten or remove lore entries.', 'limits'),
+    'game-state.limit.world-lore-text': ('One lore entry’s text is over 4,000 characters (6,000 in a draft).',
+        'Shorten the entry or split it.', 'limits'),
     'game-state.invariant.trigger-npc-selector': ('An effect targets <code>satisfyingNPCs</code>, but no condition on the trigger selects NPCs.',
                                                   'Add an <code>anySceneNPC</code> or <code>anyPartyNPC</code> condition, or name one NPC instead.', 'trigger-recipes'),
     'game-state.invariant.trigger-action-success-level-story': ('A trigger combines an <code>action-success-level</code> condition with a <code>story</code> '
@@ -406,6 +454,30 @@ MESSAGE_EXTRA = [
     {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid variable "zzbogus" at entities > item0001 > bonuses > 0 > variable. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
     {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid attribute "luck" at entities > skil0001 > attribute. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
     {'code': 'game-state.invariant.invalid-choice', 'severity': 'warning', 'message': 'Invalid attribute "Dexterity" at entities > skil0001 > attribute. Allowed IDs: charisma, constitution, dexterity, intelligence, strength, wisdom.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
+    {'code': 'game-state.entity.schema', 'severity': 'error', 'message': 'Unknown component: Hidden', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.invariant.scene-image-transform-missing', 'severity': 'error', 'message': 'Scene image "img00001" needs a Transform to be drawn.', 'branches': ['alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (alpha only)'},
+    {'code': 'game-state.invariant.scene-member-missing', 'severity': 'error', 'message': 'Scene "loc00001" refers to missing entity "zzzz0001".', 'branches': ['alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (alpha only)'},
+    {'code': 'game-state.invariant.scene-mesh-url', 'severity': 'error', 'message': 'MeshFilter on "msh00001" must use an official Latitude asset URL.', 'branches': ['alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (alpha only)'},
+    {'code': 'game-state.invariant.trigger-npc-placement', 'severity': 'error', 'message': 'triggerDefinitions.trig0203 npc-placement destination is unusable: Area "" not found in location "loc00001".', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.ability-count', 'severity': 'error', 'message': 'Abilities exceeds the limit of 1,500 by 1', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.ability-description', 'severity': 'error', 'message': 'Ability "Steady Hands" description exceeds the 3,000 character limit by 7,000 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.items', 'severity': 'error', 'message': 'Items exceeds the 350,000 character limit by 15,591 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.locations', 'severity': 'error', 'message': 'Locations exceeds the 2,000,000 character limit by 73,731 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.mechanical-trigger-count', 'severity': 'error', 'message': 'Mechanical trigger count exceeds the limit of 4,000 by 1', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.npc', 'severity': 'error', 'message': 'NPC "N0" exceeds the 8,000 character limit by 2,099 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.npc-type-description', 'severity': 'error', 'message': 'NPC type "Townsfolk" description exceeds the 8,000 character limit by 2,000 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.npcs', 'severity': 'error', 'message': 'NPCs exceeds the 2,000,000 character limit by 72,343 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.semantic-trigger-count', 'severity': 'error', 'message': 'Semantic trigger count exceeds the limit of 500 by 10', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.skill-count', 'severity': 'error', 'message': 'Skills exceeds the limit of 250 by 1', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.story-start', 'severity': 'error', 'message': 'Story start "Long" exceeds the 8,000 character limit by 166 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.story-start-count', 'severity': 'error', 'message': 'Story starts exceeds the limit of 101 by 2', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.total-size', 'severity': 'error', 'message': 'Total authored GameState size exceeds the 12,500,000 character limit by 469,628 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.trait-text-total', 'severity': 'error', 'message': 'Trait "Long" combined description and traitNarrativeEffects exceeds the 6,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.traits', 'severity': 'error', 'message': 'Traits exceeds the 1,750,000 character limit by 79,593 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.trigger-item-text', 'severity': 'error', 'message': 'Trigger "trig0101" effect 1 text exceeds the 1,000 character limit by 2,000 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.trigger-item-value', 'severity': 'error', 'message': 'Trigger "trig0101" effect 0 value exceeds the 512 character limit by 2 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.world-lore', 'severity': 'error', 'message': 'World lore exceeds the 1,000,000 character limit by 11,900 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
+    {'code': 'game-state.limit.world-lore-text', 'severity': 'error', 'message': 'World lore "L0" text exceeds the 6,000 character limit by 4,000 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the gap pass, 2026-12-08 (same on all branches)'},
     {'code': 'game-state.invariant.trigger-npc-selector', 'severity': 'error', 'message': 'triggerDefinitions.trigx013 effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the trigger recipes article, 2026-12-08'},
     {'code': 'game-state.invariant.trigger-action-success-level-story', 'severity': 'error', 'message': 'Trigger "trigx001" cannot combine action-success-level with story or story-text. Put the story check on a separate trigger.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
     {'code': 'game-state.invariant.progression-level-up-trait-missing', 'severity': 'error', 'message': 'Level-up trait pool references missing trait "nope0001".', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for progression records, 2026-12-08'},
@@ -2121,7 +2193,7 @@ class Site:
                         if shape and shape['fields'] not in [v['fields'] for v in variants]:
                             variants.append({'fields': shape['fields'], 'example': ex.get('entry'), 'valid': ex.get('valid'),
                                              'notes': ex.get('notes') or []})
-                    types[row['type']] = {'variants': variants, 'raw': row['shapes']}
+                    types[row['type']] = {'variants': variants, 'raw': row['shapes'], 'completed': bool(row.get('completed'))}
                 spec[kind] = types
                 spec[kind + '_rejected'] = sorted(r['type'] for r in rows if not r['accepted'])
             else:
@@ -2182,7 +2254,10 @@ class Site:
                 for vi, variant in enumerate(prod[t]['variants']):
                     diff = [b for b in BRANCHES if b != 'prod' and
                             [v['fields'] for v in specs.get(b, {}).get(kind, {}).get(t, {}).get('variants', [])] != [v['fields'] for v in prod[t]['variants']]]
-                    rows.append([('<code id="' + kind[0] + '-' + esc(t) + '">' if vi == 0 else '<code>') + esc(t) + '</code>' + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else ''),
+                    done = COMPLETIONS.get((kind, t)) if prod[t].get('completed') else None
+                    done_note = ('<br><span class="small muted">The validator cuts its own answer short; this shape was rebuilt from field-by-field probes, '
+                                 'rechecked on every refresh. ' + done[2] + '</span>') if done and vi == 0 else ''
+                    rows.append([('<code id="' + kind[0] + '-' + esc(t) + '">' if vi == 0 else '<code>') + esc(t) + '</code>' + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else '') + done_note,
                                  field_cell(variant['fields']), ops_cell(variant['fields']), value_cell_(variant['fields']), example_cell(variant)])
                     api.append({'type': t, 'group': title, 'fields': variant['fields'], 'example': variant.get('example'),
                                 'example_valid': variant.get('valid'), 'example_notes': variant['notes'],
@@ -2448,7 +2523,8 @@ class Site:
                  page.a('conditions.html', 'Trigger conditions') + ' and ' + page.a('effects.html', 'Trigger effects') + '.</p>'
                  '<p>To change a trigger you already have, open “Paste a trigger to edit it” and paste the record. To start from one of the ' +
                  page.a('examples.html', 'example worlds') + ', pick it under “Start from”; each example also links here.</p>')
-        page.add('<p class="small muted">Not included: <code>location-move</code>, whose shape the validator cuts short. A <code>music-track-set</code> effect needs '
+        page.add('<p class="small muted"><code>location-move</code> needs at least one of <code>x</code>, <code>y</code> or <code>region</code> (see ' +
+                 page.a('articles/places.html', 'Places') + '). A <code>music-track-set</code> effect needs '
                  'a music family that exists in your world’s audio settings (see ' + page.a('articles/music-and-audio.html', 'Music and audio') + '). The script box is checked with the same rules as the ' +
                  page.a('script-check.html', 'Script checker') + '.</p>')
         payload = {'branches': data, 'presets': presets, 'recipes': {

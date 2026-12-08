@@ -1,11 +1,12 @@
 {
   "branch": "beta",
-  "method": "Each candidate effect type was sent alone as {\"type\": T} (and, when that named no shape, with a bogus operator) on the starter world's trigger, to POST /validate at the draft stage. shapes = the lines of the validator's answer that name the type. accepted=false means the answer did not name the type, so the validator does not know it. bare_valid=true means a bare {\"type\": T} was accepted as it is. Nothing was saved.",
+  "method": "Each candidate effect type was sent alone as {\"type\": T} (and, when that named no shape, with a bogus operator) on the starter world's trigger, to POST /validate at the draft stage. shapes = the lines of the validator's answer that name the type. accepted=false means the answer did not name the type, so the validator does not know it. bare_valid=true means a bare {\"type\": T} was accepted as it is. examples = each shape filled in with the starter world's ids (and placeholder names), validated on its own; notes = the validator's messages about it. Nothing was saved.",
   "effects": [
     {
       "type": "area-hidden",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -13,6 +14,7 @@
       "type": "combat-start",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -22,6 +24,7 @@
       "shapes": [
         "{ type: \"day\", operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -42,6 +45,7 @@
       "shapes": [
         "({ type: \"end-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": true,
       "examples": [
@@ -58,6 +62,7 @@
       "type": "game-over",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -67,6 +72,7 @@
       "shapes": [
         "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -87,6 +93,7 @@
       "shapes": [
         "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -104,6 +111,7 @@
       "type": "item-tier",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -113,6 +121,7 @@
       "shapes": [
         "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -134,6 +143,7 @@
       "shapes": [
         "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"location-hidden\", location: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -155,6 +165,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -174,11 +185,23 @@
       "type": "location-move",
       "accepted": true,
       "shapes": [
-        "({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } ..."
+        "({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } | { region: string }))"
       ],
+      "completed": true,
       "message": null,
       "bare_valid": false,
-      "examples": []
+      "examples": [
+        {
+          "entry": {
+            "type": "location-move",
+            "location": "loc00001",
+            "operator": "add",
+            "x": 1
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
     },
     {
       "type": "lose-game",
@@ -186,6 +209,7 @@
       "shapes": [
         "({ type: \"lose-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": true,
       "examples": [
@@ -204,6 +228,7 @@
       "shapes": [
         "{ type: \"music-track-clear\" }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": true,
       "examples": [
@@ -222,6 +247,7 @@
       "shapes": [
         "{ type: \"music-track-set\", trackId: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -239,6 +265,7 @@
       "type": "narrative-event-complete",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -248,6 +275,7 @@
       "shapes": [
         "{ type: \"narrative-event-start\", eventId: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -271,6 +299,7 @@
       "type": "narrative-event-stop",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -278,6 +307,7 @@
       "type": "npc-area",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -287,6 +317,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -306,6 +337,7 @@
       "type": "npc-health-percent",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -313,6 +345,7 @@
       "type": "npc-in-combat",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -322,6 +355,7 @@
       "shapes": [
         "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -341,6 +375,7 @@
       "type": "npc-level",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -348,6 +383,7 @@
       "type": "npc-location",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -358,6 +394,7 @@
         "{ type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }",
         "{ type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -389,6 +426,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -410,6 +448,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -429,6 +468,7 @@
       "type": "npc-relationship-stage",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -436,6 +476,7 @@
       "type": "npc-tier",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -445,6 +486,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"party-area\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -465,6 +507,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"party-location\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -485,6 +528,7 @@
       "shapes": [
         "{ type: \"party-next-step-clear\" }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": true,
       "examples": [
@@ -503,6 +547,7 @@
       "shapes": [
         "{ type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -523,6 +568,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"party-realm\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -543,6 +589,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"party-region\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -563,6 +610,7 @@
       "shapes": [
         "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -581,6 +629,7 @@
       "type": "player-ability",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -590,6 +639,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attribute\", attribute: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -611,6 +661,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-experience\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -629,6 +680,7 @@
       "type": "player-item",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -638,6 +690,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-level\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -658,6 +711,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-resource\", resource: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -685,6 +739,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skill\", skill: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -706,6 +761,7 @@
       "shapes": [
         "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-traits\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -724,6 +780,7 @@
       "type": "player-xp",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -731,6 +788,7 @@
       "type": "quest-abandon",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -740,6 +798,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"quest-accept\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -760,6 +819,7 @@
       "shapes": [
         "{ type: \"quest-complete\", questId: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -777,6 +837,7 @@
       "type": "quest-expire",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -784,6 +845,7 @@
       "type": "quest-fail",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -793,6 +855,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"quest-init\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -813,6 +876,7 @@
       "shapes": [
         "{ type: \"quest-next-step-clear\", questId: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -832,6 +896,7 @@
       "shapes": [
         "{ type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -853,6 +918,7 @@
       "shapes": [
         "{ type: \"quest-objective-complete\", questId: string, objectiveId: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -879,6 +945,7 @@
       "shapes": [
         "{ type: \"quest-objective-reveal\", questId: string, objectiveId: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -905,6 +972,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"quest-plan\" })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -925,6 +993,7 @@
       "shapes": [
         "{ type: \"quest-progress\", questId: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -942,6 +1011,7 @@
       "type": "quest-reject",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -949,6 +1019,7 @@
       "type": "realm-hidden",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -956,6 +1027,7 @@
       "type": "region-hidden",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -965,6 +1037,7 @@
       "shapes": [
         "{ type: \"story\", instruction: string }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -982,6 +1055,7 @@
       "type": "story-text",
       "accepted": false,
       "shapes": [],
+      "completed": false,
       "message": null,
       "bare_valid": false
     },
@@ -991,6 +1065,7 @@
       "shapes": [
         "{ type: \"time-of-day\", operator: \"set\", value: \"dawn\" | \"morning\" | \"noon\" | \"afternoon\" | \"evening\" | \"night\" | \"midnight\" }"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -1011,6 +1086,7 @@
       "shapes": [
         "({ type: \"win-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": true,
       "examples": [
@@ -1029,6 +1105,7 @@
       "shapes": [
         "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -1050,6 +1127,7 @@
       "shapes": [
         "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -1071,6 +1149,7 @@
       "shapes": [
         "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [
@@ -1092,6 +1171,7 @@
       "shapes": [
         "({ operator: \"set\", value: string } & { type: \"write-string\", key: string })"
       ],
+      "completed": false,
       "message": null,
       "bare_valid": false,
       "examples": [

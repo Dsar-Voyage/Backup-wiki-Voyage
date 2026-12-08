@@ -151,8 +151,32 @@ EXAMPLES = {
         'quest-init': ('set', 'ques0001'), 'quest-accept': ('set', 'ques0001'), 'quest-plan': ('set', 'ques0001'),
         'player-level': ('add', 1), 'player-experience': ('add', 100), 'player-skill': ('add', 1), 'player-attribute': ('add', 1),
         'player-resource': ('add', 5), 'player-traits': ('add', 'trat0001'), 'player-abilities': ('add', 'abil0001'),
-        'item-add': {'quantity': 1},
+        'item-add': {'quantity': 1}, 'location-move': {'location': 'loc00001', 'operator': 'add', 'x': 1},
     },
+}
+
+
+# Shapes the validator cuts short even in its full answer. Each completion is used only when it starts with the
+# cut line and every proof entry validates (or fails) as listed, checked live on each run of probe_triggers.py.
+OPS6 = '("equals" | "notEquals" | "greaterThan" | "lessThan" | "greaterThanOrEqual" | "lessThanOrEqual")'
+COMPLETIONS = {
+    ('effects', 'location-move'): (
+        '({ type: "location-move", location: string, operator: ("set" | "add") } & Partial<{ x: number, y: number, '
+        'region: string }> & ({ x: number } | { y: number } | { region: string }))',
+        [({'type': 'location-move', 'location': 'loc00001', 'operator': 'add', 'x': 1}, True),
+         ({'type': 'location-move', 'location': 'loc00001', 'operator': 'set', 'y': 2}, True),
+         ({'type': 'location-move', 'location': 'loc00001', 'operator': 'set', 'region': 'regn0001'}, True),
+         ({'type': 'location-move', 'location': 'loc00001', 'operator': 'set'}, False),
+         ({'type': 'location-move', 'location': 'loc00001', 'operator': 'subtract', 'x': 1}, False),
+         ({'type': 'location-move', 'location': 'loc00001', 'operator': 'add', 'x': 'one'}, False)],
+        'Needs at least one of <code>x</code>, <code>y</code> or <code>region</code>; <code>subtract</code> is not accepted.'),
+    ('conditions', 'action-success-level'): (
+        '({ type: "action-success-level", operator: %s } & Partial<{ value: string }>)' % OPS6,
+        [({'type': 'action-success-level', 'operator': 'equals', 'value': 'great success'}, True),
+         ({'type': 'action-success-level', 'operator': 'equals'}, True),
+         ({'type': 'action-success-level', 'operator': 'equals', 'value': 3}, False),
+         ({'type': 'action-success-level', 'value': 'great success'}, False)],
+        'The value is a success tier <em>name</em>, matched without regard to case; a missing or unknown name only warns.'),
 }
 
 

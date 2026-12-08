@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_sources import BRANCHES, ROOT, call, write  # noqa: E402
-from shapes import example_entry, parse_shape  # noqa: E402
+from shapes import COMPLETIONS, example_entry, parse_shape  # noqa: E402
 
 CANDIDATES = {
     "conditions": sorted({
@@ -172,8 +172,15 @@ def probe_type(base, key, igs, kind, t, general=None):
                     line = line[:cut.start()] + 'type: "%s", %s: string })' % (t, name)
                     break
         fixed.append(line)
+    completed = False
+    done = COMPLETIONS.get((kind, t))
+    if done:
+        for i, line in enumerate(fixed):
+            if line.endswith("...") and done[0].startswith(line[:-3]) and all(
+                    ask(base, key, igs, kind, entry)[0] == expect for entry, expect in done[1]):
+                fixed[i], completed = done[0], True
     accepted = bool(fixed) or bool(valid)
-    return {"type": t, "accepted": accepted, "shapes": fixed,
+    return {"type": t, "accepted": accepted, "shapes": fixed, "completed": completed,
             "message": None if fixed or not accepted else message, "bare_valid": bool(valid)}
 
 

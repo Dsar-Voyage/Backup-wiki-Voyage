@@ -164,7 +164,7 @@ We never test multiplayer, so this section comes only from the validator and the
 - `endScope` takes `game` or `players`. The notes say `endScope: game` ends the whole game.
 - `othersOutcome` takes `won`, `lost` or `ended`. The notes say `othersOutcome: ended` gives everyone else in multiplayer a neutral ending instead of winning ([Beta, July 20](../beta/changelog.html#r-1528853176541774045)).
 
-Our sources don't say which players `players` covers, or what the defaults are when a field is left out. Each value of both fields validated on all three branches: `endScope: game` alone, and the combinations `players` + `won`, `players` + `lost`, `players` + `ended` and `game` + `ended`.
+Our sources don't say which players `players` covers, or what `endScope` defaults to when it is left out. For `othersOutcome`, the note's wording ("instead of winning") implies that without it, the other players of a `win-game` share the win; we have not checked this. Each value of both fields validated on all three branches: `endScope: game` alone, and the combinations `players` + `won`, `players` + `lost`, `players` + `ended` and `game` + `ended`.
 
 ## Death, defeat and NPCs
 

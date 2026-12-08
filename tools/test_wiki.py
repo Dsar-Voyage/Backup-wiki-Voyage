@@ -254,7 +254,7 @@ class OutputTests(unittest.TestCase):
         blob = json.loads(re.search(r'id="builder-data">(.*?)</script>', builder_html, flags=re.S).group(1))
         effects = blob['branches']['prod']['effects']
         self.assertIn('npc-portrait', effects)
-        self.assertNotIn('location-move', effects)  # its shape is cut short, so it is left out
+        self.assertIn('location-move', effects)  # cut short by the validator, completed from proved field probes
         self.assertTrue(all(v['fields'] is not None for vs in effects.values() for v in vs))
         presets = blob['presets']
         self.assertGreaterEqual(len(presets), 5)
@@ -521,6 +521,23 @@ class SiteQualityTests(unittest.TestCase):
         self.assertIn('c-skill-value', player[:player.index('<h2', 10)])
         html_out = Markdown().render('```json\n{"a": 1}\n```')
         self.assertIn('<pre tabindex="0" role="group" aria-label="json code">', html_out)
+
+    def test_completed_shapes_are_proved_and_shown(self):
+        import json as _json
+        from shapes import COMPLETIONS, parse_shape
+        for (kind, t), (line, proofs, note) in COMPLETIONS.items():
+            self.assertTrue(parse_shape(line), t)
+            self.assertTrue(any(ok for _, ok in proofs) and any(not ok for _, ok in proofs), t)
+            rows = _json.loads((ROOT / 'sources' / 'prod' / 'examples' / (kind + '.json')).read_text(encoding='utf-8'))[kind]
+            row = next(r for r in rows if r['type'] == t)
+            if row.get('completed'):
+                self.assertEqual(row['shapes'][0], line)
+                self.assertTrue(all(e['valid'] for e in row['examples']))
+        self.site.effects_page()
+        self.site.conditions_page()
+        for page, anchor in ((self.outputs['effects.html'], 'e-location-move'), (self.outputs['conditions.html'], 'c-action-success-level')):
+            self.assertIn('id="' + anchor + '"', page)
+            self.assertIn('rebuilt from field-by-field probes', page)
 
     def test_every_code_quoted_in_articles_is_on_the_messages_page(self):
         self.site.messages_page()
