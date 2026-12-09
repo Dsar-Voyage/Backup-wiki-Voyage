@@ -2,7 +2,7 @@
 title: "Trigger recipes"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Live play logs: scripts with a bare top-level return never ran (431 of 436 scripts in one large world), Oct 2026"
   - "Live play logs: a trigger that pushed 11 effects applied 10; the 11th was lost (same turn) or applied a tick later, Sep and Dec 2026"
@@ -18,6 +18,8 @@ evidence:
   - "POST /validate of the starter world trigger with 5 and 6 read-boolean conditions, draft and publish, prod, beta and alpha, 2026-12-08: 6 fails at publish only, game-state.limit.trigger-condition-count"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 16), Production (Oct 23, 2026)"
   - "Live play evidence comes from prod and beta worlds; alpha is covered by validation only"
+  - "Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a never-written flag passed equals false and notEquals true but not equals true"
+  - "Live play on a private production test world (engine v38), round 4, Dec 9, 2026: the revive-companion recipe fired in the same turn a trigger set the companion's health to 0 and set it to 10"
 summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
 ---
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
@@ -195,7 +197,7 @@ The day's note is picked before a sleep turn moves the clock, so give the note o
 }
 ```
 
-This is the same trigger as the Trigger builder example below, which validated at the draft and publish stages on prod, beta and alpha. A gate of `"operator": "notEquals", "value": true` also validated on all three. We have not tested whether a flag that was never written counts as `false` in play.
+This is the same trigger as the Trigger builder example below, which validated at the draft and publish stages on prod, beta and alpha. A gate of `"operator": "notEquals", "value": true` also validated on all three. A flag that was never written counts as `false` in play. In a December 2026 prod test, three triggers read a key nothing had written: `equals false` fired, `notEquals true` fired, and `equals true` did not. The key did not appear in storage until something wrote it.
 
 **Why it works:** a skipped script pushes nothing, so neither the work nor the flag lands, and the recurring trigger tries again next turn until both land together. A script killed mid-run also kept none of its storage writes, so a trigger like this retries while the kills last.
 
@@ -309,7 +311,7 @@ This trigger validated at the draft and publish stages on prod, beta and alpha. 
 game-state.invariant.trigger-npc-selector: triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.
 ```
 
-**Not tested:** we have not run this recipe in play, and we have not checked what health a downed companion reports. Test it on your world before relying on it.
+**Tested once (December 2026, prod):** a trigger set a party companion's health to 0. In the same turn the recipe fired and set it to 10, and the player saw one card: "loses 90 health" then "recovers 10 health". The companion never showed a downed label, because the revive came first. It did not fire again on later turns, since her health stayed above 0. The `story` line was not played out that turn; she got up in the next reply. This shows the recipe catches a 0 set by a trigger. We have not checked a companion knocked out in a real fight.
 
 **Read more:** [When a party member or companion is missing](../guides/party-member-missing.md), [Trigger conditions](../conditions.html#c-npc-health), [Trigger effects](../effects.html#e-npc-health).
 
