@@ -64,6 +64,9 @@ def main():
             rb['baseline'][stage] = {'valid': d.get('valid'), 'errors': len(d.get('errors') or []), 'warnings': len(d.get('warnings') or []),
                                      'codes': sorted({e.get('code') for e in (d.get('errors') or []) + (d.get('warnings') or []) if isinstance(e, dict)})}
             print(b, 'baseline', stage, rb['baseline'][stage], flush=True)
+            if rb['baseline'][stage]['valid'] is not True:
+                raise SystemExit('%s baseline is not valid at %s (%s): rebuild sources/%s/examples/starter.json first (build_examples.py); '
+                                 'nothing written' % (b, stage, rb['baseline'][stage], b))
         for t, eid in sorted(targets.items()):
             g = json.loads(json.dumps(igs))
             del g['entities'][eid]['components']['Template']

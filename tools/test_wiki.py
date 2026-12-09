@@ -161,13 +161,17 @@ class OutputTests(unittest.TestCase):
 
     def test_missing_probe_is_unknown_and_switcher_falls_back(self):
         site = Site()
-        site.branches['alpha']['components'] = {'Transform': site.branches['alpha']['components']['Transform']}
+        # Since alpha compatibility revision 3 every alpha component has a probe and none is alpha-only,
+        # so a fixture name stands in for an alpha-only record with no probe.
+        name = 'FixtureOnly'
+        site.branches['alpha']['components'] = {name: site.branches['alpha']['components']['Region']}
+        site.branches['alpha']['probes'].pop(name, None)
         outputs = {}
         site.write = lambda path, value: outputs.__setitem__(path, value)
         site.records('alpha')
-        self.assertFalse(outputs['api/alpha/records/Transform.json']['probe_available'])
-        self.assertIsNone(outputs['api/alpha/records/Transform.json']['probe'])
-        page = outputs['alpha/records/Transform.html']
+        self.assertFalse(outputs['api/alpha/records/%s.json' % name]['probe_available'])
+        self.assertIsNone(outputs['api/alpha/records/%s.json' % name]['probe'])
+        page = outputs['alpha/records/%s.html' % name]
         self.assertIn('Required fields are unknown', page)
         self.assertIn('href="../../prod/index.html" data-branch-choice="prod"', page)
 

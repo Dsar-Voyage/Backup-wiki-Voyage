@@ -82,6 +82,8 @@ def main():
         for stage in ('draft', 'publish'):
             out['baseline'][stage] = validate(base, igs, stage)
             print(b, 'baseline', stage, out['baseline'][stage]['valid'], flush=True)
+            if out['baseline'][stage]['valid'] is not True:
+                raise SystemExit('%s baseline is not valid at %s: rebuild sources/%s/examples/starter.json first (build_examples.py); nothing written' % (b, stage, b))
         for name, change, mutate in CASES:
             g = json.loads(json.dumps(igs))
             mutate(g)
