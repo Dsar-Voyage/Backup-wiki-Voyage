@@ -2,7 +2,7 @@
 title: "AI task instructions and generation settings"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official blank world for each branch: initialGameState.aiInstructions (17 tasks), narratorStyle, storySettings, otherSettings, locationSettings, tipSettings, nameFilterSettings, randomNames, authorSeeds, characterArchetypes, locationArchetypes, regionArchetypes, encounterElements, fetched 2026-12-08"
   - "Official OpenAPI description and agent guide for each branch, fetched 2026-12-08: no schema for these settings; worldBackground appears only in image-generation requests"
@@ -10,6 +10,7 @@ evidence:
   - "Field survey of 2 real worlds per branch, 2026-12-08 (names, types and counts only)"
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
   - "Live play in our test worlds, Sep-Dec 2026: character-creator Generate, encounter instructions, travel settings, NPC update output, resource updates, new games after a world change"
+  - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared"
 summary: "Every aiInstructions task in a blank world with its default size and save limits, plus the generation settings around it: narrator style, story settings, seeds, archetypes, encounters, names, tips, other and location settings."
 ---
 A Voyage world carries the text its AI tasks read. Most of it sits in `initialGameState.aiInstructions`, one entry per task. The rest is a set of world settings that feed generation: the narrator style, the world background, seed and archetype lists, encounter elements, name lists and tips. This page lists each one with its blank-world default, the limits the validator enforces, and what the patch notes say it does.
@@ -26,8 +27,8 @@ Our POST /validate runs on 2026-12-08 gave the same answers on prod, beta and al
 - **Each task** has a total limit; see the table below. Code: `game-state.limit.ai-task-instructions`.
 - **Draft is looser.** Every draft limit we hit was 1.5 times the publish limit, so a draft can save text that will not publish.
 - **Text is counted as JSON.** A section counts its quotes and escapes: a 4,998-character section passed at publish and a 4,999-character one failed by 1. A line break counts as 2 characters and so does a `"`. A section of 4,900 characters with 2,450 line breaks failed by 2,352. A task's total is the length of the whole task written as compact JSON, section names included. In a blank world, `generateStory` measures 12,119 by this count.
-- **Names are not checked.** A misspelled task (`generatestory`, `generateFoo`) or a new section name validates with no error or warning. An unknown task gets the default limits (5,000 per section, 20,000 total). Whether the engine reads an unknown task is untested.
-- **Removing is allowed.** `aiInstructions: {}`, a task set to `{}`, a missing task and a missing default section all validate. What the engine does when a default section is missing is untested. Removing `aiInstructions` itself is an error.
+- **Names are not checked.** A misspelled task (`generatestory`, `generateFoo`) or a new section name validates with no error or warning. An unknown task gets the default limits (5,000 per section, 20,000 total). In a December 2026 prod test, an instruction in an unknown task (`zqUnknownTask`) never showed up in 13 replies, so the engine ignores it.
+- **Removing is allowed.** `aiInstructions: {}`, a task set to `{}`, a missing task and a missing default section all validate. What the engine does when a default section is missing is untested. A new section added to `generateStory` is read: a marker it asked for appeared in 5 of 13 replies. Removing `aiInstructions` itself is an error.
 - **Wrong types** are `game-state.schema.invalid-value`: a section that is a number, `null` or an object, or a task that is a plain string.
 
 The other text settings on this page count plain characters instead. A 4,896-character `worldBackground` with 204 line breaks passed its 5,000-character publish limit.

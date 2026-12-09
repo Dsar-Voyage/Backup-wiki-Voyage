@@ -14,6 +14,7 @@ evidence:
   - "POST /validate of win-game in a quest's onCompleteEffects and item-add in onCompleteEffects, draft and publish, prod, beta and alpha, 2026-12-08, recorded in Endings, death and permadeath and in Items"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: quest-plan set a hidden quest to planned (not shown), quest-init to available (card and journal), quest-accept to accepted (In Progress); the accept turn also accepted another offered quest"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: a hidden quest listed in startingQuests was offered at the opening; an 'I offer to help' action accepted an open offer along with a quest-accept, an asking action did not"
+  - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: an authored arc got a new id, gained an engine quest and stayed active after all its quests completed; quest-complete did nothing on an offered quest until it was accepted"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
@@ -98,7 +99,13 @@ The validator requires all seven `Arc` fields:
 
 An arc has no `name`; the validator warns that it is an unknown field. A quest points at its arc with `arcId`.
 
-Patch notes describe storylines in the same terms. Abandoning a storyline's last active quest makes it dormant ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)), unresolved arcs act as continuity rather than a complication that must happen now ([Alpha, July 13](../alpha/changelog.html#r-1526332385954893985)), and finishing a conclusive storyline gives the party an extra level-up ([Alpha, May 7](../alpha/changelog.html#r-1502078625938149466)). We have not tested how an authored arc changes status, or what `escalationLevel` and `minQuestsForConclusion` do in play.
+Patch notes describe storylines in the same terms. Abandoning a storyline's last active quest makes it dormant ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)), unresolved arcs act as continuity rather than a complication that must happen now ([Alpha, July 13](../alpha/changelog.html#r-1526332385954893985)), and finishing a conclusive storyline gives the party an extra level-up ([Alpha, May 7](../alpha/changelog.html#r-1502078625938149466)). In a December 2026 prod test, an authored arc (status `active`, `minQuestsForConclusion` 1) with two quests behaved like this:
+
+- The server gave the arc a new id and kept the authored one as its "Origin Id". Its creation tick read -1 and its escalation level 0.
+- The engine attached a quest of its own to the arc ("Arc Quest Ordinal 1"), which later expired.
+- Completing both authored quests left the arc `active` at escalation 0, two turns later too. No storyline card, no level-up and no ending line appeared; the narrator kept opening new jobs.
+
+So `minQuestsForConclusion` did not close the arc on its own. We have not found what does.
 
 The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine no longer consumes or deletes them ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)), and recurring ones no longer stop after their first use ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). Neither note, the agent guide nor the OpenAPI says what the name itself does.
 
@@ -128,7 +135,7 @@ On the same turn as `quest-accept`, another authored quest that was on offer als
 
 [`party-next-step-set`](../effects.html#e-party-next-step-set) and [`party-next-step-clear`](../effects.html#e-party-next-step-clear) work without a quest id. Players see the current objective above the action box as "Next Step" ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
 
-**End.** [`quest-complete`](../effects.html#e-quest-complete) completes a quest, and `onCompleteEffects` then lets the completion start what comes next. A `win-game` effect there ends the whole game; see [Endings, death and permadeath](../engine/endings-and-death.md#win-when-a-quest-completes). No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](../beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
+**End.** [`quest-complete`](../effects.html#e-quest-complete) completes an accepted quest. On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 for one quest in that test) and a "Quest Completed" card. `onCompleteEffects` then lets the completion start what comes next. A `win-game` effect there ends the whole game; see [Endings, death and permadeath](../engine/endings-and-death.md#win-when-a-quest-completes). No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](../beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
 
 **Read.** Two conditions read quests:
 

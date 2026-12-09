@@ -12,6 +12,7 @@ evidence:
   - "Validator test of action-success-level values on a test world, Nov 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: skill-check records list skill, difficulty, tier (name, id, rank of 7, magnitude, isSuccess), tick and modifiers, with no roll or score; action-success-level lessThan 'success' matched Failure, Mixed Results and Basic Success"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: firstSuccessfulTierId 'success' made Basic Success and Mixed Results isSuccess false; only Success was true"
+  - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: successBonus 50 gave four critical-success attacks and -50 gave critical failure and mixed results; no damage line names it"
 summary: "How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls."
 ---
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
@@ -247,7 +248,7 @@ Three optional number fields tune one NPC's rolls. Prod announced them on [Septe
 
 What the validator said, the same on all three branches:
 
-- All three fields on `npc00001` validated at draft and publish. `0`, negative values and large values (`successBonus: 500`) also validated, so the validator does not tell you the useful range. We have not tested the scale of any of them.
+- All three fields on `npc00001` validated at draft and publish. `0`, negative values and large values (`successBonus: 500`) also validated, so the validator does not tell you the useful range. `successBonus` has a strong effect in play: in a December 2026 prod fight, an NPC with `successBonus` 50 rolled "critical success" on all four of its attacks (scores 68.9 to 113.8), and one with `-50` rolled a critical failure and then mixed results (scores -69.4 to -28.5). No damage line names `successBonus`; it acts through the roll. For `damageModifier` and `damageReductionModifier`, see [Combat and damage](../engine/combat-damage.md).
 - A string such as `"5"` is an error ("Expecting number") on both records.
 - `successBonus` on `NPCType` validated at draft and publish. `damageModifier` and `damageReductionModifier` on `NPCType` drew `game-state.schema.unknown-field`, so set them per NPC. See [What goes on the type and what goes on the NPC](../guides/factions-and-lore.md#what-goes-on-the-type-and-what-goes-on-the-npc).
 

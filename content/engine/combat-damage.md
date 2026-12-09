@@ -12,6 +12,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jun 29, Oct 27), Alpha (Sep 10, Oct 26, Nov 16, Nov 30), Production (Sep 21, Oct 5, Oct 19, Oct 26, Oct 27, Nov 19, 2026)"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: heals at level 5 (ability and potion) used baseDamage 30.5, at level 25 88.5, impactModifier 1.00, random factor 0.87-0.98"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: NPC damageModifier 2 showed as npcDamageMultiplier 1.02 and damageReductionModifier 0.5 as npcDamageReductionFactor 0.99; in a sparring match a mid-fight question was answered and fleeing needed no check"
+  - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: hostile NPCs did not attack on arrival, answered a question mid-fight without attacking, and a flee attempt wrote a hidden move check"
 summary: "Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target."
 ---
 Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target; purely narrative damage is the exception. Healing uses the same formula. Knowing what drives damage and healing, and what does not, helps you read logs and test combat when you build a world.
@@ -90,7 +91,13 @@ Every other multiplier was 1.00, impact included. The jump from 30.5 to 88.5 ove
 
 ## Combat rules the notes describe
 
-These come from the patch notes. One December 2026 prod test touched the first two, in a sparring match rather than a real fight: asking the opponent a question mid-fight got an answer and ended the exchange, and running out of the yard needed no skill check (the narration left the yard, but the game kept the party's location). A hostile fight may behave as the notes say.
+These come from the patch notes. One December 2026 prod test touched the first two, in a sparring match rather than a real fight: asking the opponent a question mid-fight got an answer and ended the exchange, and running out of the yard needed no skill check (the narration left the yard, but the game kept the party's location). A second test used NPCs written as hostile wreckers who "attack strangers on sight":
+
+- They did not attack on arrival; the first turn was talk only. The fight started when the player struck.
+- Mid-fight, the player asked the stronger wrecker a question. He answered, and that turn had no attack, no damage and no skill check. No message said talking was blocked.
+- Running away did write a check: the State Editor held a `move` check (athletics, medium) with a result, but no skill-check chip showed in the story. The flight failed in the narration and the fight went on.
+
+So in these tests talk was never blocked, and a flee check exists but is hidden from the story view.
 
 - You cannot chat with an NPC that is still fighting you ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
 - Fleeing right after a fight needs a skill check ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
