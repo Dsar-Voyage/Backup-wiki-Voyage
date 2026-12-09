@@ -10,10 +10,12 @@ evidence:
   - "Validator probe of an empty Region component, and the starter world's Region record validated at the draft and publish stages, production, 2026-12-08"
   - "Validator effect list for TriggerDefinition effects on each branch, 2026-12-08"
   - "Field survey of Region fields in 2 real worlds read through the production host, 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jun 5, 2026), Alpha (Aug 27, Oct 14, Oct 19, Oct 21, Oct 28, Oct 31 and Dec 7, 2026), Production (Aug 25, Sep 3, Oct 19, Oct 26, Nov 2 and Dec 2, 2026)"
-  - "Alpha (v39) validator probes of empty Realm, Region, Location and Area components, and the alpha starter world's place entities validated at the draft and publish stages, 2026-12-08"
-  - "An alpha Region with SceneImages.map, Secrets, NPCLevelRange and FactionPresence added to the starter world, POST /validate at the draft and publish stages: valid, 0 errors, 0 warnings, 2026-12-08"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jun 5, 2026), Alpha (Aug 27, Oct 14, Oct 19, Oct 21, Oct 28, Oct 31, Dec 7 and Dec 9, 2026), Production (Aug 25, Sep 3, Oct 19, Oct 26, Nov 2 and Dec 2, 2026)"
+  - "Alpha (v39) validator probes of empty Realm, Region, Location and Area components, and the alpha starter world's place entities validated at the draft and publish stages, 2026-12-08 (compatibility revision 2)"
+  - "An alpha Region with SceneImages.map, Secrets, NPCLevelRange and FactionPresence added to the starter world, POST /validate at the draft and publish stages: valid, 0 errors, 0 warnings, 2026-12-08 (compatibility revision 2)"
   - "Field survey of the same 2 real worlds read through the alpha host (v39 place components), 2026-12-08"
+  - "Official alpha agent guide after compatibility revision 3 (Region.parentRealm, Region.gridPosition, Location.parentRegion, Area.parentLocation, Transform server-managed, CircleCollider2D.radius, PlacePaths.placeIds, Location.entryAreaId), fetched 2026-12-09"
+  - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: the starter world's places (valid, 0 errors, 0 warnings); a place without Place; a region with no parentRealm, with no gridPosition, with a gridPosition of 1.5, and two regions in one cell; a location with no parentRegion and with a missing one; a new location with Transform.position; entryAreaId left out and naming a missing area; a bad FactionPresence id; the old areas map inside Location; a faction with a Transform (refused before validation)"
   - "location-image effect with a full official link, a short uploads/ link and an off-site link, POST /validate at the draft and publish stages on prod, beta and alpha, 2026-12-08"
   - "Live play in a large world whose region art was painted to join up, with feathering on and off, Oct 2026"
   - "Tester runs on default display settings, Nov 2026"
@@ -107,37 +109,41 @@ Triggers can change place images. The validator lists a `location-image` effect 
 
 Alpha stores every place (realm, region, location and area) as one entity built from shared components. Read through the alpha host, a world comes back in this layout. See [Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts) for what that means for saving.
 
-Each place needs `Place`, exactly one place role (`Realm`, `Region`, `Location` or `Area`), and `Transform`. An empty Region failed with `game-state.invariant.place-role` ("needs Place, exactly one place role, and Transform") and with `game-state.entity.invariant` errors for each missing `Place`, `Name`, `Description` and `Transform`. Realms, locations and areas failed the same way.
+Since compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)), each place names its parent on its role component: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. The agent guide marks `Transform` as server-managed. Before that, on revision 2, places named their parent in `Transform.parentId`; that layout no longer validates (see below).
+
+Each place needs `Place` and exactly one place role (`Realm`, `Region`, `Location` or `Area`). On revision 3, a realm without `Place` failed with `game-state.entity.invariant` ("Realm requires Place."). On revision 2 (December 8), an empty Region failed with `game-state.invariant.place-role` ("needs Place, exactly one place role, and Transform") and with `game-state.entity.invariant` errors for each missing `Place`, `Name`, `Description` and `Transform`.
 
 | Component | What it holds on a region |
 | --- | --- |
-| `Region` | Nothing. It is the place role. |
+| `Region` | `parentRealm`, the realm's id, and `gridPosition`, the region's map cell as whole-number `x` and `y`. One region per cell per realm. |
 | `Place` | Nothing. It marks the entity as a place. |
 | `Name` | `name` |
 | `Description` | `text` |
-| `Transform` | `position`, `rotation` and `scale`, each `{x, y, z}`, and `parentId`, the realm. There are no `x` and `y` fields. |
 | `Discovery` | `initialKnown` |
 | `SceneImages` | `map.imageUrl` and `map.crop` for the region map. Locations and areas use `establishingShot` instead. |
 | `Secrets` | `text`, the hidden information |
 | `NPCLevelRange` | `min` and `max` |
 | `FactionPresence` | `factionIds`; see [Factions on alpha](../guides/factions-and-lore.md#on-alpha-v39) |
 
-In the two surveyed worlds read through alpha, regions carried `Secrets`, `NPCLevelRange`, `FactionPresence` and `SceneImages.map` where the production read had `hiddenInfo`, `npcLevelRange`, `factions` and `images.map`. This region validated at the draft and publish stages on alpha, with no errors or warnings. Validation does not prove how it plays.
+Leave `Transform` out of a region. On revision 3, the agent guide gives only locations a `Transform.position.x` and `.y`, and a `Transform` on any other entity was refused before validation: "Entity <id> can only supply components.Transform.position.x and y on a Location." Leaving it out validated.
+
+What the validator said about region grid cells on revision 3, at the draft stage:
+
+- A region with no `gridPosition` validated with no diagnostic. We have not checked which cell the server gives it.
+- `"x": 1.5` failed with `game-state.schema.invalid-value`: "Expecting GridCoordinate at entities.regn0001.components.Region.gridPosition.x but instead got: 1.5".
+- Two regions in the same cell failed with `game-state.invariant.spatial-edit`: "Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."
+- A region with no `parentRealm` validated with the warning `game-state.invariant.place-parent`: "Region "regn0001" needs a containing Realm."
+
+In the two surveyed worlds read through alpha on December 8 (revision 2), regions carried `Secrets`, `NPCLevelRange`, `FactionPresence` and `SceneImages.map` where the production read had `hiddenInfo`, `npcLevelRange`, `factions` and `images.map`. The revision 3 agent guide lists `Secrets`, `SceneImages`, `FactionPresence` and `NPCLevelRange` as optional Region components. The region below is in the revision 3 shape. Its `Region`, `Place`, `Name`, `Description` and `Discovery` match the revision 3 starter region, which validated at the draft stage with no errors or warnings. The same optional components validated on a region on revision 2 (December 8); we have not rerun them on revision 3. Validation does not prove how a region plays.
 
 ```json
 "regn0001": {
   "id": "regn0001",
   "components": {
-    "Region": {},
+    "Region": { "parentRealm": "realm001", "gridPosition": { "x": 0, "y": 0 } },
     "Place": {},
     "Name": { "name": "Saltmarsh Coast" },
     "Description": { "text": "A windy coast of marsh and fishing villages." },
-    "Transform": {
-      "position": { "x": 0, "y": 0, "z": 0 },
-      "rotation": { "x": 0, "y": 0, "z": 0 },
-      "scale": { "x": 1, "y": 1, "z": 1 },
-      "parentId": "realm001"
-    },
     "Discovery": { "initialKnown": true },
     "SceneImages": {
       "map": {
@@ -152,11 +158,14 @@ In the two surveyed worlds read through alpha, regions carried `Secrets`, `NPCLe
 }
 ```
 
-Locations and areas hang under it through `Transform.parentId`:
+Locations and areas hang under it. All results below are from revision 3, draft stage:
 
-- A Location's parent is a Region. Without one, the validator warns "needs a containing Region" (`game-state.invariant.invalid-reference`). A Location names its entry area in `entryAreaId`.
-- An Area's parent is a Location. An Area with no Location fails with `game-state.invariant.area-location-required`.
-- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)). We have not tested either.
+- A Location names its Region in `Location.parentRegion`. Without one, the validator warns `game-state.invariant.invalid-reference` ("Location "loc00001" needs a containing Region."). An id that does not exist is an error: `game-state.entity.invariant` (`"nope0001" does not exist. Choose an existing Region or remove this reference.`) plus `game-state.invariant.place-parent` ("Location "loc00001" must have a Region parent when placed.").
+- Leave `Transform` out of a new Location. A new Location carrying `Transform.position` failed with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). The agent guide says Locations expose `Transform.position.x` and `.y`; we have not tested editing them on an existing Location. A Location's radius is `CircleCollider2D.radius` (agent guide).
+- A Location names its first Area in `entryAreaId`. Reordering a Location's Areas changes it (agent guide). Leaving it out validated. An id that does not exist failed twice: `game-state.entity.invariant` (`"nope0001" does not exist. Choose an existing Area or remove this reference.`) and `game-state.invariant.location-entry-area` ("Entry area "nope0001" must be a direct Area child of "loc00001".").
+- An Area names its Location in `Area.parentLocation`. An Area with no Location fails with `game-state.invariant.area-location-required`; the other cases are in [Areas without a location](../reference/orphan-areas.md).
+- The old `areas` map inside `Location` failed with `game-state.schema.invalid-value` ("Expecting LocationRole …") and an unknown-field warning for `areas`.
+- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)). The December 9 notes say a party arriving at a destination with areas but no entry area arrives in the first area. We have not tested any of these in play.
 
 To reorder areas within a location on alpha, see [Working with the v38 entity format](../guides/v38-entities.md#ordering-records).
 
@@ -168,6 +177,6 @@ To reorder areas within a location on alpha, see [Working with the v38 entity fo
 - New worlds have `locationSettings.regionMapBorderFeatheringEnabled` off. Keep it off when your region art is painted to join up, and check older worlds.
 - Area art shows only when the player turns it on. `location-image` can change location and area art from a trigger (use a full official link), but nothing changes region map art.
 - Undiscovered regions and realms stay hidden; the notes say a narrator mention reveals a region and its realm.
-- On alpha (v39), a region is a place entity: `Region`, `Place`, `Name`, `Description` and `Transform` are required, and the map image moves to `SceneImages.map`.
+- On alpha (v39, compatibility revision 3), a region is a place entity with `Region`, `Place`, `Name` and `Description`. `Region.parentRealm` names its realm, `Region.gridPosition` its whole-number map cell (one region per cell), the map image moves to `SceneImages.map`, and `Transform` is server-managed.
 
 **Read more:** [Realms: parallel worlds and realm travel](../guides/realms.md), [Places: hidden, discovered and moving](../guides/places.md), [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md), [Images, uploads and approval](../engine/images-uploads.md), [Working with the v38 entity format](../guides/v38-entities.md), [Building and saving a world through the Creator API](../guides/save-a-world.md), [Time and the clock](../engine/time-and-clock.md), [Making map art](../guides/map-art.md), [Areas without a location](../reference/orphan-areas.md).

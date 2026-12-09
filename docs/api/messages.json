@@ -406,13 +406,41 @@
       ]
     },
     {
+      "code": "game-state.invariant.place-parent",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "Alpha only (compatibility revision 3, 2026-12-09). A place without the parent its role needs: a Region with no Region.parentRealm is a warning; a Location whose Location.parentRegion names a missing region is an error.",
+      "fix": "Set Region.parentRealm on the region, or point Location.parentRegion at an existing Region.",
+      "article": null,
+      "messages": [
+        {
+          "message": "Location \"loc00001\" must have a Region parent when placed.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Region \"regn0001\" needs a containing Realm.",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe of the alpha compatibility revision 3 place model, draft, 2026-12-09"
+      ]
+    },
+    {
       "code": "game-state.invariant.place-role",
       "severity": "error",
       "branches": [
         "alpha"
       ],
-      "meaning": "A v39 place needs a Place component, exactly one place role, and a Transform.",
-      "fix": "Give the record Place, one role and Transform.",
+      "meaning": "A v39 place needs a Place component and exactly one place role. Up to compatibility revision 2 it also needed a Transform; on revision 3 (alpha, 2026-12-09) the server manages Transform and a missing Place is reported as “Realm requires Place.” (game-state.entity.invariant).",
+      "fix": "Give the record Place and one role. On alpha revision 3, leave Transform out.",
       "article": null,
       "messages": [
         {
@@ -704,12 +732,19 @@
           "branches": [
             "alpha"
           ]
+        },
+        {
+          "message": "Region \"regn0002\" overlaps this grid cell. Choose an empty cell in the realm.",
+          "branches": [
+            "alpha"
+          ]
         }
       ],
       "message_recorded": true,
       "sources": [
         "Re-validation of a v38-layout review world on alpha, 2026-12-09 (prod and beta: valid)",
-        "Validator probe of alpha limits (data/limits/alpha.json), 2026-12-09"
+        "Validator probe of alpha limits (data/limits/alpha.json), 2026-12-09",
+        "Validator probe of the alpha compatibility revision 3 place model, draft, 2026-12-09"
       ]
     },
     {

@@ -368,8 +368,10 @@ MESSAGE_NOTES = {
                                          'Use an allowed area id or remove the path; for a location, move it within the bound the message names.'),
     'game-state.entity.invariant': ('A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform).',
                                     'Add the component named in the message, or point the link at a record that has it.'),
-    'game-state.invariant.place-role': ('A v39 place needs a Place component, exactly one place role, and a Transform.',
-                                        'Give the record Place, one role and Transform.'),
+    'game-state.invariant.place-role': ('A v39 place needs a Place component and exactly one place role. Up to compatibility revision 2 it also needed a Transform; on revision 3 (alpha, 2026-12-09) the server manages Transform and a missing Place is reported as “Realm requires Place.” (game-state.entity.invariant).',
+                                        'Give the record Place and one role. On alpha revision 3, leave Transform out.'),
+    'game-state.invariant.place-parent': ('Alpha only (compatibility revision 3, 2026-12-09). A place without the parent its role needs: a Region with no Region.parentRealm is a warning; a Location whose Location.parentRegion names a missing region is an error.',
+                                          'Set Region.parentRealm on the region, or point Location.parentRegion at an existing Region.'),
     'game-state.invariant.location-entry-area': ('A v39 Location’s entry area is not one of its own Area children.',
                                                  'Point entryAreaId at an Area whose parent is this Location.'),
     'gameplay-music.trigger-track-missing': ('A <code>music-track-set</code> effect names a music family that is not in the world’s music catalog '
@@ -531,6 +533,9 @@ MESSAGE_NOTES = {
 MESSAGE_EXTRA = [
     {'code': 'game-state.invariant.spatial-edit', 'severity': 'error', 'message': 'Only Region and Location X and Y coordinates can be edited.', 'branches': ['alpha'], 'source': 'Validator probe of alpha limits (data/limits/alpha.json), 2026-12-09'},
     {'code': 'game-state.invariant.spatial-edit', 'severity': 'error', 'message': 'A location’s entry area is its first area. Reorder its areas to change it.', 'branches': ['alpha'], 'source': 'Re-validation of a v38-layout review world on alpha, 2026-12-09 (prod and beta: valid)'},
+    {'code': 'game-state.invariant.spatial-edit', 'severity': 'error', 'message': 'Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm.', 'branches': ['alpha'], 'source': 'Validator probe of the alpha compatibility revision 3 place model, draft, 2026-12-09'},
+    {'code': 'game-state.invariant.place-parent', 'severity': 'warning', 'message': 'Region "regn0001" needs a containing Realm.', 'branches': ['alpha'], 'source': 'Validator probe of the alpha compatibility revision 3 place model, draft, 2026-12-09'},
+    {'code': 'game-state.invariant.place-parent', 'severity': 'error', 'message': 'Location "loc00001" must have a Region parent when placed.', 'branches': ['alpha'], 'source': 'Validator probe of the alpha compatibility revision 3 place model, draft, 2026-12-09'},
     {'code': 'gameplay-music.trigger-track-missing', 'severity': 'error', 'message': 'Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
     {'code': 'gameplay-music.trigger-track-missing', 'severity': 'error', 'message': 'Trigger container "trig0001" references music family "calm", which is not present in settings/audio.json.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},
     {'code': 'gameplay-music.trigger-track-missing', 'severity': 'error', 'message': 'Trigger container "trig0001" references music family "Calm", which is not present in settings/audio.json.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Music and audio article, 2026-12-08'},

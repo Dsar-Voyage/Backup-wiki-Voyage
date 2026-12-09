@@ -7,8 +7,10 @@ evidence:
   - "Validator effect and condition lists for each branch (known-entity, location-hidden, location-image, location-move), 2026-12-08"
   - "POST /validate on each branch's starter world, draft and publish stages, prod, beta and alpha, 2026-12-08: location-move with and without x, y and region; location-hidden, known-entity and location-image with right and wrong ids; initialKnown and hidden on each place record (prod, beta) and in Discovery (alpha); a hidden location revealed by a trigger; a moving location"
   - "Validator probes of empty place components and the alpha starter world (document V39, Discovery, PlacePaths), 2026-12-08"
+  - "Official alpha agent guide after compatibility revision 3 (Location.parentRegion, Transform server-managed, Location.entryAreaId), fetched 2026-12-09"
+  - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: the starter world with Place on every place and no Transform (valid); a new location with Transform.position (spatial-edit error); a location with no parentRegion, with a missing parentRegion, and with no entryAreaId"
   - "Field survey of 2 real worlds read through each host: initialKnown on Realm, Region, Location and Faction (prod, beta), Discovery.initialKnown (alpha), 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: hidden locations (Alpha Oct 14, Beta Oct 16, Prod Oct 19), hidden realms (Alpha Oct 21, Beta Oct 23, Prod Oct 26), region discovery (Alpha Oct 28, Beta Oct 29, Prod Nov 2), location-move (Alpha Nov 7, Beta Nov 9, Prod Nov 13), Studio region reveal (Alpha Nov 20, Beta Nov 30, Prod Dec 2), 2026"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: hidden locations (Alpha Oct 14, Beta Oct 16, Prod Oct 19), hidden realms (Alpha Oct 21, Beta Oct 23, Prod Oct 26), region discovery (Alpha Oct 28, Beta Oct 29, Prod Nov 2), location-move (Alpha Nov 7, Beta Nov 9, Prod Nov 13), Studio region reveal (Alpha Nov 20, Beta Nov 30, Prod Dec 2), compatibility revision 3 place links (Alpha Dec 9), 2026"
   - "Draft migration seen on a test world, Oct 26, 2026: known became initialKnown on NPCs, locations, factions, regions and realms"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a known but hidden location stayed off map and journal until location-hidden false; one story mention discovered a location, a region and its realm; location-move add and set moved a ship with the party aboard"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: known-entity set false on a known location changed nothing visible"
@@ -16,7 +18,7 @@ summary: "How realms, regions and locations start known or hidden, how triggers 
 ---
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](../effects.html#e-known-entity) (effect and [condition](../conditions.html#c-known-entity)), [`location-hidden`](../effects.html#e-location-hidden) and [`location-move`](../effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
-All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
+All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Alpha changed its place layout on December 9 (compatibility revision 3); the alpha section below says which results are from which revision. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
 
 ## Known and hidden are two flags
 
@@ -186,33 +188,27 @@ There is no `region-move` or `area-move` effect. Both failed as unknown types. T
 
 ## On alpha (V39)
 
-Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](../reference/scene-objects.md). For this page, two components matter:
+Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. Since compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)), a location names its region in `Location.parentRegion`, and the server manages `Transform`. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](../reference/scene-objects.md). For this page, two components matter:
 
-- **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The alpha starter world puts `Discovery` on the realm, region, location and faction. It is optional: the location and region validated without it.
-- **`PlacePaths`** holds `placeIds`, the places an area connects to. An empty one failed ("Expecting Array<string>"), and an id that is not a place failed with `game-state.entity.invariant` ("Expected … to reference an entity with Place").
+- **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The alpha starter world puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it.
+- **`PlacePaths`** holds `placeIds`, the places an area connects to. On revision 2 (December 8), an empty `PlacePaths` component failed ("Expecting Array<string>"), and an id that is not a place failed with `game-state.entity.invariant` ("Expected … to reference an entity with Place"). We have not rerun those two cases on revision 3.
 
-The location from the reveal example looks like this on alpha. It validated with the same reveal trigger at the draft and publish stages, with no errors or warnings:
+The location from the reveal example looks like this on alpha in the revision 3 shape. Leave `Transform` out of a new location: on revision 3, a new location carrying `Transform.position` failed with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."), and leaving it out validated. A location with no `entryAreaId` validated too. We have not validated this exact record on revision 3; it follows the shape of the revision 3 starter location, which validated at the draft stage. On revision 2 (December 8), the same location with a `Transform` naming its region in `parentId` validated with the reveal trigger at the draft and publish stages.
 
 ```json
 "loc00002": {
   "id": "loc00002",
   "components": {
-    "Location": {},
+    "Location": { "parentRegion": "regn0001" },
     "Place": {},
     "Name": { "name": "Smugglers' Cove" },
     "Description": { "text": "A sea cave reached only at low tide." },
-    "Transform": {
-      "position": { "x": 30, "y": 30, "z": 0 },
-      "rotation": { "x": 0, "y": 0, "z": 0 },
-      "scale": { "x": 1, "y": 1, "z": 1 },
-      "parentId": "regn0001"
-    },
     "Discovery": { "initialKnown": false, "hidden": true }
   }
 }
 ```
 
-What the alpha validator did differently:
+What the alpha validator did differently on revision 2 (December 8; not rerun on revision 3):
 
 - `Discovery.hidden` on a region, realm, area, faction or NPC validated with no warning. On prod and beta, `hidden` is only known on `Location`. This shows the schema allows it, not that the engine uses it.
 - `Discovery` on an area or an NPC validated too.
@@ -220,7 +216,7 @@ What the alpha validator did differently:
 - Putting the old `initialKnown` inside `Location` failed: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`.
 - There is no `Hidden` component ("Unknown component: Hidden"), and `hidden` on `Place` is an unknown field.
 
-The trigger effects and the condition have the same shapes, the same warnings and the same errors on alpha as on prod and beta. The notes do not say whether `location-move` on alpha writes `Transform.position` and `Transform.parentId`; we have not checked a save.
+On revision 2, the trigger effects and the condition had the same shapes, the same warnings and the same errors on alpha as on prod and beta. The agent guide says locations expose `Transform.position.x` and `.y`, and the December 9 notes say moving a location on the Studio map updates its settings. Neither says whether `location-move` on alpha writes `Transform.position` or `Location.parentRegion`; we have not checked a save.
 
 ## Branch differences
 

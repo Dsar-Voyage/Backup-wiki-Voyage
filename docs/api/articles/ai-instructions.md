@@ -258,7 +258,7 @@ Both worlds have every `storySettings`, `tipSettings`, `randomNames` and `locati
 | `aiInstructions` tasks, sections and default text | same | same | same |
 | Defaults of every other setting on this page | same | same | same |
 | Section, task and setting limits, draft and publish | same | same | same |
-| Validator answers to every probe on this page | same | same | same, except the `regionSize` map warning points at `Transform.position` and says "outside the containing region's bounds" |
+| Validator answers to every probe on this page | same | same | same, except the `regionSize` map warning points at `Transform.position` and says "outside the containing region's bounds" (alpha on compatibility revision 2; not rerun on revision 3) |
 | `alwaysRunNPCIntents` in the notes | announced [November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256) | first named in a fix, [November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1572725830927392818) | announced [November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572046889065644044) |
 | Instruction leak handling | fixed [December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037) | fixed [December 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1578170987114004714) | [December 1](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1577474746293952684) and [November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1569502069923119328) |
 

@@ -8,7 +8,10 @@ evidence:
   - "Official agent guide for alpha, entity component table, fetched 2026-12-08"
   - "Official OpenAPI contract for each branch, searched for scene fields, fetched 2026-12-08"
   - "Alpha starter world, link probes and field survey of Transform and SceneImages fields, 2026-12-08"
-  - "Our own POST /validate runs, 2026-12-08: sceneObjects, scene, scenes and sceneSettings at the top of initialGameState (prod, beta, alpha); 43 guessed component names on alpha; Scene, Camera, Label, Image, MeshFilter and MeshRenderer sent empty or as numbers so the validator prints their types; the example on this page at draft and publish on alpha; Scene member counts 128 and 129; the same records on prod and beta"
+  - "Official alpha agent guide after compatibility revision 3 (Transform, which replaces the old sceneObjects list, is server-managed), fetched 2026-12-09"
+  - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: a Transform on a faction was refused before validation (the message allows Transform.position.x and y only on a Location); scene records were not rerun"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026), Studio no longer edits scene objects"
+  - "Our own POST /validate runs, 2026-12-08 (alpha on compatibility revision 2): sceneObjects, scene, scenes and sceneSettings at the top of initialGameState (prod, beta, alpha); 43 guessed component names on alpha; Scene, Camera, Label, Image, MeshFilter and MeshRenderer sent empty or as numbers so the validator prints their types; the example on this page at draft and publish on alpha; Scene member counts 128 and 129; the same records on prod and beta"
 summary: "What the December 2026 Alpha patch notes say about sceneObjects and scene in Studio files, and the Scene, Camera, Label, Image and mesh components the alpha validator already accepts."
 ---
 **Alpha only.** As of December 8, 2026, scene objects appear only in the Alpha patch notes. The published API contract and agent guide have no schema for them yet, but the alpha validator already knows a set of scene components. Prod and beta reject all of them except `Image`.
@@ -28,7 +31,7 @@ The story header is the panel at the top of the story. Since August 2026, on all
 We searched every official source checked into this wiki for `sceneObjects` and `scene`:
 
 - **API contract:** None of the three branches' OpenAPI files has a `sceneObjects` or `scene` field.
-- **Agent guide:** Only the alpha guide mentions `sceneObjects`. Its component table lists `Transform` as the entity component that replaces an older list named `sceneObjects`. `Transform` is creator-editable and is not a world definition.
+- **Agent guide:** Only the alpha guide mentions `sceneObjects`. Its component table lists `Transform` as the entity component that replaces an older list named `sceneObjects`. `Transform` is not a world definition. The guide listed it as creator-editable until compatibility revision 3 (December 9, 2026), which marks it "no, server-managed".
 - **Validator probes and starter worlds:** No stored probe or starter world has a `sceneObjects` or `scene` record.
 
 The guide does not say whether that older list is the same thing as the Studio-file `sceneObjects` in the patch notes. Don't assume they match.
@@ -52,7 +55,7 @@ A `Scene` validated both as a component on the starter location and as an entity
 
 ### Example
 
-These records, added to the alpha starter world, validated with no errors or warnings at draft and publish on alpha on 2026-12-08. They put a label and an image in a scene on the location `loc00001`. Validation shows the shape is accepted; we have not seen it in play.
+These records, added to the alpha starter world, validated with no errors or warnings at draft and publish on alpha on 2026-12-08, on compatibility revision 2. They may no longer validate: since revision 3, a `Transform` on any entity other than a Location was refused before validation (see [The Transform component on alpha](#the-transform-component-on-alpha)). We have not rerun them. They put a label and an image in a scene on the location `loc00001`. Validation shows the shape is accepted; we have not seen it in play.
 
 ```json
 "cam00001": { "id": "cam00001", "components": {
@@ -79,7 +82,9 @@ An orthographic camera (`"projection": "orthographic", "orthographicSize": 5` in
 
 ## The Transform component on alpha
 
-In the alpha starter world, the realm, region, location, areas and faction each carry a `Transform`:
+**Since compatibility revision 3** ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)), the agent guide marks `Transform` (the component that replaces the old `sceneObjects` list) as server-managed, not creator-editable. Places now name their parents on their role components (`Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`), and only Locations expose `Transform.position.x` and `.y`. A `Transform` on another entity, a faction in our probe, was refused before validation with 400 `invalid_game_state`: "Entity fact0001 can only supply components.Transform.position.x and y on a Location." The same notes say Studio no longer lets you edit scene objects, collision shapes, rotation or scale. We have not tested scene records on revision 3.
+
+The rest of this section describes revision 2 (December 8). In the alpha starter world, the realm, region, location, areas and faction each carried a `Transform`:
 
 ```json
 "Transform": {
@@ -89,9 +94,9 @@ In the alpha starter world, the realm, region, location, areas and faction each 
 }
 ```
 
-Most real records also carry a `parentId`. The alpha guide says an Area's `Transform.parentId` holds its Location's entity ID. The alpha link probes show the same for a Region under a Realm and a Location under a Region.
+Most real records also carried a `parentId`. The revision 2 alpha guide said an Area's `Transform.parentId` held its Location's entity ID. The alpha link probes showed the same for a Region under a Realm and a Location under a Region.
 
-A `parentId` that points at an entity without a `Transform` fails validation at both stages. The error code is `game-state.entity.invariant`. Scene cameras, labels, images and meshes need a `Transform` as well; ours used the location as `parentId`.
+A `parentId` that pointed at an entity without a `Transform` failed validation at both stages. The error code is `game-state.entity.invariant`. Scene cameras, labels, images and meshes needed a `Transform` as well; ours used the location as `parentId`.
 
 ## Don't confuse these
 
@@ -106,8 +111,8 @@ The alpha validator accepts the components above, but neither the contract nor t
 
 - Since December 7, 2026 on alpha, `sceneObjects` and `scene` in Studio files can add images, text labels and static 3D models to the story header. Players see the most specific scene set for the party's current location.
 - No published API contract, guide, probe or starter world has a schema for them yet.
-- The alpha validator already knows `Scene` (`entityIds` up to 128, `cameraId`), `Camera`, `Label`, `Image`, `MeshFilter` and `MeshRenderer`. Each member needs a `Transform`, and mesh links must be official Latitude asset URLs. Prod and beta reject all of them except `Image`.
+- The alpha validator already knows `Scene` (`entityIds` up to 128, `cameraId`), `Camera`, `Label`, `Image`, `MeshFilter` and `MeshRenderer`. On revision 2 each member needed a `Transform`; since revision 3 the server manages `Transform`, and we have not rerun scene records. Mesh links must be official Latitude asset URLs. Prod and beta reject all of them except `Image`.
 - Top-level `sceneObjects` or `scene` fields are only unknown-field warnings on every branch.
-- The alpha agent guide maps an older `sceneObjects` list to the `Transform` component (position, rotation, scale, and usually `parentId`), but it does not say this is the header feature.
+- The alpha agent guide maps an older `sceneObjects` list to the `Transform` component, which is server-managed since compatibility revision 3, but it does not say this is the header feature.
 
 **Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Images, uploads and approval](../engine/images-uploads.md), [The scene strip and NPC placement (v38)](../engine/scene-strip.md), [Places](../guides/places.md).

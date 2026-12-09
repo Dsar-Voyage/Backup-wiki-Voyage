@@ -2,7 +2,7 @@
 title: "Building and saving a world through the Creator API"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Latitude's agent guide for each branch, fetched 2026-12-08 (sections on world editing, conditional saves and ordering)"
   - "Official agent guide for each branch, sections Discover the contract, Playtests and Mutation and failure rules (keys, owner-only access, 409 studio_version_mismatch), fetched 2026-12-08"
@@ -11,6 +11,9 @@ evidence:
   - "Each id field in the starter worlds pointed at a missing id and the validator's answer recorded, 2026-12-08"
   - "A trait added by PUT to two copies of the same world got a different generated id in each, and a script that named it did nothing, 2026-12-05"
   - "A test world read through the alpha host came back in the v39 layout and was still v38 when read through production afterwards, 2026-12-08"
+  - "Official alpha agent guide after compatibility revision 3 (parents on Region.parentRealm, Location.parentRegion and Area.parentLocation; Transform server-managed; createWorldEntity with data and components), fetched 2026-12-09"
+  - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: every place needs Place; a new location with Transform.position fails with spatial-edit; a Transform on another entity is refused before validation; leaving Transform out validates"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026)"
   - "Official OpenAPI contract, 428 revision_required for a missing If-Match, as recorded in API errors, retries and access, 2026-12-08"
 summary: "The Creator API lets you create, edit, validate, and save Voyage worlds."
 ---
@@ -47,7 +50,7 @@ The response also carries `data.savedVersion` and, when an upgrade needs approva
 
 ## Add records or save full documents
 
-- **Single record:** Call `POST /worlds/{shortId}/entities` once per record with `If-Match` (the current `ETag`), a fresh `Idempotency-Key` header, and the record's fields. On every branch, an `Area` also needs the owning `Location`'s `locationId`. The response returns the eight-character id in `data.id` and a fresh `ETag`. Retry interrupted requests with the original body and headers.
+- **Single record:** Call `POST /worlds/{shortId}/entities` once per record with `If-Match` (the current `ETag`), a fresh `Idempotency-Key` header, and the record's fields. On production and beta, an `Area` also needs the owning `Location`'s `locationId`. On alpha since compatibility revision 3, the type's fields go in `data` and its other components in `components`, and an `Area` names its Location in `data.parentLocation` (the `locationId` field is still accepted). The response returns the eight-character id in `data.id` and a fresh `ETag`. Retry interrupted requests with the original body and headers.
 - **Full document:** Start from a fresh download, keeping `shortId`, the complete `initialGameState`, and every existing id, including old name-like keys. Validate with `POST /validate`, then save with `PUT /worlds/{shortId}` and `If-Match`.
 
 Full-document uploads keep valid keys (eight ASCII letters, digits, underscores, or hyphens). Other keys get generated ids mapped in `data.entityIds`, and references update. Generated ids differ from world to world. In testing, a trait added by `PUT` to two copies of the same world got different ids: typed trigger conditions and effects updated, while a trigger script naming it in a string did not and silently did nothing. Add, remove, or check new records through typed triggers, or give them your own valid eight-character ids.
@@ -69,7 +72,7 @@ The full list of status codes, rate limits and retry rules is in [API errors, re
 - **`409 world_changed`:** The world changed since it opened and nothing was written. Read it again and confirm the current version pair with the creator before retrying.
 - **`409 studio_version_mismatch`:** The world was saved with a different Voyage version than this environment. It is not retryable. An older world must be opened once in this environment's Creator Studio so the creator can confirm the upgrade; a newer draft needs a compatible environment that the creator chooses. Tell the creator rather than retrying.
 
-On production and beta, a `Location` lists areas as `"areas": {"<areaId>": true}`, and an unlisted `Area` is an error. On alpha (`v39`), an `Area` names its `Location` in `Transform.parentId`. Each alpha place is one entity with a role component (`Realm`, `Region`, `Location`, or `Area`; in our starter world only `Location` had a field, `entryAreaId`), an empty `Place`, `Name` `{"name"}`, `Description` `{"text"}`, and `Transform` (`position`, `rotation`, and `scale`, each `{x, y, z}`, plus `parentId`; the top `Realm` has no parent).
+On production and beta, a `Location` lists areas as `"areas": {"<areaId>": true}`, and an unlisted `Area` is an error. On alpha (`v39`, compatibility revision 3 since [December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)), each place is one entity with a role component, an empty `Place`, `Name` `{"name"}` and `Description` `{"text"}`, and it names its parent on the role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation` (the top `Realm` has no parent). A Region also holds its map cell in `gridPosition`, and a Location its first Area in `entryAreaId`. The server manages `Transform`: leave it out. A realm without `Place` failed with "Realm requires Place." (`game-state.entity.invariant`), a new Location with `Transform.position` failed with `game-state.invariant.spatial-edit`, and a `Transform` on any other entity was refused before validation with 400 `invalid_game_state`. On revision 2 (December 8), places named their parent in `Transform.parentId` instead. A full example is in [Your first world](first-world.md), and the field rules are in [Region maps: on alpha](region-maps.md#on-alpha-v39).
 
 > **Warning** Reading a world (`GET`) through the alpha host returns the `v39` layout without saving, so it still reads as `v38` on production. Saving through alpha can upgrade the world beyond production, and publishing on production does not downgrade it.
 

@@ -2,11 +2,12 @@
 title: "Glossary of Voyage terms"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "This wiki's articles linked from each term, each verified on the date shown on its own page"
   - "Official agent guide for each branch, component table, world edit loop, revision history and game modes sections, fetched 2026-12-08"
   - "Starter world records and blank-world settings for production, 2026-12-08"
+  - "Official alpha agent guide after compatibility revision 3 and POST /validate on alpha, draft, 2026-12-09 (Place required on every place, parents on the role component, Transform server-managed), as recorded in Region maps; terms Area, Place, Transform and v39 updated"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2 and Dec 5, 2026)"
   - "Terms added 2026-12-08 (abilities, arcs, factions, items, mods, narrative events, places, relationship stages, skill checks, game modes and others) restate facts from the linked articles and their evidence lists; 'our name' marks terms this wiki uses for its own trigger patterns"
 summary: "Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more."
@@ -34,7 +35,7 @@ Voyage's three branches, each with its own Creator API host. Alpha and beta can 
 An `Arc` describes a larger storyline with seven required fields (`theme`, `surfacePremise`, `expectedConclusion`, `status`, `escalationLevel`, `creationTick` and `minQuestsForConclusion`) and no name. A quest points to it with `arcId`, which the validator does not check. See [Arc](../prod/records/Arc.html) and [Quests and story arcs](../guides/quests-and-arcs.md#arc).
 
 **Area**:
-An `Area` is a place inside a location. On production and beta, a Location lists its areas as `"areas": {"<areaId>": true}`; on alpha, an Area is a place entity (see Place below) that names its Location in `Transform.parentId`. See [Area](../prod/records/Area.html) and [Building and saving a world](../guides/save-a-world.md).
+An `Area` is a place inside a location. On production and beta, a Location lists its areas as `"areas": {"<areaId>": true}`; on alpha, an Area is a place entity (see Place below) that names its Location in `Area.parentLocation` (since compatibility revision 3, December 9, 2026; before that, `Transform.parentId`). See [Area](../prod/records/Area.html) and [Building and saving a world](../guides/save-a-world.md).
 
 **Area art**:
 An area's own image, in `images.establishingShot.imageUrl`. In our tester runs on default settings, players saw the location's image; area art showed only after a display option was turned on. See [Region maps and world maps](../guides/region-maps.md#location-and-area-art-in-play) and [What players control](../guides/player-settings.md#display).
@@ -150,7 +151,7 @@ The player's group, held in the server-managed `Party` component. Only party NPC
 When a trigger runs. Triggers with an `action`, `action-text`, or `action-success-level` condition run in the planning phase and reach the narrator the same turn; all others run in the state phase after the turn, and `phase: "planning"` moves a mechanical trigger. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
 
 **Place (alpha, v39)**:
-On alpha, every realm, region, location and area is one entity with an empty `Place` component, exactly one role component (`Realm`, `Region`, `Location` or `Area`), `Name`, `Description` and `Transform`. Production and beta (v38) keep separate place records. See [Region maps: on alpha (v39)](../guides/region-maps.md#on-alpha-v39) and [Places: on alpha](../guides/places.md#on-alpha-v39).
+On alpha, every realm, region, location and area is one entity with an empty `Place` component, exactly one role component (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (December 9, 2026), the role names the parent: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A place without `Place` fails ("Realm requires Place."). Production and beta (v38) keep separate place records. See [Region maps: on alpha (v39)](../guides/region-maps.md#on-alpha-v39) and [Places: on alpha](../guides/places.md#on-alpha-v39).
 
 **Premade character**:
 A `PremadeCharacter` is a ready-made player character with `traits` and an optional `worldVoiceId`. Premade characters converted to v38 all got generated ids. See [PremadeCharacter](../prod/records/PremadeCharacter.html) and [Working with the v38 entity format](../guides/v38-entities.md).
@@ -244,7 +245,7 @@ A `Trait` is a character option with a `description`, `traitNarrativeEffects`, a
 The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters, while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
 
 **Transform**:
-On alpha (v39), the component that places an entity: `position`, `rotation` and `scale`, each `{x, y, z}`, plus `parentId`. An Area names its Location in `parentId`. See [Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts) and [Scene objects](../reference/scene-objects.md#the-transform-component-on-alpha).
+On alpha (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out, and a `Transform` on any other entity is refused before validation. On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See [Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts) and [Scene objects](../reference/scene-objects.md#the-transform-component-on-alpha).
 
 **Trigger**:
 A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `effects`, and an optional `script`. See [TriggerDefinition](../prod/records/TriggerDefinition.html) and [Trigger recipes](../guides/trigger-recipes.md).
@@ -253,7 +254,7 @@ A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `e
 The allowance that paid AI features draw on. AI-generated media, such as a generated region map, needs a paid plan and uses its Usage, and AI Playtests use weekly Usage or bought Credits; uploading your own image uses none. See [Region maps and world maps](../guides/region-maps.md) and [Studio AI Playtests](../guides/ai-playtests.md).
 
 **v39**:
-The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity with `Transform` and splits factions into components. A save through alpha can upgrade a world beyond production. See [Saving and publishing safely](../guides/safe-saves.md#work-on-one-branch-per-world).
+The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity and splits factions into components. Since compatibility revision 3 (December 9, 2026), places name their parent on their role component, and the server manages `Transform`. A save through alpha can upgrade a world beyond production. See [Saving and publishing safely](../guides/safe-saves.md#work-on-one-branch-per-world).
 
 **Validation**:
 `POST /validate` checks a world at the `draft` stage or the stronger `publish` stage. It never saves, and passing it does not prove a save kept your content. See [Building and saving a world](../guides/save-a-world.md) and [Validator messages](../messages.html).

@@ -6,9 +6,11 @@ verified: 2026-12-09
 evidence:
   - "Official agent guide for each branch (component table: Realm, Region, Location, Area), fetched 2026-12-08"
   - "Validator probes of an empty Realm and Region on prod, beta and alpha, and the starter world's realm and region, fetched 2026-12-08"
-  - "POST /validate on the starter world, draft and publish, 2026-12-09: a second realm with a region, location and area (prod and beta layout, and the alpha v39 layout); a realm-travel trigger with five effects and a per-realm story trigger (all three branches); party-realm given a region id and a realm name; a region with no realm and with a missing realm; an instructions field on a Realm"
+  - "POST /validate on the starter world, draft and publish, 2026-12-09: a second realm with a region, location and area (prod and beta layout, and the alpha v39 layout); a realm-travel trigger with five effects and a per-realm story trigger (all three branches); party-realm given a region id and a realm name; a region with no realm and with a missing realm; an instructions field on a Realm. The alpha runs used compatibility revision 2, before alpha moved to revision 3 that day"
+  - "Official alpha agent guide after compatibility revision 3 (Region.parentRealm, Region.gridPosition, Location.parentRegion, Area.parentLocation), fetched 2026-12-09"
+  - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: the starter world's places with parents on their role components; a region with no parentRealm (warning place-parent)"
   - "Field survey of 35 realms per branch, 2026-12-08 (name, basicInfo and initialKnown on every one)"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 9, Oct 26, Nov 2, Nov 9, Nov 13, Nov 17, Dec 2), Beta (Jun 12, Oct 23, Oct 29, Nov 5), Alpha (Oct 21, Oct 23, Oct 28, Nov 4, Nov 13), 2026"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 9, Oct 26, Nov 2, Nov 9, Nov 13, Nov 17, Dec 2), Beta (Jun 12, Oct 23, Oct 29, Nov 5), Alpha (Oct 21, Oct 23, Oct 28, Nov 4, Nov 13, Dec 9), 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: one story question discovered an undiscovered region and its realm; the realm list showed it as Known, heard of, not visited; npc-realm matched the realm id and never the name"
 summary: "How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm."
 ---
@@ -18,14 +20,16 @@ A realm is the top level of a Voyage map. A world can hold several realms side b
 
 The map is four levels deep. The official agent guide lists each as its own component: `Realm`, `Region`, `Location` and `Area`.
 
-| Level | On prod and beta (v38) | On alpha (v39) |
+| Level | On prod and beta (v38) | On alpha (v39, compatibility revision 3) |
 | --- | --- | --- |
 | Realm | A `Realm` record | A place entity with a `Realm` role |
-| Region | `Region.realm` names the realm's id | The region's `Transform.parentId` names the realm |
-| Location | `Location.region` names the region | `Transform.parentId` names the region |
-| Area | Listed in its location's `areas` map | `Transform.parentId` names the location |
+| Region | `Region.realm` names the realm's id | `Region.parentRealm` names the realm |
+| Location | `Location.region` names the region | `Location.parentRegion` names the region |
+| Area | Listed in its location's `areas` map | `Area.parentLocation` names the location |
 
-A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself.
+Alpha moved to this layout with compatibility revision 3 ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)). Before that, on revision 2, each alpha place named its parent in `Transform.parentId`.
+
+A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself. On alpha (revision 3), a region with no `parentRealm` validated with the warning `game-state.invariant.place-parent` ("Region "regn0001" needs a containing Realm.").
 
 The alpha layout is covered in [Region maps: on alpha (v39)](region-maps.md#on-alpha-v39). The rest of this page uses the prod and beta layout unless it says otherwise.
 
@@ -72,7 +76,7 @@ This adds a realm the players don't know yet, with one region, one location and 
 }
 ```
 
-The same four places in the alpha layout (`Realm`, `Region`, `Location` and `Area` roles with `Place`, `Name`, `Description`, `Transform` and `Discovery`) validated at both stages on alpha. Realms, regions and the rest can grow to 1.5 times their authored limits during play; what you publish must fit the normal limits ([Prod, September 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1547326052966080523)).
+The same four places in the revision 2 alpha layout (`Realm`, `Region`, `Location` and `Area` roles with `Place`, `Name`, `Description`, `Transform` and `Discovery`) validated at both stages on alpha on December 9, before alpha moved to revision 3. We have not rerun them in the revision 3 shape. A realm, region, location and area in that shape, which validated at draft and publish on revision 3, are in [Your first world](first-world.md). Realms, regions and the rest can grow to 1.5 times their authored limits during play; what you publish must fit the normal limits ([Prod, September 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1547326052966080523)).
 
 ## Discovery
 
@@ -98,7 +102,7 @@ What we could not find: how a travel point is defined in the world file. No fiel
 
 ### Moving the party with a trigger
 
-Triggers can move the party with [`party-realm`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-party-realm) (`set` only, a realm id) together with `party-region`, `party-location` and `party-area`. This trigger, with the second realm above, validated at the draft and publish stages on prod and beta, and with the alpha layout on alpha:
+Triggers can move the party with [`party-realm`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-party-realm) (`set` only, a realm id) together with `party-region`, `party-location` and `party-area`. This trigger, with the second realm above, validated at the draft and publish stages on prod and beta, and on alpha with the revision 2 place layout (not rerun on revision 3):
 
 ```json
 "trig0201": {
@@ -162,7 +166,7 @@ Region maps carry the art. The region-map generator takes the realm's id and des
 
 ## Branch differences
 
-On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On alpha (v39), a realm is a place entity with a `Realm` role and regions name it in `Transform.parentId`. Trigger shapes and the validator's answers to `party-realm` were the same on all three branches. Discovery reached alpha first (October 21), then beta (October 23) and prod (October 26); travel points on the map reached alpha November 4, beta November 5 and prod November 9.
+On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On alpha (v39), a realm is a place entity with a `Realm` role, and since compatibility revision 3 regions name it in `Region.parentRealm` (on revision 2 it was `Transform.parentId`). Trigger shapes and the validator's answers to `party-realm` were the same on all three branches on revision 2; we have not rerun them on revision 3. Discovery reached alpha first (October 21), then beta (October 23) and prod (October 26); travel points on the map reached alpha November 4, beta November 5 and prod November 9.
 
 ## Not yet tested in play
 

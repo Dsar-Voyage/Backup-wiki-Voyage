@@ -10,7 +10,8 @@ evidence:
   - "Official agent guide, full-document edits (valid keys are kept), fetched 2026-12-08"
   - "Official agent guide for each branch, sections World content shape and JSON key order (Template, Archived, Order, PATCH /worlds/{shortId}/order), fetched 2026-12-08"
   - "OpenAPI contract diff, production to alpha: PATCH /worlds/{shortId}/order request body (Area ordering by locationId), 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Alpha (Dec 9, 2026)"
+  - "Official alpha agent guide after compatibility revision 3 (Area.parentLocation; reordering a Location's Areas changes Location.entryAreaId), fetched 2026-12-09"
   - "POST /validate of an NPC whose type names the NPC type by name instead of id: warning invalid-reference, 2026-12-08, recorded in Factions, NPC types, lore and relationships"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: new records with 8-character keys kept them and 9-character keys got generated ids; the save renumbered Order and stored records in Order order"
 summary: "In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id."
@@ -87,7 +88,7 @@ Areas are ordered by their location, and here the branches differ:
 | Production and beta | `{"path": ["entities", "loc00001", "components", "Location", "areas"], "keys": ["area0002", "area0001"]}` |
 | Alpha | `{"component": "Area", "locationId": "loc00001", "keys": ["area0002", "area0001"]}` |
 
-On production and beta a Location lists its areas as `"areas": {"<areaId>": true}`. On alpha an Area points to its Location through `Transform.parentId`, so the order call names the location instead. We have not called this endpoint ourselves; the bodies above come from the agent guide and the OpenAPI contract.
+On production and beta a Location lists its areas as `"areas": {"<areaId>": true}`. On alpha an Area points to its Location through `Area.parentLocation` (since compatibility revision 3; on revision 2 it was `Transform.parentId`), so the order call names the location instead. On alpha the first Area after reordering becomes the Location's `entryAreaId` ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)). We have not called this endpoint ourselves; the bodies above come from the agent guide and the OpenAPI contract.
 
 ## Upgrades and safe saves
 

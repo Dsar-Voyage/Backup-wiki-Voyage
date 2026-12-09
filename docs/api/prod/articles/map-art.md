@@ -5,7 +5,9 @@ branches: [prod, beta, alpha]
 verified: 2026-12-09
 evidence:
   - "Official OpenAPI for each branch, x-media-constraints for REGION_MAP_IMAGE and the region-map generation request, fetched 2026-12-08"
-  - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: location coordinates from 0 to 100 and -51, second regions at duplicate, fractional, negative and distant coordinates, region map images with full, short and off-site links, with and without a crop, regionMapBorderFeatheringEnabled as a boolean and a string, and the example on this page"
+  - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: location coordinates from 0 to 100 and -51, second regions at duplicate, fractional, negative and distant coordinates, region map images with full, short and off-site links, with and without a crop, regionMapBorderFeatheringEnabled as a boolean and a string, and the example on this page. The alpha runs used compatibility revision 2, before alpha moved to revision 3 that day"
+  - "Official alpha agent guide after compatibility revision 3 (Region.gridPosition, whole numbers, one region per cell per realm), fetched 2026-12-09"
+  - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: a region at x 1.5 and two regions in one cell (both errors)"
   - "Our own 400-region world, Oct-Dec 2026: one master image cut into 2048-pixel region tiles, uploaded and approved under the world (draft save, read back 400 of 400), feathering off; the tiles lined up as one map in play"
   - "Tile repaint upscales of region art for two large worlds, Oct-Dec 2026: overlapping sub-tiles repainted by an image model and stitched; measured seam differences; failure cases"
   - "Upload and publish errors in our worlds, Nov 2026: per-world approval, 2,000 uploads per account per day, the rate limit with 8 parallel uploads, a world over the image cap"
@@ -19,7 +21,7 @@ The Region record, discovery and feathering are covered in [Region maps and worl
 
 ## 1. Plan the grid
 
-**Regions.** A region's `x` and `y` give its square on the map. On prod and beta they are fields of the `Region` component; on alpha they are `Transform.position`. The validator does not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning on all three branches. Use whole numbers, one step per square, and check for duplicates yourself.
+**Regions.** A region's `x` and `y` give its square on the map. On prod and beta they are fields of the `Region` component. On alpha, since compatibility revision 3 ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)), they are `Region.gridPosition.x` and `.y`: whole numbers, one region per cell per realm. The prod and beta validator does not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning there, and on alpha before revision 3. On alpha revision 3, `1.5` failed with `game-state.schema.invalid-value` ("Expecting GridCoordinate …"), and a second region in the same cell failed with `game-state.invariant.spatial-edit` ("Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."). We have not rerun negative or distant cells there. Use whole numbers, one step per square, and check for duplicates yourself.
 
 In our own 400-region world, `x` ran from 1 to 20 and `y` from −20 to −1. A tile cut from column *c* and row *r* of the master image (counting from 0 at the top left) went to `x = c + 1` and `y = −(r + 1)`. So `x` grows to the right and `y` grows upward. The tiles lined up as one map in play with this layout. It is our convention, not an official rule, but it matched what Voyage drew.
 
@@ -29,7 +31,7 @@ In our own 400-region world, `x` ran from 1 to 20 and `y` from −20 to −1. A 
 game-state.invariant.invalid-map: x 51 is outside the local region bounds (50 units of distance from center).
 ```
 
-So the bounds are half of `regionSize` in each direction. It is a warning, so the world still saves. Alpha words it as "outside the containing region's bounds". Lay out your art so that the places a location sits on are where its coordinates put it.
+So the bounds are half of `regionSize` in each direction. It is a warning, so the world still saves. Alpha (on compatibility revision 2, where a location's coordinates were `Transform.position`) worded it as "outside the containing region's bounds"; we have not rerun this on revision 3. Lay out your art so that the places a location sits on are where its coordinates put it.
 
 **Region size and scale.** `regionSize` is one number for the whole world. It also changes travel: with `regionSize` 500, nearby places in our tests were far enough apart that short errands turned into journeys with travel encounters ([AI task instructions and generation settings](ai-instructions.md#locationsettings)). Pick it for travel feel, then paint to it.
 
@@ -126,7 +128,7 @@ Our full-square tiles used `focus` 50, 50 and `zoom` 100, the values in our worl
 }
 ```
 
-On alpha the same image validated as a component of the region entity:
+On alpha (compatibility revision 2) the same image validated as a component of the region entity. The revision 3 agent guide still lists `SceneImages` as an optional Region component; we have not rerun it:
 
 ```json
 "SceneImages": {
