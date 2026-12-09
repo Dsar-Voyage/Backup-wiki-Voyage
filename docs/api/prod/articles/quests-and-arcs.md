@@ -13,6 +13,7 @@ evidence:
   - "A save from an older-layout backup that validated with warnings only but stored quests, quest triggers and arcs empty, Nov 2026"
   - "POST /validate of win-game in a quest's onCompleteEffects and item-add in onCompleteEffects, draft and publish, prod, beta and alpha, 2026-12-08, recorded in Endings, death and permadeath and in Items"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: quest-plan set a hidden quest to planned (not shown), quest-init to available (card and journal), quest-accept to accepted (In Progress); the accept turn also accepted another offered quest"
+  - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: a hidden quest listed in startingQuests was offered at the opening; an 'I offer to help' action accepted an open offer along with a quest-accept, an asking action did not"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
@@ -103,7 +104,7 @@ The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine
 
 ## How a quest starts, advances and ends
 
-**Start.** A quest can start in the world with its `status`, or be listed in a story start's `startingQuests`. Triggers and `onCompleteEffects` can start quests with these effects, each `{ "operator": "set", "value": "<questId>" }`:
+**Start.** A quest can start in the world with its `status`, or be listed in a story start's `startingQuests`. The story start wins: in a December 2026 prod test, a quest whose `status` was `hidden` but which the story start listed was offered at the opening anyway. Triggers and `onCompleteEffects` can start quests with these effects, each `{ "operator": "set", "value": "<questId>" }`:
 
 - [`quest-accept`](../effects.html#e-quest-accept)
 - [`quest-plan`](../effects.html#e-quest-plan)
@@ -117,7 +118,7 @@ The patch notes pair `quest-plan` with reserved questlines and `quest-accept` wi
 | `quest-init` | `available` | A "New Quest" card with Reject and Accept, and the quest under Available in the journal. |
 | `quest-accept` | `accepted` | The quest under In Progress, set active, with its objective in the story. |
 
-On the same turn as `quest-accept`, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. We have not found out why, so check the other quests after a `quest-accept`. `quest-plan` on a quest that was already accepted changed nothing.
+On the same turn as `quest-accept`, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. A second test narrowed it down. The player's action that turn was "I offer to help Oswin with his oar", and the other quest's offer card was on screen; it was accepted along with the trigger's quest in both tests. A later `quest-accept` on an action that only asked a question ("I ask Bram about the lost buoy") left another open offer alone. So the player's words can accept an open offer on their own. Keep trigger keywords away from phrases like "I'll help" if other quests are on offer. `quest-plan` on a quest that was already accepted changed nothing.
 
 **Advance.** These effects take a `questId`:
 

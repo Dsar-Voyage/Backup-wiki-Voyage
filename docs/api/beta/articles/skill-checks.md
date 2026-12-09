@@ -11,6 +11,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 14 to Nov 17), Beta (Apr 24 to Jul 20), Alpha (Sep 5 to Nov 13); skill training: Production (Oct 27), Alpha (Oct 26, 2026)"
   - "Validator test of action-success-level values on a test world, Nov 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: skill-check records list skill, difficulty, tier (name, id, rank of 7, magnitude, isSuccess), tick and modifiers, with no roll or score; action-success-level lessThan 'success' matched Failure, Mixed Results and Basic Success"
+  - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: firstSuccessfulTierId 'success' made Basic Success and Mixed Results isSuccess false; only Success was true"
 summary: "How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls."
 ---
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
@@ -44,7 +45,7 @@ Each tier has these fields:
 | `prompt` | string | Required. The text the narrator gets. The default prompts use `{{characterName}}`. An empty prompt or one without the placeholder still validated. |
 | `imageUrl` | string | Optional. `""` is accepted. A link on another host is an error that asks for an official Latitude image-hosting HTTPS URL. |
 
-`firstSuccessfulTierId` is required and must name an existing tier id. The validator calls it "the first successful tier". We have not tested what it changes in play.
+`firstSuccessfulTierId` is required and must name an existing tier id. The validator calls it "the first successful tier". It decides which results count as a success: in a December 2026 prod test with it set to `success`, only Success had `isSuccess` true, and Basic Success and Mixed Results had it false. With the default `mixed-results`, Mixed Results counted as a success. Conditions that compare tiers (`lessThan "success"`) did not change; they follow rank.
 
 ### The blank-world default
 

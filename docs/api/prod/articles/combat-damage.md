@@ -11,6 +11,7 @@ evidence:
   - "NPC bonus fields: POST /validate results in Skill checks, all three branches, 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jun 29, Oct 27), Alpha (Sep 10, Oct 26, Nov 16, Nov 30), Production (Sep 21, Oct 5, Oct 19, Oct 26, Oct 27, Nov 19, 2026)"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: heals at level 5 (ability and potion) used baseDamage 30.5, at level 25 88.5, impactModifier 1.00, random factor 0.87-0.98"
+  - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: NPC damageModifier 2 showed as npcDamageMultiplier 1.02 and damageReductionModifier 0.5 as npcDamageReductionFactor 0.99; in a sparring match a mid-fight question was answered and fleeing needed no check"
 summary: "Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target."
 ---
 Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target; purely narrative damage is the exception. Healing uses the same formula. Knowing what drives damage and healing, and what does not, helps you read logs and test combat when you build a world.
@@ -58,6 +59,8 @@ Buffs use the same idea. Damage-type buffs were fixed so that immunity blocks ma
 
 Creators can adjust each NPC's combat success, outgoing damage and damage resistance ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)). On the NPC record these are `successBonus`, `damageModifier` and `damageReductionModifier`, which the validator accepts. An NPC type can set a default `successBonus` for its NPCs ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Any `successBonus`, including `0`, makes the narrator use the NPC's rolled outcome ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). Field shapes, validator results and the NPC type limits are in [Skill checks](../engine/skill-checks.md#npc-side-of-checks).
 
+The fields are small nudges, not multipliers. In a December 2026 prod test, an NPC with `damageModifier` 2 hit with `× 1.02 (npcDamageMultiplier)`, and the same NPC's `damageReductionModifier` 0.5 showed as `× 0.99 (npcDamageReductionFactor)` on hits it took. The damage lines also listed `difficultyModifier`, `(1 - armorReduction)` and `npcDamageReductionFactor`, all 1.00 except as noted. Not every exchange logs a calculation: a sparring fight with a second NPC changed health but wrote none.
+
 ## How healing is calculated
 
 Heals use the same formula as hits. In logs, a heal line follows this format:
@@ -87,7 +90,7 @@ Every other multiplier was 1.00, impact included. The jump from 30.5 to 88.5 ove
 
 ## Combat rules the notes describe
 
-These come from the patch notes. We have not tested them.
+These come from the patch notes. One December 2026 prod test touched the first two, in a sparring match rather than a real fight: asking the opponent a question mid-fight got an answer and ended the exchange, and running out of the yard needed no skill check (the narration left the yard, but the game kept the party's location). A hostile fight may behave as the notes say.
 
 - You cannot chat with an NPC that is still fighting you ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
 - Fleeing right after a fight needs a skill check ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
