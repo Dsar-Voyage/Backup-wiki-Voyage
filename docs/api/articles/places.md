@@ -14,6 +14,7 @@ evidence:
   - "Draft migration seen on a test world, Oct 26, 2026: known became initialKnown on NPCs, locations, factions, regions and realms"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a known but hidden location stayed off map and journal until location-hidden false; one story mention discovered a location, a region and its realm; location-move add and set moved a ship with the party aboard"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: known-entity set false on a known location changed nothing visible"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-area to another location's area moved the party; party-region landed in Wilderness; party-realm changed the realm but not the region; hiding the current location was skipped; area paths gated walks; known-entity set and toggle worked next turn; a short uploads/ image link displayed; an NPC stayed assigned to a moved ship; party conditions matched ids only"
 summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how alpha's V39 layout stores the same flags."
 ---
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-known-entity) (effect and [condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-known-entity)), [`location-hidden`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-hidden) and [`location-move`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
@@ -93,7 +94,7 @@ The alpha version of the same location is under [On alpha (V39)](#on-alpha-v39).
 
 Both bad-id cases are warnings, not errors: the world still validated. Check your warnings, because the effect points at nothing.
 
-There is no `region-hidden`, `realm-hidden` or `area-hidden` effect, and no `location-hidden` condition. All of them failed as unknown types on every branch. For realms and regions, `known-entity` is the only trigger control. In a December 2026 prod test, `known-entity` `set` false on a location the party had already seen changed nothing visible: it stayed in the journal. To take a location away, use `location-hidden` instead.
+There is no `region-hidden`, `realm-hidden` or `area-hidden` effect, and no `location-hidden` condition. All of them failed as unknown types on every branch. For realms and regions, `known-entity` is the only trigger control. In round 6 (December 2026, prod), `known-entity` `set` true made a faction and an NPC known, `toggle` made an unknown location known, and `toggle` on a known, visited location left it known. Conditions in the same turn still saw the old value. In an earlier December 2026 prod test, `known-entity` `set` false on a location the party had already seen changed nothing visible: it stayed in the journal. To take a location away, use `location-hidden` instead.
 
 ### Checking discovery
 
@@ -124,7 +125,7 @@ How undiscovered regions look on the map is covered in [Region maps](region-maps
 
 ## Moving a location
 
-`location-move` moves a location around the map or into another region, for example a traveling ship ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it ([Alpha, November 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1568712418807382127)). In a December 2026 prod test, `add` 5 to `x` moved a ship from x 40 to 45, and again to 50 with the party aboard; the party stayed aboard. A `set` with another `region` and new `x` and `y` moved the ship into that region with the party still aboard, and the map then showed the new region. Coordinates are local to the region: the validator warns `invalid-map` when a location is more than 50 units from the region's center.
+`location-move` moves a location around the map or into another region, for example a traveling ship ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it ([Alpha, November 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1568712418807382127)). In a round 6 prod test, an NPC who was not in the party stayed assigned to a ship's location and area after `add` moved the ship from 40, 40 to 47, 37; its region did not change. In a December 2026 prod test, `add` 5 to `x` moved a ship from x 40 to 45, and again to 50 with the party aboard; the party stayed aboard. A `set` with another `region` and new `x` and `y` moved the ship into that region with the party still aboard, and the map then showed the new region. Coordinates are local to the region: the validator warns `invalid-map` when a location is more than 50 units from the region's center.
 
 The validator's own description of the effect is cut short, so we probed it field by field:
 
@@ -179,11 +180,26 @@ The alpha note's example names the location by its display name. A `location` va
 
 There is no `region-move` or `area-move` effect. Both failed as unknown types. To move NPCs onto the scene strip, use `npc-placement`; see [The scene strip and NPC placement](scene-strip.md).
 
+## Moving the party with triggers
+
+Round 6 tests on prod (December 2026) tried each party effect alone:
+
+| Effect | What happened |
+| --- | --- |
+| `party-area` set to an area of another location | The party traveled there with a travel card. A party member came along, and the scene cast changed. |
+| `party-region` | The party landed in the region with location and area both shown as "Wilderness". |
+| `party-realm` | The realm changed, but the region did not: the party stayed in a region of the old realm, at one of its locations. Set the region, location and area too. |
+| `party-location`, with `party-area` | The header switched to the new place at once. In one case it did so during a travel encounter while the story stayed on the road. Party members followed and an NPC outside the party stayed behind. |
+| `location-hidden` `toggle` on the location the party stood in | Skipped, with the log line "skipped hiding the party's current location". The party stayed. |
+
+Inside a location, a walk to an area its paths list worked. A walk to an area no path listed did not: the area stayed the same, and the story said the door was locked. The `party-location`, `party-area`, `party-region` and `party-realm` conditions matched ids in every case and never names; the names also warn at validation.
+
 ## Changing a place's image
 
 `location-image` sets a location's image, or an area's with the optional `area` field: `location`, `operator: "set"`, `value`. Link rules and display settings are in [Region maps](region-maps.md#location-and-area-art-in-play), and a night-image example is in [Time and the clock](time-and-clock.md#example-triggers). Our probes added two cases:
 
 - An empty or off-site `value` failed with `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL."
+- A short `uploads/<uid>/<file>` value validated. In a round 6 prod test it was stored as the full `https://images.aidungeon.com/user_content/...` link and showed as the location's card and background image.
 - An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
 
 ## On alpha (V39)
@@ -238,7 +254,7 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 
 - **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. See [Region maps](region-maps.md#what-a-region-holds).
 - **`Archived`** is a server-managed marker the agent guide gives for hidden entities. The guide does not link it to hidden locations. See [Working with the v38 entity format](v38-entities.md#entity-structure).
-- **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself.
+- **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself. See [Moving the party with triggers](#moving-the-party-with-triggers).
 
 ## Summary
 
@@ -248,5 +264,6 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.
 - In play, one story mention discovered an undiscovered location, region and realm. A hidden location stays off the map and journal even when known. A moved location carries a party that is aboard.
+- `location-hidden` will not hide the location the party is in. `party-realm` alone does not move the party into that realm's regions. Party conditions match ids only.
 
 **Read more:** [Realms: parallel worlds and realm travel](realms.md), [Region maps and world maps](region-maps.md), [The scene strip and NPC placement](scene-strip.md), [Working with the v38 entity format](v38-entities.md), [Time and the clock](time-and-clock.md), [Scene objects and the story header](scene-objects.md), [Trigger recipes](trigger-recipes.md), [Areas without a location](orphan-areas.md).

@@ -109,7 +109,7 @@ One part per record type. Field lists merge the validator’s required fields an
 - **TriggerDefinition**: A trigger is a rule: when its conditions hold, its effects run. Required: `conditions`, `effects`, `name` [validator].
 - **NarrativeEvent**: A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. Required: `beats`, `status`, `title`, `turnsActive` [validator].
 - **WorldVoice**: A World Voice is a reusable voice for character dialogue. Required: none [validator].
-- **Objective** (owned by a quest, not in the component table): one step of a quest, its own entity with an `Objective` component: `text` (string) and `status` (`hidden`, `active` or `completed`). The quest lists it in `objectives` as `{"<objectiveId>": true}`; there is no create operation, so add it in a full-document edit under a new key. An objective no quest lists fails as `unowned-entity`. [validator 2026-12-08] (article: Quests and story arcs)
+- **Objective** (owned by a quest, not in the component table): one step of a quest, its own entity with an `Objective` component: `text` (string) and `status` (`hidden`, `active` or `completed`). The quest lists it in `objectives` as `{"<objectiveId>": true}`; there is no create operation, so add it in a full-document edit under a new key. An objective no quest lists fails as `unowned-entity`. [validator 2026-12-09] (article: Quests and story arcs)
 
 ## 4. World settings
 

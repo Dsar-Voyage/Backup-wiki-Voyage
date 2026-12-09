@@ -2,7 +2,7 @@
 title: "Before you publish: a checklist"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "This wiki's articles linked from each item, each verified on the date shown on its own page"
   - "Official agent guide for each branch, safe world edit loop, revision history, direct image upload flow, analytics and feedback sections, fetched 2026-12-08"
@@ -11,6 +11,7 @@ evidence:
   - "Official agent guide for each branch, sections Safe world edit loop, Endpoint families, Measure a change and Revision history and restore, fetched 2026-12-08"
   - "Blank world snapshot for each branch: nine social_npc_* starter triggers, 2026-12-08"
   - "Game mode publish limits from POST /validate length probes, 2026-12-08 (Game modes); aiInstructions section limits (AI task instructions); trailer eligibility from Prod Oct 19 and Nov 13 notes (Trailers and gameplay videos)"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
 summary: "A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step."
 ---
 Work through this list before every publish. Each item is one check, with a link to the article or source that explains it. The list is long because each item comes from a real failure; skip the ones that don't apply to your world.
@@ -30,7 +31,7 @@ Work through this list before every publish. Each item is one check, with a link
 
 ## Content limits
 
-11. Put a trait's narrator rules in the first 1,000 characters of `traitNarrativeEffects`, and keep description plus narrative effects under 6,000. See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
+11. Put a trait's narrator rules early in `traitNarrativeEffects` (the Voyage team reported a 1,000-character read; our tests saw later rules followed), and keep description plus narrative effects under 6,000. See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
 12. Keep story instructions to at most 30,000 serialized characters, and each instruction section to 5,000 (8,000 in `generateNPCIntents`), counted as JSON. See [AI task instructions and generation settings](ai-instructions.md#how-instruction-text-is-shaped-and-measured).
 13. Keep each game mode within its publish limits: `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000 each, `askTheNarratorPrompt` 1,000, and 100,000 for all modes together. Drafts accept more. See [Game modes and difficulty](game-modes.md#game-modes).
 14. Keep each trigger within the 10,000-character limit, which is checked only at publish. See [Saving and publishing safely](safe-saves.md).

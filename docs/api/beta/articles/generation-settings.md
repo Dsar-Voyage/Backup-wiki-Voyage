@@ -12,6 +12,7 @@ evidence:
   - "Live play in test worlds, Sep 2026: travel encounters with encountersEnabled on and off"
   - "Field survey of 2 real worlds per branch, 2026-12-08 (entry counts only)"
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the creator's random-name button drew three names from the world's randomNames; strength 11 showed a +2 check modifier"
 summary: "What each field of attributeSettings does and accepts, and how the seed, archetype, encounter and name settings feed the text Voyage generates, with what is still untested."
 ---
 These world settings shape what Voyage makes up while a game runs: the numbers behind a character's attributes, and the raw material the AI draws on when it writes new NPCs, places, travel encounters and names. They all sit at the top of `initialGameState`, outside `entities`. Their blank-world values are the same on prod, beta and alpha, and every validator answer on this page was the same on all three branches at the draft and publish stages.
@@ -51,7 +52,7 @@ The one cross-check is on premade characters: an attribute above `maxStartingAtt
 
 ### How an attribute modifies a check
 
-In December 2026 checks on prod and alpha, a character with strength 8 had `strength −5` in the modifier list of every athletics check (more than 20 checks). That fits (8 − 10) × `attributeBonusModifier` (2.5) = −5. We saw only one attribute value, so the formula is not confirmed. Untrained skill checks include the linked attribute modifier ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)). The other check terms are in [Engine formulas](engine-formulas.md#skill-checks).
+In December 2026 checks on prod and alpha, a character with strength 8 had `strength −5` in the modifier list of every athletics check (more than 20 checks). That fits (8 − 10) × `attributeBonusModifier` (2.5) = −5. In a round 6 test, strength 11 showed `strength +2`, which fits (11 − 10) × 2.5 = 2.5 shown rounded down. Two values fit, so the formula is likely but not fully confirmed. Untrained skill checks include the linked attribute modifier ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)). The other check terms are in [Engine formulas](engine-formulas.md#skill-checks).
 
 ### attributeStatModifiers
 
@@ -125,7 +126,7 @@ We have not isolated `encounterElements` itself: no test has shown a custom entr
 - A multi-word key, an empty list and `{}` validate.
 - Each replacement can be 64 characters at publish: 65 failed at publish on all three branches (validator code `name-filter-replacement`), and the prod and beta size probes put the draft limit at 96. We found no limit on how many entries or replacements.
 
-[`randomNames`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/randomNames.html) holds two lists, `male` and `female`, with 63 names each. A third list draws an `unknown-field` warning. No source says when the engine draws from them.
+[`randomNames`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/randomNames.html) holds two lists, `male` and `female`, with 63 names each. A third list draws an `unknown-field` warning. No source says when the engine draws from them. In a round 6 prod test (December 2026), the character creator's random-name button gave three names, all from the world's lists. The one NPC the game generated in that test had a name from neither list, which is too little to judge.
 
 Neither setting changes names you wrote on your own records, as far as any source says.
 
@@ -186,7 +187,7 @@ This validated at the draft and publish stages on prod, beta and alpha, with 0 e
 - The attribute check formula at any value other than 8.
 - How author seeds and archetypes are picked, and whether a custom entry shows up in a generated NPC, location or region.
 - Whether a custom `encounterElements` entry shows up in an encounter.
-- The name filter and random names in play.
+- The name filter in play, and whether generated NPCs draw from `randomNames`.
 
 ## Summary
 

@@ -14,6 +14,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: health set to 0 without permadeath: Near Death, Dying, Recover, then the next day at the inn with 28 of 80 health and the death instructions' closing line; no permadeath option at game setup"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: end-game with empty end instructions still closed with a short ending paragraph; after any ending the send button was disabled"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: permadeath true: Near Death, Dying, Dead with only Continue buttons, a past-tense epilogue ending on the lose instructions' closing line, a 'You Lost' banner and a disabled text box"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: win-game in a quest's onCompleteEffects ended the game but closed on a generic line, not the win text's sentence; lose-game from a QuestTrigger ended the game on the lose sentence; a companion at 0 with no revive went Near Death then Dying and stayed behind when the party moved; an off-scene NPC set to 0 got no card; win instructions of 20,001 characters validated"
 summary: "How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs."
 ---
 A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
@@ -111,7 +112,7 @@ Three trigger effects end a game. The validator gives all three the same shape o
 
 Both extra fields are optional; the bare `{ "type": "win-game" }` validates. Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`. There is no `game-over` effect.
 
-The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room ([Beta, July 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1528853176541774045); [Alpha, July 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1527077397554528467)). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. In a December 2026 prod test, each effect used its own instruction: `win-game` the `win` text, `lose-game` the `lose` text and `end-game` the `end` text. Each text asked for a different closing sentence, and that sentence was the last line of the final story every time. The game then showed a banner ("You Won", "You Lost" or "The Game Is Over", each with "Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. After `end-game` the text box still took typing, but the send button was disabled and pressing Enter did nothing, so play is over in practice.
+The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room ([Beta, July 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1528853176541774045); [Alpha, July 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1527077397554528467)). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. In a December 2026 prod test, each effect used its own instruction: `win-game` the `win` text, `lose-game` the `lose` text and `end-game` the `end` text. Each text asked for a different closing sentence, and in that test the sentence was the last line of the final story every time. A later test (round 6) broke the pattern once: a `win-game` fired from a quest's `onCompleteEffects` ended on a generic line ("The adventure reaches its victorious end.") instead of the sentence the `win` text asked for, so don't count on an exact closing line. The game then showed a banner ("You Won", "You Lost" or "The Game Is Over", each with "Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. After `end-game` the text box still took typing, but the send button was disabled and pressing Enter did nothing, so play is over in practice.
 
 With the `end` instructions left empty (`""`), the ending still came: the narrator closed the scene with a short paragraph that read like a soft ending ("The morning, and the story, close on a good ring."), and the same banner followed. Empty text works, but it gives you no say over the last lines.
 
@@ -120,6 +121,8 @@ The ending effects validated in all three places that take effects:
 - a `TriggerDefinition`;
 - a `QuestTrigger`;
 - a quest's `onCompleteEffects`.
+
+**In play (round 6, December 2026, prod):** both less common places worked. A `win-game` in a quest's `onCompleteEffects` ended the game on the turn the quest completed ("You Won" banner, Play Again, a greyed-out action box). A `lose-game` in a `QuestTrigger` whose only condition was an action keyword ended the game the same turn, with the "You Lost" banner; its last line was the `lose` text's closing sentence, and the State Editor named the quest trigger under the party's End Game State. A length probe found no limit on the `win` instructions: 20,001 characters validated at draft and publish.
 
 ## Example triggers
 
@@ -209,6 +212,8 @@ The engine tracks NPC health and death on its own; see [NPC records](npc-records
 **From our own tests on test worlds:**
 
 - **Low health does not keep an ally down.** A companion whose health a trigger held at 1 still got up and fought when the player ordered it, then went down again. Allies the player orders act and deal damage even outside the party and at 1 health. Taking them out of the party did not block it (Nov 2026).
+- **A companion at 0 health with no revive (round 6, December 2026).** A trigger set a party companion's health to 0. Her strip badge read "Near Death", then "Dying" the next turn, and she kept talking in the story. When the party moved on, she stayed behind at the inn, which fits the December 2 note above (the party panel could not be read to confirm).
+- **An off-scene NPC set to 0 (round 6).** `npc-health` `set` 0 on an NPC who was not in the scene left him at 0 health with no card and no mention in the story.
 - **Subdued can come early.** In bare-handed fights, the first strike that landed often came back as Subdued, even against a target at full health. Later strikes dealt normal damage. Rules added to the AI instructions did not change this in 6 of 6 runs, and no documented setting controls it (Dec 2026).
 
 If an NPC must stay down, the engine will not do it for you. Your world has to say so in its own text or triggers, and you should test it.
@@ -222,7 +227,8 @@ Every probe on this page got the same answer on prod, beta and alpha: the `endGa
 - `endGame` needs `win`, `lose` and `end`, each with a matching `endCondition` and an `instructions` string.
 - `death` needs `permadeath` and `instructions`. Studio labels `instructions` "Resurrection instructions": it guides revivals and the final permadeath ending, not ordinary injuries.
 - The blank world's health resource text also carries death and revival rules.
-- `win-game`, `lose-game` and `end-game` end a game from a trigger, a quest trigger or `onCompleteEffects`. `endScope` and `othersOutcome` are optional; their multiplayer behavior is untested here.
+- `win-game`, `lose-game` and `end-game` end a game from a trigger, a quest trigger or `onCompleteEffects`; all three places worked in play. `endScope` and `othersOutcome` are optional; their multiplayer behavior is untested here.
+- The narrator usually ends on the closing sentence your ending text asks for, but not always: one `win-game` from `onCompleteEffects` ended on a generic line.
 - No condition reads party health; `player-resource` on `health` reads the player's own health, and `lessThanOrEqual` 0 matched in play.
 - At 0 health without permadeath, the game did not end: Near Death and Dying gave way to a Recover turn, the character woke the next day with some health back, and the `death` instructions shaped that scene.
 - With `permadeath` true, 0 health led through Near Death and Dying (Continue only) to death, an epilogue that ended on the `lose` closing line, a "You Lost" banner and a locked text box.

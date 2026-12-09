@@ -11,6 +11,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
   - "Live play in our test worlds, Sep-Dec 2026: character-creator Generate, encounter instructions, travel settings, NPC update output, resource updates, new games after a world change"
   - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; questGenerationGuidance shaped the titles of four generated quests"
 summary: "Every aiInstructions task in a blank world with its default size and save limits, plus the generation settings around it: narrator style, story settings, seeds, archetypes, encounters, names, tips, other and location settings."
 ---
 A Voyage world carries the text its AI tasks read. Most of it sits in `initialGameState.aiInstructions`, one entry per task. The rest is a set of world settings that feed generation: the narrator style, the world background, seed and archetype lists, encounter elements, name lists and tips. This page lists each one with its blank-world default, the limits the validator enforces, and what the patch notes say it does.
@@ -84,7 +85,7 @@ The published limits match what the notes announced: story instructions up to 30
 ### Instruction text outside aiInstructions
 
 - **Game modes** carry `instructions`, `npcIntentInstructions` (5,000 characters) and `askTheNarratorPrompt`. See [Narrator and intents](narrator-and-intents.md).
-- **Trait narrative effects.** The Voyage team reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`. We have not measured this. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
+- **Trait narrative effects.** The Voyage team reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`. Our December 2026 tests saw rules after characters 1,040 and 1,500 still followed. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
 - **Resources** have usage instructions. See the `generateActionInfo` note above.
 
 ## Generation settings
@@ -104,7 +105,7 @@ Two names asked about often do not exist as written. There is no `archetypes` ke
 | `worldBackground` | `""` | yes | 5,000 (7,500), `game-state.limit.story-world-background` |
 | `questGenerationGuidance` | `""` | no | 5,000 (7,500), `game-state.limit.story-quest-generation-guidance` |
 
-Studio gave clearer guidance for world backgrounds and quest generation in [Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986). The default NPC details text points the AI to `worldBackground` for the setting. See [storySettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/storySettings.html).
+Studio gave clearer guidance for world backgrounds and quest generation in [Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986). In a round 6 prod test (December 2026), a `questGenerationGuidance` asking for quest titles that begin with one word was followed by all four generated quests we saw, across three games. A `worldBackground` detail did not come up in one short daytime visit, which settles nothing. The default NPC details text points the AI to `worldBackground` for the setting. See [storySettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/storySettings.html).
 
 ### authorSeeds
 

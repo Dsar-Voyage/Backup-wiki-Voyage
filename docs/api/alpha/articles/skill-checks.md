@@ -13,6 +13,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: skill-check records list skill, difficulty, tier (name, id, rank of 7, magnitude, isSuccess), tick and modifiers, with no roll or score; action-success-level lessThan 'success' matched Failure, Mixed Results and Basic Success"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: firstSuccessfulTierId 'success' made Basic Success and Mixed Results isSuccess false; only Success was true"
   - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: successBonus 50 gave four critical-success attacks and -50 gave critical failure and mixed results; no damage line names it"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: skill-value read 0 for an untrained skill and 6 for a trained one with +5 gloves; maxSkillLevel 25 capped a set of 40; baseXPFromSkillUpgrade 77 was the fixed part of skill level-up XP"
 summary: "How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls."
 ---
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
@@ -188,7 +189,7 @@ A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`
 
 | Key | Default | What the evidence says |
 | --- | --- | --- |
-| `maxSkillLevel` | 25 | Not explained in the notes. |
+| `maxSkillLevel` | 25 | Not explained in the notes. In a round 6 test, `player-skill` `set` 40 gave 25. |
 | `maxSkillSuccessLevel` | 25 | When set, the cap applies across skills, attributes, abilities, random-roll bonuses and context modifiers ([Beta, April 24](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1497374721711276092)). |
 | `newSkillGenerationEnabled` | `true` | `false` stops Voyage from inventing new skills in play, so characters keep the world's skills ([Beta, June 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512601707299733554)). |
 | `skillTypeDifficultyBonus` | `{ none: 0, magic: 0, combat: 0, utility: 0 }` | Not explained in the notes. An extra key validated with no warning. |
@@ -196,8 +197,8 @@ A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`
 | `skillXPRewards` | `{ small: 40, medium: 60, large: 100, huge: 150 }` | Not explained in the notes. |
 | `xpFromNewSkill` | 200 | Not explained in the notes. |
 | `trainingCooldown` | 10 | Not explained in the notes. |
-| `charXPPerSkillLevel` | 5 | Not explained in the notes. |
-| `baseXPFromSkillUpgrade` | 125 | Not explained in the notes. |
+| `charXPPerSkillLevel` | 5 | Not explained in the notes. Our tests: character XP from a skill level-up is this × the new skill level + `baseXPFromSkillUpgrade` ([Engine formulas](engine-formulas.md#player-health-and-levels)). |
+| `baseXPFromSkillUpgrade` | 125 | Not explained in the notes. In a round 6 test set to 77, it was the fixed part of the character XP a skill level-up gives (3,577 at level 7). |
 | `startingXPToLevelUpSkill` | 100 | Not explained in the notes. |
 | `additionalXPRequiredPerSkillLevel` | 40 | Not explained in the notes. |
 | `baseChanceToLearnNewSkill` | 0.1 | Not explained in the notes. |
@@ -221,7 +222,8 @@ This validated at draft and publish on all three branches, with the Skill record
 
 - **Use the skill id.** The skill's name (`"Seamanship"`) or an unknown id (`"lockpicking"`) drew a warning, "references missing skills", and the world still validated at publish. The blank-world skills are named by their ids, such as `"athletics"`.
 - **`value` is a number.** `"5"` was an error.
-- **A player without the skill.** Since [Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192), skill conditions treat a missing skill as level 0. The prod and beta notes do not mention this yet.
+- **A player without the skill.** Since [Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192), skill conditions treat a missing skill as level 0. The prod and beta notes do not mention this yet, but a round 6 prod test (December 2026) agreed: an untrained athletics read 0, even with +5 gloves equipped.
+- **Item bonuses count once the skill is trained.** After a trigger raised athletics by 1, `skill-value` read 6 (1 plus the gloves' 5), and the skill showed under Trained Skills.
 
 ### Changing skills and attributes
 

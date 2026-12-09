@@ -13,6 +13,7 @@ evidence:
   - "A trigger gated on game-tick = 0 once failed to fire in a fresh game, 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: tick +1 on each of 15 turns including travel, sleep and a one-hour wait; planning-phase scripts saw the time before the turn's change, state-phase scripts after it; time-of-day set to night held on the next turn"
   - "Live play on a private production test world (engine v38), round 5, Dec 9, 2026: a place with only a night location-image trigger kept the night image the next morning and on return; a paired morning trigger restored the day image; the time-of-day trigger fired every matching turn wherever the party was; the area image switched to night, and its return to day was not confirmed on screen"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: day subtract stopped at Day 1; a script-pushed function value did nothing; set midnight showed at the end of the turn, unseen by same-turn conditions, and night and midnight matched separately; game-tick equals 0 fired at the opening in the state phase, not in the planning phase"
 summary: "Voyage keeps an in-game day counter and time of day that triggers can check and change, while the narration decides how much time passes."
 ---
 Voyage keeps an in-game day counter and a time of day. Triggers can check both and change both. How much time passes in play, though, follows what the narration says, not distance or turn count. This page covers what the validator accepts, what we saw in play, and the pitfalls that cost us the most.
@@ -46,7 +47,11 @@ The same test showed when each phase sees the clock. A planning-phase script log
 | [`day`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-day) | `add`, `subtract`, `set` | number | `{"type": "day", "operator": "add", "value": 1}` |
 | [`time-of-day`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-time-of-day) | `set` only | one of the seven values | `{"type": "time-of-day", "operator": "set", "value": "evening"}` |
 
-The validator's shape line for `day` also lists a function as a value (`value: (number | <function1>)`), as it does for `item-add` quantities and the `player-level`, `player-experience`, `player-skill` and `player-attribute` values. JSON has no function type, so a world file can only send a number there. We have not tested whether a script can push a function value, or what it would do.
+The validator's shape line for `day` also lists a function as a value (`value: (number | <function1>)`), as it does for `item-add` quantities and the `player-level`, `player-experience`, `player-skill` and `player-attribute` values. JSON has no function type, so a world file can only send a number there. In a round 6 prod test (December 2026), a script that pushed a `day` effect with a function as `value` changed nothing and logged no error.
+
+Probes of the same round give the value rules: `set` 0 and `subtract` 5 validated, while `set` -2, `add` -1, `add` 1.5 and a `multiply` operator were errors. In play, `subtract` 1 took the clock from Day 2 to Day 1, and `subtract` 5 on Day 1 left it on Day 1: the day did not go to 0 or below. `day` conditions for 0 or less never matched.
+
+A `time-of-day` `set` to `midnight` showed in the header ("Day 1 - Midnight") at the end of that turn, and that turn's narration already described midnight. A condition in the same turn still saw the old time. On the next turn `equals` `midnight`, the regex `^(night|midnight)$` and `contains` `night` matched, and `equals` `night` did not: `night` and `midnight` are separate values.
 
 ## Example triggers
 
@@ -119,7 +124,7 @@ A night image does not switch back by itself. The `location-image` effect has on
 
 **Dates in prose.** The narrator cannot reliably count days on its own. Keep dates in a lore entry and a "days left" table. See [Getting reliable behavior from the narrator](narrator-reliability.md#tracking-dates-and-countdowns).
 
-**Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Check your start triggers on turn 1.
+**Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game. In round 6 (December 2026, prod), a state-phase trigger on `game-tick` `equals` 0 fired at the opening in three new games, and its planning-phase twin never did. Keep opening triggers in the state phase, and check your start triggers on turn 1.
 
 **Date markup lines.** If your narrator writes markup-only lines such as `[DATE: …]`, voice narration skips them. The [alpha note](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1557817612145262774) says the lines stay visible on screen. The [prod](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1559238294921945218) and [beta](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1558243594559557632) notes say narration no longer stalls on them.
 

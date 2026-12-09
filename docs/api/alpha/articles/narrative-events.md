@@ -12,6 +12,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jul 7, Jul 10, Aug 25, Sep 15), Alpha (Jul 1, Jul 8, Sep 10, Oct 16), Prod (Aug 25, Sep 21)"
   - "Live play in large test worlds, Oct-Nov 2026: stopped events, completion timing, a saved game's event records"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not; an event with a story completion check started and completed on the same turn (turnsActive 1 of 2)"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: narrative-event-status read the state from before that turn's changes; events completed after 0 to 2 turns; two starts in one trigger started neither; an event's onCompleteEffects started the next event the same turn; a narrative-event Next Step showed with an Open active quest button and outlived the event; a quest completed with its event"
 summary: "How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends."
 ---
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
@@ -87,7 +88,7 @@ The [`narrative-event-status`](https://dsar-voyage.github.io/Backup-wiki-Voyage/
 { "type": "narrative-event-status", "eventId": "evnt0001", "operator": "equals", "value": "active" }
 ```
 
-Compare against the four status values: `inactive`, `active`, `stopped`, `completed`. The validator does not check the value: `"finished"` validated without a warning on every branch, and would simply never match. A missing `eventId` is a reference warning, as with the start effect.
+Compare against the four status values: `inactive`, `active`, `stopped`, `completed`. In round 6 play (December 2026, prod), `active`, `inactive` and `completed` all matched when expected. A reader saw the status from before that turn's event changes: on the turn an event started, it still read `inactive`. The validator does not check the value: `"finished"` validated without a warning on every branch, and would simply never match. A missing `eventId` is a reference warning, as with the start effect.
 
 ## Events and quests
 
@@ -174,6 +175,10 @@ These come from live play in large test worlds. They are observations, not docum
 - **An event can end stopped instead of completed.** The engine stopped one event when it judged the player had turned away from it (the player asked about an injured character just as the event ended). The stopped event did not run its `onCompleteEffects`, so the flags they wrote were never set. If later content depends on those flags, also handle the `stopped` status, for example with a recurring trigger that reads `narrative-event-status` and checks the story.
 - **Typed starts matter.** In the same world, when the engine resumed events it re-ran only triggers whose typed effects list held `narrative-event-start`. Starts pushed by a [trigger script](trigger-scripts.md) were invisible to it. Prefer the typed effect.
 - **Completion timing.** Events completed close to their `targetTurns` once the story showed their end (12 of 12 in one series). The engine decides completion from the story: in another world it once closed an event earlier than the beats intended.
+- **Events can end within their first turn (round 6, December 2026).** Of four events with `targetTurns` 2 to 4, one completed at 2 turns, one after 1 turn, and two on the very turn they started.
+- **Two starts in one trigger started neither (round 6).** A trigger with two `narrative-event-start` effects, fired while another event was running and completing, left both new events inactive at 0 turns, with no card. Start one event per trigger.
+- **`onCompleteEffects` chained (round 6).** One event's `onCompleteEffects` started the next event on the same turn it completed, and their storage writes landed.
+- **A Next Step from an event (round 6).** `party-next-step-set` with `source: "narrative-event"` showed above the action box as "Objective: …" with an "Open active quest" button, and the line stayed after the event ended. A quest that waited on `narrative-event-completed` completed with its event.
 - **Describe the end as a story moment.** Beats that told the engine to complete "on any day after" a date did not work. Rewording the end as something the story shows did.
 - **Long structured events need triggers.** For tournaments, rotations or exams with many steps, rules alone did not keep the narrator on track. A step counter and a story note per step did; see [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
 

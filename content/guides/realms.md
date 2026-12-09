@@ -12,6 +12,7 @@ evidence:
   - "Field survey of 35 realms per branch, 2026-12-08 (name, basicInfo and initialKnown on every one)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 9, Oct 26, Nov 2, Nov 9, Nov 13, Nov 17, Dec 2), Beta (Jun 12, Oct 23, Oct 29, Nov 5), Alpha (Oct 21, Oct 23, Oct 28, Nov 4, Nov 13, Dec 9), 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: one story question discovered an undiscovered region and its realm; the realm list showed it as Known, heard of, not visited; npc-realm matched the realm id and never the name"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-realm alone changed the realm but kept the party in a region of the old realm; the party-realm condition matched the realm id"
 summary: "How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm."
 ---
 A realm is the top level of a Voyage map. A world can hold several realms side by side: a mortal world and a spirit world, two planets, a city above and the tunnels below. Each realm holds its own regions, and players discover and travel between them. This page covers how realms link to the rest of the map, what the validator accepts, what the patch notes promise about realm travel, and what we have tested.
@@ -128,7 +129,7 @@ Triggers can move the party with [`party-realm`](../effects.html#e-party-realm) 
 }
 ```
 
-We have not yet tested `party-realm` in play. In particular, we don't know which region, location and area a `party-realm` effect alone puts the party in, which is why the example sets all four levels. Given a region id instead of a realm id, the effect drew `invalid-reference` ("references missing realms"), a warning only.
+In a round 6 prod test (December 2026), a `party-realm` effect alone changed the party's realm, but the party stayed in a region of the old realm, at one of that region's locations. That is why the example sets all four levels. The `party-realm` condition matched the realm's id the next turn, never its name. Given a region id instead of a realm id, the effect drew `invalid-reference` ("references missing realms"), a warning only.
 
 ## Different rules in each realm
 
@@ -170,8 +171,8 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 
 ## Not yet tested in play
 
-- Where `party-realm` alone puts the party, and whether moving into an unknown realm discovers it.
-- The `party-realm` condition, including on the turn the party arrives.
+- Whether moving into an unknown realm discovers it.
+- The `party-realm` condition on the turn the party arrives.
 - How travel points are defined and whether they show for trigger-based travel.
 - What the narrator reads from a realm's `basicInfo`.
 
@@ -180,7 +181,7 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 - Realms sit above regions. On prod and beta, `Region.realm` names the realm; a region can also have no realm. Bad realm ids are warnings only.
 - A `Realm` holds `name`, `basicInfo` and `initialKnown`. There is no instructions field and no realm-hidden effect.
 - Undiscovered realms stay hidden until a trigger reveals them with `known-entity` or the story mentions one of their regions.
-- The notes describe travel points on the map; how they are defined in the world file is not in our sources. Triggers can move the party with `party-realm` plus the region, location and area effects (untested in play).
+- The notes describe travel points on the map; how they are defined in the world file is not in our sources. Triggers can move the party with `party-realm` plus the region, location and area effects; `party-realm` alone left the party in its old region.
 - For per-realm rules, gate a story note on `party-realm` by id. `npc-realm` matches ids, never names.
 
 **Read more:** [Places: hidden, discovered and moving](../guides/places.md), [Region maps and world maps](../guides/region-maps.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Trigger recipes](../guides/trigger-recipes.md), [Limits](../reference/limits.md).

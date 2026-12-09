@@ -10,6 +10,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: the setup screens in order, the opening as tick 0, a hidden quest listed in startingQuests offered at the opening, startingItems arriving equipped"
   - "Our field notes from test worlds on engine v37, Oct-Nov 2026: names in the opening text placed before triggers ran, a turn-0 random roll repeating across new games, loaders killed on the opening turn, a Random start opening in an arbitrary region"
   - "A November 2026 test world: player-level set at the opening showed 19 Level Up cards (see Levels, XP, abilities and resources)"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a start with a default text and a location opening showed only the location opening; story-start by id fired at tick 0, by name never; the default start was listed second"
 summary: "What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most."
 ---
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
@@ -51,7 +52,7 @@ Voyage does not publish a startup order. This is what our evidence shows, in the
 
 1. **The opening is turn 0.** In December 2026 tests on production, the opening scene was tick 0 and the first player action was tick 1. Studio AI Playtests also call the opening turn 0 and do not charge for it (official agent guide; see [Studio AI Playtests](../guides/ai-playtests.md)).
 2. **Named people are placed first.** In our v37 test worlds, characters named in a start's text were placed into the start area before any trigger ran. We have not rechecked this on v38.
-3. **The opening is written, or read as you wrote it.** Without `authoredOpening`, the AI writes the opening from the `storyStart` text and the `generateInitialStart` task (see [Writing the AI task instructions](../guides/writing-ai-instructions.md#generateinitialstart)). With it, players see your prose exactly as written, with no generation wait ([Alpha, November 16](../alpha/changelog.html#r-1572046889065644044); [Prod, November 19](../prod/changelog.html#r-1573098564966547577)).
+3. **The opening is written, or read as you wrote it.** Without `authoredOpening`, the AI writes the opening from the `storyStart` text and the `generateInitialStart` task (see [Writing the AI task instructions](../guides/writing-ai-instructions.md#generateinitialstart)). With it, players see your prose exactly as written, with no generation wait ([Alpha, November 16](../alpha/changelog.html#r-1572046889065644044); [Prod, November 19](../prod/changelog.html#r-1573098564966547577)). In a round 6 prod test (December 2026), a start with both a default `text` and a `locationOpenings` entry for its location showed only the location opening; the default `text` did not appear, though it was in the game state.
 4. **Starting quests and items arrive.** A quest listed in `startingQuests` was offered at the opening even though its own `status` was `hidden`: the start wins ([Quests and story arcs](../guides/quests-and-arcs.md)). Items in `startingItems` arrived already equipped ([Items](../guides/items.md)). Starting companions placed in another area appear in the opening scene, according to [Beta, May 29](../beta/changelog.html#r-1510036095545376889).
 5. **Setup triggers run after the opening narration.** The notes say story-start conditions let you give each start its own resources, quests or other setup "after the opening narration" ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). We have not timed this ourselves.
 
@@ -128,7 +129,7 @@ An unfinished Write Your Own opening in an official public lobby no longer repla
 
 ## The default start
 
-`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default (preselect it, list it first) is not yet tested in play.
+`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default is not settled: in one round 6 test, the default start was listed second, after another start, and we could not read whether it was preselected.
 
 ## Different setup for each start
 
@@ -170,7 +171,7 @@ This start and trigger validated at the draft and publish stages on prod, beta a
 }
 ```
 
-Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in [Beta, May 13](../beta/changelog.html#r-1504211243676733490). We have not yet tested the `story-start` condition in play on v38, including whether it fires on the opening turn or the first action.
+Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in [Beta, May 13](../beta/changelog.html#r-1504211243676733490). In round 6 tests on prod (December 2026), a state-phase `story-start` trigger with the start's id fired at tick 0, the opening, in two different starts. The same trigger written with the start's name never fired.
 
 Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See [Designing traits](../guides/designing-traits.md#gating-by-story-start).
 
@@ -202,10 +203,9 @@ The fields, the required list and every validator answer on this page were the s
 
 ## Not yet tested in play
 
-- How a fixed opening shows `sceneNPCs` and `locationOpenings`, and whether `storyStart` is still read when one is present.
+- How a fixed opening shows `sceneNPCs`, whether `storyStart` is still read when one is present, and when the default `text` shows (one test showed only the location opening).
 - What `allowPlayerInput` does, and what `isDefault` changes on the setup screen.
 - Whether a start's `questGenerationGuidance` steers generated quests.
-- When a `story-start` trigger first fires on v38.
 
 ## Summary
 
@@ -213,6 +213,6 @@ The fields, the required list and every validator answer on this page were the s
 - The opening is turn 0. A hidden quest listed in `startingQuests` is offered, and starting items arrive equipped. The notes say story-start setup runs after the opening narration.
 - `authoredOpening` needs `text` and `sceneNPCs`. A missing scene NPC, or an opening for a location not in `locations`, is a validation error.
 - A start named `Write Your Own` lets the host type the opening. `allowPlayerInput` is a known boolean field; what it does elsewhere is untested.
-- Check starts with the `story-start` condition by id, keep exactly one default, and test every start's first turn in a new game.
+- Check starts with the `story-start` condition by id (it fires at the opening; names never match), keep exactly one default, and test every start's first turn in a new game.
 
 **Read more:** [Character creation](../guides/character-creation.md), [Designing traits](../guides/designing-traits.md), [Writing the AI task instructions](../guides/writing-ai-instructions.md), [Quests and story arcs](../guides/quests-and-arcs.md), [Time and the clock](../engine/time-and-clock.md), [Limits](../reference/limits.md).

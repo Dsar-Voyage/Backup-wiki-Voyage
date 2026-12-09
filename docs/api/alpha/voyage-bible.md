@@ -10129,7 +10129,7 @@ Production moved to v38 on 2026-12-02, and the December 2 patch notes announced 
 
 ### Before you publish: a checklist
 
-_A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step._ Verified 2026-12-08.
+_A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step._ Verified 2026-12-09.
 
 Evidence:
 
@@ -10140,6 +10140,7 @@ Evidence:
 - Official agent guide for each branch, sections Safe world edit loop, Endpoint families, Measure a change and Revision history and restore, fetched 2026-12-08 [official]
 - Blank world snapshot for each branch: nine social_npc_* starter triggers, 2026-12-08 [official]
 - Game mode publish limits from POST /validate length probes, 2026-12-08 (Game modes); aiInstructions section limits (AI task instructions); trailer eligibility from Prod Oct 19 and Nov 13 notes (Trailers and gameplay videos) [validator 2026-12-08]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
 
 Work through this list before every publish. Each item is one check, with a link to the article or source that explains it. The list is long because each item comes from a real failure; skip the ones that don't apply to your world.
 
@@ -10158,7 +10159,7 @@ Work through this list before every publish. Each item is one check, with a link
 
 #### Content limits
 
-11. Put a trait's narrator rules in the first 1,000 characters of `traitNarrativeEffects`, and keep description plus narrative effects under 6,000. See Getting reliable behavior from the narrator.
+11. Put a trait's narrator rules early in `traitNarrativeEffects` (the Voyage team reported a 1,000-character read; our tests saw later rules followed), and keep description plus narrative effects under 6,000. See Getting reliable behavior from the narrator.
 12. Keep story instructions to at most 30,000 serialized characters, and each instruction section to 5,000 (8,000 in `generateNPCIntents`), counted as JSON. See AI task instructions and generation settings.
 13. Keep each game mode within its publish limits: `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000 each, `askTheNarratorPrompt` 1,000, and 100,000 for all modes together. Drafts accept more. See Game modes and difficulty.
 14. Keep each trigger within the 10,000-character limit, which is checked only at publish. See Saving and publishing safely.
@@ -10232,7 +10233,7 @@ Work through this list before every publish. Each item is one check, with a link
 
 ### Troubleshooting: symptom, cause, fix
 
-_Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence._ Verified 2026-12-08.
+_Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence._ Verified 2026-12-09.
 
 Evidence:
 
@@ -10241,6 +10242,7 @@ Evidence:
 - Validator message notes on this wiki's Validator messages page, built from the validator probes, 2026-12-08 [validator 2026-12-08]
 - Validator codes quoted in the Validator errors and warnings section come from the POST /validate runs recorded in each linked article, 2026-12-08 [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Prod (Nov 19, Dec 5), Beta (Dec 4), Alpha (Nov 16) [patch note, untested]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
 
 This page is an index. Each entry names a symptom, gives the cause and the fix in a sentence or two, and links to the article that holds the evidence. If your problem is a validator message, start with Validator messages. To check a world file before you save it, use the World checker.
 
@@ -10442,7 +10444,7 @@ Each entry below quotes the code the validator returned in our probes. The Valid
 
 ##### The narrator ignores the later rules in a trait
 
-**Cause:** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects.
+**Cause:** Often the rule's place in the text or how it is worded. As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. In our December 2026 tests, rules after characters 1,040 and 1,500 were still followed on some turns, so length alone may not be the cause.
 
 **Fix:** Put the rules the narrator must follow first, and keep flavor in the description. See Getting reliable behavior from the narrator.
 
@@ -10558,6 +10560,7 @@ Evidence:
 - Field notes from test worlds on engine v37, Oct 2026: action-text regex takes no flags; patterns match words, not intent; a start with no locations opened in an arbitrary region [tested v37 2026-10] [retest due]
 - Validator length probes, 2026-12-08, as recorded in Limits and AI task instructions: narratorStyle 2,000 and worldBackground 5,000 characters at publish [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 5, Oct 12, Dec 5), Alpha (Aug 19, Nov 9), 2026 [patch note, untested]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: action-text equals and contains were case-sensitive [tested prod v38 2026-12-09]
 
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
 
@@ -10868,7 +10871,7 @@ The trigger fires when the player's typed action contains "bell", and hands the 
 
 The `action-text` condition compares the player's typed action with a string. Its operators are `equals`, `notEquals`, `contains`, `notContains` and `regex` (all conditions). The `story` effect gives the narrator an instruction, up to 1,000 characters (all effects). A sixth condition fails at publish, and a trigger applies at most 10 effects a turn (Limits).
 
-**In play:** in December 2026 prod tests, `action-text` `contains` triggers fired on the action the tester typed. The Logs showed a line naming the trigger with "condition triggered: action-text", then "effect applied:" and the effect type. A trigger with an `action-text` condition runs in the planning phase, so its story note reaches the narrator the same turn (Trigger phases). In v37 field notes, a `regex` value took no flags, and patterns matched words, not intent: "killing time" matched a violence pattern. We have not tested whether `contains` ignores letter case. To match "Bell" too, use `"operator": "regex", "value": "[Bb]ell"`, which also validated on all three branches.
+**In play:** in December 2026 prod tests, `action-text` `contains` triggers fired on the action the tester typed. The Logs showed a line naming the trigger with "condition triggered: action-text", then "effect applied:" and the effect type. A trigger with an `action-text` condition runs in the planning phase, so its story note reaches the narrator the same turn (Trigger phases). In v37 field notes, a `regex` value took no flags, and patterns matched words, not intent: "killing time" matched a violence pattern. In round 6 (December 2026, prod), `action-text` was case-sensitive: lowercase `equals` and `contains` missed an action typed with capitals. To match "Bell" too, use `"operator": "regex", "value": "[Bb]ell"`, which also validated on all three branches.
 
 **Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Tested in play · prod v38 · 2026-12-09] [Tested in play · v37 · Oct 2026] [Not yet tested · letter case in contains]
 
@@ -11080,6 +11083,7 @@ Evidence:
 - properName test: 3 of 3 live runs with no duplicate NPC, Nov 2026 [tested 2026-11]
 - Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: the routing triggers on this page [validator 2026-12-09]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the party-realm condition matched ids; with newSkillGenerationEnabled false only authored skills were offered [tested prod v38 2026-12-09]
 
 The basic guides cover where instructions go and how to word them. This page is about the harder cases: two instructions that disagree, rules that should apply only in one place, and keeping the game from inventing things your world doesn't allow. Each technique is marked with how much evidence it has. Where we have none, the page says so instead of guessing.
 
@@ -11159,7 +11163,7 @@ What we know about the pieces:
 - **Recurring notes fire every matching turn.** A time-of-day trigger fired on every matching turn, wherever the party was. Each note counts toward the turn's trigger budget (Limits).
 - **Notes lose to standing rules.** Use the note for facts about the place, not to overturn a world-wide rule (see the table above).
 - **Phrase notes as background facts.** Dialogue-style rules and example values leak into the story (Getting reliable behavior).
-- `party-realm` in play is **not yet tested**; see Realms.
+- `party-realm` matched the realm's id in play (round 6, December 2026); the effect alone does not move the party into the realm's regions. See Realms.
 
 ##### Routing inside the instruction text (not yet tested)
 
@@ -11175,7 +11179,7 @@ Voyage creates NPCs, places, regions, skills and items as the story needs them. 
 
 | Control | What it does | Evidence |
 | --- | --- | --- |
-| `skillSettings.newSkillGenerationEnabled: false` | Stops new skills, so characters keep the world's skills | Notes (Beta, June 5); not tested by us |
+| `skillSettings.newSkillGenerationEnabled: false` | Stops new skills, so characters keep the world's skills | Notes (Beta, June 5); in our round 6 games only the world's own skills were offered (a light check) |
 | NPC level ranges on regions and locations | NPCs created in play take a level from the range | Tested on alpha: NPCs created in a region set to 7-9 and a location set to 40-42 came in at 7 and 40 (Beta, May 13) |
 | `properName` on an NPC | Stops a duplicate NPC when the story uses the real name behind a title | 3 of 3 runs (NPC records) |
 | `npc-placement` effect | Puts a named NPC you wrote into the scene, instead of hoping the story names them | Tested on v38 (The scene strip) |
@@ -11350,6 +11354,8 @@ Evidence:
 - Field survey of TraitCategory and Trait fields in 2 real worlds per branch, 2026-12-08 (subcategories on 10 of 32 categories; no trait-level subcategory) [survey]
 - Narrator read limit for trait narrative effects, as reported by the Voyage team (see Getting reliable behavior from the narrator) [not yet tested]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a premade with replacesNpc left no NPC of that name in the game; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: with premadeCustomizationEnabled false the premade offered only Choose; startingPartyNPCs and startingItems of the start arrived [tested prod v38 2026-12-09]
 
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
 
@@ -11373,7 +11379,7 @@ These settings sit at the top of `initialGameState`, outside `entities`. All thr
 | Setting | Blank-world default | What the evidence says |
 | --- | --- | --- |
 | `characterCreationSettings``.customizationEnabled` | `true` | `false` turns off custom characters, so players can only pick your premade characters (Beta, July 22). |
-| `characterCreationSettings.premadeCustomizationEnabled` | `true` | `false` stops players from changing premade characters. In those worlds, a custom character can't reuse a premade's name (Prod, October 26). |
+| `characterCreationSettings.premadeCustomizationEnabled` | `true` | `false` stops players from changing premade characters. In those worlds, a custom character can't reuse a premade's name (Prod, October 26). In a round 6 prod test, the premade's details then offered only "Choose", with no way to customize. |
 | `attributeSettings` | six attributes, `strength` to `charisma` | `maxStartingAttribute` (16) is the Max Starting Attribute that premade characters must stay within (see the gotchas below). Other fields: `startingAttributeValue` (8), `startingAttributePoints` (16), `lowAttributeThreshold`, `lowAttributeTraits`, `attributeBonusModifier`, and the stat, damage and damage-reduction modifier maps. How attributes work in checks: Skill checks. |
 | `characterArchetypes` | 22 named entries, each listing drives, traits, morality and relationships | The patch notes link the archetype sections to generating NPC, location and region details (Beta, May 7). None of our sources shows the player's creator reading them. See AI task instructions and generation settings. |
 | `characterCreationMusic` | `"fantasy"` | The track that plays during character creation and the loading slideshow (Beta, May 21). See Music and audio. |
@@ -11479,7 +11485,7 @@ In v38, records you add can get server-generated ids that differ per world, and 
 - **Broken links still validate.** A missing id in a trait, category or story start draws only a warning, and the world stays valid at both stages. A missing id in `PremadeCharacter.traits` draws nothing at all, so check it by hand.
 - **Add the premade's traits first.** In December 2026, a full-document save added new traits and a premade that listed them under their temporary keys. The server rewrote other references to the new ids, but not the premade's `traits`, and the save failed with 400 "Create the entity first". Saving the traits first, reading back their ids, then adding the premade worked. The official guide says keys that are already valid 8-character ids are kept. We have not tested whether that avoids this case.
 - **Premade attributes are capped.** A premade attribute above `maxStartingAttribute` is a validation error (`game-state.invariant.premade-attribute-cap`) at draft and publish on all three branches. Lower the value or raise the cap. Studio has pointed this out since Prod, December 5. Published worlds and running games are not changed.
-- **Put the rules in the first 1,000 characters of narrative effects.** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. In one December 2026 test, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, so the cut may be looser than reported. Put the rules first anyway. See Getting reliable behavior from the narrator.
+- **Put the rules early in narrative effects.** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. Our December 2026 tests saw rules after character 1,040 (2 of 6 turns) and after character 1,500 (4 of 8 turns) still followed, so the cut, if there is one, is later. Put the rules first anyway. See Getting reliable behavior from the narrator.
 - **An empty `locations` list leaves the start to chance.** The blank world's `Random` start has empty `locations`. In a test world, a start like it opened in an arbitrary region. Give it a curated list if that matters.
 - **Customizing premades had bugs.** Customizing a premade lost its original traits until Prod, December 2. Changing a premade's traits blocked the start until Prod, December 5. If a player reports either, ask which branch they play on.
 
@@ -11495,7 +11501,7 @@ The four records have the same required fields on prod, beta and alpha. The blan
 - Traits live in trait categories, and the creator shows them in your order. `unlockedBy` and `excludedBy` accept trait ids and story start ids.
 - A premade needs `name`, `gender` and `description`. Its `attributes` must stay within `maxStartingAttribute`, and its `traits` and `replacesNpc` links are not checked.
 - A story start needs `name`, `description`, `storyStart`, `locations` and `locationAreas`. `authoredOpening` replaces the generated opening with fixed text.
-- Save new traits before a premade that lists them, and keep the key rules in the first 1,000 characters of narrative effects.
+- Save new traits before a premade that lists them, and keep the key rules early in narrative effects.
 
 **Read more:** Story starts and openings, Designing traits, Building and saving a world, Working with the v38 entity format, Skill checks, success tiers and skills, Levels, XP, abilities and resources, Items, Game modes and difficulty, Limits, Troubleshooting.
 
@@ -11635,6 +11641,7 @@ Evidence:
 - Our field notes from test worlds on engine v37, Oct 2026: gated creator steps appearing live, trigger-added traits granting no starting items, removed options left on old characters [tested v37 2026-10] [retest due]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: triggers added traits that showed on the character sheet; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns, a short trait's rule on 2 of 3 [tested prod v38 2026-12-09]
 - Narrator read limit for trait narrative effects, as reported by the Voyage team [not yet tested]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-traits set with a list replaced all traits, remove and list add worked, the condition matched ids not names; a trait rule after character 1,500 was followed; the level-up pool's traits were offered [tested prod v38 2026-12-09]
 
 Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in Character creation; this page does not repeat it.
 
@@ -11809,15 +11816,15 @@ What we know from play and the notes:
 - **Removal fixes.** Triggers that change player traits no longer remove custom traits while leaving their bonuses behind (Prod, October 26). Undoing a trigger that removed a trait no longer corrupts traits and skill bonuses (Prod, November 2). On alpha, trait names ignore capitalization and repeated adds don't duplicate a trait or its bonuses (Alpha, October 21).
 - **The narrator can change traits too.** The AI adds, updates and removes player traits more reliably since Prod, August 25.
 
-Not yet tested in play: `remove`, `set`, a list `value`, and the typed `player-traits` condition on v38.
+In round 6 (December 2026, prod): `set` with a list replaced every trait the character had, `remove` by id took one off, and `add` with a list added each. The `player-traits` condition matched a trait id with `contains`; the trait's name never matched.
 
 #### Narrative effects and the 1,000-character read
 
 `traitNarrativeEffects` is the text the narrator gets about the trait. The validator limits `description` plus `traitNarrativeEffects` together to 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`).
 
-The Voyage team reported that the narrator reads only the first 1,000 characters of narrative effects. Our one test so far does not settle it. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). So the cut may be looser than reported, or the rule may have reached the narrator another way. We are retesting with rules at other positions. Until then:
+The Voyage team reported that the narrator reads only the first 1,000 characters of narrative effects. Our tests do not bear that out. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). In a round 6 test, a rule after character 1,500 of one trait was followed on 4 of the 8 turns after the trait was added, always together with a rule at character 480 of another trait, and neither came back after the traits were removed. So the narrator saw text well past 1,000 characters in our tests. The reported limit may still apply elsewhere, so:
 
-- Put every rule the narrator must follow in the first 1,000 characters, most important first.
+- Put the rules the narrator must follow early, most important first.
 - Keep flavor for players in `description`.
 - Check lengths before you save. Nothing warns you.
 
@@ -11841,10 +11848,9 @@ Trait and trait category fields, and every validator answer on this page, were t
 
 #### Not yet tested in play
 
-- `remove`, `set` and list values of `player-traits`; the typed `player-traits` condition on v38.
-- Level-up trait pool picks and trait `requirements`.
+- Trait `requirements` in the creator.
 - `maxSelections` with subcategories, and whether a trait in no category ever shows in the creator.
-- Where the narrative-effects cut really falls (retest under way).
+- Whether any cut applies to narrative effects at all; ours followed a rule after character 1,500.
 
 #### Summary
 
@@ -11852,8 +11858,9 @@ Trait and trait category fields, and every validator answer on this page, were t
 - `unlockedBy` and `excludedBy` take trait ids and story start ids and are applied live; broken ids are warnings only.
 - A class is a category whose traits grant abilities and unlock later categories.
 - Traits only the story should grant belong in no category; they validate there, in premades and in the level-up pool.
-- `player-traits` adds, removes or sets traits by id. Adding is tested on v38; use typed triggers for records added by a save.
-- Put narrator rules in the first 1,000 characters of narrative effects; the exact cut is being retested.
+- `player-traits` adds, removes or sets traits by id; all three are tested on v38 (`set` replaces every trait). Use typed triggers for records added by a save.
+- Put narrator rules early in narrative effects. The Voyage team reported a 1,000-character read, but our tests saw rules after 1,040 and 1,500 followed.
+- Traits in `levelUpTraitPool` were offered at level-up picks under "Unlockable Traits" (round 6).
 
 **Read more:** Character creation, Story starts and openings, Levels, XP, abilities and resources, Trigger recipes, Working with the v38 entity format, Getting reliable behavior from the narrator.
 
@@ -12027,6 +12034,7 @@ Evidence:
 - POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: the starter world with a faction of Faction, Name, Description and Discovery and no Transform (valid, 0 errors, 0 warnings); the same faction with a Transform (refused before validation); a FactionPresence id that does not exist (error) [validator 2026-12-09]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026), faction presence on the region or location [patch note, untested]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a faction with initialKnown false was discovered with a 'Faction Update' card when the player named it; npc-relationship set 150 stored 100 and set -150 stored -100; a trait named like a lore entry reached the character [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: Location.factions discovered its faction on arrival; the narrator used details only lore held; relationship multiply and divide stored whole numbers, halves up; stage conditions matched names; same-turn reads saw the old score [tested prod v38 2026-12-09]
 
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
 
@@ -12088,7 +12096,7 @@ Areas have no faction field: `Area.factions` drew `game-state.schema.unknown-fie
 
 ##### What Voyage does with factions in play
 
-The notes describe these behaviors. We tested only discovery: in a December 2026 prod test, the first time the player asked about an undiscovered faction by name, a card read "Faction Update: You've discovered the faction: …" and the faction appeared in the journal. A member NPC who was never mentioned stayed out of the journal.
+The notes describe these behaviors. In round 6 (December 2026, prod), arriving at a location whose `Location.factions` listed an undiscovered faction showed "Faction Update: You've discovered the faction: …", and the story then had one of its members speak; a visual detail from the faction's text did not come up. Earlier we tested discovery by name: in a December 2026 prod test, the first time the player asked about an undiscovered faction by name, a card read "Faction Update: You've discovered the faction: …" and the faction appeared in the journal. A member NPC who was never mentioned stayed out of the journal.
 
 - **Voyage no longer makes factions.** It stopped creating or updating faction records; creator factions still appear in play and inform the AI (Beta, August 3).
 - **NPCs get factions from your list.** The blank world's `aiInstructions.generateNPCDetails.faction_affiliation` tells the AI that affiliation is optional, to use only the factions provided, and to assign one only when membership is stated or strongly implied. Prod fixed newly detailed characters getting factions they had nothing to do with (Prod, November 13).
@@ -12185,6 +12193,7 @@ What the evidence says about lore in play:
 - **Books and letters.** In-game books, letters and journals take consistent contents from their subject and the world's lore (Prod, October 26).
 - **Dates.** In our tests, a lore entry named after an event, with the date written out, kept the narrator's dates from drifting. See Tracking dates and countdowns.
 - **Trait and lore names on v38.** In an October 2026 test, before v38, a `player-traits` add of a trait never reached the character while a lore entry had exactly the same name, and renaming the lore entry fixed it. In a December 2026 v38 test on prod, the same setup worked: the trait reached the character although a lore entry shared its name. On older worlds, keep the names different.
+- **The narrator uses lore.** In a round 6 prod test (December 2026), asked about a world object, the narrator gave two details that only a lore entry held.
 - **No lore triggers.** None of the effect types the validator knows writes lore, and a guessed `world-lore` effect was rejected on all three branches.
 
 #### Relationships
@@ -12279,7 +12288,7 @@ What we saw in September 2026 play: a trigger's `npc-relationship` effect and th
 
 There is no `npc-relationship-stage` effect: the validator rejects it on all three branches. To move an NPC into a stage, `set` the score to a number inside that stage's range.
 
-The validator does not check the range of the effect's value. `"operator": "set", "value": 150` validated. In a December 2026 prod test, the engine clamped it: `set` 150 stored 100 ("Devoted") and `set` -150 stored -100 ("Nemesis").
+The validator does not check the range of the effect's value. `"operator": "set", "value": 150` validated. In a December 2026 prod test, the engine clamped it: `set` 150 stored 100 ("Devoted") and `set` -150 stored -100 ("Nemesis"). In round 6, scores were whole numbers with halves rounded up: `multiply` 1.5 on 33 stored 50, and `divide` 4 on 50 stored 13. `npc-relationship-stage` matched the stage name ("Confidant" at 50, "Warm" at 13), and a regex on stage names matched too. A condition in the same turn as a `set` still saw the old score.
 
 This trigger validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
 
@@ -12360,7 +12369,7 @@ Prod and beta answered every case in this guide the same way. Alpha differs only
 
 ### Game modes and difficulty
 
-_Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts._ Verified 2026-12-08.
+_Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts._ Verified 2026-12-09.
 
 Evidence:
 
@@ -12372,6 +12381,7 @@ Evidence:
 - POST /validate probes on the starter world, draft and publish stages, prod, beta and alpha, 2026-12-08 (nothing saved): 29 difficulty, Template, ordering and extra-field cases, 26 length cases, 5 world-setting cases, and the example below [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 12, Sep 14, Sep 28, Nov 9, Nov 13, Nov 19), Beta (Apr 26, Jun 4, Jun 12, Jun 29, Aug 13), Alpha (May 1, Jun 2, Sep 2, Sep 21, Sep 23, Nov 7, Nov 13, Nov 18, Dec 7) [patch note, untested]
 - One test world, Nov 2026: a game mode's npcIntentInstructions turned out to be why NPCs ignored a world-wide attack rule [tested 2026-11]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: five difficulty choices at setup, Medium default; difficulty changeable mid-game under Settings > Gameplay > Story Rules; no numbers observed [tested prod v38 2026-12-09]
 
 A world offers play modes through one record type, `GameMode`. Players pick a mode when they start a game. A mode can set the difficulty and add its own instructions for the narrator, for NPC planning and for Ask the Narrator. Everything else people call a "mode" is chosen by players or hosts, not stored in your world: solo or multiplayer, Creative or Voyage mode, turn timers and player limits.
 
@@ -12467,6 +12477,8 @@ What the evidence says:
 - **The stored spellings.** The 16 surveyed GameMode records use exactly five values, the same on every branch: `very easy`, `easy`, `medium`, `hard` and `very hard`, lowercase, with a space in the two-word levels (field survey, December 8, 2026). Five matches the alpha note's count. Hyphen, underscore and camelCase spellings such as `very-easy` validate too, but no surveyed world uses them, so use the spaced form. Because the validator accepts anything, a typo saves without complaint.
 - None of the notes say which numbers difficulty changes. Damage, XP and check rules are in How damage and healing are calculated, Levels, XP, abilities and resources and Skill checks, success tiers and skills. A skill check's own difficulty, such as the medium-difficulty fallback check on alpha, is a separate thing from the game's difficulty level.
 
+In a round 6 prod test (December 2026), the setup screen offered Very Easy, Easy, Medium (the default), Hard and Very Hard, and the difficulty could be changed mid-game under Settings, Gameplay, Story Rules (marked as affecting all players). The test did not show what the change does to numbers.
+
 Players can change difficulty and game mode after the game has started. They ask the Assistant or in-game Studio, and the change can be undone (Prod, September 14). On alpha, the note says game owners can change difficulty, game mode, timers and player limits this way during an active game (Alpha, September 2).
 
 Rated turns record the mode and the difficulty. The `context` of each item from `GET /feedback` covers "turn, gameMode, difficulty, room, models, story start, and the player's settings" (OpenAPI, all branches). Check it when a report could depend on the mode.
@@ -12522,6 +12534,7 @@ Evidence:
 - Live tests of trigger-run shops and item rules on test worlds, Oct 2026 [tested 2026-10]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: starting items arrived equipped and item skill bonuses showed in the skill level; a Currency-category item was spent in a story purchase; with image and tier generation off, a story-made item had neither [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: unequipping the gloves removed their +5 from the skill level and the check; re-equipping restored it [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: pickCount 3 did not change the +2 bonus shown; mediaContent did not show on the item card; a custom neck slot showed under Trinkets; item-remove of 5 with 3 held removed 3; a trigger shop charged once; the Currencies section showed the item name, not currencyName [tested prod v38 2026-12-09]
 
 Items in a Voyage world come from two places: the item records you author (`ItemDefinition`), and items the AI makes up during play. This guide covers the record, the world-wide `itemSettings`, how items reach a character, the trigger pieces that check, give and take items, and what the patch notes say about item art and AI-generated items.
 
@@ -12553,7 +12566,7 @@ These validated with no warning when added to the starter world's item:
 | `tier` | string | A key from `itemSettings.tiers`, such as `mundane` |
 | `slot` | string | A slot name from `itemSettings.itemSlots`, such as `head` |
 | `imageUrl` | string | The item's art. A made-up `uploads/...` path drew no warning, so the validator does not check the image exists |
-| `mediaContent` | string | Text the item carries, such as a book's text. Over 4,000 characters fails at publish only (`game-state.limit.item-media-content`) |
+| `mediaContent` | string | Text the item carries, such as a book's text. Over 4,000 characters fails at publish only (`game-state.limit.item-media-content`). In round 6 play it did not show on the item card; it was only in the game state. |
 
 The 4,000-character limits on descriptions and Media Content match the notes (Prod, November 9). In our probes both passed draft at 4,001 characters and failed only at publish.
 
@@ -12569,7 +12582,7 @@ Each entry in `bonuses` has this shape, from the validator's message:
 { "type": "skill", "variable": "athletics", "value": 1, "pickCount": 1 }
 ```
 
-`type` is one of `resource`, `stat`, `attribute` or `skill`. Any other type is an error. `pickCount` is optional. The validator accepts it, but no source we have explains what it does, and none of the 218 bonuses in the surveyed worlds sets it.
+`type` is one of `resource`, `stat`, `attribute` or `skill`. Any other type is an error. `pickCount` is optional. The validator accepts it, but no source we have explains what it does, and none of the 218 bonuses in the surveyed worlds sets it. A round 6 probe found it must be a positive whole number (0, -1 and 1.5 are `item-tier` errors). In round 6 play, a +2 persuasion bonus with `pickCount` 3 showed as +2 on the item card, so what it changes is still open.
 
 `variable` must name something the world defines. A wrong name is only a warning, and the warning lists what is allowed. In the blank world:
 
@@ -12589,6 +12602,8 @@ The notes treat bonuses as equipment bonuses. Equipment with skill bonuses no lo
 - `category` is case-sensitive. `"weapon"` drew `game-state.invariant.invalid-choice`: "Invalid category "weapon" … Allowed IDs: Armor, Consumable, Currency, Tool, Weapon." An unknown category is a warning at publish too, not an error.
 - `slot` must be a slot name. `"tail"` drew `invalid-choice` with "Allowed IDs: body, feet, hands, head, legs".
 - The slot's category must match the item's. A `Weapon` with `slot: "head"` drew: "Slot "head" is for category "Armor", but item category is "Weapon"." Also only a warning.
+
+In round 6 play, a custom `neck` slot for a custom `Trinket` category showed in the equipment panel under a "Trinkets" group, the item card read "Trinket · Neck", and equipping the item there applied its attribute bonus.
 
 Studio once lost slot details when you changed a slot's category. The notes say this was fixed (Prod, October 19).
 
@@ -12650,6 +12665,7 @@ Triggers can check, give and take items since October (Alpha, October 16; Prod, 
 What the probes showed:
 
 - `quantity` of `1`, or no `quantity`, validated. `0`, `-3` and `1.5` were errors (`game-state.schema.invalid-value`).
+- In round 6 play, `item-remove` with a `quantity` of 5 when the player held 3 removed all 3 (card "-3"), with no error. The narration kept mentioning the items. `player-item` matched by id: `equals` 0, `greaterThanOrEqual` 1 and an exact count all worked.
 - `target` accepts `allPlayers` and `satisfyingPlayers`. Both validated. Their effect with more than one player is untested here. The NPC side of the same idea, `satisfyingNPCs`, is in Trigger recipe 11.
 - An item that does not exist, in a condition or an effect, is only a warning at draft and publish: "triggerDefinitions.<id> references missing items "zzZZ9999"." Writing the item's name instead of its id gets the same warning.
 - There is no `item-tier` effect and no `player-item` effect. Neither is in the validator's effect list, and an `item-tier` effect was an error.
@@ -12718,11 +12734,11 @@ Why it is built this way:
 
 - `recurring: true` lets the player buy more than once.
 - The `action` condition puts both triggers in the planning phase, so the story note reaches the narrator on the same turn. See Trigger phases.
-- The coin is an authored item with category `Currency`, so `player-item` can count it. In a December 2026 prod test, such an item showed in a Currencies section of the inventory, and a purchase in the story ("I buy a loaf … for 2 Gull Marks") took 2 of them and added the loaf. No separate money counter appeared, so the item is the money.
+- The coin is an authored item with category `Currency`, so `player-item` can count it. In a December 2026 prod test, such an item showed in a Currencies section of the inventory, and a purchase in the story ("I buy a loaf … for 2 Gull Marks") took 2 of them and added the loaf. No separate money counter appeared, so the item is the money. A round 6 test agreed: the Currencies section showed the item's name and count, not `currencyName`.
 
 What our live tests in October showed for shops run by triggers and scripts:
 
-- **Purchases could apply twice.** Voyage's own item updates also settle a purchase the story describes, so a trigger-run purchase was doubled. Our fix was to store the target state (coins and each item's count), correct to it after the story, and check again the next turn. Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha, December 3; Prod, December 5). We have not retested since.
+- **Purchases could apply twice.** Voyage's own item updates also settle a purchase the story describes, so a trigger-run purchase was doubled. Our fix was to store the target state (coins and each item's count), correct to it after the story, and check again the next turn. Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha, December 3; Prod, December 5). In a round 6 prod retest (December 2026), a trigger-run purchase took 2 coins and added the item once, with no double charge.
 - **Shop scripts placed last were skipped on busy turns.** The shared planning-phase time ran out first. Put player-facing scripts at the front of the trigger list. See Trigger scripts.
 - **In a script, `check({ type: "player-item", item })` can return a map per character instead of a number.** Turn it into a number before you compare it, or an "enough coins?" test silently passes.
 - In v38, a script cannot name an item a full-document upload adds under a generated id. Use a typed trigger, as in Trigger recipe 10.
@@ -13157,6 +13173,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jul 7, Jul 10, Aug 25, Sep 15), Alpha (Jul 1, Jul 8, Sep 10, Oct 16), Prod (Aug 25, Sep 21) [patch note, untested]
 - Live play in large test worlds, Oct-Nov 2026: stopped events, completion timing, a saved game's event records [tested 2026-11]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not; an event with a story completion check started and completed on the same turn (turnsActive 1 of 2) [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: narrative-event-status read the state from before that turn's changes; events completed after 0 to 2 turns; two starts in one trigger started neither; an event's onCompleteEffects started the next event the same turn; a narrative-event Next Step showed with an Open active quest button and outlived the event; a quest completed with its event [tested prod v38 2026-12-09]
 
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
 
@@ -13231,7 +13248,7 @@ The `narrative-event-status` condition takes an `eventId`, an operator (`equals`
 { "type": "narrative-event-status", "eventId": "evnt0001", "operator": "equals", "value": "active" }
 ```
 
-Compare against the four status values: `inactive`, `active`, `stopped`, `completed`. The validator does not check the value: `"finished"` validated without a warning on every branch, and would simply never match. A missing `eventId` is a reference warning, as with the start effect.
+Compare against the four status values: `inactive`, `active`, `stopped`, `completed`. In round 6 play (December 2026, prod), `active`, `inactive` and `completed` all matched when expected. A reader saw the status from before that turn's event changes: on the turn an event started, it still read `inactive`. The validator does not check the value: `"finished"` validated without a warning on every branch, and would simply never match. A missing `eventId` is a reference warning, as with the start effect.
 
 #### Events and quests
 
@@ -13318,6 +13335,10 @@ These come from live play in large test worlds. They are observations, not docum
 - **An event can end stopped instead of completed.** The engine stopped one event when it judged the player had turned away from it (the player asked about an injured character just as the event ended). The stopped event did not run its `onCompleteEffects`, so the flags they wrote were never set. If later content depends on those flags, also handle the `stopped` status, for example with a recurring trigger that reads `narrative-event-status` and checks the story.
 - **Typed starts matter.** In the same world, when the engine resumed events it re-ran only triggers whose typed effects list held `narrative-event-start`. Starts pushed by a trigger script were invisible to it. Prefer the typed effect.
 - **Completion timing.** Events completed close to their `targetTurns` once the story showed their end (12 of 12 in one series). The engine decides completion from the story: in another world it once closed an event earlier than the beats intended.
+- **Events can end within their first turn (round 6, December 2026).** Of four events with `targetTurns` 2 to 4, one completed at 2 turns, one after 1 turn, and two on the very turn they started.
+- **Two starts in one trigger started neither (round 6).** A trigger with two `narrative-event-start` effects, fired while another event was running and completing, left both new events inactive at 0 turns, with no card. Start one event per trigger.
+- **`onCompleteEffects` chained (round 6).** One event's `onCompleteEffects` started the next event on the same turn it completed, and their storage writes landed.
+- **A Next Step from an event (round 6).** `party-next-step-set` with `source: "narrative-event"` showed above the action box as "Objective: …" with an "Open active quest" button, and the line stayed after the event ended. A quest that waited on `narrative-event-completed` completed with its event.
 - **Describe the end as a story moment.** Beats that told the engine to complete "on any day after" a date did not work. Rewording the end as something the story shows did.
 - **Long structured events need triggers.** For tournaments, rotations or exams with many steps, rules alone did not keep the narrator on track. A step counter and a story note per step did; see Narrator reliability.
 
@@ -13462,6 +13483,7 @@ Evidence:
 - Draft migration seen on a test world, Oct 26, 2026: known became initialKnown on NPCs, locations, factions, regions and realms [tested 2026-10-26]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a known but hidden location stayed off map and journal until location-hidden false; one story mention discovered a location, a region and its realm; location-move add and set moved a ship with the party aboard [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: known-entity set false on a known location changed nothing visible [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-area to another location's area moved the party; party-region landed in Wilderness; party-realm changed the realm but not the region; hiding the current location was skipped; area paths gated walks; known-entity set and toggle worked next turn; a short uploads/ image link displayed; an NPC stayed assigned to a moved ship; party conditions matched ids only [tested prod v38 2026-12-09]
 
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: `known-entity` (effect and condition), `location-hidden` and `location-move`. Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
@@ -13540,7 +13562,7 @@ The alpha version of the same location is under On alpha (V39). The trigger is t
 
 Both bad-id cases are warnings, not errors: the world still validated. Check your warnings, because the effect points at nothing.
 
-There is no `region-hidden`, `realm-hidden` or `area-hidden` effect, and no `location-hidden` condition. All of them failed as unknown types on every branch. For realms and regions, `known-entity` is the only trigger control. In a December 2026 prod test, `known-entity` `set` false on a location the party had already seen changed nothing visible: it stayed in the journal. To take a location away, use `location-hidden` instead.
+There is no `region-hidden`, `realm-hidden` or `area-hidden` effect, and no `location-hidden` condition. All of them failed as unknown types on every branch. For realms and regions, `known-entity` is the only trigger control. In round 6 (December 2026, prod), `known-entity` `set` true made a faction and an NPC known, `toggle` made an unknown location known, and `toggle` on a known, visited location left it known. Conditions in the same turn still saw the old value. In an earlier December 2026 prod test, `known-entity` `set` false on a location the party had already seen changed nothing visible: it stayed in the journal. To take a location away, use `location-hidden` instead.
 
 ##### Checking discovery
 
@@ -13571,7 +13593,7 @@ How undiscovered regions look on the map is covered in Region maps.
 
 #### Moving a location
 
-`location-move` moves a location around the map or into another region, for example a traveling ship (Prod, November 13). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it (Alpha, November 7). In a December 2026 prod test, `add` 5 to `x` moved a ship from x 40 to 45, and again to 50 with the party aboard; the party stayed aboard. A `set` with another `region` and new `x` and `y` moved the ship into that region with the party still aboard, and the map then showed the new region. Coordinates are local to the region: the validator warns `invalid-map` when a location is more than 50 units from the region's center.
+`location-move` moves a location around the map or into another region, for example a traveling ship (Prod, November 13). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it (Alpha, November 7). In a round 6 prod test, an NPC who was not in the party stayed assigned to a ship's location and area after `add` moved the ship from 40, 40 to 47, 37; its region did not change. In a December 2026 prod test, `add` 5 to `x` moved a ship from x 40 to 45, and again to 50 with the party aboard; the party stayed aboard. A `set` with another `region` and new `x` and `y` moved the ship into that region with the party still aboard, and the map then showed the new region. Coordinates are local to the region: the validator warns `invalid-map` when a location is more than 50 units from the region's center.
 
 The validator's own description of the effect is cut short, so we probed it field by field:
 
@@ -13626,11 +13648,26 @@ The alpha note's example names the location by its display name. A `location` va
 
 There is no `region-move` or `area-move` effect. Both failed as unknown types. To move NPCs onto the scene strip, use `npc-placement`; see The scene strip and NPC placement.
 
+#### Moving the party with triggers
+
+Round 6 tests on prod (December 2026) tried each party effect alone:
+
+| Effect | What happened |
+| --- | --- |
+| `party-area` set to an area of another location | The party traveled there with a travel card. A party member came along, and the scene cast changed. |
+| `party-region` | The party landed in the region with location and area both shown as "Wilderness". |
+| `party-realm` | The realm changed, but the region did not: the party stayed in a region of the old realm, at one of its locations. Set the region, location and area too. |
+| `party-location`, with `party-area` | The header switched to the new place at once. In one case it did so during a travel encounter while the story stayed on the road. Party members followed and an NPC outside the party stayed behind. |
+| `location-hidden` `toggle` on the location the party stood in | Skipped, with the log line "skipped hiding the party's current location". The party stayed. |
+
+Inside a location, a walk to an area its paths list worked. A walk to an area no path listed did not: the area stayed the same, and the story said the door was locked. The `party-location`, `party-area`, `party-region` and `party-realm` conditions matched ids in every case and never names; the names also warn at validation.
+
 #### Changing a place's image
 
 `location-image` sets a location's image, or an area's with the optional `area` field: `location`, `operator: "set"`, `value`. Link rules and display settings are in Region maps, and a night-image example is in Time and the clock. Our probes added two cases:
 
 - An empty or off-site `value` failed with `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL."
+- A short `uploads/<uid>/<file>` value validated. In a round 6 prod test it was stored as the full `https://images.aidungeon.com/user_content/...` link and showed as the location's card and background image.
 - An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
 
 #### On alpha (V39)
@@ -13685,7 +13722,7 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 
 - **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. See Region maps.
 - **`Archived`** is a server-managed marker the agent guide gives for hidden entities. The guide does not link it to hidden locations. See Working with the v38 entity format.
-- **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself.
+- **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself. See Moving the party with triggers.
 
 #### Summary
 
@@ -13695,6 +13732,7 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.
 - In play, one story mention discovered an undiscovered location, region and realm. A hidden location stays off the map and journal even when known. A moved location carries a party that is aboard.
+- `location-hidden` will not hide the location the party is in. `party-realm` alone does not move the party into that realm's regions. Party conditions match ids only.
 
 **Read more:** Realms: parallel worlds and realm travel, Region maps and world maps, The scene strip and NPC placement, Working with the v38 entity format, Time and the clock, Scene objects and the story header, Trigger recipes, Areas without a location.
 
@@ -13715,6 +13753,7 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: quest-plan set a hidden quest to planned (not shown), quest-init to available (card and journal), quest-accept to accepted (In Progress); the accept turn also accepted another offered quest [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: a hidden quest listed in startingQuests was offered at the opening; an 'I offer to help' action accepted an open offer along with a quest-accept, an asking action did not [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: an authored arc got a new id, gained an engine quest and stayed active after all its quests completed; quest-complete did nothing on an offered quest until it was accepted [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the Next Step line showed the authored nextStep and one line at a time; quest-objective-reveal showed a New objective card; one quest-progress completed the whole quest; quest-accept on a hidden quest went straight to In Progress; quest-status and quests-completed matched ids, never names; onCompleteEffects quest-init and narrative-event-completed completion worked; an Arc probe without escalationLevel and creationTick named only four missing fields [tested prod v38 2026-12-09]
 
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
 
@@ -13784,7 +13823,7 @@ The server may regenerate quest-progress triggers on its own. When you check a s
 
 #### Arc
 
-The validator requires all seven `Arc` fields:
+An empty `Arc` draws errors for all seven fields below. A round 6 prod probe of an arc with only `theme` (draft) named four missing fields, `surfacePremise`, `expectedConclusion`, `status` and `minQuestsForConclusion`, but not `escalationLevel` or `creationTick`, so those two look optional. `closed` as a status is an error. The fields:
 
 | Field | Type |
 | --- | --- |
@@ -13804,7 +13843,7 @@ Patch notes describe storylines in the same terms. Abandoning a storyline's last
 - The engine attached a quest of its own to the arc ("Arc Quest Ordinal 1"), which later expired.
 - Completing both authored quests left the arc `active` at escalation 0, two turns later too. No storyline card, no level-up and no ending line appeared; the narrator kept opening new jobs.
 
-So `minQuestsForConclusion` did not close the arc on its own. We have not found what does.
+So `minQuestsForConclusion` did not close the arc on its own. We have not found what does; a second arc test in round 6 did not settle it either.
 
 The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine no longer consumes or deletes them (Alpha, September 27), and recurring ones no longer stop after their first use (Prod, October 5). Neither note, the agent guide nor the OpenAPI says what the name itself does.
 
@@ -13834,12 +13873,24 @@ On the same turn as `quest-accept`, another authored quest that was on offer als
 
 `party-next-step-set` and `party-next-step-clear` work without a quest id. Players see the current objective above the action box as "Next Step" (Beta, June 29).
 
+**In play (round 6, December 2026, prod), one effect at a time on an accepted quest with a hidden second objective:**
+
+- **The line above the action box.** It reads "Objective: …". It showed the quest's authored `nextStep` once the quest was accepted. Only one line shows: `quest-next-step-set` replaced the text with no card, and a later `party-next-step-set` replaced the quest's line. `quest-next-step-clear` brought back the open objective's text, and the party line went too. A `party-next-step-clear` after that changed nothing visible.
+- **`quest-objective-reveal`.** A "Quest Update: New objective" card appeared, the journal then listed only the revealed objective, and the line switched to it. Hidden objectives were not listed before.
+- **`quest-progress` finished the quest.** One `quest-progress` completed the main objective and the whole quest at once, with a "Quest Completed" card, although the story said the task was not done. A second call showed the objective-completed card again. Use it only when the quest really is over.
+- **`quest-objective-complete`.** On the already-completed quest, its card listed both objectives as completed, including the one never revealed.
+- **A hidden quest accepted directly.** `quest-accept` on a `hidden` quest put it straight under In Progress, with no offer card. The journal also listed an automatic travel step ("Travel to …") beside the main objective.
+
 **End.** `quest-complete` completes an accepted quest. On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 for one quest in that test) and a "Quest Completed" card. `onCompleteEffects` then lets the completion start what comes next. A `win-game` effect there ends the whole game; see Endings, death and permadeath. No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves (Beta, July 7), and an offer stays up until it is accepted, rejected, dismissed or expires (Beta, June 29).
 
 **Read.** Two conditions read quests:
 
 - `quest-status`: `questId`, an operator (`equals`, `notEquals`, `contains`, `notContains` or `regex`) and a status as `value`
 - `quests-completed`: `contains` or `notContains` and a quest id as `value`
+
+In round 6 play, both read completed quests by id: `quest-status` `equals` `completed` and the regex `^(accepted|completed)$` matched, and `quests-completed` `contains` the id matched. `quests-completed` with the quest's name never matched, and `notContains` the id stayed silent once the quest was done.
+
+**Chains that worked in play (round 6).** A quest's `onCompleteEffects` offered the next quest (`quest-init`). A quest whose `completionCondition` was `narrative-event-completed` completed when its event did. A `win-game` there ended the game (Endings, death and permadeath).
 
 The validator does not know `arc-status` or `objective-status` conditions.
 
@@ -14013,6 +14064,7 @@ Evidence:
 - Field survey of 35 realms per branch, 2026-12-08 (name, basicInfo and initialKnown on every one) [survey]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 9, Oct 26, Nov 2, Nov 9, Nov 13, Nov 17, Dec 2), Beta (Jun 12, Oct 23, Oct 29, Nov 5), Alpha (Oct 21, Oct 23, Oct 28, Nov 4, Nov 13, Dec 9), 2026 [patch note, untested]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: one story question discovered an undiscovered region and its realm; the realm list showed it as Known, heard of, not visited; npc-realm matched the realm id and never the name [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-realm alone changed the realm but kept the party in a region of the old realm; the party-realm condition matched the realm id [tested prod v38 2026-12-09]
 
 A realm is the top level of a Voyage map. A world can hold several realms side by side: a mortal world and a spirit world, two planets, a city above and the tunnels below. Each realm holds its own regions, and players discover and travel between them. This page covers how realms link to the rest of the map, what the validator accepts, what the patch notes promise about realm travel, and what we have tested.
 
@@ -14128,7 +14180,7 @@ Triggers can move the party with `party-realm` (`set` only, a realm id) together
 }
 ```
 
-We have not yet tested `party-realm` in play. In particular, we don't know which region, location and area a `party-realm` effect alone puts the party in, which is why the example sets all four levels. Given a region id instead of a realm id, the effect drew `invalid-reference` ("references missing realms"), a warning only.
+In a round 6 prod test (December 2026), a `party-realm` effect alone changed the party's realm, but the party stayed in a region of the old realm, at one of that region's locations. That is why the example sets all four levels. The `party-realm` condition matched the realm's id the next turn, never its name. Given a region id instead of a realm id, the effect drew `invalid-reference` ("references missing realms"), a warning only.
 
 #### Different rules in each realm
 
@@ -14170,8 +14222,8 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 
 #### Not yet tested in play
 
-- Where `party-realm` alone puts the party, and whether moving into an unknown realm discovers it.
-- The `party-realm` condition, including on the turn the party arrives.
+- Whether moving into an unknown realm discovers it.
+- The `party-realm` condition on the turn the party arrives.
 - How travel points are defined and whether they show for trigger-based travel.
 - What the narrator reads from a realm's `basicInfo`.
 
@@ -14180,7 +14232,7 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 - Realms sit above regions. On prod and beta, `Region.realm` names the realm; a region can also have no realm. Bad realm ids are warnings only.
 - A `Realm` holds `name`, `basicInfo` and `initialKnown`. There is no instructions field and no realm-hidden effect.
 - Undiscovered realms stay hidden until a trigger reveals them with `known-entity` or the story mentions one of their regions.
-- The notes describe travel points on the map; how they are defined in the world file is not in our sources. Triggers can move the party with `party-realm` plus the region, location and area effects (untested in play).
+- The notes describe travel points on the map; how they are defined in the world file is not in our sources. Triggers can move the party with `party-realm` plus the region, location and area effects; `party-realm` alone left the party in its old region.
 - For per-realm rules, gate a story note on `party-realm` by id. `npc-realm` matches ids, never names.
 
 **Read more:** Places: hidden, discovered and moving, Region maps and world maps, Trigger phases and same-turn order, Trigger recipes, Limits.
@@ -14379,6 +14431,7 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: the setup screens in order, the opening as tick 0, a hidden quest listed in startingQuests offered at the opening, startingItems arriving equipped [tested prod v38 2026-12-09]
 - Our field notes from test worlds on engine v37, Oct-Nov 2026: names in the opening text placed before triggers ran, a turn-0 random roll repeating across new games, loaders killed on the opening turn, a Random start opening in an arbitrary region [tested v37 2026-11] [retest due]
 - A November 2026 test world: player-level set at the opening showed 19 Level Up cards (see Levels, XP, abilities and resources) [tested 2026-11]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a start with a default text and a location opening showed only the location opening; story-start by id fired at tick 0, by name never; the default start was listed second [tested prod v38 2026-12-09]
 
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
 
@@ -14419,7 +14472,7 @@ Voyage does not publish a startup order. This is what our evidence shows, in the
 
 1. **The opening is turn 0.** In December 2026 tests on production, the opening scene was tick 0 and the first player action was tick 1. Studio AI Playtests also call the opening turn 0 and do not charge for it (official agent guide; see Studio AI Playtests).
 2. **Named people are placed first.** In our v37 test worlds, characters named in a start's text were placed into the start area before any trigger ran. We have not rechecked this on v38.
-3. **The opening is written, or read as you wrote it.** Without `authoredOpening`, the AI writes the opening from the `storyStart` text and the `generateInitialStart` task (see Writing the AI task instructions). With it, players see your prose exactly as written, with no generation wait (Alpha, November 16; Prod, November 19).
+3. **The opening is written, or read as you wrote it.** Without `authoredOpening`, the AI writes the opening from the `storyStart` text and the `generateInitialStart` task (see Writing the AI task instructions). With it, players see your prose exactly as written, with no generation wait (Alpha, November 16; Prod, November 19). In a round 6 prod test (December 2026), a start with both a default `text` and a `locationOpenings` entry for its location showed only the location opening; the default `text` did not appear, though it was in the game state.
 4. **Starting quests and items arrive.** A quest listed in `startingQuests` was offered at the opening even though its own `status` was `hidden`: the start wins (Quests and story arcs). Items in `startingItems` arrived already equipped (Items). Starting companions placed in another area appear in the opening scene, according to Beta, May 29.
 5. **Setup triggers run after the opening narration.** The notes say story-start conditions let you give each start its own resources, quests or other setup "after the opening narration" (Alpha, October 14). We have not timed this ourselves.
 
@@ -14496,7 +14549,7 @@ An unfinished Write Your Own opening in an official public lobby no longer repla
 
 #### The default start
 
-`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one (Prod, October 19). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default (preselect it, list it first) is not yet tested in play.
+`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one (Prod, October 19). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default is not settled: in one round 6 test, the default start was listed second, after another start, and we could not read whether it was preselected.
 
 #### Different setup for each start
 
@@ -14538,7 +14591,7 @@ This start and trigger validated at the draft and publish stages on prod, beta a
 }
 ```
 
-Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in Beta, May 13. We have not yet tested the `story-start` condition in play on v38, including whether it fires on the opening turn or the first action.
+Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in Beta, May 13. In round 6 tests on prod (December 2026), a state-phase `story-start` trigger with the start's id fired at tick 0, the opening, in two different starts. The same trigger written with the start's name never fired.
 
 Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See Designing traits.
 
@@ -14570,10 +14623,9 @@ The fields, the required list and every validator answer on this page were the s
 
 #### Not yet tested in play
 
-- How a fixed opening shows `sceneNPCs` and `locationOpenings`, and whether `storyStart` is still read when one is present.
+- How a fixed opening shows `sceneNPCs`, whether `storyStart` is still read when one is present, and when the default `text` shows (one test showed only the location opening).
 - What `allowPlayerInput` does, and what `isDefault` changes on the setup screen.
 - Whether a start's `questGenerationGuidance` steers generated quests.
-- When a `story-start` trigger first fires on v38.
 
 #### Summary
 
@@ -14581,7 +14633,7 @@ The fields, the required list and every validator answer on this page were the s
 - The opening is turn 0. A hidden quest listed in `startingQuests` is offered, and starting items arrive equipped. The notes say story-start setup runs after the opening narration.
 - `authoredOpening` needs `text` and `sceneNPCs`. A missing scene NPC, or an opening for a location not in `locations`, is a validation error.
 - A start named `Write Your Own` lets the host type the opening. `allowPlayerInput` is a known boolean field; what it does elsewhere is untested.
-- Check starts with the `story-start` condition by id, keep exactly one default, and test every start's first turn in a new game.
+- Check starts with the `story-start` condition by id (it fires at the opening; names never match), keep exactly one default, and test every start's first turn in a new game.
 
 **Read more:** Character creation, Designing traits, Writing the AI task instructions, Quests and story arcs, Time and the clock, Limits.
 
@@ -14866,6 +14918,7 @@ Evidence:
 - Live play evidence comes from prod and beta worlds; alpha is covered by validation only [not yet tested]
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a never-written flag passed equals false and notEquals true but not equals true [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: the revive-companion recipe fired in the same turn a trigger set the companion's health to 0 and set it to 10 [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: recipe 2 and 3 snippets ran as written (11 pushed writes, 10 applied); the recipe 10 typed trigger granted the trait the same turn the script set the flag; a script read the previous script's storage write the same turn [tested prod v38 2026-12-09]
 
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
 
@@ -14929,7 +14982,7 @@ Keep every gate that can be a typed condition in typed conditions (at most 5 per
 
 A follower trigger runs the same script shape on whatever is left in `storage.pendingMoves`.
 
-**Why it works:** one trigger applies at most 10 effects in a turn, and effects pushed by its script count toward that cap. In live play, a script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. Putting the story note first protects the most important effect, and follower triggers pick up the rest from `storage`.
+**Why it works:** one trigger applies at most 10 effects in a turn, and effects pushed by its script count toward that cap. In live play, a script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. A round 6 prod test (December 2026) matched: of 11 pushed storage writes, the first 10 applied and the 11th was dropped with no log line. Putting the story note first protects the most important effect, and follower triggers pick up the rest from `storage`.
 
 A state-phase trigger's `npc-placement` moves show on the next turn.
 
@@ -14947,7 +15000,7 @@ A state-phase trigger's `npc-placement` moves show on the next turn.
 
 **Why it works:** a flag written with a typed `write-boolean` effect is not visible to other triggers' conditions in the same turn, so a follow-up gated on it sees the flag as still false. In the same tests, a flag set by a dispatcher script did chain within the turn.
 
-> **Warning**: In one earlier test, a handoff from one script to another script in the same phase failed. If a same-turn handoff matters, check it in your logs, or hand off across turns. A value saved by a state-phase script was read on the next turn by planning-phase triggers without trouble.
+> **Warning**: In one earlier test, a handoff from one script to another script in the same phase failed. In a round 6 test (December 2026), it worked: a script given `Order` 2 read the value a script with `Order` 1 had saved in `storage` that turn. If a same-turn handoff matters, check it in your logs, or hand off across turns. A value saved by a state-phase script was read on the next turn by planning-phase triggers without trouble.
 
 Two more ordering facts help here:
 
@@ -15119,7 +15172,7 @@ Then a typed trigger, gated by a `read-boolean` condition on `grantSeaBorn`, add
 
 With the starter world's trait `trat0001`, this validated at the draft and publish stages on prod, beta and alpha. The Trigger builder example below does the same with an item (`item-add`); for shops and item rewards, see Items.
 
-Because a typed `write-boolean` is not seen by same-turn conditions (recipe 4), the typed trigger acts on the next turn.
+Here the flag comes from a script, and in a round 6 prod test (December 2026) the typed trigger saw it the same turn: the trait was granted on the turn the script ran, once. That fits recipe 4, where flags set by scripts chained within the turn. A flag written by a typed `write-boolean` effect would only be seen on the next turn.
 
 **Why it works:** a record added under a key that is not a valid id gets a server-generated 8-character id, and that id is different in every world. On save, typed conditions and effects that name the record are converted to its id; text inside scripts is not. In testing, a script that pushed a new trait by name silently did nothing, and the same trait got a different id in two copies of the same world.
 
@@ -15168,7 +15221,7 @@ Triggers can give, take and check items (Prod, October 23). A validated shop and
 
 - Wrap every script in `(function () { ... })();`, push conditional effects from the script, and leave the typed `effects` list empty.
 - Put the story note first, apply at most 10 effects per trigger, and hand leftovers to follower triggers through `storage`.
-- A typed `write-boolean` is not seen by same-turn conditions: gate follow-ups on the starter's conditions, or let them act next turn.
+- A typed `write-boolean` is not seen by same-turn conditions: gate follow-ups on the starter's conditions, or let them act next turn. A flag pushed by a script was seen the same turn in our tests.
 - Run multi-turn events from a step counter, per-step notes, and an AI story check on each step's end, never a narrator rule.
 - Keep dates in a lore entry and a "days left" table, and give the world clock a catch-up path with the `day` effect.
 - Make one-shots recurring with a done flag set in the same run; never end them with `skip = true`.
@@ -15257,6 +15310,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a marker asked for by a new generateStory section appeared in 5 of 13 replies; a marker asked for by an unknown task never appeared in 13 [tested prod v38 2026-12-09]
 - Live play in test worlds, Sep-Dec 2026: an encounter marker, the character-creator Generate button, NPC update output, standing rules versus trigger notes, running games keeping their world [tested 2026-12]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
 
 Every Voyage world carries the instructions its AI tasks read: one task for the story, one for the opening, one for NPC chat, one for memory, and so on. You can add your own text to each. This page is about writing that text and checking that it works. The size limits, the default text and the other generation settings are listed in AI task instructions and generation settings.
 
@@ -15380,7 +15434,7 @@ In a full-document save, a task you send with only `custom` replaces the whole t
 
 - **The narrator style and world background** sit in `narratorStyle` and `storySettings`, counted as plain characters (reference).
 - **Game modes** carry `instructions`, `npcIntentInstructions` and `askTheNarratorPrompt` (Game modes and difficulty).
-- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules in the first 1,000 characters (Designing traits).
+- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules early (Designing traits).
 - **Story notes from triggers** add one-turn instructions (Trigger recipes).
 
 #### Not yet tested in play
@@ -15415,6 +15469,7 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: health set to 0 without permadeath: Near Death, Dying, Recover, then the next day at the inn with 28 of 80 health and the death instructions' closing line; no permadeath option at game setup [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: end-game with empty end instructions still closed with a short ending paragraph; after any ending the send button was disabled [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: permadeath true: Near Death, Dying, Dead with only Continue buttons, a past-tense epilogue ending on the lose instructions' closing line, a 'You Lost' banner and a disabled text box [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: win-game in a quest's onCompleteEffects ended the game but closed on a generic line, not the win text's sentence; lose-game from a QuestTrigger ended the game on the lose sentence; a companion at 0 with no revive went Near Death then Dying and stayed behind when the party moved; an off-scene NPC set to 0 got no card; win instructions of 20,001 characters validated [tested prod v38 2026-12-09]
 
 A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
 
@@ -15511,7 +15566,7 @@ Three trigger effects end a game. The validator gives all three the same shape o
 
 Both extra fields are optional; the bare `{ "type": "win-game" }` validates. Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`. There is no `game-over` effect.
 
-The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room (Beta, July 20; Alpha, July 15). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. In a December 2026 prod test, each effect used its own instruction: `win-game` the `win` text, `lose-game` the `lose` text and `end-game` the `end` text. Each text asked for a different closing sentence, and that sentence was the last line of the final story every time. The game then showed a banner ("You Won", "You Lost" or "The Game Is Over", each with "Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. After `end-game` the text box still took typing, but the send button was disabled and pressing Enter did nothing, so play is over in practice.
+The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room (Beta, July 20; Alpha, July 15). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. In a December 2026 prod test, each effect used its own instruction: `win-game` the `win` text, `lose-game` the `lose` text and `end-game` the `end` text. Each text asked for a different closing sentence, and in that test the sentence was the last line of the final story every time. A later test (round 6) broke the pattern once: a `win-game` fired from a quest's `onCompleteEffects` ended on a generic line ("The adventure reaches its victorious end.") instead of the sentence the `win` text asked for, so don't count on an exact closing line. The game then showed a banner ("You Won", "You Lost" or "The Game Is Over", each with "Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. After `end-game` the text box still took typing, but the send button was disabled and pressing Enter did nothing, so play is over in practice.
 
 With the `end` instructions left empty (`""`), the ending still came: the narrator closed the scene with a short paragraph that read like a soft ending ("The morning, and the story, close on a good ring."), and the same banner followed. Empty text works, but it gives you no say over the last lines.
 
@@ -15520,6 +15575,8 @@ The ending effects validated in all three places that take effects:
 - a `TriggerDefinition`;
 - a `QuestTrigger`;
 - a quest's `onCompleteEffects`.
+
+**In play (round 6, December 2026, prod):** both less common places worked. A `win-game` in a quest's `onCompleteEffects` ended the game on the turn the quest completed ("You Won" banner, Play Again, a greyed-out action box). A `lose-game` in a `QuestTrigger` whose only condition was an action keyword ended the game the same turn, with the "You Lost" banner; its last line was the `lose` text's closing sentence, and the State Editor named the quest trigger under the party's End Game State. A length probe found no limit on the `win` instructions: 20,001 characters validated at draft and publish.
 
 #### Example triggers
 
@@ -15609,6 +15666,8 @@ The engine tracks NPC health and death on its own; see NPC records for what the 
 **From our own tests on test worlds:**
 
 - **Low health does not keep an ally down.** A companion whose health a trigger held at 1 still got up and fought when the player ordered it, then went down again. Allies the player orders act and deal damage even outside the party and at 1 health. Taking them out of the party did not block it (Nov 2026).
+- **A companion at 0 health with no revive (round 6, December 2026).** A trigger set a party companion's health to 0. Her strip badge read "Near Death", then "Dying" the next turn, and she kept talking in the story. When the party moved on, she stayed behind at the inn, which fits the December 2 note above (the party panel could not be read to confirm).
+- **An off-scene NPC set to 0 (round 6).** `npc-health` `set` 0 on an NPC who was not in the scene left him at 0 health with no card and no mention in the story.
 - **Subdued can come early.** In bare-handed fights, the first strike that landed often came back as Subdued, even against a target at full health. Later strikes dealt normal damage. Rules added to the AI instructions did not change this in 6 of 6 runs, and no documented setting controls it (Dec 2026).
 
 If an NPC must stay down, the engine will not do it for you. Your world has to say so in its own text or triggers, and you should test it.
@@ -15622,7 +15681,8 @@ Every probe on this page got the same answer on prod, beta and alpha: the `endGa
 - `endGame` needs `win`, `lose` and `end`, each with a matching `endCondition` and an `instructions` string.
 - `death` needs `permadeath` and `instructions`. Studio labels `instructions` "Resurrection instructions": it guides revivals and the final permadeath ending, not ordinary injuries.
 - The blank world's health resource text also carries death and revival rules.
-- `win-game`, `lose-game` and `end-game` end a game from a trigger, a quest trigger or `onCompleteEffects`. `endScope` and `othersOutcome` are optional; their multiplayer behavior is untested here.
+- `win-game`, `lose-game` and `end-game` end a game from a trigger, a quest trigger or `onCompleteEffects`; all three places worked in play. `endScope` and `othersOutcome` are optional; their multiplayer behavior is untested here.
+- The narrator usually ends on the closing sentence your ending text asks for, but not always: one `win-game` from `onCompleteEffects` ended on a generic line.
 - No condition reads party health; `player-resource` on `health` reads the player's own health, and `lessThanOrEqual` 0 matched in play.
 - At 0 health without permadeath, the game did not end: Near Death and Dying gave way to a Recover turn, the character woke the next day with some health back, and the `death` instructions shaped that scene.
 - With `permadeath` true, 0 health led through Near Death and Dying (Continue only) to death, an epilogue that ended on the `lose` closing line, a "You Lost" banner and a locked text box.
@@ -16193,6 +16253,7 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: skill-check records list skill, difficulty, tier (name, id, rank of 7, magnitude, isSuccess), tick and modifiers, with no roll or score; action-success-level lessThan 'success' matched Failure, Mixed Results and Basic Success [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: firstSuccessfulTierId 'success' made Basic Success and Mixed Results isSuccess false; only Success was true [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: successBonus 50 gave four critical-success attacks and -50 gave critical failure and mixed results; no damage line names it [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: skill-value read 0 for an untrained skill and 6 for a trained one with +5 gloves; maxSkillLevel 25 capped a set of 40; baseXPFromSkillUpgrade 77 was the fixed part of skill level-up XP [tested prod v38 2026-12-09]
 
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
 
@@ -16367,7 +16428,7 @@ A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`
 
 | Key | Default | What the evidence says |
 | --- | --- | --- |
-| `maxSkillLevel` | 25 | Not explained in the notes. |
+| `maxSkillLevel` | 25 | Not explained in the notes. In a round 6 test, `player-skill` `set` 40 gave 25. |
 | `maxSkillSuccessLevel` | 25 | When set, the cap applies across skills, attributes, abilities, random-roll bonuses and context modifiers (Beta, April 24). |
 | `newSkillGenerationEnabled` | `true` | `false` stops Voyage from inventing new skills in play, so characters keep the world's skills (Beta, June 5). |
 | `skillTypeDifficultyBonus` | `{ none: 0, magic: 0, combat: 0, utility: 0 }` | Not explained in the notes. An extra key validated with no warning. |
@@ -16375,8 +16436,8 @@ A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`
 | `skillXPRewards` | `{ small: 40, medium: 60, large: 100, huge: 150 }` | Not explained in the notes. |
 | `xpFromNewSkill` | 200 | Not explained in the notes. |
 | `trainingCooldown` | 10 | Not explained in the notes. |
-| `charXPPerSkillLevel` | 5 | Not explained in the notes. |
-| `baseXPFromSkillUpgrade` | 125 | Not explained in the notes. |
+| `charXPPerSkillLevel` | 5 | Not explained in the notes. Our tests: character XP from a skill level-up is this × the new skill level + `baseXPFromSkillUpgrade` (Engine formulas). |
+| `baseXPFromSkillUpgrade` | 125 | Not explained in the notes. In a round 6 test set to 77, it was the fixed part of the character XP a skill level-up gives (3,577 at level 7). |
 | `startingXPToLevelUpSkill` | 100 | Not explained in the notes. |
 | `additionalXPRequiredPerSkillLevel` | 40 | Not explained in the notes. |
 | `baseChanceToLearnNewSkill` | 0.1 | Not explained in the notes. |
@@ -16400,7 +16461,8 @@ This validated at draft and publish on all three branches, with the Skill record
 
 - **Use the skill id.** The skill's name (`"Seamanship"`) or an unknown id (`"lockpicking"`) drew a warning, "references missing skills", and the world still validated at publish. The blank-world skills are named by their ids, such as `"athletics"`.
 - **`value` is a number.** `"5"` was an error.
-- **A player without the skill.** Since Alpha, November 13, skill conditions treat a missing skill as level 0. The prod and beta notes do not mention this yet.
+- **A player without the skill.** Since Alpha, November 13, skill conditions treat a missing skill as level 0. The prod and beta notes do not mention this yet, but a round 6 prod test (December 2026) agreed: an untrained athletics read 0, even with +5 gloves equipped.
+- **Item bonuses count once the skill is trained.** After a trigger raised athletics by 1, `skill-value` read 6 (1 plus the gloves' 5), and the skill showed under Trained Skills.
 
 ##### Changing skills and attributes
 
@@ -16487,6 +16549,7 @@ Evidence:
 - A trigger gated on game-tick = 0 once failed to fire in a fresh game, 2026 [not yet tested]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: tick +1 on each of 15 turns including travel, sleep and a one-hour wait; planning-phase scripts saw the time before the turn's change, state-phase scripts after it; time-of-day set to night held on the next turn [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 5, Dec 9, 2026: a place with only a night location-image trigger kept the night image the next morning and on return; a paired morning trigger restored the day image; the time-of-day trigger fired every matching turn wherever the party was; the area image switched to night, and its return to day was not confirmed on screen [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: day subtract stopped at Day 1; a script-pushed function value did nothing; set midnight showed at the end of the turn, unseen by same-turn conditions, and night and midnight matched separately; game-tick equals 0 fired at the opening in the state phase, not in the planning phase [tested prod v38 2026-12-09]
 
 Voyage keeps an in-game day counter and a time of day. Triggers can check both and change both. How much time passes in play, though, follows what the narration says, not distance or turn count. This page covers what the validator accepts, what we saw in play, and the pitfalls that cost us the most.
 
@@ -16519,7 +16582,11 @@ The same test showed when each phase sees the clock. A planning-phase script log
 | `day` | `add`, `subtract`, `set` | number | `{"type": "day", "operator": "add", "value": 1}` |
 | `time-of-day` | `set` only | one of the seven values | `{"type": "time-of-day", "operator": "set", "value": "evening"}` |
 
-The validator's shape line for `day` also lists a function as a value (`value: (number | <function1>)`), as it does for `item-add` quantities and the `player-level`, `player-experience`, `player-skill` and `player-attribute` values. JSON has no function type, so a world file can only send a number there. We have not tested whether a script can push a function value, or what it would do.
+The validator's shape line for `day` also lists a function as a value (`value: (number | <function1>)`), as it does for `item-add` quantities and the `player-level`, `player-experience`, `player-skill` and `player-attribute` values. JSON has no function type, so a world file can only send a number there. In a round 6 prod test (December 2026), a script that pushed a `day` effect with a function as `value` changed nothing and logged no error.
+
+Probes of the same round give the value rules: `set` 0 and `subtract` 5 validated, while `set` -2, `add` -1, `add` 1.5 and a `multiply` operator were errors. In play, `subtract` 1 took the clock from Day 2 to Day 1, and `subtract` 5 on Day 1 left it on Day 1: the day did not go to 0 or below. `day` conditions for 0 or less never matched.
+
+A `time-of-day` `set` to `midnight` showed in the header ("Day 1 - Midnight") at the end of that turn, and that turn's narration already described midnight. A condition in the same turn still saw the old time. On the next turn `equals` `midnight`, the regex `^(night|midnight)$` and `contains` `night` matched, and `equals` `night` did not: `night` and `midnight` are separate values.
 
 #### Example triggers
 
@@ -16592,7 +16659,7 @@ A night image does not switch back by itself. The `location-image` effect has on
 
 **Dates in prose.** The narrator cannot reliably count days on its own. Keep dates in a lore entry and a "days left" table. See Getting reliable behavior from the narrator.
 
-**Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Check your start triggers on turn 1.
+**Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game. In round 6 (December 2026, prod), a state-phase trigger on `game-tick` `equals` 0 fired at the opening in three new games, and its planning-phase twin never did. Keep opening triggers in the state phase, and check your start triggers on turn 1.
 
 **Date markup lines.** If your narrator writes markup-only lines such as `[DATE: …]`, voice narration skips them. The alpha note says the lines stay visible on screen. The prod and beta notes say narration no longer stalls on them.
 
@@ -16626,6 +16693,7 @@ Evidence:
 - v38 test worlds, Dec 2026: npc-in-scene read from script check() is keyed by NPC id (generated NPCs get random 8-character ids); engine placements of story-named NPCs landed after state-phase triggers [tested v38 2026-12]
 - Test rounds, Nov-Dec 2026: a typed write-boolean was not seen by other triggers' conditions the same turn; a flag set by a script-based dispatcher did chain within the turn; a value a state-phase script saved in storage was read by planning-phase triggers the next turn; a planning-phase script read story-text as empty [tested 2026-12]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: triggers with Order 1-3 ran 1, 2, 3 on two turns and passed a storage value from script to script; npc-region, npc-realm and npc-type matched ids, never names; skill-value >= 0 matched an untrained skill, >= 99 did not [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: typed number, string, array, relationship, known, time-of-day, party and moveTo writes were unseen by same-turn conditions; never-written keys read as 0, empty string and empty list; tick-0 and story-start triggers fired at the opening in the state phase only; a script read the previous script's storage write the same turn [tested prod v38 2026-12-09]
 
 Voyage runs triggers in two phases: the PLANNING phase and the STATE phase. Knowing which phase a trigger uses, and the order of events within a turn, helps your story effects, flags, movement triggers, and resource clamps work as you expect.
 
@@ -16677,10 +16745,13 @@ Whether a value written by one trigger is available to other triggers in the sam
 - **A script-set flag**: A flag set by a script-based dispatcher trigger did chain to other triggers within the same turn.
 - **Script `storage`**: `storage` is shared across triggers. A value a state-phase script saved was read by planning-phase triggers on the next turn.
 - **`story-text` in planning**: A planning-phase script read `story-text` as empty. Anything that must see the narration belongs in the state phase.
+- **Every typed write, round 6 (December 2026, prod)**: the same held for typed `write-number`, `write-string` and `write-array`, and for the `npc-relationship`, `known-entity`, `time-of-day`, `npc-in-party` and `npc-placement` `moveTo` effects: a condition in the same turn saw the old value, and the next turn saw the new one. A script listed last in the phase read the typed writes as not yet set.
+- **Keys never written**: `read-number` `equals` 0, `read-string` `equals` `""` and `read-array` `notContains` all matched a key that was never written.
+- **The opening turn**: state-phase triggers on `game-tick` `equals` 0 and on `story-start` (by id) fired at the opening. A planning-phase twin of the tick-0 trigger did not.
 
 - **List order within a phase**: Triggers in one phase ran in the order the world lists them. A value derived by a trigger listed before the trigger that changed its source lagged one tick, and on busy turns the scripts listed last were the ones skipped (both seen before v38). In v38 the list order is each record's `Order` component; see Working with the v38 entity format. In a December 2026 v38 test, three planning-phase triggers given `Order` 1, 2 and 3 (placed in the file in the reverse order) ran 1, 2, 3 on two separate turns. The server had renumbered `Order` on save and stored the records in that order, so list order and `Order` agreed.
 
-In the same test, each of the three scripts appended a letter to one `storage` value, and each saw the letters the earlier ones wrote: the value read B, then BC, then BCA. Earlier, one script-to-script handoff in the same phase failed (Trigger scripts), so check a same-phase handoff in play before you rely on it.
+In the same test, each of the three scripts appended a letter to one `storage` value, and each saw the letters the earlier ones wrote: the value read B, then BC, then BCA. In round 6, a second script (Order 2) read a value the first script had just written to `storage`, the same turn. Earlier, one script-to-script handoff in the same phase failed (Trigger scripts), so check a same-phase handoff in play before you rely on it.
 
 > **Warning**: Do not gate follow-up triggers on a typed `write-boolean` flag written by a starter trigger in the same turn. To other triggers' conditions, that flag is still false. Gate follow-up triggers on the same conditions as the starter trigger instead.
 
@@ -16818,6 +16889,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
 - Live play in our test worlds, Sep-Dec 2026: character-creator Generate, encounter instructions, travel settings, NPC update output, resource updates, new games after a world change [tested 2026-12]
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; questGenerationGuidance shaped the titles of four generated quests [tested prod v38 2026-12-09]
 
 A Voyage world carries the text its AI tasks read. Most of it sits in `initialGameState.aiInstructions`, one entry per task. The rest is a set of world settings that feed generation: the narrator style, the world background, seed and archetype lists, encounter elements, name lists and tips. This page lists each one with its blank-world default, the limits the validator enforces, and what the patch notes say it does.
 
@@ -16890,7 +16962,7 @@ The published limits match what the notes announced: story instructions up to 30
 ##### Instruction text outside aiInstructions
 
 - **Game modes** carry `instructions`, `npcIntentInstructions` (5,000 characters) and `askTheNarratorPrompt`. See Narrator and intents.
-- **Trait narrative effects.** The Voyage team reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`. We have not measured this. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See Getting reliable behavior from the narrator.
+- **Trait narrative effects.** The Voyage team reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`. Our December 2026 tests saw rules after characters 1,040 and 1,500 still followed. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See Getting reliable behavior from the narrator.
 - **Resources** have usage instructions. See the `generateActionInfo` note above.
 
 #### Generation settings
@@ -16910,7 +16982,7 @@ Two names asked about often do not exist as written. There is no `archetypes` ke
 | `worldBackground` | `""` | yes | 5,000 (7,500), `game-state.limit.story-world-background` |
 | `questGenerationGuidance` | `""` | no | 5,000 (7,500), `game-state.limit.story-quest-generation-guidance` |
 
-Studio gave clearer guidance for world backgrounds and quest generation in Prod, August 25. The default NPC details text points the AI to `worldBackground` for the setting. See storySettings.
+Studio gave clearer guidance for world backgrounds and quest generation in Prod, August 25. In a round 6 prod test (December 2026), a `questGenerationGuidance` asking for quest titles that begin with one word was followed by all four generated quests we saw, across three games. A `worldBackground` detail did not come up in one short daytime visit, which settles nothing. The default NPC details text points the AI to `worldBackground` for the setting. See storySettings.
 
 ##### authorSeeds
 
@@ -17424,6 +17496,7 @@ Evidence:
 - Our v37 field notes, Nov 2026: NPC health by tier, damage inputs explained by a creator and cross-checked against logs (Oct 2026) [tested v37 2026-11] [retest due]
 - Official blank world for each branch (otherSettings, combatSettings, skillSettings, progressionSettings, successLevelSettings, the health Resource), fetched 2026-12-08 [official]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: NPC health 51 and 15 at level 3 and 273 at level 40 fit the weak (0.5) and trivial (0.15) multipliers; with baseXPFromSkillUpgrade 77 skill level-ups gave 500 x level + 77; strength 11 showed a +2 modifier [tested prod v38 2026-12-09]
 
 This page collects the arithmetic behind Voyage combat, skill checks, health and experience. It is a summary sheet. The articles linked in each section hold the full evidence and the settings.
 
@@ -17533,7 +17606,7 @@ An untrained skill still adds its attribute modifier (Prod, September 28). `skil
 
 All three fit health = `npcMinHealth` + `npcHealthPerLevel` × level, with the blank-world `otherSettings` values 66 and 12 (66 + 12 = 78, 66 + 84 = 150, 66 + 480 = 546). **Confirmed** for tier average.
 
-Other tiers scale it. Our v37 field notes (November 2026) recorded these tier multipliers: trivial 0.15, weak 0.5, elite 1.5, boss 1.7, mythic 1.85. We have **not yet retested** them on v38, and we have no number for strong.
+Other tiers scale it. Our v37 field notes (November 2026) recorded these tier multipliers: trivial 0.15, weak 0.5, elite 1.5, boss 1.7, mythic 1.85. Round 6 on prod v38 (December 2026, `npcHealthPerLevel` 12, `npcMinHealth` 66) **confirmed** weak and trivial: a weak NPC at level 3 had 51 health ((66 + 36) × 0.5), a trivial one at level 3 had 15 (102 × 0.15 = 15.3), and a generated weak NPC at level 40 had 273 ((66 + 480) × 0.5). Elite, boss and mythic are **not yet retested**, and we have no number for strong.
 
 The same notes say health is filled in for every NPC at the start of a game, and that NPC records also accept `level`, `hpMax`, `hpCurrent` and `healthMultiplier`. The notes say authored NPCs with a fixed level get default health that matches that level (Beta, May 13). NPCs created in play take their level from the region's or location's level range: the two alpha NPCs above landed at the bottom of their ranges. See NPC records.
 
@@ -17547,9 +17620,10 @@ The same notes say health is filled in for every NPC at the start of a game, and
 | Health per level | +10 maximum health per level (the resource's `gainPerLevel` 10): 120 at level 5, 320 at level 25. Current health rose by the same amount. | Confirmed |
 | XP for the next level | `startingCharacterLevelUpRequirement` + `extraRequiredXPPerCharacterLevel` × (level − 1): the bar read 1,000 at level 1, 1,800 at level 3, 2,600 at level 5 and 10,600 at level 25. | Confirmed |
 | Points per level | 1 ability point every level, 1 attribute point every 5th level (defaults). A jump from level 5 to 25 gave 20 ability points and 4 attribute points on one Level Up card. | Confirmed |
-| Character XP from a skill level-up | `charXPPerSkillLevel` × the skill's new level + 125: 174 with the setting at 7 (level 7), 3,625 and 4,125 with it at 500 (levels 7 and 8). | Confirmed. 125 matches `baseXPFromSkillUpgrade`. |
+| Character XP from a skill level-up | `charXPPerSkillLevel` × the skill's new level + `baseXPFromSkillUpgrade` (default 125): 174 with the setting at 7 (level 7), 3,625 and 4,125 with it at 500 (levels 7 and 8). With `baseXPFromSkillUpgrade` set to 77, the same level-ups gave 3,577 and 4,077 (round 6). The new level counts item bonuses. | Confirmed |
 | Skill XP for the next skill level | 100, 140, 180, 220 at base skill levels 1 to 4: `startingXPToLevelUpSkill` + `additionalXPRequiredPerSkillLevel` × (base level − 1). | Confirmed for levels 1 to 4. Item bonuses don't count toward the base. |
 | Combat XP by NPC tier | `combatSettings.tierXPRewards` (trivial 10 to mythic 1,000). | Not yet tested |
+| Attribute modifier on a check | (attribute − 10) × `attributeBonusModifier` (2.5), shown rounded down: −5 at 8 and +2 at 11 (2.5). | Fits two values (round 6) |
 
 Settings, Level Up cards and traps are in Levels, XP, abilities and resources.
 
@@ -17565,15 +17639,15 @@ Every damage line we read had `difficultyModifier` 1.00. The prod tests ran unde
 - `itemMultiplier` with a weapon damage bonus, and `impactModifier` away from 100.
 - The attribute term in damage.
 - The random part and the difficulty part of a check score, `skillTypeDifficultyBonus` and `skillBonusModifier`.
-- NPC tier health multipliers on v38, `healthMultiplier`, and `npcDailyHealingAmount`.
+- NPC tier health multipliers on v38 for strong, elite, boss and mythic; `healthMultiplier`; `npcDailyHealingAmount`.
 - Combat XP per tier.
 
 #### Summary
 
 - Final damage = base × ten named multipliers, rounded to a whole number. Heals use the same line.
 - The player's base damage and healing is 18.5 at level 1, +2.5 per level and +2 every fifth level (confirmed at levels 1, 5 and 25).
-- NPC health = 66 + 12 × level for tier average with default settings (confirmed at levels 1, 7 and 40). Player health = 80 + 10 per level.
-- Character XP needed = 1,000 + 400 × (level − 1). A skill level-up gives `charXPPerSkillLevel` × new level + 125 character XP.
+- NPC health = (66 + 12 × level) × the tier multiplier with default settings (average 1, weak 0.5, trivial 0.15 confirmed on v38). Player health = 80 + 10 per level.
+- Character XP needed = 1,000 + 400 × (level − 1). A skill level-up gives `charXPPerSkillLevel` × new level + `baseXPFromSkillUpgrade` (default 125) character XP.
 - A check's modifiers are the skill's level (with item bonuses) and the attribute term (−5 at 8). The score formula and the difficulty, armor and item multipliers are still untested.
 
 **Read more:** How damage and healing are calculated, Skill checks, success tiers and skills, Levels, XP, abilities and resources, Game modes and difficulty, NPC records.
@@ -17592,6 +17666,7 @@ Evidence:
 - Live play in test worlds, Sep 2026: travel encounters with encountersEnabled on and off [tested 2026-09]
 - Field survey of 2 real worlds per branch, 2026-12-08 (entry counts only) [survey]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the creator's random-name button drew three names from the world's randomNames; strength 11 showed a +2 check modifier [tested prod v38 2026-12-09]
 
 These world settings shape what Voyage makes up while a game runs: the numbers behind a character's attributes, and the raw material the AI draws on when it writes new NPCs, places, travel encounters and names. They all sit at the top of `initialGameState`, outside `entities`. Their blank-world values are the same on prod, beta and alpha, and every validator answer on this page was the same on all three branches at the draft and publish stages.
 
@@ -17630,7 +17705,7 @@ The one cross-check is on premade characters: an attribute above `maxStartingAtt
 
 ##### How an attribute modifies a check
 
-In December 2026 checks on prod and alpha, a character with strength 8 had `strength −5` in the modifier list of every athletics check (more than 20 checks). That fits (8 − 10) × `attributeBonusModifier` (2.5) = −5. We saw only one attribute value, so the formula is not confirmed. Untrained skill checks include the linked attribute modifier (Prod, September 28). The other check terms are in Engine formulas.
+In December 2026 checks on prod and alpha, a character with strength 8 had `strength −5` in the modifier list of every athletics check (more than 20 checks). That fits (8 − 10) × `attributeBonusModifier` (2.5) = −5. In a round 6 test, strength 11 showed `strength +2`, which fits (11 − 10) × 2.5 = 2.5 shown rounded down. Two values fit, so the formula is likely but not fully confirmed. Untrained skill checks include the linked attribute modifier (Prod, September 28). The other check terms are in Engine formulas.
 
 ##### attributeStatModifiers
 
@@ -17704,7 +17779,7 @@ We have not isolated `encounterElements` itself: no test has shown a custom entr
 - A multi-word key, an empty list and `{}` validate.
 - Each replacement can be 64 characters at publish: 65 failed at publish on all three branches (validator code `name-filter-replacement`), and the prod and beta size probes put the draft limit at 96. We found no limit on how many entries or replacements.
 
-`randomNames` holds two lists, `male` and `female`, with 63 names each. A third list draws an `unknown-field` warning. No source says when the engine draws from them.
+`randomNames` holds two lists, `male` and `female`, with 63 names each. A third list draws an `unknown-field` warning. No source says when the engine draws from them. In a round 6 prod test (December 2026), the character creator's random-name button gave three names, all from the world's lists. The one NPC the game generated in that test had a name from neither list, which is too little to judge.
 
 Neither setting changes names you wrote on your own records, as far as any source says.
 
@@ -17765,7 +17840,7 @@ This validated at the draft and publish stages on prod, beta and alpha, with 0 e
 - The attribute check formula at any value other than 8.
 - How author seeds and archetypes are picked, and whether a custom entry shows up in a generated NPC, location or region.
 - Whether a custom `encounterElements` entry shows up in an encounter.
-- The name filter and random names in play.
+- The name filter in play, and whether generated NPCs draw from `randomNames`.
 
 #### Summary
 
@@ -17788,6 +17863,7 @@ Evidence:
 - Official alpha agent guide after compatibility revision 3 and POST /validate on alpha, draft, 2026-12-09 (Place required on every place, parents on the role component, Transform server-managed), as recorded in Region maps; terms Area, Place, Transform and v39 updated [official]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2 and Dec 5, 2026) [patch note, untested]
 - Terms added 2026-12-08 (abilities, arcs, factions, items, mods, narrative events, places, relationship stages, skill checks, game modes and others) restate facts from the linked articles and their evidence lists; 'our name' marks terms this wiki uses for its own trigger patterns [tested 2026-12-08]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
 
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
 
@@ -18019,7 +18095,7 @@ The empty `"Template": {}` component that marks world definitions such as items,
 A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See Trait and TraitCategory.
 
 **Trait narrative effects**:
-The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters, while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See Getting reliable behavior from the narrator.
+The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters (our tests saw later rules followed), while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See Getting reliable behavior from the narrator.
 
 **Transform**:
 On alpha (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out, and a `Transform` on any other entity is refused before validation. On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See Building and saving a world and Scene objects.
@@ -18340,6 +18416,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: abilityLearningInterval 3 gave no learn chance over seven turns without ability points; level 25 needed 10,600 XP [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a skill level-up at character level 25 gave 500 x 7 + 125 XP; skills must be learned from a 'New skill unlocked' card, which gave 200 XP; skill XP needed rose from 100 to 140 [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 5, Dec 9, 2026: with abilityLearningInterval 3 and 24 ability points, Learn Abilities showed 1 ready; the learn screen said discoveries are at least 3 turns apart; after one unlock it stayed at 0 ready for 5 turns with no countdown (only one eligible ability existed) [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-experience add, subtract (stops at 0) and set; player-level subtract kept max health; trigger-added abilities used their own bonus and ignored a level requirement; maxCharacterLevel 30 capped a set of 99; the level-up pool's traits were offered at 10 and 20, not 30; baseXPFromSkillUpgrade is the fixed part of skill level-up XP; a second resource recharged by its rechargeRate [tested prod v38 2026-12-09]
 
 Character growth in a Voyage world comes from two settings blocks and two record types. `progressionSettings` sets the XP curve and what each level grants. `combatSettings` sets combat XP and ability tiers. `Ability` and `Resource` records define what characters can use and spend. Triggers can read and change all of it.
 
@@ -18351,7 +18428,7 @@ Both settings blocks sit at the top of `initialGameState`, outside `entities`. A
 | --- | --- | --- |
 | `startingCharacterLevelUpRequirement` | `1000` | XP needed to reach level 2. See the curve below. |
 | `extraRequiredXPPerCharacterLevel` | `400` | How much more XP each later level needs than the one before. |
-| `maxCharacterLevel` | `100` | The level cap. The official agent guide says AI playtests can start testers at levels 1 to 100 "within the world's level cap". |
+| `maxCharacterLevel` | `100` | The level cap. The official agent guide says AI playtests can start testers at levels 1 to 100 "within the world's level cap". In a round 6 test with it at 30, `player-level` `set` 99 gave level 30. |
 | `abilityPointEveryLevels`, `abilityPointsPerGrant` | `1`, `1` | How often a level grants ability points, and how many. |
 | `attributePointEveryLevels`, `attributePointsPerGrant` | `5`, `1` | The same for attribute points. |
 | `maxAttributeValue` | `999` | The highest an attribute can go. In a December 2026 prod test with it set to 20, a `player-attribute` `set` of 40 gave 20. It is a separate field from `attributeSettings.maxStartingAttribute` (default 16), the cap on premade characters' starting attributes; see Character creation. |
@@ -18379,7 +18456,9 @@ Applied to the blank-world defaults, the same rule gives the totals below. These
 
 The blank world's titles are Initiate (level 1), Adept (10), Veteran (20), Expert (30), Master (40) and Legend (50). A custom list with different levels, such as `[{ "levelGranted": 1, "title": "Novice" }, { "levelGranted": 15, "title": "Warden" }]`, validated on all three branches.
 
-`levelUpTraitPool` takes trait ids. `["trat0001"]` validated on the starter world. A missing id fails at draft and publish with `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") and also draws an `invalid-reference` warning that lists the allowed ids. Trait picks also tie into Character creation.
+In a round 6 prod test, a level jump to the cap showed the titles reached as "4 Milestone Titles Available", each selectable.
+
+`levelUpTraitPool` takes trait ids. `["trat0001"]` validated on the starter world. In the same test, the pool's two traits were offered under "Unlockable Traits" at the level-up picks. With `traitPickEveryLevels` 10 and the cap at 30, picks came at levels 10 and 20 but not at 30. A missing id fails at draft and publish with `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") and also draws an `invalid-reference` warning that lists the allowed ids. Trait picks also tie into Character creation.
 
 #### Where XP comes from
 
@@ -18404,7 +18483,7 @@ On alpha, combat XP no longer uses the New Game+ multiplier, and every party mem
 ##### Other sources
 
 - **Quests and events.** In September 2026 play, quest steps and Major Events gave about 150 to 190 XP each. Level 5 took 21 to 25 turns in that world.
-- **Skills.** In the same play, skill level-ups also added character XP. The blank world's `skillSettings` has `charXPPerSkillLevel` (default `5`). In a December 2026 prod test with it set to 7, a skill level-up from 6 to 7 showed "+174 XP" and added 174 to the character's XP too, In a second test with the setting at 500, the level-ups from 6 to 7 and 7 to 8 gave 3,625 and 4,125 XP. All three fit one rule: the character gets `charXPPerSkillLevel` × the new skill level + 125 (7 × 7 + 125 = 174; 500 × 7 + 125 = 3,625; 500 × 8 + 125 = 4,125). We have not found where the 125 comes from. The rule held at character level 25 too: a 6 to 7 athletics level-up there gave the same 3,625 XP.
+- **Skills.** In the same play, skill level-ups also added character XP. The blank world's `skillSettings` has `charXPPerSkillLevel` (default `5`). In a December 2026 prod test with it set to 7, a skill level-up from 6 to 7 showed "+174 XP" and added 174 to the character's XP too, In a second test with the setting at 500, the level-ups from 6 to 7 and 7 to 8 gave 3,625 and 4,125 XP. All three fit one rule: the character gets `charXPPerSkillLevel` × the new skill level + 125 (7 × 7 + 125 = 174; 500 × 7 + 125 = 3,625; 500 × 8 + 125 = 4,125). The 125 is `baseXPFromSkillUpgrade`: with it set to 77 in a round 6 test, the same level-ups gave 3,577 and 4,077. The rule held at character level 25 too: a 6 to 7 athletics level-up there gave the same 3,625 XP.
 
 **Learning a skill.** A skill is not trained until the player learns it. The game offers a "New skill unlocked: athletics (strength)" card with Dismiss and Learn; until then the Trained Skills tab stays empty and checks of that skill earn nothing toward it. In a December 2026 test, ten turns of athletics at level 1 never brought the card, and at level 25 it came on the second athletics turn, so when it appears is not settled. Pressing Learn gave 200 character XP and started the skill at its level (6 there, with +5 from gloves) at 0 of 100 skill XP. Level 7 then needed 140 skill XP. The skill's own XP does not get this amount, and a skill raised by a `player-skill` trigger gave no character XP and no card.
 - **Storylines.** Finishing a conclusive storyline gives the whole party an extra level-up reward (Alpha, May 7).
@@ -18458,7 +18537,7 @@ This validated at draft and publish on prod, beta and alpha when merged into the
 - `abilityTiers` is an array of `{ id, name, cooldown, bonus }` with optional `guidance`, and it holds 1 to 10 tiers.
 - Each `name` must be unique, nonblank and at most 120 characters.
 - `defaultTierId` must name an existing tier. Without it, or with an unknown id, validation fails.
-- The flat `abilityBonus` (default `10`) and `abilityCooldown` (default `20`) stay required even when tiers exist. Alpha's notes say AI-created abilities follow these two world defaults (Alpha, August 18). That note came before tiers, and no source says which one the engine uses once tiers exist.
+- The flat `abilityBonus` (default `10`) and `abilityCooldown` (default `20`) stay required even when tiers exist. Alpha's notes say AI-created abilities follow these two world defaults (Alpha, August 18). That note came before tiers. For authored abilities a round 6 prod test answered it: with tiers set (bonus 4 and 12) and flat values 10 and 20, an ability added by a trigger used its own `bonus` (+2) and showed "2 turns remaining" right after use. Which value an AI-learned ability gets is still untested.
 - `abilityLearningInterval` is optional. It must be a whole number, 0 or more: `-1` and `1.5` fail with `ability-tier-settings`, "Use a non-negative whole-turn learning interval." `5` and `0` validated at draft and publish, with tiers and without them.
 
 The November notes describe a Studio setting for "how often abilities are learned", and `abilityLearningInterval` is the only `combatSettings` field we found for it. It is not in the blank world. When `combatSettings` is sent as a number, the validator prints its type, which lists `abilityTiers`, `defaultTierId` and then a field starting with `abilit` before the message is cut off. Of 54 names we tried on all three branches, only `abilityLearningInterval` gave a type error; the rest were `unknown-field` warnings. The validator's message calls it a "whole-turn learning interval", so the value counts turns. Alpha's notes say the default tier and the interval apply to newly learned abilities (Alpha, November 11). In a December 2026 prod test with the interval set to 3, seven ordinary turns at level 1 gave no learn chance: "Learn Abilities" stayed at "0 ready" with "0 Ability Points Available". It changed only when the character gained levels and with them ability points (one per level). So the interval does not hand out abilities by itself. A second test gave the character 24 ability points at once (level 1 to 25). "Learn Abilities" then showed "1 ready", not 24. The learn screen read "24 Ability Points Available" and "New discoveries are at least 3 turns apart", and it offered one eligible ability. After the player unlocked it, the row went to "0 ready" and stayed disabled for the next five turns, with no countdown shown. The test world had no other ability left to learn after that one, so we cannot tell whether the five turns of "0 ready" reflect the interval or an empty list. What is clear: points do not equal learn chances, and "ready" never went above 1.
@@ -18502,7 +18581,8 @@ In one test world we traced a "health keeps draining" report to the health resou
 - **On alpha,** health-bar styling follows the resource's health setting rather than its name, and resources whose ids differ only by capitalization no longer mix up bonuses, values or recharging (Alpha, November 13). Neither change is in the stored production or beta notes yet. Until it is, keep one `isHealth` resource and avoid ids that differ only in case.
 - **Renames.** Renamed skills, resources, locations and areas show their new names in play and keep their existing progress and mechanics (Prod, November 17). On alpha, health bars are less likely to stop working when a world update renames a resource (Alpha, December 1).
 - **Running games.** A world update no longer changes the resources in adventures already in progress, including the ones behind health bars (Prod, December 5). Test resource changes in a new game.
-- **Rest.** The notes say rest respects resources configured not to recover (Beta, June 4) but do not name the field.
+- **Rest.** The notes say rest respects resources configured not to recover (Beta, June 4) but do not name the field. Our round 6 test of `restRechargeMultiplier` 0 did not settle it: the narrator would not let the character sleep.
+- **A second resource.** In round 6, a custom resource showed as a second bar with its own name. Its `rechargeRate` 3 added 3 each turn up to its maximum.
 
 Narrator-applied resource changes land after state-phase triggers, so a clamp on a resource belongs in the planning phase of the next turn. See Same-turn order and resource clamps.
 
@@ -18528,6 +18608,15 @@ What the patch notes say about them:
 - Progression triggers can change player level, XP, existing skills or attributes, "including normal level-up rewards" (Prod, September 14).
 - A trigger can now grant a skill the character didn't already have (Prod, November 17).
 - Triggers can grant and remove abilities (Prod, October 27), for all players or only players who meet the trigger's conditions (Alpha, October 28).
+
+Round 6 on prod (December 2026) tried each effect:
+
+- **`player-experience`.** `add` 600 with 514 XP to go crossed a level, left the remainder in the bar and showed a Level Up card. `subtract` 800 from 514 stopped at 0, with no level lost. `set` 50 set the bar to 50 without a level change.
+- **`player-level` `subtract` 1** lowered the level and kept the XP in the bar, but maximum health and the second resource's maximum stayed at their higher values. The `player-level` condition matched after each change.
+- **`player-attribute`.** `add` 3 and `subtract` 2 changed the attributes at once, and the check modifier followed.
+- **`player-skill`.** A trigger-raised skill counts as trained and shows under Trained Skills; `set` above `maxSkillLevel` gave the cap, and `subtract` lowered it.
+- **`player-abilities`.** `add` showed the ability as unlocked with a Use button even though its `characterLevel` requirement (10) was above the character's level, with no tier label; `remove` took it off.
+- **`player-resource`.** `add` stopped at the resource's `maxValue`; `multiply` 0.5 and `divide` 4 worked. A `player-resource` condition on a custom resource matched its id and also its name.
 
 In a November 2026 test world, one `player-level` `set` at the opening of a game showed 19 Level Up cards on one story start. Granting the XP with `player-experience` at tick 0 instead showed a single card. We have not found out why. Mid-game it was different: in December 2026 on prod, `player-level` `add` 4 at level 1 and later `set` 25 at level 5 each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement. At level 25 the bar read 0 / 10,600, which fits the curve (1,000 + 400 × 24). The same card noted that party NPCs had grown too.
 
@@ -18646,6 +18735,7 @@ Evidence:
 - Full limits sweep, 2026-12-09: every text field, record count, section total, list and number on the starter world grown by POST /validate at draft and publish on prod, beta and alpha (about 2,500 calls per branch); 134 limits on prod and beta, 135 on alpha; an Area no Location lists fails at draft and publish on all three [validator 2026-12-09]
 - POST /validate with a 65 MiB body, 2026-12-08: 413 request_too_large on all three branches [validator 2026-12-08]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: script budget: 3 of 5 scripts of 150 ms ran in one phase; a trait rule after character 1,040 was still followed [tested prod v38 2026-12-09]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; 11 script-pushed effects applied 10; five 150 ms scripts in one phase: three ran, the fourth timed out, the fifth did not run [tested prod v38 2026-12-09]
 
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
 
@@ -18697,7 +18787,7 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | Item `name` | 120 characters at publish, 180 in a draft | Our validator test, 2026-12-08 (Items) |
 | Item description, and item Media Content (such as a book's text) | 4,000 characters each at publish; the description is also checked in a draft, at 6,000 | Prod, November 9; Items |
 | Trait description plus narrative effects | 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`) | Our validator test, 2026-12-08; Narrator reliability |
-| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team; in one test of ours a rule after character 1,040 was still followed | Narrator reliability |
+| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team; in our tests rules after character 1,040 and after character 1,500 were still followed | Narrator reliability |
 | One World Lore entry's `text` | 4,000 characters at publish, 6,000 in a draft (`game-state.limit.world-lore-text`) | Our validator test, 2026-12-08 |
 | One NPC record | 8,000 characters at publish, 12,000 in a draft, counted over the whole record, not one field (`game-state.limit.npc`) | Our validator test, 2026-12-08 |
 | NPC type `description` | 8,000 characters at publish, 12,000 in a draft (`game-state.limit.npc-type-description`) | Our validator tests, 2026-12-08 and 2026-12-09 |
@@ -18771,7 +18861,7 @@ Scripts are also killed when too many objects are loaded at once; that limit is 
 
 ### Music and audio
 
-_Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate._ Verified 2026-12-08.
+_Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate._ Verified 2026-12-09.
 
 Evidence:
 
@@ -18781,6 +18871,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha July 29 and Beta August 3, 2026 (world music settings); Production September 28 to December 2, 2026 (Studio and API music, muting) [patch note, untested]
 - Observed on a production draft, November 2026: music links kept in full when the server shortened image links [tested prod v37 2026-11] [retest due]
 - POST /validate, 2026-12-08: a music family and a variant sent as numbers on prod (the validator prints their types), and a second set of 39 guessed field names on a variant and on gameplayMusicSettings on prod and alpha [validator 2026-12-08]
+- Live play on a private production test world (engine v38), round 6, Dec 9, 2026: music-track-set Calm set the track and an override that survived a reload; music-track-clear removed the override and left the track; audio not heard [tested prod v38 2026-12-09]
 
 A world's music is two settings in `initialGameState`: `characterCreationMusic` and `gameplayMusicSettings`. Studio shows the same data as the file `settings/audio.json`, and the validator names that file in its messages. Triggers change the music with two effects, `music-track-set` and `music-track-clear`. Creator-provided sound effects and ambience are not supported (Alpha, July 29).
 
@@ -18853,6 +18944,8 @@ gameplay-music.trigger-track-missing: Trigger container "trig0001" references mu
 ```
 
 The example on the effects page therefore uses the stock family `Calm`. An empty `trackId` (`""`) passed validation. We have not tested what it does in play.
+
+What the game state showed in a round 6 prod test (December 2026; audio was muted, so this is state only): `music-track-set` `Calm` set the party's music track and a Music Track Override, both kept after reloading the game. `music-track-clear` removed the override; the track itself still read `Calm` the next turn.
 
 #### Making music-track-set validate
 
@@ -18936,7 +19029,7 @@ In Studio you can upload music (September 28), pick from Latitude's music librar
 
 - How `matchTags` and `cues` pick music during play, and how a set family interacts with them.
 - How `characterCreationMusic` relates to `characterCreationTrackId`.
-- Whether `music-track-set` carries over saves and reloads. The notes only say it "persistently" selects a family.
+- What players hear: our round 6 test read the game state with audio muted. The set track survived a reload there.
 
 Players can mute Voyage: the notes say music in other apps keeps playing when Voyage is muted (Prod, November 2). We found no note of a music-only control; the narration mute is separate (Prod, October 27). See What players control.
 

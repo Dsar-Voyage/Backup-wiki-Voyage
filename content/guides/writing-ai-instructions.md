@@ -10,6 +10,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a marker asked for by a new generateStory section appeared in 5 of 13 replies; a marker asked for by an unknown task never appeared in 13"
   - "Live play in test worlds, Sep-Dec 2026: an encounter marker, the character-creator Generate button, NPC update output, standing rules versus trigger notes, running games keeping their world"
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
 summary: "What each AI task in aiInstructions steers, how to write and test your own sections, which tasks we have seen respond to custom text, and which are still untested."
 ---
 Every Voyage world carries the instructions its AI tasks read: one task for the story, one for the opening, one for NPC chat, one for memory, and so on. You can add your own text to each. This page is about writing that text and checking that it works. The size limits, the default text and the other generation settings are listed in [AI task instructions and generation settings](../reference/ai-instructions.md).
@@ -134,7 +135,7 @@ In a full-document save, a task you send with only `custom` replaces the whole t
 
 - **The narrator style and world background** sit in `narratorStyle` and `storySettings`, counted as plain characters ([reference](../reference/ai-instructions.md#generation-settings)).
 - **Game modes** carry `instructions`, `npcIntentInstructions` and `askTheNarratorPrompt` ([Game modes and difficulty](../guides/game-modes.md)).
-- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules in the first 1,000 characters ([Designing traits](../guides/designing-traits.md#narrative-effects-and-the-1-000-character-read)).
+- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules early ([Designing traits](../guides/designing-traits.md#narrative-effects-and-the-1-000-character-read)).
 - **Story notes from triggers** add one-turn instructions ([Trigger recipes](../guides/trigger-recipes.md)).
 
 ## Not yet tested in play

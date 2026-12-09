@@ -7,7 +7,7 @@
     "alpha": "V39 rev 3"
   },
   "counts": {
-    "tested": 1751,
+    "tested": 1782,
     "validator": 2519,
     "official": 791,
     "patch": 229,
@@ -24541,6 +24541,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/publish-checklist.html",
+      "item": "publish-checklist",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/troubleshooting.html",
       "item": "troubleshooting",
       "section": "Evidence",
@@ -24593,6 +24604,17 @@
       "date": null,
       "branch": null,
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/troubleshooting.html",
+      "item": "troubleshooting",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -24717,6 +24739,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/first-world.html",
+      "item": "first-world",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: action-text equals and contains were case-sensitive",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/advanced-narrator-techniques.html",
       "item": "advanced-narrator-techniques",
       "section": "Evidence",
@@ -24791,6 +24824,17 @@
       "date": null,
       "branch": null,
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/advanced-narrator-techniques.html",
+      "item": "advanced-narrator-techniques",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the party-realm condition matched ids; with newSkillGenerationEnabled false only authored skills were offered",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -24970,6 +25014,28 @@
       "retest_due": false
     },
     {
+      "page": "articles/character-creation.html",
+      "item": "character-creation",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/character-creation.html",
+      "item": "character-creation",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: with premadeCustomizationEnabled false the premade offered only Choose; startingPartyNPCs and startingItems of the start arrived",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/contributing.html",
       "item": "contributing",
       "section": "Evidence",
@@ -25099,6 +25165,17 @@
       "date": null,
       "branch": null,
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/designing-traits.html",
+      "item": "designing-traits",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-traits set with a list replaced all traits, remove and list add worked, the condition matched ids not names; a trait rule after character 1,500 was followed; the level-up pool's traits were offered",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -25322,6 +25399,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: Location.factions discovered its faction on arrival; the narrator used details only lore held; relationship multiply and divide stored whole numbers, halves up; stage conditions matched names; same-turn reads saw the old score",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/game-modes.html",
       "item": "game-modes",
       "section": "Evidence",
@@ -25407,6 +25495,17 @@
       "date": "2026-11",
       "branch": null,
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/game-modes.html",
+      "item": "game-modes",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: five difficulty choices at setup, Medium default; difficulty changeable mid-game under Settings > Gameplay > Story Rules; no numbers observed",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -25513,6 +25612,17 @@
       "item": "items",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: unequipping the gloves removed their +5 from the skill level and the check; re-equipping restored it",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/items.html",
+      "item": "items",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: pickCount 3 did not change the +2 bonus shown; mediaContent did not show on the item card; a custom neck slot showed under Trinkets; item-remove of 5 with 3 held removed 3; a trigger shop charged once; the Currencies section showed the item name, not currencyName",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -25806,6 +25916,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/narrative-events.html",
+      "item": "narrative-events",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: narrative-event-status read the state from before that turn's changes; events completed after 0 to 2 turns; two starts in one trigger started neither; an event's onCompleteEffects started the next event the same turn; a narrative-event Next Step showed with an Open active quest button and outlived the event; a quest completed with its event",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/narrator-and-intents.html",
       "item": "narrator-and-intents",
       "section": "Evidence",
@@ -26037,6 +26158,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-area to another location's area moved the party; party-region landed in Wilderness; party-realm changed the realm but not the region; hiding the current location was skipped; area paths gated walks; known-entity set and toggle worked next turn; a short uploads/ image link displayed; an NPC stayed assigned to a moved ship; party conditions matched ids only",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/quests-and-arcs.html",
       "item": "quests-and-arcs",
       "section": "Evidence",
@@ -26151,6 +26283,17 @@
       "item": "quests-and-arcs",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: an authored arc got a new id, gained an engine quest and stayed active after all its quests completed; quest-complete did nothing on an offered quest until it was accepted",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/quests-and-arcs.html",
+      "item": "quests-and-arcs",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the Next Step line showed the authored nextStep and one line at a time; quest-objective-reveal showed a New objective card; one quest-progress completed the whole quest; quest-accept on a hidden quest went straight to In Progress; quest-status and quests-completed matched ids, never names; onCompleteEffects quest-init and narrative-event-completed completion worked; an Arc probe without escalationLevel and creationTick named only four missing fields",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -26283,6 +26426,17 @@
       "item": "realms",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), Dec 8-9, 2026: one story question discovered an undiscovered region and its realm; the realm list showed it as Known, heard of, not visited; npc-realm matched the realm id and never the name",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/realms.html",
+      "item": "realms",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-realm alone changed the realm but kept the party in a region of the old realm; the party-realm condition matched the realm id",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -26529,6 +26683,17 @@
       "date": "2026-11",
       "branch": null,
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/story-starts.html",
+      "item": "story-starts",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a start with a default text and a location opening showed only the location opening; story-start by id fired at tick 0, by name never; the default start was listed second",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -26785,6 +26950,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/trigger-recipes.html",
+      "item": "trigger-recipes",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: recipe 2 and 3 snippets ran as written (11 pushed writes, 10 applied); the recipe 10 typed trigger granted the trait the same turn the script set the flag; a script read the previous script's storage write the same turn",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/player-settings.html",
       "item": "player-settings",
       "section": "Evidence",
@@ -26906,6 +27082,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/party-member-missing.html",
+      "item": "party-member-missing",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a companion at 0 health stayed behind when the party moved; party-location took the party member along and left a non-member; moveAway did nothing on a named NPC; allPartyNPCs moveHere brought party members back",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/writing-ai-instructions.html",
       "item": "writing-ai-instructions",
       "section": "Evidence",
@@ -26969,6 +27156,17 @@
       "date": null,
       "branch": null,
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/writing-ai-instructions.html",
+      "item": "writing-ai-instructions",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -27082,6 +27280,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/endings-and-death.html",
+      "item": "endings-and-death",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: win-game in a quest's onCompleteEffects ended the game but closed on a generic line, not the win text's sentence; lose-game from a QuestTrigger ended the game on the lose sentence; a companion at 0 with no revive went Near Death then Dying and stayed behind when the party moved; an off-scene NPC set to 0 got no card; win instructions of 20,001 characters validated",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/narrator-reliability.html",
       "item": "narrator-reliability",
       "section": "Evidence",
@@ -27119,6 +27328,17 @@
       "item": "narrator-reliability",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), Dec 8-9, 2026: a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns; a short trait's rule on 2 of 3",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/narrator-reliability.html",
+      "item": "narrator-reliability",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed on 4 of 8 turns, always together with a rule at character 480",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -27665,6 +27885,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/skill-checks.html",
+      "item": "skill-checks",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: skill-value read 0 for an untrained skill and 6 for a trained one with +5 gloves; maxSkillLevel 25 capped a set of 40; baseXPFromSkillUpgrade 77 was the fixed part of skill level-up XP",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/scene-strip.html",
       "item": "scene-strip",
       "section": "Evidence",
@@ -27724,6 +27955,17 @@
       "item": "scene-strip",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), Dec 8-9, 2026: npc-placement moveTo moved an NPC to the party's location and area that turn and onto the strip",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/scene-strip.html",
+      "item": "scene-strip",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: moveAway on a named NPC left it on the strip; allSceneNPCs moveAway removed a party member but not a generated NPC; allPartyNPCs moveHere brought absent party members back; moveTo with an area showed the NPC, but npc-area did not match the area",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -27823,6 +28065,17 @@
       "item": "time-and-clock",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), round 5, Dec 9, 2026: a place with only a night location-image trigger kept the night image the next morning and on return; a paired morning trigger restored the day image; the time-of-day trigger fired every matching turn wherever the party was; the area image switched to night, and its return to day was not confirmed on screen",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/time-and-clock.html",
+      "item": "time-and-clock",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: day subtract stopped at Day 1; a script-pushed function value did nothing; set midnight showed at the end of the turn, unseen by same-turn conditions, and night and midnight matched separately; game-tick equals 0 fired at the opening in the state phase, not in the planning phase",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -27944,6 +28197,17 @@
       "item": "trigger-phases",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), Dec 8-9, 2026: triggers with Order 1-3 ran 1, 2, 3 on two turns and passed a storage value from script to script; npc-region, npc-realm and npc-type matched ids, never names; skill-value >= 0 matched an untrained skill, >= 99 did not",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/trigger-phases.html",
+      "item": "trigger-phases",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: typed number, string, array, relationship, known, time-of-day, party and moveTo writes were unseen by same-turn conditions; never-written keys read as 0, empty string and empty list; tick-0 and story-start triggers fired at the opening in the state phase only; a script read the previous script's storage write the same turn",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -28109,6 +28373,17 @@
       "item": "ai-instructions",
       "section": "Evidence",
       "text": "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/ai-instructions.html",
+      "item": "ai-instructions",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; questGenerationGuidance shaped the titles of four generated quests",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "prod",
@@ -28314,6 +28589,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/engine-formulas.html",
+      "item": "engine-formulas",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: NPC health 51 and 15 at level 3 and 273 at level 40 fit the weak (0.5) and trivial (0.15) multipliers; with baseXPFromSkillUpgrade 77 skill level-ups gave 500 x level + 77; strength 11 showed a +2 modifier",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/generation-settings.html",
       "item": "generation-settings",
       "section": "Evidence",
@@ -28402,6 +28688,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/generation-settings.html",
+      "item": "generation-settings",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the creator's random-name button drew three names from the world's randomNames; strength 11 showed a +2 check modifier",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/glossary.html",
       "item": "glossary",
       "section": "Evidence",
@@ -28465,6 +28762,17 @@
       "date": "2026-12-08",
       "branch": null,
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/glossary.html",
+      "item": "glossary",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -28710,6 +29018,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/progression.html",
+      "item": "progression",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-experience add, subtract (stops at 0) and set; player-level subtract kept max health; trigger-added abilities used their own bonus and ignored a level requirement; maxCharacterLevel 30 capped a set of 99; the level-up pool's traits were offered at 10 and 20, not 30; baseXPFromSkillUpgrade is the fixed part of skill level-up XP; a second resource recharged by its rechargeRate",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/limits.html",
       "item": "limits",
       "section": "Evidence",
@@ -28853,6 +29172,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; 11 script-pushed effects applied 10; five 150 ms scripts in one phase: three ran, the fourth timed out, the fifth did not run",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
       "page": "articles/music-and-audio.html",
       "item": "music-and-audio",
       "section": "Evidence",
@@ -28916,6 +29246,17 @@
       "date": "2026-12-08",
       "branch": "prod",
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/music-and-audio.html",
+      "item": "music-and-audio",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: music-track-set Calm set the track and an override that survived a reload; music-track-clear removed the override and left the track; audio not heard",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {

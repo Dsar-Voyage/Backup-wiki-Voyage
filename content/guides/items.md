@@ -14,6 +14,7 @@ evidence:
   - "Live tests of trigger-run shops and item rules on test worlds, Oct 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: starting items arrived equipped and item skill bonuses showed in the skill level; a Currency-category item was spent in a story purchase; with image and tier generation off, a story-made item had neither"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: unequipping the gloves removed their +5 from the skill level and the check; re-equipping restored it"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: pickCount 3 did not change the +2 bonus shown; mediaContent did not show on the item card; a custom neck slot showed under Trinkets; item-remove of 5 with 3 held removed 3; a trigger shop charged once; the Currencies section showed the item name, not currencyName"
 summary: "What an ItemDefinition record holds, the itemSettings defaults, how traits and story starts hand out items, and the trigger conditions and effects that make shops and item rewards."
 ---
 Items in a Voyage world come from two places: the item records you author (`ItemDefinition`), and items the AI makes up during play. This guide covers the record, the world-wide `itemSettings`, how items reach a character, the trigger pieces that check, give and take items, and what the patch notes say about item art and AI-generated items.
@@ -46,7 +47,7 @@ These validated with no warning when added to the starter world's item:
 | `tier` | string | A key from `itemSettings.tiers`, such as `mundane` |
 | `slot` | string | A slot name from `itemSettings.itemSlots`, such as `head` |
 | `imageUrl` | string | The item's art. A made-up `uploads/...` path drew no warning, so the validator does not check the image exists |
-| `mediaContent` | string | Text the item carries, such as a book's text. Over 4,000 characters fails at publish only (`game-state.limit.item-media-content`) |
+| `mediaContent` | string | Text the item carries, such as a book's text. Over 4,000 characters fails at publish only (`game-state.limit.item-media-content`). In round 6 play it did not show on the item card; it was only in the game state. |
 
 The 4,000-character limits on descriptions and Media Content match the notes ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)). In our probes both passed draft at 4,001 characters and failed only at publish.
 
@@ -62,7 +63,7 @@ Each entry in `bonuses` has this shape, from the validator's message:
 { "type": "skill", "variable": "athletics", "value": 1, "pickCount": 1 }
 ```
 
-`type` is one of `resource`, `stat`, `attribute` or `skill`. Any other type is an error. `pickCount` is optional. The validator accepts it, but no source we have explains what it does, and none of the 218 bonuses in the surveyed worlds sets it.
+`type` is one of `resource`, `stat`, `attribute` or `skill`. Any other type is an error. `pickCount` is optional. The validator accepts it, but no source we have explains what it does, and none of the 218 bonuses in the surveyed worlds sets it. A round 6 probe found it must be a positive whole number (0, -1 and 1.5 are `item-tier` errors). In round 6 play, a +2 persuasion bonus with `pickCount` 3 showed as +2 on the item card, so what it changes is still open.
 
 `variable` must name something the world defines. A wrong name is only a warning, and the warning lists what is allowed. In the blank world:
 
@@ -82,6 +83,8 @@ The notes treat bonuses as equipment bonuses. Equipment with skill bonuses no lo
 - `category` is case-sensitive. `"weapon"` drew `game-state.invariant.invalid-choice`: "Invalid category "weapon" … Allowed IDs: Armor, Consumable, Currency, Tool, Weapon." An unknown category is a warning at publish too, not an error.
 - `slot` must be a slot name. `"tail"` drew `invalid-choice` with "Allowed IDs: body, feet, hands, head, legs".
 - The slot's category must match the item's. A `Weapon` with `slot: "head"` drew: "Slot "head" is for category "Armor", but item category is "Weapon"." Also only a warning.
+
+In round 6 play, a custom `neck` slot for a custom `Trinket` category showed in the equipment panel under a "Trinkets" group, the item card read "Trinket · Neck", and equipping the item there applied its attribute bonus.
 
 Studio once lost slot details when you changed a slot's category. The notes say this was fixed ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)).
 
@@ -143,6 +146,7 @@ Triggers can check, give and take items since October ([Alpha, October 16](../al
 What the probes showed:
 
 - `quantity` of `1`, or no `quantity`, validated. `0`, `-3` and `1.5` were errors (`game-state.schema.invalid-value`).
+- In round 6 play, `item-remove` with a `quantity` of 5 when the player held 3 removed all 3 (card "-3"), with no error. The narration kept mentioning the items. `player-item` matched by id: `equals` 0, `greaterThanOrEqual` 1 and an exact count all worked.
 - `target` accepts `allPlayers` and `satisfyingPlayers`. Both validated. Their effect with more than one player is untested here. The NPC side of the same idea, `satisfyingNPCs`, is in [Trigger recipe 11](../guides/trigger-recipes.md#11-act-only-on-the-npcs-that-matched).
 - An item that does not exist, in a condition or an effect, is only a warning at draft and publish: "triggerDefinitions.<id> references missing items "zzZZ9999"." Writing the item's name instead of its id gets the same warning.
 - There is no `item-tier` effect and no `player-item` effect. Neither is in the validator's effect list, and an `item-tier` effect was an error.
@@ -211,11 +215,11 @@ Why it is built this way:
 
 - `recurring: true` lets the player buy more than once.
 - The `action` condition puts both triggers in the planning phase, so the story note reaches the narrator on the same turn. See [Trigger phases](../engine/trigger-phases.md).
-- The coin is an authored item with category `Currency`, so `player-item` can count it. In a December 2026 prod test, such an item showed in a Currencies section of the inventory, and a purchase in the story ("I buy a loaf … for 2 Gull Marks") took 2 of them and added the loaf. No separate money counter appeared, so the item is the money.
+- The coin is an authored item with category `Currency`, so `player-item` can count it. In a December 2026 prod test, such an item showed in a Currencies section of the inventory, and a purchase in the story ("I buy a loaf … for 2 Gull Marks") took 2 of them and added the loaf. No separate money counter appeared, so the item is the money. A round 6 test agreed: the Currencies section showed the item's name and count, not `currencyName`.
 
 What our live tests in October showed for shops run by triggers and scripts:
 
-- **Purchases could apply twice.** Voyage's own item updates also settle a purchase the story describes, so a trigger-run purchase was doubled. Our fix was to store the target state (coins and each item's count), correct to it after the story, and check again the next turn. Later notes say duplicates are rarer, including pickups a world trigger already handled ([Alpha, December 3](../alpha/changelog.html#r-1578212404767227915); [Prod, December 5](../prod/changelog.html#r-1578863514242646037)). We have not retested since.
+- **Purchases could apply twice.** Voyage's own item updates also settle a purchase the story describes, so a trigger-run purchase was doubled. Our fix was to store the target state (coins and each item's count), correct to it after the story, and check again the next turn. Later notes say duplicates are rarer, including pickups a world trigger already handled ([Alpha, December 3](../alpha/changelog.html#r-1578212404767227915); [Prod, December 5](../prod/changelog.html#r-1578863514242646037)). In a round 6 prod retest (December 2026), a trigger-run purchase took 2 coins and added the item once, with no double charge.
 - **Shop scripts placed last were skipped on busy turns.** The shared planning-phase time ran out first. Put player-facing scripts at the front of the trigger list. See [Trigger scripts](../engine/trigger-scripts.md#time-budgets-errors-and-skipped-scripts).
 - **In a script, `check({ type: "player-item", item })` can return a map per character instead of a number.** Turn it into a number before you compare it, or an "enough coins?" test silently passes.
 - In v38, a script cannot name an item a full-document upload adds under a generated id. Use a typed trigger, as in [Trigger recipe 10](../guides/trigger-recipes.md#10-add-new-v38-records-through-typed-triggers).

@@ -11,6 +11,7 @@ evidence:
   - "Our v37 field notes, Nov 2026: NPC health by tier, damage inputs explained by a creator and cross-checked against logs (Oct 2026)"
   - "Official blank world for each branch (otherSettings, combatSettings, skillSettings, progressionSettings, successLevelSettings, the health Resource), fetched 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: NPC health 51 and 15 at level 3 and 273 at level 40 fit the weak (0.5) and trivial (0.15) multipliers; with baseXPFromSkillUpgrade 77 skill level-ups gave 500 x level + 77; strength 11 showed a +2 modifier"
 summary: "Every number we have seen the engine compute, with the formula where the data fits one, and a plain label where it does not."
 ---
 This page collects the arithmetic behind Voyage combat, skill checks, health and experience. It is a summary sheet. The articles linked in each section hold the full evidence and the settings.
@@ -121,7 +122,7 @@ An untrained skill still adds its attribute modifier ([Prod, September 28](../pr
 
 All three fit health = `npcMinHealth` + `npcHealthPerLevel` × level, with the blank-world `otherSettings` values 66 and 12 (66 + 12 = 78, 66 + 84 = 150, 66 + 480 = 546). **Confirmed** for tier average.
 
-Other tiers scale it. Our v37 field notes (November 2026) recorded these tier multipliers: trivial 0.15, weak 0.5, elite 1.5, boss 1.7, mythic 1.85. We have **not yet retested** them on v38, and we have no number for strong.
+Other tiers scale it. Our v37 field notes (November 2026) recorded these tier multipliers: trivial 0.15, weak 0.5, elite 1.5, boss 1.7, mythic 1.85. Round 6 on prod v38 (December 2026, `npcHealthPerLevel` 12, `npcMinHealth` 66) **confirmed** weak and trivial: a weak NPC at level 3 had 51 health ((66 + 36) × 0.5), a trivial one at level 3 had 15 (102 × 0.15 = 15.3), and a generated weak NPC at level 40 had 273 ((66 + 480) × 0.5). Elite, boss and mythic are **not yet retested**, and we have no number for strong.
 
 The same notes say health is filled in for every NPC at the start of a game, and that NPC records also accept `level`, `hpMax`, `hpCurrent` and `healthMultiplier`. The notes say authored NPCs with a fixed level get default health that matches that level ([Beta, May 13](../beta/changelog.html#r-1504211243676733490)). NPCs created in play take their level from the region's or location's level range: the two alpha NPCs above landed at the bottom of their ranges. See [NPC records](../engine/npc-records.md).
 
@@ -135,9 +136,10 @@ The same notes say health is filled in for every NPC at the start of a game, and
 | Health per level | +10 maximum health per level (the resource's `gainPerLevel` 10): 120 at level 5, 320 at level 25. Current health rose by the same amount. | Confirmed |
 | XP for the next level | `startingCharacterLevelUpRequirement` + `extraRequiredXPPerCharacterLevel` × (level − 1): the bar read 1,000 at level 1, 1,800 at level 3, 2,600 at level 5 and 10,600 at level 25. | Confirmed |
 | Points per level | 1 ability point every level, 1 attribute point every 5th level (defaults). A jump from level 5 to 25 gave 20 ability points and 4 attribute points on one Level Up card. | Confirmed |
-| Character XP from a skill level-up | `charXPPerSkillLevel` × the skill's new level + 125: 174 with the setting at 7 (level 7), 3,625 and 4,125 with it at 500 (levels 7 and 8). | Confirmed. 125 matches `baseXPFromSkillUpgrade`. |
+| Character XP from a skill level-up | `charXPPerSkillLevel` × the skill's new level + `baseXPFromSkillUpgrade` (default 125): 174 with the setting at 7 (level 7), 3,625 and 4,125 with it at 500 (levels 7 and 8). With `baseXPFromSkillUpgrade` set to 77, the same level-ups gave 3,577 and 4,077 (round 6). The new level counts item bonuses. | Confirmed |
 | Skill XP for the next skill level | 100, 140, 180, 220 at base skill levels 1 to 4: `startingXPToLevelUpSkill` + `additionalXPRequiredPerSkillLevel` × (base level − 1). | Confirmed for levels 1 to 4. Item bonuses don't count toward the base. |
 | Combat XP by NPC tier | `combatSettings.tierXPRewards` (trivial 10 to mythic 1,000). | Not yet tested |
+| Attribute modifier on a check | (attribute − 10) × `attributeBonusModifier` (2.5), shown rounded down: −5 at 8 and +2 at 11 (2.5). | Fits two values (round 6) |
 
 Settings, Level Up cards and traps are in [Levels, XP, abilities and resources](../reference/progression.md).
 
@@ -153,15 +155,15 @@ Every damage line we read had `difficultyModifier` 1.00. The prod tests ran unde
 - `itemMultiplier` with a weapon damage bonus, and `impactModifier` away from 100.
 - The attribute term in damage.
 - The random part and the difficulty part of a check score, `skillTypeDifficultyBonus` and `skillBonusModifier`.
-- NPC tier health multipliers on v38, `healthMultiplier`, and `npcDailyHealingAmount`.
+- NPC tier health multipliers on v38 for strong, elite, boss and mythic; `healthMultiplier`; `npcDailyHealingAmount`.
 - Combat XP per tier.
 
 ## Summary
 
 - Final damage = base × ten named multipliers, rounded to a whole number. Heals use the same line.
 - The player's base damage and healing is 18.5 at level 1, +2.5 per level and +2 every fifth level (confirmed at levels 1, 5 and 25).
-- NPC health = 66 + 12 × level for tier average with default settings (confirmed at levels 1, 7 and 40). Player health = 80 + 10 per level.
-- Character XP needed = 1,000 + 400 × (level − 1). A skill level-up gives `charXPPerSkillLevel` × new level + 125 character XP.
+- NPC health = (66 + 12 × level) × the tier multiplier with default settings (average 1, weak 0.5, trivial 0.15 confirmed on v38). Player health = 80 + 10 per level.
+- Character XP needed = 1,000 + 400 × (level − 1). A skill level-up gives `charXPPerSkillLevel` × new level + `baseXPFromSkillUpgrade` (default 125) character XP.
 - A check's modifiers are the skill's level (with item bonuses) and the attribute term (−5 at 8). The score formula and the difficulty, armor and item multipliers are still untested.
 
 **Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Skill checks, success tiers and skills](../engine/skill-checks.md), [Levels, XP, abilities and resources](../reference/progression.md), [Game modes and difficulty](../guides/game-modes.md), [NPC records](../engine/npc-records.md).

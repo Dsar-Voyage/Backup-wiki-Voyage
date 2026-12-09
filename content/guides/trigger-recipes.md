@@ -20,6 +20,7 @@ evidence:
   - "Live play evidence comes from prod and beta worlds; alpha is covered by validation only"
   - "Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a never-written flag passed equals false and notEquals true but not equals true"
   - "Live play on a private production test world (engine v38), round 4, Dec 9, 2026: the revive-companion recipe fired in the same turn a trigger set the companion's health to 0 and set it to 10"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: recipe 2 and 3 snippets ran as written (11 pushed writes, 10 applied); the recipe 10 typed trigger granted the trait the same turn the script set the flag; a script read the previous script's storage write the same turn"
 summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
 ---
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
@@ -84,7 +85,7 @@ Keep every gate that can be a typed condition in typed conditions (at most 5 per
 
 A follower trigger runs the same script shape on whatever is left in `storage.pendingMoves`.
 
-**Why it works:** one trigger applies at most 10 effects in a turn, and effects pushed by its script count toward that cap. In live play, a script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. Putting the story note first protects the most important effect, and follower triggers pick up the rest from `storage`.
+**Why it works:** one trigger applies at most 10 effects in a turn, and effects pushed by its script count toward that cap. In live play, a script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. A round 6 prod test (December 2026) matched: of 11 pushed storage writes, the first 10 applied and the 11th was dropped with no log line. Putting the story note first protects the most important effect, and follower triggers pick up the rest from `storage`.
 
 A state-phase trigger's `npc-placement` moves show on the next turn.
 
@@ -102,7 +103,7 @@ A state-phase trigger's `npc-placement` moves show on the next turn.
 
 **Why it works:** a flag written with a typed `write-boolean` effect is not visible to other triggers' conditions in the same turn, so a follow-up gated on it sees the flag as still false. In the same tests, a flag set by a dispatcher script did chain within the turn.
 
-> **Warning**: In one earlier test, a handoff from one script to another script in the same phase failed. If a same-turn handoff matters, check it in your logs, or hand off across turns. A value saved by a state-phase script was read on the next turn by planning-phase triggers without trouble.
+> **Warning**: In one earlier test, a handoff from one script to another script in the same phase failed. In a round 6 test (December 2026), it worked: a script given `Order` 2 read the value a script with `Order` 1 had saved in `storage` that turn. If a same-turn handoff matters, check it in your logs, or hand off across turns. A value saved by a state-phase script was read on the next turn by planning-phase triggers without trouble.
 
 Two more ordering facts help here:
 
@@ -274,7 +275,7 @@ Then a typed trigger, gated by a `read-boolean` condition on `grantSeaBorn`, add
 
 With the starter world's trait `trat0001`, this validated at the draft and publish stages on prod, beta and alpha. The Trigger builder example below does the same with an item (`item-add`); for shops and item rewards, see [Items](../guides/items.md#example-a-shop).
 
-Because a typed `write-boolean` is not seen by same-turn conditions (recipe 4), the typed trigger acts on the next turn.
+Here the flag comes from a script, and in a round 6 prod test (December 2026) the typed trigger saw it the same turn: the trait was granted on the turn the script ran, once. That fits recipe 4, where flags set by scripts chained within the turn. A flag written by a typed `write-boolean` effect would only be seen on the next turn.
 
 **Why it works:** a record added under a key that is not a valid id gets a server-generated 8-character id, and that id is different in every world. On save, typed conditions and effects that name the record are converted to its id; text inside scripts is not. In testing, a script that pushed a new trait by name silently did nothing, and the same trait got a different id in two copies of the same world.
 
@@ -323,7 +324,7 @@ Triggers can give, take and check items ([Prod, October 23](../prod/changelog.ht
 
 - Wrap every script in `(function () { ... })();`, push conditional effects from the script, and leave the typed `effects` list empty.
 - Put the story note first, apply at most 10 effects per trigger, and hand leftovers to follower triggers through `storage`.
-- A typed `write-boolean` is not seen by same-turn conditions: gate follow-ups on the starter's conditions, or let them act next turn.
+- A typed `write-boolean` is not seen by same-turn conditions: gate follow-ups on the starter's conditions, or let them act next turn. A flag pushed by a script was seen the same turn in our tests.
 - Run multi-turn events from a step counter, per-step notes, and an AI story check on each step's end, never a narrator rule.
 - Keep dates in a lore entry and a "days left" table, and give the world clock a catch-up path with the `day` effect.
 - Make one-shots recurring with a done flag set in the same run; never end them with `skip = true`.

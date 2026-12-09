@@ -11,6 +11,7 @@ evidence:
   - "properName test: 3 of 3 live runs with no duplicate NPC, Nov 2026"
   - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: the routing triggers on this page"
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the party-realm condition matched ids; with newSkillGenerationEnabled false only authored skills were offered"
 summary: "Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested."
 ---
 The basic guides cover where instructions go and how to word them. This page is about the harder cases: two instructions that disagree, rules that should apply only in one place, and keeping the game from inventing things your world doesn't allow. Each technique is marked with how much evidence it has. Where we have none, the page says so instead of guessing.
@@ -91,7 +92,7 @@ What we know about the pieces:
 - **Recurring notes fire every matching turn.** A time-of-day trigger fired on every matching turn, wherever the party was. Each note counts toward the turn's trigger budget ([Limits](limits.md#triggers-and-scripts)).
 - **Notes lose to standing rules.** Use the note for facts about the place, not to overturn a world-wide rule (see the table above).
 - **Phrase notes as background facts.** Dialogue-style rules and example values leak into the story ([Getting reliable behavior](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html#writing-notes-that-do-not-leak)).
-- `party-realm` in play is **not yet tested**; see [Realms](realms.md#different-rules-in-each-realm).
+- `party-realm` matched the realm's id in play (round 6, December 2026); the effect alone does not move the party into the realm's regions. See [Realms](realms.md#different-rules-in-each-realm).
 
 ### Routing inside the instruction text (not yet tested)
 
@@ -107,7 +108,7 @@ Voyage creates NPCs, places, regions, skills and items as the story needs them. 
 
 | Control | What it does | Evidence |
 | --- | --- | --- |
-| `skillSettings.newSkillGenerationEnabled: false` | Stops new skills, so characters keep the world's skills | Notes ([Beta, June 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512601707299733554)); not tested by us |
+| `skillSettings.newSkillGenerationEnabled: false` | Stops new skills, so characters keep the world's skills | Notes ([Beta, June 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512601707299733554)); in our round 6 games only the world's own skills were offered (a light check) |
 | NPC level ranges on regions and locations | NPCs created in play take a level from the range | Tested on alpha: NPCs created in a region set to 7-9 and a location set to 40-42 came in at 7 and 40 ([Beta, May 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1504211243676733490)) |
 | `properName` on an NPC | Stops a duplicate NPC when the story uses the real name behind a title | 3 of 3 runs ([NPC records](npc-records.md#names-aliases-and-story-notes)) |
 | `npc-placement` effect | Puts a named NPC you wrote into the scene, instead of hoping the story names them | Tested on v38 ([The scene strip](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-strip.html)) |

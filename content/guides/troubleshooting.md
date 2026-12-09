@@ -2,13 +2,14 @@
 title: "Troubleshooting: symptom, cause, fix"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "This wiki's articles linked from each entry, each verified on the date shown on its own page"
   - "Official agent guide for each branch, world edit loop, older worlds and mutation rules sections, fetched 2026-12-08"
   - "Validator message notes on this wiki's Validator messages page, built from the validator probes, 2026-12-08"
   - "Validator codes quoted in the Validator errors and warnings section come from the POST /validate runs recorded in each linked article, 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Nov 19, Dec 5), Beta (Dec 4), Alpha (Nov 16)"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
 summary: "Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence."
 ---
 This page is an index. Each entry names a symptom, gives the cause and the fix in a sentence or two, and links to the article that holds the evidence. If your problem is a validator message, start with [Validator messages](../messages.html). To check a world file before you save it, use the [World checker](../checker.html).
@@ -211,7 +212,7 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 
 ### The narrator ignores the later rules in a trait
 
-**Cause:** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects.
+**Cause:** Often the rule's place in the text or how it is worded. As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. In our December 2026 tests, rules after characters 1,040 and 1,500 were still followed on some turns, so length alone may not be the cause.
 
 **Fix:** Put the rules the narrator must follow first, and keep flavor in the description. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
 

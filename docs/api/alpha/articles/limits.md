@@ -17,6 +17,7 @@ evidence:
   - "Full limits sweep, 2026-12-09: every text field, record count, section total, list and number on the starter world grown by POST /validate at draft and publish on prod, beta and alpha (about 2,500 calls per branch); 134 limits on prod and beta, 135 on alpha; an Area no Location lists fails at draft and publish on all three"
   - "POST /validate with a 65 MiB body, 2026-12-08: 413 request_too_large on all three branches"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: script budget: 3 of 5 scripts of 150 ms ran in one phase; a trait rule after character 1,040 was still followed"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; 11 script-pushed effects applied 10; five 150 ms scripts in one phase: three ran, the fourth timed out, the fifth did not run"
 summary: "Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source."
 ---
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
@@ -69,7 +70,7 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | Item `name` | 120 characters at publish, 180 in a draft | Our validator test, 2026-12-08 ([Items](items.md#required-fields)) |
 | Item description, and item Media Content (such as a book's text) | 4,000 characters each at publish; the description is also checked in a draft, at 6,000 | [Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084); [Items](items.md#required-fields) |
 | Trait description plus narrative effects | 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`) | Our validator test, 2026-12-08; [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html) |
-| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team; in one test of ours a rule after character 1,040 was still followed | [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html) |
+| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team; in our tests rules after character 1,040 and after character 1,500 were still followed | [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html) |
 | One World Lore entry's `text` | 4,000 characters at publish, 6,000 in a draft (`game-state.limit.world-lore-text`) | Our validator test, 2026-12-08 |
 | One NPC record | 8,000 characters at publish, 12,000 in a draft, counted over the whole record, not one field (`game-state.limit.npc`) | Our validator test, 2026-12-08 |
 | NPC type `description` | 8,000 characters at publish, 12,000 in a draft (`game-state.limit.npc-type-description`) | Our validator tests, 2026-12-08 and 2026-12-09 |

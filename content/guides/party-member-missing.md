@@ -11,6 +11,7 @@ evidence:
   - "Validator probes per branch, 2026-12-08: npc-placement (moveHere, moveAway, moveTo) and npc-in-party effects; npc-in-party, npc-location and npc-area conditions"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production Aug 12, Aug 25, Sep 21, Sep 28, Dec 2 and Dec 5, 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: npc-in-party set true added three NPCs to the member list but did not keep them on the strip; a planning-phase moveHere showed the NPC the same turn (first player turn, not the opening); moveTo moved an NPC to the party"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a companion at 0 health stayed behind when the party moved; party-location took the party member along and left a non-member; moveAway did nothing on a named NPC; allPartyNPCs moveHere brought party members back"
 summary: "How to find out why an NPC companion or a whole group is not in the scene, and how to bring them in."
 ---
 Players sometimes report that a companion is missing from the scene, even though the NPC's stored location matches the party's. Others report that a whole group, such as a class or a crew, stayed behind when the party moved. This guide helps you find which part of the game state is wrong and fix it. The engine details are in [The scene strip and NPC placement](../engine/scene-strip.md); this page puts them in the order you need when you debug.
@@ -22,7 +23,7 @@ Players sometimes report that a companion is missing from the scene, even though
 3. Is the NPC on the scene strip (`partyState.sceneNPCs`)? Placement alone does not put them there.
 4. Did your trigger run in the state phase? Its moves show on the next turn.
 5. Did one trigger try to apply more than 10 effects? The extra moves are lost.
-6. Is the NPC dead? Voyage fixed dead NPCs following the party to the next scene ([Production, December 2](../prod/changelog.html#r-1577843894308306964)).
+6. Is the NPC dead or downed? Voyage fixed dead NPCs following the party to the next scene ([Production, December 2](../prod/changelog.html#r-1577843894308306964)). In a round 6 test (December 2026), a companion at 0 health (Near Death, then Dying) stayed behind when the party moved.
 
 ## Three things the game tracks separately
 
@@ -58,7 +59,7 @@ Voyage's notes also say they "reduced cases where characters appeared in the sto
 
 Voyage's notes say NPC companions who are present when the party travels move with the party ([Production, August 25](../prod/changelog.html#r-1541961897086160986)). NPCs who stay behind remain at their previous location ([Production, August 12](../prod/changelog.html#r-1537166299162091530)). In a test world in the earlier v37 format, only party members traveled with the player; everyone else moved only through placement effects.
 
-So a group that is not in the party stays where it was when the party leaves.
+So a group that is not in the party stays where it was when the party leaves. A round 6 prod test (December 2026) matched: after a `party-location` effect, the party member followed and an NPC outside the party stayed behind.
 
 **Fix:** after the party arrives, move each group member with `moveHere`. Gate the trigger on the arrival, for example with a [`party-location`](../conditions.html#c-party-location) condition. Key one-shot moves on `party-location` rather than the old `party-area`, because the engine applies the player's own movement before triggers run. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
 
@@ -83,6 +84,8 @@ Since September 21, NPCs assigned only to a Location can appear anywhere within 
 **Fix:** give the NPC an area, or move them with `moveHere` when the scene needs them.
 
 ## What not to rely on
+
+- **`moveAway`.** In a round 6 prod test it did nothing visible on a named NPC, and `allSceneNPCs` `moveAway` removed a party member while a generated NPC stayed. See [The scene strip](../engine/scene-strip.md#moveaway-and-the-group-selectors-in-play). `allPartyNPCs` `moveHere` did bring absent party members back.
 
 - **Editing the location in the State Editor.** In a test, edits to an NPC's `currentLocation` and `currentArea` were overwritten by the engine after the turn.
 - **Removing an NPC from the party to show them nearby.** Voyage's notes say a clear party-only removal leaves the NPC nearby ([Production, September 28](../prod/changelog.html#r-1554225141062307870)). That does not put them on the strip.

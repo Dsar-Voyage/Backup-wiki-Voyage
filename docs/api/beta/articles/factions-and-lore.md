@@ -16,6 +16,7 @@ evidence:
   - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: the starter world with a faction of Faction, Name, Description and Discovery and no Transform (valid, 0 errors, 0 warnings); the same faction with a Transform (refused before validation); a FactionPresence id that does not exist (error)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026), faction presence on the region or location"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a faction with initialKnown false was discovered with a 'Faction Update' card when the player named it; npc-relationship set 150 stored 100 and set -150 stored -100; a trait named like a lore entry reached the character"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: Location.factions discovered its faction on arrival; the narrator used details only lore held; relationship multiply and divide stored whole numbers, halves up; stage conditions matched names; same-turn reads saw the old score"
 summary: "What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work."
 ---
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
@@ -78,7 +79,7 @@ Areas have no faction field: `Area.factions` drew `game-state.schema.unknown-fie
 
 ### What Voyage does with factions in play
 
-The notes describe these behaviors. We tested only discovery: in a December 2026 prod test, the first time the player asked about an undiscovered faction by name, a card read "Faction Update: You've discovered the faction: …" and the faction appeared in the journal. A member NPC who was never mentioned stayed out of the journal.
+The notes describe these behaviors. In round 6 (December 2026, prod), arriving at a location whose `Location.factions` listed an undiscovered faction showed "Faction Update: You've discovered the faction: …", and the story then had one of its members speak; a visual detail from the faction's text did not come up. Earlier we tested discovery by name: in a December 2026 prod test, the first time the player asked about an undiscovered faction by name, a card read "Faction Update: You've discovered the faction: …" and the faction appeared in the journal. A member NPC who was never mentioned stayed out of the journal.
 
 - **Voyage no longer makes factions.** It stopped creating or updating faction records; creator factions still appear in play and inform the AI ([Beta, August 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1533961676813242461)).
 - **NPCs get factions from your list.** The blank world's `aiInstructions.generateNPCDetails.faction_affiliation` tells the AI that affiliation is optional, to use only the factions provided, and to assign one only when membership is stated or strongly implied. Prod fixed newly detailed characters getting factions they had nothing to do with ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)).
@@ -175,6 +176,7 @@ What the evidence says about lore in play:
 - **Books and letters.** In-game books, letters and journals take consistent contents from their subject and the world's lore ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067)).
 - **Dates.** In our tests, a lore entry named after an event, with the date written out, kept the narrator's dates from drifting. See [Tracking dates and countdowns](narrator-reliability.md#tracking-dates-and-countdowns).
 - **Trait and lore names on v38.** In an October 2026 test, before v38, a `player-traits` add of a trait never reached the character while a lore entry had exactly the same name, and renaming the lore entry fixed it. In a December 2026 v38 test on prod, the same setup worked: the trait reached the character although a lore entry shared its name. On older worlds, keep the names different.
+- **The narrator uses lore.** In a round 6 prod test (December 2026), asked about a world object, the narrator gave two details that only a lore entry held.
 - **No lore triggers.** None of the effect types the validator knows writes lore, and a guessed `world-lore` effect was rejected on all three branches.
 
 ## Relationships
@@ -269,7 +271,7 @@ What we saw in September 2026 play: a trigger's `npc-relationship` effect and th
 
 There is no `npc-relationship-stage` effect: the validator rejects it on all three branches. To move an NPC into a stage, `set` the score to a number inside that stage's range.
 
-The validator does not check the range of the effect's value. `"operator": "set", "value": 150` validated. In a December 2026 prod test, the engine clamped it: `set` 150 stored 100 ("Devoted") and `set` -150 stored -100 ("Nemesis").
+The validator does not check the range of the effect's value. `"operator": "set", "value": 150` validated. In a December 2026 prod test, the engine clamped it: `set` 150 stored 100 ("Devoted") and `set` -150 stored -100 ("Nemesis"). In round 6, scores were whole numbers with halves rounded up: `multiply` 1.5 on 33 stored 50, and `divide` 4 on 50 stored 13. `npc-relationship-stage` matched the stage name ("Confidant" at 50, "Warm" at 13), and a regex on stage names matched too. A condition in the same turn as a `set` still saw the old score.
 
 This trigger validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
 

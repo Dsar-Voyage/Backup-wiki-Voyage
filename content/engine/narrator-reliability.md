@@ -8,6 +8,7 @@ evidence:
   - "Date-tracking tests over 25 tester runs, Oct-Nov 2026"
   - "Trait length note: reported by the Voyage team to a creator, Oct 2026; not independently measured"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns; a short trait's rule on 2 of 3"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed on 4 of 8 turns, always together with a rule at character 480"
 summary: "The narrator in Voyage cannot reliably track multi-turn tallies or dates on its own."
 ---
 The narrator in Voyage cannot reliably track multi-turn tallies or dates on its own. Rules phrased the wrong way can also leak into the story. Structuring multi-step events, dates, notes, and traits around the patterns below worked in the reported tests.
@@ -55,7 +56,7 @@ Instructions such as "anyone who gives a count uses that number" leak into dialo
 
 ## Ordering trait narrative effects
 
-As reported by the Voyage team, the narrator reads only the first 1,000 characters of a trait's narrative effects, although the validator only enforces a 6,000-character limit on description plus narrative effects. In one December 2026 test on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3), so the cut may be looser than reported. Put the rules the narrator must follow first, and keep flavor in the description. Traits, trait categories and the character creator are covered in [Character creation](../guides/character-creation.md).
+As reported by the Voyage team, the narrator reads only the first 1,000 characters of a trait's narrative effects, although the validator only enforces a 6,000-character limit on description plus narrative effects. In one December 2026 test on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3), so the cut may be looser than reported. A round 6 test went further: a rule placed after character 1,500 of one trait's narrative effects was followed on 4 of the 8 turns after the trait was added, every time together with a rule at character 480 of another trait, and neither appeared after the traits were removed. So in our tests the narrator saw text well past 1,000 characters. Put the rules the narrator must follow first anyway, and keep flavor in the description. Traits, trait categories and the character creator are covered in [Character creation](../guides/character-creation.md).
 
 ## Summary
 

@@ -13,6 +13,7 @@ evidence:
   - "Our field notes from test worlds on engine v37, Oct 2026: gated creator steps appearing live, trigger-added traits granting no starting items, removed options left on old characters"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: triggers added traits that showed on the character sheet; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns, a short trait's rule on 2 of 3"
   - "Narrator read limit for trait narrative effects, as reported by the Voyage team"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-traits set with a list replaced all traits, remove and list add worked, the condition matched ids not names; a trait rule after character 1,500 was followed; the level-up pool's traits were offered"
 summary: "How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play."
 ---
 Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in [Character creation](character-creation.md#trait); this page does not repeat it.
@@ -188,15 +189,15 @@ What we know from play and the notes:
 - **Removal fixes.** Triggers that change player traits no longer remove custom traits while leaving their bonuses behind ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067)). Undoing a trigger that removed a trait no longer corrupts traits and skill bonuses ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). On alpha, trait names ignore capitalization and repeated adds don't duplicate a trait or its bonuses ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)).
 - **The narrator can change traits too.** The AI adds, updates and removes player traits more reliably since [Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986).
 
-Not yet tested in play: `remove`, `set`, a list `value`, and the typed `player-traits` condition on v38.
+In round 6 (December 2026, prod): `set` with a list replaced every trait the character had, `remove` by id took one off, and `add` with a list added each. The `player-traits` condition matched a trait id with `contains`; the trait's name never matched.
 
 ## Narrative effects and the 1,000-character read
 
 `traitNarrativeEffects` is the text the narrator gets about the trait. The validator limits `description` plus `traitNarrativeEffects` together to 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`).
 
-The Voyage team reported that the narrator reads only the first 1,000 characters of narrative effects. Our one test so far does not settle it. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). So the cut may be looser than reported, or the rule may have reached the narrator another way. We are retesting with rules at other positions. Until then:
+The Voyage team reported that the narrator reads only the first 1,000 characters of narrative effects. Our tests do not bear that out. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). In a round 6 test, a rule after character 1,500 of one trait was followed on 4 of the 8 turns after the trait was added, always together with a rule at character 480 of another trait, and neither came back after the traits were removed. So the narrator saw text well past 1,000 characters in our tests. The reported limit may still apply elsewhere, so:
 
-- Put every rule the narrator must follow in the first 1,000 characters, most important first.
+- Put the rules the narrator must follow early, most important first.
 - Keep flavor for players in `description`.
 - Check lengths before you save. Nothing warns you.
 
@@ -220,10 +221,9 @@ Trait and trait category fields, and every validator answer on this page, were t
 
 ## Not yet tested in play
 
-- `remove`, `set` and list values of `player-traits`; the typed `player-traits` condition on v38.
-- Level-up trait pool picks and trait `requirements`.
+- Trait `requirements` in the creator.
 - `maxSelections` with subcategories, and whether a trait in no category ever shows in the creator.
-- Where the narrative-effects cut really falls (retest under way).
+- Whether any cut applies to narrative effects at all; ours followed a rule after character 1,500.
 
 ## Summary
 
@@ -231,7 +231,8 @@ Trait and trait category fields, and every validator answer on this page, were t
 - `unlockedBy` and `excludedBy` take trait ids and story start ids and are applied live; broken ids are warnings only.
 - A class is a category whose traits grant abilities and unlock later categories.
 - Traits only the story should grant belong in no category; they validate there, in premades and in the level-up pool.
-- `player-traits` adds, removes or sets traits by id. Adding is tested on v38; use typed triggers for records added by a save.
-- Put narrator rules in the first 1,000 characters of narrative effects; the exact cut is being retested.
+- `player-traits` adds, removes or sets traits by id; all three are tested on v38 (`set` replaces every trait). Use typed triggers for records added by a save.
+- Put narrator rules early in narrative effects. The Voyage team reported a 1,000-character read, but our tests saw rules after 1,040 and 1,500 followed.
+- Traits in `levelUpTraitPool` were offered at level-up picks under "Unlockable Traits" (round 6).
 
 **Read more:** [Character creation](character-creation.md), [Story starts and openings](story-starts.md), [Levels, XP, abilities and resources](progression.md), [Trigger recipes](trigger-recipes.md), [Working with the v38 entity format](v38-entities.md), [Getting reliable behavior from the narrator](narrator-reliability.md).

@@ -2,7 +2,7 @@
 title: "Music and audio"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Blank-world characterCreationMusic and gameplayMusicSettings on each branch, fetched 2026-12-08"
   - "Validator probes of music settings and the music effects (POST /validate, draft and publish) on prod, beta and alpha, 2026-12-08"
@@ -10,6 +10,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha July 29 and Beta August 3, 2026 (world music settings); Production September 28 to December 2, 2026 (Studio and API music, muting)"
   - "Observed on a production draft, November 2026: music links kept in full when the server shortened image links"
   - "POST /validate, 2026-12-08: a music family and a variant sent as numbers on prod (the validator prints their types), and a second set of 39 guessed field names on a variant and on gameplayMusicSettings on prod and alpha"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: music-track-set Calm set the track and an override that survived a reload; music-track-clear removed the override and left the track; audio not heard"
 summary: "Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate."
 ---
 A world's music is two settings in `initialGameState`: `characterCreationMusic` and `gameplayMusicSettings`. Studio shows the same data as the file `settings/audio.json`, and the validator names that file in its messages. Triggers change the music with two effects, `music-track-set` and `music-track-clear`. Creator-provided sound effects and ambience are not supported ([Alpha, July 29](../alpha/changelog.html#r-1532172901753815161)).
@@ -83,6 +84,8 @@ gameplay-music.trigger-track-missing: Trigger container "trig0001" references mu
 ```
 
 The example on the [effects page](../effects.html#e-music-track-set) therefore uses the stock family `Calm`. An empty `trackId` (`""`) passed validation. We have not tested what it does in play.
+
+What the game state showed in a round 6 prod test (December 2026; audio was muted, so this is state only): `music-track-set` `Calm` set the party's music track and a Music Track Override, both kept after reloading the game. `music-track-clear` removed the override; the track itself still read `Calm` the next turn.
 
 ## Making music-track-set validate
 
@@ -166,6 +169,6 @@ In Studio you can upload music ([September 28](../prod/changelog.html#r-15542251
 
 - How `matchTags` and `cues` pick music during play, and how a set family interacts with them.
 - How `characterCreationMusic` relates to `characterCreationTrackId`.
-- Whether `music-track-set` carries over saves and reloads. The notes only say it "persistently" selects a family.
+- What players hear: our round 6 test read the game state with audio muted. The set track survived a reload there.
 
 Players can mute Voyage: the notes say music in other apps keeps playing when Voyage is muted ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). We found no note of a music-only control; the narration mute is separate ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). See [What players control](../guides/player-settings.md).

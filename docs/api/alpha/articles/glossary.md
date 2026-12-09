@@ -10,6 +10,7 @@ evidence:
   - "Official alpha agent guide after compatibility revision 3 and POST /validate on alpha, draft, 2026-12-09 (Place required on every place, parents on the role component, Transform server-managed), as recorded in Region maps; terms Area, Place, Transform and v39 updated"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2 and Dec 5, 2026)"
   - "Terms added 2026-12-08 (abilities, arcs, factions, items, mods, narrative events, places, relationship stages, skill checks, game modes and others) restate facts from the linked articles and their evidence lists; 'our name' marks terms this wiki uses for its own trigger patterns"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
 summary: "Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more."
 ---
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
@@ -242,7 +243,7 @@ The empty `"Template": {}` component that marks world definitions such as items,
 A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See [Trait](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Trait.html) and [TraitCategory](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/TraitCategory.html).
 
 **Trait narrative effects**:
-The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters, while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
+The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters (our tests saw later rules followed), while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
 
 **Transform**:
 On alpha (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out, and a `Transform` on any other entity is refused before validation. On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See [Building and saving a world](save-a-world.md#errors-and-branch-layouts) and [Scene objects](scene-objects.md#the-transform-component-on-alpha).

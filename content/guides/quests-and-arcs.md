@@ -15,6 +15,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: quest-plan set a hidden quest to planned (not shown), quest-init to available (card and journal), quest-accept to accepted (In Progress); the accept turn also accepted another offered quest"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: a hidden quest listed in startingQuests was offered at the opening; an 'I offer to help' action accepted an open offer along with a quest-accept, an asking action did not"
   - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: an authored arc got a new id, gained an engine quest and stayed active after all its quests completed; quest-complete did nothing on an offered quest until it was accepted"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the Next Step line showed the authored nextStep and one line at a time; quest-objective-reveal showed a New objective card; one quest-progress completed the whole quest; quest-accept on a hidden quest went straight to In Progress; quest-status and quests-completed matched ids, never names; onCompleteEffects quest-init and narrative-event-completed completion worked; an Arc probe without escalationLevel and creationTick named only four missing fields"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
@@ -85,7 +86,7 @@ The server may regenerate quest-progress triggers on its own. When you check a s
 
 ## Arc
 
-The validator requires all seven `Arc` fields:
+An empty `Arc` draws errors for all seven fields below. A round 6 prod probe of an arc with only `theme` (draft) named four missing fields, `surfacePremise`, `expectedConclusion`, `status` and `minQuestsForConclusion`, but not `escalationLevel` or `creationTick`, so those two look optional. `closed` as a status is an error. The fields:
 
 | Field | Type |
 | --- | --- |
@@ -105,7 +106,7 @@ Patch notes describe storylines in the same terms. Abandoning a storyline's last
 - The engine attached a quest of its own to the arc ("Arc Quest Ordinal 1"), which later expired.
 - Completing both authored quests left the arc `active` at escalation 0, two turns later too. No storyline card, no level-up and no ending line appeared; the narrator kept opening new jobs.
 
-So `minQuestsForConclusion` did not close the arc on its own. We have not found what does.
+So `minQuestsForConclusion` did not close the arc on its own. We have not found what does; a second arc test in round 6 did not settle it either.
 
 The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine no longer consumes or deletes them ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)), and recurring ones no longer stop after their first use ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). Neither note, the agent guide nor the OpenAPI says what the name itself does.
 
@@ -135,12 +136,25 @@ On the same turn as `quest-accept`, another authored quest that was on offer als
 
 [`party-next-step-set`](../effects.html#e-party-next-step-set) and [`party-next-step-clear`](../effects.html#e-party-next-step-clear) work without a quest id. Players see the current objective above the action box as "Next Step" ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
 
+**In play (round 6, December 2026, prod), one effect at a time on an accepted quest with a hidden second objective:**
+
+- **The line above the action box.** It reads "Objective: …". It showed the quest's authored `nextStep` once the quest was accepted. Only one line shows: `quest-next-step-set` replaced the text with no card, and a later `party-next-step-set` replaced the quest's line. `quest-next-step-clear` brought back the open objective's text, and the party line went too. A `party-next-step-clear` after that changed nothing visible.
+- **`quest-objective-reveal`.** A "Quest Update: New objective" card appeared, the journal then listed only the revealed objective, and the line switched to it. Hidden objectives were not listed before.
+- **`quest-progress` finished the quest.** One `quest-progress` completed the main objective and the whole quest at once, with a "Quest Completed" card, although the story said the task was not done. A second call showed the objective-completed card again. Use it only when the quest really is over.
+- **`quest-objective-complete`.** On the already-completed quest, its card listed both objectives as completed, including the one never revealed.
+- **A hidden quest accepted directly.** `quest-accept` on a `hidden` quest put it straight under In Progress, with no offer card. The journal also listed an automatic travel step ("Travel to …") beside the main objective.
+
+
 **End.** [`quest-complete`](../effects.html#e-quest-complete) completes an accepted quest. On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 for one quest in that test) and a "Quest Completed" card. `onCompleteEffects` then lets the completion start what comes next. A `win-game` effect there ends the whole game; see [Endings, death and permadeath](../engine/endings-and-death.md#win-when-a-quest-completes). No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](../beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
 
 **Read.** Two conditions read quests:
 
 - [`quest-status`](../conditions.html#c-quest-status): `questId`, an operator (`equals`, `notEquals`, `contains`, `notContains` or `regex`) and a status as `value`
 - [`quests-completed`](../conditions.html#c-quests-completed): `contains` or `notContains` and a quest id as `value`
+
+In round 6 play, both read completed quests by id: `quest-status` `equals` `completed` and the regex `^(accepted|completed)$` matched, and `quests-completed` `contains` the id matched. `quests-completed` with the quest's name never matched, and `notContains` the id stayed silent once the quest was done.
+
+**Chains that worked in play (round 6).** A quest's `onCompleteEffects` offered the next quest (`quest-init`). A quest whose `completionCondition` was `narrative-event-completed` completed when its event did. A `win-game` there ended the game ([Endings, death and permadeath](../engine/endings-and-death.md#the-ending-effects)).
 
 The validator does not know `arc-status` or `objective-status` conditions.
 

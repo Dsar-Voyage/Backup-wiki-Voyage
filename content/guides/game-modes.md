@@ -2,7 +2,7 @@
 title: "Game modes and difficulty"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official agent guide for each branch, component table and Game modes section, fetched 2026-12-08"
   - "OpenAPI description for each branch: initialGameState note on game mode presets, GET /feedback context field, fetched 2026-12-08"
@@ -12,6 +12,7 @@ evidence:
   - "POST /validate probes on the starter world, draft and publish stages, prod, beta and alpha, 2026-12-08 (nothing saved): 29 difficulty, Template, ordering and extra-field cases, 26 length cases, 5 world-setting cases, and the example below"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 12, Sep 14, Sep 28, Nov 9, Nov 13, Nov 19), Beta (Apr 26, Jun 4, Jun 12, Jun 29, Aug 13), Alpha (May 1, Jun 2, Sep 2, Sep 21, Sep 23, Nov 7, Nov 13, Nov 18, Dec 7)"
   - "One test world, Nov 2026: a game mode's npcIntentInstructions turned out to be why NPCs ignored a world-wide attack rule"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: five difficulty choices at setup, Medium default; difficulty changeable mid-game under Settings > Gameplay > Story Rules; no numbers observed"
 summary: "Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts."
 ---
 A world offers play modes through one record type, `GameMode`. Players pick a mode when they start a game. A mode can set the difficulty and add its own instructions for the narrator, for NPC planning and for Ask the Narrator. Everything else people call a "mode" is chosen by players or hosts, not stored in your world: solo or multiplayer, Creative or Voyage mode, turn timers and player limits.
@@ -107,6 +108,8 @@ What the evidence says:
 - On alpha, Studio's Game Modes editor offers five supported difficulty levels, and "Use default (Medium)" resets a mode to Medium ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)).
 - **The stored spellings.** The 16 surveyed GameMode records use exactly five values, the same on every branch: `very easy`, `easy`, `medium`, `hard` and `very hard`, lowercase, with a space in the two-word levels (field survey, December 8, 2026). Five matches the alpha note's count. Hyphen, underscore and camelCase spellings such as `very-easy` validate too, but no surveyed world uses them, so use the spaced form. Because the validator accepts anything, a typo saves without complaint.
 - None of the notes say which numbers difficulty changes. Damage, XP and check rules are in [How damage and healing are calculated](../engine/combat-damage.md), [Levels, XP, abilities and resources](../reference/progression.md) and [Skill checks, success tiers and skills](../engine/skill-checks.md). A skill check's own difficulty, such as the medium-difficulty fallback check on alpha, is a separate thing from the game's difficulty level.
+
+In a round 6 prod test (December 2026), the setup screen offered Very Easy, Easy, Medium (the default), Hard and Very Hard, and the difficulty could be changed mid-game under Settings, Gameplay, Story Rules (marked as affecting all players). The test did not show what the change does to numbers.
 
 Players can change difficulty and game mode after the game has started. They ask the Assistant or in-game Studio, and the change can be undone ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)). On alpha, the note says game owners can change difficulty, game mode, timers and player limits this way during an active game ([Alpha, September 2](../alpha/changelog.html#r-1544874259526983750)).
 
