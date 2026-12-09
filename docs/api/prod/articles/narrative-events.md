@@ -2,7 +2,7 @@
 title: "Narrative events"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official draft validator, empty NarrativeEvent component on a blank world, each branch"
   - "POST /validate probes on the starter world, prod, beta and alpha, 2026-12-08: required and optional NarrativeEvent fields with and without Template, status and turnsActive, targetTurns, onCompleteEffects, start/stop/complete effects, bad references; full example at draft and publish"
@@ -11,6 +11,7 @@ evidence:
   - "Field survey of 2 real worlds per branch (299 narrative events)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jul 7, Jul 10, Aug 25, Sep 15), Alpha (Jul 1, Jul 8, Sep 10, Oct 16), Prod (Aug 25, Sep 21)"
   - "Live play in large test worlds, Oct-Nov 2026: stopped events, completion timing, a saved game's event records"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not; an event with a story completion check started and completed on the same turn (turnsActive 1 of 2)"
 summary: "How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends."
 ---
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
@@ -76,7 +77,7 @@ See [Trigger phases](../engine/trigger-phases.md) for when a trigger runs within
 
 ### Recurring events
 
-Per the notes, an event recurs when a recurring trigger starts it, "while one-time triggers still keep completed events closed" ([Beta, July 10](../beta/changelog.html#r-1525247313079959623); [Alpha, July 8](../alpha/changelog.html#r-1524561466286670036)). We have not tested a recurring event in play.
+Per the notes, an event recurs when a recurring trigger starts it, "while one-time triggers still keep completed events closed" ([Beta, July 10](../beta/changelog.html#r-1525247313079959623); [Alpha, July 8](../alpha/changelog.html#r-1524561466286670036)). A December 2026 prod test matched the notes. A recurring trigger started an event twice: after it completed, the second start made it active again. A one-time trigger aimed at an already-completed event logged its effect as applied, but the event stayed completed, with no warning. The test also showed that an event whose completion check reads the story can finish on the turn it starts: `turnsActive` was 1 of a `targetTurns` of 2, and the card read "Narrative Event Started" and "Narrative Event Completed" together. A state-phase trigger reading `narrative-event-status` that turn still saw `active`, and saw `completed` on the next turn.
 
 ## Reading an event's status
 

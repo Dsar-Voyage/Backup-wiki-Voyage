@@ -2,7 +2,7 @@
 title: "Character creation"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08"
   - "Validator probes of empty Trait, TraitCategory, PremadeCharacter and StoryStart components, and broken-link probes of the starter world, fetched 2026-12-08"
@@ -12,6 +12,7 @@ evidence:
   - "Live play of a test world's character creator, Oct 2026; a premade added through a full-document save, Dec 2026"
   - "Field survey of TraitCategory and Trait fields in 2 real worlds per branch, 2026-12-08 (subcategories on 10 of 32 categories; no trait-level subcategory)"
   - "Narrator read limit for trait narrative effects, as reported by the Voyage team (see Getting reliable behavior from the narrator)"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a premade with replacesNpc left no NPC of that name in the game; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns"
 summary: "What a player goes through when starting a game, and the settings and records a world author uses to shape it."
 ---
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
@@ -84,7 +85,7 @@ A [`PremadeCharacter`](../prod/records/PremadeCharacter.html) is a ready-made he
 | `backstory` | A string. |
 | `portraitUrl` | The premade's portrait. |
 | `worldVoiceId`, `voiceTag` | Voice. `worldVoiceId` points at a `WorldVoice` entity. |
-| `replacesNpc` | Accepted by the validator. A missing NPC id here drew no diagnostic at either stage on any branch, so check it by hand. We have not tested what it does in play. |
+| `replacesNpc` | The NPC this premade replaces. In a December 2026 prod test, playing a premade with `replacesNpc` left no NPC record of that name in the game, so the player was the only one with that name. A missing NPC id here drew no diagnostic at either stage on any branch, so check it by hand. |
 
 `level` is not a premade field. The validator warns that it is unknown and may have no effect.
 
@@ -142,7 +143,7 @@ In v38, records you add can get server-generated ids that differ per world, and 
 - **Broken links still validate.** A missing id in a trait, category or story start draws only a warning, and the world stays valid at both stages. A missing id in `PremadeCharacter.traits` draws nothing at all, so check it by hand.
 - **Add the premade's traits first.** In December 2026, a full-document save added new traits and a premade that listed them under their temporary keys. The server rewrote other references to the new ids, but not the premade's `traits`, and the save failed with 400 "Create the entity first". Saving the traits first, reading back their ids, then adding the premade worked. The official guide says keys that are already valid 8-character ids are kept. We have not tested whether that avoids this case.
 - **Premade attributes are capped.** A premade attribute above `maxStartingAttribute` is a validation error (`game-state.invariant.premade-attribute-cap`) at draft and publish on all three branches. Lower the value or raise the cap. Studio has pointed this out since [Prod, December 5](../prod/changelog.html#r-1578863514242646037). Published worlds and running games are not changed.
-- **Only the first 1,000 characters of narrative effects count.** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. Put the rules first. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md#ordering-trait-narrative-effects).
+- **Put the rules in the first 1,000 characters of narrative effects.** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. In one December 2026 test, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, so the cut may be looser than reported. Put the rules first anyway. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md#ordering-trait-narrative-effects).
 - **An empty `locations` list leaves the start to chance.** The blank world's `Random` start has empty `locations`. In a test world, a start like it opened in an arbitrary region. Give it a curated list if that matters.
 - **Customizing premades had bugs.** Customizing a premade lost its original traits until [Prod, December 2](../prod/changelog.html#r-1577843894308306964). Changing a premade's traits blocked the start until [Prod, December 5](../prod/changelog.html#r-1578863514242646037). If a player reports either, ask which branch they play on.
 

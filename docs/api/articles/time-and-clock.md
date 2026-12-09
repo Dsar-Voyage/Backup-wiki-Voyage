@@ -2,7 +2,7 @@
 title: "Time and the clock"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Validator probes: every condition and effect type sent alone to POST /validate on prod, beta and alpha, 2026-12-08 (day, time-of-day and game-tick accepted; season and weather not)"
   - "Three example triggers (start time, night image, festival day) on the starter world, validated at the draft and publish stages on prod, beta and alpha: 0 errors, 0 warnings, 2026-12-08"
@@ -11,6 +11,7 @@ evidence:
   - "Script-clock tests on test worlds, Oct-Dec 2026: story-text line format, a killed clock script left the clock about 20 days behind, time-skip parsing, date-slip guard retested 3 of 3"
   - "Date-tracking tests over 25 tester runs, Oct-Nov 2026"
   - "A trigger gated on game-tick = 0 once failed to fire in a fresh game, 2026"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: tick +1 on each of 15 turns including travel, sleep and a one-hour wait; planning-phase scripts saw the time before the turn's change, state-phase scripts after it; time-of-day set to night held on the next turn"
 summary: "Voyage keeps an in-game day counter and time of day that triggers can check and change, while the narration decides how much time passes."
 ---
 Voyage keeps an in-game day counter and a time of day. Triggers can check both and change both. How much time passes in play, though, follows what the narration says, not distance or turn count. This page covers what the validator accepts, what we saw in play, and the pitfalls that cost us the most.
@@ -33,7 +34,9 @@ These three conditions are accepted on all three branches. See [Trigger conditio
 
 The time-of-day values are the seven that the effect sets: `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night` and `midnight`. The validator does not accept `season` or `weather` as condition types. To track a season, keep it in storage and read it with `read-string`.
 
-We have not tested whether one game tick always equals one player turn. Do not build a schedule on that assumption.
+In a December 2026 test on prod (engine v38), the game tick rose by exactly 1 on every one of 15 turns, the opening included as tick 0. Travel to another location, "I sleep until morning" (day 1 to day 2) and "I wait for one hour" (morning to noon) each still added 1. So the tick counts turns, not time: `day` and `time-of-day` change on their own, and a sleep or travel turn does not add extra ticks.
+
+The same test showed when each phase sees the clock. A planning-phase script logged the day and time from before the turn's time change, and a state-phase script logged them after it. On the sleep turn the planning line read day 1 and the state line day 2. See [Trigger phases](../engine/trigger-phases.md).
 
 ## Time effects
 

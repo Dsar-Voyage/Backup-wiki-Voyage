@@ -2,7 +2,7 @@
 title: "When a party member or companion is missing from the scene"
 section: guides
 branches: [prod, beta]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Test builds on a private copy, Dec 2026: 20 NPCs placed in the party's area, 9-14 shown on the strip; moveHere put 10 of 11 missing NPCs on the strip; a script that pushed 11 moves applied 10"
   - "Test world in the earlier v37 format, Oct 2026: NPCs outside the party stayed behind when the party traveled; planning-phase placement triggers then passed 3 live runs"
@@ -10,6 +10,7 @@ evidence:
   - "State Editor test on a test world, Nov 2026: edits to an NPC's currentLocation and currentArea were overwritten by the engine after the turn"
   - "Validator probes per branch, 2026-12-08: npc-placement (moveHere, moveAway, moveTo) and npc-in-party effects; npc-in-party, npc-location and npc-area conditions"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production Aug 12, Aug 25, Sep 21, Sep 28, Dec 2 and Dec 5, 2026"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: npc-in-party set true added three NPCs to the member list but did not keep them on the strip; a planning-phase moveHere showed the NPC the same turn (first player turn, not the opening); moveTo moved an NPC to the party"
 summary: "How to find out why an NPC companion or a whole group is not in the scene, and how to bring them in."
 ---
 Players sometimes report that a companion is missing from the scene, even though the NPC's stored location matches the party's. Others report that a whole group, such as a class or a crew, stayed behind when the party moved. This guide helps you find which part of the game state is wrong and fix it. The engine details are in [The scene strip and NPC placement](../engine/scene-strip.md); this page puts them in the order you need when you debug.
@@ -61,7 +62,7 @@ So a group that is not in the party stays where it was when the party leaves.
 
 **Fix:** after the party arrives, move each group member with `moveHere`. Gate the trigger on the arrival, for example with a [`party-location`](../conditions.html#c-party-location) condition. Key one-shot moves on `party-location` rather than the old `party-area`, because the engine applies the player's own movement before triggers run. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
 
-**Untested option:** add the NPCs to the party with [`npc-in-party`](../effects.html#e-npc-in-party) (`"operator": "set", "value": true`). The validator accepts it, and the notes say triggers can change party membership ([Production, September 21](../prod/changelog.html#r-1551680245076074636)). We have not tested it on a whole group. Party NPCs also level with the party, which may not suit a large cast. See [NPC records](../engine/npc-records.md).
+**Not a fix on its own:** [`npc-in-party`](../effects.html#e-npc-in-party) (`"operator": "set", "value": true`) adds the NPCs to the party ([Production, September 21](../prod/changelog.html#r-1551680245076074636)), but in a December 2026 prod test that was not enough to keep them in the scene. Three NPCs added this way were all in the party's member list, though the story had them refuse. They followed to the next area and showed on the strip, but two turns later they were gone from it. After the party boarded a ship with `party-location`, one of them had no location or area at all while still listed as a party member. Move them with `moveHere` as well. Party NPCs also level with the party, which may not suit a large cast. See [NPC records](../engine/npc-records.md).
 
 ## Cause 3: too many moves in one trigger
 
@@ -73,7 +74,7 @@ One trigger applies at most 10 effects in a turn, including effects its script p
 
 A trigger without an `action`, `action-text`, or `action-success-level` condition runs in the state phase, after the turn. Its moves show on the next turn, so the arrival scene is written without the group.
 
-**Fix:** if one late turn is acceptable, leave it. In the earlier v37 test world, a design built on planning-phase placement triggers (`"phase": "planning"`) brought the cast into the scene on the same turn and passed 3 live runs. **We have not retested this on the v38 strip.** Check it in your logs.
+**Fix:** if one late turn is acceptable, leave it. In the earlier v37 test world, a design built on planning-phase placement triggers (`"phase": "planning"`) brought the cast into the scene on the same turn and passed 3 live runs. On the v38 strip in December 2026, a planning-phase one-shot `moveHere` put the NPC on the strip on the same turn. It fired on the first player turn, not at the opening.
 
 ## Cause 5: the NPC has a location but no area
 
@@ -85,7 +86,7 @@ Since September 21, NPCs assigned only to a Location can appear anywhere within 
 
 - **Editing the location in the State Editor.** In a test, edits to an NPC's `currentLocation` and `currentArea` were overwritten by the engine after the turn.
 - **Removing an NPC from the party to show them nearby.** Voyage's notes say a clear party-only removal leaves the NPC nearby ([Production, September 28](../prod/changelog.html#r-1554225141062307870)). That does not put them on the strip.
-- **`moveTo`.** The validator also accepts `{"type": "npc-placement", "npc": "<id>", "operation": "moveTo", "location": "<id>", "area": "<id>"}`. **We have not tested what it does in play.**
+- **`moveTo`.** The validator also accepts `{"type": "npc-placement", "npc": "<id>", "operation": "moveTo", "location": "<id>", "area": "<id>"}`. In a December 2026 prod test it moved the NPC there at once, and the NPC showed on the strip when the party was in the same place. It is a way to bring someone to the party, not a way to keep them there.
 
 ## Summary
 

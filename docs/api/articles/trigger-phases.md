@@ -2,7 +2,7 @@
 title: "Trigger phases and same-turn order"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Validator and live play, Sep-Dec 2026 (25-tester rounds on one event chain)"
   - "Trigger logs showing state-phase moves arriving the next turn, Dec 2026"
@@ -14,6 +14,7 @@ evidence:
   - "Test worlds before v38, 2026: a derived value lagged a tick when its trigger was listed before the trigger that changed the source; scripts listed last were skipped on busy turns"
   - "v38 test worlds, Dec 2026: npc-in-scene read from script check() is keyed by NPC id (generated NPCs get random 8-character ids); engine placements of story-named NPCs landed after state-phase triggers"
   - "Test rounds, Nov-Dec 2026: a typed write-boolean was not seen by other triggers' conditions the same turn; a flag set by a script-based dispatcher did chain within the turn; a value a state-phase script saved in storage was read by planning-phase triggers the next turn; a planning-phase script read story-text as empty"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: triggers with Order 1-3 ran 1, 2, 3 on two turns and passed a storage value from script to script; npc-region, npc-realm and npc-type matched ids, never names; skill-value >= 0 matched an untrained skill, >= 99 did not"
 summary: "Voyage runs triggers in two phases: the PLANNING phase and the STATE phase."
 ---
 Voyage runs triggers in two phases: the PLANNING phase and the STATE phase. Knowing which phase a trigger uses, and the order of events within a turn, helps your story effects, flags, movement triggers, and resource clamps work as you expect.
@@ -67,9 +68,9 @@ Whether a value written by one trigger is available to other triggers in the sam
 - **Script `storage`**: `storage` is shared across triggers. A value a state-phase script saved was read by planning-phase triggers on the next turn.
 - **`story-text` in planning**: A planning-phase script read `story-text` as empty. Anything that must see the narration belongs in the state phase.
 
-- **List order within a phase**: Triggers in one phase ran in the order the world lists them. A value derived by a trigger listed before the trigger that changed its source lagged one tick, and on busy turns the scripts listed last were the ones skipped (both seen before v38). In v38 the list order is each record's `Order` component; see [Working with the v38 entity format](../guides/v38-entities.md#ordering-records). We have not retested run order on v38.
+- **List order within a phase**: Triggers in one phase ran in the order the world lists them. A value derived by a trigger listed before the trigger that changed its source lagged one tick, and on busy turns the scripts listed last were the ones skipped (both seen before v38). In v38 the list order is each record's `Order` component; see [Working with the v38 entity format](../guides/v38-entities.md#ordering-records). In a December 2026 v38 test, three planning-phase triggers given `Order` 1, 2 and 3 (placed in the file in the reverse order) ran 1, 2, 3 on two separate turns. The server had renumbered `Order` on save and stored the records in that order, so list order and `Order` agreed.
 
-We have not tested every order of scripts within one phase, and one script-to-script handoff in the same phase failed ([Trigger scripts](../engine/trigger-scripts.md#effect-cap-per-trigger)), so don't build a same-phase handoff without checking it in play.
+In the same test, each of the three scripts appended a letter to one `storage` value, and each saw the letters the earlier ones wrote: the value read B, then BC, then BCA. Earlier, one script-to-script handoff in the same phase failed ([Trigger scripts](../engine/trigger-scripts.md#effect-cap-per-trigger)), so check a same-phase handoff in play before you rely on it.
 
 > **Warning**: Do not gate follow-up triggers on a typed `write-boolean` flag written by a starter trigger in the same turn. To other triggers' conditions, that flag is still false. Gate follow-up triggers on the same conditions as the starter trigger instead.
 
@@ -85,7 +86,14 @@ To check where an NPC is rather than where the party is, the validator also acce
 - The scene is keyed by NPC id. People the game generates during play get random 8-character ids, so a script that looks for them by name misses them.
 - The engine's own placements of NPCs the story names land after the state-phase triggers. A state-phase check right after the story saw none of the stray NPCs that testers saw on screen (0 in 4 turns); only the next turn's planning-phase triggers could react to them.
 
-We have not tested `npc-region`, `npc-realm`, `npc-type` or `skill-value` in play. If an NPC is placed but missing from the scene, see [When a party member or companion is missing](../guides/party-member-missing.md).
+A December 2026 v38 test checked the other four on an NPC standing in the starting location:
+
+- `npc-region`, `npc-realm` and `npc-type` matched when the value was the record's id (`regn0001`, `realm001`, `ntyp0001`). The NPC record has no region or realm field, so the engine works them out from the NPC's location.
+- The same three with a name as the value ("Saltmarsh Coast") never matched. The validator warns about a name value with `invalid-reference`. Use ids.
+- A wrong-region control never matched.
+- `skill-value` with `athletics` `greaterThanOrEqual` 0 matched, even though the player had not trained athletics; `greaterThanOrEqual` 99 did not.
+
+If an NPC is placed but missing from the scene, see [When a party member or companion is missing](../guides/party-member-missing.md).
 
 ## Summary
 

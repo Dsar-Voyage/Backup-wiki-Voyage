@@ -2,7 +2,7 @@
 title: "Working with the v38 entity format"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Two copies of the same world compared after identical saves, Dec 2026"
   - "Live play logs of scripts checking traits on v38 worlds, Dec 2026"
@@ -12,6 +12,7 @@ evidence:
   - "OpenAPI contract diff, production to alpha: PATCH /worlds/{shortId}/order request body (Area ordering by locationId), 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026)"
   - "POST /validate of an NPC whose type names the NPC type by name instead of id: warning invalid-reference, 2026-12-08, recorded in Factions, NPC types, lore and relationships"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: new records with 8-character keys kept them and 9-character keys got generated ids; the save renumbered Order and stored records in Order order"
 summary: "In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id."
 ---
 In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id. Ids the server generates are 8 characters; records converted from older worlds mostly kept their names as ids. Knowing how v38 structures entities and assigns ids matters when you edit worlds or write scripts, because generated ids differ per world and script text is not converted to match them.
@@ -49,7 +50,9 @@ When older worlds were converted, records mostly kept their names as ids. Record
 
 All premade characters also got generated ids. Links between records use these ids, not names: `NPC.type` and the `npc-type` condition take the NPC type's id, for example ([Factions, NPC types, lore and relationships](../guides/factions-and-lore.md#linking-an-npc-to-its-type)).
 
-A record that a full-document save adds keeps its key if the key is already a valid id (eight ASCII letters, digits, underscores or hyphens); under any other key it gets a server-generated 8-character id. That id is different in each world, so a test copy and the main world get different ids for the same new record. The save response maps your key to the new id in `data.entityIds`.
+A record that a full-document save adds keeps its key if the key is already a valid id (eight ASCII letters, digits, underscores or hyphens); under any other key it gets a server-generated 8-character id. That id is different in each world, so a test copy and the main world get different ids for the same new record. The save response maps your key to the new id in `data.entityIds`. A December 2026 save on prod matched this: new records under 8-character keys kept them, and records under 9-character keys got generated ids.
+
+The same save renumbered `Order`. Records sent with `Order` 1, 2 and 3 came first, in that order, and the rest followed; the stored list and the `Order` values then agreed.
 
 ## Scripts and typed references
 

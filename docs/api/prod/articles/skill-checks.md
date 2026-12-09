@@ -2,7 +2,7 @@
 title: "Skill checks, success tiers and skills"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official blank world for each branch (successLevelSettings, skillSettings, attributeSettings, the seven blank-world Skill records), fetched 2026-12-08"
   - "Validator probe of an empty Skill component, all three branches"
@@ -10,6 +10,7 @@ evidence:
   - "Field survey of 2 real worlds per branch (NPC and Skill field counts)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 14 to Nov 17), Beta (Apr 24 to Jul 20), Alpha (Sep 5 to Nov 13); skill training: Production (Oct 27), Alpha (Oct 26, 2026)"
   - "Validator test of action-success-level values on a test world, Nov 2026"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: skill-check records list skill, difficulty, tier (name, id, rank of 7, magnitude, isSuccess), tick and modifiers, with no roll or score; action-success-level lessThan 'success' matched Failure, Mixed Results and Basic Success"
 summary: "How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls."
 ---
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
@@ -26,7 +27,7 @@ The patch notes describe the check from the player's side:
 - An untrained skill check includes the linked attribute modifier ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
 - Alpha only, so far: a failed action evaluation retries once and then uses a medium-difficulty check instead of succeeding automatically ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)).
 
-We have not tested how the check score is computed. The tables below give the score ranges and the validator rules, not the dice.
+We have not seen how the check score is computed, and the game does not show it. In a December 2026 prod test, the record of each check (State Editor, Turn Data, Past Updates, Skill Checks) held only the skill, the difficulty, the tier reached (name, id, rank such as 2 of 7, magnitude and whether it counts as a success), the tick and the modifiers, such as "strength -5" for an attribute of 8 or "athletics 6" for a trained skill. No roll or score appeared there, in the Logs or on screen. The tables below give the score ranges and the validator rules, not the dice.
 
 ## Success tiers: `successLevelSettings`
 
@@ -108,7 +109,7 @@ The validator's condition probe now accepts this type, so the [conditions page](
 - **Shape.** `{ "type": "action-success-level", "operator": ..., "value": "<tier name>" }`. The operators are `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual` and `lessThanOrEqual`. `operator` is required. A number or `true` as `value` is a schema error.
 - **The value is a tier name, not an id.** `"Great Success"` and `"great success"` both validated with no warning. The id `"great-success"` validated with the warning `inactive-success-level-condition`: "No matching tier; this condition is inactive until a tier with this name exists." A test world showed the same in November 2026. With a custom tier whose id differs from its name, only the name matched. A condition with no `value` draws the same warning.
 - **No story checks on the same trigger.** Combining it with a `story` or `story-text` condition is an error, `game-state.invariant.trigger-action-success-level-story`: "Put the story check on a separate trigger." `action` and `action-text` conditions on the same trigger validated.
-- **Ordered operators.** `greaterThanOrEqual` and `lessThan` with a tier name validated. We have not tested how the engine orders tiers for them in play.
+- **Ordered operators.** `greaterThanOrEqual` and `lessThan` with a tier name validated. In a December 2026 prod test, `lessThan` `"success"` matched Failure, Mixed Results and Basic Success, so the engine orders tiers by rank and Basic Success (rank 3 of 7) counts as below Success. Mixed Results still had `isSuccess` true in the check record. `equals` with the name `"Mixed Results"` matched that tier.
 
 If you rename a tier, update every trigger that names it. The old name only draws a warning, so the world still validates while the validator calls the condition inactive.
 

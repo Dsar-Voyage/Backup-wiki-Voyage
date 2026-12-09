@@ -2,7 +2,7 @@
 title: "How damage and healing are calculated"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Damage and heal lines in game logs (damageCalculation entries), Sep-Nov 2026"
   - "Creator explanation cross-checked against logs, Oct 2026"
@@ -10,6 +10,7 @@ evidence:
   - "POST /validate of impact texts of 600, 601, 2,000 and 10,000 characters on the starter world, draft and publish, prod, beta and alpha, 2026-12-08"
   - "NPC bonus fields: POST /validate results in Skill checks, all three branches, 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Jun 29, Oct 27), Alpha (Sep 10, Oct 26, Nov 16, Nov 30), Production (Sep 21, Oct 5, Oct 19, Oct 26, Oct 27, Nov 19, 2026)"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: heals at level 5 (ability and potion) used baseDamage 30.5, at level 25 88.5, impactModifier 1.00, random factor 0.87-0.98"
 summary: "Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target."
 ---
 Voyage builds every calculated combat hit from four inputs and then reduces the result based on the target; purely narrative damage is the exception. Healing uses the same formula. Knowing what drives damage and healing, and what does not, helps you read logs and test combat when you build a world.
@@ -72,6 +73,18 @@ Keep these points in mind when you test or check healing:
 - **Multiple targets:** Healing two targets applies `combinedMultipleActionModifier` at `0.66` each.
 - **Wound requirement:** A heal with no wound in the story is refused or fails.
 
+## Heal sizes in play
+
+In a December 2026 test on prod, heals logged the same calculation as damage, as "heals -N damage" with the line "(final healing)" at the end:
+
+| Heal | Level | `baseDamage` | Random factor | Health gained |
+|---|---|---|---|---|
+| Healing ability | 5 | 30.5 | × 0.92 | +28 |
+| Healing potion (item) | 5 | 30.5 | × 0.87 | +27 |
+| Healing ability | 25 | 88.5 | × 0.98 | +87 |
+
+Every other multiplier was 1.00, impact included. The jump from 30.5 to 88.5 over 20 levels is 2.5 per level plus 2 more every 5 levels, the same level curve as damage. An item heal and an ability heal at the same level had the same base.
+
 ## Combat rules the notes describe
 
 These come from the patch notes. We have not tested them.
@@ -91,7 +104,7 @@ The damage and heal log lines above were read on prod and beta. The default impa
 - Impact `50-200` is the default guidance in `generateActionInfo.impact`, which you can edit. The validator does not enforce the 600-character figure from the notes; the usual 5,000-character publish limit applies.
 - Targets reduce damage through level gaps (5% at one level apart, capped at 27.5%), NPC-level resistances, and inherited NPC-type arrays (`x 0.50 (typeModifier)`). The notes give immune 0, resisted 50% and vulnerable 150%.
 - NPCs take `successBonus`, `damageModifier` and `damageReductionModifier`; see [Skill checks](../engine/skill-checks.md).
-- Heals use the same formula and need a wound in the story. Our November 2026 heal sizes predate the heal-strength change and are untested since.
+- Heals use the same formula. In December 2026 a healing ability and a healing potion both used `baseDamage` 30.5 at level 5 (+28 and +27 health) and the ability 88.5 at level 25 (+87), with impact 1.00 each time.
 - Purely narrative damage bypasses this profile with no `damageCalculation` entry, and the UI never shows an NPC's level or max HP.
 - Death, permadeath and downed NPCs are covered in [Endings, death and permadeath](../engine/endings-and-death.md).
 

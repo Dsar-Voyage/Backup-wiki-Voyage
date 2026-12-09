@@ -2,7 +2,7 @@
 title: "Region maps and world maps"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official agent guide for each branch, direct image upload flow section, fetched 2026-12-08"
   - "OpenAPI contract for each branch: POST /uploads, the upload moderate operation, POST /worlds/{shortId}/images/region-map and x-media-constraints, fetched 2026-12-08"
@@ -17,6 +17,7 @@ evidence:
   - "location-image effect with a full official link, a short uploads/ link and an off-site link, POST /validate at the draft and publish stages on prod, beta and alpha, 2026-12-08"
   - "Live play in a large world whose region art was painted to join up, with feathering on and off, Oct 2026"
   - "Tester runs on default display settings, Nov 2026"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: one story mention discovered a region and its realm"
 summary: "How Voyage builds the world map from Region records, how to add region map art, and how to make neighboring regions read as one map."
 ---
 Voyage's world map is a grid of regions. Each region is a Region record with a position and, usually, one square map image. Locations sit inside regions, and areas sit inside locations. Getting the region records and their art right decides whether players see one continuous map or a patchwork of tiles.
@@ -92,7 +93,7 @@ To spread one large picture across many regions, Studio's Import Map tool splits
 
 Since November 2026 on production, undiscovered regions show as fog with a "?" until the party finds them. Their names and art appear once they are discovered ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). Undiscovered realms and their maps also stay hidden until players find them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). Alpha's notes add that the narrator no longer gets details about undiscovered neighboring regions ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). Plan your opening view with that in mind: players will not see a hidden region's art at first.
 
-The notes say a region and its realm become discovered when the narrator mentions them in the story ([Prod, November 2](../prod/changelog.html#r-1566920885154349246); on alpha, the latest story message, [Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). Since December 2, in-game Studio can also find an undiscovered region and reveal it on the party map ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). We have not tested how reliably a mention reveals a region. To set a place's starting state, reveal or hide it with a trigger, or move a location, see [Places: hidden, discovered and moving](../guides/places.md).
+The notes say a region and its realm become discovered when the narrator mentions them in the story ([Prod, November 2](../prod/changelog.html#r-1566920885154349246); on alpha, the latest story message, [Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). Since December 2, in-game Studio can also find an undiscovered region and reveal it on the party map ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). In a December 2026 prod test, one question that named an undiscovered region discovered it and its realm. To set a place's starting state, reveal or hide it with a trigger, or move a location, see [Places: hidden, discovered and moving](../guides/places.md).
 
 ## Location and area art in play
 

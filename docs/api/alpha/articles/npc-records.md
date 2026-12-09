@@ -2,7 +2,7 @@
 title: "NPC records: what can change in play"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Controlled spike: 29 runs with techniques present in no prompt, 0 leaks, Sep 2026"
   - "properName test: 3 of 3 live runs with no duplicate NPC, Nov 2026"
@@ -13,6 +13,7 @@ evidence:
   - "POST /validate of an NPC with the old relationship field, all three branches, 2026-12-08: error runtime-only-field, recorded in Factions, NPC types, lore and relationships"
   - "POST /validate of the starter world with two NPC records of the same name, draft and publish, prod, beta and alpha, 2026-12-08: valid, no warnings"
   - "Live play, Oct 2026: a mention matched to the wrong one of two records with nearly the same name, chosen by description"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: two same-name NPC records: the one at the party's location was in the scene, bound by id; a player rename set name and properName, kept the old name as an alias, and id-based triggers still worked"
 summary: "In Voyage, an NPC's authored text stays fixed during play."
 ---
 In Voyage, an NPC's authored text stays fixed during play. Knowing what can change and what stays locked helps you plan character growth, secrets, and naming without working against the engine.
@@ -78,8 +79,8 @@ How you handle names in records and story notes helps prevent duplicate NPCs and
 
 - **Set `properName` for an NPC's true name.** `properName` is the NPC's true name behind a public name (title or alias). Setting it stops the engine from creating a duplicate NPC when the story uses the real name (3 of 3 runs). Side effect: once the story says the real name, the displayed name and speaker label become the `properName`.
 - **Give names only in story notes.** Describing an NPC's looks in a story note ("a huge grinning man") makes the narrator describe them unnamed, and Voyage creates a stand-in NPC card. Give names only.
-- **Two records can share a name.** Since engine v38, every record has its own stable id, so two records can share the same name ([Prod, December 2](../prod/changelog.html#r-1577843894308306964); [Beta, November 30](../beta/changelog.html#r-1577047371785703614)). Prod fixed several mix-ups between NPCs and other records that share a name ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)), and alpha notes that NPCs with the same name stay distinct ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)). The validator agrees: the starter world with a second NPC record (`npc00002`) named "Mara Venn" like `npc00001` validated at draft and publish on prod, beta and alpha with no errors or warnings. We have not tested same-name NPCs in play. Before v38, a test world saw the narrator match a mention to the wrong one of two records with nearly the same name, picked by which description fit (October 2026), so keep same-name records clearly different in their text.
-- **Players can rename NPCs.** Players can rename NPCs during play, including animal companions, by giving a new name in their action or dialogue ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). We have not tested how a rename affects triggers that check the NPC.
+- **Two records can share a name.** Since engine v38, every record has its own stable id, so two records can share the same name ([Prod, December 2](../prod/changelog.html#r-1577843894308306964); [Beta, November 30](../beta/changelog.html#r-1577047371785703614)). Prod fixed several mix-ups between NPCs and other records that share a name ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)), and alpha notes that NPCs with the same name stay distinct ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)). The validator agrees: the starter world with a second NPC record (`npc00002`) named "Mara Venn" like `npc00001` validated at draft and publish on prod, beta and alpha with no errors or warnings. In a December 2026 v38 test on prod, two NPC records shared a name and lived in different places. The one in the party's location was the one in the scene, and dialogue was bound to its id. Asking it about the other one did not bring the other one into the scene. Before v38, a test world saw the narrator match a mention to the wrong one of two records with nearly the same name, picked by which description fit (October 2026), so keep same-name records clearly different in their text.
+- **Players can rename NPCs.** Players can rename NPCs during play, including animal companions, by giving a new name in their action or dialogue ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). In a December 2026 prod test, the player told an NPC "from now on I will call you Marigold". The record's name and `properName` both became Marigold, the old name moved to its aliases, and the strip and speaker labels changed. Quest text written earlier kept the old name. A trigger that targeted the NPC by id still worked after the rename (`npc-relationship` +5 applied).
 
 If a named NPC goes missing from the scene or the party, see [When a party member or companion is missing](../guides/party-member-missing.md).
 

@@ -2,7 +2,7 @@
 title: "Quests and story arcs"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official draft validator, empty Quest, QuestTrigger and Arc components on a blank world, each branch, fetched 2026-12-08"
   - "POST /validate probes on the starter world (draft, and publish for the full example), prod, beta and alpha, 2026-12-08: optional Quest fields, objectives, starting status, Arc fields, bad links"
@@ -12,6 +12,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 25, Sep 21, Oct 5), Beta (Jun 29, Jul 7), Alpha (May 7, Jul 13, Sep 10, Sep 27, Dec 7)"
   - "A save from an older-layout backup that validated with warnings only but stored quests, quest triggers and arcs empty, Nov 2026"
   - "POST /validate of win-game in a quest's onCompleteEffects and item-add in onCompleteEffects, draft and publish, prod, beta and alpha, 2026-12-08, recorded in Endings, death and permadeath and in Items"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: quest-plan set a hidden quest to planned (not shown), quest-init to available (card and journal), quest-accept to accepted (In Progress); the accept turn also accepted another offered quest"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
@@ -108,7 +109,15 @@ The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine
 - [`quest-plan`](../effects.html#e-quest-plan)
 - [`quest-init`](../effects.html#e-quest-init)
 
-The patch notes pair `quest-plan` with reserved questlines and `quest-accept` with quests that start accepted ([Alpha, September 10](../alpha/changelog.html#r-1547748972137807934)). We have not tested the exact status each of the three effects sets.
+The patch notes pair `quest-plan` with reserved questlines and `quest-accept` with quests that start accepted ([Alpha, September 10](../alpha/changelog.html#r-1547748972137807934)). A December 2026 prod test on hidden quests showed the status each one sets:
+
+| Effect | Status | What the player saw |
+|---|---|---|
+| `quest-plan` | `planned` | Nothing. Planned quests are not in the journal. |
+| `quest-init` | `available` | A "New Quest" card with Reject and Accept, and the quest under Available in the journal. |
+| `quest-accept` | `accepted` | The quest under In Progress, set active, with its objective in the story. |
+
+On the same turn as `quest-accept`, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. We have not found out why, so check the other quests after a `quest-accept`. `quest-plan` on a quest that was already accepted changed nothing.
 
 **Advance.** These effects take a `questId`:
 

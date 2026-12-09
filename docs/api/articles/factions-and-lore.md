@@ -2,7 +2,7 @@
 title: "Factions, NPC types, lore and relationships"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
   - "Official agent guide for each branch, component table, fetched 2026-12-08"
@@ -12,6 +12,7 @@ evidence:
   - "Field survey of 2 real worlds per branch (134 factions, 99 NPC types, 555 lore entries, 1,034 NPCs)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 12, Aug 24, Sep 9, Sep 14, Sep 28, Oct 5, Oct 12, Oct 19, Oct 26, Oct 27, Nov 13, Nov 17), Beta (Jun 4, Jun 12, Jul 22, Aug 3), Alpha (Jul 13, Jul 31, Sep 21, Sep 27, Sep 29, Oct 14, Oct 16, Nov 11, Nov 13, Nov 20, 2026)"
   - "Live play observations, Sep 2026 (relationship panel and NPC popups) and Oct 2026 (a trait named like a lore entry)"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a faction with initialKnown false was discovered with a 'Faction Update' card when the player named it; npc-relationship set 150 stored 100 and set -150 stored -100; a trait named like a lore entry reached the character"
 summary: "What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work."
 ---
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
@@ -37,7 +38,7 @@ The agent guide lists `NPCType` as a world definition, so the server adds `Templ
 | `basicInfo` | string | Public description. Set in all 134. |
 | `hiddenInfo` | string | Hidden description. Set in all 134. |
 | `factionType` | `"major"` or `"minor"` | Any other value is an error ("Expecting one of: "minor" "major""). Leaving it out validated on prod and beta. The survey saw 99 major and 35 minor. |
-| `initialKnown` | boolean | Set in all 134. The field name and the discovery notes below suggest it decides whether the faction starts discovered. We have not tested it. |
+| `initialKnown` | boolean | Set in all 134. Whether the faction starts discovered. In a December 2026 prod test, a faction with `initialKnown` false was not in the journal ("No factions discovered yet.") until the story named it. |
 
 This faction validated at the draft and publish stages on prod and beta, with no errors or warnings:
 
@@ -74,7 +75,7 @@ Areas have no faction field: `Area.factions` drew `game-state.schema.unknown-fie
 
 ### What Voyage does with factions in play
 
-The notes describe these behaviors. We have not tested them.
+The notes describe these behaviors. We tested only discovery: in a December 2026 prod test, the first time the player asked about an undiscovered faction by name, a card read "Faction Update: You've discovered the faction: …" and the faction appeared in the journal. A member NPC who was never mentioned stayed out of the journal.
 
 - **Voyage no longer makes factions.** It stopped creating or updating faction records; creator factions still appear in play and inform the AI ([Beta, August 3](../beta/changelog.html#r-1533961676813242461)).
 - **NPCs get factions from your list.** The blank world's `aiInstructions.generateNPCDetails.faction_affiliation` tells the AI that affiliation is optional, to use only the factions provided, and to assign one only when membership is stated or strongly implied. Prod fixed newly detailed characters getting factions they had nothing to do with ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)).
@@ -170,7 +171,7 @@ What the evidence says about lore in play:
 - **Size.** World Lore can hold 1,000,000 characters ([Beta, July 22](../beta/changelog.html#r-1529565968207052941)). During play, lore can grow to 1.5 times the authored limit ([Prod, September 9](../prod/changelog.html#r-1547326052966080523)). See [Limits](../reference/limits.md).
 - **Books and letters.** In-game books, letters and journals take consistent contents from their subject and the world's lore ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)).
 - **Dates.** In our tests, a lore entry named after an event, with the date written out, kept the narrator's dates from drifting. See [Tracking dates and countdowns](../engine/narrator-reliability.md#tracking-dates-and-countdowns).
-- **Don't reuse a trait's name.** In an October 2026 test, before v38, a `player-traits` add of a trait never reached the character while a lore entry had exactly the same name. Renaming the lore entry fixed it. We have not retested this on v38.
+- **Trait and lore names on v38.** In an October 2026 test, before v38, a `player-traits` add of a trait never reached the character while a lore entry had exactly the same name, and renaming the lore entry fixed it. In a December 2026 v38 test on prod, the same setup worked: the trait reached the character although a lore entry shared its name. On older worlds, keep the names different.
 - **No lore triggers.** None of the effect types the validator knows writes lore, and a guessed `world-lore` effect was rejected on all three branches.
 
 ## Relationships
@@ -265,7 +266,7 @@ What we saw in September 2026 play: a trigger's `npc-relationship` effect and th
 
 There is no `npc-relationship-stage` effect: the validator rejects it on all three branches. To move an NPC into a stage, `set` the score to a number inside that stage's range.
 
-The validator does not check the range of the effect's value. `"operator": "set", "value": 150` validated. We have not tested what the engine does with a value outside -100 to 100.
+The validator does not check the range of the effect's value. `"operator": "set", "value": 150` validated. In a December 2026 prod test, the engine clamped it: `set` 150 stored 100 ("Devoted") and `set` -150 stored -100 ("Nemesis").
 
 This trigger validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
 

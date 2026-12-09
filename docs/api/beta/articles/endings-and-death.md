@@ -2,7 +2,7 @@
 title: "Endings, death and permadeath"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Blank-world defaults for initialGameState.endGame, initialGameState.death and the health Resource, prod, beta and alpha, fetched 2026-12-08"
   - "Validator effect lists for win-game, lose-game, end-game and game-over, each branch, 2026-12-08"
@@ -10,6 +10,8 @@ evidence:
   - "Field survey of 2 real worlds per branch (endGame and death settings)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 25, Sep 28, Oct 12, Oct 19, Oct 23, Dec 2, Dec 5), Beta (May 7, May 21, Jul 20, Sep 25, Nov 30), Alpha (Jul 15, Aug 19, Sep 23, Oct 16, Oct 21, Nov 30)"
   - "Live tests on test worlds: an ordered ally at 1 health, health deductions, native Subdued results (Nov-Dec 2026)"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: win-game, lose-game and end-game each used their own endGame instruction, ended the game with a banner and Play Again, and left the text box enabled"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: health set to 0 without permadeath: Near Death, Dying, Recover, then the next day at the inn with 28 of 80 health and the death instructions' closing line; no permadeath option at game setup"
 summary: "How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs."
 ---
 A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
@@ -58,9 +60,20 @@ Leaving out `instructions` fails with ``Expecting string at 0.death.instructions
 
 If you rewrite that text, keep the death rules your world needs. In our tests, health losses followed the health resource's `usageInstructions` (including its "Don't Deduct Health When" list), not the wording of the action-resolution instructions (`generateActionInfo`), and a narrated injury counted as a deduction. See [How damage and healing are calculated](../engine/combat-damage.md) for the numbers.
 
+### What happens at 0 health
+
+In a December 2026 prod test, a trigger set the player's health to 0 in a world with `permadeath` false. The game did not end:
+
+1. The character was marked Near Death. A card read "You Are Near Death" with a Continue button, and the action box was disabled.
+2. Continue led to "You Are Dying" with a Recover button. Health was still 0 and the box stayed disabled.
+3. Recover played a knockout scene. The story cut to the next morning at the inn, the day changed from 1 to 2, and health came back to 28 of 80, then 56 after the narration's own healing. The closing line that the `death` instructions asked for appeared in this scene.
+4. After that, the player could type actions again.
+
+A [`player-resource`](../conditions.html#c-player-resource) condition on `health` with `lessThanOrEqual` 0 matched on the turn health reached 0. The narration did not need to describe a wound: the story said only that the character's legs gave way.
+
 ### Permadeath in the patch notes
 
-We have not tested a permadeath game. The notes say:
+We have not played a permadeath game. In a December 2026 prod test of a world with `permadeath` false, the game setup offered no permadeath choice: Customize Settings held only Difficulty (Very Easy, Easy, Medium as the default, Hard, Very Hard), Narration (Synced or Independent) and Narration Speed. The notes say:
 
 - Near Death, Dying and Dead are consistent across combat, character details, narration, prompts and multiplayer. Recovery restores 35% health when allowed, and permanent party deaths receive a shared ending ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
 - Permadeath produces an AI-written denouement instead of a canned paragraph ([Prod, August 25](../prod/changelog.html#r-1541961897086160986); [Alpha, August 19](../alpha/changelog.html#r-1539765243918684195)).
@@ -87,7 +100,7 @@ Three trigger effects end a game. The validator gives all three the same shape o
 
 Both extra fields are optional; the bare `{ "type": "win-game" }` validates. Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`. There is no `game-over` effect.
 
-The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room ([Beta, July 20](../beta/changelog.html#r-1528853176541774045); [Alpha, July 15](../alpha/changelog.html#r-1527077397554528467)). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. We have not tested which `endGame` instruction each effect uses, though the outcomes match the `win`, `lose` and `end` keys.
+The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room ([Beta, July 20](../beta/changelog.html#r-1528853176541774045); [Alpha, July 15](../alpha/changelog.html#r-1527077397554528467)). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. In a December 2026 prod test, each effect used its own instruction: `win-game` the `win` text, `lose-game` the `lose` text and `end-game` the `end` text. Each text asked for a different closing sentence, and that sentence was the last line of the final story every time. The game then showed a banner ("You Won", "You Lost" or "The Game Is Over", each with "Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. The text box itself was not disabled; we did not send another action.
 
 The ending effects validated in all three places that take effects:
 
@@ -197,7 +210,8 @@ Every probe on this page got the same answer on prod, beta and alpha: the `endGa
 - `death` needs `permadeath` and `instructions`. Studio labels `instructions` "Resurrection instructions": it guides revivals and the final permadeath ending, not ordinary injuries.
 - The blank world's health resource text also carries death and revival rules.
 - `win-game`, `lose-game` and `end-game` end a game from a trigger, a quest trigger or `onCompleteEffects`. `endScope` and `othersOutcome` are optional; their multiplayer behavior is untested here.
-- No condition reads party health; `player-resource` on `health` is the closest fit, and untested in play.
+- No condition reads party health; `player-resource` on `health` reads the player's own health, and `lessThanOrEqual` 0 matched in play.
+- At 0 health without permadeath, the game did not end: Near Death and Dying gave way to a Recover turn, the character woke the next day with some health back, and the `death` instructions shaped that scene.
 - The engine does not keep a downed NPC down when the player orders it to fight.
 
 **Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Quests and story arcs](../guides/quests-and-arcs.md), [NPC records](../engine/npc-records.md), [Trigger recipes](../guides/trigger-recipes.md), [AI playtests](../guides/ai-playtests.md).

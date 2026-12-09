@@ -2,7 +2,7 @@
 title: "Items: definitions, settings, shops and rewards"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official draft validator, empty ItemDefinition component on a blank world, each branch, fetched 2026-12-08"
   - "POST /validate probes on the starter world, prod, beta and alpha, 2026-12-08: optional item fields, bonuses, categories, slots, tiers, starting items, item conditions and effects, rewards, length limits (draft, and publish where stated)"
@@ -12,6 +12,7 @@ evidence:
   - "Field survey of 2 real worlds per branch (406 item records)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 25, Oct 19, Oct 23, Oct 27, Nov 2, Nov 9, Nov 13, Dec 2, Dec 5), Beta (Apr 24, Nov 30), Alpha (Oct 14, Oct 16, Oct 28, Nov 11, Nov 13, Nov 20, Nov 30, Dec 3)"
   - "Live tests of trigger-run shops and item rules on test worlds, Oct 2026"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: starting items arrived equipped and item skill bonuses showed in the skill level; a Currency-category item was spent in a story purchase; with image and tier generation off, a story-made item had neither"
 summary: "What an ItemDefinition record holds, the itemSettings defaults, how traits and story starts hand out items, and the trigger conditions and effects that make shops and item rewards."
 ---
 Items in a Voyage world come from two places: the item records you author (`ItemDefinition`), and items the AI makes up during play. This guide covers the record, the world-wide `itemSettings`, how items reach a character, the trigger pieces that check, give and take items, and what the patch notes say about item art and AI-generated items.
@@ -73,7 +74,7 @@ Each entry in `bonuses` has this shape, from the validator's message:
 
 The validator does not limit how many bonuses an item has or how big they are. A bonus of 500, a negative bonus, and five bonuses on a `mundane` item all validated at draft and publish with no warning, even though the default `mundane` tier allows 1 bonus pick (`bonusPolicy.initialMaximumPicks`). The tier bonus limits are a Studio and generation setting ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)), and the validator does not check them.
 
-The notes treat bonuses as equipment bonuses. Equipment with skill bonuses no longer raises the XP needed to train that skill ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)), and removing a whole stack of an equipped item removes its bonuses ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). We have not tested whether an unequipped item's bonuses count.
+The notes treat bonuses as equipment bonuses. Equipment with skill bonuses no longer raises the XP needed to train that skill ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)), and removing a whole stack of an equipped item removes its bonuses ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). In a December 2026 prod test, items in the story start's `startingItems` arrived equipped (gloves in the Hands slot), and the inventory offered Equip and Unequip. An equipped item's skill bonus showed as part of the skill level ("Level modifiers +5 from Climbing Gloves"), and the check listed only the skill ("Athletics +6"), never the item. We have not settled whether an unequipped item's bonuses count.
 
 ### Categories and slots
 
@@ -93,8 +94,8 @@ Studio once lost slot details when you changed a slot's category. The notes say 
 | `itemCategories` | `["Currency", "Armor", "Weapon", "Tool", "Consumable"]` | Adding a category (for example `"Relic"`) validated |
 | `itemSlots` | five entries, `head`, `body`, `legs`, `feet`, `hands`, each `{ "slot": …, "category": "Armor", "quantity": 1 }` | Adding `{ "slot": "ring", "category": "Armor", "quantity": 2 }` validated |
 | `startingItems` | `[]` | Items for every new character, as `{ "item": id, "quantity": number }` |
-| `imageGenerationEnabled` | `true` | Turning it off validated. We have not tested what it changes in play |
-| `tierGenerationEnabled` | `true` | Turning it off validated. We have not tested what it changes in play |
+| `imageGenerationEnabled` | `true` | With it off, an item the story made had no image (December 2026 prod test) |
+| `tierGenerationEnabled` | `true` | With it off, an item the story made had no tier; its record held only name, category, bonuses and description (December 2026 prod test) |
 | `tiers` | four tiers: `mundane`, `artisan`, `special`, `legendary` | Required. Without it: error `item-tier` "Item tiers must be an object." See [Item tiers](../reference/item-tiers.md) |
 
 An unknown field in `itemSettings`, including the retired `itemValueVariation`, draws `game-state.schema.unknown-field`.
@@ -209,7 +210,7 @@ Why it is built this way:
 
 - `recurring: true` lets the player buy more than once.
 - The `action` condition puts both triggers in the planning phase, so the story note reaches the narrator on the same turn. See [Trigger phases](../engine/trigger-phases.md).
-- The coin is an authored item with category `Currency`, so `player-item` can count it. We have not tested whether the engine treats such an item as the world's `currencyName` money.
+- The coin is an authored item with category `Currency`, so `player-item` can count it. In a December 2026 prod test, such an item showed in a Currencies section of the inventory, and a purchase in the story ("I buy a loaf … for 2 Gull Marks") took 2 of them and added the loaf. No separate money counter appeared, so the item is the money.
 
 What our live tests in October showed for shops run by triggers and scripts:
 

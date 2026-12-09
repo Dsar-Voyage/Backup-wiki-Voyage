@@ -2,7 +2,7 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
   - "Official agent guide and Creator API description, Dec 2026"
@@ -15,6 +15,7 @@ evidence:
   - "Response headers on Creator API requests, 2026-12-08: RateLimit-Limit 480 on every branch; Idempotency-Key rules from the official contract and guide (API errors)"
   - "Our own POST /validate runs on the starter world, prod, beta and alpha, draft and publish, 2026-12-08: just over each world-size limit (total size, lore, NPCs, locations, items, traits, abilities, semantic and mechanical triggers, skills, story starts), per-record text limits (lore, NPC, NPC type, location, region, faction, area, ability, story start, trait), per-effect and per-condition trigger limits (story text, write-string and npc-portrait values), and top-level world fields; the error messages state each limit"
   - "POST /validate with a 65 MiB body, 2026-12-08: 413 request_too_large on all three branches"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: script budget: 3 of 5 scripts of 150 ms ran in one phase; a trait rule after character 1,040 was still followed"
 summary: "Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source."
 ---
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
@@ -67,7 +68,7 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | Item `name` | 120 characters at publish, 180 in a draft | Our validator test, 2026-12-08 ([Items](../guides/items.md#required-fields)) |
 | Item description, and item Media Content (such as a book's text) | 4,000 characters each, checked only at publish | [Prod, November 9](../prod/changelog.html#r-1569428410202067084); [Items](../guides/items.md#required-fields) |
 | Trait description plus narrative effects | 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`) | Our validator test, 2026-12-08; [Narrator reliability](../engine/narrator-reliability.md) |
-| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team (not measured by us) | [Narrator reliability](../engine/narrator-reliability.md) |
+| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team; in one test of ours a rule after character 1,040 was still followed | [Narrator reliability](../engine/narrator-reliability.md) |
 | One World Lore entry's `text` | 4,000 characters at publish, 6,000 in a draft (`game-state.limit.world-lore-text`) | Our validator test, 2026-12-08 |
 | One NPC record | 8,000 characters at publish, 12,000 in a draft, counted over the whole record, not one field (`game-state.limit.npc`) | Our validator test, 2026-12-08 |
 | NPC type `description` | 8,000 characters at publish; 10,000 passed in a draft (`game-state.limit.npc-type-description`) | Our validator test, 2026-12-08 |
@@ -91,12 +92,12 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | One trigger record | 10,000 characters, checked only at publish (`game-state.limit.trigger-size`) | Our validator test, 2026-12-08; [Troubleshooting](../guides/troubleshooting.md#a-trigger-passes-draft-validation-but-publishing-fails) |
 | A [`story`](../effects.html#e-story) effect's `instruction` and a [`story`](../conditions.html#c-story) condition's `query` | 1,000 characters each, checked only at publish; a line break counts as 1 (`game-state.limit.trigger-item-text`) | Our validator test, 2026-12-08: 1,000 passed and 1,001 failed; drafts accepted 1,600 and 3,000 |
 | A [`write-string`](../effects.html#e-write-string) effect's `value` | 100 characters counted as a JSON string, quotes included, so 98 characters of text; checked only at publish (`game-state.limit.trigger-item-value`) | Our validator test, 2026-12-08: 98 passed, 99 failed, 200 passed in a draft |
-| Script time | 500 ms per phase per tick, shared by all scripts in that phase (from community documentation, not measured) | [Trigger scripts](../engine/trigger-scripts.md#time-budgets-errors-and-skipped-scripts) |
+| Script time | 500 ms per phase per tick, shared by all scripts in that phase (our test: 450 ms of script time ran, the next script timed out before 600 ms) | [Trigger scripts](../engine/trigger-scripts.md#time-budgets-errors-and-skipped-scripts) |
 | [`npc-portrait`](../effects.html#e-npc-portrait) image link in a trigger effect | 512 characters counted as a JSON string, quotes included, so 510 characters of link; checked only at publish (`game-state.limit.trigger-item-value`) | [Alpha, September 15](../alpha/changelog.html#r-1549575096572842184); our validator test, 2026-12-08: 510 passed, 511 failed, 800 passed in a draft |
 
 On all three branches, a trigger with six conditions and a trigger of 10,550 characters both passed `POST /validate` at the draft stage and failed at the publish stage. The draft stage does not catch either limit. In one test save where triggers had been pushed past 10,000 characters, the save was accepted, but in play Voyage discarded that phase's trigger changes when a script wrote back. Keep every trigger under the limit even in drafts you only play-test.
 
-The 500 ms script budget comes from community documentation; we have not measured it. We have seen its effect: on busy turns, scripts placed late in a phase were skipped while earlier ones ran. A timing probe on a test world measured whole phases under 100 ms, so mid-turn script kills in large worlds have another cause.
+The 500 ms script budget comes from community documentation, and our December 2026 test fits it: of five 150 ms scripts in one phase, three finished, the fourth "timed out" and the fifth was skipped. We have also seen its effect: on busy turns, scripts placed late in a phase were skipped while earlier ones ran. A timing probe on a test world measured whole phases under 100 ms, so mid-turn script kills in large worlds have another cause.
 
 Scripts are also killed when too many objects are loaded at once; that limit is a count of objects, not a number of characters. See [Script kills and the object budget](../engine/script-kills.md).
 
@@ -131,7 +132,7 @@ Scripts are also killed when too many objects are loaded at once; that limit is 
 
 - World size limits come from the July 2026 patch notes, and the validator enforces the same numbers at publish; the item catalog is 350,000 characters since November. Totals count records as JSON, not only their text.
 - Many single records have their own limit too: 4,000 characters for a lore entry's text and for place and faction descriptions, 8,000 for an NPC record and for a story start (whole record), 2,000 for an ability description.
-- Trigger limits that bite in practice: 5 conditions and 10,000 characters a record, 1,000 characters for a `story` instruction or query, 98 characters for a `write-string` value (all checked only at publish), 10 effects a turn, and a 500 ms script budget shared per phase that we have not measured.
+- Trigger limits that bite in practice: 5 conditions and 10,000 characters a record, 1,000 characters for a `story` instruction or query, 98 characters for a `write-string` value (all checked only at publish), 10 effects a turn, and a script budget of about 500 ms shared per phase (450 ms of script time passed and 600 ms did not in our test).
 - Trailers: 20 completed uploads a day, 500 world plays and a 48-hour-old account to qualify, MP4, MOV or WebM up to 262,144,000 bytes (250 MiB); the five-minute limit is stated only in the alpha notes. See [Trailers and gameplay videos](../guides/trailers-and-videos.md).
 - Most text limits we measured with the validator allow 1.5 times as much in a draft, so a draft can save text that will not publish. Write to the publish limits. `aiInstructions` text is counted as JSON; see [AI task instructions](ai-instructions.md).
 - Image links do not count against character limits. Images are at most 5 MiB and at least 600 × 600 pixels.

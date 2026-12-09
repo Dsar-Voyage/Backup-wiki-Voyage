@@ -2,7 +2,7 @@
 title: "Places: hidden, discovered and moving"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Validator effect and condition lists for each branch (known-entity, location-hidden, location-image, location-move), 2026-12-08"
   - "POST /validate on each branch's starter world, draft and publish stages, prod, beta and alpha, 2026-12-08: location-move with and without x, y and region; location-hidden, known-entity and location-image with right and wrong ids; initialKnown and hidden on each place record (prod, beta) and in Discovery (alpha); a hidden location revealed by a trigger; a moving location"
@@ -10,6 +10,8 @@ evidence:
   - "Field survey of 2 real worlds read through each host: initialKnown on Realm, Region, Location and Faction (prod, beta), Discovery.initialKnown (alpha), 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: hidden locations (Alpha Oct 14, Beta Oct 16, Prod Oct 19), hidden realms (Alpha Oct 21, Beta Oct 23, Prod Oct 26), region discovery (Alpha Oct 28, Beta Oct 29, Prod Nov 2), location-move (Alpha Nov 7, Beta Nov 9, Prod Nov 13), Studio region reveal (Alpha Nov 20, Beta Nov 30, Prod Dec 2), 2026"
   - "Draft migration seen on a test world, Oct 26, 2026: known became initialKnown on NPCs, locations, factions, regions and realms"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a known but hidden location stayed off map and journal until location-hidden false; one story mention discovered a location, a region and its realm; location-move add and set moved a ship with the party aboard"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: known-entity set false on a known location changed nothing visible"
 summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how alpha's V39 layout stores the same flags."
 ---
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](../effects.html#e-known-entity) (effect and [condition](../conditions.html#c-known-entity)), [`location-hidden`](../effects.html#e-location-hidden) and [`location-move`](../effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
@@ -27,7 +29,7 @@ All shapes on this page validated at the draft and publish stages on prod, beta 
 
 **Hidden** keeps a location out of normal discovery until a trigger reveals it ([Prod, October 19](../prod/changelog.html#r-1561835820418338956); [Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). The alpha notes say the party's current location always stays visible.
 
-We have not tested how the two flags interact in play, for example a location that is known but hidden.
+In a December 2026 prod test, a location that was known but hidden did not appear on the map or in the journal. Setting [`location-hidden`](../effects.html#e-location-hidden) to false put it in the journal. Hidden wins over known.
 
 ## Setting the starting state
 
@@ -89,7 +91,7 @@ The alpha version of the same location is under [On alpha (V39)](#on-alpha-v39).
 
 Both bad-id cases are warnings, not errors: the world still validated. Check your warnings, because the effect points at nothing.
 
-There is no `region-hidden`, `realm-hidden` or `area-hidden` effect, and no `location-hidden` condition. All of them failed as unknown types on every branch. For realms and regions, `known-entity` is the only trigger control. We have not tested whether setting a known place back to `false` hides it again in play.
+There is no `region-hidden`, `realm-hidden` or `area-hidden` effect, and no `location-hidden` condition. All of them failed as unknown types on every branch. For realms and regions, `known-entity` is the only trigger control. In a December 2026 prod test, `known-entity` `set` false on a location the party had already seen changed nothing visible: it stayed in the journal. To take a location away, use `location-hidden` instead.
 
 ### Checking discovery
 
@@ -101,7 +103,14 @@ The `known-entity` condition takes `entity`, `operator` (`equals` or `notEquals`
 
 ### Discovery without a trigger
 
-The notes describe other ways a place becomes known. We have not tested any of them.
+The notes describe other ways a place becomes known. A December 2026 prod test checked mentions, one question each:
+
+- An undiscovered location named in the story ("whether they know Fellwatch Cairn", and the crew confirmed it) appeared on the map and in the journal.
+- An undiscovered region and its realm named in the story were discovered. The realm list then showed the realm as "Known, Heard of, not visited".
+- A location the story never named, inside a region that had just been discovered, stayed undiscovered.
+- Moving a location into an undiscovered region (the party was aboard) made that region known.
+
+What the notes say:
 
 - Regions and their realms are discovered when the narrator mentions them in the story ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). On alpha it is the latest story message, and the realm is discovered even when the region was already known ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
 - In-game Studio can reveal an undiscovered region on the party map ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). The alpha note adds that this does not reveal the region's locations or move the party ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)).
@@ -113,7 +122,7 @@ How undiscovered regions look on the map is covered in [Region maps](../guides/r
 
 ## Moving a location
 
-`location-move` moves a location around the map or into another region, for example a traveling ship ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it ([Alpha, November 7](../alpha/changelog.html#r-1568712418807382127)). We have not tested this in play.
+`location-move` moves a location around the map or into another region, for example a traveling ship ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it ([Alpha, November 7](../alpha/changelog.html#r-1568712418807382127)). In a December 2026 prod test, `add` 5 to `x` moved a ship from x 40 to 45, and again to 50 with the party aboard; the party stayed aboard. A `set` with another `region` and new `x` and `y` moved the ship into that region with the party still aboard, and the map then showed the new region. Coordinates are local to the region: the validator warns `invalid-map` when a location is more than 50 units from the region's center.
 
 The validator's own description of the effect is cut short, so we probed it field by field:
 
@@ -242,6 +251,6 @@ The trigger effects and the condition have the same shapes, the same warnings an
 - A story start whose locations are all hidden validates with a warning: the start location becomes hidden once the party leaves unless a trigger reveals it.
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.
-- The notes say regions and realms are discovered when the story mentions them. We have not tested any discovery or movement behavior in play.
+- In play, one story mention discovered an undiscovered location, region and realm. A hidden location stays off the map and journal even when known. A moved location carries a party that is aboard.
 
 **Read more:** [Region maps and world maps](../guides/region-maps.md), [The scene strip and NPC placement](../engine/scene-strip.md), [Working with the v38 entity format](../guides/v38-entities.md), [Time and the clock](../engine/time-and-clock.md), [Scene objects and the story header](../reference/scene-objects.md), [Trigger recipes](../guides/trigger-recipes.md).

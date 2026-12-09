@@ -2,7 +2,7 @@
 title: "Levels, XP, abilities and resources"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-09
 evidence:
   - "Official blank world for each branch (progressionSettings, combatSettings, aiInstructions.generateLearnedAbilities, the health Resource), fetched 2026-12-08"
   - "Validator probes of empty Ability and Resource components, and the effect and condition shapes from the trigger probes, fetched 2026-12-08"
@@ -11,6 +11,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 20 to Dec 5), Beta (Jun 4 to Jul 10), Alpha (May 7 to Dec 1)"
   - "Live play of test worlds, Sep and Nov 2026 (level-up rewards, ability requirements and cooldowns, XP pace, Level Up cards)"
   - "POST /validate gap probes, 2026-12-08, prod, beta and alpha: combatSettings sent as a number on prod (the validator prints its type), 54 guessed setting names in combatSettings on all three branches (only abilityLearningInterval is a real field), abilityLearningInterval values 5, 0, -1 and 1.5 with and without tiers, and player-level effects with a string or object value"
+  - "Live play on a private production test world (engine v38), Dec 8-9, 2026: player-level add 4 and set 25 mid-game each showed one Level Up card listing all levels gained; a skill level-up gave 174 XP to the skill and the character with charXPPerSkillLevel 7; maxAttributeValue 20 capped a set of 40; locationDiscoveryXP 37 gave 37 XP at the opening; known-entity gave no XP"
 summary: "The settings that shape character growth, the Ability and Resource records, and the trigger effects and conditions that read or change level, XP, skills, attributes, abilities and resources."
 ---
 Character growth in a Voyage world comes from two settings blocks and two record types. [`progressionSettings`](../prod/settings/progressionSettings.html) sets the XP curve and what each level grants. [`combatSettings`](../prod/settings/combatSettings.html) sets combat XP and ability tiers. [`Ability`](../prod/records/Ability.html) and [`Resource`](../prod/records/Resource.html) records define what characters can use and spend. Triggers can read and change all of it.
@@ -26,11 +27,11 @@ Both settings blocks sit at the top of `initialGameState`, outside `entities`. A
 | `maxCharacterLevel` | `100` | The level cap. The official agent guide says AI playtests can start testers at levels 1 to 100 "within the world's level cap". |
 | `abilityPointEveryLevels`, `abilityPointsPerGrant` | `1`, `1` | How often a level grants ability points, and how many. |
 | `attributePointEveryLevels`, `attributePointsPerGrant` | `5`, `1` | The same for attribute points. |
-| `maxAttributeValue` | `999` | Default only. No note or test of ours describes it further. It is a separate field from `attributeSettings.maxStartingAttribute` (default 16), the cap on premade characters' starting attributes; see [Character creation](../guides/character-creation.md). |
+| `maxAttributeValue` | `999` | The highest an attribute can go. In a December 2026 prod test with it set to 20, a `player-attribute` `set` of 40 gave 20. It is a separate field from `attributeSettings.maxStartingAttribute` (default 16), the cap on premade characters' starting attributes; see [Character creation](../guides/character-creation.md). |
 | `traitPickEveryLevels`, `traitPicksPerGrant` | `10`, `1` | How often a level grants trait picks, and how many. |
 | `levelUpTraitPool` | `[]` | Trait ids offered at those picks. See below. |
 | `milestoneTitles` | 6 titles, see below | `{ "levelGranted", "title" }` pairs. |
-| `locationDiscoveryXP` | `10` | Default only. No note or test of ours describes it beyond its name. |
+| `locationDiscoveryXP` | `10` | XP for discovering a location. In a December 2026 prod test with it set to 37, a new character started with 37 XP (the starting location). Revealing a location with `known-entity` gave none; the first visit came with a story event worth 164 XP. |
 
 The Level Progression editor that sets XP cadence, ability and attribute point awards, trait-pick pools and milestone titles arrived in [Beta, July 10](../beta/changelog.html#r-1525247313079959623). Players spend points, pick traits and equip titles from the character panel. Since [Prod, September 28](../prod/changelog.html#r-1554225141062307870), a single Level Up card summarizes the new level, resource increases, ability and attribute points, trait choices and earned titles.
 
@@ -76,7 +77,7 @@ On alpha, combat XP no longer uses the [New Game+](../guides/game-modes.md#new-g
 ### Other sources
 
 - **Quests and events.** In September 2026 play, quest steps and Major Events gave about 150 to 190 XP each. Level 5 took 21 to 25 turns in that world.
-- **Skills.** In the same play, skill level-ups also added character XP. The blank world's `skillSettings` has `charXPPerSkillLevel` (default `5`); we have not measured how it applies.
+- **Skills.** In the same play, skill level-ups also added character XP. The blank world's `skillSettings` has `charXPPerSkillLevel` (default `5`). In a December 2026 prod test with it set to 7, a skill level-up from 6 to 7 showed "+174 XP" and added 174 to the character's XP too, so that figure did not come from the setting.
 - **Storylines.** Finishing a conclusive storyline gives the whole party an extra level-up reward ([Alpha, May 7](../alpha/changelog.html#r-1502078625938149466)).
 - **Triggers.** `player-experience` and `player-level` effects, below.
 
@@ -199,7 +200,7 @@ What the patch notes say about them:
 - A trigger can now grant a skill the character didn't already have ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)).
 - Triggers can grant and remove abilities ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)), for all players or only players who meet the trigger's conditions ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
 
-In a November 2026 test world, one `player-level` `set` at the opening of a game showed 19 Level Up cards on one story start. Granting the XP with `player-experience` at tick 0 instead showed a single card. We have not tested why.
+In a November 2026 test world, one `player-level` `set` at the opening of a game showed 19 Level Up cards on one story start. Granting the XP with `player-experience` at tick 0 instead showed a single card. We have not found out why. Mid-game it was different: in December 2026 on prod, `player-level` `add` 4 at level 1 and later `set` 25 at level 5 each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement.
 
 ### Conditions
 
