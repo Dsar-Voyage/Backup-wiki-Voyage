@@ -28,7 +28,7 @@
 <tr><td data-label="What we sent"><code>win</code> with <code>endCondition: &quot;lose&quot;</code></td><td data-label="Result">Error <code>game-<wbr>state.<wbr>schema.<wbr>invalid-<wbr>value</code>: <code>Expecting &quot;win&quot; at 0.<wbr>endGame.<wbr>win.<wbr>endCondition</code></td></tr>
 <tr><td data-label="What we sent">The whole <code>endGame</code> setting left out</td><td data-label="Result">Error <code>game-<wbr>state.<wbr>schema.<wbr>invalid-<wbr>value</code></td></tr>
 </tbody></table></div>
-<p>Keep all three objects, and keep each <code>endCondition</code> equal to its key. Both surveyed worlds on each branch carried all three. Empty instructions pass the validator, but we have not tested what the narrator writes without them.</p>
+<p>Keep all three objects, and keep each <code>endCondition</code> equal to its key. Both surveyed worlds on each branch carried all three. Empty instructions pass the validator. In a December 2026 prod test with empty <code>end</code> instructions, the narrator still closed the game with a short, generic ending paragraph; see <a href="#the-ending-effects">The ending effects</a> below.</p>
 <h2 id="the-death-setting">The death setting</h2>
 <p><a href="../prod/settings/death.html"><code>death</code></a> has two required fields:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Article table"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Blank-world value</th></tr></thead><tbody>

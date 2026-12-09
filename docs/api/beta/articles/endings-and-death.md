@@ -38,7 +38,7 @@ The validator checks this setting strictly. On prod, beta and alpha, at both the
 | `win` with `endCondition: "lose"` | Error `game-state.schema.invalid-value`: ``Expecting "win" at 0.endGame.win.endCondition`` |
 | The whole `endGame` setting left out | Error `game-state.schema.invalid-value` |
 
-Keep all three objects, and keep each `endCondition` equal to its key. Both surveyed worlds on each branch carried all three. Empty instructions pass the validator, but we have not tested what the narrator writes without them.
+Keep all three objects, and keep each `endCondition` equal to its key. Both surveyed worlds on each branch carried all three. Empty instructions pass the validator. In a December 2026 prod test with empty `end` instructions, the narrator still closed the game with a short, generic ending paragraph; see [The ending effects](#the-ending-effects) below.
 
 ## The death setting
 
