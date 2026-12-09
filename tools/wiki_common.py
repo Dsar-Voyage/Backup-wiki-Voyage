@@ -192,3 +192,97 @@ def required_issues(probe, component, baseline, split_companions=False):
         else:
             other.append(item)
     return (required, other, companions) if split_companions else (required, other)
+
+
+# ---------------------------------------------------------------- the Template rule (one statement everywhere)
+def template_probe(branch):
+    """sources/<branch>/examples/template.json from tools/probe_template.py, or None."""
+    p = ROOT / 'sources' / branch / 'examples' / 'template.json'
+    return read_json(p) if p.exists() else None
+
+
+def template_required(branch='prod'):
+    """Record types the validator rejected without "Template": {} on this branch (unowned-entity)."""
+    probe = template_probe(branch) or {}
+    return list(probe.get('required') or [])
+
+
+def template_rule(branch='prod', fmt='md'):
+    """The one Template statement used by every page and machine file. fmt: 'md' (backticks) or 'text'."""
+    probe = template_probe(branch)
+    q = (lambda s: '`' + s + '`') if fmt == 'md' else (lambda s: s)
+    if not probe:
+        return 'Add ' + q('"Template": {}') + ' to every world-definition record you create.'
+    req, ok = probe.get('required') or [], probe.get('not_required') or []
+    return ('Add ' + q('"Template": {}') + ' to every world-definition record you create. The validator rejects ' + ', '.join(req[:-1]) + ' and ' + req[-1] +
+            ' without it (' + q('game-state.invariant.unowned-entity') + ', draft and publish, ' + branch + ', ' + str(probe.get('date')) + '). ' +
+            ', '.join(ok[:-1]) + ' and ' + ok[-1] + ' passed without it, but the blank world and the starter world carry it on all of them.'
+            if req and ok else 'Add ' + q('"Template": {}') + ' to every world-definition record you create.')
+
+
+# ---------------------------------------------------------------- example worlds (build_feature_examples.py and the Example worlds page)
+def apply_settings(igs, settings):
+    """Example settings onto a blank world's initialGameState: a dict merges into the blank world's dict, anything else replaces."""
+    for key, value in (settings or {}).items():
+        if isinstance(value, dict) and isinstance(igs.get(key), dict):
+            igs[key].update(json.loads(json.dumps(value)))
+        else:
+            igs[key] = json.loads(json.dumps(value))
+    return igs
+
+
+def example_document(state, starter_entities, feature):
+    """The exact initialGameState validated for one example: the blank world (plus the starter records unless base is "blank"),
+    the example's settings and its records as {id, components} entities."""
+    igs = json.loads(json.dumps(state))
+    igs.setdefault('entities', {})
+    if feature.get('base') != 'blank':
+        igs['entities'].update(json.loads(json.dumps(starter_entities or {})))
+    apply_settings(igs, feature.get('settings'))
+    for rid, comps in (feature.get('records') or {}).items():
+        igs['entities'][rid] = {'id': rid, 'components': json.loads(json.dumps(comps))}
+    return igs
+
+
+def article_example(slug_name, branch):
+    """The final world of an article, read from its own JSON blocks so the article and the download stay one text.
+    first-world: the block under "## The final world"; on alpha the four place records come from the article's alpha block."""
+    paths = [p for p in (ROOT / 'content').rglob(slug_name + '.md')]
+    if not paths:
+        return None
+    text = paths[0].read_text(encoding='utf-8-sig')
+    final = text.split('## The final world', 1)
+    if len(final) < 2:
+        return None
+    m = re.search(r'```json\n(.*?)\n```', final[1], re.S)
+    world = json.loads(m.group(1))
+    igs = world.get('initialGameState') or {}
+    records = {rid: ent.get('components', {}) for rid, ent in (igs.get('entities') or {}).items()}
+    if branch == 'alpha':
+        alpha = re.search(r':::details On alpha[^\n]*\n.*?```json\n(.*?)\n```', text, re.S)
+        if not alpha:
+            return None
+        places = json.loads('{' + alpha.group(1) + '}')
+        for rid, ent in places.items():
+            records[rid] = ent.get('components', {})
+    settings = {k: v for k, v in igs.items() if k != 'entities'}
+    return {'records': records, 'settings': settings, 'title': world.get('title'), 'description': world.get('description')}
+
+
+def machine_md(text):
+    """Plain Markdown for the machine copies (articles .md, bibles): a :::details block becomes a bold label line and its body,
+    a [[pill]] becomes [pill]. Fenced code is left alone."""
+    out, fence = [], False
+    for line in text.split('\n'):
+        if re.match(r'^\s*(```|~~~)', line):
+            fence = not fence
+        if not fence:
+            m = re.match(r'^:::details\s+(.*)$', line)
+            if m:
+                out.append('**' + m.group(1).strip() + '**')
+                continue
+            if line.strip() == ':::':
+                continue
+            line = re.sub(r'(?<!`)\[\[([^\[\]`]+)\]\](?!`)', r'[\1]', line)
+        out.append(line)
+    return '\n'.join(out)

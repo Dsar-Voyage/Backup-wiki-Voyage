@@ -55,7 +55,7 @@ Example (a second resource, validated at draft and publish on prod, beta and alp
 
 ## How it works in play
 
-Not tested as a record in live play. Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see [../systems/trigger-phases.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar.
+Not tested as a record in live play. Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see [Trigger phases and same-turn order](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar.
 
 Patch notes (not tested): description shows on an info icon (Prod Nov 9); a world update no longer changes resources in running games (Prod Dec 5); rest respects resources set not to recover (Beta Jun 4, field not named).
 
@@ -72,7 +72,7 @@ Patch notes (not tested): description shows on an info icon (Prod Nov 9); a worl
 
 ## Related
 
-[trait](trait.md), [ability](ability.md), [item-definition](item-definition.md), [template](template.md), ../effects/player-resource.md, [../conditions/player-resource.md](../conditions/player-resource.md), [../systems/progression.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+[`Trait` record](trait.md), [`Ability` record](ability.md), [`ItemDefinition` record](item-definition.md), [`Template` record](template.md), `player-resource` effect, [`player-resource` condition](../conditions/player-resource.md), [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 
 ## Evidence
 

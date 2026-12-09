@@ -27,6 +27,8 @@ step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
   step tools/fetch_sources.py
   step tools/fetch_changelog.py
   step tools/probe_components.py
+  step tools/probe_template.py
+  step tools/probe_field_types.py
   step tools/build_examples.py
   step tools/build_feature_examples.py
   step tools/probe_triggers.py

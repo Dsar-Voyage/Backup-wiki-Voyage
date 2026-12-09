@@ -127,7 +127,7 @@
       "text": "Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from the wiki article: condition `player-resource` on `health` with `lessThanOrEqual` 0, effect `{ \"type\": \"lose-game\" }`; it validated at the draft and publish stages on all three branches. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -148,9 +148,9 @@
       "section": "How it works in play",
       "text": "- Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -158,7 +158,7 @@
       "page": null,
       "item": "lose-game",
       "section": "How it works in play",
-      "text": "- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this library).",
+      "text": "- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this wiki).",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -171,9 +171,9 @@
       "section": "Pitfalls",
       "text": "- A health check: no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -195,7 +195,7 @@
       "text": "Same on prod, beta and alpha. Announced with End of Game Rules on alpha July 15 and beta July 20, 2026.",
       "evidence": "patch",
       "date": "2026-07-20",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

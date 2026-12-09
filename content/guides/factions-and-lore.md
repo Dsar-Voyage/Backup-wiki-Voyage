@@ -26,7 +26,7 @@ Three record types give a world its social shape: `Faction` for groups, `NPCType
 | [`WorldLore`](../prod/records/WorldLore.html) | A named background fact | Nothing. An empty `WorldLore` validated. | 555 records |
 | [`relationshipStages`](../prod/settings/relationshipStages.html) | A world setting, not a record: named score bands | Must cover -100 to 100 with no gaps or overlaps | Not surveyed |
 
-The agent guide lists `NPCType` as a world definition, so the server adds `Template` to it. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha stores factions differently; see [On alpha (v39)](#on-alpha-v39).
+The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha stores factions differently; see [On alpha (v39)](#on-alpha-v39).
 
 ## Factions
 

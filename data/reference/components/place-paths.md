@@ -59,7 +59,7 @@ Not tested yet: a path to a non-entry area of another location; whether the part
 
 ## Related
 
-[area](area.md), [place](place.md), [name](name.md), [transform](transform.md), [location](location.md), [../systems/places.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [../conditions/party-area.md](../conditions/party-area.md)
+[`Area` record](area.md), [`Place` record](place.md), [`Name` record](name.md), [`Transform` record](transform.md), [`Location` record](location.md), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [`party-area` condition](../conditions/party-area.md)
 
 ## Evidence
 

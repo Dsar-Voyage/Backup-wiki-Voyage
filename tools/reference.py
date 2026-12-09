@@ -38,6 +38,8 @@ EVIDENCE = {
                  'No evidence yet. Stated as an open question or as the expected behavior; treat it as unconfirmed.'),
 }
 ORDER = list(EVIDENCE)
+# Shown as the tooltip of every Retest due pill and explained on evidence.html#retest-due.
+RETEST_TITLE = 'Tested on an older engine or document version. We still believe it holds; a retest is scheduled.'
 
 
 def iso(y, m, d=None):
@@ -58,16 +60,58 @@ def dates_in(text):
 
 
 def engine_in(text):
+    """The newest engine version a line names ('v38'), or None."""
     found = [int(x) for x in re.findall(r'\b(?:engine\s+|document\s+)?[vV](3\d)(?:\.\d+)?\b', text)]
     return 'v%d' % max(found) if found else None
 
 
+BRANCH_WORD = r'(production|prod|beta|alpha)'
+NOT_BRANCH = r'(?:(?!\b(?:production|prod|beta|alpha)\b)[^.;\n])'
+
+
+def _branch(word):
+    return 'prod' if word in ('production', 'prod') else word
+
+
 def branch_in(text):
-    low = text.lower()
-    for word, b in (('production', 'prod'), ('prod', 'prod'), ('beta', 'beta'), ('alpha', 'alpha')):
-        if re.search(r'\b' + word + r'\b', low):
-            return b
-    return None
+    """The one branch a line names, or None when it names none or several (a line naming prod and alpha does not say where a test ran)."""
+    found = {_branch(w) for w in re.findall(r'\b' + BRANCH_WORD + r'\b', text.lower())}
+    return found.pop() if len(found) == 1 else None
+
+
+def test_context(text, page_branch=None):
+    """(branch, engine) of the test a line describes, read from the line's own words.
+
+    Branch and version written together ('alpha v39', 'production test world (engine v38)', 'v38, prod') win; with several
+    pairs, the page's own branch is preferred. Otherwise a branch next to a test word ('live play on alpha', 'beta test world'),
+    or the single branch the line names. The engine is the one version the line names, or None when it names several.
+    A range ('prod v37-v38') counts as its newest version."""
+    low = re.sub(r'\bv(3\d)\s*[-–]\s*v?(3\d)\b', r'v\2', text.lower())
+    pairs = [(_branch(m[1]), 'v' + m[2]) for m in re.finditer(r'\b' + BRANCH_WORD + r'\b' + NOT_BRANCH + r'{0,40}?\b(?:engine\s+|document\s+)?v(3\d)\b', low)]
+    pairs += [(_branch(m[2]), 'v' + m[1]) for m in re.finditer(r'\bv(3\d)\b[\s,]{1,3}' + BRANCH_WORD + r'\b', low)]
+    if pairs:
+        return next((p for p in pairs if p[0] == page_branch), pairs[0])
+    m = (re.search(r'\b(?:live play|live[- ]test(?:ed|s)?|tested|playtests?|test world|runs?)\b(?:\s+(?:on|in|through))?(?:\s+(?:a|the|one|two))?(?:\s+private)?\s+' + BRANCH_WORD + r'\b', low)
+         or re.search(r'\b' + BRANCH_WORD + r'\s+(?:test world|live play|live test|playtest|test)\b', low))
+    branch = _branch(m[1]) if m else branch_in(text)
+    versions = {int(x) for x in re.findall(r'\b(?:engine\s+|document\s+)?v(3\d)(?:\.\d+)?\b', low)}
+    return branch, ('v%d' % versions.pop() if len(versions) == 1 else None)
+
+
+def doc_tests(doc):
+    """The item's recorded tests from its front matter ("2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"): [{date, branch, engine}]."""
+    out = []
+    for part in str((doc or {}).get('tested') or '').split(';'):
+        if not part.strip() or part.strip().lower() == 'none':
+            continue
+        ds = dates_in(part)
+        branch, engine = test_context(part)
+        out.append({'date': max(ds) if ds else None, 'branch': branch, 'engine': engine})
+    return out
+
+
+# Validator code names (the part after the last dot), filled from the messages page's notes by Reference.__init__.
+VALIDATOR_CODES = set()
 
 
 def classify(text, inherit=None):
@@ -78,8 +122,8 @@ def classify(text, inherit=None):
     if re.match(r'(?:\*\*)?(not tested|untested|still needs|not yet tested|needs a live test|open question|not run|not seen in play|test next)', head):
         return 'untested'
     # an evidence line usually names its source first
-    for kind, pattern in (('tested', r'(live play|live test|live:|tested|round \d|testers?\b|playtests? (?:on|of)|\d+ of \d+|earlier live|large-world|large test worlds?)'),
-                          ('validator', r'(validator|post /validate|probes?\b|validated|starter worlds? sent|empty-record probe|three example triggers)'),
+    for kind, pattern in (('tested', r'(live play|live test|live:|tested|round \d|testers?\b|playtests? (?:on|of)|\d+ of \d+|earlier live|large-world|large test worlds?|field notes)'),
+                          ('validator', r'(validator|post /validate|probes?\b|validated|starter worlds?\b|empty-record probe|three example triggers)'),
                           ('patch', r'(patch notes?|voyage patch notes|voyage release|release notes?)'),
                           ('official', r'(official|latitude\S* (?:agent )?guide|openapi|api description|agent guide|the creator api description)'),
                           ('survey', r'(field survey|survey)')):
@@ -90,9 +134,13 @@ def classify(text, inherit=None):
         return 'tested'
     if re.search(r'\bpatch notes?\b|\bannounced\b|\brelease notes?\b', low):
         return 'patch'
-    if re.search(r'validat|\bprobe|\berror\b|\bwarning\b|game-state\.|gameplay-music\.|expecting|\bdraft stage|\bpublish stage|\bfails?\b|\brejects?\b|\b(?:is|are|as) unknown\b|\bunknown[- ](?:field|type|effect|condition|key)|\bdiagnostic', full):
+    if re.search(r'\bfield notes\b', low):  # an earlier live test, named as such: it outranks the rule words in the same paragraph
+        return 'tested'
+    codes = {c.split('.')[-1] for c in re.findall(r'`([a-z0-9.-]+)`', full)}
+    if re.search(r'validat|\bprobe|\berror\b|\bwarning\b|game-state\.|gameplay-music\.|expecting|\bdraft stage|\bpublish stage|\bfails?\b|\brejects?\b|\b(?:is|are|as) unknown\b|\bunknown[- ](?:field|type|effect|condition|key)|\bdiagnostic|\bstarter worlds?\b', full) \
+            or codes & VALIDATOR_CODES:
         return 'validator'
-    if re.search(r'\bfield notes\b|\blogs?\b', low):
+    if re.search(r'\blogs?\b', low):
         return 'tested'
     if re.search(r'\bsurvey', low):
         return 'survey'
@@ -194,11 +242,22 @@ class Reference:
         self.claims = []
         self.current = {b: version_summary(site.branches[b])['document'] for b in BRANCHES}
         self.doc_changes = {b: [] for b in BRANCHES}
+        self.tracked_since = {b: None for b in BRANCHES}  # first dated snapshot of each branch's own sources in data/history.json
         history = ROOT / 'data' / 'history.json'
         if history.exists():
             for event in read_json(history).get('events', []):
-                if event.get('scope') in self.doc_changes and any(c.get('area') == 'Blank world document' for c in event.get('changes', [])):
-                    self.doc_changes[event['scope']].append(event['date'])
+                scope = event.get('scope')
+                if scope in self.doc_changes:
+                    if not self.tracked_since[scope] or event['date'] < self.tracked_since[scope]:
+                        self.tracked_since[scope] = event['date']
+                    if any(c.get('area') == 'Blank world document' for c in event.get('changes', [])):
+                        self.doc_changes[scope].append(event['date'])
+        # every dated test the notes record ("2026-10-19 prod v37"): which engine a branch ran on a given day
+        self.known_engines = {b: sorted({(t['date'], t['engine']) for d in self.docs.values() for t in doc_tests(d)
+                                         if t['branch'] == b and t['date'] and t['engine']}) for b in BRANCHES}
+        VALIDATOR_CODES.update(code.rsplit('.', 1)[-1] for code in list(getattr(helpers, 'MESSAGE_NOTES', {})) +
+                               [m.get('code', '') for m in getattr(helpers, 'MESSAGE_EXTRA', [])]
+                               if re.match(r'game-state\.(?:invariant|schema|entity)\.[a-z0-9]+-[a-z0-9-]+$', code))
         self.limits = {}
         for b in BRANCHES:
             p = ROOT / 'data' / 'limits' / (b + '.json')
@@ -269,26 +328,80 @@ class Reference:
         ds = dates_in(text)
         if ds:
             meta['date'] = max(ds)
-        eng = engine_in(text)
-        if eng:
-            meta['engine'] = eng
-        br = branch_in(text) if kind in ('tested', 'patch', 'validator') else None
-        if br:
-            meta['branch'] = br
-        undated = kind == 'tested' and not meta.get('date') and doc and str(doc.get('tested') or 'none') != 'none'
+        inherited = False
+        if kind == 'tested':
+            inherited = self.tested_meta(text, b, doc, meta)
+            if not (meta.get('date') or meta.get('branch') or meta.get('engine')):
+                kind = 'untested'  # a bare "tested" with no branch, version or date of its own or of its item is not evidence
+        else:
+            br = branch_in(text) if kind in ('patch', 'validator') else None
+            if br:
+                meta['branch'] = br
         if kind in ('validator', 'official') and not meta.get('date'):
             meta['date'] = (self.site.branches[b]['last_checked'] or '')[:10] or None
         if kind in ('validator', 'official'):
             meta.setdefault('branch', b)
         c = {'page': page.path if page else None, 'item': item, 'section': section, 'text': plain(text)[:1200], 'evidence': kind,
              'date': meta.get('date'), 'branch': meta.get('branch'), 'engine': meta.get('engine'), 'retest_due': False}
-        if undated:  # the line names no date: say when the item was last tested, without claiming this line was
+        if inherited and kind == 'tested':  # the line names no test of its own: its branch, version and date are the item's last test
             c['item_last_tested'] = str(doc.get('tested'))
         if kind == 'tested':
             c['retest_due'] = self.retest_due(c)
         if page is not None:  # the bible tags claims again without adding them to the ledger twice
             self.claims.append(c)
         return c
+
+    def engine_at(self, br, day):
+        """The engine version branch br ran on that day, when the evidence pins it: the branch's own sources were tracked from
+        that day with no document change since (current version), or recorded tests before and after the day agree."""
+        cur = self.current.get(br or '', {}).get('heroesVersion')
+        if not br or not day or not cur:
+            return None
+        cur = 'v%s' % cur
+        since = self.tracked_since.get(br)
+        if since and day >= since and not any(ch > day for ch in self.doc_changes.get(br, [])):
+            return cur
+        known = self.known_engines.get(br, [])
+        before = [e for d, e in known if d <= day]
+        after = [e for d, e in known if d >= day]
+        if before and ((after and before[-1] == after[0]) or (not after and before[-1] == cur)):
+            return before[-1]  # versions only go up, so equal versions on both sides pin the day
+        return None
+
+    def tested_meta(self, text, b, doc, meta):
+        """Fill branch, engine and date of a tested claim in meta. A line that names no test of its own inherits its item's
+        recorded test (the one on this page's branch first). A version the branch had not reached (prod v39) means the test
+        ran on the branch that has it. Returns True when the values were inherited."""
+        br, eng = test_context(text, b)
+        day = meta.get('date')
+        inherited = False
+        tests = doc_tests(doc)
+        if not br and tests:
+            same_day = [t for t in tests if day and t['date'] and (t['date'].startswith(day) or day.startswith(t['date']))]
+            pick = (same_day and (next((t for t in same_day if t['branch'] == b), None) or same_day[0])) if day else \
+                (next((t for t in tests if t['branch'] == b), None) or tests[0])
+            if pick and eng and pick['engine'] and eng != pick['engine']:
+                pick = None  # the line names its own engine (field notes v37): the item's newer test says nothing about its branch or day
+            if pick:
+                br = pick['branch']
+                eng = eng or (pick['engine'] if not day or day == pick['date'] else None)
+                if not day and pick['date']:
+                    day = meta['date'] = pick['date']
+                    inherited = True
+        current = {x: self.current[x].get('heroesVersion') for x in BRANCHES}
+        if br and eng and current.get(br) and int(eng[1:]) > int(current[br]):
+            later = [x for x in BRANCHES if current[x] and int(current[x]) == int(eng[1:])]
+            if len(later) == 1:
+                br = later[0]
+            else:
+                eng = None
+        if br and not eng:
+            eng = self.engine_at(br, day)
+        if br:
+            meta['branch'] = br
+        if eng:
+            meta['engine'] = eng
+        return inherited
 
     def retest_due(self, c):
         br = c.get('branch') or 'prod'
@@ -299,6 +412,36 @@ class Reference:
             return any(changed > c['date'] for changed in self.doc_changes.get(br, []))
         return False
 
+    @staticmethod
+    def retest_groups(due):
+        """Retest-due claims by page set (prod, beta, alpha, articles): {group: {page: [claims]}}, one entry per distinct claim per page."""
+        groups = {}
+        for c in due:
+            group = c['page'].split('/', 1)[0] if c['page'].split('/', 1)[0] in BRANCHES else 'articles'
+            pages = groups.setdefault(group, {})
+            listed = pages.setdefault(c['page'], [])
+            if c['text'] not in [x['text'] for x in listed]:
+                listed.append(c)
+        return groups
+
+    def retest_by_branch(self, page, due):
+        """How many claims are due on each branch's pages, with a link to each page."""
+        groups = self.retest_groups(due)
+        rows = []
+        for group in list(BRANCHES) + ['articles']:
+            pages = groups.get(group)
+            if not pages:
+                continue
+            total = sum(len(v) for v in pages.values())
+            tested_on = sorted({c.get('branch') or 'prod' for v in pages.values() for c in v})
+            def label(path):  # conditions/day and effects/day share an item name: show the folder too
+                return path.split('/', 1)[1].rsplit('.', 1)[0]
+            links = ', '.join(page.a(p, label(p) + (' (%d)' % len(v) if len(v) > 1 else '')) for p, v in sorted(pages.items(), key=lambda kv: label(kv[0]).lower()))
+            rows.append([esc(group if group in BRANCHES else 'Articles (all branches)'), str(total), str(len(pages)), esc(', '.join(tested_on)), links])
+        return ('<p>Claims due on each branch’s pages. Every branch has its own complete page set, so a claim tested once can show on the prod, beta and alpha pages. '
+                '“Tested on” is the branch whose engine changed after the test.</p>' +
+                self.H.table(['Pages', 'Claims due', 'Pages affected', 'Tested on', 'Where'], rows, 'Claims due for a retest by branch'))
+
     def badge_html(self, c):
         label, css = EVIDENCE[c['evidence']][:2]
         bits = []
@@ -308,10 +451,10 @@ class Reference:
             bits.append(c['date'])
         title = EVIDENCE[c['evidence']][3]
         if c.get('item_last_tested'):
-            title += ' This line names no date; the item was last tested ' + c['item_last_tested'] + '.'
+            title += ' This line names no test of its own; its branch, version and date are the item’s last test (' + c['item_last_tested'] + ').'
         out = '<span class="badge ev %s" title="%s">%s</span>' % (css, esc(title), esc(label + (' · ' + ' '.join(bits) if bits else '')))
         if c.get('retest_due'):
-            out += '<span class="badge ev warn" title="The engine or document version on this branch changed after this test.">Retest due</span>'
+            out += retest_pill('badge ev warn')
         return out
 
     def tag(self, c):
@@ -367,7 +510,7 @@ class Reference:
                 out.append('<span class="badge %s">%s</span>' % (EVIDENCE[k][1], esc(EVIDENCE[k][0] + ' × ' + str(counts[k]))))
         due = sum(1 for c in claims if c.get('retest_due'))
         if due:
-            out.append('<span class="badge warn">Retest due × %d</span>' % due)
+            out.append(retest_pill('badge warn', 'Retest due × %d' % due))
         return '<div class="page-meta ev-summary">' + ''.join(out) + extra + '</div>'
 
     def freshness(self, b, claims):
@@ -378,20 +521,34 @@ class Reference:
         due = sum(1 for c in claims if c.get('retest_due'))
         text = ('All claims on this page were checked against %s V%s rev %s (built %s). Newest evidence: %s. %d claims: %s.%s'
                 % (b, doc['heroesVersion'], doc['compatibilityRevision'], self.H.BUILT, max(dated) if dated else 'none dated', len(claims), parts,
-                   (' %d %s due for a retest because the engine changed since.' % (due, 'is' if due == 1 else 'are')) if due else ''))
+                   (' %d %s marked Retest due: tested on an older engine or document version. We still believe %s; a retest is scheduled.'
+                    % (due, 'is' if due == 1 else 'are', 'it holds' if due == 1 else 'they hold')) if due else ''))
         return '<p class="freshness">' + esc(text) + ' ' + self.H.link('evidence.html', 'How we verify', self.page_path) + '</p>'
 
     def field_table(self, page, rows, label='Fields'):
-        """rows: dicts name/type/allowed/required/default/meaning. Each row gets a stable id and a copy-link."""
-        headers = ['Field', 'Type', 'Allowed values', 'Required', 'Default', 'What it does']
+        """rows: dicts name/type/allowed/required/default/seen/meaning. Each row gets a stable id and a copy-link.
+        A column with no value in any row (Type, Allowed values, Default, Seen in) is left out, so phone cards stay short."""
+        dash = '<span class="muted">—</span>'
+        cols = [('Field', None), ('Type', 'type'), ('Allowed values', 'allowed'), ('Required', 'required'), ('Default', 'default'), ('Seen in', 'seen'), ('What it does', 'meaning')]
+        cols = [(h, k) for h, k in cols if k in (None, 'required', 'meaning') or any(r.get(k) for r in rows)]
         body, ids = [], []
         for r in rows:
             anchor = self.H.field_id(page, 'f-', r['name'])
             ids.append(anchor)
-            body.append([self.H.field_cell(anchor, r['name']), esc(r.get('type') or '—'), r.get('allowed') or '<span class="muted">—</span>',
-                         r.get('required') or '<span class="muted">unknown</span>', r.get('default') or '<span class="muted">—</span>',
-                         r.get('meaning') or '<span class="muted">No note yet.</span>'])
-        return self.H.table(headers, body, label, ids)
+            cells = []
+            for h, k in cols:
+                if k is None:
+                    cells.append(self.H.field_cell(anchor, r['name']))
+                elif k == 'type':
+                    cells.append(esc(r.get('type') or '—'))
+                elif k == 'required':
+                    cells.append(r.get('required') or '<span class="muted">unknown</span>')
+                elif k == 'meaning':
+                    cells.append(r.get('meaning') or '<span class="muted">No note yet.</span>')
+                else:
+                    cells.append(r.get(k) or dash)
+            body.append(cells)
+        return self.H.table([h for h, _ in cols], body, label, ids)
 
     def field_notes(self, doc, renderer):
         """Field meanings from the notes' Shape tables and `field`: bullets -> {name: {'type','required','meaning'}}."""
@@ -411,9 +568,12 @@ class Reference:
                     row = dict(zip(heads, cells))
                     extra = [(h, v) for h, v in zip(heads[1:], cells[1:]) if h not in ('type', 'required', 'req') and v.strip()]
                     meaning = '; '.join((h.title() + ': ' if h not in ('notes', 'note', 'meaning', 'what it does', 'values') else '') + v for h, v in extra)
-                    for n in names:
+                    for idx, n in enumerate(names):
+                        m_ = meaning
+                        if idx and names and ('"' + names[0] + ' must') in m_:  # a message quoted for the first name only
+                            m_ = m_.replace('"' + names[0] + ' must', 'the message for `' + names[0] + '` reads "' + names[0] + ' must')
                         notes.setdefault(n.strip(), {'type': row.get('type', ''), 'required': row.get('required', row.get('req', '')),
-                                                     'meaning': (renderer.inline(meaning) if renderer else plain(meaning)) if meaning else ''})
+                                                     'meaning': (renderer.inline(m_) if renderer else plain(m_)) if m_ else ''})
                     i += 1
                 continue
             m = re.match(r'^\s*[-*]\s+`([\w.\[\]-]+)`(?:\s*\(([^)]*)\))?\s*[:—-]\s*(.+)$', lines[i])
@@ -430,11 +590,9 @@ class Reference:
         renderer = Markdown(self.resolver(page, b, doc['folder']))
         rows = []
         for text in items:
-            k = classify(text) or 'untested'
-            if k == 'untested':
-                k = 'official' if re.search(r'openapi|agent guide|official', text, re.I) else 'survey' if 'survey' in text.lower() else 'tested'
-            c = {'evidence': k, 'date': max(dates_in(text)) if dates_in(text) else None, 'branch': branch_in(text) if k == 'tested' else None,
-                 'engine': engine_in(text), 'retest_due': False}
+            k = classify(text) or ('official' if re.search(r'openapi|agent guide|official', text, re.I) else 'survey' if 'survey' in text.lower()
+                                   else 'tested' if dates_in(text) else 'untested')
+            c = self.claim(None, item, 'Evidence', text, k, b, doc=doc)  # not added to the ledger; same branch, engine and date rules as the claims
             rows.append('<li><span class="claim-badges">' + self.badge_html(c) + '</span>' + renderer.render(re.sub(r'^[-*]\s+', '', text)) + '</li>')
         return '<div class="evidence ev-list"><h3>Evidence behind this page</h3><ul class="claims">' + ''.join(rows) + '</ul><p class="small muted">' + \
                'From the community notes for this item (' + self.H.source_link(doc['source'], 'source') + '). Test worlds are private and never published.</p></div>'
@@ -563,8 +721,9 @@ class Reference:
         self._parts = []
         if not doc:
             return None
-        what, _ = self.claim_blocks(page, name, 'What it is', doc['parts'].get('What it is', ''), b, doc, default='official')
-        where, _ = self.claim_blocks(page, name, 'Where it lives', doc['parts'].get('Where it lives', ''), b, doc, default='official')
+        self._alpha = []
+        what, _ = self.claim_blocks(page, name, 'What it is', self.branch_part(b, doc, 'What it is'), b, doc, default='official')
+        where, _ = self.claim_blocks(page, name, 'Where it lives', self.branch_part(b, doc, 'Where it lives'), b, doc, default='official')
         self._marker = len(page.parts)
         page.add('')  # placeholder for the summary and freshness line, filled in by record_tail
         page.h('What it is', 'what-it-is')
@@ -575,19 +734,44 @@ class Reference:
         doc = self.doc(folder, name)
         if not doc:
             return
-        shape = re.sub(r'(?m)^\|.*\n?', '', doc['parts'].get('Shape', ''))
-        html_, _ = self.claim_blocks(page, name, 'Shape', shape, b, doc, default='validator')
+        shape = tidy(re.sub(r'(?m)^\|.*\n?', '', doc['parts'].get('Shape', '')))
+        html_, _ = self.claim_blocks(page, name, 'Shape', self.branch_part(b, doc, 'Shape', shape), b, doc, default='validator')
         self.section(page, 'Shape notes', 'shape-notes', html_)
         for title, anchor in (('How it works in play', 'in-play'), ('Pitfalls', 'pitfalls')):
-            html_, _ = self.claim_blocks(page, name, title, doc['parts'].get(title, ''), b, doc)
+            html_, _ = self.claim_blocks(page, name, title, self.branch_part(b, doc, title), b, doc)
             self.section(page, title, anchor, html_)
+
+    def branch_part(self, b, doc, title, md=None):
+        """A notes section for this branch's page: on prod and beta, alpha-only lines are held for the "On alpha" block."""
+        md = tidy(doc['parts'].get(title, '') if md is None else md)
+        if b == 'alpha' or not md.strip():
+            return md
+        shared, alpha = split_alpha(md)
+        if alpha.strip():
+            self._alpha.append((title, alpha, {'What it is': 'official', 'Where it lives': 'official', 'Shape': 'validator'}.get(title)))
+        return shared
 
     def record_tail(self, page, b, name, folder='components'):
         doc = self.doc(folder, name)
         if not doc:
             return
-        html_, _ = self.claim_blocks(page, name, 'Branch notes', doc['parts'].get('Branch notes', ''), b, doc, default='validator')
-        self.section(page, 'Branch notes', 'branch-notes', html_)
+        if b == 'alpha':
+            html_, _ = self.claim_blocks(page, name, 'Branch notes', tidy(doc['parts'].get('Branch notes', '')), b, doc, default='validator')
+            self.section(page, 'Branch notes', 'branch-notes', html_)
+        else:
+            shared, alpha = split_alpha(tidy(doc['parts'].get('Branch notes', '')))
+            html_, _ = self.claim_blocks(page, name, 'Branch notes', shared, b, doc, default='validator')
+            self.section(page, 'Branch notes', 'branch-notes', html_)
+            if alpha.strip():
+                self._alpha.append(('Branch notes', alpha, 'validator'))
+            if getattr(self, '_alpha', None):
+                inner = ''
+                for title, md, default in self._alpha:
+                    part, _ = self.claim_blocks(page, name, title + ' (alpha)', md, b, doc, default=default)
+                    inner += '<h3>' + esc(title) + '</h3>' + part
+                page.h('On alpha (v39)', 'on-alpha')
+                page.add('<details class="disclosure"><summary>Alpha stores places differently (the v39 split layout). Show what applies only there</summary>' +
+                         inner + ('<p>' + self.H.link('alpha/records/' + name + '.html', 'The alpha page for ' + name, page.path) + ' has all of it in place.</p>' if 'alpha/records/' + name + '.html' in self.site.planned else '') + '</details>')
         related = doc['parts'].get('Related', '')
         if related:
             page.h('Related', 'related')
@@ -608,16 +792,36 @@ class Reference:
                 req[m[1]] = issue
         names = list(dict.fromkeys(list(req) + [k.split('.')[0] for k in enums if '.' not in k.replace(name + '.', '', 1)] +
                                    [p for p in survey if '.' not in p and '[' not in p] + [n for n in notes if re.fullmatch(r'[A-Za-z]\w*', n)]))
+        names += [f for (rec, f) in FIELD_FALLBACK if rec == name and f not in names]
+        total = ((self.site.branches[b]['survey'] or {}).get('records') or {}).get(name)
+        starter_keys = set()
+        for ent in (self.site.starter_for(b, name) or {}).values() if isinstance(self.site.starter_for(b, name), dict) else []:
+            starter_keys.update((((ent or {}).get('components') or {}).get(name) or {}).keys())
         rows = []
         for n in names:
             seen = survey.get(n, {})
             values = next((v for k, v in enums.items() if k.split('.')[-1] == n), None)
             note = notes.get(n, {})
             kind = ', '.join(seen.get('types') or []) or plain(note.get('type', ''))
+            meaning = re.sub(r'^\s*\[[\d,\s/]+\]\.?\s*', '', note.get('meaning', '') or '')  # survey counts moved to the Seen in column
+            meaning = re.sub(r'(?i)^\s*surveyed\s*\[[\d,\s/]+\];?\s*', '', meaning)
+            meaning = re.sub(r'\s*\[(?:[\d,\s/]+|(?:\w+ [\d,]+(?:,\s*)?)+)\]', '', meaning)
+            meaning = meaning[:1].upper() + meaning[1:] if meaning and not meaning.startswith('<') else meaning
+            if re.search(r'(?i)no source explains it', meaning) and n not in req and starter_keys and n not in starter_keys:
+                meaning += ' Optional: the validated starter world leaves it out.'
+            said = plain(note.get('required', '')).strip()
+            if n not in req and said and not re.match(r'(?i)(no|optional|—|-)\b', said):
+                lead = ('The validator does not require it (the empty-record probe did not ask for it); set it anyway. Our notes: '
+                        if re.match(r'(?i)(yes|required|in practice|always)', said) else 'Our notes: ')
+                meaning = lead + code_spans(said) + '. ' + meaning
+            if not meaning and (name, n) in FIELD_FALLBACK:
+                meaning = FIELD_FALLBACK[(name, n)]
+            if not meaning and n not in req and starter_keys and n not in starter_keys:
+                meaning = '<span class="muted">No note yet. Optional: the validated starter world leaves it out.</span>'
             rows.append({'name': n, 'type': kind, 'allowed': ' '.join('<code>' + esc(v) + '</code>' for v in values) if values else '',
-                         'required': self.H.badge('Required', 'required') if n in req else code_spans(plain(note.get('required', ''))) or
-                         '<span class="muted">' + ('optional (seen in %s records)' % format(seen['count'], ',') if seen else 'not required by the probe') + '</span>',
-                         'meaning': note.get('meaning', '')})
+                         'required': self.H.badge('Required', 'required') if n in req else 'Optional',
+                         'seen': ('%s of %s' % (format(seen['count'], ','), format(total, ',')) if total else format(seen['count'], ',')) if seen else '',
+                         'meaning': meaning.strip()})
         return rows
 
     def setting_rows(self, page, b, key, default, doc):
@@ -688,7 +892,8 @@ class Reference:
                              esc(fmt_limit(item.get('publish'))), '<code>' + esc(str(item['error_code'])) + '</code>' if item.get('error_code') else '—',
                              '<span class="message">' + esc(str(item['message'])) + '</span>' if item.get('message') else '<span class="muted">accepted at every size sent</span>'])
             out.append('<h3 id="limits-' + b + '">' + esc(b) + ' (probed ' + esc(str(data.get('probed', 'date not recorded'))) + ')</h3>' +
-                       self.H.table(['Limit', 'What', 'Draft', 'Publish', 'Code', 'Validator message'], rows, b + ' limits', ids))
+                       '<details class="disclosure"><summary>Show the ' + str(len(rows)) + ' probed limits on ' + esc(b) + '</summary>' +
+                       self.H.table(['Limit', 'What', 'Draft', 'Publish', 'Code', 'Validator message'], rows, b + ' limits', ids) + '</details>')
         return ''.join(out)
 
     # ---------- the evidence page and ledger ----------
@@ -724,11 +929,14 @@ class Reference:
         lines = ''.join('<li><strong>' + esc(b) + '</strong>: document V' + esc(str(self.current[b]['heroesVersion'])) + ' rev ' + esc(str(self.current[b]['compatibilityRevision'])) +
                         (' (document changes recorded: ' + esc(', '.join(sorted(self.doc_changes[b]))) + ')' if self.doc_changes[b] else '') + '</li>' for b in BRANCHES)
         page.add('<p>A live test belongs to the branch and engine version it ran on. When that branch’s engine or document version changes after the test date '
-                 '(from ' + page.a('history.html', 'Field history') + ' and the blank world), the claim shows <span class="badge warn">Retest due</span> until it is run again. '
+                 '(from ' + page.a('history.html', 'Field history') + ' and the blank world), the claim shows ' + retest_pill('badge warn') + ' until it is run again. '
                  'Validator facts are rechecked on every refresh. Each reference page has a freshness line naming the version it was checked against.</p><ul>' + lines + '</ul>')
         due = [c for c in claims if c.get('retest_due') and c.get('page')]
         page.h('Claims due for a retest', 'retest-due')
+        page.add('<p>' + retest_pill('badge warn') + ' means: ' + esc(RETEST_TITLE) + ' The pill does not mean the claim is wrong. '
+                 'Until the retest runs, treat the claim as likely but check it in your own world if your design depends on it.</p>')
         if due:
+            page.add(self.retest_by_branch(page, due))
             seen, items = set(), []
             for c in due:
                 key = (c['item'], c['text'][:80])
@@ -737,7 +945,8 @@ class Reference:
                 seen.add(key)
                 items.append('<li>' + page.a(c['page'], c['item']) + ' <span class="small muted">' + esc(c['section']) + '</span> ' + self.badge_html(c) +
                              '<p>' + esc(c['text'][:220] + ('…' if len(c['text']) > 220 else '')) + '</p></li>')
-            page.add('<p>' + str(len(items)) + ' distinct claims, newest test first in each item.</p><ul class="entry-list">' + ''.join(items[:200]) + '</ul>')
+            page.add('<h3 id="retest-due-list">Every claim due for a retest</h3><p>' + str(len(items)) +
+                     ' distinct claims (the same claim appears once per branch page set), newest test first in each item.</p><ul class="entry-list">' + ''.join(items[:200]) + '</ul>')
         else:
             page.add('<p class="empty">No claim is due for a retest.</p>')
         page.h('The ledger', 'ledger')
@@ -745,8 +954,9 @@ class Reference:
         page.add('<p>' + page.a('api/claims.json', 'api/claims.json') + ' lists every claim on the reference pages and article evidence lists: the page, the text, '
                  'its evidence kind, date, branch and engine version, and whether a retest is due. ' + format(len(claims), ',') + ' claims in this build.</p><ul>' + by_branch + '</ul>')
         page.h('Report a mistake', 'report')
-        page.add('<p>Every page has a “Report a mistake” link that opens a public issue with the page address. Tell us what is wrong and how you know: '
-                 'a patch note, a validator message or a test.</p>')
+        page.add('<p>Every page has a “Report a mistake” link that opens a public correction form with the page address filled in. Tell us what is wrong and how you know: '
+                 'a patch note, a validator message or a test. ' + page.a('articles/contributing.html', 'Contributing') +
+                 ' lists every way to send feedback, ask for a test or send a guide.</p>')
         page.evidence(['data/reference/index.json', 'data/history.json', 'tools/export_library.py', 'tools/reference.py'])
         page.finish()
 
@@ -761,6 +971,10 @@ class Reference:
             self.site.write('api/' + b + '/limits.json', data)
 
 
+def retest_pill(css, label='Retest due'):
+    return '<span class="%s" title="%s">%s</span>' % (css, esc(RETEST_TITLE), esc(label))
+
+
 def drop_examples(md, shown):
     """Remove ```json blocks that repeat an example already shown (the notes often quote the probe's own example)."""
     def same(m):
@@ -769,3 +983,60 @@ def drop_examples(md, shown):
         except ValueError:
             return m.group(0)
     return re.sub(r'(?ms)^(```json)\n(.*?)\n```', same, md)
+
+
+# Lines about alpha's v39 place layout. On prod and beta pages they move into one collapsed "On alpha" block.
+ALPHA_ONLY = re.compile(r'\balpha\b|\bv39\b|\b(?:compatibility )?rev(?:ision)? [23]\b|`(?:Transform|Place|PlacePaths|Discovery|parentRealm|parentRegion|'
+                        r'parentLocation|parentId|gridPosition|entryAreaId|Name|Description)`', re.I)
+SHARED = re.compile(r'\b(?:prod|production|beta|all three|every branch|all branches|each branch)\b', re.I)
+
+
+def join_blocks(items):
+    out = ''
+    for i, (kind, text) in enumerate(items):
+        if i:
+            out += '\n' if kind == 'item' and items[i - 1][0] == 'item' else '\n\n'
+        out += text
+    return out
+
+
+def tidy(md):
+    """Drop headings with nothing under them and lead-in lines (ending with a colon) whose list, table or code was removed."""
+    items = blocks(md)
+    keep = []
+    for i, (kind, text) in enumerate(items):
+        nxt = items[i + 1][0] if i + 1 < len(items) else None
+        if kind == 'heading' and nxt in (None, 'heading'):
+            continue
+        if kind == 'para' and text.rstrip().endswith(':') and nxt not in ('item', 'code', 'table'):
+            continue
+        keep.append((kind, text))
+    return md if len(keep) == len(items) else join_blocks(keep)
+
+
+def split_alpha(md):
+    """(shared Markdown, alpha-only Markdown). A code block or table follows the line before it."""
+    main, alpha, last = [], [], False
+    for kind, text in blocks(md):
+        if kind in ('code', 'table'):
+            (alpha if last else main).append((kind, text))
+            continue
+        if kind == 'heading':
+            main.append((kind, text))
+            last = False
+            continue
+        last = bool(ALPHA_ONLY.search(re.sub(r'\]\([^)]*\)', ']', text))) and not SHARED.search(text)
+        (alpha if last else main).append((kind, text))
+    return tidy(join_blocks(main)), tidy(join_blocks(alpha))
+
+
+# Field meanings the notes do not hold yet, each from a recorded check (shown only when the notes have no meaning).
+FIELD_FALLBACK = {
+    ('TriggerDefinition', 'recurring'): ('<code>true</code> lets the trigger fire again on later turns; <code>false</code> makes it a one-shot. '
+                                         'The validator accepts a trigger without it (draft and publish, 2026-12-09); what an omitted value does in play is not yet tested.'),
+    ('QuestTrigger', 'recurring'): ('<code>true</code> lets the trigger fire again on later turns; <code>false</code> makes it a one-shot. '
+                                    'The validator accepts a quest trigger without it; every surveyed quest trigger sets it.'),
+    ('PremadeCharacter', 'gender'): 'Free text. The validator accepted <code>male</code>, <code>female</code> and <code>nonbinary</code> (prod, draft and publish, 2026-12-09).',
+    ('StoryStart', 'allowPlayerInput'): ('A boolean for the “Write Your Own” start: <code>true</code> and <code>false</code> validated with no warning on all three branches (2026-12-09). '
+                                         'See the Story starts article.'),
+}

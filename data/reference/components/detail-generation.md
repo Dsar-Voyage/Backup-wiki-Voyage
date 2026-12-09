@@ -61,7 +61,7 @@ Not tested yet: a controlled test (two identical locations, one `simple` and one
 
 ## Related
 
-[location](location.md), [area](area.md), [circle-collider2d](circle-collider2d.md), [quest](quest.md), [faction](faction.md), [place](place.md), [../systems/factions-and-lore.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)
+[`Location` record](location.md), [`Area` record](area.md), [`CircleCollider2D` record](circle-collider2d.md), [`Quest` record](quest.md), [`Faction` record](faction.md), [`Place` record](place.md), [Factions, NPC types, lore and relationships](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)
 
 ## Evidence
 

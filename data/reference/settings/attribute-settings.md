@@ -17,7 +17,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creati
 
 ## Where it lives
 
-`initialGameState.attributeSettings`, a top-level world setting. Referenced by each `Skill`'s `attribute` field, by `PremadeCharacter.attributes`, by the `player-attribute` effect and by the character creator. The level-based cap `maxAttributeValue` is in [progression-settings.md](progression-settings.md).
+`initialGameState.attributeSettings`, a top-level world setting. Referenced by each `Skill`'s `attribute` field, by `PremadeCharacter.attributes`, by the `player-attribute` effect and by the character creator. The level-based cap `maxAttributeValue` is in [`progressionSettings` setting](progression-settings.md).
 
 ## Shape
 
@@ -78,11 +78,11 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 
 ## Related
 
-- [../systems/skill-checks.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
-- [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
-- [skill-settings.md](skill-settings.md), [progression-settings.md](progression-settings.md), [character-creation-settings.md](character-creation-settings.md)
-- [../components/skill.md](../components/skill.md), [../components/premade-character.md](../components/premade-character.md), [../effects/player-attribute.md](../effects/player-attribute.md)
-- [../systems/combat-damage.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
+- [Skill checks, success tiers and skills](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
+- [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
+- [`skillSettings` setting](skill-settings.md), [`progressionSettings` setting](progression-settings.md), [`characterCreationSettings` setting](character-creation-settings.md)
+- [`Skill` record](../components/skill.md), [`PremadeCharacter` record](../components/premade-character.md), [`player-attribute` effect](../effects/player-attribute.md)
+- [How damage and healing are calculated](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
 
 ## Evidence
 

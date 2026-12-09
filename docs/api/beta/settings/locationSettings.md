@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.locationSettings`, a top-level world setting. Location and region coordinates are checked against `regionSize`. `encountersEnabled` works with `encounterElements` and the `generateEncounters` task (encounter-elements.md, ai-instructions.md). [official]
+`initialGameState.locationSettings`, a top-level world setting. Location and region coordinates are checked against `regionSize`. `encountersEnabled` works with `encounterElements` and the `generateEncounters` task (`encounterElements` setting, `aiInstructions` setting). [official]
 
 ### Fields
 
@@ -61,27 +61,27 @@ Blank-world value; validated at draft and publish on prod, beta and alpha (2026-
 
 ### How it works in play
 
-From field notes live tests (Heroes engine v36 beta, Sept 2026; v37 later) and a Sept 2026 test world: [tested beta v37 2026-09] [retest due]
+From field notes live tests (Heroes engine v36 beta, Sept 2026; v37 later) and a Sept 2026 test world: [tested beta v36 2026-09] [retest due]
 
-- Distance is the straight-line pin distance in km; `regionSize` is the region's width in km, and the figure reaches the narration. `avgTravelDistance` is not the leg length: a higher value made a turn of map travel cover more ground but did not cap one turn. A journey leg ran until the engine interrupted it or the party arrived. [tested]
-- With `regionSize` 500, nearby places were far enough apart that short errands became journeys with travel encounters. [tested]
-- `encountersEnabled` was the only setting that reliably stopped travel encounters; the engine decided when travel was interrupted and world text only shaped what happened. [tested]
-- The engine moves the party only on an exact location name (field notes). [tested]
+- Distance is the straight-line pin distance in km; `regionSize` is the region's width in km, and the figure reaches the narration. `avgTravelDistance` is not the leg length: a higher value made a turn of map travel cover more ground but did not cap one turn. A journey leg ran until the engine interrupted it or the party arrived. [tested beta v36 2026-09-24] [retest due]
+- With `regionSize` 500, nearby places were far enough apart that short errands became journeys with travel encounters. [tested beta v36 2026-09-24] [retest due]
+- `encountersEnabled` was the only setting that reliably stopped travel encounters; the engine decided when travel was interrupted and world text only shaped what happened. [tested beta v36 2026-09-24] [retest due]
+- The engine moves the party only on an exact location name (field notes). [tested beta v36 2026-09-24] [retest due]
 
-Conflict on feathering: see Branch notes. [tested]
+Conflict on feathering: see Branch notes. [tested beta v36 2026-09-24] [retest due]
 
 Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`, and `encountersEnabled: true` with the new v38 engine. [not yet tested]
 
 ### Pitfalls
 
-- **Feathering on in old worlds.** `regionMapBorderFeatheringEnabled: true` fades each region image's edges, so neighboring maps do not join. Set it `false` when region art is painted to line up (house setting). [tested]
+- **Feathering on in old worlds.** `regionMapBorderFeatheringEnabled: true` fades each region image's edges, so neighboring maps do not join. Set it `false` when region art is painted to line up (house setting). [tested beta v36 2026-09-24] [retest due]
 - **Locations outside the region.** A `regionSize` smaller than your coordinates gives `game-state.invariant.invalid-map`. [validator 2026-12-08]
 - **Expecting `avgTravelDistance` to set a leg length or a per-turn cap.** It did not. [validator 2026-12-08]
-- **`encountersEnabled`** is the switch; changing encounter text alone does not stop interruptions. [tested]
+- **`encountersEnabled`** is the switch; changing encounter text alone does not stop interruptions. [tested beta v36 2026-09-24] [retest due]
 
 ### Branch notes
 
-Same defaults, types and probes on prod, beta and alpha (wiki field diff, 2026-12-08), except the alpha `invalid-map` message wording above. Conflict: the wiki and its 2026-12-08 blank worlds show `regionMapBorderFeatheringEnabled` `false` (and say production has crisp borders since Sept 2026), while the field notes (v37, Oct 2026) recorded it as defaulting to `true` on new worlds. The blank worlds from 2026-12-08 are newer; older worlds may still carry `true`, so check. [validator 2026-12-08]
+Same defaults, types and probes on prod, beta and alpha (wiki field diff, 2026-12-08), except the alpha `invalid-map` message wording above. Conflict: the wiki and its 2026-12-08 blank worlds show `regionMapBorderFeatheringEnabled` `false` (and say production has crisp borders since Sept 2026), while the field notes (v37, Oct 2026) recorded it as defaulting to `true` on new worlds. The blank worlds from 2026-12-08 are newer; older worlds may still carry `true`, so check. [tested v37 2026-12-08] [retest due]
 
 Evidence:
 - Blank-world `locationSettings`, three branches, fetched Dec 8, 2026 (wiki `docs/api/prod/settings/locationSettings.json`).

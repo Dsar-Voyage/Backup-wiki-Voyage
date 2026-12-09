@@ -18,7 +18,7 @@ An area is a spot inside a location, such as a dock, an inn or a cellar. Areas c
 ## Where it lives
 
 - Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error.
-- Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); [place-paths](place-paths.md) lists connections; text in [name](name.md) and [description](description.md); art in scene-images.
+- Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); [`PlacePaths` record](place-paths.md) lists connections; text in [`Name` record](name.md) and [`Description` record](description.md); art in `SceneImages` record.
 - Referenced by `NPC.currentArea`, `StoryStart.locationAreas`, `Location.entryAreaId` (alpha), `location-image` (`area`), `party-area`, `npc-placement` `moveTo`.
 
 ## Shape
@@ -78,7 +78,7 @@ Not tested yet: a path to a non-entry area of another location (alpha notes, Dec
 
 ## Related
 
-[location](location.md), [region](region.md), [place](place.md), [place-paths](place-paths.md), scene-images, [../effects/location-image.md](../effects/location-image.md), [../effects/party-area.md](../effects/party-area.md), [../effects/npc-placement.md](../effects/npc-placement.md), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [../systems/v38-entities.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
+[`Location` record](location.md), [`Region` record](region.md), [`Place` record](place.md), [`PlacePaths` record](place-paths.md), `SceneImages` record, [`location-image` effect](../effects/location-image.md), [`party-area` effect](../effects/party-area.md), [`npc-placement` effect](../effects/npc-placement.md), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
 
 ## Evidence
 

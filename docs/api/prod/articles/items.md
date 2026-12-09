@@ -18,13 +18,13 @@ summary: "What an ItemDefinition record holds, the itemSettings defaults, how tr
 ---
 Items in a Voyage world come from two places: the item records you author (`ItemDefinition`), and items the AI makes up during play. This guide covers the record, the world-wide `itemSettings`, how items reach a character, the trigger pieces that check, give and take items, and what the patch notes say about item art and AI-generated items.
 
-Tiers have their own page: [Item tiers are required](../reference/item-tiers.md). This guide only notes what changed since.
+Tiers have their own page: [Item tiers are required](item-tiers.md). This guide only notes what changed since.
 
 Every probe below gave the same result on prod, beta and alpha.
 
 ## The ItemDefinition record
 
-`ItemDefinition` replaced the old `itemTypes` list. It is a world definition, so keep `"Template": {}` on it, like the starter world does. See [ItemDefinition](../prod/records/ItemDefinition.html) for the reference page.
+`ItemDefinition` replaced the old `itemTypes` list. It is a world definition, so keep `"Template": {}` on it, like the starter world does. See [ItemDefinition](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/ItemDefinition.html) for the reference page.
 
 ### Required fields
 
@@ -48,9 +48,9 @@ These validated with no warning when added to the starter world's item:
 | `imageUrl` | string | The item's art. A made-up `uploads/...` path drew no warning, so the validator does not check the image exists |
 | `mediaContent` | string | Text the item carries, such as a book's text. Over 4,000 characters fails at publish only (`game-state.limit.item-media-content`) |
 
-The 4,000-character limits on descriptions and Media Content match the notes ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)). In our probes both passed draft at 4,001 characters and failed only at publish.
+The 4,000-character limits on descriptions and Media Content match the notes ([Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084)). In our probes both passed draft at 4,001 characters and failed only at publish.
 
-These field names drew `game-state.schema.unknown-field` ("Unknown field '…' is not defined by the current GameState schema and may have no effect"): `value`, `price`, `quantity`, `rarity`, `equippable`, `refinable`, `refinement`. The record has no price or value field. An item's value comes from its tier's value range (see [Item tiers](../reference/item-tiers.md)).
+These field names drew `game-state.schema.unknown-field` ("Unknown field '…' is not defined by the current GameState schema and may have no effect"): `value`, `price`, `quantity`, `rarity`, `equippable`, `refinable`, `refinement`. The record has no price or value field. An item's value comes from its tier's value range (see [Item tiers](item-tiers.md)).
 
 Survey: in 2 real worlds per branch, all 406 items carried `name`, `category`, `description` and `bonuses`, 404 carried `tier`, and 355 carried `slot`.
 
@@ -73,9 +73,9 @@ Each entry in `bonuses` has this shape, from the validator's message:
 | `skill` | the world's `Skill` record ids (`acrobatics`, `athletics`, …) | `game-state.invariant.invalid-reference` |
 | `resource` | the world's `Resource` record ids (`health`) | `game-state.invariant.invalid-reference` |
 
-The validator does not limit how many bonuses an item has or how big they are. A bonus of 500, a negative bonus, and five bonuses on a `mundane` item all validated at draft and publish with no warning, even though the default `mundane` tier allows 1 bonus pick (`bonusPolicy.initialMaximumPicks`). The tier bonus limits are a Studio and generation setting ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)), and the validator does not check them.
+The validator does not limit how many bonuses an item has or how big they are. A bonus of 500, a negative bonus, and five bonuses on a `mundane` item all validated at draft and publish with no warning, even though the default `mundane` tier allows 1 bonus pick (`bonusPolicy.initialMaximumPicks`). The tier bonus limits are a Studio and generation setting ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)), and the validator does not check them.
 
-The notes treat bonuses as equipment bonuses. Equipment with skill bonuses no longer raises the XP needed to train that skill ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)), and removing a whole stack of an equipped item removes its bonuses ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). In a December 2026 prod test, items in the story start's `startingItems` arrived equipped (gloves in the Hands slot), and the inventory offered Equip and Unequip. An equipped item's skill bonus showed as part of the skill level ("Level modifiers +5 from Climbing Gloves"), and the check listed only the skill ("Athletics +6"), never the item. Unequipped, the bonus is gone: taking the gloves off dropped athletics from level 7 to 2, the "Level modifiers" line disappeared, and the next check read "Athletics +2". Putting them back on restored +7.
+The notes treat bonuses as equipment bonuses. Equipment with skill bonuses no longer raises the XP needed to train that skill ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)), and removing a whole stack of an equipped item removes its bonuses ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). In a December 2026 prod test, items in the story start's `startingItems` arrived equipped (gloves in the Hands slot), and the inventory offered Equip and Unequip. An equipped item's skill bonus showed as part of the skill level ("Level modifiers +5 from Climbing Gloves"), and the check listed only the skill ("Athletics +6"), never the item. Unequipped, the bonus is gone: taking the gloves off dropped athletics from level 7 to 2, the "Level modifiers" line disappeared, and the next check read "Athletics +2". Putting them back on restored +7.
 
 ### Categories and slots
 
@@ -83,11 +83,11 @@ The notes treat bonuses as equipment bonuses. Equipment with skill bonuses no lo
 - `slot` must be a slot name. `"tail"` drew `invalid-choice` with "Allowed IDs: body, feet, hands, head, legs".
 - The slot's category must match the item's. A `Weapon` with `slot: "head"` drew: "Slot "head" is for category "Armor", but item category is "Weapon"." Also only a warning.
 
-Studio once lost slot details when you changed a slot's category. The notes say this was fixed ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)).
+Studio once lost slot details when you changed a slot's category. The notes say this was fixed ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)).
 
 ## itemSettings
 
-`initialGameState.itemSettings` holds the world-wide item setup. See [itemSettings](../prod/settings/itemSettings.html). A blank world has the same values on all three branches:
+`initialGameState.itemSettings` holds the world-wide item setup. See [itemSettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/itemSettings.html). A blank world has the same values on all three branches:
 
 | Field | Blank-world value | Notes |
 | --- | --- | --- |
@@ -97,17 +97,17 @@ Studio once lost slot details when you changed a slot's category. The notes say 
 | `startingItems` | `[]` | Items for every new character, as `{ "item": id, "quantity": number }` |
 | `imageGenerationEnabled` | `true` | With it off, an item the story made had no image (December 2026 prod test) |
 | `tierGenerationEnabled` | `true` | With it off, an item the story made had no tier; its record held only name, category, bonuses and description (December 2026 prod test) |
-| `tiers` | four tiers: `mundane`, `artisan`, `special`, `legendary` | Required. Without it: error `item-tier` "Item tiers must be an object." See [Item tiers](../reference/item-tiers.md) |
+| `tiers` | four tiers: `mundane`, `artisan`, `special`, `legendary` | Required. Without it: error `item-tier` "Item tiers must be an object." See [Item tiers](item-tiers.md) |
 
 An unknown field in `itemSettings`, including the retired `itemValueVariation`, draws `game-state.schema.unknown-field`.
 
-Keep `currencyName` filled in. The notes fixed a bug where new items arrived blank in worlds with item tiers but no currency name ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). On alpha, it caused placeholder descriptions ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)).
+Keep `currencyName` filled in. The notes fixed a bug where new items arrived blank in worlds with item tiers but no currency name ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). On alpha, it caused placeholder descriptions ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)).
 
-The item catalog as a whole is limited to 350,000 characters ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)). See [Limits](../reference/limits.md).
+The item catalog as a whole is limited to 350,000 characters ([Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084)). See [Limits](limits.md).
 
 ### Tiers: what changed
 
-An item whose `tier` names a tier the world does not define is now a warning, not a blocker. On all three branches, `"tier": "zzbogus"` validated at draft and publish with one warning, code `item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored." The notes match: unknown tiers no longer block publishing or starting a game ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)), creators get a warning instead ([Beta, November 30](../beta/changelog.html#r-1577047371785703614)), and items keep their bonuses and value ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)).
+An item whose `tier` names a tier the world does not define is now a warning, not a blocker. On all three branches, `"tier": "zzbogus"` validated at draft and publish with one warning, code `item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored." The notes match: unknown tiers no longer block publishing or starting a game ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)), creators get a warning instead ([Beta, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1577047371785703614)), and items keep their bonuses and value ([Alpha, November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1573447846185795615)).
 
 An item with no `tier` field at all drew no warning. The starter world's knife has no tier and validates clean.
 
@@ -124,35 +124,35 @@ These fields hand out items. Each takes a list of `{ "item": "<item id>", "quant
 
 A missing item id in any of these is only a warning (`game-state.invariant.invalid-reference`), and the world still passes publish. The warning lists the allowed ids, for example "Allowed IDs: Gutting Knife (item0001)". Check your ids yourself.
 
-The notes say characters joining an already-started game get the world-defined inventory from all of these: general, trait, story-start and skill items ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). New characters created after a world update get the updated items ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
+The notes say characters joining an already-started game get the world-defined inventory from all of these: general, trait, story-start and skill items ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). New characters created after a world update get the updated items ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)).
 
-Traits, story starts and their links are covered in [Character creation](../guides/character-creation.md).
+Traits, story starts and their links are covered in [Character creation](character-creation.md).
 
 In the survey, 313 trait `startingItems` entries and 79 trigger conditions and 45 trigger effects named an item.
 
 ## Trigger pieces
 
-Triggers can check, give and take items since October ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953); [Prod, October 23](../prod/changelog.html#r-1563268275587121212)). Use the item's record id, not its name.
+Triggers can check, give and take items since October ([Alpha, October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560843112602017953); [Prod, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1563268275587121212)). Use the item's record id, not its name.
 
 | Piece | Shape (from the validator) |
 | --- | --- |
-| [`player-item`](../conditions.html#c-player-item) condition | `{ "type": "player-item", "item": id, "operator": …, "value": number }`; `operator` is `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual` or `lessThanOrEqual`; `value` is the quantity |
-| [`item-add`](../effects.html#e-item-add) effect | `{ "type": "item-add", "item": id }`, optional `quantity`, optional `target` |
-| [`item-remove`](../effects.html#e-item-remove) effect | `{ "type": "item-remove", "item": id }`, optional `quantity`, optional `target` |
+| [`player-item`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-player-item) condition | `{ "type": "player-item", "item": id, "operator": …, "value": number }`; `operator` is `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual` or `lessThanOrEqual`; `value` is the quantity |
+| [`item-add`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-item-add) effect | `{ "type": "item-add", "item": id }`, optional `quantity`, optional `target` |
+| [`item-remove`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-item-remove) effect | `{ "type": "item-remove", "item": id }`, optional `quantity`, optional `target` |
 
 What the probes showed:
 
 - `quantity` of `1`, or no `quantity`, validated. `0`, `-3` and `1.5` were errors (`game-state.schema.invalid-value`).
-- `target` accepts `allPlayers` and `satisfyingPlayers`. Both validated. Their effect with more than one player is untested here. The NPC side of the same idea, `satisfyingNPCs`, is in [Trigger recipe 11](../guides/trigger-recipes.md#11-act-only-on-the-npcs-that-matched).
+- `target` accepts `allPlayers` and `satisfyingPlayers`. Both validated. Their effect with more than one player is untested here. The NPC side of the same idea, `satisfyingNPCs`, is in [Trigger recipe 11](trigger-recipes.md#11-act-only-on-the-npcs-that-matched).
 - An item that does not exist, in a condition or an effect, is only a warning at draft and publish: "triggerDefinitions.<id> references missing items "zzZZ9999"." Writing the item's name instead of its id gets the same warning.
 - There is no `item-tier` effect and no `player-item` effect. Neither is in the validator's effect list, and an `item-tier` effect was an error.
 - `QuestTrigger` effects accept `item-add` and `item-remove` too.
 
 ### Example: a shop
 
-The notes say the official trigger guide includes a Shop purchase example ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)). The agent guide this wiki stores has no such example, so this one is our own.
+The notes say the official trigger guide includes a Shop purchase example ([Prod, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1563268275587121212)). The agent guide this wiki stores has no such example, so this one is our own.
 
-It defines a coin item and two goods, gives each new character 20 coins, and adds two triggers: one sells a lantern for 10 coins, the other answers when the player cannot pay. Build it on the [starter world](../guides/save-a-world.md), which holds `npc00001` (Mara Venn).
+It defines a coin item and two goods, gives each new character 20 coins, and adds two triggers: one sells a lantern for 10 coins, the other answers when the player cannot pay. Build it on the [starter world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/build.html#starter), which holds `npc00001` (Mara Venn).
 
 ```json
 {
@@ -210,21 +210,21 @@ This document validated with no errors or warnings at the draft and publish stag
 Why it is built this way:
 
 - `recurring: true` lets the player buy more than once.
-- The `action` condition puts both triggers in the planning phase, so the story note reaches the narrator on the same turn. See [Trigger phases](../engine/trigger-phases.md).
+- The `action` condition puts both triggers in the planning phase, so the story note reaches the narrator on the same turn. See [Trigger phases](trigger-phases.md).
 - The coin is an authored item with category `Currency`, so `player-item` can count it. In a December 2026 prod test, such an item showed in a Currencies section of the inventory, and a purchase in the story ("I buy a loaf … for 2 Gull Marks") took 2 of them and added the loaf. No separate money counter appeared, so the item is the money.
 
 What our live tests in October showed for shops run by triggers and scripts:
 
-- **Purchases could apply twice.** Voyage's own item updates also settle a purchase the story describes, so a trigger-run purchase was doubled. Our fix was to store the target state (coins and each item's count), correct to it after the story, and check again the next turn. Later notes say duplicates are rarer, including pickups a world trigger already handled ([Alpha, December 3](../alpha/changelog.html#r-1578212404767227915); [Prod, December 5](../prod/changelog.html#r-1578863514242646037)). We have not retested since.
-- **Shop scripts placed last were skipped on busy turns.** The shared planning-phase time ran out first. Put player-facing scripts at the front of the trigger list. See [Trigger scripts](../engine/trigger-scripts.md#time-budgets-errors-and-skipped-scripts).
+- **Purchases could apply twice.** Voyage's own item updates also settle a purchase the story describes, so a trigger-run purchase was doubled. Our fix was to store the target state (coins and each item's count), correct to it after the story, and check again the next turn. Later notes say duplicates are rarer, including pickups a world trigger already handled ([Alpha, December 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1578212404767227915); [Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)). We have not retested since.
+- **Shop scripts placed last were skipped on busy turns.** The shared planning-phase time ran out first. Put player-facing scripts at the front of the trigger list. See [Trigger scripts](trigger-scripts.md#time-budgets-errors-and-skipped-scripts).
 - **In a script, `check({ type: "player-item", item })` can return a map per character instead of a number.** Turn it into a number before you compare it, or an "enough coins?" test silently passes.
-- In v38, a script cannot name an item a full-document upload adds under a generated id. Use a typed trigger, as in [Trigger recipe 10](../guides/trigger-recipes.md#10-add-new-v38-records-through-typed-triggers).
+- In v38, a script cannot name an item a full-document upload adds under a generated id. Use a typed trigger, as in [Trigger recipe 10](trigger-recipes.md#10-add-new-v38-records-through-typed-triggers).
 
-A trigger applies at most 10 effects in a turn and holds at most 5 conditions. See [Limits](../reference/limits.md).
+A trigger applies at most 10 effects in a turn and holds at most 5 conditions. See [Limits](limits.md).
 
 ### Example: quest and event rewards
 
-`onCompleteEffects` on a `Quest` or a `NarrativeEvent` accept `item-add` and `item-remove`. The notes announced this together with the trigger pieces ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)). These records, added to the three items above on the starter world, validated with no errors or warnings at draft and publish on prod, beta and alpha:
+`onCompleteEffects` on a `Quest` or a `NarrativeEvent` accept `item-add` and `item-remove`. The notes announced this together with the trigger pieces ([Alpha, October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560843112602017953)). These records, added to the three items above on the starter world, validated with no errors or warnings at draft and publish on prod, beta and alpha:
 
 ```json
 {
@@ -261,35 +261,35 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
 }
 ```
 
-The quest trigger is shown only to prove that `QuestTrigger` effects take items as well. In a real world, give a reward in one place: here the quest's `onCompleteEffects` and the quest trigger would each add 25 coins. Quest records and their triggers are covered in [Quests and story arcs](../guides/quests-and-arcs.md).
+The quest trigger is shown only to prove that `QuestTrigger` effects take items as well. In a real world, give a reward in one place: here the quest's `onCompleteEffects` and the quest trigger would each add 25 coins. Quest records and their triggers are covered in [Quests and story arcs](quests-and-arcs.md).
 
 ## Item art
 
-The notes added item artwork in August ([Prod, August 12](../prod/changelog.html#r-1537166299162091530)). The Creator API can upload it ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)) and generate it ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)).
+The notes added item artwork in August ([Prod, August 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1537166299162091530)). The Creator API can upload it ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)) and generate it ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)).
 
-**Upload your own.** The upload target is `ITEM_IMAGE`. From the OpenAPI `x-media-constraints` (all three branches): at least 600 × 600 pixels, 1000 × 1000 recommended, no maximum size or aspect rule, at most 5 MiB, PNG, JPEG or WebP. The same minimum and recommendation were announced in [Alpha, October 14](../alpha/changelog.html#r-1560070156540190803). The official agent guide's flow:
+**Upload your own.** The upload target is `ITEM_IMAGE`. From the OpenAPI `x-media-constraints` (all three branches): at least 600 × 600 pixels, 1000 × 1000 recommended, no maximum size or aspect rule, at most 5 MiB, PNG, JPEG or WebP. The same minimum and recommendation were announced in [Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803). The official agent guide's flow:
 
-1. [`POST /uploads`](../prod/api.html#endpoint-post-uploads) with `target`, `width`, `height` and `mimeType`.
+1. [`POST /uploads`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-uploads) with `target`, `width`, `height` and `mimeType`.
 2. PUT the bytes to the returned `directUploadUrl` before it expires.
-3. [`POST /worlds/{shortId}/uploads/{uploadId}/moderate`](../prod/api.html#endpoint-post-worlds-shortid-uploads-uploadid-moderate) with `{ "target": "ITEM_IMAGE" }`.
+3. [`POST /worlds/{shortId}/uploads/{uploadId}/moderate`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-uploads-uploadid-moderate) with `{ "target": "ITEM_IMAGE" }`.
 4. Put the returned `data.imageUrl` in the item's `ItemDefinition.imageUrl` and save the world with the current `ETag`.
 
-Uploading your own image uses no Usage. Daily caps, approval and short links are covered in [Images, uploads and approval](../engine/images-uploads.md). Sizes for every target are on [Image sizes](../images.html).
+Uploading your own image uses no Usage. Daily caps, approval and short links are covered in [Images, uploads and approval](images-uploads.md). Sizes for every target are on [Image sizes](https://dsar-voyage.github.io/Backup-wiki-Voyage/images.html).
 
-**Generate.** [`POST /worlds/{shortId}/images/item`](../prod/api.html#endpoint-post-worlds-shortid-images-item) needs `itemName` and an `Idempotency-Key` header. It can also take `itemCategory`, `itemDescription`, `itemSlot`, `mediaContent` and `imagePrompt`, plus the shared image fields `excludedUrls`, `imageModelSource` and `imagePromptConfiguration`. It uses the Usage of a paid Voyage plan; without one it returns 403. The agent guide says image responses do not edit the world: you place the returned link yourself.
+**Generate.** [`POST /worlds/{shortId}/images/item`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-images-item) needs `itemName` and an `Idempotency-Key` header. It can also take `itemCategory`, `itemDescription`, `itemSlot`, `mediaContent` and `imagePrompt`, plus the shared image fields `excludedUrls`, `imageModelSource` and `imagePromptConfiguration`. It uses the Usage of a paid Voyage plan; without one it returns 403. The agent guide says image responses do not edit the world: you place the returned link yourself.
 
-**Per-tier art (untested).** The notes say creators can direct item artwork by tier with a custom item image prompt ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)), set as `items` in the world's image prompt settings ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)). The blank world has no image prompt field, and the notes do not name the world field. In the API, the image request's `imagePromptConfiguration` object has an `items` string next to `areas`, `locations`, `npcs` and `regions`. We have not tested either.
+**Per-tier art (untested).** The notes say creators can direct item artwork by tier with a custom item image prompt ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)), set as `items` in the world's image prompt settings ([Alpha, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1577004416328933538)). The blank world has no image prompt field, and the notes do not name the world field. In the API, the image request's `imagePromptConfiguration` object has an `items` string next to `areas`, `locations`, `npcs` and `regions`. We have not tested either.
 
 ## Items the AI makes
 
 During play the AI can create items that are not in your catalog. Settings and notes that shape them:
 
-- **`aiInstructions.ItemGenerationAndUsage`** is `{ "custom": "" }` in a blank world. A custom text validated; its size limits are in [AI task instructions](../reference/ai-instructions.md#the-17-ai-tasks). Separate guidance for how items are found and how they are used arrived in [Beta, April 24](../beta/changelog.html#r-1497374721711276092). See [aiInstructions](../prod/settings/aiInstructions.html).
+- **`aiInstructions.ItemGenerationAndUsage`** is `{ "custom": "" }` in a blank world. A custom text validated; its size limits are in [AI task instructions](ai-instructions.md#the-17-ai-tasks). Separate guidance for how items are found and how they are used arrived in [Beta, April 24](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1497374721711276092). See [aiInstructions](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/aiInstructions.html).
 - **`aiInstructions.generateStory.items`** holds the narrator's default item rule: "Use established item facts. A tier alone does not confer powers, bonuses or action success. Do not invent missing values. Keep completed gains, losses and refinements consistent with the action results."
-- **Tiers.** Each tier has `generationAllowed`, a `valueRange` and a `bonusPolicy`; see [Item tiers](../reference/item-tiers.md). The default tier descriptions say new equippable items may have up to 1 to 4 bonus picks by tier, and that non-equippable items get no equipment bonuses.
-- **Place.** New items take their tier and value from the current location ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). On alpha they can use your region and location descriptions ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)).
-- **Reward caps.** AI-given items, stats and rewards stay within the world's scale, and a reduced reward is marked "(capped)" ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). On alpha, creator-authored rewards, natural progression, existing gear, Creative Mode and the DM's own requests are exempt ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)), and the limits follow the world's prices and starting money ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)). A later fix stopped "(capped)" from showing up in the story and from shrinking ordinary buffs ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)).
-- **Slots.** AI item creation rejects a slot that does not fit the item's category and returns the valid slots instead ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
+- **Tiers.** Each tier has `generationAllowed`, a `valueRange` and a `bonusPolicy`; see [Item tiers](item-tiers.md). The default tier descriptions say new equippable items may have up to 1 to 4 bonus picks by tier, and that non-equippable items get no equipment bonuses.
+- **Place.** New items take their tier and value from the current location ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)). On alpha they can use your region and location descriptions ([Alpha, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1577004416328933538)).
+- **Reward caps.** AI-given items, stats and rewards stay within the world's scale, and a reduced reward is marked "(capped)" ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). On alpha, creator-authored rewards, natural progression, existing gear, Creative Mode and the DM's own requests are exempt ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)), and the limits follow the world's prices and starting money ([Alpha, November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1573447846185795615)). A later fix stopped "(capped)" from showing up in the story and from shrinking ordinary buffs ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)).
+- **Slots.** AI item creation rejects a slot that does not fit the item's category and returns the valid slots instead ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
 
 What we saw in live tests: the narrator quoted prices it found in lore, but did not follow equipment prices written only in `ItemGenerationAndUsage`. Rules given only to the narrator did not stop players from taking goods without paying. The same rule in `ItemGenerationAndUsage` did. Put shop and price rules for AI-made items in `ItemGenerationAndUsage`, and put prices you want quoted in lore.
 
@@ -307,4 +307,4 @@ None found. On 2026-12-08, prod, beta and alpha gave the same answers to every p
 - A shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. In live tests, watch for double-settled purchases and per-character `check()` results.
 - Item art: upload with `ITEM_IMAGE` (600 × 600 minimum, 1000 × 1000 recommended) or generate with `POST /worlds/{shortId}/images/item` on a paid plan.
 
-**Read more:** [Item tiers are required](../reference/item-tiers.md), [Trigger recipes](../guides/trigger-recipes.md), [Quests and story arcs](../guides/quests-and-arcs.md), [Character creation](../guides/character-creation.md), [Images, uploads and approval](../engine/images-uploads.md), [Trigger phases](../engine/trigger-phases.md), [Limits](../reference/limits.md), [ItemDefinition](../prod/records/ItemDefinition.html), [itemSettings](../prod/settings/itemSettings.html), [Trigger conditions](../conditions.html), [Trigger effects](../effects.html)
+**Read more:** [Item tiers are required](item-tiers.md), [Trigger recipes](trigger-recipes.md), [Quests and story arcs](quests-and-arcs.md), [Character creation](character-creation.md), [Images, uploads and approval](images-uploads.md), [Trigger phases](trigger-phases.md), [Limits](limits.md), [ItemDefinition](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/ItemDefinition.html), [itemSettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/itemSettings.html), [Trigger conditions](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html), [Trigger effects](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html)

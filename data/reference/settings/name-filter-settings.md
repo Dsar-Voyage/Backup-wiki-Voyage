@@ -58,9 +58,9 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [random-names.md](random-names.md)
-- [../components/npc.md](../components/npc.md)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [`randomNames` setting](random-names.md)
+- [`NPC` record](../components/npc.md)
 
 ## Evidence
 

@@ -55,7 +55,7 @@ Not tested yet: NPCs from random encounters; whether generated levels spread ove
 
 ## Related
 
-[region](region.md), [location](location.md), [npc](npc.md), [place](place.md), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+[`Region` record](region.md), [`Location` record](location.md), [`NPC` record](npc.md), [`Place` record](place.md), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
 
 ## Evidence
 

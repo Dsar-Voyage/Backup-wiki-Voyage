@@ -74,7 +74,7 @@ Not tested yet: `newSkillGenerationEnabled` false, `type` effect on difficulty b
 
 ## Related
 
-[trait](trait.md), [ability](ability.md), [item-definition](item-definition.md), [template](template.md), [../effects/player-skill.md](../effects/player-skill.md), [../conditions/skill-value.md](../conditions/skill-value.md), [../settings/skill-settings.md](../settings/skill-settings.md), [../settings/attribute-settings.md](../settings/attribute-settings.md), [../systems/skill-checks.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html), [../systems/progression.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+[`Trait` record](trait.md), [`Ability` record](ability.md), [`ItemDefinition` record](item-definition.md), [`Template` record](template.md), [`player-skill` effect](../effects/player-skill.md), [`skill-value` condition](../conditions/skill-value.md), [`skillSettings` setting](../settings/skill-settings.md), [`attributeSettings` setting](../settings/attribute-settings.md), [Skill checks, success tiers and skills](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html), [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 
 ## Evidence
 

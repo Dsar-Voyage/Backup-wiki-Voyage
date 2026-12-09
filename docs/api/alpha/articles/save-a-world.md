@@ -18,7 +18,16 @@ The Creator API lets you create, edit, validate, and save Voyage worlds. Followi
 
 ## Access
 
-Every request except the two documentation endpoints (`openapi.json` and `agent-guide.md`) needs a player API key in the `Authorization: Bearer <key>` header. Keys use the `[redacted API key]<token>` format. Do not send an `Origin` header: requests that come from a browser origin are rejected, because this is a server-to-server API. A key works only while it exists, has the required scope, and belongs to an active account that has Creator Studio and Creator API rollout access (or is a developer account). World operations are owner-only, even for developers. For hosted playtests, the guide adds that non-owners get 404 and accounts outside the playtest pilot get 403 (see [Studio AI Playtests](../guides/ai-playtests.md)).
+Every request except the two documentation endpoints (`openapi.json` and `agent-guide.md`) needs a player API key in the `Authorization: Bearer <key>` header. Keys start with an identifiable prefix, so a leaked key is easy to spot; the official agent guide shows the format. Do not send an `Origin` header: requests that come from a browser origin are rejected, because this is a server-to-server API. A key works only while it exists, has the required scope, and belongs to an active account that has Creator Studio and Creator API rollout access (or is a developer account). World operations are owner-only, even for developers. For hosted playtests, the guide adds that non-owners get 404 and accounts outside the playtest pilot get 403 (see [Studio AI Playtests](ai-playtests.md)).
+
+## Before you start: a key and a world
+
+Step 0 of every build. The official sources say:
+
+- **A key.** The official guide and OpenAPI do not say where keys are made. Voyage's patch notes say creators make them in Studio under Settings > API keys ([Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)). Keep the key in a file or a secret store, never in a chat or a repository.
+- **Prove the key without a world.** `GET /worlds` lists the worlds your key's account owns. A `200` proves the key works.
+- **A world.** Use one you made in Voyage Studio (its shortId is the code in its link), or create one with `POST /worlds` and a fresh `Idempotency-Key`, sending `{"world": {"title": "...", "visibility": "private"}}`. The `201` response body is not documented; find the new shortId with `GET /worlds`. An AI agent should create a world only with the creator's explicit go.
+- **Or start offline.** Take this branch's [blank world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/skeleton.html), add your records and send it to `POST /validate`. Validation needs no shortId and saves nothing, so you can get a world to 0 errors before it exists. [Your first world](first-world.md) walks through exactly that.
 
 ## Branch hosts
 
@@ -47,14 +56,14 @@ Full-document uploads keep valid keys (eight ASCII letters, digits, underscores,
 
 `POST /validate` takes `{"stage": "draft"}` or `{"stage": "publish"}` with the world. `publish` is the stronger check. Validation only checks; it never saves.
 
-- **Include `"Template": {}`:** Downloaded worlds carry `Template` on every world definition (items, NPC types, skills, abilities, story starts, game modes, traits, trait categories, premade characters, quests, triggers, voices, and more). In testing, a `Trait` or `Quest` without `"Template": {}` failed with `"Entity ... is not a world record or listed by any owner."` Adding `"Template": {}` passed both stages.
-- **Check links and categories:** In our starter world, most links pointed at a missing id drew only a warning, so the validator still called the world valid. For `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation`, no diagnostic mentioning the missing id was recorded in that probe, and a missing `Quest.arcId` drew none either (see [Quests and story arcs](../guides/quests-and-arcs.md#common-mistakes)), so check those links yourself. These probes do not show what a save would do. `ItemDefinition.category` checks the world's item categories by exact id; lower-case `"weapon"` drew a warning listing `Armor`, `Consumable`, `Currency`, `Tool`, and `Weapon`.
+- **Include `"Template": {}`:** {{template-rule}} The error reads `"Entity ... is not a world record or listed by any owner."`
+- **Check links and categories:** In our starter world, most links pointed at a missing id drew only a warning, so the validator still called the world valid. For `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation`, no diagnostic mentioning the missing id was recorded in that probe, and a missing `Quest.arcId` drew none either (see [Quests and story arcs](quests-and-arcs.md#common-mistakes)), so check those links yourself. These probes do not show what a save would do. `ItemDefinition.category` checks the world's item categories by exact id; lower-case `"weapon"` drew a warning listing `Armor`, `Consumable`, `Currency`, `Tool`, and `Weapon`.
 
 ## Errors and branch layouts
 
-The full list of status codes, rate limits and retry rules is in [API errors, retries and access](../reference/api-errors.md). The ones you meet most while saving:
+The full list of status codes, rate limits and retry rules is in [API errors, retries and access](api-errors.md). The ones you meet most while saving:
 
-- **`412 revision_conflict`:** Your `If-Match` is stale. Read the world again, redo your change on the fresh copy, and retry. Never resend an old full document blindly. A missing `If-Match` gets `428` instead ([ETag and If-Match](../reference/api-errors.md#etag-and-if-match)).
+- **`412 revision_conflict`:** Your `If-Match` is stale. Read the world again, redo your change on the fresh copy, and retry. Never resend an old full document blindly. A missing `If-Match` gets `428` instead ([ETag and If-Match](api-errors.md#etag-and-if-match)).
 - **`400`:** A current-format document with an old top-level list (such as `npcs`) is rejected; the error names each list and the component its records belong under. Older-format uploads convert only if they keep their original `heroesVersion` and `compatibilityRevision`.
 - **`409 studio_version_upgrade_required`:** The world needs an upgrade before this change; both versions are in `error.details`. Follow the upgrade steps above, with the creator's explicit approval.
 - **`409 world_changed`:** The world changed since it opened and nothing was written. Read it again and confirm the current version pair with the creator before retrying.
@@ -72,4 +81,4 @@ On production and beta, a `Location` lists areas as `"areas": {"<areaId>": true}
 - Upgrade only with the creator's explicit approval, then read again. Re-read on `412 revision_conflict` and `409 world_changed`, stop and tell the creator on `409 studio_version_mismatch`, and note that alpha saves are not downgraded by production.
 - Send the key as `Authorization: Bearer`, never send an `Origin` header, and expect access only to worlds you own.
 
-**Read more:** [Building a world with an AI agent](../guides/building-with-an-ai-agent.md), [Working with the v38 entity format](../guides/v38-entities.md), [Saving and publishing safely through the API](../guides/safe-saves.md), [Drafts, publishing and updating a live world](../guides/revisions-and-trash.md), [API errors, retries and access](../reference/api-errors.md), [Before you publish: a checklist](../guides/publish-checklist.md), [Quests and story arcs](../guides/quests-and-arcs.md).
+**Read more:** [Building a world with an AI agent](building-with-an-ai-agent.md), [Working with the v38 entity format](v38-entities.md), [Saving and publishing safely through the API](safe-saves.md), [Drafts, publishing and updating a live world](revisions-and-trash.md), [API errors, retries and access](api-errors.md), [Before you publish: a checklist](publish-checklist.md), [Quests and story arcs](quests-and-arcs.md).

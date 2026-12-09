@@ -18,7 +18,7 @@ A location is a named place on a region's map, such as a town, a ship or a dunge
 ## Where it lives
 
 - Prod and beta: entity with a `Location` component; `Location.region` (region id) links up, `Location.areas` (`{areaId: true}`) links down.
-- Alpha: `Location` holds only `entryAreaId` and sits on a place entity (see [place](place.md)); the rest is in [name](name.md), [description](description.md), `Location.parentRegion` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), [transform](transform.md) (revision 3: only `position.x`/`y` may be sent), [discovery](discovery.md), [secrets](secrets.md), scene-images, [detail-generation](detail-generation.md), [circle-collider2d](circle-collider2d.md), [faction-presence](faction-presence.md).
+- Alpha: `Location` holds only `entryAreaId` and sits on a place entity (see [`Place` record](place.md)); the rest is in [`Name` record](name.md), [`Description` record](description.md), `Location.parentRegion` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), [`Transform` record](transform.md) (revision 3: only `position.x`/`y` may be sent), [`Discovery` record](discovery.md), [`Secrets` record](secrets.md), `SceneImages` record, [`DetailGeneration` record](detail-generation.md), [`CircleCollider2D` record](circle-collider2d.md), [`FactionPresence` record](faction-presence.md).
 - Referenced by `NPC.currentLocation`, `StoryStart.locations`, `Quest.questLocation`; effects `location-hidden`, `location-move`, `location-image`, `known-entity`, `party-location`; conditions `party-location`, `known-entity`.
 
 ## Shape
@@ -77,14 +77,14 @@ Field notes (v37, 2026-10-19): a hidden place could not be reached by name; the 
 
 Tester runs (Nov 2026, default display): players saw the location's image, not the area's.
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (alpha place components, see [place](place.md), [discovery](discovery.md)):
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (alpha place components, see [`Place` record](place.md), [`Discovery` record](discovery.md)):
 - The same rules held on alpha: an unknown location and a known-but-hidden one were off the map; `known-entity` and `location-hidden` revealed them after the turn; a hide set while the party stood in the location showed only after the party left.
 - A trip by location name ("I travel to Saltglass Cave.") ended in that location's entry area. Both such trips went to one-area locations, so this does not yet show `entryAreaId` winning over other areas.
 - `location-move` wrote the location's `Transform.position` and `Location.parentRegion` in the save.
 - `CircleCollider2D` radius 1 and 3 drew the same dot; the location's `NPCLevelRange` set the level of NPCs created there; its `Description` reached the narrator and its `Secrets` surfaced as clues.
 - The server added `Order` and an empty `MemoryEmbedding` component to each location in the save.
 
-Not tested yet: `location-image` in play, `Location.radius` on prod, what `complexityType` and `detailType` change (one indirect alpha observation in [detail-generation](detail-generation.md)), `factions` effect, travel into a non-entry area of another location.
+Not tested yet: `location-image` in play, `Location.radius` on prod, what `complexityType` and `detailType` change (one indirect alpha observation in [`DetailGeneration` record](detail-generation.md)), `factions` effect, travel into a non-entry area of another location.
 
 ## Pitfalls
 
@@ -93,7 +93,7 @@ Not tested yet: `location-image` in play, `Location.radius` on prod, what `compl
 - Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings.
 - Area names must be unique across the world (field notes v37).
 - Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region").
-- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See [transform](transform.md).
+- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See [`Transform` record](transform.md).
 
 ## Branch notes
 
@@ -102,7 +102,7 @@ Not tested yet: `location-image` in play, `Location.radius` on prod, what `compl
 
 ## Related
 
-[region](region.md), [area](area.md), [realm](realm.md), [discovery](discovery.md), [place](place.md), [story-start](story-start.md), [npc](npc.md), [../effects/location-hidden.md](../effects/location-hidden.md), [../effects/location-move.md](../effects/location-move.md), [../effects/location-image.md](../effects/location-image.md), [../effects/known-entity.md](../effects/known-entity.md), [../systems/places.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+[`Region` record](region.md), [`Area` record](area.md), [`Realm` record](realm.md), [`Discovery` record](discovery.md), [`Place` record](place.md), [`StoryStart` record](story-start.md), [`NPC` record](npc.md), [`location-hidden` effect](../effects/location-hidden.md), [`location-move` effect](../effects/location-move.md), [`location-image` effect](../effects/location-image.md), [`known-entity` effect](../effects/known-entity.md), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
 
 ## Evidence
 

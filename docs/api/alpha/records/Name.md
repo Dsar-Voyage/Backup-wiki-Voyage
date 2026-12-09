@@ -9,7 +9,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 ## Where it lives
 
 - `initialGameState.entities.<id>.components.Name`, with one field, `name`. [official]
-- Required companion of `Place` roles (place) and of `Faction` (faction). [official]
+- Required companion of `Place` roles (`Place` record) and of `Faction` (`Faction` record). [official]
 - Other records refer to the entity by id, never by this name. The agent guide says to show creators `Name (ID)` and to rename by editing the name at the existing id. [official]
 
 ## Shape
@@ -26,8 +26,8 @@ Example (the starter location's name, validated on alpha at draft and publish, 2
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
 
-- The name is what players see: the story header ("Brightwater — Glassmarket Square"), map pins and the map title, Travel Update cards ("The party has arrived at Heron Ferry."), location cards and the journal's faction list ("Glasswright Guild"). [tested]
-- Two areas with the same name in different locations ("The Old Well" in Brightwater and in Heron Ferry, told apart by a red and a yellow bucket in their descriptions): "I walk to The Old Well." from Brightwater's square went to Brightwater's well, and the same words from Heron Ferry's landing went to Heron Ferry's well. Header, narration (bucket color) and the `party-area` condition all matched. Travel by name picked the area inside the party's current location. [tested]
+- The name is what players see: the story header ("Brightwater — Glassmarket Square"), map pins and the map title, Travel Update cards ("The party has arrived at Heron Ferry."), location cards and the journal's faction list ("Glasswright Guild"). [tested alpha v39 2026-12-09]
+- Two areas with the same name in different locations ("The Old Well" in Brightwater and in Heron Ferry, told apart by a red and a yellow bucket in their descriptions): "I walk to The Old Well." from Brightwater's square went to Brightwater's well, and the same words from Heron Ferry's landing went to Heron Ferry's well. Header, narration (bucket color) and the `party-area` condition all matched. Travel by name picked the area inside the party's current location. [tested alpha v39 2026-12-09]
 
 Not tested yet: a same-name area typed from a third location (neither of the two), and two same-name locations. [not yet tested]
 
@@ -35,7 +35,7 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 
 - The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-08]
 - Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-08]
-- Same-name areas: on alpha v39 the area in the party's current location won (2 of 2 turns). The older field notes note (v37, prod) saw a trip by name land in another location's same-name area. Give areas distinct names when a player might name one from elsewhere. [tested prod v39]
+- Same-name areas: on alpha v39 the area in the party's current location won (2 of 2 turns). The older field notes note (v37, prod) saw a trip by name land in another location's same-name area. Give areas distinct names when a player might name one from elsewhere. [tested alpha v39]
 
 ## Branch notes
 

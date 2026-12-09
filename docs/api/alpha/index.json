@@ -25,6 +25,7 @@
   "last_checked": "2026-12-08T15:22:00Z",
   "last_built_utc": "2026-12-09",
   "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
+  "validation_note": "validation is the official validator’s verdict on this branch’s blank world (skeleton.json), not on the starter world or the examples.",
   "validation": {
     "draft": {
       "errors": [],
@@ -63,7 +64,20 @@
     "QuestTrigger": "records/QuestTrigger.json",
     "TriggerDefinition": "records/TriggerDefinition.json",
     "NarrativeEvent": "records/NarrativeEvent.json",
-    "WorldVoice": "records/WorldVoice.json"
+    "WorldVoice": "records/WorldVoice.json",
+    "CircleCollider2D": "records/CircleCollider2D.json",
+    "Description": "records/Description.json",
+    "DetailGeneration": "records/DetailGeneration.json",
+    "Discovery": "records/Discovery.json",
+    "FactionPresence": "records/FactionPresence.json",
+    "Name": "records/Name.json",
+    "NPCLevelRange": "records/NPCLevelRange.json",
+    "Order": "records/Order.json",
+    "Place": "records/Place.json",
+    "PlacePaths": "records/PlacePaths.json",
+    "Secrets": "records/Secrets.json",
+    "Template": "records/Template.json",
+    "VisualTags": "records/VisualTags.json"
   },
   "settings": {
     "narratorStyle": "settings/narratorStyle.json",
@@ -95,11 +109,49 @@
     "heroesVersion": "settings/heroesVersion.json",
     "compatibilityRevision": "settings/compatibilityRevision.json"
   },
+  "settings_without_markdown": {
+    "keys": [
+      "compatibilityRevision",
+      "heroesVersion"
+    ],
+    "note": "These settings have a .json file but no settings/<key>.md: the blank world carries them as version metadata and no community note covers them."
+  },
+  "limits": "limits.json",
+  "examples": {
+    "script-decides": "examples/script-decides-world.json",
+    "one-shot-done-flag": "examples/one-shot-done-flag-world.json",
+    "step-counter": "examples/step-counter-world.json",
+    "npc-moves-here": "examples/npc-moves-here-world.json",
+    "flag-then-typed-record": "examples/flag-then-typed-record-world.json",
+    "first-world": "examples/first-world-world.json"
+  },
+  "untested_trigger_types": {
+    "conditions": [
+      "party-realm",
+      "quest-status",
+      "quests-completed",
+      "read-array",
+      "read-string"
+    ],
+    "effects": [
+      "party-next-step-clear",
+      "party-region",
+      "player-resource",
+      "quest-next-step-clear",
+      "quest-objective-complete",
+      "quest-objective-reveal",
+      "quest-progress",
+      "write-array",
+      "write-string"
+    ],
+    "note": "These types are in the validator’s answer for this branch (schema.json carries their shape), but nobody has tested them in play and they have no page or per-item file."
+  },
   "host": "https://api-alpha.aidungeon.com/creator/v1",
   "start": {
     "llms": "llms.txt",
     "quickstart_html": "../../alpha/build.html",
     "starter_world": "examples/starter.json",
+    "starter_world_full": "examples/starter-world.json",
     "links": "examples/links.json",
     "trigger_effects": "examples/vocab.json",
     "fields": "fields.json",
@@ -193,6 +245,7 @@
     "v38-entities": "articles/v38-entities.md",
     "publish-checklist": "articles/publish-checklist.md",
     "troubleshooting": "articles/troubleshooting.md",
+    "first-world": "articles/first-world.md",
     "advanced-narrator-techniques": "articles/advanced-narrator-techniques.md",
     "building-with-an-ai-agent": "articles/building-with-an-ai-agent.md",
     "character-creation": "articles/character-creation.md",

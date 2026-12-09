@@ -28,15 +28,15 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### How it works in play
 
 - Tick versus day: on a prod v38 test world the game tick rose by 1 on each of 15 turns, including travel, "I sleep until morning" (day 1 to day 2 happened on its own) and "I wait for one hour". The tick counts turns; `day` is a separate counter that moves with the narration. [tested prod v38]
-- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2. [tested]
+- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2. [tested prod v37 2026-10-27] [retest due]
 - Clock push (v37, prod, 2026-10-26/27): the engine keeps its own clock and moves it by itself. A world that pushed `day` and `time-of-day` every turn kept the header equal to its stored clock; a header that disagreed with the narration meant the stored band moved, not the engine. [tested prod v37 2026-10-26] [retest due]
-- Tested only as a clock push on v37 and read on v38. Not tested yet: the `day` effect itself on v38, `subtract`, and `set` to 0 or a negative number. [tested v38]
+- Tested only as a clock push on v37 and read on v38. Not tested yet: the `day` effect itself on v38, `subtract`, and `set` to 0 or a negative number. [tested prod v37 2026-10-27] [retest due]
 
 ### Pitfalls
 
-- **The narration moves the clock too.** Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed). [tested]
-- **Timing.** A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only. [tested]
-- **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1. [tested]
+- **The narration moves the clock too.** Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed). [tested prod v37 2026-10-27] [retest due]
+- **Timing.** A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only. [tested prod v37 2026-10-27] [retest due]
+- **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1. [tested prod v37 2026-10-27] [retest due]
 - **Function values.** The validator lists a function as a value; a world file cannot send one. Untested whether a script can push one. [validator 2026-12-08]
 
 ### Branch notes

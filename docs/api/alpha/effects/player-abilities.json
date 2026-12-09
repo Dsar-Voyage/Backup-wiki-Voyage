@@ -92,7 +92,7 @@
       "page": null,
       "item": "player-abilities",
       "section": "Where it lives",
-      "text": "An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (quest). `value` is the id of an `Ability` record.",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record.",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "alpha",
@@ -139,7 +139,7 @@
       "text": "Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08). A starter-world trigger with `\"target\": \"satisfyingPlayers\"` and a `player-level` condition validated at draft and publish on all three branches (2026-12-08).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -194,7 +194,7 @@
       "text": "Same shape on prod, beta and alpha. The patch notes say triggers can grant and remove abilities (prod 2026-10-27), for all players or only players who meet the trigger's conditions (alpha 2026-10-28).",
       "evidence": "patch",
       "date": "2026-10-28",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

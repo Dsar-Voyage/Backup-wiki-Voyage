@@ -55,9 +55,9 @@ Same default and shape on prod, beta and alpha (2026-12-08, no differences). Pat
 
 ## Related
 
-- [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
-- [../components/premade-character.md](../components/premade-character.md)
-- [attribute-settings.md](attribute-settings.md), [progression-settings.md](progression-settings.md), [character-archetypes.md](character-archetypes.md)
+- [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
+- [`PremadeCharacter` record](../components/premade-character.md)
+- [`attributeSettings` setting](attribute-settings.md), [`progressionSettings` setting](progression-settings.md), [`characterArchetypes` setting](character-archetypes.md)
 
 ## Evidence
 

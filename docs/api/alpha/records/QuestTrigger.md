@@ -6,7 +6,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### What it is
 
-A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. It has the same condition and effect lists as a trigger-definition but is meant for quest steps. The server may regenerate quest-progress triggers on its own. [official]
+A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. It has the same condition and effect lists as a `TriggerDefinition` record but is meant for quest steps. The server may regenerate quest-progress triggers on its own. [official]
 
 ### Where it lives
 
@@ -48,13 +48,13 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
-Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see quest. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [not yet tested]
+Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see `Quest` record. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [not yet tested]
 
 ### Pitfalls
 
 - Missing `Template` fails as an unowned entity. [validator 2026-12-08]
 - A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-08]
-- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested v37] [retest due]
+- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [not yet tested]
 - Saving from an older layout once stored quest triggers empty. [not yet tested]
 
 ### Branch notes
@@ -65,4 +65,4 @@ Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.
 - Wiki quests-and-arcs; field notes (server rewrites).
 
-Key rule: Keep `"Template": {}` on every QuestTrigger. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

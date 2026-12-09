@@ -53,8 +53,8 @@ Same shape on prod, beta and alpha.
 ## Related
 
 - [`write-boolean`](write-boolean.md), `write-string`, `write-array`
-- [`../conditions/read-number.md`](../conditions/read-number.md)
-- [`../systems/trigger-recipes.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html), [`../systems/trigger-scripts.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html)
+- [``read-number` condition`](../conditions/read-number.md)
+- [`Trigger recipes`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html), [`Trigger scripts: how they run and how they fail`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html)
 
 ## Evidence
 

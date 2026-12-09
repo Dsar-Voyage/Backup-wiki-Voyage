@@ -19,21 +19,19 @@ Checks whether the player has a trait. Use it to branch on a chosen Path or trai
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-traits effect adds or removes traits. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-traits effect adds or removes traits. [validator 2026-12-08]
 
 ### Shape
 
 - `type`: `"player-traits"`. [validator 2026-12-08]
 - `operator`: `contains`, `notContains`. Required. [validator 2026-12-08]
-- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see trait). [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
+- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see `Trait` record). [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (v38, Dec 2026): `check({type:'player-traits'})` in a script shows the trait id; a script that pushed a trait by its name did nothing. Traits added by PUT to two copies of a world got different ids in each. [tested v38 2026-12]
+- Tested (v38, Dec 2026): `check({type:'player-traits'})` in a script shows the trait id; a script that pushed a trait by its name did nothing. Traits added by PUT to two copies of a world got different ids in each. [tested prod v38 2026-12]
 - Field notes (v37, 2026-10-29): a `player`-scope trigger on `player-traits contains <trait>` adds a setup item or flag on turn 0; per-Path typed flags are set once by typed triggers on `player-traits contains`. [tested v37 2026-10-29] [retest due]
 - Patch notes: trigger trait changes no longer leave bonuses behind (prod Oct 26, 2026); trait names ignore capitalization and repeated adds do not duplicate (alpha Oct 22, 2026). [patch note, untested]
 
@@ -41,7 +39,7 @@ Still needs a live test: name vs id in the typed condition on v38. [not yet test
 
 ### Pitfalls
 
-- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers. [tested v38]
+- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers. [tested prod v38 2026-12]
 - A trait named like a lore entry failed on older worlds (Oct 2026) and worked on v38 prod (Dec 2026). [tested prod v38 2026-12]
 
 ### Branch notes

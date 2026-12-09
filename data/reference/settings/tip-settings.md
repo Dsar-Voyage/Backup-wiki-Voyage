@@ -61,9 +61,9 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 
 ## Related
 
-- [../systems/player-settings.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/player-settings.html)
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [other-settings.md](other-settings.md)
+- [What players control](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/player-settings.html)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [`otherSettings` setting](other-settings.md)
 
 ## Evidence
 

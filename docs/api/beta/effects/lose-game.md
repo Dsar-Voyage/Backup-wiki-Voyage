@@ -30,12 +30,12 @@ Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from 
 ### How it works in play
 
 - Tested on a private production test world (engine v38), Dec 8-9, 2026: `lose-game` used the `lose` instruction text, whose requested closing sentence became the last line of the final story. The game then showed a "You Lost" banner with "Click to play again" and a Play Again button; the Abilities, Skills and Items buttons disappeared. After any ending the send button was disabled. [tested prod v38 2026-12-09]
-- Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc. [tested]
-- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this library). [not yet tested]
+- Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc. [tested prod v38 2026-12-09]
+- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this wiki). [not yet tested]
 
 ### Pitfalls
 
-- **A health check:** no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource. [tested]
+- **A health check:** no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource. [tested prod v38 2026-12-09]
 - **Wrong enum value:** `game-state.schema.invalid-value`. [validator 2026-12-08]
 
 ### Branch notes

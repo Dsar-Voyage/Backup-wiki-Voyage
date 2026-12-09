@@ -4,7 +4,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 ## What it is
 
-`DetailGeneration` stores two settings that govern how much detail Voyage generates for an alpha location: `complexityType` and `detailType`. On prod and beta the same two names are plain fields on `Location`. No official source explains what they change in play. [tested prod]
+`DetailGeneration` stores two settings that govern how much detail Voyage generates for an alpha location: `complexityType` and `detailType`. On prod and beta the same two names are plain fields on `Location`. No official source explains what they change in play. [tested alpha v39 2026-12-09]
 
 ## Where it lives
 
@@ -27,20 +27,20 @@ Example (starter location component, validated on alpha at draft and publish, 20
 
 Observed, not a controlled test. Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
 
-- Brightwater (`simple`, `basic`): after 9 turns there, its area list held only the three authored areas. [tested]
-- Heron Ferry (`complex`, `basic`): after 3 turns there, it had a fourth area the engine created in play ("The Millrace Path", random 8-character id, parent Heron Ferry). In another run, the Party's `nearbyPaths` at Heron Ferry's landing also held an unknown 8-character id on the first turn there. [tested]
-- The created area's name matched a detail of Brightwater (its millrace), not of Heron Ferry. [tested]
-- An NPC that the story introduced at Heron Ferry had `needsDetailGeneration` true; one introduced at Brightwater had it false. [tested]
+- Brightwater (`simple`, `basic`): after 9 turns there, its area list held only the three authored areas. [tested alpha v39 2026-12-09]
+- Heron Ferry (`complex`, `basic`): after 3 turns there, it had a fourth area the engine created in play ("The Millrace Path", random 8-character id, parent Heron Ferry). In another run, the Party's `nearbyPaths` at Heron Ferry's landing also held an unknown 8-character id on the first turn there. [tested alpha v39 2026-12-09]
+- The created area's name matched a detail of Brightwater (its millrace), not of Heron Ferry. [tested alpha v39 2026-12-09]
+- An NPC that the story introduced at Heron Ferry had `needsDetailGeneration` true; one introduced at Brightwater had it false. [tested alpha v39 2026-12-09]
 
-This fits "`simple` makes no new areas, `complex` does", but one location of each kind is not proof; the turns, actions and locations differed. [tested]
+This fits "`simple` makes no new areas, `complex` does", but one location of each kind is not proof; the turns, actions and locations differed. [tested alpha v39 2026-12-09]
 
 Not tested yet: a controlled test (two identical locations, one `simple` and one `complex`, same actions, count new areas and their text); what `detailType` changes; the allowed values (send wrong values to the validator). [not yet tested]
 
 ## Pitfalls
 
 - Do not copy the old `detailType` onto a faction: the alpha notes call it obsolete (Alpha, Sep 21) and on alpha it is an error on `Faction`; on prod and beta it is an unknown-field warning. [validator 2026-12-08]
-- `Quest.detailType` is a different field (`basic` or `detailed`, required on every quest). Do not mix the two value sets. [tested]
-- A `complex` location may grow areas you did not write, with names borrowed from nearby places. If a location must keep only its authored areas, try `simple` and check the area list after a few turns. [tested]
+- `Quest.detailType` is a different field (`basic` or `detailed`, required on every quest). Do not mix the two value sets. [tested alpha v39 2026-12-09]
+- A `complex` location may grow areas you did not write, with names borrowed from nearby places. If a location must keep only its authored areas, try `simple` and check the area list after a few turns. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 

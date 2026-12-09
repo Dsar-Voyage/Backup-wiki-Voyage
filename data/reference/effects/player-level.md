@@ -55,13 +55,13 @@ Not tested yet: `subtract`, and `target` with more than one player.
 
 ## Branch notes
 
-Same shape on prod, beta and alpha. `player-level` is also a condition type ([`../conditions/player-level.md`](../conditions/player-level.md)). The patch notes say progression triggers can change level, XP, skills or attributes "including normal level-up rewards" ([prod 2026-09-14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)).
+Same shape on prod, beta and alpha. `player-level` is also a condition type ([``player-level` condition`](../conditions/player-level.md)). The patch notes say progression triggers can change level, XP, skills or attributes "including normal level-up rewards" ([prod 2026-09-14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)).
 
 ## Related
 
 - [`player-experience`](player-experience.md), [`player-skill`](player-skill.md), [`player-attribute`](player-attribute.md)
-- [`../conditions/player-level.md`](../conditions/player-level.md)
-- [`../systems/progression.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [``player-level` condition`](../conditions/player-level.md)
+- [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 - `../settings/progressionSettings.md`
 
 ## Evidence

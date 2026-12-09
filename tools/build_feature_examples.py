@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_sources import BRANCHES, ROOT, call, write  # noqa: E402
+from wiki_common import article_example, example_document  # noqa: E402
 
 
 def trigger(name, conditions, effects, recurring=False, script=None):
@@ -107,6 +108,29 @@ FEATURES = [
 ]
 
 
+# Examples taken whole from an article: the article's final world is the download (records and settings read from the article itself).
+# Options: base "blank" (no starter records), settings (merged into the blank world), article (slug) instead of a recipe.
+ARTICLE_FEATURES = [
+    {
+        "slug": "first-world",
+        "title": "Your first world",
+        "article": "first-world",
+        "base": "blank",
+        "about": "The finished world from the Your first world walkthrough: a realm, a region, a lighthouse with one area, a keeper, "
+                 "a story start, a premade character and a keyword trigger, on the blank world with the article's narrator style.",
+    },
+]
+
+
+def features(branch):
+    out = list(FEATURES)
+    for f in ARTICLE_FEATURES:
+        found = article_example(f["article"], branch)
+        if found:
+            out.append(dict(f, records=found["records"], settings=found["settings"]))
+    return out
+
+
 def validate(base, key, igs, stage):
     res = json.loads(call(base + "/validate", key, {"stage": stage, "world": {"initialGameState": igs}}))
     data = res.get("data", res)
@@ -114,15 +138,11 @@ def validate(base, key, igs, stage):
             "warnings": data.get("warnings", []) or []}
 
 
-def document(branch, records):
-    """The exact document validated: blank world + starter records + the example's records."""
+def document(branch, feature):
+    """The exact document validated: blank world (+ starter records unless base is "blank") + settings + the example's records."""
     world = json.loads((ROOT / "skeleton" / branch / "world.json").read_text(encoding="utf-8"))
     starter = json.loads((ROOT / "sources" / branch / "examples" / "starter.json").read_text(encoding="utf-8"))
-    igs = copy.deepcopy(world["initialGameState"])
-    igs.setdefault("entities", {}).update(copy.deepcopy(starter["entities"]))
-    for rid, comps in records.items():
-        igs["entities"][rid] = {"id": rid, "components": copy.deepcopy(comps)}
-    return igs
+    return example_document(world["initialGameState"], starter["entities"], feature)
 
 
 def main():
@@ -132,8 +152,8 @@ def main():
         if only and branch not in only:
             continue
         out = []
-        for f in FEATURES:
-            igs = document(branch, f["records"])
+        for f in features(branch):
+            igs = document(branch, f)
             stages = {s: validate(base, key, igs, s) for s in ("draft", "publish")}
             out.append(dict(f, validation=stages))
             print(branch, f["slug"], {s: (r["valid"], len(r["errors"]), len(r["warnings"])) for s, r in stages.items()})

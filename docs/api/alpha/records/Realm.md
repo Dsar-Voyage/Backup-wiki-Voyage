@@ -11,7 +11,7 @@ A realm is the top level of the map: a large area that holds regions. A world ne
 ### Where it lives
 
 - Prod and beta: entity with a `Realm` component. A region links up to it with `Region.realm` (realm id). [official]
-- Alpha: `Realm` is an empty role component on a place entity (see place); the realm's text and position live in name, description, transform and discovery. A region names its realm in `Region.parentRealm` (compatibility revision 3, since 2026-12-09); on revision 2 it was the region's `Transform.parentId`. [official]
+- Alpha: `Realm` is an empty role component on a place entity (see `Place` record); the realm's text and position live in `Name` record, `Description` record, `Transform` record and `Discovery` record. A region names its realm in `Region.parentRealm` (compatibility revision 3, since 2026-12-09); on revision 2 it was the region's `Transform.parentId`. [official]
 - Triggers: `known-entity` (effect and condition) accepts a realm id; `party-realm` effect and condition track the party's realm; `npc-realm` condition matches an NPC's realm by id. [official]
 ### Fields
 
@@ -62,8 +62,6 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Prod and beta (fields from the validator's empty-record probe and the field survey of 35 realms): [validator 2026-12-08]
-
 Example (the starter realm, validated at draft and publish on prod, beta and alpha layouts, 2026-12-08; prod and beta shape shown): [validator 2026-12-08]
 
 ```json
@@ -90,9 +88,9 @@ Not tested yet: `party-realm` movement between realms, realm-level travel, realm
 
 ### Pitfalls
 
-- No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested]
+- No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09]
 - On alpha, new realms start with Known off in Studio (Alpha Oct 28). Set `Discovery.initialKnown` deliberately. [tested alpha]
-- A realm without a region has nothing to explore; check the world map after adding one. [tested]
+- A realm without a region has nothing to explore; check the world map after adding one. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

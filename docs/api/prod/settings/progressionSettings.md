@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.progressionSettings`, a top-level world setting. Related: `levelUpTraitPool` lists `Trait` ids; trigger effects `player-level` and `player-experience` change level and XP; the Level Up card in play summarizes what a level granted. [tested]
+`initialGameState.progressionSettings`, a top-level world setting. Related: `levelUpTraitPool` lists `Trait` ids; trigger effects `player-level` and `player-experience` change level and XP; the Level Up card in play summarizes what a level granted. [tested prod v38 2026-12-09]
 
 ### Fields
 
@@ -104,7 +104,7 @@ Tested on prod test worlds. [tested prod]
 
 - **Curve.** A Sept 2026 test world with start 600, extra 100 and `abilityPointEveryLevels` 2 showed the bar "36 / 700 XP" at level 2 and granted no ability point at level 2. So the XP bar at level N equals start + extra x (N - 1), and points follow the "every N levels" settings. Level-up grants matched the settings exactly. With the defaults, level 25 needed 10,600 XP (prod v38, 2026-12-09, round 3). Computed totals for the defaults: level 2 = 1,000 XP, level 3 = 1,400 more (2,400 total), level 5 total 6,400, level 10 total 23,400. These totals are computed, not observed. [tested prod v38 2026-12-09]
 - **`maxAttributeValue` 20** capped a `player-attribute` set of 40 to 20 (prod v38, Dec 8-9). It is separate from `attributeSettings.maxStartingAttribute`. [tested prod v38]
-- **`locationDiscoveryXP` 37**: a new character started with 37 XP (the starting location). Revealing a location with the `known-entity` effect gave none; the first visit came with a story event worth 164 XP. [tested]
+- **`locationDiscoveryXP` 37**: a new character started with 37 XP (the starting location). Revealing a location with the `known-entity` effect gave none; the first visit came with a story event worth 164 XP. [tested prod v38 2026-12-09]
 - `player-level` add 4 and set 25 mid-game each showed one Level Up card listing all levels gained. A `player-level` set below the current level kept attributes and points already spent; the XP bar restarted at 0 of the set level (field notes, v37, 2026-11-12). [tested v37 2026-11-12] [retest due]
 - XP pace seen in one world (Sept 2026): quest steps and Major Events gave about 150-190 XP; level 5 took 21-25 turns. [tested 2026-09]
 
@@ -113,9 +113,9 @@ Not tested yet: `levelUpTraitPool` in play, `traitPickEveryLevels` and `attribut
 ### Pitfalls
 
 - **Pool with unknown trait ids** is an error (code above). Create the trait first. [validator 2026-12-08]
-- **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in attribute-settings.md. [tested]
-- **XP lost above a cap.** A level set by trigger restarts the bar at 0, so XP above a cap is lost (field notes). [tested]
-- **Existing games** keep the world they started with; test curve changes in a new game. [tested]
+- **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in `attributeSettings` setting. [tested prod v38 2026-12-09]
+- **XP lost above a cap.** A level set by trigger restarts the bar at 0, so XP above a cap is lost (field notes). [tested prod v38 2026-12-09]
+- **Existing games** keep the world they started with; test curve changes in a new game. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

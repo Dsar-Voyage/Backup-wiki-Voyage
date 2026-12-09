@@ -201,7 +201,8 @@
     def.effects = effects;
     if (script.value.trim()) def.script = script.value;
     const id = idInput.value.trim() || 'trig0101';
-    output.textContent = JSON.stringify({[id]: {id, components: {TriggerDefinition: def}}}, null, 2);
+    // "Template": {} marks a world definition; every downloaded trigger carries it (see the Template rule on the record pages).
+    output.textContent = JSON.stringify({[id]: {id, components: {TriggerDefinition: def, Template: {}}}}, null, 2);
     for (const kind of ['conditions', 'effects']) {
       const full = lists[kind].children.length >= MAX[kind];
       addButtons[kind].disabled = full;

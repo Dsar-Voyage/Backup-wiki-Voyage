@@ -108,7 +108,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -163,7 +163,7 @@
       "text": "Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announcement note for this effect.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     }

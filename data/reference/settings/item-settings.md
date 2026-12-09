@@ -82,11 +82,11 @@ Same defaults, required fields and validator answers on prod, beta and alpha (20
 
 ## Related
 
-- [../systems/items.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html)
-- [../systems/item-tiers.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/item-tiers.html)
-- [../components/item-definition.md](../components/item-definition.md)
-- [../effects/item-add.md](../effects/item-add.md), [../effects/item-remove.md](../effects/item-remove.md), [../conditions/player-item.md](../conditions/player-item.md)
-- [ai-instructions.md](ai-instructions.md) (`ItemGenerationAndUsage` task)
+- [Items: definitions, settings, shops and rewards](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html)
+- [Item tiers are required](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/item-tiers.html)
+- [`ItemDefinition` record](../components/item-definition.md)
+- [`item-add` effect](../effects/item-add.md), [`item-remove` effect](../effects/item-remove.md), [`player-item` condition](../conditions/player-item.md)
+- [`aiInstructions` setting](ai-instructions.md) (`ItemGenerationAndUsage` task)
 
 ## Evidence
 

@@ -17,23 +17,23 @@ summary: "How a world defines success tiers and skills, how triggers read a chec
 ---
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
 
-How hits turn into damage is covered in [How damage and healing are calculated](../engine/combat-damage.md). This article does not repeat it.
+How hits turn into damage is covered in [How damage and healing are calculated](combat-damage.md). This article does not repeat it.
 
 ## What the player sees
 
 The patch notes describe the check from the player's side:
 
-- Action result cards show your world's own tiers ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)). On mobile, the result is animated for each party member, with skill, difficulty, modifiers and outcome ([Beta, July 20](../beta/changelog.html#r-1528853176541774045)).
-- A roll that matches no specific skill is labeled "Action check" and shows its difficulty ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Since [Prod, October 26](../prod/changelog.html#r-1564325848658477067), an action gets no random "Action check" roll when none of the world's skills apply.
-- The engine picks the skill that best fits the current action ([Beta, June 12](../beta/changelog.html#r-1515051687105007646)). Skill checks are called more consistently since [Prod, November 17](../prod/changelog.html#r-1572338754666889256).
-- An untrained skill check includes the linked attribute modifier ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
-- Alpha only, so far: a failed action evaluation retries once and then uses a medium-difficulty check instead of succeeding automatically ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)).
+- Action result cards show your world's own tiers ([Prod, October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1559238294921945218)). On mobile, the result is animated for each party member, with skill, difficulty, modifiers and outcome ([Beta, July 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1528853176541774045)).
+- A roll that matches no specific skill is labeled "Action check" and shows its difficulty ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). Since [Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067), an action gets no random "Action check" roll when none of the world's skills apply.
+- The engine picks the skill that best fits the current action ([Beta, June 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1515051687105007646)). Skill checks are called more consistently since [Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256).
+- An untrained skill check includes the linked attribute modifier ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)).
+- Alpha only, so far: a failed action evaluation retries once and then uses a medium-difficulty check instead of succeeding automatically ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)).
 
 We have not seen how the check score is computed, and the game does not show it. In a December 2026 prod test, the record of each check (State Editor, Turn Data, Past Updates, Skill Checks) held only the skill, the difficulty, the tier reached (name, id, rank such as 2 of 7, magnitude and whether it counts as a success), the tick and the modifiers, such as "strength -5" for an attribute of 8 or "athletics 6" for a trained skill. No roll or score appeared there, in the Logs or on screen. The tables below give the score ranges and the validator rules, not the dice.
 
 ## Success tiers: `successLevelSettings`
 
-[`successLevelSettings`](../prod/settings/successLevelSettings.html) sits at the top of `initialGameState`, outside `entities`. It holds `firstSuccessfulTierId` and a `tiers` list. Creators can edit tiers in Studio since [Prod, October 12](../prod/changelog.html#r-1559238294921945218), and a world can define 2 to 20 of them ([Alpha, September 29](../alpha/changelog.html#r-1554678793690550272)).
+[`successLevelSettings`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/successLevelSettings.html) sits at the top of `initialGameState`, outside `entities`. It holds `firstSuccessfulTierId` and a `tiers` list. Creators can edit tiers in Studio since [Prod, October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1559238294921945218), and a world can define 2 to 20 of them ([Alpha, September 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1554678793690550272)).
 
 Each tier has these fields:
 
@@ -104,9 +104,9 @@ A broken tier rule is an error with the code `success-level-settings`, so the wo
 
 ## Reacting to the tier: `action-success-level`
 
-Triggers can react to an action's success level since [Prod, September 14](../prod/changelog.html#r-1549167909933293568). A trigger with an `action-success-level` condition runs in the planning phase, so its story effect reaches the narrator on the same turn. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
+Triggers can react to an action's success level since [Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568). A trigger with an `action-success-level` condition runs in the planning phase, so its story effect reaches the narrator on the same turn. See [Trigger phases and same-turn order](trigger-phases.md).
 
-The validator's condition probe now accepts this type, so the [conditions page](../conditions.html#c-action-success-level) lists it. These are the validator's answers, the same on all three branches:
+The validator's condition probe now accepts this type, so the [conditions page](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-action-success-level) lists it. These are the validator's answers, the same on all three branches:
 
 - **Shape.** `{ "type": "action-success-level", "operator": ..., "value": "<tier name>" }`. The operators are `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual` and `lessThanOrEqual`. `operator` is required. A number or `true` as `value` is a schema error.
 - **The value is a tier name, not an id.** `"Great Success"` and `"great success"` both validated with no warning. The id `"great-success"` validated with the warning `inactive-success-level-condition`: "No matching tier; this condition is inactive until a tier with this name exists." A test world showed the same in November 2026. With a custom tier whose id differs from its name, only the name matched. A condition with no `value` draws the same warning.
@@ -138,7 +138,7 @@ This trigger validated at draft and publish on prod, beta and alpha:
 
 ## Skill records
 
-A [`Skill`](../prod/records/Skill.html) is a world definition in the `entities` table. The validator probe of an empty Skill requires five fields:
+A [`Skill`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Skill.html) is a world definition in the `entities` table. The validator probe of an empty Skill requires five fields:
 
 | Field | Shape | What the validator checks |
 | --- | --- | --- |
@@ -160,9 +160,9 @@ The starter world used for this wiki's examples adds no skills, but the blank wo
 | `persuasion` | charisma |
 | `survival` | constitution |
 
-In the field survey, all 250 skills in 2 real worlds have these five fields. A world may publish with up to 250 skill definitions (see [Limits](../reference/limits.md)).
+In the field survey, all 250 skills in 2 real worlds have these five fields. A world may publish with up to 250 skill definitions (see [Limits](limits.md)).
 
-This minimal skill validated at draft and publish on prod, beta and alpha. It also validated without `"Template": {}`, but keep it, as with every world definition (see [Building and saving a world](../guides/save-a-world.md)).
+This minimal skill validated at draft and publish on prod, beta and alpha. It also validated without `"Template": {}`, but keep it, as with every world definition (see [Building and saving a world](save-a-world.md)).
 
 ```json
 "skil0001": {
@@ -180,17 +180,17 @@ This minimal skill validated at draft and publish on prod, beta and alpha. It al
 }
 ```
 
-A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`, which validated at both stages. A `PremadeCharacter` has no `skills` field (unknown-field warning), so give a premade its skills through its traits. See [Character creation](../guides/character-creation.md).
+A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`, which validated at both stages. A `PremadeCharacter` has no `skills` field (unknown-field warning), so give a premade its skills through its traits. See [Character creation](character-creation.md).
 
 ## Skill settings: `skillSettings`
 
-[`skillSettings`](../prod/settings/skillSettings.html) holds the skill-wide numbers. The blank-world defaults are the same on all three branches:
+[`skillSettings`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/skillSettings.html) holds the skill-wide numbers. The blank-world defaults are the same on all three branches:
 
 | Key | Default | What the evidence says |
 | --- | --- | --- |
 | `maxSkillLevel` | 25 | Not explained in the notes. |
-| `maxSkillSuccessLevel` | 25 | When set, the cap applies across skills, attributes, abilities, random-roll bonuses and context modifiers ([Beta, April 24](../beta/changelog.html#r-1497374721711276092)). |
-| `newSkillGenerationEnabled` | `true` | `false` stops Voyage from inventing new skills in play, so characters keep the world's skills ([Beta, June 5](../beta/changelog.html#r-1512601707299733554)). |
+| `maxSkillSuccessLevel` | 25 | When set, the cap applies across skills, attributes, abilities, random-roll bonuses and context modifiers ([Beta, April 24](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1497374721711276092)). |
+| `newSkillGenerationEnabled` | `true` | `false` stops Voyage from inventing new skills in play, so characters keep the world's skills ([Beta, June 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512601707299733554)). |
 | `skillTypeDifficultyBonus` | `{ none: 0, magic: 0, combat: 0, utility: 0 }` | Not explained in the notes. An extra key validated with no warning. |
 | `skillBonusModifier` | 1 | Not explained in the notes. |
 | `skillXPRewards` | `{ small: 40, medium: 60, large: 100, huge: 150 }` | Not explained in the notes. |
@@ -203,7 +203,7 @@ A trait raises a skill with `"skills": [{ "skill": "skil0001", "modifier": 2 }]`
 | `baseChanceToLearnNewSkill` | 0.1 | Not explained in the notes. |
 | `skillLearningBonusModifier` | 0.01 | Not explained in the notes. |
 
-The notes describe the systems behind several of these keys without naming the keys: players train skills, training costs XP, and training stops at a level cap. Equipment with skill bonuses no longer raises the XP needed to train that skill ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). On alpha, equipment and temporary skill bonuses no longer increase training costs or block training early at the level cap, and newly learned skills receive matching bonuses that are already active ([Alpha, October 26](../alpha/changelog.html#r-1564429269382471841)). No note says which key sets which number, so the table leaves those rows open.
+The notes describe the systems behind several of these keys without naming the keys: players train skills, training costs XP, and training stops at a level cap. Equipment with skill bonuses no longer raises the XP needed to train that skill ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)). On alpha, equipment and temporary skill bonuses no longer increase training costs or block training early at the level cap, and newly learned skills receive matching bonuses that are already active ([Alpha, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1564429269382471841)). No note says which key sets which number, so the table leaves those rows open.
 
 The validator checks the types. `"maxSkillLevel": "25"` was an error ("Expecting number"), and leaving out `newSkillGenerationEnabled` was an error ("Expecting boolean"). An unknown key drew `game-state.schema.unknown-field`.
 
@@ -211,7 +211,7 @@ The validator checks the types. `"maxSkillLevel": "25"` was an error ("Expecting
 
 ### `skill-value`
 
-The [`skill-value` condition](../conditions.html#c-skill-value) checks a player's skill level. Prod announced triggers that check skill levels on [September 14](../prod/changelog.html#r-1549167909933293568). The alpha notes give the fields: `skill`, `operator` and `value` ([Alpha, September 5](../alpha/changelog.html#r-1545911764300861591)).
+The [`skill-value` condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-skill-value) checks a player's skill level. Prod announced triggers that check skill levels on [September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568). The alpha notes give the fields: `skill`, `operator` and `value` ([Alpha, September 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1545911764300861591)).
 
 ```json
 { "type": "skill-value", "skill": "skil0001", "operator": "greaterThanOrEqual", "value": 5 }
@@ -221,38 +221,38 @@ This validated at draft and publish on all three branches, with the Skill record
 
 - **Use the skill id.** The skill's name (`"Seamanship"`) or an unknown id (`"lockpicking"`) drew a warning, "references missing skills", and the world still validated at publish. The blank-world skills are named by their ids, such as `"athletics"`.
 - **`value` is a number.** `"5"` was an error.
-- **A player without the skill.** Since [Alpha, November 13](../alpha/changelog.html#r-1570981219003400192), skill conditions treat a missing skill as level 0. The prod and beta notes do not mention this yet.
+- **A player without the skill.** Since [Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192), skill conditions treat a missing skill as level 0. The prod and beta notes do not mention this yet.
 
 ### Changing skills and attributes
 
-The [`player-skill`](../effects.html#e-player-skill) and [`player-attribute`](../effects.html#e-player-attribute) effects add to, subtract from or set a skill or an attribute ([Alpha, September 5](../alpha/changelog.html#r-1545911764300861591); [Prod, September 14](../prod/changelog.html#r-1549167909933293568)). `player-skill` takes a skill id. `player-attribute` takes a name from `attributeNames`. An unknown skill or attribute draws a warning, not an error.
+The [`player-skill`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-skill) and [`player-attribute`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-attribute) effects add to, subtract from or set a skill or an attribute ([Alpha, September 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1545911764300861591); [Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)). `player-skill` takes a skill id. `player-attribute` takes a name from `attributeNames`. An unknown skill or attribute draws a warning, not an error.
 
 There is no attribute condition. `player-attribute` and `player-skill` are not accepted condition types on any branch.
 
 ### Attribute settings
 
-[`attributeSettings`](../prod/settings/attributeSettings.html) lists the attribute names and the starting numbers. The caps and starting values are covered in [Character creation](../guides/character-creation.md). Two points matter for skills:
+[`attributeSettings`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/attributeSettings.html) lists the attribute names and the starting numbers. The caps and starting values are covered in [Character creation](character-creation.md). Two points matter for skills:
 
 - Every skill's `attribute` must be in `attributeNames`. Renaming the attributes leaves the blank world's seven skills pointing at old names: the validator warned once for each.
-- The defaults also hold `attributeBonusModifier` (2.5) and empty `attributeStatModifiers`, `attributeDamageModifiers` and `attributeDamageReductionModifiers` maps. Attribute damage is covered in [How damage and healing are calculated](../engine/combat-damage.md).
+- The defaults also hold `attributeBonusModifier` (2.5) and empty `attributeStatModifiers`, `attributeDamageModifiers` and `attributeDamageReductionModifiers` maps. Attribute damage is covered in [How damage and healing are calculated](combat-damage.md).
 
 ## NPC side of checks
 
-Three optional number fields tune one NPC's rolls. Prod announced them on [September 21](../prod/changelog.html#r-1551680245076074636) as each NPC's "combat success, outgoing damage, and damage resistance". The alpha notes give the JSON names ([Alpha, September 14](../alpha/changelog.html#r-1549224253537263636)).
+Three optional number fields tune one NPC's rolls. Prod announced them on [September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636) as each NPC's "combat success, outgoing damage, and damage resistance". The alpha notes give the JSON names ([Alpha, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1549224253537263636)).
 
 | Field | On `NPC` | On `NPCType` | What the evidence says |
 | --- | --- | --- | --- |
-| `successBonus` | number | number | Tunes the NPC's success. A type's value is the default for its NPCs unless an NPC has its own ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)), including AI-created NPCs ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). |
+| `successBonus` | number | number | Tunes the NPC's success. A type's value is the default for its NPCs unless an NPC has its own ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)), including AI-created NPCs ([Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803)). |
 | `damageModifier` | number | not a field | Outgoing damage. |
 | `damageReductionModifier` | number | not a field | Damage resistance. |
 
 What the validator said, the same on all three branches:
 
-- All three fields on `npc00001` validated at draft and publish. `0`, negative values and large values (`successBonus: 500`) also validated, so the validator does not tell you the useful range. `successBonus` has a strong effect in play: in a December 2026 prod fight, an NPC with `successBonus` 50 rolled "critical success" on all four of its attacks (scores 68.9 to 113.8), and one with `-50` rolled a critical failure and then mixed results (scores -69.4 to -28.5). No damage line names `successBonus`; it acts through the roll. For `damageModifier` and `damageReductionModifier`, see [Combat and damage](../engine/combat-damage.md).
+- All three fields on `npc00001` validated at draft and publish. `0`, negative values and large values (`successBonus: 500`) also validated, so the validator does not tell you the useful range. `successBonus` has a strong effect in play: in a December 2026 prod fight, an NPC with `successBonus` 50 rolled "critical success" on all four of its attacks (scores 68.9 to 113.8), and one with `-50` rolled a critical failure and then mixed results (scores -69.4 to -28.5). No damage line names `successBonus`; it acts through the roll. For `damageModifier` and `damageReductionModifier`, see [Combat and damage](combat-damage.md).
 - A string such as `"5"` is an error ("Expecting number") on both records.
-- `successBonus` on `NPCType` validated at draft and publish. `damageModifier` and `damageReductionModifier` on `NPCType` drew `game-state.schema.unknown-field`, so set them per NPC. See [What goes on the type and what goes on the NPC](../guides/factions-and-lore.md#what-goes-on-the-type-and-what-goes-on-the-npc).
+- `successBonus` on `NPCType` validated at draft and publish. `damageModifier` and `damageReductionModifier` on `NPCType` drew `game-state.schema.unknown-field`, so set them per NPC. See [What goes on the type and what goes on the NPC](factions-and-lore.md#what-goes-on-the-type-and-what-goes-on-the-npc).
 
-Setting `successBonus` changes narration too. Since [Prod, October 5](../prod/changelog.html#r-1556717366841450626), an NPC with `successBonus` set, including `0`, gives the narrator its rolled action outcome, so descriptions can reflect its successes and fumbles. The alpha notes add that this covers combat ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)). The notes single out `0`, so a zero bonus is enough to turn this on.
+Setting `successBonus` changes narration too. Since [Prod, October 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1556717366841450626), an NPC with `successBonus` set, including `0`, gives the narrator its rolled action outcome, so descriptions can reflect its successes and fumbles. The alpha notes add that this covers combat ([Alpha, September 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1553890119054917744)). The notes single out `0`, so a zero bonus is enough to turn this on.
 
 In the field survey of 2 real worlds, 830 of 1,030 NPCs set `successBonus` and 384 set `damageReductionModifier`. The survey lists only fields that both worlds use, and neither `damageModifier` on NPCs nor `successBonus` on NPC types is among them.
 
@@ -291,4 +291,4 @@ The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and
 - There is no attribute condition. `player-attribute` is an effect only.
 - NPCs take `successBonus`, `damageModifier` and `damageReductionModifier`. NPC types take only `successBonus`. Any `successBonus`, even `0`, gives the narrator the NPC's rolled outcome.
 
-**Read more:** [Trigger phases and same-turn order](../engine/trigger-phases.md), [How damage and healing are calculated](../engine/combat-damage.md), [Character creation](../guides/character-creation.md), [Limits](../reference/limits.md), [Trigger recipes](../guides/trigger-recipes.md), [Engine formulas](../reference/engine-formulas.md), [Generation settings](../reference/generation-settings.md).
+**Read more:** [Trigger phases and same-turn order](trigger-phases.md), [How damage and healing are calculated](combat-damage.md), [Character creation](character-creation.md), [Limits](limits.md), [Trigger recipes](trigger-recipes.md), [Engine formulas](engine-formulas.md), [Generation settings](generation-settings.md).

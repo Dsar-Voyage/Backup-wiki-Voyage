@@ -95,7 +95,7 @@
       "page": null,
       "item": "player-item",
       "section": "Where it lives",
-      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are item-add and item-remove; there is no `player-item` effect.",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are `item-add` effect and `item-remove` effect; there is no `player-item` effect.",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "alpha",
@@ -139,7 +139,7 @@
       "page": null,
       "item": "player-item",
       "section": "Shape",
-      "text": "- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see item-definition).",
+      "text": "- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see `ItemDefinition` record).",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "alpha",
@@ -186,7 +186,7 @@
       "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -197,9 +197,9 @@
       "text": "- Tested (Oct 2026 test worlds): a shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. Watch for double-settled purchases.",
       "evidence": "tested",
       "date": "2026-10",
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true
     },
     {
       "page": null,
@@ -207,8 +207,8 @@
       "section": "How it works in play",
       "text": "- Tested (field notes, v37): one typed trigger per item, gated on the event's done flag and `player-item < 1`, gives each item once; a trigger's `player-item < 1` guard held.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-10",
+      "branch": "prod",
       "engine": "v37",
       "retest_due": true,
       "item_last_tested": "2026-10 prod v37"
@@ -230,10 +230,10 @@
       "section": "How it works in play",
       "text": "- In a script, `check({type:'player-item', item})` can return a map per character instead of a number. Turn it into a number before comparing, or an \"enough coins?\" test silently passes.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10 prod v37"
     },
     {
@@ -244,7 +244,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -253,10 +253,10 @@
       "section": "Pitfalls",
       "text": "- Comparing a per-character map as if it were a number. Fix: sum or pick the character.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10 prod v37"
     },
     {
@@ -264,11 +264,12 @@
       "item": "player-item",
       "section": "Pitfalls",
       "text": "- Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). Use ids on v38.",
-      "evidence": "validator",
-      "date": "2026-12-08",
-      "branch": "alpha",
-      "engine": "v38",
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-10",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-10 prod v37"
     },
     {
       "page": null,
@@ -277,7 +278,7 @@
       "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -286,11 +287,11 @@
       "item": "player-item",
       "section": "Branch notes",
       "text": "- Source note: first seen on alpha (Oct 17, 2026); prod validator accepted it with release 2.51.7 (field notes); beta rejected it on Oct 17, 2026 but accepts it now.",
-      "evidence": "validator",
+      "evidence": "tested",
       "date": "2026-10-17",
       "branch": "prod",
-      "engine": null,
-      "retest_due": false
+      "engine": "v37",
+      "retest_due": true
     }
   ],
   "links": {

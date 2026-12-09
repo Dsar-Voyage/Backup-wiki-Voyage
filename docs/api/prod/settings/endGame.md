@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.endGame`, a top-level world setting. It is read when an ending effect fires (in a `TriggerDefinition`, a `QuestTrigger` or a quest's `onCompleteEffects`) and, in a permadeath game, when the party dies (see death.md). [official]
+`initialGameState.endGame`, a top-level world setting. It is read when an ending effect fires (in a `TriggerDefinition`, a `QuestTrigger` or a quest's `onCompleteEffects`) and, in a permadeath game, when the party dies (see `death` setting). [official]
 
 ### Fields
 
@@ -41,8 +41,6 @@ Official default [official]:
 
 `endGame` is an object with exactly three required keys. Each value is an object with two required fields. [validator 2026-12-08]
 
-Validator answers (prod, beta and alpha, draft and publish, 2026-12-08): [validator 2026-12-08]
-
 Both surveyed worlds per branch carry all three blocks. No length limit for `instructions` appears in any source. [survey]
 
 ```json
@@ -59,18 +57,18 @@ Not validated as written; it follows the shape that validated. The blank-world d
 
 Tested on a private production test world, engine v38, 2026-12-08 to 2026-12-09. [tested prod v38 2026-12-09]
 
-- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and that sentence was the last line of the final story text. [tested]
-- Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending. [tested]
-- With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines. [tested]
-- A permadeath death (see death.md) ended with a "You Lost" banner and a final line taken from the `lose` instructions. [tested]
+- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and that sentence was the last line of the final story text. [tested prod v38 2026-12-09]
+- Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending. [tested prod v38 2026-12-09]
+- With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines. [tested prod v38 2026-12-09]
+- A permadeath death (see `death` setting) ended with a "You Lost" banner and a final line taken from the `lose` instructions. [tested prod v38 2026-12-09]
 
 Not tested yet: `endScope: "players"` and `othersOutcome` (multiplayer, not tested by policy), endings from a `QuestTrigger` or `onCompleteEffects` in play (validated only), how long `instructions` may be. [not yet tested]
 
 ### Pitfalls
 
 - **Dropping a block or changing an `endCondition`.** Each is a `game-state.schema.invalid-value` error (messages above). Keep all three and keep `endCondition` equal to its key. [validator 2026-12-08]
-- **Empty text is accepted** but the narrator then writes a generic closer. [tested]
-- **There is no `game-over` effect.** The effects are `win-game`, `lose-game`, `end-game`. [tested]
+- **Empty text is accepted** but the narrator then writes a generic closer. [tested prod v38 2026-12-09]
+- **There is no `game-over` effect.** The effects are `win-game`, `lose-game`, `end-game`. [tested prod v38 2026-12-09]
 - **Expecting the lose block to fire on defeat in non-permadeath worlds.** There, 0 health leads to the knock-out and recovery flow instead; write a trigger with `lose-game` if you want a defeat rule. [validator 2026-12-08]
 
 ### Branch notes

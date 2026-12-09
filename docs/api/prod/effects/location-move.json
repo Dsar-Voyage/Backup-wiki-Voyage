@@ -115,7 +115,7 @@
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "alpha",
-      "engine": null,
+      "engine": "v39",
       "retest_due": false
     },
     {
@@ -168,9 +168,9 @@
       "section": "How it works in play",
       "text": "- A `set` with another `region` and new `x` and `y` moved the ship into that region with the party aboard, and the map showed the new region. Moving a location into an undiscovered region (party aboard) made the region known.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
@@ -257,9 +257,9 @@
       "section": "Pitfalls",
       "text": "- A trigger that needs none of `x`, `y`, `region` is rejected by the shape.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
@@ -269,9 +269,9 @@
       "section": "Pitfalls",
       "text": "- Action text that sounds like travel (\"drifts downstream\", \"sails on\") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
@@ -284,8 +284,7 @@
       "date": null,
       "branch": "alpha",
       "engine": null,
-      "retest_due": false,
-      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "retest_due": false
     },
     {
       "page": null,
@@ -294,7 +293,7 @@
       "text": "Same shape on prod, beta and alpha. Announced alpha Nov 7, beta Nov 9, prod Nov 13, 2026. On alpha the write lands in `Transform.position` and `Location.parentRegion` (compatibility revision 3, Dec 9, 2026). The validator's own description of the effect was cut short in messages; the shape above is the full union from the probe.",
       "evidence": "patch",
       "date": "2026-12-09",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

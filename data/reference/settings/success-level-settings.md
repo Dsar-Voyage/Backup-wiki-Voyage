@@ -17,7 +17,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.htm
 
 ## Where it lives
 
-`initialGameState.successLevelSettings`, a top-level world setting. The `action-success-level` trigger condition reads these tiers by name ([../conditions/action-success-level.md](../conditions/action-success-level.md)).
+`initialGameState.successLevelSettings`, a top-level world setting. The `action-success-level` trigger condition reads these tiers by name ([`action-success-level` condition](../conditions/action-success-level.md)).
 
 ## Shape
 
@@ -74,10 +74,10 @@ Same blank-world tiers and validator answers on prod, beta and alpha (2026-12-08
 
 ## Related
 
-- [../systems/skill-checks.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
-- [skill-settings.md](skill-settings.md), [attribute-settings.md](attribute-settings.md)
-- [../conditions/action-success-level.md](../conditions/action-success-level.md)
-- [../components/npc-type.md](../components/npc-type.md)
+- [Skill checks, success tiers and skills](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
+- [`skillSettings` setting](skill-settings.md), [`attributeSettings` setting](attribute-settings.md)
+- [`action-success-level` condition](../conditions/action-success-level.md)
+- [`NPCType` record](../components/npc-type.md)
 
 ## Evidence
 

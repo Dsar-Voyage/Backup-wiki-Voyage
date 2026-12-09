@@ -11,7 +11,7 @@ A quest is an authored job with a giver, a place, a starting status, optional ob
 ### Where it lives
 
 - Entity with a `Quest` component plus `Template` (world definition). Same on all branches. 421 surveyed. [survey]
-- Links: `questSource` (NPC id), `questLocation` (location id), `objectives` (`{objectiveId: true}`), `arcId` (an `Arc` entity, not in this library's catalog), `StoryStart.startingQuests`. [official]
+- Links: `questSource` (NPC id), `questLocation` (location id), `objectives` (`{objectiveId: true}`), `arcId` (an `Arc` entity, not in this wiki's catalog), `StoryStart.startingQuests`. [official]
 - Trigger effects: `quest-plan`, `quest-init`, `quest-accept`, `quest-progress`, `quest-objective-reveal`, `quest-objective-complete`, `quest-next-step-set/clear`, `quest-complete`. Conditions: `quest-status`, `quests-completed`. [official]
 ### Fields
 
@@ -85,10 +85,10 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2): [tested prod v38 2026-12-09]
 
 - `quest-plan` -> `planned`: not shown to the player. `quest-init` -> `available`: a "New Quest" card with Reject and Accept and a journal entry under Available. `quest-accept` -> `accepted`: under In Progress, active, objective in the story. [validator 2026-12-08]
-- A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins. [tested]
-- The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open. [tested]
-- `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing. [tested]
-- An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active. [tested]
+- A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins. [tested prod v38 2026-12-09]
+- The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open. [tested prod v38 2026-12-09]
+- `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing. [tested prod v38 2026-12-09]
+- An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active. [tested prod v38 2026-12-09]
 
 Not tested yet: `onCompleteEffects` chains, `nextStep` display above the action box, `completionCondition` of type `narrative-event-completed` in play. [not yet tested]
 
@@ -110,4 +110,4 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article).
 - Patch notes: Prod Aug 25, Sep 21, Oct 5; Beta Jun 29, Jul 7; Alpha Sep 10, Dec 7.
 
-Key rule: Keep `"Template": {}` on every Quest. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

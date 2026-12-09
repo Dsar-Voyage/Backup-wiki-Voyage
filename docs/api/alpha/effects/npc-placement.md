@@ -30,25 +30,23 @@ A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc
 
 ### Shape
 
-Two shapes (the validator prints both): [validator 2026-12-08]
-
 Both validated on prod, beta and alpha (draft and publish, 2026-12-08). The alpha patch note adds group selectors `allSceneNPCs` and `allPartyNPCs` for effects; they were not probed here. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied). [patch note, untested]
 
 ### How it works in play
 
 - Live prod v38 test, Dec 8-9, 2026: a planning-phase one-shot `moveHere` put the NPC on the strip the same turn (it fired on the first player turn, not the opening). `moveTo` moved an NPC from another location to the inn where the party stood at once: its location, area and coordinates changed that turn and it appeared on the strip. `moveTo` brings someone to the party; it does not keep them there. [tested prod v38 2026-12-09]
-- Test builds on a private copy: 20 NPCs placed in the party's area, only 9 to 14 shown; `moveHere` put 10 of 11 missing NPCs on the strip; a script pushed 11 moves and 10 applied. [tested]
-- A state-phase trigger's moves show on the next turn. [tested]
+- Test builds on a private copy: 20 NPCs placed in the party's area, only 9 to 14 shown; `moveHere` put 10 of 11 missing NPCs on the strip; a script pushed 11 moves and 10 applied. [tested prod v38 2026-12-09]
+- A state-phase trigger's moves show on the next turn. [tested prod v38 2026-12-09]
 - v37 notes: only party members travel with the player, everyone else moves through this effect; `moveAway` was ignored on the tick the NPC reached 0 health. [tested v37] [retest due]
 - Not tested yet: `allSceneNPCs` and `allPartyNPCs`, and `moveAway` on v38. [not yet tested]
 
 ### Pitfalls
 
 - **`moveTo` without a valid area:** error `game-state.invariant.trigger-npc-placement`: `destination is unusable: Area "" not found in location "loc00001"`. An area the location does not have fails the same way. [validator 2026-12-08]
-- **Placing is not showing:** setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`. [tested]
-- **Over 10 effects:** split big group moves across follower triggers; put the story note first. [tested]
-- **State-phase timing:** the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable. [tested]
-- **Compare ids, not names** when a script checks `party-location` in v38. [tested v38]
+- **Placing is not showing:** setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`. [tested prod v38 2026-12-09]
+- **Over 10 effects:** split big group moves across follower triggers; put the story note first. [tested prod v38 2026-12-09]
+- **State-phase timing:** the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable. [tested prod v38 2026-12-09]
+- **Compare ids, not names** when a script checks `party-location` in v38. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

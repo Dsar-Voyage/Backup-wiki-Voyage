@@ -18,8 +18,8 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 ## Where it lives
 
 - Entity with a `TriggerDefinition` component plus `Template` (world definition; replaces the old `triggerDefinitions`). 2,117 surveyed. Same on all branches.
-- Conditions and effects are typed objects; the lists are in the library's [../conditions/](../conditions/) and [../effects/](../effects/) folders. `QuestTrigger` shares the lists ([quest-trigger](quest-trigger.md)).
-- List order is the `Order` component ([order](order.md)).
+- Conditions and effects are typed objects; the lists are in the wiki's [trigger condition list](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html) and [trigger effect list](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html). `QuestTrigger` shares the lists ([`QuestTrigger` record](quest-trigger.md)).
+- List order is the `Order` component ([`Order` record](order.md)).
 
 ## Shape
 
@@ -78,7 +78,7 @@ Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rou
 
 ## Related
 
-[quest-trigger](quest-trigger.md), [order](order.md), [template](template.md), [narrative-event](narrative-event.md), [../systems/trigger-phases.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [../systems/trigger-scripts.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html), [../systems/trigger-recipes.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html), [../systems/script-kills.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/script-kills.html), [../systems/v38-entities.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html), [../effects/story.md](../effects/story.md), [../conditions/story.md](../conditions/story.md)
+[`QuestTrigger` record](quest-trigger.md), [`Order` record](order.md), [`Template` record](template.md), [`NarrativeEvent` record](narrative-event.md), [Trigger phases and same-turn order](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [Trigger scripts: how they run and how they fail](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html), [Trigger recipes](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html), [Script kills and the object budget](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/script-kills.html), [Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html), [`story` effect](../effects/story.md), [`story` condition](../conditions/story.md)
 
 ## Evidence
 

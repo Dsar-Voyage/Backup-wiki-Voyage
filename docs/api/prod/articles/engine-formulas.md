@@ -54,9 +54,9 @@ So final damage = base damage × the ten multipliers, rounded to a whole number.
 | `npcDamageMultiplier` | An NPC's `damageModifier` of 2 showed as 1.02. | One data point |
 | `1 + randomFactor` | Seen from 0.86 to 1.14 across 13 lines. | Observed range |
 | `1 - damageReduction` | The level-gap reduction: 5% at one level apart, capped at 27.5% (a level 45 attacker against a level 1 target logged 0.72). | Confirmed in older logs |
-| `typeModifier` | 0.50 for a resisted damage type, inherited from the NPC type. The notes give immune 0 and vulnerable 1.5 ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)). | 0.5 confirmed; 0 and 1.5 from the notes |
+| `typeModifier` | 0.50 for a resisted damage type, inherited from the NPC type. The notes give immune 0 and vulnerable 1.5 ([Beta, June 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1521265243857223971)). | 0.5 confirmed; 0 and 1.5 from the notes |
 | `difficultyModifier` | 1.00 in every line, all under the default game mode and difficulty. | Not yet tested at other difficulties |
-| `1 - armorReduction` | 1.00 in every line. Our test armor had a skill bonus, not an armor bonus. The notes say armor bonuses reduce incoming damage ([Beta, May 7](../beta/changelog.html#r-1501987890274766938)). | Not yet tested |
+| `1 - armorReduction` | 1.00 in every line. Our test armor had a skill bonus, not an armor bonus. The notes say armor bonuses reduce incoming damage ([Beta, May 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1501987890274766938)). | Not yet tested |
 | `npcDamageReductionFactor` | An NPC's `damageReductionModifier` of 0.5 showed as 0.99 on hits it took. | One data point |
 
 Rounding: every final number we saw rounded to the nearest whole point (20.61 became 21, 26.59 became 27, 36.49 became 36).
@@ -71,21 +71,21 @@ The player's own hits and heals are logged as "simple". Their base followed one 
 | 5 | 30.5 (two heals) | 30.5 |
 | 25 | 88.5 (a heal) | 88.5 |
 
-**Confirmed** for these three levels: 2.5 per level, plus 2 more every 5 levels, from 18.5 at level 1. The level part matches the creator explanation in [How damage and healing are calculated](../engine/combat-damage.md). An ability heal and a potion heal at the same level had the same base.
+**Confirmed** for these three levels: 2.5 per level, plus 2 more every 5 levels, from 18.5 at level 1. The level part matches the creator explanation in [How damage and healing are calculated](combat-damage.md). An ability heal and a potion heal at the same level had the same base.
 
 NPC attacks are logged with their success tier, and the tier changes the base. One NPC's attacks had a base of 30 on a critical success, 18 on a success and 14 on a basic success. A second NPC's critical successes had 32, and a third NPC's mixed results had 10. We could not read these NPCs' levels, so the tier steps are **not yet worked out**.
 
 ### What does not change damage
 
 - **Skill level.** The creator explanation leaves it out, and no log line names it.
-- **`successBonus`.** It moves the NPC's roll, and through the roll its tier, but no log line names it. An NPC with `successBonus` 50 rolled critical success on all 4 attacks (scores 68.9 to 113.8), and one with −50 never got above mixed results (scores −69.4 to −28.5). See [Skill checks](../engine/skill-checks.md#npc-side-of-checks).
-- **Attribute.** The creator explanation adds +1 damage per 2 points of a combat skill's attribute above 6, and spells get none. No v38 log line shows an attribute term, so this is **fits, unconfirmed**. The notes say combat skills get their attribute damage bonus even when the names differ only in capitalization ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
+- **`successBonus`.** It moves the NPC's roll, and through the roll its tier, but no log line names it. An NPC with `successBonus` 50 rolled critical success on all 4 attacks (scores 68.9 to 113.8), and one with −50 never got above mixed results (scores −69.4 to −28.5). See [Skill checks](skill-checks.md#npc-side-of-checks).
+- **Attribute.** The creator explanation adds +1 damage per 2 points of a combat skill's attribute above 6, and spells get none. No v38 log line shows an attribute term, so this is **fits, unconfirmed**. The notes say combat skills get their attribute damage bonus even when the names differ only in capitalization ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)).
 
 Not every exchange writes a line. In one sparring match, a second NPC changed the player's health with no calculation logged.
 
 ## Skill checks
 
-A check record holds the skill, a `difficulty` (such as `medium`), a list of modifiers, a `successScore` and the tier name. The default tiers turn the score into a result ([Skill checks](../engine/skill-checks.md#the-blank-world-default)):
+A check record holds the skill, a `difficulty` (such as `medium`), a list of modifiers, a `successScore` and the tier name. The default tiers turn the score into a result ([Skill checks](skill-checks.md#the-blank-world-default)):
 
 | Score | Tier |
 | --- | --- |
@@ -107,9 +107,9 @@ What the modifiers showed:
 | The skill | `athletics +2` at skill level 2. With a +5 skill item equipped, `athletics +7`. Later +6 and +8. | **Confirmed**: the skill's level including item bonuses. |
 | A situational term | `Wet Rope −5` on one climb. | Seen once; we don't know what sets it. |
 
-An untrained skill still adds its attribute modifier ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)). `skillSettings.maxSkillSuccessLevel` (default 25) caps the total across skills, attributes, abilities, random-roll bonuses and context modifiers ([Beta, April 24](../beta/changelog.html#r-1497374721711276092)).
+An untrained skill still adds its attribute modifier ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)). `skillSettings.maxSkillSuccessLevel` (default 25) caps the total across skills, attributes, abilities, random-roll bonuses and context modifiers ([Beta, April 24](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1497374721711276092)).
 
-**Not yet tested:** how the random part of the score is drawn, what each `difficulty` value adds or subtracts, and what `skillTypeDifficultyBonus` and `skillBonusModifier` do. So we can't give a full score formula. Rolls that match no skill are labeled "Action check" with their difficulty ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). On alpha, a failed action evaluation retries once and then falls back to a medium-difficulty check ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)).
+**Not yet tested:** how the random part of the score is drawn, what each `difficulty` value adds or subtracts, and what `skillTypeDifficultyBonus` and `skillBonusModifier` do. So we can't give a full score formula. Rolls that match no skill are labeled "Action check" with their difficulty ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). On alpha, a failed action evaluation retries once and then falls back to a medium-difficulty check ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)).
 
 ## NPC health
 
@@ -123,7 +123,7 @@ All three fit health = `npcMinHealth` + `npcHealthPerLevel` × level, with the b
 
 Other tiers scale it. Our v37 field notes (November 2026) recorded these tier multipliers: trivial 0.15, weak 0.5, elite 1.5, boss 1.7, mythic 1.85. We have **not yet retested** them on v38, and we have no number for strong.
 
-The same notes say health is filled in for every NPC at the start of a game, and that NPC records also accept `level`, `hpMax`, `hpCurrent` and `healthMultiplier`. The notes say authored NPCs with a fixed level get default health that matches that level ([Beta, May 13](../beta/changelog.html#r-1504211243676733490)). NPCs created in play take their level from the region's or location's level range: the two alpha NPCs above landed at the bottom of their ranges. See [NPC records](../engine/npc-records.md).
+The same notes say health is filled in for every NPC at the start of a game, and that NPC records also accept `level`, `hpMax`, `hpCurrent` and `healthMultiplier`. The notes say authored NPCs with a fixed level get default health that matches that level ([Beta, May 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1504211243676733490)). NPCs created in play take their level from the region's or location's level range: the two alpha NPCs above landed at the bottom of their ranges. See [NPC records](npc-records.md).
 
 `combatSettings.npcDailyHealingAmount` (default 999) has no description in any source, and we have not tested it.
 
@@ -139,11 +139,11 @@ The same notes say health is filled in for every NPC at the start of a game, and
 | Skill XP for the next skill level | 100, 140, 180, 220 at base skill levels 1 to 4: `startingXPToLevelUpSkill` + `additionalXPRequiredPerSkillLevel` × (base level − 1). | Confirmed for levels 1 to 4. Item bonuses don't count toward the base. |
 | Combat XP by NPC tier | `combatSettings.tierXPRewards` (trivial 10 to mythic 1,000). | Not yet tested |
 
-Settings, Level Up cards and traps are in [Levels, XP, abilities and resources](../reference/progression.md).
+Settings, Level Up cards and traps are in [Levels, XP, abilities and resources](progression.md).
 
 ## Difficulty and game modes
 
-Every damage line we read had `difficultyModifier` 1.00. The prod tests ran under the world's default game mode with no difficulty choice shown, and the alpha tests on Medium. We have **no numbers for the other four levels** (very easy, easy, hard, very hard). The notes say a game mode can set mechanical difficulty ([Beta, June 4](../beta/changelog.html#r-1512203450996359219)), but no note says which numbers it changes. See [Game modes and difficulty](../guides/game-modes.md#difficulty).
+Every damage line we read had `difficultyModifier` 1.00. The prod tests ran under the world's default game mode with no difficulty choice shown, and the alpha tests on Medium. We have **no numbers for the other four levels** (very easy, easy, hard, very hard). The notes say a game mode can set mechanical difficulty ([Beta, June 4](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512203450996359219)), but no note says which numbers it changes. See [Game modes and difficulty](game-modes.md#difficulty).
 
 ## Not yet tested
 
@@ -164,4 +164,4 @@ Every damage line we read had `difficultyModifier` 1.00. The prod tests ran unde
 - Character XP needed = 1,000 + 400 × (level − 1). A skill level-up gives `charXPPerSkillLevel` × new level + 125 character XP.
 - A check's modifiers are the skill's level (with item bonuses) and the attribute term (−5 at 8). The score formula and the difficulty, armor and item multipliers are still untested.
 
-**Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Skill checks, success tiers and skills](../engine/skill-checks.md), [Levels, XP, abilities and resources](../reference/progression.md), [Game modes and difficulty](../guides/game-modes.md), [NPC records](../engine/npc-records.md).
+**Read more:** [How damage and healing are calculated](combat-damage.md), [Skill checks, success tiers and skills](skill-checks.md), [Levels, XP, abilities and resources](progression.md), [Game modes and difficulty](game-modes.md), [NPC records](npc-records.md).

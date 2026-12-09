@@ -35,14 +35,14 @@ Not tested yet: whether the effect moves the band the same turn the narration ch
 
 ### Pitfalls
 
-- The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested]
-- There are only seven values; `season` and `weather` are not accepted. [tested]
-- Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested]
+- The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested prod v38 2026-12-09]
+- There are only seven values; `season` and `weather` are not accepted. [tested prod v38 2026-12-09]
+- Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09]
 - The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-08]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. Conflict between sources: the field notes' v36/v37 field note says "No effect sets" the time-of-day word. The validator probe of 2026-12-08 (all three branches) accepts the effect, and the v38 prod test shows it holding on the next turn, so the effect exists and works there; the field note most likely predates it. [validator 2026-12-08]
+Same shape on prod, beta and alpha. Conflict between sources: the field notes' v36/v37 field note says "No effect sets" the time-of-day word. The validator probe of 2026-12-08 (all three branches) accepts the effect, and the v38 prod test shows it holding on the next turn, so the effect exists and works there; the field note most likely predates it. [tested prod v38 2026-12-08]
 
 Evidence:
 - Validator probe and starter-world example triggers, prod/beta/alpha, Dec 8, 2026 (draft and publish).

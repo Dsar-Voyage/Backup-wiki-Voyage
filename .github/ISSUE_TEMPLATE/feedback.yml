@@ -1,0 +1,29 @@
+name: Feedback
+description: Tell us what works, what doesn't, and what you would like to see.
+title: "Feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying the wiki. This repository is public, so everything you write here is public too. Leave out API keys, private world ids and emails.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+      description: Anything about the wiki, its pages, its tools or its look.
+    validations:
+      required: true
+  - type: textarea
+    id: trying
+    attributes:
+      label: What were you trying to do?
+      description: For example, save a world through the API, set up a trigger, or find a validator message.
+    validations:
+      required: false
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What was confusing?
+      description: A page, a word, a missing step, or a place you got stuck. Include the page address if you have it.
+    validations:
+      required: false

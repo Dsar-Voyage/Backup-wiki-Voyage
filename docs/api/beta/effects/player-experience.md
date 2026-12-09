@@ -43,7 +43,7 @@ Not tested yet: `subtract` and `set` results (does `set` below the current level
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12) that no XP effect existed on production predates the validator probe of 2026-12-08, which accepts `player-experience`; the wiki and the 2026-11-17 field note agree that it exists. [validator 2026-12-08]
+Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12) that no XP effect existed on production predates the validator probe of 2026-12-08, which accepts `player-experience`; the wiki and the 2026-11-17 field note agree that it exists. [tested v37 2026-12-08] [retest due]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

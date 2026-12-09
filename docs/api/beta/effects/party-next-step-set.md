@@ -27,7 +27,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-Not tested yet in this library's sources. Test plan: set it from a trigger, read the Next Step line in play, set a second one and confirm it replaces the first, then clear it, and compare `source: objective` with `source: narrative-event`. The wiki's quest guide and its narrative-event guide list the effect with `source: "objective"` and `source: "narrative-event"`. [not yet tested]
+Not tested yet in this wiki's sources. Test plan: set it from a trigger, read the Next Step line in play, set a second one and confirm it replaces the first, then clear it, and compare `source: objective` with `source: narrative-event`. The wiki's quest guide and its narrative-event guide list the effect with `source: "objective"` and `source: "narrative-event"`. [not yet tested]
 
 ### Pitfalls
 

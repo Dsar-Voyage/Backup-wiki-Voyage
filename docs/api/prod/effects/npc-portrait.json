@@ -129,11 +129,11 @@
       "page": null,
       "item": "npc-portrait",
       "section": "How it works in play",
-      "text": "Not tested yet by this library: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `../systems/portrait-swaps.md`; they are not repeated here.",
+      "text": "Not tested yet by this wiki: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `Portrait swaps: changing an NPC's picture during play`; they are not repeated here.",
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -187,7 +187,7 @@
       "text": "Same on prod, beta and alpha. Announced with the NPC trigger effects on alpha Sep 14; the 512-character URL limit on alpha Sep 15, 2026. Named portraits: prod Oct 26, Nov 2, Nov 17; beta Oct 23, Nov 16; alpha Oct 23, Nov 16, 2026.",
       "evidence": "patch",
       "date": "2026-11-16",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

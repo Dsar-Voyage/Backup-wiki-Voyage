@@ -116,7 +116,7 @@
       "text": "The bare effect validated at the draft stage on prod, beta and alpha. It also validated at draft and publish in all three places that take effects (a TriggerDefinition, a QuestTrigger and a quest's `onCompleteEffects`), and each `endScope` value alone and the combinations `players` + `won`, `players` + `lost`, `players` + `ended` and `game` + `ended` validated on all three (2026-12-08). Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -148,9 +148,9 @@
       "section": "Pitfalls",
       "text": "- If the end text is empty (`\"\"`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -160,9 +160,9 @@
       "section": "Pitfalls",
       "text": "- Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. The notes say `othersOutcome: ended` gives other players a neutral ending instead of winning.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -172,9 +172,9 @@
       "section": "Pitfalls",
       "text": "- A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -185,7 +185,7 @@
       "text": "Same shape on prod, beta and alpha. Studio's \"End of Game Rules\" introduced the effects (beta 2026-07-20, alpha 2026-07-15); the stored prod notes start in August, after this release, but prod's validator accepts them.",
       "evidence": "validator",
       "date": "2026-07-20",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     }

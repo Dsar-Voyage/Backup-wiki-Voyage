@@ -20,7 +20,7 @@ Compares the status of a narrative event. Use it to chain events, close stopped 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `NarrativeEvent` entities (see narrative-event). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `NarrativeEvent` entities (see `NarrativeEvent` record). [validator 2026-12-08]
 
 ### Shape
 
@@ -29,13 +29,11 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. One of `inactive`, `active`, `stopped`, `completed`. The validator does not check the value: `"finished"` validated and never matches. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It drew the warning `game-state.invariant.invalid-reference`: the trigger references missing narrative-events "evnt0001" (the example ids do not exist in the probe world). [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (v37 and v38): an event can end `stopped` instead of `completed` when the engine judges the player turned away; a stopped event skips `onCompleteEffects`, so flags they write are never set. Handle `stopped` with a settle trigger (field notes, v37, 2026-10-24). [tested v38 2026-10-24]
+- Tested (v37 and v38): an event can end `stopped` instead of `completed` when the engine judges the player turned away; a stopped event skips `onCompleteEffects`, so flags they write are never set. Handle `stopped` with a settle trigger (field notes, v37, 2026-10-24). [tested prod v37 2026-10-24] [retest due]
 - Tested (v38, prod, Dec 8-9, 2026): a recurring trigger restarted a completed event; a one-time trigger did not (it logged applied, status stayed completed). An event whose completion check reads the story can finish on the turn it starts. [tested prod v38 2026-12-09]
 
 Still needs a live test: the typed condition read on v38. [not yet tested]
@@ -43,7 +41,7 @@ Still needs a live test: the typed condition read on v38. [not yet tested]
 ### Pitfalls
 
 - A typo in `value` never matches and gives no warning. Fix: use only the four statuses. [validator 2026-12-08]
-- Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`. [tested]
+- Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`. [tested prod v37 2026-10] [retest due]
 
 ### Branch notes
 

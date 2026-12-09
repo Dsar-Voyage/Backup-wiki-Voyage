@@ -91,7 +91,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. `Calm` and `Fighting` validated with no other change; a trigger with an `npc-in-combat` condition and `Fighting` validated on all three branches. An empty `trackId` passed validation. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -144,7 +144,7 @@
       "item": "music-track-set",
       "section": "Pitfalls",
       "text": "- Note the stock spelling \"Travelling\" (field notes note).",
-      "evidence": "tested",
+      "evidence": "untested",
       "date": null,
       "branch": null,
       "engine": null,
@@ -157,7 +157,7 @@
       "text": "Same on prod, beta and alpha. Announced alpha July 29 and beta August 3, 2026.",
       "evidence": "patch",
       "date": "2026-08-03",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

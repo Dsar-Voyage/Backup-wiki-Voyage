@@ -24,10 +24,10 @@ Example (validated on alpha at draft and publish, 2026-12-08; on a region and a 
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026. The faction was present on the start region and the start town through this component, was known from the start (`Discovery.initialKnown` true), and was also the `faction` of the town's mayor, an NPC in the scene. So the results below do not show which link the narrator used: [tested alpha v39 2026-12-09]
 
-- Asked who runs the market and the town, a stallholder answered "Officially? The mayor wears the chain of office and the guild stamps the glass." and tied the guild to the town's trade. The narrator had already named the guild in a line it wrote for the player. [tested]
-- Gossip in the town linked the guild to the town's own secret (the guild "has been buying up every scrap of green leather cord"). [tested]
-- The journal's Factions list showed exactly this faction, with "A faction in the world" and "Type: Local" (its `factionType` is `minor`). [tested]
-- The faction's own `Secrets` did not come up in that question (see secrets). [tested]
+- Asked who runs the market and the town, a stallholder answered "Officially? The mayor wears the chain of office and the guild stamps the glass." and tied the guild to the town's trade. The narrator had already named the guild in a line it wrote for the player. [tested alpha v39 2026-12-09]
+- Gossip in the town linked the guild to the town's own secret (the guild "has been buying up every scrap of green leather cord"). [tested alpha v39 2026-12-09]
+- The journal's Factions list showed exactly this faction, with "A faction in the world" and "Type: Local" (its `factionType` is `minor`). [tested alpha v39 2026-12-09]
+- The faction's own `Secrets` did not come up in that question (see `Secrets` record). [tested alpha v39 2026-12-09]
 
 Not tested yet: a faction linked only through `FactionPresence` (no NPC link), an undiscovered faction in `FactionPresence`, and `FactionPresence` on an area. Earlier prod v38 play (Dec 2026): an undiscovered faction named by the player was discovered with a "Faction Update" card. [not yet tested]
 
@@ -35,7 +35,7 @@ Not tested yet: a faction linked only through `FactionPresence` (no NPC link), a
 
 - A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component. [validator 2026-12-08]
 - Bad faction ids are an error here but only a warning on prod and beta, so a prod-built list with a typo fails on alpha. [validator 2026-12-08]
-- Use ids, not names. [tested]
+- Use ids, not names. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 

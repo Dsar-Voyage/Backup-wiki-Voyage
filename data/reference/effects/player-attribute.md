@@ -56,7 +56,7 @@ Same shape on prod, beta and alpha. The patch notes say progression triggers can
 ## Related
 
 - [`player-skill`](player-skill.md), [`player-level`](player-level.md), `player-resource`
-- [`../systems/progression.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 - `../settings/progressionSettings.md`
 
 ## Evidence

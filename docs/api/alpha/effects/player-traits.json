@@ -98,7 +98,7 @@
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "alpha",
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -141,7 +141,7 @@
       "text": "Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08); the wiki's recipe 10 trigger with this effect validated at draft and publish on all three.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -151,9 +151,9 @@
       "section": "How it works in play",
       "text": "Tested:",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -185,9 +185,9 @@
       "section": "How it works in play",
       "text": "- Typed triggers pair with a `write-boolean` flag: the script sets the flag, a typed trigger gated on it adds the trait on the next turn (recipe 10).",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -208,9 +208,9 @@
       "section": "Pitfalls",
       "text": "- A script that pushes `{type: 'player-traits', value: '<new trait name>'}` for a record whose id the server generated silently does nothing; `check({type: 'player-traits'})` shows the id. Add and remove such traits only through typed triggers, and never hard-code a generated id (it differs per world).",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -220,9 +220,9 @@
       "section": "Pitfalls",
       "text": "- A trait added to two copies of one world through PUT got a different id in each.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -232,8 +232,8 @@
       "section": "Pitfalls",
       "text": "- `value` is an id on v38, not a name.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-12-09",
+      "branch": "prod",
       "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
@@ -242,10 +242,10 @@
       "page": null,
       "item": "player-traits",
       "section": "Branch notes",
-      "text": "Same shape on prod, beta and alpha. `player-traits` is also a condition type (`../conditions/player-traits.md`).",
+      "text": "Same shape on prod, beta and alpha. `player-traits` is also a condition type (``player-traits` condition`).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     }

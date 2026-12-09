@@ -91,7 +91,7 @@
       "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08). Used inside the wiki's quest, narrative-event, portrait-swap and trigger-builder examples, which validated at draft and publish on all three.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -113,9 +113,9 @@
       "text": "Tested (Nov-Dec 2026, prod and beta worlds, engine v37 and v38):",
       "evidence": "tested",
       "date": "2026-12",
-      "branch": "prod",
-      "engine": "v38",
-      "retest_due": false
+      "branch": "beta",
+      "engine": "v37",
+      "retest_due": true
     },
     {
       "page": null,
@@ -123,9 +123,9 @@
       "section": "How it works in play",
       "text": "- A trigger with an `action`, `action-text` or `action-success-level` condition runs in the planning phase, so its story note reaches the narrator the same turn. All other triggers run in the state phase, after the turn, and their story notes reach the following turn.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -135,9 +135,9 @@
       "section": "How it works in play",
       "text": "- One trigger applies at most 10 effects a turn, counting effects its script pushes. A script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. Put the story note first.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -147,9 +147,9 @@
       "section": "How it works in play",
       "text": "- Pairing a portrait swap with a `story` note naming the NPC makes the narrator show the change once; after the story has shown it, it carries forward.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -170,9 +170,9 @@
       "section": "How it works in play",
       "text": "- A planning-phase script reads `story-text` as empty; the narration is visible only in the state phase.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -192,11 +192,12 @@
       "item": "story",
       "section": "Pitfalls",
       "text": "- A note over 1,000 characters passes a draft validation and fails at publish. The field notes saw a 1,058-character note fail.",
-      "evidence": "validator",
-      "date": "2026-12-08",
-      "branch": "alpha",
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,
@@ -204,9 +205,9 @@
       "section": "Pitfalls",
       "text": "- Do not put an example value or a number in a story note that you do not want repeated; example values get copied into the story.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -227,9 +228,9 @@
       "section": "Pitfalls",
       "text": "- Put the most important effect first so the 10-effect cap cuts something else.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -240,7 +241,7 @@
       "text": "Same shape and limit on prod, beta and alpha.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     }

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to contribute
+    url: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/contributing.html
+    about: Every way to report a mistake, send feedback, ask for a test or send a guide, and what evidence a claim needs.
+  - name: How we verify
+    url: https://dsar-voyage.github.io/Backup-wiki-Voyage/evidence.html
+    about: What each evidence pill means, including Retest due.

@@ -164,9 +164,9 @@
       "section": "How it works in play",
       "text": "Tested:",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -201,8 +201,7 @@
       "date": null,
       "branch": null,
       "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-12-09 prod v38"
+      "retest_due": true
     },
     {
       "page": null,
@@ -221,9 +220,9 @@
       "section": "Pitfalls",
       "text": "- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -233,9 +232,9 @@
       "section": "Pitfalls",
       "text": "- A skill raised by trigger does not trigger the learning card, so the skill may not show as \"learned\" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested).",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },

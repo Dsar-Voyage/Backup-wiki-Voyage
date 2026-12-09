@@ -64,7 +64,7 @@ Not tested yet: attribute cap behavior at publish in play, voices on premades.
 
 ## Pitfalls
 
-- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade.
+- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case.
 - `traits` and `replacesNpc` links are unchecked; verify by hand.
 - Premade attributes above `maxStartingAttribute` fail at draft and publish.
 - Give a premade its skills through its traits.
@@ -75,7 +75,7 @@ Not tested yet: attribute cap behavior at publish in play, voices on premades.
 
 ## Related
 
-[trait](trait.md), [npc](npc.md), [world-voice](world-voice.md), [story-start](story-start.md), [template](template.md), [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html), [../systems/v38-entities.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
+[`Trait` record](trait.md), [`NPC` record](npc.md), [`WorldVoice` record](world-voice.md), [`StoryStart` record](story-start.md), [`Template` record](template.md), [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html), [Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
 
 ## Evidence
 

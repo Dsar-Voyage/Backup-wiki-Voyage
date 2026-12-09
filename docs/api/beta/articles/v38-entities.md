@@ -27,7 +27,7 @@ Every record in `initialGameState.entities` is keyed by its id and holds this sh
 
 World-wide settings (`storySettings`, `itemSettings`, and so on) stay as top-level sections.
 
-The server manages two marker components: `Template` on world definitions (quests, traits, triggers and the other definition types) and `Archived` on hidden entities. `Archived` is not the place flag that keeps a location off the map; for that, see [Places: hidden, discovered and moving](../guides/places.md#known-and-hidden-are-two-flags). A parent component holds the ids and order of its own children, as a Location's `areas` does on production and beta. The official agent guide ("World content shape") lists which component replaced which old list and which ones you can edit.
+The official guide says the server manages two marker components: `Template` on world definitions (quests, traits, triggers and the other definition types) and `Archived` on hidden entities. That does not mean you can leave `Template` out of a document you send: {{template-rule}} `Archived` is not the place flag that keeps a location off the map; for that, see [Places: hidden, discovered and moving](places.md#known-and-hidden-are-two-flags). A parent component holds the ids and order of its own children, as a Location's `areas` does on production and beta. The official agent guide ("World content shape") lists which component replaced which old list and which ones you can edit.
 
 ## How record ids are assigned
 
@@ -48,7 +48,7 @@ When older worlds were converted, records mostly kept their names as ids. Record
 - A skill and an ability
 - An NPC and an NPC type
 
-All premade characters also got generated ids. Links between records use these ids, not names: `NPC.type` and the `npc-type` condition take the NPC type's id, for example ([Factions, NPC types, lore and relationships](../guides/factions-and-lore.md#linking-an-npc-to-its-type)).
+All premade characters also got generated ids. Links between records use these ids, not names: `NPC.type` and the `npc-type` condition take the NPC type's id, for example ([Factions, NPC types, lore and relationships](factions-and-lore.md#linking-an-npc-to-its-type)).
 
 A record that a full-document save adds keeps its key if the key is already a valid id (eight ASCII letters, digits, underscores or hyphens); under any other key it gets a server-generated 8-character id. That id is different in each world, so a test copy and the main world get different ids for the same new record. The save response maps your key to the new id in `data.entityIds`. A December 2026 save on prod matched this: new records under 8-character keys kept them, and records under 9-character keys got generated ids.
 
@@ -66,13 +66,13 @@ Because script text is not converted, scripts see ids instead of names for these
 - For converted records with generated ids, `check({type: 'party-location'})` returns the location's id, not its display name.
 - A script that pushes `{type: 'player-traits', value: '<new trait name>'}` silently does nothing, and `check({type: 'player-traits'})` shows the id.
 
-Follow one rule when you work with new records whose ids the server generated: add, remove, and check them only through typed triggers. Let your script set a storage flag or write-boolean, and let a typed trigger read it and do the add or remove. Never hard-code a generated id, because it differs per world. If a script must name a new record, add it under your own valid 8-character key, which the official guide says is kept. [Trigger recipe 10](../guides/trigger-recipes.md#10-add-new-v38-records-through-typed-triggers) walks through the script-plus-typed-trigger pattern.
+Follow one rule when you work with new records whose ids the server generated: add, remove, and check them only through typed triggers. Let your script set a storage flag or write-boolean, and let a typed trigger read it and do the add or remove. Never hard-code a generated id, because it differs per world. If a script must name a new record, add it under your own valid 8-character key, which the official guide says is kept. [Trigger recipe 10](trigger-recipes.md#10-add-new-v38-records-through-typed-triggers) walks through the script-plus-typed-trigger pattern.
 
 ## Ordering records
 
 World lists are sorted by the `Order` component (`{"order": number}`). The order of keys inside `entities` has no meaning. Entities with no `Order` come after the sorted ones, and leaving `Order` out of an existing record keeps its position (agent guide, "JSON key order").
 
-To reorder a list without sending the whole world, call [`PATCH /worlds/{shortId}/order`](../prod/api.html#endpoint-patch-worlds-shortid-order) with `If-Match` and a body like this:
+To reorder a list without sending the whole world, call [`PATCH /worlds/{shortId}/order`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-patch-worlds-shortid-order) with `If-Match` and a body like this:
 
 ```json
 {"component": "NPC", "keys": ["npc00002", "npc00001"]}
@@ -91,7 +91,7 @@ On production and beta a Location lists its areas as `"areas": {"<areaId>": true
 
 ## Upgrades and safe saves
 
-Production moved to v38 on 2026-12-02, and the December 2 patch notes announced it: every record gets its own stable id, renames no longer break references, two records can share a name, and Studio shows a copyable id next to each record's title ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). Older worlds were upgraded when they were opened. For a short time, the production API returned v38 worlds with settings only and no records. Because of this, an old download-edit-save script could have saved a world with no records.
+Production moved to v38 on 2026-12-02, and the December 2 patch notes announced it: every record gets its own stable id, renames no longer break references, two records can share a name, and Studio shows a copyable id next to each record's title ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)). Older worlds were upgraded when they were opened. For a short time, the production API returned v38 worlds with settings only and no records. Because of this, an old download-edit-save script could have saved a world with no records.
 
 > **Warning**
 > Always download first, check `heroesVersion`, and compare record counts after any save.
@@ -105,4 +105,4 @@ Production moved to v38 on 2026-12-02, and the December 2 patch notes announced 
 - Reorder lists with `PATCH /worlds/{shortId}/order` and `{"component", "keys"}`. Areas reorder per location: by the Location's `areas` path on production and beta, by `component: "Area"` with `locationId` on alpha.
 - Always download first, check `heroesVersion`, and compare record counts after any save.
 
-**Read more:** [Building and saving a world through the Creator API](../guides/save-a-world.md), [Saving and publishing safely through the API](../guides/safe-saves.md), [Trigger recipes](../guides/trigger-recipes.md), [Region maps and world maps](../guides/region-maps.md), [Places: hidden, discovered and moving](../guides/places.md), [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md).
+**Read more:** [Building and saving a world through the Creator API](save-a-world.md), [Saving and publishing safely through the API](safe-saves.md), [Trigger recipes](trigger-recipes.md), [Region maps and world maps](region-maps.md), [Places: hidden, discovered and moving](places.md), [Factions, NPC types, lore and relationships](factions-and-lore.md).

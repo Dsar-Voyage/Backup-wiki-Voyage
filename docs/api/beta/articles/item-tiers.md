@@ -12,7 +12,7 @@ summary: "Since Voyage 2.54.7, your world must define item tiers under `itemSett
 ---
 Since Voyage 2.54.7, your world must define item tiers under `itemSettings.tiers`. Without them, the validator returns errors and your world fails validation. Existing worlds were migrated with 4 default tiers. If you rebuild a world from an older download, it lacks those tiers and fails until tiers are added.
 
-Creators can set their own tiers in Studio, with their own names, colors and estimated values, and players can filter their inventory by tier ([Prod, November 2](../prod/changelog.html#r-1566920885154349246); [Beta, October 29](../beta/changelog.html#r-1565491686082216067)). The alpha notes add value ranges and bonus limits to the Studio editor ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
+Creators can set their own tiers in Studio, with their own names, colors and estimated values, and players can filter their inventory by tier ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246); [Beta, October 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1565491686082216067)). The alpha notes add value ranges and bonus limits to the Studio editor ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)).
 
 ## Validator errors
 
@@ -39,7 +39,7 @@ An item whose `tier` names a tier the world does not define no longer blocks any
 item-tier: This tier is not configured. The item is treated as unclassified until the tier is restored.
 ```
 
-The notes match. Items with an unknown tier no longer block publishing or starting a game ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)), and creators get a warning instead ([Beta, November 30](../beta/changelog.html#r-1577047371785703614)). On alpha, items keep their bonuses and value if their tier is missing ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)).
+The notes match. Items with an unknown tier no longer block publishing or starting a game ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)), and creators get a warning instead ([Beta, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1577047371785703614)). On alpha, items keep their bonuses and value if their tier is missing ([Alpha, November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1573447846185795615)).
 
 An item with no `tier` field at all draws no warning. The starter world's item has none and validates clean.
 
@@ -58,7 +58,7 @@ In this default set, `mundane`, `artisan`, and `special` have generation allowed
 
 ## Tier fields and item assignment
 
-You store each tier under its tier key inside `itemSettings.tiers`. You set an item's tier with its `tier` field, using that tier key. The rest of the item record is in [Items](../guides/items.md).
+You store each tier under its tier key inside `itemSettings.tiers`. You set an item's tier with its `tier` field, using that tier key. The rest of the item record is in [Items](items.md).
 
 The following tier fields and limits are probed values:
 
@@ -92,7 +92,7 @@ Here is the structure of the `mundane` tier using its migrated default values an
 }
 ```
 
-For item records, tier-based item art, how the AI picks a tier and value for new items, and reward caps, see [Items](../guides/items.md).
+For item records, tier-based item art, how the AI picks a tier and value for new items, and reward caps, see [Items](items.md).
 
 ## Unknown field warnings in Voyage 2.54.7
 
@@ -113,4 +113,4 @@ If your world still includes any of these fields, they produce `"unknown field"`
 - You set an item's tier with its `tier` field using the tier key. Studio has a tier editor.
 - In Voyage 2.54.7, `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability` became `"unknown field"` warnings.
 
-**Read more:** [Items](../guides/items.md), [Limits](../reference/limits.md), [itemSettings](../prod/settings/itemSettings.html).
+**Read more:** [Items](items.md), [Limits](limits.md), [itemSettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/itemSettings.html).

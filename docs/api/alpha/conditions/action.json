@@ -55,7 +55,7 @@
       "page": null,
       "item": "action",
       "section": "Where it lives",
-      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases).",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases).",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "alpha",
@@ -135,7 +135,7 @@
       "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -146,7 +146,7 @@
       "text": "- Tested (field notes, v37, 2026-10-19): the judge is unreliable for player commands. \"Twenty-one days later.\" was judged not to be a time skip. Gate commands with a typed `action-text` regex and parse them strictly in the script.",
       "evidence": "tested",
       "date": "2026-10-19",
-      "branch": null,
+      "branch": "prod",
       "engine": "v37",
       "retest_due": true
     },
@@ -156,10 +156,10 @@
       "section": "How it works in play",
       "text": "- Keep a test list of lines that must not trigger the command.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-19",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-19 prod v37"
     },
     {
@@ -170,7 +170,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -181,19 +181,19 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
       "page": null,
       "item": "action",
       "section": "Pitfalls",
-      "text": "- Using `action` to catch exact commands misses variants. Fix: use action-text with a regex, and keep `action` for fuzzy intent.",
+      "text": "- Using `action` to catch exact commands misses variants. Fix: use `action-text` condition with a regex, and keep `action` for fuzzy intent.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-19",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-19 prod v37"
     },
     {
@@ -214,7 +214,7 @@
       "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     }

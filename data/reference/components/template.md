@@ -13,12 +13,14 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.htm
 
 ## What it is
 
-`Template` is an empty marker the server adds to world definitions: records that define things the game later copies or instantiates (quests, traits, items, triggers, game modes ...). Downloaded worlds carry `"Template": {}` next to the record component. A creator sends it as `{}`.
+`Template` is an empty marker on world definitions: records that define things the game later copies or instantiates (quests, traits, items, triggers, game modes ...). Downloaded worlds carry `"Template": {}` next to the record component. A creator sends it as `{}`.
+
+Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.
 
 ## Where it lives
 
 - `initialGameState.entities.<id>.components.Template`, value `{}`.
-- Present on 9,849 surveyed records. The agent guide marks these types as world definitions (server adds `Template`): `ItemDefinition`, `NPCType`, `Resource`, `Skill`, `Ability`, `StoryStart`, `GameMode`, `Trait`, `TraitCategory`, `PremadeCharacter`, `Quest`, `Arc`, `QuestTrigger`, `TriggerDefinition`, `NarrativeEvent`, `WorldVoice`. Not on `Realm`, `Region`, `Location`, `Area`, `Faction`, `NPC`, `WorldLore`, `Transform`, `Party`, `PlayerCharacter`.
+- Present on 9,849 surveyed records. The agent guide marks these types as world definitions (they carry `Template`): `ItemDefinition`, `NPCType`, `Resource`, `Skill`, `Ability`, `StoryStart`, `GameMode`, `Trait`, `TraitCategory`, `PremadeCharacter`, `Quest`, `Arc`, `QuestTrigger`, `TriggerDefinition`, `NarrativeEvent`, `WorldVoice`. Not on `Realm`, `Region`, `Location`, `Area`, `Faction`, `NPC`, `WorldLore`, `Transform`, `Party`, `PlayerCharacter`.
 - Its twin marker `Archived` (server managed, for hidden entities) is a different thing from a hidden location.
 
 ## Shape
@@ -41,7 +43,7 @@ Not tested as a behavior. The validator behavior is documented: records of a def
 
 ## Related
 
-[order](order.md), [quest](quest.md), [trait](trait.md), [narrative-event](narrative-event.md), [trigger-definition](trigger-definition.md), [../systems/save-a-world.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/save-a-world.html), [../systems/v38-entities.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
+[`Order` record](order.md), [`Quest` record](quest.md), [`Trait` record](trait.md), [`NarrativeEvent` record](narrative-event.md), [`TriggerDefinition` record](trigger-definition.md), [Building and saving a world through the Creator API](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/save-a-world.html), [Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
 
 ## Evidence
 

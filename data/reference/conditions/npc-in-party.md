@@ -17,7 +17,7 @@ Checks whether an NPC is a member of the party. Use it with `anyPartyNPC` to hea
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -59,10 +59,10 @@ Still needs a live test: typed condition behavior.
 
 ## Related
 
-- [npc](../components/npc.md)
-- [npc-in-scene](npc-in-scene.md)
+- [`NPC` record](../components/npc.md)
+- [`npc-in-scene` condition](npc-in-scene.md)
 - [npc-in-party effect](../effects/npc-in-party.md)
-- [npc-health](npc-health.md)
+- [`npc-health` condition](npc-health.md)
 
 ## Evidence
 

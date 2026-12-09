@@ -17,7 +17,7 @@ Checks whether the player has discovered a realm, region, location, faction or N
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). Set by the [known-entity effect](../effects/known-entity.md) and by the `initialKnown` flag on records.
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). Set by the [known-entity effect](../effects/known-entity.md) and by the `initialKnown` flag on records.
 
 ## Shape
 
@@ -64,7 +64,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ## Related
 
 - [known-entity effect](../effects/known-entity.md)
-- [location-hidden](../effects/location-hidden.md)
+- [`location-hidden` effect](../effects/location-hidden.md)
 - [places](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
 
 ## Evidence

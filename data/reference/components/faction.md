@@ -18,7 +18,7 @@ A faction is a group (a guild, a house, a gang) that NPCs belong to and regions 
 ## Where it lives
 
 - Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown.
-- Alpha: `Faction` holds only `factionType`; text lives in [name](name.md), [description](description.md), [secrets](secrets.md), [discovery](discovery.md), optional [transform](transform.md) on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with [faction-presence](faction-presence.md). A faction entity has no `Place`.
+- Alpha: `Faction` holds only `factionType`; text lives in [`Name` record](name.md), [`Description` record](description.md), [`Secrets` record](secrets.md), [`Discovery` record](discovery.md), optional [`Transform` record](transform.md) on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with [`FactionPresence` record](faction-presence.md). A faction entity has no `Place`.
 - Not a world definition: no `Template`. Creator-editable.
 
 ## Shape
@@ -68,11 +68,11 @@ Not tested yet: how faction text steers the narrator, `Region.factions` and `Loc
 
 ## Branch notes
 
-- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see [faction-presence](faction-presence.md), [secrets](secrets.md)). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested).
+- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see [`FactionPresence` record](faction-presence.md), [`Secrets` record](secrets.md)). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested).
 
 ## Related
 
-[npc](npc.md), [region](region.md), [location](location.md), [faction-presence](faction-presence.md), [discovery](discovery.md), [secrets](secrets.md), [npc-type](npc-type.md), [world-lore](world-lore.md), [../systems/factions-and-lore.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html), [../effects/known-entity.md](../effects/known-entity.md)
+[`NPC` record](npc.md), [`Region` record](region.md), [`Location` record](location.md), [`FactionPresence` record](faction-presence.md), [`Discovery` record](discovery.md), [`Secrets` record](secrets.md), [`NPCType` record](npc-type.md), [`WorldLore` record](world-lore.md), [Factions, NPC types, lore and relationships](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html), [`known-entity` effect](../effects/known-entity.md)
 
 ## Evidence
 

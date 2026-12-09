@@ -148,9 +148,9 @@
       "section": "How it works in play",
       "text": "- The text box still took typing, but the send button was disabled and Enter did nothing, so play is over in practice.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -160,9 +160,9 @@
       "section": "How it works in play",
       "text": "- With the `end` instructions empty (`\"\"`) the ending still came, closed by a short narrator paragraph. You get no say over the last lines that way.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -181,7 +181,7 @@
       "page": null,
       "item": "end-game",
       "section": "How it works in play",
-      "text": "- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this library does not test multiplayer), what `endScope` defaults to, and which players `players` covers.",
+      "text": "- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this wiki does not test multiplayer), what `endScope` defaults to, and which players `players` covers.",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -194,9 +194,9 @@
       "section": "Pitfalls",
       "text": "- Empty `end` text still ends the game but gives a generic closing paragraph. Write the instruction.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -231,8 +231,7 @@
       "date": null,
       "branch": "prod",
       "engine": null,
-      "retest_due": false,
-      "item_last_tested": "2026-12-09 prod v38"
+      "retest_due": false
     }
   ],
   "links": {

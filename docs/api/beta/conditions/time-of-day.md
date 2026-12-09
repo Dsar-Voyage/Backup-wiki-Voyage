@@ -19,7 +19,7 @@ Compares the time-of-day band. Use it for night-only scenes, shop hours and swap
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the time-of-day effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `time-of-day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 ### Shape
 
@@ -27,15 +27,13 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. The seven bands are `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight`. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Round 5 (2026-12-09, prod v38): a night image does not switch back by itself. A place with only a night `location-image` trigger kept the night image the next morning and on return. A paired morning trigger restored the day image. A trigger with only a `time-of-day` condition fires every matching turn wherever the party is and still changes the named place; add `party-location` to limit it. The area image switched to night; its return to day was not confirmed on screen (crossfade still running). [tested prod v38 2026-12-09]
 - Tested (v38, prod, Dec 8-9, 2026): setting time-of-day to night held on the next turn. Narration of hours passing moved Noon to Afternoon; "I wait for one hour" moved morning to noon. [tested prod v38 2026-12-09]
-- Tested (v38): the planning phase sees the band from before the turn's change, the state phase after it. [tested v38]
+- Tested (v38): the planning phase sees the band from before the turn's change, the state phase after it. [tested prod v38 2026-12-09]
 - Tested (field notes, v36-v37): the band follows the prose; the opening names it (Morning if it names none); distance does not move it. [tested v37] [retest due]
 
 Still needs a live test: regex over bands; midnight vs night boundary. [not yet tested]
@@ -43,7 +41,7 @@ Still needs a live test: regex over bands; midnight vs night boundary. [not yet 
 ### Pitfalls
 
 - The validator has no `season` or `weather` condition type. Fix: track them with `read-string`. [validator 2026-12-08]
-- Field notes written in Oct 2026 (v36-v37) say no effect sets the band. That was before trigger time controls reached prod on Oct 26, 2026; on v38 the `time-of-day` effect works (see Branch notes). [tested prod v38 2026-10-26]
+- Field notes written in Oct 2026 (v36-v37) say no effect sets the band. That was before trigger time controls reached prod on Oct 26, 2026; on v38 the `time-of-day` effect works (see Branch notes). [tested prod v37 2026-10-26] [retest due]
 
 ### Branch notes
 

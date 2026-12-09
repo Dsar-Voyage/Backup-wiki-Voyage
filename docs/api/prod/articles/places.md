@@ -14,7 +14,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: known-entity set false on a known location changed nothing visible"
 summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how alpha's V39 layout stores the same flags."
 ---
-A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](../effects.html#e-known-entity) (effect and [condition](../conditions.html#c-known-entity)), [`location-hidden`](../effects.html#e-location-hidden) and [`location-move`](../effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
+A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-known-entity) (effect and [condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-known-entity)), [`location-hidden`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-hidden) and [`location-move`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
 All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
 
@@ -25,17 +25,17 @@ All shapes on this page validated at the draft and publish stages on prod, beta 
 | Known | `initialKnown` | `known-entity` | `known-entity` | Realms, regions, locations, factions, NPCs |
 | Hidden | `hidden` (locations only) | `location-hidden` | none | Locations only |
 
-**Known** is discovery. Undiscovered realms and their maps stay hidden until players find them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). Undiscovered regions show as fog with a "?" ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). The alpha notes add that images of undiscovered regions, locations and areas stay hidden in play, and that the narrator gets no details about undiscovered neighboring regions ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
+**Known** is discovery. Undiscovered realms and their maps stay hidden until players find them ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067)). Undiscovered regions show as fog with a "?" ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). The alpha notes add that images of undiscovered regions, locations and areas stay hidden in play, and that the narrator gets no details about undiscovered neighboring regions ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)).
 
-**Hidden** keeps a location out of normal discovery until a trigger reveals it ([Prod, October 19](../prod/changelog.html#r-1561835820418338956); [Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). The alpha notes say the party's current location always stays visible.
+**Hidden** keeps a location out of normal discovery until a trigger reveals it ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956); [Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803)). The alpha notes say the party's current location always stays visible.
 
-In a December 2026 prod test, a location that was known but hidden did not appear on the map or in the journal. Setting [`location-hidden`](../effects.html#e-location-hidden) to false put it in the journal. Hidden wins over known.
+In a December 2026 prod test, a location that was known but hidden did not appear on the map or in the journal. Setting [`location-hidden`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-hidden) to false put it in the journal. Hidden wins over known.
 
 ## Setting the starting state
 
 On prod and beta, `initialKnown` is a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`, so areas have no known flag of their own. A string such as `"no"` failed with "Expecting boolean".
 
-In our field survey, every location, realm and faction carried `initialKnown`, and most regions did (582 of 765). On a test world in October 2026 we saw a draft migration rename the older `known` field to `initialKnown` on NPCs, locations, factions, regions and realms. The alpha notes name `initialKnown` as the JSON field ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). They also say new realms and regions start with Known turned off, while new locations still start known ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). We take Studio's Known setting to be `initialKnown`, but no source says so outright. Prod and beta have no matching note about the new defaults.
+In our field survey, every location, realm and faction carried `initialKnown`, and most regions did (582 of 765). On a test world in October 2026 we saw a draft migration rename the older `known` field to `initialKnown` on NPCs, locations, factions, regions and realms. The alpha notes name `initialKnown` as the JSON field ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)). They also say new realms and regions start with Known turned off, while new locations still start known ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)). We take Studio's Known setting to be `initialKnown`, but no source says so outright. Prod and beta have no matching note about the new defaults.
 
 `hidden` is a boolean on `Location` only. On `Region`, `Realm`, `Faction`, `Area` and `NPC` it drew `game-state.schema.unknown-field` ("may have no effect"). Neither surveyed world uses it.
 
@@ -112,17 +112,17 @@ The notes describe other ways a place becomes known. A December 2026 prod test c
 
 What the notes say:
 
-- Regions and their realms are discovered when the narrator mentions them in the story ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). On alpha it is the latest story message, and the realm is discovered even when the region was already known ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
-- In-game Studio can reveal an undiscovered region on the party map ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). The alpha note adds that this does not reveal the region's locations or move the party ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)).
+- Regions and their realms are discovered when the narrator mentions them in the story ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). On alpha it is the latest story message, and the realm is discovered even when the region was already known ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)).
+- In-game Studio can reveal an undiscovered region on the party map ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)). The alpha note adds that this does not reveal the region's locations or move the party ([Alpha, November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1573447846185795615)).
 - The notes do not say that mentioning a location discovers it. For a location you want found at a story beat, a trigger is the documented route.
 
-For NPCs: premade NPCs that begin undiscovered appear in the journal after their first encounter ([Prod, August 12](../prod/changelog.html#r-1537166299162091530)), and in our live play unknown NPCs were revealed when the party met them. Quests no longer mention factions the party has not discovered ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
+For NPCs: premade NPCs that begin undiscovered appear in the journal after their first encounter ([Prod, August 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1537166299162091530)), and in our live play unknown NPCs were revealed when the party met them. Quests no longer mention factions the party has not discovered ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)).
 
-How undiscovered regions look on the map is covered in [Region maps](../guides/region-maps.md#undiscovered-regions).
+How undiscovered regions look on the map is covered in [Region maps](region-maps.md#undiscovered-regions).
 
 ## Moving a location
 
-`location-move` moves a location around the map or into another region, for example a traveling ship ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it ([Alpha, November 7](../alpha/changelog.html#r-1568712418807382127)). In a December 2026 prod test, `add` 5 to `x` moved a ship from x 40 to 45, and again to 50 with the party aboard; the party stayed aboard. A `set` with another `region` and new `x` and `y` moved the ship into that region with the party still aboard, and the map then showed the new region. Coordinates are local to the region: the validator warns `invalid-map` when a location is more than 50 units from the region's center.
+`location-move` moves a location around the map or into another region, for example a traveling ship ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). The alpha notes add that its areas stay attached and that parties and NPCs inside move with it ([Alpha, November 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1568712418807382127)). In a December 2026 prod test, `add` 5 to `x` moved a ship from x 40 to 45, and again to 50 with the party aboard; the party stayed aboard. A `set` with another `region` and new `x` and `y` moved the ship into that region with the party still aboard, and the map then showed the new region. Coordinates are local to the region: the validator warns `invalid-map` when a location is more than 50 units from the region's center.
 
 The validator's own description of the effect is cut short, so we probed it field by field:
 
@@ -175,18 +175,18 @@ These two triggers validated at the draft and publish stages on all three branch
 
 The alpha note's example names the location by its display name. A `location` value that is not a location id drew the "references missing locations" warning in our probes, so use the id.
 
-There is no `region-move` or `area-move` effect. Both failed as unknown types. To move NPCs onto the scene strip, use `npc-placement`; see [The scene strip and NPC placement](../engine/scene-strip.md).
+There is no `region-move` or `area-move` effect. Both failed as unknown types. To move NPCs onto the scene strip, use `npc-placement`; see [The scene strip and NPC placement](scene-strip.md).
 
 ## Changing a place's image
 
-`location-image` sets a location's image, or an area's with the optional `area` field: `location`, `operator: "set"`, `value`. Link rules and display settings are in [Region maps](../guides/region-maps.md#location-and-area-art-in-play), and a night-image example is in [Time and the clock](../engine/time-and-clock.md#example-triggers). Our probes added two cases:
+`location-image` sets a location's image, or an area's with the optional `area` field: `location`, `operator: "set"`, `value`. Link rules and display settings are in [Region maps](region-maps.md#location-and-area-art-in-play), and a night-image example is in [Time and the clock](time-and-clock.md#example-triggers). Our probes added two cases:
 
 - An empty or off-site `value` failed with `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL."
 - An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
 
 ## On alpha (V39)
 
-Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](../reference/scene-objects.md). For this page, two components matter:
+Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. The component table and a full region example are in [Region maps: On alpha (v39)](region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html). For this page, two components matter:
 
 - **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The alpha starter world puts `Discovery` on the realm, region, location and faction. It is optional: the location and region validated without it.
 - **`PlacePaths`** holds `placeIds`, the places an area connects to. An empty one failed ("Expecting Array<string>"), and an id that is not a place failed with `game-state.entity.invariant` ("Expected … to reference an entity with Place").
@@ -231,17 +231,17 @@ The trigger effects and the condition have the same shapes, the same warnings an
 | Starting hidden flag | `Location.hidden` | Same as production | `Discovery.hidden` |
 | `initialKnown` on an Area | unknown-field warning | unknown-field warning | `Discovery` on an Area validates |
 | `known-entity`, `location-hidden`, `location-move`, `location-image` | Same shapes and messages | Same | Same |
-| Hidden locations announced | [October 19](../prod/changelog.html#r-1561835820418338956) | [October 16](../beta/changelog.html#r-1560754365873127505) | [October 14](../alpha/changelog.html#r-1560070156540190803) |
-| Undiscovered realms stay hidden | [October 26](../prod/changelog.html#r-1564325848658477067) | [October 23](../beta/changelog.html#r-1563307165496770641) | [October 21](../alpha/changelog.html#r-1562626488275312700) |
-| Regions discovered by mention | [November 2](../prod/changelog.html#r-1566920885154349246) | [October 29](../beta/changelog.html#r-1565491686082216067) | [October 28](../alpha/changelog.html#r-1565176408903389375) |
-| `location-move` announced | [November 13](../prod/changelog.html#r-1570977160317898936) | [November 9](../beta/changelog.html#r-1569501425837285398) | [November 7](../alpha/changelog.html#r-1568712418807382127) |
-| Studio reveals a region | [December 2](../prod/changelog.html#r-1577843894308306964) | [November 30](../beta/changelog.html#r-1577047371785703614) | [November 20](../alpha/changelog.html#r-1573447846185795615) |
-| New realms and regions start unknown | no note | no note | [October 28](../alpha/changelog.html#r-1565176408903389375) |
+| Hidden locations announced | [October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956) | [October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1560754365873127505) | [October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803) |
+| Undiscovered realms stay hidden | [October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067) | [October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1563307165496770641) | [October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700) |
+| Regions discovered by mention | [November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246) | [October 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1565491686082216067) | [October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375) |
+| `location-move` announced | [November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936) | [November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1569501425837285398) | [November 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1568712418807382127) |
+| Studio reveals a region | [December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964) | [November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1577047371785703614) | [November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1573447846185795615) |
+| New realms and regions start unknown | no note | no note | [October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375) |
 
 ## Don't confuse these
 
-- **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. See [Region maps](../guides/region-maps.md#what-a-region-holds).
-- **`Archived`** is a server-managed marker the agent guide gives for hidden entities. The guide does not link it to hidden locations. See [Working with the v38 entity format](../guides/v38-entities.md#entity-structure).
+- **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. See [Region maps](region-maps.md#what-a-region-holds).
+- **`Archived`** is a server-managed marker the agent guide gives for hidden entities. The guide does not link it to hidden locations. See [Working with the v38 entity format](v38-entities.md#entity-structure).
 - **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself.
 
 ## Summary
@@ -253,4 +253,4 @@ The trigger effects and the condition have the same shapes, the same warnings an
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.
 - In play, one story mention discovered an undiscovered location, region and realm. A hidden location stays off the map and journal even when known. A moved location carries a party that is aboard.
 
-**Read more:** [Realms: parallel worlds and realm travel](../guides/realms.md), [Region maps and world maps](../guides/region-maps.md), [The scene strip and NPC placement](../engine/scene-strip.md), [Working with the v38 entity format](../guides/v38-entities.md), [Time and the clock](../engine/time-and-clock.md), [Scene objects and the story header](../reference/scene-objects.md), [Trigger recipes](../guides/trigger-recipes.md), [Areas without a location](../reference/orphan-areas.md).
+**Read more:** [Realms: parallel worlds and realm travel](realms.md), [Region maps and world maps](region-maps.md), [The scene strip and NPC placement](scene-strip.md), [Working with the v38 entity format](v38-entities.md), [Time and the clock](time-and-clock.md), [Scene objects and the story header](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html), [Trigger recipes](trigger-recipes.md), [Areas without a location](orphan-areas.md).

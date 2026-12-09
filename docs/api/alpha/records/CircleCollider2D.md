@@ -30,8 +30,8 @@ Not tested yet: large radii (10 and more), overlap of two circles, and any effec
 
 ## Pitfalls
 
-- Do not assume this is a scene collider. The scene components (`Scene`, `Camera`, `Label`, `Image`, mesh) are a different feature (see ../systems/scene-objects.md). [tested]
-- Do not expect a bigger pin from a small radius change: 1 and 3 looked the same. [tested]
+- Do not assume this is a scene collider. The scene components (`Scene`, `Camera`, `Label`, `Image`, mesh) are a different feature (see Scene objects and the story header). [tested alpha v39 2026-12-09]
+- Do not expect a bigger pin from a small radius change: 1 and 3 looked the same. [tested alpha v39 2026-12-09]
 - Keep the units in line with surveyed worlds; copy a real location's value instead of guessing. [survey]
 
 ## Branch notes

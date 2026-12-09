@@ -129,7 +129,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. A version with an `npc-in-scene` condition on `anySceneNPC` and this effect on `satisfyingNPCs` also validated (draft and publish, all three branches). One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -164,8 +164,7 @@
       "date": null,
       "branch": null,
       "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-12-09 prod v38"
+      "retest_due": true
     },
     {
       "page": null,
@@ -184,9 +183,9 @@
       "section": "Pitfalls",
       "text": "- No stage effect. `npc-relationship-stage` is rejected as an effect on all three branches. To move an NPC to a stage, `set` a score inside that stage's range.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -219,7 +218,7 @@
       "text": "Same on prod, beta and alpha. Announced alpha Jul 13, 2026 (relationship triggers); small gains stop being lost in prod Oct 5 and alpha Sep 27.",
       "evidence": "patch",
       "date": "2026-07-13",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

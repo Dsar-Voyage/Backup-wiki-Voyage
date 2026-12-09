@@ -48,13 +48,13 @@ Example (a second resource, validated at draft and publish on prod, beta and alp
 
 ### How it works in play
 
-Not tested as a record in live play. Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see ../systems/trigger-phases.md); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar. [not yet tested]
+Not tested as a record in live play. Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see Trigger phases and same-turn order); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar. [not yet tested]
 
 Patch notes (not tested): description shows on an info icon (Prod Nov 9); a world update no longer changes resources in running games (Prod Dec 5); rest respects resources set not to recover (Beta Jun 4, field not named). [patch note, untested]
 
 ### Pitfalls
 
-- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [not yet tested]
+- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-08]
 - Keep one `isHealth` resource and avoid ids that differ only in case (alpha fixed this Nov 13; prod/beta notes silent). [not yet tested]
 - Test changes in a new game: running games keep their old resources. [not yet tested]
 - A clamp on a narrator-changed resource belongs in the planning phase of the next turn. [not yet tested]
@@ -68,4 +68,4 @@ Evidence:
 - Wiki progression article ("Resources"); live level-up test Dec 8-9, 2026 (prod v38).
 - Patch notes: Prod Nov 9, Nov 17, Dec 5; Alpha Nov 7, Nov 13, Dec 1; Beta Jun 4.
 
-Key rule: Keep `"Template": {}` on every Resource. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

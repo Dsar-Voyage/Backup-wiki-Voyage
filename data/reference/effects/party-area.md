@@ -38,7 +38,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - v37 production play, 2026-11-17: a typed `party-area` effect lost to the narrator's own `<arrival>` into another area on the same turn.
 - The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead.
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: from the wilderness, a planning-phase trigger set `party-area` alone to an area of another location (the Toll Booth of Heron Ferry), with the action text "I wander off toward the toll booth." The party ended at Heron Ferry, Toll Booth (header, `party-location` and `party-area` all agreed, Travel Update "The party has arrived at Heron Ferry."). But a planning-phase script that ran before this trigger already read Heron Ferry and the Toll Booth, so the engine's own travel did the trip; the effect alone was not isolated.
-- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see [party-location](party-location.md)).
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see [`party-location` effect](party-location.md)).
 - Not tested yet: the effect alone with no competing travel or arrival (action text "I wait"), on v38, and alone to an area of a different location.
 
 ## Pitfalls

@@ -79,7 +79,7 @@ Not tested yet on alpha: discovery by story mention; `known-entity` set false; `
 
 ## Related
 
-[place](place.md), [location](location.md), [region](region.md), [realm](realm.md), [faction](faction.md), [../effects/known-entity.md](../effects/known-entity.md), [../effects/location-hidden.md](../effects/location-hidden.md), [../conditions/known-entity.md](../conditions/known-entity.md), [../systems/places.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
+[`Place` record](place.md), [`Location` record](location.md), [`Region` record](region.md), [`Realm` record](realm.md), [`Faction` record](faction.md), [`known-entity` effect](../effects/known-entity.md), [`location-hidden` effect](../effects/location-hidden.md), [`known-entity` condition](../conditions/known-entity.md), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
 
 ## Evidence
 

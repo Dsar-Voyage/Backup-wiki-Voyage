@@ -17,7 +17,7 @@ Compares a player's level in one skill. Use it to branch on trained skills or ga
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). References `Skill` entities (see [skill](../components/skill.md)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). References `Skill` entities (see [`Skill` record](../components/skill.md)).
 
 ## Shape
 
@@ -58,10 +58,10 @@ Still needs a live test: whether item bonuses count in the value; multiplayer ta
 
 ## Related
 
-- [skill](../components/skill.md)
+- [`Skill` record](../components/skill.md)
 - [skill-checks](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
-- [action-success-level](action-success-level.md)
-- [player-level](player-level.md)
+- [`action-success-level` condition](action-success-level.md)
+- [`player-level` condition](player-level.md)
 
 ## Evidence
 

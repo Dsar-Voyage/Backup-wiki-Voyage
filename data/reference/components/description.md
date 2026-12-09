@@ -18,7 +18,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ## Where it lives
 
 - `initialGameState.entities.<id>.components.Description`, one field, `text`.
-- Required on every place role ([place](place.md)); the starter faction carries it too. Hidden text goes in [secrets](secrets.md), not here.
+- Required on every place role ([`Place` record](place.md)); the starter faction carries it too. Hidden text goes in [`Secrets` record](secrets.md), not here.
 
 ## Shape
 
@@ -62,7 +62,7 @@ Not tested yet: realm text; a region text test that asks about the region's look
 
 ## Related
 
-[name](name.md), [secrets](secrets.md), [place](place.md), [faction](faction.md), [visual-tags](visual-tags.md), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [../systems/limits.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html)
+[`Name` record](name.md), [`Secrets` record](secrets.md), [`Place` record](place.md), [`Faction` record](faction.md), [`VisualTags` record](visual-tags.md), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [Limits](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html)
 
 ## Evidence
 

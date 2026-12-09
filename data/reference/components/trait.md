@@ -71,7 +71,7 @@ Not tested yet: `levelUpTraitPool` picks, `requirements` on traits in the creato
 ## Pitfalls
 
 - Link ids are warnings when broken (`invalid-reference`), not errors.
-- A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits ([../systems/v38-entities.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)).
+- A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits ([Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)).
 - Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first").
 - Removing a creator option strands it in old characters and premades (field notes, v37).
 - `unlockedBy` and `excludedBy` accept story start ids too.
@@ -82,7 +82,7 @@ Not tested yet: `levelUpTraitPool` picks, `requirements` on traits in the creato
 
 ## Related
 
-[trait-category](trait-category.md), [premade-character](premade-character.md), [story-start](story-start.md), [skill](skill.md), [ability](ability.md), [resource](resource.md), [item-definition](item-definition.md), [world-lore](world-lore.md), [template](template.md), [../effects/player-traits.md](../effects/player-traits.md), [../conditions/player-traits.md](../conditions/player-traits.md), [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html), [../systems/narrator-reliability.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
+[`TraitCategory` record](trait-category.md), [`PremadeCharacter` record](premade-character.md), [`StoryStart` record](story-start.md), [`Skill` record](skill.md), [`Ability` record](ability.md), [`Resource` record](resource.md), [`ItemDefinition` record](item-definition.md), [`WorldLore` record](world-lore.md), [`Template` record](template.md), [`player-traits` effect](../effects/player-traits.md), [`player-traits` condition](../conditions/player-traits.md), [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html), [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
 
 ## Evidence
 

@@ -42,13 +42,13 @@ In a world document, that looks like this:
 - `operator` is always `"set"`. In our October 2026 validator runs, `"clear"` and `"reset"` were rejected.
 - `value` is the new picture's link, or the key of one of the NPC's named portraits (below).
 
-Patch notes added the effect on alpha on [September 14](../alpha/changelog.html#r-1549224253537263636) and on production on [September 21](../prod/changelog.html#r-1551680245076074636), 2026. Since [September 15](../alpha/changelog.html#r-1549575096572842184) (alpha), the link can be up to 512 characters.
+Patch notes added the effect on alpha on [September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1549224253537263636) and on production on [September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636), 2026. Since [September 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1549575096572842184) (alpha), the link can be up to 512 characters.
 
 There is no undo. To go back, set the original picture again with a second swap.
 
 ## Named portraits
 
-Studio can hold up to eight named portraits per NPC, with a starting portrait, and triggers can switch between them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); [Beta, October 23](../beta/changelog.html#r-1563307165496770641); [Alpha, October 23](../alpha/changelog.html#r-1563344169684967454)). In the world file they are the NPC's `portraits` field, an object that maps each portrait's name to its link. A trigger then switches by name:
+Studio can hold up to eight named portraits per NPC, with a starting portrait, and triggers can switch between them ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067); [Beta, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1563307165496770641); [Alpha, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1563344169684967454)). In the world file they are the NPC's `portraits` field, an object that maps each portrait's name to its link. A trigger then switches by name:
 
 ```json
 "npc00001": {
@@ -83,7 +83,7 @@ This NPC and a trigger with that effect validated at draft and publish on prod, 
 - **No starting-portrait field found.** Eight likely names, such as `startingPortrait`, `defaultPortrait` and `activePortrait`, each drew `game-state.schema.unknown-field`. We did not find how the file marks the starting portrait.
 - **NPCs only.** `portraits` on a `PremadeCharacter` drew `unknown-field`.
 
-Publishing prepares visual novel cutouts for named portraits ahead of time, so the first switch does not wait; existing worlds get this when they are republished ([Prod, November 17](../prod/changelog.html#r-1572338754666889256); [Beta, November 16](../beta/changelog.html#r-1572029541562716392); [Alpha, November 16](../alpha/changelog.html#r-1572046889065644044)). The Studio Agent can create and switch named portraits too ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). We have not tested a switch by key in play.
+Publishing prepares visual novel cutouts for named portraits ahead of time, so the first switch does not wait; existing worlds get this when they are republished ([Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256); [Beta, November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1572029541562716392); [Alpha, November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572046889065644044)). The Studio Agent can create and switch named portraits too ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). We have not tested a switch by key in play.
 
 ## Use the full official link
 
@@ -91,13 +91,13 @@ When `value` is a link rather than a named-portrait key, it must be a full Latit
 
 This matters when you swap back. An NPC's own picture lives in its record's `portraitUrl` field. Record image fields are stored as short links, but the effect needs the full link. Write the full form of the original picture into the swap-back effect, or store the everyday picture as a named portrait too and swap back by its key.
 
-The image must also be uploaded and approved for this world first. Use the `NPC_PORTRAIT` upload target, which needs at least 600 x 600 pixels and recommends 750 x 1000. Approval is per world, and uploads have a daily cap. See [Images and uploads](../engine/images-uploads.md).
+The image must also be uploaded and approved for this world first. Use the `NPC_PORTRAIT` upload target, which needs at least 600 x 600 pixels and recommends 750 x 1000. Approval is per world, and uploads have a daily cap. See [Images and uploads](images-uploads.md).
 
 ## Pair every swap with a story note
 
 The swap changes what players see. To make the narrator mention the new look, add a short `story` effect to the same trigger so the story shows the change once. After the story has shown a change, it carries forward.
 
-Name the NPC in the note. A note that describes someone without a name can make Voyage create a stand-in NPC card. See [NPC records](../engine/npc-records.md).
+Name the NPC in the note. A note that describes someone without a name can make Voyage create a stand-in NPC card. See [NPC records](npc-records.md).
 
 Here is a one-time swap that uses the starter world's ids:
 
@@ -133,11 +133,11 @@ Typical uses:
 
 Pick a condition that matches the moment:
 
-- **Story conditions.** [`story`](../conditions.html#c-story) with a `query`, as in the starter world's trigger, or [`action`](../conditions.html#c-action).
-- **NPC state.** [`npc-health`](../conditions.html#c-npc-health), [`npc-in-party`](../conditions.html#c-npc-in-party), [`npc-in-scene`](../conditions.html#c-npc-in-scene), [`npc-location`](../conditions.html#c-npc-location) and [`npc-relationship`](../conditions.html#c-npc-relationship) are in the validator's condition list on all three branches.
-- **Relationship stage.** [`npc-relationship-stage`](../conditions.html#c-npc-relationship-stage) is in the validator's condition list on all three branches, and a direct check accepted it: `{"type": "npc-relationship-stage", "npc": "npc00001", "operator": "equals", "value": "Friendly"}` validated at draft and publish. The value must be a stage name from the world's `relationshipStages`; an unknown name drew the warning `game-state.invariant.invalid-reference`. Stage rules and renaming are in [Relationship stages](../guides/factions-and-lore.md#relationship-stages). The notes added it on alpha on [July 13](../alpha/changelog.html#r-1526332385954893985).
-- **Time of day.** [`time-of-day`](../conditions.html#c-time-of-day) is accepted on prod, beta and alpha. See [Time and the clock](../engine/time-and-clock.md).
-- **Quest progress and stored values.** [`quest-status`](../conditions.html#c-quest-status) takes a `questId`, and [`read-boolean`](../conditions.html#c-read-boolean) and the other `read-*` conditions take a `key` that other triggers stored.
+- **Story conditions.** [`story`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-story) with a `query`, as in the starter world's trigger, or [`action`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-action).
+- **NPC state.** [`npc-health`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-health), [`npc-in-party`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-in-party), [`npc-in-scene`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-in-scene), [`npc-location`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-location) and [`npc-relationship`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-relationship) are in the validator's condition list on all three branches.
+- **Relationship stage.** [`npc-relationship-stage`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-relationship-stage) is in the validator's condition list on all three branches, and a direct check accepted it: `{"type": "npc-relationship-stage", "npc": "npc00001", "operator": "equals", "value": "Friendly"}` validated at draft and publish. The value must be a stage name from the world's `relationshipStages`; an unknown name drew the warning `game-state.invariant.invalid-reference`. Stage rules and renaming are in [Relationship stages](factions-and-lore.md#relationship-stages). The notes added it on alpha on [July 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1526332385954893985).
+- **Time of day.** [`time-of-day`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-time-of-day) is accepted on prod, beta and alpha. See [Time and the clock](time-and-clock.md).
+- **Quest progress and stored values.** [`quest-status`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-quest-status) takes a `questId`, and [`read-boolean`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-read-boolean) and the other `read-*` conditions take a `key` that other triggers stored.
 
 This evening outfit swap validated at the draft and publish stages on prod, beta and alpha:
 
@@ -164,11 +164,11 @@ Validation shows the shape is right, not how it plays. A one-shot like this swap
 
 ## Bigger changes: stage records
 
-A swap changes only the picture. An NPC's authored text stays fixed during play, and triggers cannot change its level or tier. For real growth, author a separate stage record with its own text and picture, and swap it in with triggers. See [NPC records](../engine/npc-records.md) and [The scene strip and NPC placement (v38)](../engine/scene-strip.md).
+A swap changes only the picture. An NPC's authored text stays fixed during play, and triggers cannot change its level or tier. For real growth, author a separate stage record with its own text and picture, and swap it in with triggers. See [NPC records](npc-records.md) and [The scene strip and NPC placement (v38)](scene-strip.md).
 
 ## Keep the checks cheap
 
-Outfit swaps tempt you to check every NPC every turn. Scripts in one phase share a time budget, and very large worlds can see scripts killed mid-turn. Keep every-turn checks few. Prefer typed conditions and one-shot triggers (`recurring: false`) for changes that happen once. See [Script kills and the object budget](../engine/script-kills.md) and [Trigger recipes](../guides/trigger-recipes.md).
+Outfit swaps tempt you to check every NPC every turn. Scripts in one phase share a time budget, and very large worlds can see scripts killed mid-turn. Keep every-turn checks few. Prefer typed conditions and one-shot triggers (`recurring: false`) for changes that happen once. See [Script kills and the object budget](script-kills.md) and [Trigger recipes](trigger-recipes.md).
 
 ## If a swap seems stuck
 
@@ -183,4 +183,4 @@ In November 2026, players on beta and alpha reported outfits that stopped changi
 - Pair each swap with a `story` note that names the NPC, so the narrator shows the change once.
 - For text, level, or tier changes, swap in a stage record. Keep every-turn checks few, and ask which branch a player is on when a swap seems stuck.
 
-**Read more:** [Images and uploads](../engine/images-uploads.md), [NPC records](../engine/npc-records.md), [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md), [Time and the clock](../engine/time-and-clock.md), [Trigger recipes](../guides/trigger-recipes.md).
+**Read more:** [Images and uploads](images-uploads.md), [NPC records](npc-records.md), [Factions, NPC types, lore and relationships](factions-and-lore.md), [Time and the clock](time-and-clock.md), [Trigger recipes](trigger-recipes.md).

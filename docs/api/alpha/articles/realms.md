@@ -25,21 +25,21 @@ The map is four levels deep. The official agent guide lists each as its own comp
 | Location | `Location.region` names the region | `Transform.parentId` names the region |
 | Area | Listed in its location's `areas` map | `Transform.parentId` names the location |
 
-A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself.
+A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself.
 
-The alpha layout is covered in [Region maps: on alpha (v39)](../guides/region-maps.md#on-alpha-v39). The rest of this page uses the prod and beta layout unless it says otherwise.
+The alpha layout is covered in [Region maps: on alpha (v39)](region-maps.md#on-alpha-v39). The rest of this page uses the prod and beta layout unless it says otherwise.
 
 ## What a realm holds
 
-On prod and beta a [`Realm`](../prod/records/Realm.html) has three fields:
+On prod and beta a [`Realm`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Realm.html) has three fields:
 
 | Field | Type | Notes |
 | --- | --- | --- |
 | `name` | string | Required. |
-| `basicInfo` | string | Required. The realm's description. The notes say players can switch realms on the map to read their descriptions ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)). We hit no length limit at 10,000 characters. |
+| `basicInfo` | string | Required. The realm's description. The notes say players can switch realms on the map to read their descriptions ([Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084)). We hit no length limit at 10,000 characters. |
 | `initialKnown` | boolean | Whether players know the realm from the start. All 35 surveyed realms set it. |
 
-There is no field for realm-specific instructions. An `instructions` field on a `Realm` drew `game-state.schema.unknown-field` ("may have no effect") on prod and beta. A `hidden` field draws the same warning ([Places](../guides/places.md)).
+There is no field for realm-specific instructions. An `instructions` field on a `Realm` drew `game-state.schema.unknown-field` ("may have no effect") on prod and beta. A `hidden` field draws the same warning ([Places](places.md)).
 
 ## A second realm
 
@@ -72,16 +72,16 @@ This adds a realm the players don't know yet, with one region, one location and 
 }
 ```
 
-The same four places in the alpha layout (`Realm`, `Region`, `Location` and `Area` roles with `Place`, `Name`, `Description`, `Transform` and `Discovery`) validated at both stages on alpha. Realms, regions and the rest can grow to 1.5 times their authored limits during play; what you publish must fit the normal limits ([Prod, September 9](../prod/changelog.html#r-1547326052966080523)).
+The same four places in the alpha layout (`Realm`, `Region`, `Location` and `Area` roles with `Place`, `Name`, `Description`, `Transform` and `Discovery`) validated at both stages on alpha. Realms, regions and the rest can grow to 1.5 times their authored limits during play; what you publish must fit the normal limits ([Prod, September 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1547326052966080523)).
 
 ## Discovery
 
-An undiscovered realm and its map stay hidden until players find it. Once a realm is known, players can pick it by typing `@`, and regions show which realm they belong to ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). The realm picker shows how many realms the player hasn't explored ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). On alpha, new realms and regions start with Known turned off in Studio ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)), so set `initialKnown` deliberately.
+An undiscovered realm and its map stay hidden until players find it. Once a realm is known, players can pick it by typing `@`, and regions show which realm they belong to ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067)). The realm picker shows how many realms the player hasn't explored ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). On alpha, new realms and regions start with Known turned off in Studio ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)), so set `initialKnown` deliberately.
 
 There are two ways a realm becomes known:
 
-- **The story mentions it.** Regions and their realms are discovered when the narrator mentions them ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). In a December 2026 prod test, one question naming an undiscovered region discovered the region and its realm. The realm list then showed the realm as known, heard of and not visited.
-- **A trigger reveals it.** The [`known-entity` effect](../effects.html#e-known-entity) accepts a realm id. There is no `realm-hidden` effect. See [Places](../guides/places.md).
+- **The story mentions it.** Regions and their realms are discovered when the narrator mentions them ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). In a December 2026 prod test, one question naming an undiscovered region discovered the region and its realm. The realm list then showed the realm as known, heard of and not visited.
+- **A trigger reveals it.** The [`known-entity` effect](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-known-entity) accepts a realm id. There is no `realm-hidden` effect. See [Places](places.md).
 
 Mentions work both ways: a realm you meant to keep secret is discovered the first time the narrator names one of its regions. Keep secret realms out of lore and descriptions the narrator reads early.
 
@@ -89,16 +89,16 @@ Mentions work both ways: a realm you meant to keep secret is discovered the firs
 
 The notes describe realm travel from the player's side:
 
-- The game map shows realms and their **travel points**. Players can switch realms to read descriptions and see where a travel point leads. At a travel point, "Use travel point" sets up the travel action. Looking at another realm's map does not move the party ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)).
-- Asking to travel to a whole realm prompts for a specific destination ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). On alpha, naming a known realm without a destination keeps the party in place ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)).
-- Travel suggestions between realms can include locations the party knows about but hasn't visited ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)).
-- After the party moves to a region with no realm, the map no longer keeps showing the previous realm ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)).
+- The game map shows realms and their **travel points**. Players can switch realms to read descriptions and see where a travel point leads. At a travel point, "Use travel point" sets up the travel action. Looking at another realm's map does not move the party ([Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084)).
+- Asking to travel to a whole realm prompts for a specific destination ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067)). On alpha, naming a known realm without a destination keeps the party in place ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)).
+- Travel suggestions between realms can include locations the party knows about but hasn't visited ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)).
+- After the party moves to a region with no realm, the map no longer keeps showing the previous realm ([Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256)).
 
-What we could not find: how a travel point is defined in the world file. No field in the Creator API contract, the validator's answers or the field survey is named for travel points. The alpha notes mention Studio warnings about "invalid cross-realm travel destinations and travel triggers that share the same starting location" ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)), and alpha's in-Studio creator guides gained examples of realm travel "without triggers" ([Alpha, October 23](../alpha/changelog.html#r-1563344169684967454)). Those guides are not in our sources. Until we test it, treat Studio as the way to set up travel points.
+What we could not find: how a travel point is defined in the world file. No field in the Creator API contract, the validator's answers or the field survey is named for travel points. The alpha notes mention Studio warnings about "invalid cross-realm travel destinations and travel triggers that share the same starting location" ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)), and alpha's in-Studio creator guides gained examples of realm travel "without triggers" ([Alpha, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1563344169684967454)). Those guides are not in our sources. Until we test it, treat Studio as the way to set up travel points.
 
 ### Moving the party with a trigger
 
-Triggers can move the party with [`party-realm`](../effects.html#e-party-realm) (`set` only, a realm id) together with `party-region`, `party-location` and `party-area`. This trigger, with the second realm above, validated at the draft and publish stages on prod and beta, and with the alpha layout on alpha:
+Triggers can move the party with [`party-realm`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-party-realm) (`set` only, a realm id) together with `party-region`, `party-location` and `party-area`. This trigger, with the second realm above, validated at the draft and publish stages on prod and beta, and with the alpha layout on alpha:
 
 ```json
 "trig0201": {
@@ -130,8 +130,8 @@ We have not yet tested `party-realm` in play. In particular, we don't know which
 
 A realm has no instructions field, so per-realm behavior comes from triggers and from text the narrator already reads:
 
-- **The realm's description.** The alpha notes say storytelling and action suggestions receive information about known realms ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). What exactly the narrator reads from `basicInfo` is not documented.
-- **A story note while the party is there.** The [`party-realm` condition](../conditions.html#c-party-realm) checks the party's realm by id. This trigger validated at both stages on all three branches:
+- **The realm's description.** The alpha notes say storytelling and action suggestions receive information about known realms ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)). What exactly the narrator reads from `basicInfo` is not documented.
+- **A story note while the party is there.** The [`party-realm` condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-party-realm) checks the party's realm by id. This trigger validated at both stages on all three branches:
 
 ```json
 "trig0202": {
@@ -152,13 +152,13 @@ A realm has no instructions field, so per-realm behavior comes from triggers and
 }
 ```
 
-The `party-realm` condition has not been tested in play yet. A realm name instead of its id drew `invalid-reference` on all three branches. For NPCs, the [`npc-realm` condition](../conditions.html#c-npc-realm) did work in a December 2026 prod test: it matched the realm id (`realm001`) and never matched the name. The NPC record has no realm field, so the engine works out an NPC's realm from its location ([Trigger phases](../engine/trigger-phases.md)).
+The `party-realm` condition has not been tested in play yet. A realm name instead of its id drew `invalid-reference` on all three branches. For NPCs, the [`npc-realm` condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-realm) did work in a December 2026 prod test: it matched the realm id (`realm001`) and never matched the name. The NPC record has no realm field, so the engine works out an NPC's realm from its location ([Trigger phases](trigger-phases.md)).
 
-A recurring story note fires every matching turn and counts toward the trigger budget. Getting rules followed is covered in [Getting reliable behavior from the narrator](../engine/narrator-reliability.md). Wording a realm switch inside your narrator instructions ("in the Far Reach, ...") is not yet tested.
+A recurring story note fires every matching turn and counts toward the trigger budget. Getting rules followed is covered in [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html). Wording a realm switch inside your narrator instructions ("in the Far Reach, ...") is not yet tested.
 
 ## Realm art
 
-Region maps carry the art. The region-map generator takes the realm's id and description (`regionRealm`, `realmBasicInfo`) as inputs ([Images, uploads and approval](../engine/images-uploads.md)). We have found no image field on the `Realm` record itself. The locked realm card on the map was restyled in [Prod, December 2](../prod/changelog.html#r-1577843894308306964).
+Region maps carry the art. The region-map generator takes the realm's id and description (`regionRealm`, `realmBasicInfo`) as inputs ([Images, uploads and approval](images-uploads.md)). We have found no image field on the `Realm` record itself. The locked realm card on the map was restyled in [Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964).
 
 ## Branch differences
 
@@ -179,4 +179,4 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 - The notes describe travel points on the map; how they are defined in the world file is not in our sources. Triggers can move the party with `party-realm` plus the region, location and area effects (untested in play).
 - For per-realm rules, gate a story note on `party-realm` by id. `npc-realm` matches ids, never names.
 
-**Read more:** [Places: hidden, discovered and moving](../guides/places.md), [Region maps and world maps](../guides/region-maps.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Trigger recipes](../guides/trigger-recipes.md), [Limits](../reference/limits.md).
+**Read more:** [Places: hidden, discovered and moving](places.md), [Region maps and world maps](region-maps.md), [Trigger phases and same-turn order](trigger-phases.md), [Trigger recipes](trigger-recipes.md), [Limits](limits.md).

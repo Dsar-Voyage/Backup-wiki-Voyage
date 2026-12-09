@@ -74,7 +74,7 @@ Not tested yet: `levelUpTraitPool` in play, `traitPickEveryLevels` and `attribut
 ## Pitfalls
 
 - **Pool with unknown trait ids** is an error (code above). Create the trait first.
-- **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in [attribute-settings.md](attribute-settings.md).
+- **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in [`attributeSettings` setting](attribute-settings.md).
 - **XP lost above a cap.** A level set by trigger restarts the bar at 0, so XP above a cap is lost (field notes).
 - **Existing games** keep the world they started with; test curve changes in a new game.
 
@@ -84,11 +84,11 @@ Same defaults, shape and validator answers on prod, beta and alpha (2026-12-08, 
 
 ## Related
 
-- [../systems/progression.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
-- [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
-- [combat-settings.md](combat-settings.md), [skill-settings.md](skill-settings.md), [attribute-settings.md](attribute-settings.md)
-- [../effects/player-level.md](../effects/player-level.md), [../effects/player-experience.md](../effects/player-experience.md), [../conditions/player-level.md](../conditions/player-level.md)
-- [../components/trait.md](../components/trait.md)
+- [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
+- [`combatSettings` setting](combat-settings.md), [`skillSettings` setting](skill-settings.md), [`attributeSettings` setting](attribute-settings.md)
+- [`player-level` effect](../effects/player-level.md), [`player-experience` effect](../effects/player-experience.md), [`player-level` condition](../conditions/player-level.md)
+- [`Trait` record](../components/trait.md)
 
 ## Evidence
 

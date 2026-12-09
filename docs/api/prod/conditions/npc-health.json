@@ -95,7 +95,7 @@
       "page": null,
       "item": "npc-health",
       "section": "Where it lives",
-      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "prod",
@@ -210,8 +210,7 @@
       "date": null,
       "branch": null,
       "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-12-09 prod v38"
+      "retest_due": true
     },
     {
       "page": null,
@@ -221,8 +220,8 @@
       "evidence": "tested",
       "date": "2026-10-19",
       "branch": "prod",
-      "engine": null,
-      "retest_due": false
+      "engine": "v37",
+      "retest_due": true
     },
     {
       "page": null,
@@ -252,9 +251,9 @@
       "section": "Pitfalls",
       "text": "- Assuming narrated wounds change health. Fix: read health, not the prose.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },

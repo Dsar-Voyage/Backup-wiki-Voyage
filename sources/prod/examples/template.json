@@ -1,0 +1,339 @@
+{
+ "probe": "blank world + starter records (+ Arc, Objective, QuestTrigger, NarrativeEvent); Template dropped from one record per type; POST /validate draft and publish",
+ "date": "2026-12-09",
+ "branch": "prod",
+ "baseline": {
+  "draft": {
+   "valid": true,
+   "errors": 0,
+   "warnings": 0,
+   "codes": []
+  },
+  "publish": {
+   "valid": true,
+   "errors": 0,
+   "warnings": 0,
+   "codes": []
+  }
+ },
+ "required": [
+  "Arc",
+  "NarrativeEvent",
+  "Quest",
+  "QuestTrigger",
+  "Trait"
+ ],
+ "not_required": [
+  "Ability",
+  "GameMode",
+  "ItemDefinition",
+  "NPCType",
+  "PremadeCharacter",
+  "Resource",
+  "Skill",
+  "StoryStart",
+  "TraitCategory",
+  "TriggerDefinition",
+  "WorldVoice"
+ ],
+ "results": {
+  "Ability": {
+   "id": "abil0001",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "Arc": {
+   "id": "arc00001",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"arc00001\" is not a world record or listed by any owner.",
+      "path": "$.entities.arc00001.components.Arc"
+     }
+    ],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"arc00001\" is not a world record or listed by any owner.",
+      "path": "$.entities.arc00001.components.Arc"
+     }
+    ],
+    "warnings": 0
+   }
+  },
+  "GameMode": {
+   "id": "mode0001",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "ItemDefinition": {
+   "id": "item0001",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "NPCType": {
+   "id": "ntyp0001",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "NarrativeEvent": {
+   "id": "evnt0001",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.evnt0001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+      "path": "$.entities.evnt0001.components.NarrativeEvent.status"
+     },
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.evnt0001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+      "path": "$.entities.evnt0001.components.NarrativeEvent.turnsActive"
+     },
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"evnt0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.evnt0001.components.NarrativeEvent"
+     }
+    ],
+    "warnings": 2
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.evnt0001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+      "path": "$.entities.evnt0001.components.NarrativeEvent.status"
+     },
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.evnt0001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+      "path": "$.entities.evnt0001.components.NarrativeEvent.turnsActive"
+     },
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"evnt0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.evnt0001.components.NarrativeEvent"
+     }
+    ],
+    "warnings": 2
+   }
+  },
+  "PremadeCharacter": {
+   "id": "prem0001",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "Quest": {
+   "id": "ques0001",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"ques0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.ques0001.components.Quest"
+     },
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"obj00001\" is not a world record or listed by any owner.",
+      "path": "$.entities.obj00001.components.Objective"
+     }
+    ],
+    "warnings": 5
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"ques0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.ques0001.components.Quest"
+     },
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"obj00001\" is not a world record or listed by any owner.",
+      "path": "$.entities.obj00001.components.Objective"
+     }
+    ],
+    "warnings": 5
+   }
+  },
+  "QuestTrigger": {
+   "id": "qtrg0001",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"qtrg0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.qtrg0001.components.QuestTrigger"
+     }
+    ],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"qtrg0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.qtrg0001.components.QuestTrigger"
+     }
+    ],
+    "warnings": 0
+   }
+  },
+  "Resource": {
+   "id": "health",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "Skill": {
+   "id": "acrobatics",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "StoryStart": {
+   "id": "Random",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "Trait": {
+   "id": "trat0001",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"trat0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.trat0001.components.Trait"
+     }
+    ],
+    "warnings": 1
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.unowned-entity",
+      "message": "Entity \"trat0001\" is not a world record or listed by any owner.",
+      "path": "$.entities.trat0001.components.Trait"
+     }
+    ],
+    "warnings": 1
+   }
+  },
+  "TraitCategory": {
+   "id": "tcat0001",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "TriggerDefinition": {
+   "id": "social_npc_shared_activity",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  },
+  "WorldVoice": {
+   "id": "voic0001",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": 0
+   }
+  }
+ }
+}

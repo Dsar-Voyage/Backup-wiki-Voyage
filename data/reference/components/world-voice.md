@@ -69,7 +69,7 @@ Not tested yet: `tags` matching of generated characters, `exact:` voice tags, `s
 
 ## Related
 
-[npc](npc.md), [premade-character](premade-character.md), [template](template.md), [../systems/voices.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/voices.html), [../systems/music-and-audio.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html)
+[`NPC` record](npc.md), [`PremadeCharacter` record](premade-character.md), [`Template` record](template.md), [Voices and voice tags](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/voices.html), [Music and audio](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html)
 
 ## Evidence
 

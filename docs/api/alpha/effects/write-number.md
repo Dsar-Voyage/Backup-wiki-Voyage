@@ -32,15 +32,15 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08; the prob
 
 ### How it works in play
 
-Tested (Oct-Dec 2026, about 50 test games of a multi-round event, plus date-tracking runs): a step counter advanced by one end-of-step trigger per step (`write-number set` to the next step) with a note trigger per step gated on `read-number equals`. A missing storage key reads as 0. Typed writes are not visible to same-turn conditions (see `write-boolean`). A script that must decide should write storage and also push the same `write-number` as an effect object; effect objects apply after all scripts. [tested 2026-12]
+Tested (Oct-Dec 2026, about 50 test games of a multi-round event, plus date-tracking runs): a step counter advanced by one end-of-step trigger per step (`write-number set` to the next step) with a note trigger per step gated on `read-number equals`. A missing storage key reads as 0. Typed writes are not visible to same-turn conditions (see `write-boolean`). A script that must decide should write storage and also push the same `write-number` as an effect object; effect objects apply after all scripts. [tested prod v38 2026-12]
 
 Not tested yet: `multiply` and `divide` (division by zero), and negative or fractional values. [not yet tested]
 
 ### Pitfalls
 
-- The counter moves on the next turn for other triggers' conditions, not the same turn. [tested]
-- A script's direct storage write can be lost when a later script in the phase is killed; push the effect object too. [tested]
-- Do not run narrator rules for multi-turn rosters; a counter plus per-step notes held where rules did not. [tested]
+- The counter moves on the next turn for other triggers' conditions, not the same turn. [tested prod v38 2026-12-09]
+- A script's direct storage write can be lost when a later script in the phase is killed; push the effect object too. [tested prod v38 2026-12-09]
+- Do not run narrator rules for multi-turn rosters; a counter plus per-step notes held where rules did not. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

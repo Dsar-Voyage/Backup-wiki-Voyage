@@ -19,7 +19,7 @@ Compares the game tick, the engine's turn counter. Use it to start loaders after
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 ### Shape
 
@@ -27,22 +27,20 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Tested (v38, prod, Dec 8-9, 2026): the tick rose by exactly 1 on each of 15 turns, the opening being tick 0. Travel to another location, "I sleep until morning" and "I wait for one hour" each still added 1. The tick counts turns, not time. [tested prod v38 2026-12-09]
-- Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`. [tested]
+- Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`. [tested prod v38 2026-12-09]
 - Field notes (v37): roll a few ticks in (3 or later) before a random pick to avoid identical starts. [tested v37] [retest due]
 
 Still needs a live test: why equals 0 failed: whether it fires at all on the opening tick. [not yet tested]
 
 ### Pitfalls
 
-- `equals 0` may miss the opening. Fix: use `greaterThanOrEqual 1`. [tested]
-- Do not use the tick for in-game time; it ignores skips. [tested]
+- `equals 0` may miss the opening. Fix: use `greaterThanOrEqual 1`. [tested prod v38 2026-12-09]
+- Do not use the tick for in-game time; it ignores skips. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

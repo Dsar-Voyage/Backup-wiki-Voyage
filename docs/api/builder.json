@@ -7913,6 +7913,29 @@
       },
       "example": "flag-then-typed-record",
       "label": "A script sets a flag, a typed trigger names the record (2 of 2)"
+    },
+    {
+      "id": "ex-first-world",
+      "record": "fwTrig01",
+      "trigger": {
+        "name": "Ring the storm bell",
+        "recurring": true,
+        "conditions": [
+          {
+            "type": "action-text",
+            "operator": "contains",
+            "value": "bell"
+          }
+        ],
+        "effects": [
+          {
+            "type": "story",
+            "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats."
+          }
+        ]
+      },
+      "example": "first-world",
+      "label": "Your first world"
     }
   ],
   "recipes": {

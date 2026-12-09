@@ -32,7 +32,7 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 ### Pitfalls
 
 - A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
-- The player's wording can accept an open offer on its own (see `quest-accept`); an offer made here may be accepted by an action such as "I offer to help". [tested]
+- The player's wording can accept an open offer on its own (see `quest-accept`); an offer made here may be accepted by an action such as "I offer to help". [tested prod v38 2026-12-09]
 - A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting `status` fails with `game-state.invariant.invalid-quest-starting-status`. [validator 2026-12-08]
 
 ### Branch notes

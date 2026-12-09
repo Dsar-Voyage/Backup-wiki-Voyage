@@ -31,8 +31,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 - Round 5 (2026-12-09, prod v38): a night image does not switch back by itself. A place with only a night `location-image` trigger kept the night image the next morning and on return. A paired morning trigger restored the day image. A trigger with only a `time-of-day` condition fires every matching turn wherever the party is and still changes the named place; add `party-location` to limit it. The area image switched to night; its return to day was not confirmed on screen (crossfade still running). [tested prod v38 2026-12-09]
 - v37 production play (about 70 tester games, 2026-10-27): area and location images set by a trigger show in the place card and switch the same turn. [tested prod v37 2026-10-27] [retest due]
-- The full-screen backdrop and the card thumbnail are different images: testers saw the card change with the area while the backdrop kept the location's main image. [tested]
-- Area art shows only when the player turns that display option on. [tested]
+- The full-screen backdrop and the card thumbnail are different images: testers saw the card change with the area while the backdrop kept the location's main image. [tested prod v38 2026-12-09]
+- Area art shows only when the player turns that display option on. [tested prod v38 2026-12-09]
 - Not tested yet: whether a short `uploads/...` link displays; whether a night image switches back by itself (the effect has only `set`); v38 behavior. [not yet tested]
 
 ### Pitfalls
@@ -40,8 +40,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - **Off-site link or empty value:** error `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL." Use the full official link. [validator 2026-12-08]
 - **An `area` outside the location:** error `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). Use an area id of that location. [validator 2026-12-08]
 - **A region id as `location`:** warning "references missing locations". [validator 2026-12-08]
-- **Reset:** pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested]
-- Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested]
+- **Reset:** pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested prod v38 2026-12-09]
+- Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

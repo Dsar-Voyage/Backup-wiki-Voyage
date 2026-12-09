@@ -143,7 +143,7 @@
       "item": "quest-next-step-set",
       "section": "Pitfalls",
       "text": "- The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event.",
-      "evidence": "tested",
+      "evidence": "untested",
       "date": null,
       "branch": null,
       "engine": null,

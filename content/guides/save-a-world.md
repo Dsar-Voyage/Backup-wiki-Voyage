@@ -18,7 +18,16 @@ The Creator API lets you create, edit, validate, and save Voyage worlds. Followi
 
 ## Access
 
-Every request except the two documentation endpoints (`openapi.json` and `agent-guide.md`) needs a player API key in the `Authorization: Bearer <key>` header. Keys use the `sk-voyage-v1-<token>` format. Do not send an `Origin` header: requests that come from a browser origin are rejected, because this is a server-to-server API. A key works only while it exists, has the required scope, and belongs to an active account that has Creator Studio and Creator API rollout access (or is a developer account). World operations are owner-only, even for developers. For hosted playtests, the guide adds that non-owners get 404 and accounts outside the playtest pilot get 403 (see [Studio AI Playtests](../guides/ai-playtests.md)).
+Every request except the two documentation endpoints (`openapi.json` and `agent-guide.md`) needs a player API key in the `Authorization: Bearer <key>` header. Keys start with an identifiable prefix, so a leaked key is easy to spot; the official agent guide shows the format. Do not send an `Origin` header: requests that come from a browser origin are rejected, because this is a server-to-server API. A key works only while it exists, has the required scope, and belongs to an active account that has Creator Studio and Creator API rollout access (or is a developer account). World operations are owner-only, even for developers. For hosted playtests, the guide adds that non-owners get 404 and accounts outside the playtest pilot get 403 (see [Studio AI Playtests](../guides/ai-playtests.md)).
+
+## Before you start: a key and a world
+
+Step 0 of every build. The official sources say:
+
+- **A key.** The official guide and OpenAPI do not say where keys are made. Voyage's patch notes say creators make them in Studio under Settings > API keys ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)). Keep the key in a file or a secret store, never in a chat or a repository.
+- **Prove the key without a world.** `GET /worlds` lists the worlds your key's account owns. A `200` proves the key works.
+- **A world.** Use one you made in Voyage Studio (its shortId is the code in its link), or create one with `POST /worlds` and a fresh `Idempotency-Key`, sending `{"world": {"title": "...", "visibility": "private"}}`. The `201` response body is not documented; find the new shortId with `GET /worlds`. An AI agent should create a world only with the creator's explicit go.
+- **Or start offline.** Take this branch's [blank world](../prod/skeleton.html), add your records and send it to `POST /validate`. Validation needs no shortId and saves nothing, so you can get a world to 0 errors before it exists. [Your first world](../guides/first-world.md) walks through exactly that.
 
 ## Branch hosts
 
@@ -47,7 +56,7 @@ Full-document uploads keep valid keys (eight ASCII letters, digits, underscores,
 
 `POST /validate` takes `{"stage": "draft"}` or `{"stage": "publish"}` with the world. `publish` is the stronger check. Validation only checks; it never saves.
 
-- **Include `"Template": {}`:** Downloaded worlds carry `Template` on every world definition (items, NPC types, skills, abilities, story starts, game modes, traits, trait categories, premade characters, quests, triggers, voices, and more). In testing, a `Trait` or `Quest` without `"Template": {}` failed with `"Entity ... is not a world record or listed by any owner."` Adding `"Template": {}` passed both stages.
+- **Include `"Template": {}`:** {{template-rule}} The error reads `"Entity ... is not a world record or listed by any owner."`
 - **Check links and categories:** In our starter world, most links pointed at a missing id drew only a warning, so the validator still called the world valid. For `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation`, no diagnostic mentioning the missing id was recorded in that probe, and a missing `Quest.arcId` drew none either (see [Quests and story arcs](../guides/quests-and-arcs.md#common-mistakes)), so check those links yourself. These probes do not show what a save would do. `ItemDefinition.category` checks the world's item categories by exact id; lower-case `"weapon"` drew a warning listing `Armor`, `Consumable`, `Currency`, `Tool`, and `Weapon`.
 
 ## Errors and branch layouts

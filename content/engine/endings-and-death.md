@@ -123,7 +123,7 @@ The ending effects validated in all three places that take effects:
 
 ## Example triggers
 
-These records validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. They use the [starter world](../guides/save-a-world.md), which holds the quest `ques0001`. Validation shows the records are well formed. It does not show how they play.
+These records validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. They use the [starter world](../prod/build.html#starter), which holds the quest `ques0001`. Validation shows the records are well formed. It does not show how they play.
 
 ### Win when a quest completes
 

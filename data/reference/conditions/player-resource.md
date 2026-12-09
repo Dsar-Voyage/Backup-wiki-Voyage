@@ -17,7 +17,7 @@ Compares one of the player's resources (such as health or a custom mana). Use it
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). References `Resource` entities (see [resource](../components/resource.md)). The blank world has `health`.
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). References `Resource` entities (see [`Resource` record](../components/resource.md)). The blank world has `health`.
 
 ## Shape
 
@@ -58,7 +58,7 @@ Still needs a live test: custom resource keys in play; multiplayer target.
 ## Related
 
 - player-resource effect
-- [resource](../components/resource.md)
+- [`Resource` record](../components/resource.md)
 - [endings-and-death](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
 - [progression](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 

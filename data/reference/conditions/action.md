@@ -17,7 +17,7 @@ Asks the AI judge a yes/no question about what the player's action means (for ex
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -46,7 +46,7 @@ Still needs a live test: judge accuracy on v38; interaction with multiplayer (`p
 
 ## Pitfalls
 
-- Using `action` to catch exact commands misses variants. Fix: use [action-text](action-text.md) with a regex, and keep `action` for fuzzy intent.
+- Using `action` to catch exact commands misses variants. Fix: use [`action-text` condition](action-text.md) with a regex, and keep `action` for fuzzy intent.
 - A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`).
 
 ## Branch notes
@@ -55,9 +55,9 @@ Still needs a live test: judge accuracy on v38; interaction with multiplayer (`p
 
 ## Related
 
-- [action-text](action-text.md)
-- [story](story.md)
-- [action-success-level](action-success-level.md)
+- [`action-text` condition](action-text.md)
+- [`story` condition](story.md)
+- [`action-success-level` condition](action-success-level.md)
 
 ## Evidence
 

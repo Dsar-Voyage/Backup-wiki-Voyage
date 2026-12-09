@@ -17,7 +17,7 @@ Checks whether an NPC is in the current scene (on the scene strip). Use it to re
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -61,8 +61,8 @@ Still needs a live test: typed condition on a named NPC across several turns.
 
 ## Related
 
-- [npc-in-party](npc-in-party.md)
-- [npc-location](npc-location.md)
+- [`npc-in-party` condition](npc-in-party.md)
+- [`npc-location` condition](npc-location.md)
 - [scene strip](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-strip.html)
 - [party-member-missing](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/party-member-missing.html)
 - [npc-health effect](../effects/npc-health.md)

@@ -54,14 +54,14 @@ Not tested yet: `set` (replaces all traits?) and `remove`, and an array `value`.
 
 ## Branch notes
 
-Same shape on prod, beta and alpha. `player-traits` is also a condition type ([`../conditions/player-traits.md`](../conditions/player-traits.md)).
+Same shape on prod, beta and alpha. `player-traits` is also a condition type ([``player-traits` condition`](../conditions/player-traits.md)).
 
 ## Related
 
-- [`../components/trait.md`](../components/trait.md)
-- [`../conditions/player-traits.md`](../conditions/player-traits.md)
+- [``Trait` record`](../components/trait.md)
+- [``player-traits` condition`](../conditions/player-traits.md)
 - [`write-boolean`](write-boolean.md)
-- [`../systems/v38-entities.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html), [`../systems/trigger-recipes.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
+- [`Working with the v38 entity format`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html), [`Trigger recipes`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
 
 ## Evidence
 

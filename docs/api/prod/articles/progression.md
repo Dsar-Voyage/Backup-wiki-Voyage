@@ -18,7 +18,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 5, Dec 9, 2026: with abilityLearningInterval 3 and 24 ability points, Learn Abilities showed 1 ready; the learn screen said discoveries are at least 3 turns apart; after one unlock it stayed at 0 ready for 5 turns with no countdown (only one eligible ability existed)"
 summary: "The settings that shape character growth, the Ability and Resource records, and the trigger effects and conditions that read or change level, XP, skills, attributes, abilities and resources."
 ---
-Character growth in a Voyage world comes from two settings blocks and two record types. [`progressionSettings`](../prod/settings/progressionSettings.html) sets the XP curve and what each level grants. [`combatSettings`](../prod/settings/combatSettings.html) sets combat XP and ability tiers. [`Ability`](../prod/records/Ability.html) and [`Resource`](../prod/records/Resource.html) records define what characters can use and spend. Triggers can read and change all of it.
+Character growth in a Voyage world comes from two settings blocks and two record types. [`progressionSettings`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/progressionSettings.html) sets the XP curve and what each level grants. [`combatSettings`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/combatSettings.html) sets combat XP and ability tiers. [`Ability`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Ability.html) and [`Resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Resource.html) records define what characters can use and spend. Triggers can read and change all of it.
 
 Both settings blocks sit at the top of `initialGameState`, outside `entities`. All three branches have the same blank-world defaults for everything on this page.
 
@@ -31,13 +31,13 @@ Both settings blocks sit at the top of `initialGameState`, outside `entities`. A
 | `maxCharacterLevel` | `100` | The level cap. The official agent guide says AI playtests can start testers at levels 1 to 100 "within the world's level cap". |
 | `abilityPointEveryLevels`, `abilityPointsPerGrant` | `1`, `1` | How often a level grants ability points, and how many. |
 | `attributePointEveryLevels`, `attributePointsPerGrant` | `5`, `1` | The same for attribute points. |
-| `maxAttributeValue` | `999` | The highest an attribute can go. In a December 2026 prod test with it set to 20, a `player-attribute` `set` of 40 gave 20. It is a separate field from `attributeSettings.maxStartingAttribute` (default 16), the cap on premade characters' starting attributes; see [Character creation](../guides/character-creation.md). |
+| `maxAttributeValue` | `999` | The highest an attribute can go. In a December 2026 prod test with it set to 20, a `player-attribute` `set` of 40 gave 20. It is a separate field from `attributeSettings.maxStartingAttribute` (default 16), the cap on premade characters' starting attributes; see [Character creation](character-creation.md). |
 | `traitPickEveryLevels`, `traitPicksPerGrant` | `10`, `1` | How often a level grants trait picks, and how many. |
 | `levelUpTraitPool` | `[]` | Trait ids offered at those picks. See below. |
 | `milestoneTitles` | 6 titles, see below | `{ "levelGranted", "title" }` pairs. |
 | `locationDiscoveryXP` | `10` | XP for discovering a location. In a December 2026 prod test with it set to 37, a new character started with 37 XP (the starting location). Revealing a location with `known-entity` gave none; the first visit came with a story event worth 164 XP. |
 
-The Level Progression editor that sets XP cadence, ability and attribute point awards, trait-pick pools and milestone titles arrived in [Beta, July 10](../beta/changelog.html#r-1525247313079959623). Players spend points, pick traits and equip titles from the character panel. Since [Prod, September 28](../prod/changelog.html#r-1554225141062307870), a single Level Up card summarizes the new level, resource increases, ability and attribute points, trait choices and earned titles.
+The Level Progression editor that sets XP cadence, ability and attribute point awards, trait-pick pools and milestone titles arrived in [Beta, July 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1525247313079959623). Players spend points, pick traits and equip titles from the character panel. Since [Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870), a single Level Up card summarizes the new level, resource increases, ability and attribute points, trait choices and earned titles.
 
 ### How the curve works
 
@@ -56,13 +56,13 @@ Applied to the blank-world defaults, the same rule gives the totals below. These
 
 The blank world's titles are Initiate (level 1), Adept (10), Veteran (20), Expert (30), Master (40) and Legend (50). A custom list with different levels, such as `[{ "levelGranted": 1, "title": "Novice" }, { "levelGranted": 15, "title": "Warden" }]`, validated on all three branches.
 
-`levelUpTraitPool` takes trait ids. `["trat0001"]` validated on the starter world. A missing id fails at draft and publish with `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") and also draws an `invalid-reference` warning that lists the allowed ids. Trait picks also tie into [Character creation](../guides/character-creation.md).
+`levelUpTraitPool` takes trait ids. `["trat0001"]` validated on the starter world. A missing id fails at draft and publish with `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") and also draws an `invalid-reference` warning that lists the allowed ids. Trait picks also tie into [Character creation](character-creation.md).
 
 ## Where XP comes from
 
 ### Combat XP by NPC tier
 
-`combatSettings.tierXPRewards` sets the XP for defeating an NPC of each tier ([Prod, November 19](../prod/changelog.html#r-1573098564966547577)). Every NPC `tier` value in the field survey (`trivial`, `average`, `strong`, `elite`, `boss`, `mythic`) is one of its keys.
+`combatSettings.tierXPRewards` sets the XP for defeating an NPC of each tier ([Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577)). Every NPC `tier` value in the field survey (`trivial`, `average`, `strong`, `elite`, `boss`, `mythic`) is one of its keys.
 
 | Tier | Default XP |
 | --- | --- |
@@ -76,7 +76,7 @@ The blank world's titles are Initiate (level 1), Adept (10), Veteran (20), Exper
 
 All seven keys are required. `"tierXPRewards": { "boss": 600 }` fails with an `invalid-value` error for each missing tier, so copy the whole object when you change one value.
 
-On alpha, combat XP no longer uses the [New Game+](../guides/game-modes.md#new-game) multiplier, and every party member receives the amount shown in the defeat message ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). This is not yet in the stored production or beta notes.
+On alpha, combat XP no longer uses the [New Game+](game-modes.md#new-game) multiplier, and every party member receives the amount shown in the defeat message ([Alpha, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572762184855986176)). This is not yet in the stored production or beta notes.
 
 ### Other sources
 
@@ -84,14 +84,14 @@ On alpha, combat XP no longer uses the [New Game+](../guides/game-modes.md#new-g
 - **Skills.** In the same play, skill level-ups also added character XP. The blank world's `skillSettings` has `charXPPerSkillLevel` (default `5`). In a December 2026 prod test with it set to 7, a skill level-up from 6 to 7 showed "+174 XP" and added 174 to the character's XP too, In a second test with the setting at 500, the level-ups from 6 to 7 and 7 to 8 gave 3,625 and 4,125 XP. All three fit one rule: the character gets `charXPPerSkillLevel` × the new skill level + 125 (7 × 7 + 125 = 174; 500 × 7 + 125 = 3,625; 500 × 8 + 125 = 4,125). We have not found where the 125 comes from. The rule held at character level 25 too: a 6 to 7 athletics level-up there gave the same 3,625 XP.
 
 **Learning a skill.** A skill is not trained until the player learns it. The game offers a "New skill unlocked: athletics (strength)" card with Dismiss and Learn; until then the Trained Skills tab stays empty and checks of that skill earn nothing toward it. In a December 2026 test, ten turns of athletics at level 1 never brought the card, and at level 25 it came on the second athletics turn, so when it appears is not settled. Pressing Learn gave 200 character XP and started the skill at its level (6 there, with +5 from gloves) at 0 of 100 skill XP. Level 7 then needed 140 skill XP. The skill's own XP does not get this amount, and a skill raised by a `player-skill` trigger gave no character XP and no card.
-- **Storylines.** Finishing a conclusive storyline gives the whole party an extra level-up reward ([Alpha, May 7](../alpha/changelog.html#r-1502078625938149466)).
+- **Storylines.** Finishing a conclusive storyline gives the whole party an extra level-up reward ([Alpha, May 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1502078625938149466)).
 - **Triggers.** `player-experience` and `player-level` effects, below.
 
 ## Abilities
 
 ### The Ability record
 
-An [`Ability`](../prod/records/Ability.html) is a world definition, so it needs `"Template": {}` beside its component. The validator requires every field.
+An [`Ability`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Ability.html) is a world definition, so it needs `"Template": {}` beside its component. The validator requires every field.
 
 | Field | Shape | Notes |
 | --- | --- | --- |
@@ -107,15 +107,15 @@ What we saw in play (September 2026):
 - Every requirement on an ability is enforced together: trait, character level and skill.
 - The character panel listed eligible abilities under "Unlockable Abilities" even with 0 ability points.
 - The bonus was added to checks (shown as "+8" on one check), and it was withheld while the ability was cooling down.
-- Ability bonuses move the check tier but not the size of a heal. See [How damage and healing are calculated](../engine/combat-damage.md).
+- Ability bonuses move the check tier but not the size of a heal. See [How damage and healing are calculated](combat-damage.md).
 
-The patch notes add that cooldowns show on the character sheet and abilities can't be used until ready ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). On alpha, abilities on cooldown show how many actions remain ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
+The patch notes add that cooldowns show on the character sheet and abilities can't be used until ready ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)). On alpha, abilities on cooldown show how many actions remain ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)).
 
 ### Learned abilities and ability tiers
 
-Characters can also learn new abilities in play. The text that guides this is [`aiInstructions.generateLearnedAbilities`](../reference/ai-instructions.md#the-17-ai-tasks), which the blank world fills with two keys: `ability_tier` and an empty `custom`. The default `ability_tier` text tells the AI to pick a tier id from `abilityTiers.tiers`, to fall back to the default tier when unsure, and says that "the engine assigns that tier's fixed cooldown and bonus".
+Characters can also learn new abilities in play. The text that guides this is [`aiInstructions.generateLearnedAbilities`](ai-instructions.md#the-17-ai-tasks), which the blank world fills with two keys: `ability_tier` and an empty `custom`. The default `ability_tier` text tells the AI to pick a tier id from `abilityTiers.tiers`, to fall back to the default tier when unsure, and says that "the engine assigns that tier's fixed cooldown and bonus".
 
-Ability tiers were announced in [Alpha, November 11](../alpha/changelog.html#r-1570236222742208573) and [Prod, November 13](../prod/changelog.html#r-1570977160317898936): a default tier, how often abilities are learned, and a fixed skill-check bonus and cooldown per tier. The blank world has no tiers. The validator showed this shape on all three branches:
+Ability tiers were announced in [Alpha, November 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570236222742208573) and [Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936): a default tier, how often abilities are learned, and a fixed skill-check bonus and cooldown per tier. The blank world has no tiers. The validator showed this shape on all three branches:
 
 ```json
 {
@@ -135,23 +135,23 @@ This validated at draft and publish on prod, beta and alpha when merged into the
 - `abilityTiers` is an array of `{ id, name, cooldown, bonus }` with optional `guidance`, and it holds 1 to 10 tiers.
 - Each `name` must be unique, nonblank and at most 120 characters.
 - `defaultTierId` must name an existing tier. Without it, or with an unknown id, validation fails.
-- The flat `abilityBonus` (default `10`) and `abilityCooldown` (default `20`) stay required even when tiers exist. Alpha's notes say AI-created abilities follow these two world defaults ([Alpha, August 18](../alpha/changelog.html#r-1539402429798293524)). That note came before tiers, and no source says which one the engine uses once tiers exist.
+- The flat `abilityBonus` (default `10`) and `abilityCooldown` (default `20`) stay required even when tiers exist. Alpha's notes say AI-created abilities follow these two world defaults ([Alpha, August 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1539402429798293524)). That note came before tiers, and no source says which one the engine uses once tiers exist.
 - `abilityLearningInterval` is optional. It must be a whole number, 0 or more: `-1` and `1.5` fail with `ability-tier-settings`, "Use a non-negative whole-turn learning interval." `5` and `0` validated at draft and publish, with tiers and without them.
 
-The November notes describe a Studio setting for "how often abilities are learned", and `abilityLearningInterval` is the only `combatSettings` field we found for it. It is not in the blank world. When `combatSettings` is sent as a number, the validator prints its type, which lists `abilityTiers`, `defaultTierId` and then a field starting with `abilit` before the message is cut off. Of 54 names we tried on all three branches, only `abilityLearningInterval` gave a type error; the rest were `unknown-field` warnings. The validator's message calls it a "whole-turn learning interval", so the value counts turns. Alpha's notes say the default tier and the interval apply to newly learned abilities ([Alpha, November 11](../alpha/changelog.html#r-1570236222742208573)). In a December 2026 prod test with the interval set to 3, seven ordinary turns at level 1 gave no learn chance: "Learn Abilities" stayed at "0 ready" with "0 Ability Points Available". It changed only when the character gained levels and with them ability points (one per level). So the interval does not hand out abilities by itself. A second test gave the character 24 ability points at once (level 1 to 25). "Learn Abilities" then showed "1 ready", not 24. The learn screen read "24 Ability Points Available" and "New discoveries are at least 3 turns apart", and it offered one eligible ability. After the player unlocked it, the row went to "0 ready" and stayed disabled for the next five turns, with no countdown shown. The test world had no other ability left to learn after that one, so we cannot tell whether the five turns of "0 ready" reflect the interval or an empty list. What is clear: points do not equal learn chances, and "ready" never went above 1.
+The November notes describe a Studio setting for "how often abilities are learned", and `abilityLearningInterval` is the only `combatSettings` field we found for it. It is not in the blank world. When `combatSettings` is sent as a number, the validator prints its type, which lists `abilityTiers`, `defaultTierId` and then a field starting with `abilit` before the message is cut off. Of 54 names we tried on all three branches, only `abilityLearningInterval` gave a type error; the rest were `unknown-field` warnings. The validator's message calls it a "whole-turn learning interval", so the value counts turns. Alpha's notes say the default tier and the interval apply to newly learned abilities ([Alpha, November 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570236222742208573)). In a December 2026 prod test with the interval set to 3, seven ordinary turns at level 1 gave no learn chance: "Learn Abilities" stayed at "0 ready" with "0 Ability Points Available". It changed only when the character gained levels and with them ability points (one per level). So the interval does not hand out abilities by itself. A second test gave the character 24 ability points at once (level 1 to 25). "Learn Abilities" then showed "1 ready", not 24. The learn screen read "24 Ability Points Available" and "New discoveries are at least 3 turns apart", and it offered one eligible ability. After the player unlocked it, the row went to "0 ready" and stayed disabled for the next five turns, with no countdown shown. The test world had no other ability left to learn after that one, so we cannot tell whether the five turns of "0 ready" reflect the interval or an empty list. What is clear: points do not equal learn chances, and "ready" never went above 1.
 
 The Ability record has no tier field: `tier` and `tierId` both draw an `unknown-field` warning.
 
 Other notes on learned abilities:
 
-- Studio can generate learned abilities without obsolete cost fields causing validation errors ([Prod, August 20](../prod/changelog.html#r-1540103255705522328)).
-- The "Learn Ability" button on a New Ability card appears only when the player has an ability point to spend ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)).
+- Studio can generate learned abilities without obsolete cost fields causing validation errors ([Prod, August 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1540103255705522328)).
+- The "Learn Ability" button on a New Ability card appears only when the player has an ability point to spend ([Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)).
 
 ## Resources
 
 ### The Resource record
 
-A [`Resource`](../prod/records/Resource.html) is a world definition (the old list name was `resourceSettings`). Its id is what triggers, traits and requirements reference.
+A [`Resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Resource.html) is a world definition (the old list name was `resourceSettings`). Its id is what triggers, traits and requirements reference.
 
 | Field | Required | Shape | Notes |
 | --- | --- | --- | --- |
@@ -169,19 +169,19 @@ The blank world has one resource, id `health`: `initialValue` and `maxValue` 80,
 
 ### `description` and `usageInstructions`
 
-`description` is what players read from an info icon in character stats, character details and the character creation review ([Prod, November 9](../prod/changelog.html#r-1569428410202067084)). Creator documentation clarified that `description` is player-facing help and `usageInstructions` is guidance for the AI ([Alpha, November 7](../alpha/changelog.html#r-1568712418807382127)).
+`description` is what players read from an info icon in character stats, character details and the character creation review ([Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084)). Creator documentation clarified that `description` is player-facing help and `usageInstructions` is guidance for the AI ([Alpha, November 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1568712418807382127)).
 
 In one test world we traced a "health keeps draining" report to the health resource's `usageInstructions`. The turn's resource update followed that text. When a resource moves in ways you don't expect, read its `usageInstructions` first.
 
 ### Ids, health bars and renames
 
 - **Ids are case-sensitive in references.** A `player-resource` effect with `"resource": "Health"` validates but warns `invalid-reference` ("references missing resources"), while `"health"` is clean.
-- **On alpha,** health-bar styling follows the resource's health setting rather than its name, and resources whose ids differ only by capitalization no longer mix up bonuses, values or recharging ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)). Neither change is in the stored production or beta notes yet. Until it is, keep one `isHealth` resource and avoid ids that differ only in case.
-- **Renames.** Renamed skills, resources, locations and areas show their new names in play and keep their existing progress and mechanics ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)). On alpha, health bars are less likely to stop working when a world update renames a resource ([Alpha, December 1](../alpha/changelog.html#r-1577474746293952684)).
-- **Running games.** A world update no longer changes the resources in adventures already in progress, including the ones behind health bars ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)). Test resource changes in a new game.
-- **Rest.** The notes say rest respects resources configured not to recover ([Beta, June 4](../beta/changelog.html#r-1512203450996359219)) but do not name the field.
+- **On alpha,** health-bar styling follows the resource's health setting rather than its name, and resources whose ids differ only by capitalization no longer mix up bonuses, values or recharging ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)). Neither change is in the stored production or beta notes yet. Until it is, keep one `isHealth` resource and avoid ids that differ only in case.
+- **Renames.** Renamed skills, resources, locations and areas show their new names in play and keep their existing progress and mechanics ([Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256)). On alpha, health bars are less likely to stop working when a world update renames a resource ([Alpha, December 1](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1577474746293952684)).
+- **Running games.** A world update no longer changes the resources in adventures already in progress, including the ones behind health bars ([Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)). Test resource changes in a new game.
+- **Rest.** The notes say rest respects resources configured not to recover ([Beta, June 4](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512203450996359219)) but do not name the field.
 
-Narrator-applied resource changes land after state-phase triggers, so a clamp on a resource belongs in the planning phase of the next turn. See [Same-turn order and resource clamps](../engine/trigger-phases.md#same-turn-order-and-resource-clamps).
+Narrator-applied resource changes land after state-phase triggers, so a clamp on a resource belongs in the planning phase of the next turn. See [Same-turn order and resource clamps](trigger-phases.md#same-turn-order-and-resource-clamps).
 
 ## Trigger effects and conditions
 
@@ -191,20 +191,20 @@ Every effect below takes an optional `target` of `"allPlayers"` or `"satisfyingP
 
 | Effect | Fields | Operators |
 | --- | --- | --- |
-| [`player-level`](../effects.html#e-player-level) | `value` | `add`, `subtract`, `set` |
-| [`player-experience`](../effects.html#e-player-experience) | `value` | `add`, `subtract`, `set` |
-| [`player-skill`](../effects.html#e-player-skill) | `skill`, `value` | `add`, `subtract`, `set` |
-| [`player-attribute`](../effects.html#e-player-attribute) | `attribute`, `value` | `add`, `subtract`, `set` |
-| [`player-abilities`](../effects.html#e-player-abilities) | `value` (an ability id) | `add`, `remove` |
-| [`player-resource`](../effects.html#e-player-resource) | `resource`, `value` (number) | `add`, `subtract`, `multiply`, `divide`, `set` |
+| [`player-level`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-level) | `value` | `add`, `subtract`, `set` |
+| [`player-experience`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-experience) | `value` | `add`, `subtract`, `set` |
+| [`player-skill`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-skill) | `skill`, `value` | `add`, `subtract`, `set` |
+| [`player-attribute`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-attribute) | `attribute`, `value` | `add`, `subtract`, `set` |
+| [`player-abilities`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-abilities) | `value` (an ability id) | `add`, `remove` |
+| [`player-resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-resource) | `resource`, `value` (number) | `add`, `subtract`, `multiply`, `divide`, `set` |
 
 For level, experience, skill and attribute, the validator's type also lists a function (`<function1>`) as `value`. JSON has no function type, so a world file can only use a number. A `player-level` effect with a string `value` (`"1"`) or an object `value` failed with `game-state.schema.invalid-value` on all three branches.
 
 What the patch notes say about them:
 
-- Progression triggers can change player level, XP, existing skills or attributes, "including normal level-up rewards" ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)).
-- A trigger can now grant a skill the character didn't already have ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)).
-- Triggers can grant and remove abilities ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)), for all players or only players who meet the trigger's conditions ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
+- Progression triggers can change player level, XP, existing skills or attributes, "including normal level-up rewards" ([Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)).
+- A trigger can now grant a skill the character didn't already have ([Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256)).
+- Triggers can grant and remove abilities ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)), for all players or only players who meet the trigger's conditions ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)).
 
 In a November 2026 test world, one `player-level` `set` at the opening of a game showed 19 Level Up cards on one story start. Granting the XP with `player-experience` at tick 0 instead showed a single card. We have not found out why. Mid-game it was different: in December 2026 on prod, `player-level` `add` 4 at level 1 and later `set` 25 at level 5 each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement. At level 25 the bar read 0 / 10,600, which fits the curve (1,000 + 400 × 24). The same card noted that party NPCs had grown too.
 
@@ -212,11 +212,11 @@ In a November 2026 test world, one `player-level` `set` at the opening of a game
 
 | Condition | Fields | Operators |
 | --- | --- | --- |
-| [`player-level`](../conditions.html#c-player-level) | `value` (number) | `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual` |
-| [`skill-value`](../conditions.html#c-skill-value) | `skill`, `value` (number) | the same six |
-| [`player-resource`](../conditions.html#c-player-resource) | `resource`, `value` (number) | the same six |
+| [`player-level`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-player-level) | `value` (number) | `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual` |
+| [`skill-value`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-skill-value) | `skill`, `value` (number) | the same six |
+| [`player-resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-player-resource) | `resource`, `value` (number) | the same six |
 
-The validator rejects `player-experience`, `player-skill`, `player-attribute` and `player-abilities` as condition types. See the full [conditions reference](../conditions.html).
+The validator rejects `player-experience`, `player-skill`, `player-attribute` and `player-abilities` as condition types. See the full [conditions reference](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html).
 
 ### Examples
 
@@ -302,4 +302,4 @@ Both blocks together, added to the starter world, validated with no errors or wa
 - Effects: `player-level`, `player-experience`, `player-skill`, `player-attribute`, `player-abilities` and `player-resource`. Conditions: `player-level`, `skill-value` and `player-resource`.
 - A world update does not change resources in running games, so test resource changes in a new game.
 
-**Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Character creation](../guides/character-creation.md), [Effects reference](../effects.html), [Limits](../reference/limits.md), [Engine formulas](../reference/engine-formulas.md).
+**Read more:** [How damage and healing are calculated](combat-damage.md), [Trigger phases and same-turn order](trigger-phases.md), [Character creation](character-creation.md), [Effects reference](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html), [Limits](limits.md), [Engine formulas](engine-formulas.md).

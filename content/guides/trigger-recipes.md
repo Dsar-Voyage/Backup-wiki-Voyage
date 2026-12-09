@@ -24,7 +24,7 @@ summary: "Copy-paste patterns for world triggers that held up in live play, each
 ---
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
 
-The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](../guides/save-a-world.md); use ids from your own world.
+The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](../prod/build.html#starter); use ids from your own world.
 
 ## 1. Wrap every script in a function
 

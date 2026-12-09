@@ -82,12 +82,12 @@ Same defaults, shape and validator answers on prod, beta and alpha (wiki field d
 
 ## Related
 
-- [../systems/endings-and-death.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
-- [end-game.md](end-game.md)
-- [../effects/lose-game.md](../effects/lose-game.md), [../effects/end-game.md](../effects/end-game.md), [../effects/npc-health.md](../effects/npc-health.md)
-- [../conditions/player-resource.md](../conditions/player-resource.md)
-- [../components/resource.md](../components/resource.md)
-- [../systems/combat-damage.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
+- [Endings, death and permadeath](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
+- [`endGame` setting](end-game.md)
+- [`lose-game` effect](../effects/lose-game.md), [`end-game` effect](../effects/end-game.md), [`npc-health` effect](../effects/npc-health.md)
+- [`player-resource` condition](../conditions/player-resource.md)
+- [`Resource` record](../components/resource.md)
+- [How damage and healing are calculated](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
 
 ## Evidence
 

@@ -13,7 +13,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 
 ## What it is
 
-`Secrets` holds the hidden information about an alpha place or faction: facts that shape the story but are not shown to the player up front. It is the alpha counterpart of the prod field `hiddenInfo` (location, region, faction). It is not visibility; for that see [discovery](discovery.md).
+`Secrets` holds the hidden information about an alpha place or faction: facts that shape the story but are not shown to the player up front. It is the alpha counterpart of the prod field `hiddenInfo` (location, region, faction). It is not visibility; for that see [`Discovery` record](discovery.md).
 
 ## Where it lives
 
@@ -57,7 +57,7 @@ Not tested yet: a faction secret over several questions; realm and area `Secrets
 
 ## Related
 
-[description](description.md), [discovery](discovery.md), [place](place.md), [faction](faction.md), [faction-presence](faction-presence.md), [npc](npc.md), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [../systems/limits.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html)
+[`Description` record](description.md), [`Discovery` record](discovery.md), [`Place` record](place.md), [`Faction` record](faction.md), [`FactionPresence` record](faction-presence.md), [`NPC` record](npc.md), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [Limits](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html)
 
 ## Evidence
 

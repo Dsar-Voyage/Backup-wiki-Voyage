@@ -11,14 +11,14 @@ A region is one cell of Voyage's world map: it has a position, usually one squar
 ### Where it lives
 
 - Prod and beta: entity with a `Region` component. `Region.realm` links up to a realm; each `Location.region` links down. Map-wide behavior is in `initialGameState.locationSettings` (`regionSize`, `regionMapBorderFeatheringEnabled`, ...). [official]
-- Alpha: `Region` is an empty role on a place entity (see place); fields moved to name, description, `Region.parentRealm` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Region.gridPosition` (whole-number `x`, `y`, one region per cell per realm), discovery, scene-images, secrets, npc-level-range, faction-presence. [official]
+- Alpha: `Region` is an empty role on a place entity (see `Place` record); fields moved to `Name` record, `Description` record, `Region.parentRealm` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Region.gridPosition` (whole-number `x`, `y`, one region per cell per realm), `Discovery` record, `SceneImages` record, `Secrets` record, `NPCLevelRange` record, `FactionPresence` record. [official]
 - Triggers: `known-entity`, `party-region` (effect and condition), `npc-region` (matches by id), `location-move` (a location can move into a region). [official]
 ### Fields
 
 - <a id="f-record-Region-basicInfo"></a>`basicInfo` (string; required [validator]; seen in 765 surveyed records [survey]): 4,000 characters at publish, 6,000 in a draft.
 - <a id="f-record-Region-name"></a>`name` (string; required [validator]; seen in 765 surveyed records [survey])
 - <a id="f-record-Region-x"></a>`x` (number; required [validator]; seen in 765 surveyed records [survey]): Finite numbers (`game-state.invariant.invalid-map-number`: "x must be a finite number.").
-- <a id="f-record-Region-y"></a>`y` (number; required [validator]; seen in 765 surveyed records [survey]): Finite numbers (`game-state.invariant.invalid-map-number`: "x must be a finite number.").
+- <a id="f-record-Region-y"></a>`y` (number; required [validator]; seen in 765 surveyed records [survey]): Finite numbers (`game-state.invariant.invalid-map-number`: the message for `x` reads "x must be a finite number.").
 - <a id="f-record-Region-factions"></a>`factions` (array; optional; seen in 273 surveyed records [survey]): A bad id is a warning (`invalid-reference`).
 - <a id="f-record-Region-hiddenInfo"></a>`hiddenInfo` (string; optional; seen in 287 surveyed records [survey]): Hidden text, 4,000 / 6,000.
 - <a id="f-record-Region-images"></a>`images` (object; optional; seen in 764 surveyed records [survey])
@@ -49,8 +49,6 @@ Starter example (validated with the starter world) [validator]:
 ```
 
 ### Shape
-
-Prod and beta (empty-record probe plus survey of 765 regions): [validator 2026-12-08]
 
 `hidden` on a Region draws an unknown-field warning. Example (the starter region, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -86,11 +84,11 @@ Not tested yet: Studio region reveal, region discovery by mention on alpha, regi
 
 ### Pitfalls
 
-- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [tested]
-- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [tested]
-- Feathering on makes regions look blurred at the edges; check older worlds. [tested]
+- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-08]
+- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-08]
+- Feathering on makes regions look blurred at the edges; check older worlds. [tested prod v38 2026-12-09]
 - On alpha there are no `x` and `y`. Revision 2 used `Transform.position`; revision 3 uses `Region.gridPosition` (whole numbers) and the parent in `Region.parentRealm`. [tested alpha]
-- Players see no hidden region art at first; plan the opening view. [tested]
+- Players see no hidden region art at first; plan the opening view. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

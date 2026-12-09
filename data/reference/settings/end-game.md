@@ -17,7 +17,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-deat
 
 ## Where it lives
 
-`initialGameState.endGame`, a top-level world setting. It is read when an ending effect fires (in a `TriggerDefinition`, a `QuestTrigger` or a quest's `onCompleteEffects`) and, in a permadeath game, when the party dies (see [death.md](death.md)).
+`initialGameState.endGame`, a top-level world setting. It is read when an ending effect fires (in a `TriggerDefinition`, a `QuestTrigger` or a quest's `onCompleteEffects`) and, in a permadeath game, when the party dies (see [`death` setting](death.md)).
 
 ## Shape
 
@@ -58,7 +58,7 @@ Tested on a private production test world, engine v38, 2026-12-08 to 2026-12-09.
 - `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and that sentence was the last line of the final story text.
 - Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending.
 - With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines.
-- A permadeath death (see [death.md](death.md)) ended with a "You Lost" banner and a final line taken from the `lose` instructions.
+- A permadeath death (see [`death` setting](death.md)) ended with a "You Lost" banner and a final line taken from the `lose` instructions.
 
 Not tested yet: `endScope: "players"` and `othersOutcome` (multiplayer, not tested by policy), endings from a `QuestTrigger` or `onCompleteEffects` in play (validated only), how long `instructions` may be.
 
@@ -75,10 +75,10 @@ Same defaults, shape and validator answers on prod, beta and alpha (wiki field d
 
 ## Related
 
-- [../systems/endings-and-death.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
-- [death.md](death.md)
-- [../effects/win-game.md](../effects/win-game.md), [../effects/lose-game.md](../effects/lose-game.md), [../effects/end-game.md](../effects/end-game.md)
-- [../components/quest.md](../components/quest.md), [../components/trigger-definition.md](../components/trigger-definition.md)
+- [Endings, death and permadeath](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
+- [`death` setting](death.md)
+- [`win-game` effect](../effects/win-game.md), [`lose-game` effect](../effects/lose-game.md), [`end-game` effect](../effects/end-game.md)
+- [`Quest` record](../components/quest.md), [`TriggerDefinition` record](../components/trigger-definition.md)
 
 ## Evidence
 

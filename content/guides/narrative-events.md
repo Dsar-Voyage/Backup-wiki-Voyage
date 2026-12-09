@@ -109,7 +109,7 @@ For quest fields, starting statuses and quest triggers, see [Quests and story ar
 
 ## A complete example
 
-This validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. Build it on the [starter world](../guides/save-a-world.md), which holds `npc00001` and `loc00001`.
+This validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. Build it on the [starter world](../prod/build.html#starter), which holds `npc00001` and `loc00001`.
 
 - `trig0002` starts the event, accepts the quest and sets its Next Step.
 - `ques0002` completes when `evnt0001` completes, then starts the follow-up event `evnt0002`.

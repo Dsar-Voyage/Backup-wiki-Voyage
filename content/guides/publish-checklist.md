@@ -22,7 +22,7 @@ Work through this list before every publish. Each item is one check, with a link
 3. Run `POST /validate` with `{"stage": "draft"}`, then with `{"stage": "publish"}`, the stronger check. See [Building and saving a world](../guides/save-a-world.md).
 4. Read the warnings, not only the verdict. A link to a missing id is a warning, so the world still validates. See [Validator messages](../messages.html).
 5. Check `PremadeCharacter.traits`, `Quest.questSource`, `Quest.questLocation`, and `Quest.arcId` links by hand. See [Building and saving a world](../guides/save-a-world.md) and [Quests and story arcs](../guides/quests-and-arcs.md#common-mistakes).
-6. Keep `"Template": {}` on every world definition. See [Building and saving a world](../guides/save-a-world.md).
+6. Keep `"Template": {}` on every world definition: the validator rejects a `Trait`, `Quest`, `QuestTrigger`, `Arc` or `NarrativeEvent` without it. See [Building and saving a world](../guides/save-a-world.md).
 7. Configure 1 to 10 item tiers under `itemSettings.tiers`, and give each item a `tier` key that exists. See [Item tiers are required](../reference/item-tiers.md).
 8. On production and beta, list every Area in a Location's `areas` map. See [Building and saving a world](../guides/save-a-world.md).
 9. Remove `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability`, which are now unknown fields. See [Item tiers are required](../reference/item-tiers.md).

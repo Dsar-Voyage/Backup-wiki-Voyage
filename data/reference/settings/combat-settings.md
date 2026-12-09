@@ -90,11 +90,11 @@ Blank-world defaults and validator answers are the same on prod, beta and alpha 
 
 ## Related
 
-- [../systems/progression.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
-- [progression-settings.md](progression-settings.md)
-- [../systems/combat-damage.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
-- [../components/ability.md](../components/ability.md), [../components/npc.md](../components/npc.md), [../components/npc-type.md](../components/npc-type.md)
-- [ai-instructions.md](ai-instructions.md)
+- [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [`progressionSettings` setting](progression-settings.md)
+- [How damage and healing are calculated](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
+- [`Ability` record](../components/ability.md), [`NPC` record](../components/npc.md), [`NPCType` record](../components/npc-type.md)
+- [`aiInstructions` setting](ai-instructions.md)
 
 ## Evidence
 

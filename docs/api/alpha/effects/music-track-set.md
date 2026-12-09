@@ -33,7 +33,7 @@ Not tested yet in play. The patch notes say it persistently selects a family; on
 - **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-08]
 - **Case matters:** `"calm"` failed, `"Calm"` passed. [not yet tested]
 - **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-08]
-- Note the stock spelling "Travelling" (field notes note). [tested]
+- Note the stock spelling "Travelling" (field notes note). [not yet tested]
 
 ### Branch notes
 

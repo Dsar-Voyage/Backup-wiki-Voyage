@@ -18,7 +18,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ## Where it lives
 
 - `initialGameState.entities.<id>.components.Name`, with one field, `name`.
-- Required companion of `Place` roles ([place](place.md)) and of `Faction` ([faction](faction.md)).
+- Required companion of `Place` roles ([`Place` record](place.md)) and of `Faction` ([`Faction` record](faction.md)).
 - Other records refer to the entity by id, never by this name. The agent guide says to show creators `Name (ID)` and to rename by editing the name at the existing id.
 
 ## Shape
@@ -58,7 +58,7 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 
 ## Related
 
-[description](description.md), [place](place.md), [faction](faction.md), [place-paths](place-paths.md), [transform](transform.md), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+[`Description` record](description.md), [`Place` record](place.md), [`Faction` record](faction.md), [`PlacePaths` record](place-paths.md), [`Transform` record](transform.md), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
 
 ## Evidence
 

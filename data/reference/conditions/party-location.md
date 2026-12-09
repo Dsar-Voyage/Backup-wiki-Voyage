@@ -17,7 +17,7 @@ Compares the location the party is in, as a string. Use it to start events on ar
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). There is a matching [party-location effect](../effects/party-location.md) that moves the party.
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). There is a matching [party-location effect](../effects/party-location.md) that moves the party.
 
 ## Shape
 
@@ -68,10 +68,10 @@ Still needs a live test: typed condition with a name on v38.
 ## Related
 
 - [party-location effect](../effects/party-location.md)
-- [party-location](party-location.md)
-- [party-area](party-area.md)
-- [party-region](party-region.md)
-- party-realm
+- [`party-location` condition](party-location.md)
+- [`party-area` condition](party-area.md)
+- [`party-region` condition](party-region.md)
+- `party-realm` condition
 - [places](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
 - [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)
 

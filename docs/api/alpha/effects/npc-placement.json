@@ -184,7 +184,7 @@
       "text": "Both validated on prod, beta and alpha (draft and publish, 2026-12-08). The alpha patch note adds group selectors `allSceneNPCs` and `allPartyNPCs` for effects; they were not probed here. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "patch",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     },
@@ -205,9 +205,9 @@
       "section": "How it works in play",
       "text": "- Test builds on a private copy: 20 NPCs placed in the party's area, only 9 to 14 shown; `moveHere` put 10 of 11 missing NPCs on the strip; a script pushed 11 moves and 10 applied.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -217,9 +217,9 @@
       "section": "How it works in play",
       "text": "- A state-phase trigger's moves show on the next turn.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -232,8 +232,7 @@
       "date": null,
       "branch": null,
       "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-12-09 prod v38"
+      "retest_due": true
     },
     {
       "page": null,
@@ -243,7 +242,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -263,9 +262,9 @@
       "section": "Pitfalls",
       "text": "- Placing is not showing: setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -275,9 +274,9 @@
       "section": "Pitfalls",
       "text": "- Over 10 effects: split big group moves across follower triggers; put the story note first.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -287,9 +286,9 @@
       "section": "Pitfalls",
       "text": "- State-phase timing: the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -299,8 +298,8 @@
       "section": "Pitfalls",
       "text": "- Compare ids, not names when a script checks `party-location` in v38.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-12-09",
+      "branch": "prod",
       "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
@@ -312,7 +311,7 @@
       "text": "Same on prod, beta and alpha. Source note: the wiki's `docs/api/effects.json` records only the `moveTo` example and enum, while `sources/<branch>/examples/effects.json` records both shapes (`moveHere` or `moveAway`, and `moveTo` with `location` and `area`); the latter matches the live probes. Announced alpha Sep 14, 2026 (`operation` accepts `moveHere`, `moveTo`, `moveAway`; `moveTo` requires `location` and `area`).",
       "evidence": "patch",
       "date": "2026-09-14",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

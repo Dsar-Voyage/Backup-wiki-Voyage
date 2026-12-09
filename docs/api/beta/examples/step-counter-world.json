@@ -1,5 +1,5 @@
 {
-  "note": "The exact document sent to POST /validate for the \"Count steps across turns\" example on beta: the blank world, the starter records and this example’s records. Nothing was saved.",
+  "note": "The exact document sent to POST /validate for the \"Count steps across turns\" example on beta: the blank world, the starter records and this example’s records. Nothing was saved. To validate it, send {\"stage\": \"draft\", \"world\": {\"initialGameState\": <this initialGameState>}}.",
   "initialGameState": {
     "entities": {
       "health": {

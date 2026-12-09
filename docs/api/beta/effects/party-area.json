@@ -108,7 +108,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -129,10 +129,10 @@
       "section": "How it works in play",
       "text": "- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-11-17",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
     },
     {
@@ -150,7 +150,7 @@
       "page": null,
       "item": "party-area",
       "section": "How it works in play",
-      "text": "- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see party-location).",
+      "text": "- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see `party-location` effect).",
       "evidence": "tested",
       "date": "2026-12-09",
       "branch": "alpha",
@@ -165,7 +165,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -177,8 +177,7 @@
       "date": null,
       "branch": "alpha",
       "engine": "v39",
-      "retest_due": false,
-      "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
+      "retest_due": false
     },
     {
       "page": null,
@@ -197,10 +196,10 @@
       "section": "Pitfalls",
       "text": "- Do not key one-shot moves on the old area; use `party-location`.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-11-17",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
     },
     {
@@ -210,7 +209,7 @@
       "text": "Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announcement note for this effect.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     }

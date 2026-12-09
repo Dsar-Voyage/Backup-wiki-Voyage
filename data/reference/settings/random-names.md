@@ -44,7 +44,7 @@ Not tested yet. No source describes when the engine draws from these lists. Test
 
 - **Adding a `neutral` or other list** only warns and has no known effect.
 - **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`.
-- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see [name-filter-settings.md](name-filter-settings.md).
+- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see [`nameFilterSettings` setting](name-filter-settings.md).
 
 ## Branch notes
 
@@ -52,9 +52,9 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [name-filter-settings.md](name-filter-settings.md)
-- [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [`nameFilterSettings` setting](name-filter-settings.md)
+- [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
 
 ## Evidence
 

@@ -22,7 +22,7 @@ Matching an NPC's location/area to the party's does not show them in `partyState
 
 > **Warning**: Placement alone does not show an NPC on the scene strip. Setting an NPC's location/area equal to the party's is not enough on its own. An NPC joins when the story names them, or when you put them on the strip with `npc-placement`.
 
-If a companion or a whole group is missing from a scene, [When a party member or companion is missing from the scene](../guides/party-member-missing.md) walks through the checks.
+If a companion or a whole group is missing from a scene, [When a party member or companion is missing from the scene](party-member-missing.md) walks through the checks.
 
 ## Using the `npc-placement` effect
 
@@ -40,7 +40,7 @@ The effect uses these fields:
 | `npc` | `"<id>"` | Targets the NPC by ID. |
 | `operation` | `"moveHere"`, `"moveAway"` or `"moveTo"` | `"moveHere"` puts the NPC on the strip; `"moveAway"` is its counterpart. `"moveTo"` needs `location` and `area` as well and moves the NPC there (see below). |
 
-`moveHere` has a counterpart, `moveAway`. The validator also accepts `moveTo`. The alpha notes that introduced `npc-placement` say `moveTo` requires `location` and `area` ([Alpha, September 14](../alpha/changelog.html#r-1549224253537263636)), and the validator agrees. On prod, beta and alpha, at draft and publish, `moveTo` with `loc00001` and `area0002` validated. Leaving out `area` failed with `game-state.invariant.trigger-npc-placement` (``destination is unusable: Area "" not found in location "loc00001"``), and an area id the location does not have failed with the same code. In a December 2026 prod test, `moveTo` moved an NPC from another location to the inn where the party stood, at once: its location, area and coordinates changed that turn, and it appeared on the strip. No other v38 effect puts an NPC on or off the strip. A different effect, `location-move`, moves a whole location; in our test a party aboard a moved ship stayed aboard. See [Places: hidden, discovered and moving](../guides/places.md#moving-a-location).
+`moveHere` has a counterpart, `moveAway`. The validator also accepts `moveTo`. The alpha notes that introduced `npc-placement` say `moveTo` requires `location` and `area` ([Alpha, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1549224253537263636)), and the validator agrees. On prod, beta and alpha, at draft and publish, `moveTo` with `loc00001` and `area0002` validated. Leaving out `area` failed with `game-state.invariant.trigger-npc-placement` (``destination is unusable: Area "" not found in location "loc00001"``), and an area id the location does not have failed with the same code. In a December 2026 prod test, `moveTo` moved an NPC from another location to the inn where the party stood, at once: its location, area and coordinates changed that turn, and it appeared on the strip. No other v38 effect puts an NPC on or off the strip. A different effect, `location-move`, moves a whole location; in our test a party aboard a moved ship stayed aboard. See [Places: hidden, discovered and moving](places.md#moving-a-location).
 
 ## Trigger timing and moving a whole group
 
@@ -55,7 +55,7 @@ If you use `npc-placement` effects inside triggers, account for trigger timing a
 - The row of NPC portraits shown in a scene is the save's `partyState.sceneNPCs`.
 - In v38, an NPC joins the strip when the story names them and stays while they are in the same place as the party.
 - Placement alone (an NPC's location/area equal to the party's) does not show them; in a test with 20 placed NPCs, only 9-14 were shown.
-- The effect `{ "type": "npc-placement", "npc": "<id>", "operation": "moveHere" }` is valid in v38 and puts the NPC on the strip; its counterpart is `moveAway` (`moveTo` with a `location` and an `area` of it moves the NPC there), and no other effect puts an NPC on or off the strip (`location-move` moves a whole location; see [Places](../guides/places.md#moving-a-location)).
+- The effect `{ "type": "npc-placement", "npc": "<id>", "operation": "moveHere" }` is valid in v38 and puts the NPC on the strip; its counterpart is `moveAway` (`moveTo` with a `location` and an `area` of it moves the NPC there), and no other effect puts an NPC on or off the strip (`location-move` moves a whole location; see [Places](places.md#moving-a-location)).
 - A state-phase trigger's moves show on the NEXT turn. When moving a whole group, split the moves across follower triggers to respect the 10-effects-per-trigger cap.
 
-**Read more:** [When a party member or companion is missing from the scene](../guides/party-member-missing.md), [Places: hidden, discovered and moving](../guides/places.md), [Working with the v38 entity format](../guides/v38-entities.md), [Trigger phases and same-turn order](../engine/trigger-phases.md).
+**Read more:** [When a party member or companion is missing from the scene](party-member-missing.md), [Places: hidden, discovered and moving](places.md), [Working with the v38 entity format](v38-entities.md), [Trigger phases and same-turn order](trigger-phases.md).

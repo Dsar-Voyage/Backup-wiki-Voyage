@@ -22,7 +22,7 @@ Moves a location around the map or into another region, for example a traveling 
 
 ### Where it lives
 
-A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It changes the location's coordinates and region. On alpha (compatibility revision 3) it writes the location's `Transform.position` and, for a region change, `Location.parentRegion` (live play, Dec 9, 2026). [tested alpha 2026-12-09]
+A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It changes the location's coordinates and region. On alpha (compatibility revision 3) it writes the location's `Transform.position` and, for a region change, `Location.parentRegion` (live play, Dec 9, 2026). [tested alpha v39 2026-12-09]
 
 ### Shape
 
@@ -31,7 +31,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### How it works in play
 
 - Live prod v38 test, Dec 8-9, 2026: `add` 5 to `x` moved a ship from x 40 to 45, and again to 50, with the party aboard; the party stayed aboard. [tested prod v38 2026-12-09]
-- A `set` with another `region` and new `x` and `y` moved the ship into that region with the party aboard, and the map showed the new region. Moving a location into an undiscovered region (party aboard) made the region known. [tested]
+- A `set` with another `region` and new `x` and `y` moved the ship into that region with the party aboard, and the map showed the new region. Moving a location into an undiscovered region (party aboard) made the region known. [tested alpha v39 2026-12-09]
 - The patch note says parties and NPCs inside move with it. Coordinates are local to the region. [patch note, untested]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, a barge location:
   - `add` `x` 5 changed the barge's saved `Transform.position` from (20, 20, 0) to (25, 20, 0); its region did not change.
@@ -46,8 +46,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - **A name instead of an id** (the alpha note's example uses a display name): warning "references missing locations". Use the id. [validator 2026-12-08]
 - **Missing region id:** warning "references missing regions". [validator 2026-12-08]
 - There is no `region-move` or `area-move`; both fail as unknown types. [validator 2026-12-08]
-- A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested]
-- **Action text that sounds like travel** ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat. [tested]
+- A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested alpha v39 2026-12-09]
+- **Action text that sounds like travel** ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat. [tested alpha v39 2026-12-09]
 - **Moving a location alone does not discover its new region** (alpha, party not aboard). Add a `known-entity` effect for the region if the player should see it. [tested alpha]
 
 ### Branch notes

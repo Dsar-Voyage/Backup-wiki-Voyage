@@ -19,14 +19,28 @@ Each fact ends with a tag naming its evidence, strongest first:
 
 ## 1. Start here: the safe edit loop
 
-1. Use production unless the creator chose another environment. This branch’s host is `https://api-beta.aidungeon.com/creator/v1`; send every call for one world to the same host. Alpha and beta can upgrade a shared draft beyond what production supports. Never change version fields to get past a compatibility check. [official]
-2. `GET /worlds/{shortId}`. Keep a copy of the download as a checkpoint and keep its `ETag`. Read `data.savedVersion` and, if present, `data.pendingVersionUpgrade`; they sit next to `data.world` and are not world fields. [official]
-3. If an upgrade is pending, explain that upgrading saves the world at the newer version and older engines can no longer play it once published. Only with the creator’s explicit approval call `POST /worlds/{shortId}/version-upgrade` with both versions and an `Idempotency-Key`, then read the world again. [official]
-4. Add a record with `POST /worlds/{shortId}/entities` (with `If-Match`, a fresh `Idempotency-Key` and the record’s fields; an Area also sends its Location’s `locationId`), or edit the full document: keep `shortId`, the complete `initialGameState` and every existing id. A key that is already a valid id (8 letters, digits, `_` or `-`) is kept; any other key is replaced and the response maps it in `data.entityIds`. [official]
-5. Wire the links between records (see the Records section: every link field and what the validator says about a bad id). [validator]
-6. `POST /validate` with `{"stage": "draft", "world": {...}}`, then `"publish"`. Fix every error; read every warning. [official]
-7. `PUT /worlds/{shortId}` with `If-Match: <ETag>`. `412 revision_conflict`: read again, redo the change on the fresh copy, retry. `409 studio_version_upgrade_required`: go back to step 3. `409 world_changed`: nothing was written; read again and confirm the version pair with the creator. [official]
-8. Read the world again and count the records you meant to keep. [tested]
+Use production unless the creator chose another environment. This branch’s host is `https://api-beta.aidungeon.com/creator/v1`; send every call for one world to the same host. Alpha and beta can upgrade a shared draft beyond what production supports. Never change version fields to get past a compatibility check. [official]
+
+Every change, every time (the same loop as llms.txt and agent-setup.md):
+
+0. No world yet (no shortId)? Read the files of step 1, then do the "New world" steps: prove the key with GET /worlds, build and validate offline from skeleton.json (POST /validate needs no shortId), and get a shortId from the creator or, only with their explicit go, from POST /worlds. Then continue at step 2. [official]
+1. Read voyage-bible-lite.md first, then records/<Type>.md (and conditions/<type>.md, effects/<type>.md) for each type you touch. voyage-bible.md is the whole branch in one file and too large for most context windows: search it for one fact, do not load it whole.
+2. GET /worlds/{shortId}. Save the download as a checkpoint and keep its ETag. Check data.savedVersion and data.pendingVersionUpgrade before editing; upgrade (POST /worlds/{shortId}/version-upgrade) only after explaining it and getting the creator’s explicit approval. [official]
+3. Edit the downloaded document. Keep shortId, the whole initialGameState and every existing id. Give each new record a new 8-character key (letters, digits, _ or -) and follow the record rules in section 2 of the lite bible. Or add one record at a time with POST /worlds/{shortId}/entities (If-Match and a fresh Idempotency-Key). [official]
+4. POST /validate with {"stage": "draft", "world": ...}, then again with "stage": "publish". [official]
+5. Fix every error and validate again. Then fix every warning on a record you added or changed, at least game-state.invariant.invalid-reference (a link to an id that is not there; place conditions take ids, not names) and game-state.schema.unknown-field (a field the schema does not define); ../messages.json explains every code. The blank world and the starter world validate with 0 errors and 0 warnings, so aim for 0 and 0. [validator]
+6. PUT /worlds/{shortId} with If-Match: <ETag>. On 412 revision_conflict, GET again and redo the change on the fresh copy. [official]
+7. GET the world again and confirm your change is there (count the records you meant to keep). [official]
+
+### New world (step 0)
+
+- Key: the Creator API takes a Player API key as `Authorization: Bearer <key>`. It works only for an active account with Creator Studio and Creator API access, and only on worlds that account owns. The official guide and OpenAPI do not say where keys are made; Voyage’s patch notes (alpha 2026-09-03, prod 2026-09-14) say creators make them in Studio under Settings > API keys. The creator puts the key in the key file themselves, never in chat. [official] [patch note, untested]
+- Prove the key without a world: `GET /worlds` (optional `?type=world`) lists the worlds the key’s account owns. A 200 proves the key. The response body is described only as "Owned worlds"; its fields are not documented. [official]
+- Build offline before a world exists: start from this branch’s skeleton.json (the official blank world), add your records and send `POST /validate` with `{"stage": "draft", "world": {"initialGameState": ...}}`, then `"publish"`. The request needs only `initialGameState`; a body with no shortId validated on prod, beta and alpha (2026-12-09). [validator 2026-12-09]
+- Get a shortId: ask the creator. They give you the shortId of a world they made in Voyage Studio (how to make one in Studio is not documented in the official API documents), or, only with their explicit go, you call `POST /worlds` with a fresh `Idempotency-Key` and `{"world": {"title": "...", "visibility": "private"}}` (visibility `private` or `unlisted`, default `private`; title defaults to "Untitled"). The 201 response body is not documented: find the new shortId with `GET /worlds`. [official]
+- Then continue the loop at step 2: download the new world, add your validated records to its entities, validate again, save with If-Match. [official]
+
+On `409 studio_version_upgrade_required`, go back to step 2; on `409 world_changed` nothing was written: read again and confirm the version pair with the creator. [official]
 
 ### Building and saving a world through the Creator API
 
@@ -40,14 +54,23 @@ Evidence:
 - Starter worlds sent to POST /validate on prod, beta and alpha at the draft and publish stages, 2026-12-08 [validator 2026-12-08]
 - Each id field in the starter worlds pointed at a missing id and the validator's answer recorded, 2026-12-08 [validator 2026-12-08]
 - A trait added by PUT to two copies of the same world got a different generated id in each, and a script that named it did nothing, 2026-12-05 [tested 2026-12-05]
-- A test world read through the alpha host came back in the v39 layout and was still v38 when read through production afterwards, 2026-12-08 [tested prod v39 2026-12-08]
+- A test world read through the alpha host came back in the v39 layout and was still v38 when read through production afterwards, 2026-12-08 [tested alpha v39 2026-12-08]
 - Official OpenAPI contract, 428 revision_required for a missing If-Match, as recorded in API errors, retries and access, 2026-12-08 [official]
 
 The Creator API lets you create, edit, validate, and save Voyage worlds. Following its host, `ETag`, and validation rules helps you avoid errors and accidental upgrades.
 
 #### Access
 
-Every request except the two documentation endpoints (`openapi.json` and `agent-guide.md`) needs a player API key in the `Authorization: Bearer <key>` header. Keys use the `[redacted API key]<token>` format. Do not send an `Origin` header: requests that come from a browser origin are rejected, because this is a server-to-server API. A key works only while it exists, has the required scope, and belongs to an active account that has Creator Studio and Creator API rollout access (or is a developer account). World operations are owner-only, even for developers. For hosted playtests, the guide adds that non-owners get 404 and accounts outside the playtest pilot get 403 (see Studio AI Playtests).
+Every request except the two documentation endpoints (`openapi.json` and `agent-guide.md`) needs a player API key in the `Authorization: Bearer <key>` header. Keys start with an identifiable prefix, so a leaked key is easy to spot; the official agent guide shows the format. Do not send an `Origin` header: requests that come from a browser origin are rejected, because this is a server-to-server API. A key works only while it exists, has the required scope, and belongs to an active account that has Creator Studio and Creator API rollout access (or is a developer account). World operations are owner-only, even for developers. For hosted playtests, the guide adds that non-owners get 404 and accounts outside the playtest pilot get 403 (see Studio AI Playtests).
+
+#### Before you start: a key and a world
+
+Step 0 of every build. The official sources say:
+
+- **A key.** The official guide and OpenAPI do not say where keys are made. Voyage's patch notes say creators make them in Studio under Settings > API keys (Prod, September 14). Keep the key in a file or a secret store, never in a chat or a repository.
+- **Prove the key without a world.** `GET /worlds` lists the worlds your key's account owns. A `200` proves the key works.
+- **A world.** Use one you made in Voyage Studio (its shortId is the code in its link), or create one with `POST /worlds` and a fresh `Idempotency-Key`, sending `{"world": {"title": "...", "visibility": "private"}}`. The `201` response body is not documented; find the new shortId with `GET /worlds`. An AI agent should create a world only with the creator's explicit go.
+- **Or start offline.** Take this branch's blank world, add your records and send it to `POST /validate`. Validation needs no shortId and saves nothing, so you can get a world to 0 errors before it exists. Your first world walks through exactly that.
 
 #### Branch hosts
 
@@ -76,7 +99,7 @@ Full-document uploads keep valid keys (eight ASCII letters, digits, underscores,
 
 `POST /validate` takes `{"stage": "draft"}` or `{"stage": "publish"}` with the world. `publish` is the stronger check. Validation only checks; it never saves.
 
-- **Include `"Template": {}`:** Downloaded worlds carry `Template` on every world definition (items, NPC types, skills, abilities, story starts, game modes, traits, trait categories, premade characters, quests, triggers, voices, and more). In testing, a `Trait` or `Quest` without `"Template": {}` failed with `"Entity ... is not a world record or listed by any owner."` Adding `"Template": {}` passed both stages.
+- **Include `"Template": {}`:** Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. The error reads `"Entity ... is not a world record or listed by any owner."`
 - **Check links and categories:** In our starter world, most links pointed at a missing id drew only a warning, so the validator still called the world valid. For `PremadeCharacter.traits`, `Quest.questSource`, and `Quest.questLocation`, no diagnostic mentioning the missing id was recorded in that probe, and a missing `Quest.arcId` drew none either (see Quests and story arcs), so check those links yourself. These probes do not show what a save would do. `ItemDefinition.category` checks the world's item categories by exact id; lower-case `"weapon"` drew a warning listing `Armor`, `Consumable`, `Currency`, `Tool`, and `Weapon`.
 
 #### Errors and branch layouts
@@ -207,8 +230,10 @@ The patch notes describe how an update reaches games that players already have; 
 
 ## 2. The world file
 
-A world is one JSON document. Its `initialGameState` holds the world settings (one key each) and an `entities` table: every record is `"<id>": {"id": "<id>", "components": {"<Component>": {...}}}`. Ids are 8 characters (letters, digits, `_`, `-`). [official]
+A world is one JSON document. Its `initialGameState` holds the world settings (one key each) and an `entities` table: every record is `"<id>": {"id": "<id>", "components": {"<Component>": {...}}}`. [official]
 
+- Ids: give each new record an 8-character key (letters, digits, `_` or `-`). A key that is already a valid 8-character id is kept; the server replaces any other key on save and returns the mapping in `data.entityIds` [official]. `POST /validate` does not flag longer keys [validator]. The blank world’s own records keep longer stock ids (`health`, `acrobatics`, `athletics`, `intimidation`, `investigation` …); keep them as they are. [official]
+- World definitions: Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 - Document version fields: `heroesVersion` 38, `compatibilityRevision` 7. Never edit them by hand. [official]
 - Layout on this branch: v38-components. [validator]
 - World settings in the blank world: `narratorStyle`, `successLevelSettings`, `death`, `endGame`, `relationshipStages`, `locationSettings`, `itemSettings`, `combatSettings`, `otherSettings`, `progressionSettings`, `skillSettings`, `storySettings`, `characterCreationMusic`, `gameplayMusicSettings`, `attributeSettings`, `nameFilterSettings`, `tipSettings`, `characterCreationSettings`, `authorSeeds`, `characterArchetypes`, `locationArchetypes`, `regionArchetypes`, `encounterElements`, `randomNames`, `mods`, `aiInstructions`. [official]
@@ -537,7 +562,7 @@ A realm is the top level of the map: a large area that holds regions. A world ne
 #### Where it lives
 
 - Prod and beta: entity with a `Realm` component. A region links up to it with `Region.realm` (realm id). [official]
-- Alpha: `Realm` is an empty role component on a place entity (see place); the realm's text and position live in name, description, transform and discovery. A region names its realm in `Region.parentRealm` (compatibility revision 3, since 2026-12-09); on revision 2 it was the region's `Transform.parentId`. [official]
+- Alpha: `Realm` is an empty role component on a place entity (see `Place` record); the realm's text and position live in `Name` record, `Description` record, `Transform` record and `Discovery` record. A region names its realm in `Region.parentRealm` (compatibility revision 3, since 2026-12-09); on revision 2 it was the region's `Transform.parentId`. [official]
 - Triggers: `known-entity` (effect and condition) accepts a realm id; `party-realm` effect and condition track the party's realm; `npc-realm` condition matches an NPC's realm by id. [official]
 #### Fields
 
@@ -562,8 +587,6 @@ Starter example (validated with the starter world) [validator]:
 ```
 
 #### Shape
-
-Prod and beta (fields from the validator's empty-record probe and the field survey of 35 realms): [validator 2026-12-08]
 
 Example (the starter realm, validated at draft and publish on prod, beta and alpha layouts, 2026-12-08; prod and beta shape shown): [validator 2026-12-08]
 
@@ -591,9 +614,9 @@ Not tested yet: `party-realm` movement between realms, realm-level travel, realm
 
 #### Pitfalls
 
-- No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested]
+- No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09]
 - On alpha, new realms start with Known off in Studio (Alpha Oct 28). Set `Discovery.initialKnown` deliberately. [tested alpha]
-- A realm without a region has nothing to explore; check the world map after adding one. [tested]
+- A realm without a region has nothing to explore; check the world map after adding one. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -615,14 +638,14 @@ A region is one cell of Voyage's world map: it has a position, usually one squar
 #### Where it lives
 
 - Prod and beta: entity with a `Region` component. `Region.realm` links up to a realm; each `Location.region` links down. Map-wide behavior is in `initialGameState.locationSettings` (`regionSize`, `regionMapBorderFeatheringEnabled`, ...). [official]
-- Alpha: `Region` is an empty role on a place entity (see place); fields moved to name, description, `Region.parentRealm` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Region.gridPosition` (whole-number `x`, `y`, one region per cell per realm), discovery, scene-images, secrets, npc-level-range, faction-presence. [official]
+- Alpha: `Region` is an empty role on a place entity (see `Place` record); fields moved to `Name` record, `Description` record, `Region.parentRealm` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Region.gridPosition` (whole-number `x`, `y`, one region per cell per realm), `Discovery` record, `SceneImages` record, `Secrets` record, `NPCLevelRange` record, `FactionPresence` record. [official]
 - Triggers: `known-entity`, `party-region` (effect and condition), `npc-region` (matches by id), `location-move` (a location can move into a region). [official]
 #### Fields
 
 - <a id="f-record-Region-basicInfo"></a>`basicInfo` (string; required [validator]; seen in 765 surveyed records [survey]): 4,000 characters at publish, 6,000 in a draft.
 - <a id="f-record-Region-name"></a>`name` (string; required [validator]; seen in 765 surveyed records [survey])
 - <a id="f-record-Region-x"></a>`x` (number; required [validator]; seen in 765 surveyed records [survey]): Finite numbers (`game-state.invariant.invalid-map-number`: "x must be a finite number.").
-- <a id="f-record-Region-y"></a>`y` (number; required [validator]; seen in 765 surveyed records [survey]): Finite numbers (`game-state.invariant.invalid-map-number`: "x must be a finite number.").
+- <a id="f-record-Region-y"></a>`y` (number; required [validator]; seen in 765 surveyed records [survey]): Finite numbers (`game-state.invariant.invalid-map-number`: the message for `x` reads "x must be a finite number.").
 - <a id="f-record-Region-factions"></a>`factions` (array; optional; seen in 273 surveyed records [survey]): A bad id is a warning (`invalid-reference`).
 - <a id="f-record-Region-hiddenInfo"></a>`hiddenInfo` (string; optional; seen in 287 surveyed records [survey]): Hidden text, 4,000 / 6,000.
 - <a id="f-record-Region-images"></a>`images` (object; optional; seen in 764 surveyed records [survey])
@@ -653,8 +676,6 @@ Starter example (validated with the starter world) [validator]:
 ```
 
 #### Shape
-
-Prod and beta (empty-record probe plus survey of 765 regions): [validator 2026-12-08]
 
 `hidden` on a Region draws an unknown-field warning. Example (the starter region, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -690,11 +711,11 @@ Not tested yet: Studio region reveal, region discovery by mention on alpha, regi
 
 #### Pitfalls
 
-- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [tested]
-- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [tested]
-- Feathering on makes regions look blurred at the edges; check older worlds. [tested]
+- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-08]
+- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-08]
+- Feathering on makes regions look blurred at the edges; check older worlds. [tested prod v38 2026-12-09]
 - On alpha there are no `x` and `y`. Revision 2 used `Transform.position`; revision 3 uses `Region.gridPosition` (whole numbers) and the parent in `Region.parentRealm`. [tested alpha]
-- Players see no hidden region art at first; plan the opening view. [tested]
+- Players see no hidden region art at first; plan the opening view. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -720,7 +741,7 @@ A location is a named place on a region's map, such as a town, a ship or a dunge
 #### Where it lives
 
 - Prod and beta: entity with a `Location` component; `Location.region` (region id) links up, `Location.areas` (`{areaId: true}`) links down. [official]
-- Alpha: `Location` holds only `entryAreaId` and sits on a place entity (see place); the rest is in name, description, `Location.parentRegion` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), transform (revision 3: only `position.x`/`y` may be sent), discovery, secrets, scene-images, detail-generation, circle-collider2d, faction-presence. [official]
+- Alpha: `Location` holds only `entryAreaId` and sits on a place entity (see `Place` record); the rest is in `Name` record, `Description` record, `Location.parentRegion` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Transform` record (revision 3: only `position.x`/`y` may be sent), `Discovery` record, `Secrets` record, `SceneImages` record, `DetailGeneration` record, `CircleCollider2D` record, `FactionPresence` record. [official]
 - Referenced by `NPC.currentLocation`, `StoryStart.locations`, `Quest.questLocation`; effects `location-hidden`, `location-move`, `location-image`, `known-entity`, `party-location`; conditions `party-location`, `known-entity`. [official]
 #### Fields
 
@@ -765,8 +786,6 @@ Starter example (validated with the starter world) [validator]:
 
 #### Shape
 
-Prod and beta (empty-record probe, survey of 340 locations): [validator 2026-12-08]
-
 Alpha: `entryAreaId` (string, area id; survey 316 of 340). A wrong id is an error: `game-state.invariant.location-entry-area` "Entry area ... must be a direct Area child of ...". [validator 2026-12-08]
 
 Example (the starter location, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
@@ -794,34 +813,34 @@ The alpha equivalent, revision 3: `Location: {"entryAreaId": "area0001", "parent
 
 Live play on a private production test world (v38, Dec 8-9, 2026): [tested prod v38 2026-12-09]
 
-- A location that was known but `hidden` did not appear on the map or in the journal; `location-hidden` set false put it in the journal. Hidden wins over known. [tested]
-- One story mention ("whether they know ...") discovered an undiscovered location; the map and journal then showed it. [tested]
-- `known-entity` set false on a location the party had already seen changed nothing visible. Use `location-hidden` to take a place away. [tested]
-- `location-move` `add` 5 to `x` moved a ship from 40 to 45 and then 50 with the party aboard; a `set` with another `region` plus new `x`, `y` moved it into that region, the party still aboard, and the map showed the new region. [tested]
-- `locationDiscoveryXP` (37 in the test) gave 37 XP at the opening (starting location); `known-entity` gave none. [tested]
+- A location that was known but `hidden` did not appear on the map or in the journal; `location-hidden` set false put it in the journal. Hidden wins over known. [tested prod v38 2026-12-09]
+- One story mention ("whether they know ...") discovered an undiscovered location; the map and journal then showed it. [tested prod v38 2026-12-09]
+- `known-entity` set false on a location the party had already seen changed nothing visible. Use `location-hidden` to take a place away. [tested prod v38 2026-12-09]
+- `location-move` `add` 5 to `x` moved a ship from 40 to 45 and then 50 with the party aboard; a `set` with another `region` plus new `x`, `y` moved it into that region, the party still aboard, and the map showed the new region. [tested prod v38 2026-12-09]
+- `locationDiscoveryXP` (37 in the test) gave 37 XP at the opening (starting location); `known-entity` gave none. [tested prod v38 2026-12-09]
 
 Field notes (v37, 2026-10-19): a hidden place could not be reached by name; the engine moves the party only on an exact location name; set hidden state with typed triggers on the first turn rather than in the location data so a start there never begins hidden. [tested v37 2026-10-19] [retest due]
 
 Tester runs (Nov 2026, default display): players saw the location's image, not the area's. [tested 2026-11]
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (alpha place components, see place, discovery): [tested alpha v39 2026-12-09]
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (alpha place components, see `Place` record, `Discovery` record): [tested alpha v39 2026-12-09]
 
 - The same rules held on alpha: an unknown location and a known-but-hidden one were off the map; `known-entity` and `location-hidden` revealed them after the turn; a hide set while the party stood in the location showed only after the party left. [tested alpha]
-- A trip by location name ("I travel to Saltglass Cave.") ended in that location's entry area. Both such trips went to one-area locations, so this does not yet show `entryAreaId` winning over other areas. [tested]
-- `location-move` wrote the location's `Transform.position` and `Location.parentRegion` in the save. [tested]
-- `CircleCollider2D` radius 1 and 3 drew the same dot; the location's `NPCLevelRange` set the level of NPCs created there; its `Description` reached the narrator and its `Secrets` surfaced as clues. [tested]
-- The server added `Order` and an empty `MemoryEmbedding` component to each location in the save. [tested]
+- A trip by location name ("I travel to Saltglass Cave.") ended in that location's entry area. Both such trips went to one-area locations, so this does not yet show `entryAreaId` winning over other areas. [tested prod v38 2026-12-09]
+- `location-move` wrote the location's `Transform.position` and `Location.parentRegion` in the save. [tested prod v38 2026-12-09]
+- `CircleCollider2D` radius 1 and 3 drew the same dot; the location's `NPCLevelRange` set the level of NPCs created there; its `Description` reached the narrator and its `Secrets` surfaced as clues. [tested prod v38 2026-12-09]
+- The server added `Order` and an empty `MemoryEmbedding` component to each location in the save. [tested prod v38 2026-12-09]
 
-Not tested yet: `location-image` in play, `Location.radius` on prod, what `complexityType` and `detailType` change (one indirect alpha observation in detail-generation), `factions` effect, travel into a non-entry area of another location. [not yet tested]
+Not tested yet: `location-image` in play, `Location.radius` on prod, what `complexityType` and `detailType` change (one indirect alpha observation in `DetailGeneration` record), `factions` effect, travel into a non-entry area of another location. [not yet tested]
 
 #### Pitfalls
 
 - If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."): the start becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-08]
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. Use the id, not the name. `z` is unknown. [validator 2026-12-08]
-- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [tested]
+- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-08]
 - Area names must be unique across the world (field notes v37). [tested v37] [retest due]
 - Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-08]
-- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See transform. [validator 2026-12-08]
+- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See `Transform` record. [validator 2026-12-08]
 
 #### Branch notes
 
@@ -845,7 +864,7 @@ An area is a spot inside a location, such as a dock, an inn or a cellar. Areas c
 #### Where it lives
 
 - Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error. [validator 2026-12-08]
-- Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); place-paths lists connections; text in name and description; art in scene-images. [official]
+- Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); `PlacePaths` record lists connections; text in `Name` record and `Description` record; art in `SceneImages` record. [official]
 - Referenced by `NPC.currentArea`, `StoryStart.locationAreas`, `Location.entryAreaId` (alpha), `location-image` (`area`), `party-area`, `npc-placement` `moveTo`. [official]
 #### Fields
 
@@ -887,8 +906,6 @@ Starter example (validated with the starter world) [validator]:
 
 #### Shape
 
-Prod and beta (empty-record probe, survey of 1,977 areas): [validator 2026-12-08]
-
 `initialKnown`, `hidden` and `factions` on an Area draw unknown-field warnings on prod and beta. An Area with no Location fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-08]
 
 Example (the starter areas, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
@@ -910,16 +927,16 @@ Example (the starter areas, validated at draft and publish on prod and beta, 202
 
 #### How it works in play
 
-Tester runs on default display settings (Nov 2026, prod, engine version not recorded): players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. `location-image` with the optional `area` field changes an area's image (validated; not tested in play). [tested prod 2026-11]
+Tester runs on default display settings (Nov 2026, prod, engine version not recorded): players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. `location-image` with the optional `area` field changes an area's image (validated; not tested in play). [tested prod v37 2026-11] [retest due]
 
 Field notes (v37): a trip to an area by name landed in another location's area with the same name; rename one. [tested v37] [retest due]
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
 
-- Area text reached the narrator on arrival (almost word for word). [tested]
-- Two same-name areas in two locations: "I walk to The Old Well." went to the one in the party's current location, both times. [tested]
-- A walk along a path inside one location took one turn; a path to another location's area also took one turn (that area was the other location's entry area). Trips no path listed worked too. [tested]
-- The engine created an area during play under a location with `complexityType` `complex`: random 8-character id, a name borrowed from a nearby place, parent that location. [tested]
+- Area text reached the narrator on arrival (almost word for word). [not yet tested]
+- Two same-name areas in two locations: "I walk to The Old Well." went to the one in the party's current location, both times. [not yet tested]
+- A walk along a path inside one location took one turn; a path to another location's area also took one turn (that area was the other location's entry area). Trips no path listed worked too. [not yet tested]
+- The engine created an area during play under a location with `complexityType` `complex`: random 8-character id, a name borrowed from a nearby place, parent that location. [not yet tested]
 
 Not tested yet: a path to a non-entry area of another location (alpha notes, Dec 7), `npc-placement moveTo` with and without `area`, area art on alpha. [not yet tested]
 
@@ -953,7 +970,7 @@ A faction is a group (a guild, a house, a gang) that NPCs belong to and regions 
 #### Where it lives
 
 - Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-08]
-- Alpha: `Faction` holds only `factionType`; text lives in name, description, secrets, discovery, optional transform on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with faction-presence. A faction entity has no `Place`. [validator 2026-12-09]
+- Alpha: `Faction` holds only `factionType`; text lives in `Name` record, `Description` record, `Secrets` record, `Discovery` record, optional `Transform` record on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with `FactionPresence` record. A faction entity has no `Place`. [validator 2026-12-09]
 - Not a world definition: no `Template`. Creator-editable. [official]
 #### Fields
 
@@ -981,8 +998,6 @@ Starter example (validated with the starter world) [validator]:
 ```
 
 #### Shape
-
-Prod and beta (survey of 134 factions; an empty `Faction` validated with no errors): [validator 2026-12-08]
 
 Example (validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -1015,11 +1030,11 @@ Not tested yet: how faction text steers the narrator, `Region.factions` and `Loc
 
 - Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-08]
 - Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-08]
-- `known-entity` accepts a faction id. A faction never named in the story stays undiscovered. [tested]
+- `known-entity` accepts a faction id. A faction never named in the story stays undiscovered. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
-- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see faction-presence, secrets). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested). [tested prod v39 2026-12-09]
+- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see `FactionPresence` record, `Secrets` record). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested). [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe of empty Faction (prod, beta, alpha) and 57 faction/NPC/lore cases (61 on alpha) on the starter world, Dec 8, 2026.
@@ -1031,14 +1046,14 @@ Evidence:
 
 #### What it is
 
-An NPC record is an authored character: name, text the narrator reads, where they start, who they belong to, and how strong they are. The authored text stays fixed in play; what changes is relationship, health, party membership, portrait, placement and name. [tested]
+An NPC record is an authored character: name, text the narrator reads, where they start, who they belong to, and how strong they are. The authored text stays fixed in play; what changes is relationship, health, party membership, portrait, placement and name. [tested prod v38 2026-12-09]
 
 #### Where it lives
 
 - Entity with an `NPC` component (not a world definition, no `Template`). Same record shape on prod, beta and alpha. 1,034 surveyed. [survey]
 - Links out (ids): `type` (NPCType), `faction` (Faction), `currentLocation`, `currentArea`, `worldVoiceId` (WorldVoice). [official]
 - Links in: `StoryStart.startingPartyNPCs`, `StoryStart.authoredOpening.sceneNPCs`, `Quest.questSource`, `PremadeCharacter.replacesNpc`, trigger effects `npc-relationship`, `npc-portrait`, `npc-placement`, `npc-in-party`, `npc-health` and the matching conditions. [official]
-- The scene strip is the save's `partyState.sceneNPCs`; see ../systems/scene-strip.md. [official]
+- The scene strip is the save's `partyState.sceneNPCs`; see The scene strip and NPC placement (v38). [official]
 #### Fields
 
 - <a id="f-record-NPC-abilities"></a>`abilities` (array; optional; seen in 1,026 surveyed records [survey]): [1,026]. Fixed in play.
@@ -1091,8 +1106,6 @@ Starter example (validated with the starter world) [validator]:
 
 #### Shape
 
-Surveyed fields (1,034 records; counts in brackets) and validator facts: [survey]
-
 The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-08]
 
 Example (starter NPC with a starting relationship, validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
@@ -1119,26 +1132,26 @@ Example (starter NPC with a starting relationship, validated at draft and publis
 
 Live play on a private production test world (v38, Dec 8-9, 2026): [tested prod v38 2026-12-09]
 
-- Two same-name records in different places: the one at the party's location was in the scene, dialogue was bound to its id, and asking about the other did not bring it in. [tested]
-- A player renamed an NPC ("from now on I will call you Marigold"): `name` and `properName` both became Marigold, the old name became an alias, the strip and labels changed, and an id-targeted `npc-relationship` +5 still worked. [tested]
-- `npc-placement moveTo` moved an NPC from another location to the party's location and area that turn and it appeared on the strip. `npc-region`, `npc-realm`, `npc-type` conditions matched ids only. [tested]
-- `damageModifier` 2 showed as `npcDamageMultiplier` 1.02 and `damageReductionModifier` 0.5 as `npcDamageReductionFactor` 0.99 in the logs; hostile NPCs did not attack on arrival; a flee attempt wrote a hidden move check. [tested]
+- Two same-name records in different places: the one at the party's location was in the scene, dialogue was bound to its id, and asking about the other did not bring it in. [tested prod v38 2026-12-09]
+- A player renamed an NPC ("from now on I will call you Marigold"): `name` and `properName` both became Marigold, the old name became an alias, the strip and labels changed, and an id-targeted `npc-relationship` +5 still worked. [tested prod v38 2026-12-09]
+- `npc-placement moveTo` moved an NPC from another location to the party's location and area that turn and it appeared on the strip. `npc-region`, `npc-realm`, `npc-type` conditions matched ids only. [tested prod v38 2026-12-09]
+- `damageModifier` 2 showed as `npcDamageMultiplier` 1.02 and `damageReductionModifier` 0.5 as `npcDamageReductionFactor` 0.99 in the logs; hostile NPCs did not attack on arrival; a flee attempt wrote a hidden move check. [tested prod v38 2026-12-09]
 
 Earlier live play: `properName` stopped duplicate NPCs when the story used the real name (3 of 3 runs, Nov 2026); a controlled spike of 29 runs showed no leaks of facts present in no prompt; private chat reads the record including `hiddenInfo` and tends to hint at it. Field notes (v37): the engine invents a stand-in NPC when a needed NPC is not placed; only party members travel with the player; a party NPC below elite is promoted to elite when it levels with the party; a retired stage record kept appearing after `moveAway` alone. [tested v37 2026-11] [retest due]
 
-No trigger changes `basicInfo`, `hiddenInfo`, `personality` or `abilities`, nor tier, level or max HP (no `npc-tier` or `npc-level` effect). Show growth with separate stage records swapped by triggers, with a story note at the swap. [tested]
+No trigger changes `basicInfo`, `hiddenInfo`, `personality` or `abilities`, nor tier, level or max HP (no `npc-tier` or `npc-level` effect). Show growth with separate stage records swapped by triggers, with a story note at the swap. [tested prod v38 2026-12-09]
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two strangers the story introduced were created as NPC records with `properName`, `aliases` ("Ferryman Dorn"), `level` from the place's npc-level-range (7 in a region ranged 7-9; 40 at a location ranged 40-42), `tier` `average`, `hpMax` 150 at level 7 and 546 at level 40, `detailType` `basic`, `currentLocation`/`currentArea` set to where they met the party, and a type the world did not define. `needsDetailGeneration` was false for the first and true for the second. [tested alpha v39 2026-12-09]
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two strangers the story introduced were created as NPC records with `properName`, `aliases` ("Ferryman Dorn"), `level` from the place's `NPCLevelRange` record (7 in a region ranged 7-9; 40 at a location ranged 40-42), `tier` `average`, `hpMax` 150 at level 7 and 546 at level 40, `detailType` `basic`, `currentLocation`/`currentArea` set to where they met the party, and a type the world did not define. `needsDetailGeneration` was false for the first and true for the second. [tested alpha v39 2026-12-09]
 
 Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov 19), `healthMultiplier` and `hpMax` authoring, `voiceTag` vs `worldVoiceId` precedence on alpha. [not yet tested]
 
 #### Pitfalls
 
-- Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested]
-- A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested]
+- Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09]
+- A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested prod v38 2026-12-09]
 - Records sharing a near-identical name were once matched wrong by description (Oct 2026, pre-v38); keep same-name records clearly different. [tested v38 2026-10]
-- Link fields take ids; names draw `invalid-reference` warnings. [tested]
-- Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested]
+- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-08]
+- Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -1206,7 +1219,7 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 Not tested as a record. Live tests touched lore only sideways: [not yet tested]
 
 - Oct 2026 (before v38): a `player-traits` add of a trait never reached the character while a lore entry had the same name; renaming the lore entry fixed it. A December 2026 prod v38 run of the same setup worked: the trait reached the character. On older worlds, keep trait names and lore names different (field notes note, v37). [tested prod v38 2026-12]
-- A lore entry named after an event, with its date written out, kept the narrator's dates from drifting (see ../systems/narrator-reliability.md). [not yet tested]
+- A lore entry named after an event, with its date written out, kept the narrator's dates from drifting (see Getting reliable behavior from the narrator). [not yet tested]
 
 Patch notes (not tested): World Lore can hold 1,000,000 characters (Beta Jul 22); during play lore can grow to 1.5 times the authored limit (Prod Sep 9); books and letters use the world's lore (Prod Oct 26). [patch note, untested]
 
@@ -1295,10 +1308,10 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2): [tested prod v38 2026-12-09]
 
-- Items in the story start's `startingItems` arrived equipped (gloves in the Hands slot); the inventory offered Equip and Unequip. [tested]
-- An equipped item's skill bonus showed in the skill level ("Level modifiers +5 from Climbing Gloves"); the check listed only the skill ("Athletics +6"). Unequipped, the bonus was gone (athletics 7 to 2, next check "+2"); re-equipped it was back to 7. [tested]
-- A Currency-category item was spent in a story purchase. [tested]
-- With `imageGenerationEnabled` and `tierGenerationEnabled` off, a story-made item had no image and no tier. [tested]
+- Items in the story start's `startingItems` arrived equipped (gloves in the Hands slot); the inventory offered Equip and Unequip. [tested prod v38 2026-12-09]
+- An equipped item's skill bonus showed in the skill level ("Level modifiers +5 from Climbing Gloves"); the check listed only the skill ("Athletics +6"). Unequipped, the bonus was gone (athletics 7 to 2, next check "+2"); re-equipped it was back to 7. [tested prod v38 2026-12-09]
+- A Currency-category item was spent in a story purchase. [tested prod v38 2026-12-09]
+- With `imageGenerationEnabled` and `tierGenerationEnabled` off, a story-made item had no image and no tier. [tested prod v38 2026-12-09]
 
 Oct 2026 live tests of trigger-run shops; field notes (v37): the narrator can hand items over itself and shops charged twice when a shop trigger and the engine's item update both read the same purchase; guard items and traits separately. [tested v37 2026-10] [retest due]
 
@@ -1308,9 +1321,9 @@ Not tested yet: `pickCount`, tier `bonusPolicy` limits (not enforced by the vali
 
 - `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. A slot must match the item's category (a Weapon with `slot: "head"` warns). [validator 2026-12-08]
 - An unknown `tier` is a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."), not an error (Prod Dec 2). `itemSettings.tiers` is required; without it error `item-tier`. [validator 2026-12-08]
-- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [tested]
+- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [validator 2026-12-08]
 - Keep `currencyName` filled in (blank items bug, Prod Nov 13). [tested prod]
-- The item catalog as a whole is limited to 350,000 characters. [tested]
+- The item catalog as a whole is limited to 350,000 characters. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -1389,7 +1402,7 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 #### How it works in play
 
-Only partial live evidence: NPCs inherit their type's damage arrays at runtime (see ../systems/combat-damage.md). Sep 2026: an encounter NPC got a type the world did not define, and players saw location, faction and tier in the NPC popup, not the type. A December 2026 prod v38 run checked `npc-type` as a condition: it matched when the value was the type id (`ntyp0001`) and never with a name. [not yet tested]
+Only partial live evidence: NPCs inherit their type's damage arrays at runtime (see How damage and healing are calculated). Sep 2026: an encounter NPC got a type the world did not define, and players saw location, faction and tier in the NPC popup, not the type. A December 2026 prod v38 run checked `npc-type` as a condition: it matched when the value was the type id (`ntyp0001`) and never with a name. [not yet tested]
 
 Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` values on a hit; `successBonus` default vs NPC override in a skill check. [not yet tested]
 
@@ -1409,7 +1422,7 @@ Evidence:
 - Live play: Sep 2026 play; Dec 8-9, 2026 prod v38 `npc-type` condition test (trigger-phases article).
 - Patch notes: Prod Aug 24, Sep 28, Oct 19, 2026.
 
-Key rule: Keep `"Template": {}` on every NPCType. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### Resource
 
@@ -1457,13 +1470,13 @@ Example (a second resource, validated at draft and publish on prod, beta and alp
 
 #### How it works in play
 
-Not tested as a record in live play. Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see ../systems/trigger-phases.md); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar. [not yet tested]
+Not tested as a record in live play. Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see Trigger phases and same-turn order); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar. [not yet tested]
 
 Patch notes (not tested): description shows on an info icon (Prod Nov 9); a world update no longer changes resources in running games (Prod Dec 5); rest respects resources set not to recover (Beta Jun 4, field not named). [patch note, untested]
 
 #### Pitfalls
 
-- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [not yet tested]
+- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-08]
 - Keep one `isHealth` resource and avoid ids that differ only in case (alpha fixed this Nov 13; prod/beta notes silent). [not yet tested]
 - Test changes in a new game: running games keep their old resources. [not yet tested]
 - A clamp on a narrator-changed resource belongs in the planning phase of the next turn. [not yet tested]
@@ -1477,7 +1490,7 @@ Evidence:
 - Wiki progression article ("Resources"); live level-up test Dec 8-9, 2026 (prod v38).
 - Patch notes: Prod Nov 9, Nov 17, Dec 5; Alpha Nov 7, Nov 13, Dec 1; Beta Jun 4.
 
-Key rule: Keep `"Template": {}` on every Resource. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### Skill
 
@@ -1524,19 +1537,19 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1-4): [tested prod v38 2026-12-09]
 
-- The check record held only the skill, difficulty, tier reached and modifiers ("athletics 6", "strength -5" for an attribute of 8); no roll or score was shown. [tested]
-- A skill level-up gave character XP equal to `charXPPerSkillLevel` x new skill level + 125 (7 x 7 + 125 = 174; 500 x 7 + 125 = 3,625; 500 x 8 + 125 = 4,125); a skill raised by a `player-skill` trigger gave none. [tested]
-- A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); Learn gave 200 XP and started it at 0 of 100 skill XP; level 7 then needed 140. When the card appears is not settled (10 turns at level 1 never brought it; at level 25 it came on the second athletics turn). [tested]
-- `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not. [tested]
-- An equipped item's skill bonus counted toward the skill level. [tested]
+- The check record held only the skill, difficulty, tier reached and modifiers ("athletics 6", "strength -5" for an attribute of 8); no roll or score was shown. [tested prod v38 2026-12-09]
+- A skill level-up gave character XP equal to `charXPPerSkillLevel` x new skill level + 125 (7 x 7 + 125 = 174; 500 x 7 + 125 = 3,625; 500 x 8 + 125 = 4,125); a skill raised by a `player-skill` trigger gave none. [tested prod v38 2026-12-09]
+- A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); Learn gave 200 XP and started it at 0 of 100 skill XP; level 7 then needed 140. When the card appears is not settled (10 turns at level 1 never brought it; at level 25 it came on the second athletics turn). [tested prod v38 2026-12-09]
+- `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not. [tested prod v38 2026-12-09]
+- An equipped item's skill bonus counted toward the skill level. [tested prod v38 2026-12-09]
 
 Not tested yet: `newSkillGenerationEnabled` false, `type` effect on difficulty bonuses. [not yet tested]
 
 #### Pitfalls
 
-- `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested]
-- A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested]
-- The effect and condition take the skill **id**. [tested]
+- `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09]
+- A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested prod v38 2026-12-09]
+- The effect and condition take the skill **id**. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -1547,13 +1560,13 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (progression, skill-checks, trigger-phases articles).
 - Patch notes: Beta Jun 5, Jun 12; Prod Sep 28, Nov 17; Alpha Nov 13, 2026.
 
-Key rule: Keep `"Template": {}` on every Skill. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### Ability
 
 #### What it is
 
-An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI. [tested]
+An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI. [tested prod v38 2026-12-09]
 
 #### Where it lives
 
@@ -1621,9 +1634,9 @@ Not tested yet: tier assignment of AI-learned abilities, `player-abilities` thro
 
 #### Pitfalls
 
-- Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested]
+- Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09]
 - Remove obsolete cost fields from generated abilities (Prod Aug 20 fix). [tested prod]
-- `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested]
+- `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -1635,7 +1648,7 @@ Evidence:
 - Live play: Sep 2026 and Nov 2026 test worlds; private production test world, engine v38, Dec 8-9, 2026 (round 3).
 - Patch notes: Prod Aug 20, Oct 27, Nov 13, Dec 5; Alpha Oct 28, Nov 11, 2026. Field notes.
 
-Key rule: Keep `"Template": {}` on every Ability. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### StoryStart
 
@@ -1699,7 +1712,7 @@ Starter example (validated with the starter world) [validator]:
 
 #### Shape
 
-A story start holds up to 8,000 characters at publish, 12,000 in a draft, counted over the whole record as compact JSON (`game-state.limit.story-start`); up to 101 starts. The name `Write Your Own` is reserved. Names in the `storyStart` text are placed into the start area before any trigger runs (field notes, v37). [validator 2026-12-08]
+A story start holds up to 8,000 characters at publish, 12,000 in a draft, counted over the whole record as compact JSON (`game-state.limit.story-start`); up to 101 starts. The name `Write Your Own` is reserved. Names in the `storyStart` text are placed into the start area before any trigger runs (field notes, v37). [tested v37] [retest due]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -1732,10 +1745,10 @@ Not tested yet: `authoredOpening` rendering, `isDefault`, `questGenerationGuidan
 
 #### Pitfalls
 
-- Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested]
-- If every location in a start is hidden, warning `game-state.invariant.invalid-choice`: it becomes hidden after the party leaves unless a trigger reveals it. Field notes: set hidden state with triggers on the first turn. [validator 2026-12-08]
-- The whole record counts toward 8,000 characters at publish. [tested]
-- On v38, check `story-start` through typed triggers. [tested v38]
+- Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09]
+- If every location in a start is hidden, warning `game-state.invariant.invalid-choice`: it becomes hidden after the party leaves unless a trigger reveals it. Field notes: set hidden state with triggers on the first turn. [tested prod v38 2026-12-09]
+- The whole record counts toward 8,000 characters at publish. [tested prod v38 2026-12-09]
+- On v38, check `story-start` through typed triggers. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -1746,7 +1759,7 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article); Oct and Nov 2026 test worlds.
 - Patch notes: Beta Jun 18; Prod Aug 24, Aug 25, Nov 19; Alpha Aug 18, Aug 19, Nov 16, 2026.
 
-Key rule: Keep `"Template": {}` on every StoryStart. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### GameMode
 
@@ -1831,7 +1844,7 @@ Evidence:
 - One test world, Nov 2026 (game-modes article). Official agent guide "Game modes and world voices".
 - Patch notes: Prod Aug 12, Sep 14, Sep 28, Nov 13; Beta Jun 4; Alpha Sep 2, Sep 23, Nov 7, Dec 7, 2026.
 
-Key rule: Keep `"Template": {}` on every GameMode. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### Trait
 
@@ -1895,8 +1908,6 @@ Starter example (validated with the starter world) [validator]:
 
 #### Shape
 
-All fields below are required by the validator (lists may be empty): [validator 2026-12-08]
-
 Optional, accepted: `resistances`, `vulnerabilities` (damage types). `subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-08]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
@@ -1924,19 +1935,19 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 Live play (Oct 2026 test world; Dec 8-9, 2026 private production test world, v38): [tested prod v38 2026-12-09]
 
 - The creator enforced `unlockedBy`: picking one trait hid every trait whose `unlockedBy` did not include it (Oct 2026). Field notes (v37): a gated step appears and disappears live; categories whose traits are all locked show as steps only once something unlocks them. [tested v37 2026-10] [retest due]
-- Narrator reads limit: the Voyage team reported only the first 1,000 characters of `traitNarrativeEffects` are read. A Dec 2026 test placed a rule after character 1,040 of a 1,110-character text; it was still followed on 2 of 6 turns, so the cut may be looser. Put the rules first. [tested 2026-12]
-- A `player-traits` add of a trait never reached the character while a lore entry had the same name (Oct 2026, pre-v38); in the Dec 2026 v38 test it worked. [tested v38 2026-12]
+- Narrator reads limit: the Voyage team reported only the first 1,000 characters of `traitNarrativeEffects` are read. A Dec 2026 test placed a rule after character 1,040 of a 1,110-character text; it was still followed on 2 of 6 turns, so the cut may be looser. Put the rules first. [tested prod v38 2026-12]
+- A `player-traits` add of a trait never reached the character while a lore entry had the same name (Oct 2026, pre-v38); in the Dec 2026 v38 test it worked. [tested prod v38 2026-12]
 - Field notes (v37): traits added by a trigger grant no starting items; put the items on the trait the player picked. [tested v37] [retest due]
 
 Not tested yet: `levelUpTraitPool` picks, `requirements` on traits in the creator, `resistances` and `vulnerabilities` effects. [not yet tested]
 
 #### Pitfalls
 
-- Link ids are warnings when broken (`invalid-reference`), not errors. [tested]
-- A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits (../systems/v38-entities.md). [tested v38]
-- Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested]
+- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-08]
+- A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits (Working with the v38 entity format). [tested prod v38 2026-12-09]
+- Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested prod v38 2026-12-09]
 - Removing a creator option strands it in old characters and premades (field notes, v37). [tested v37] [retest due]
-- `unlockedBy` and `excludedBy` accept story start ids too. [tested]
+- `unlockedBy` and `excludedBy` accept story start ids too. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -1948,7 +1959,7 @@ Evidence:
 - Field notes and "Names and records". Platform guidance on the 1,000-character read via the wiki.
 - Patch notes: Prod Sep 14, Sep 21; Alpha Jul 8, 2026.
 
-Key rule: Keep `"Template": {}` on every Trait. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### TraitCategory
 
@@ -2025,7 +2036,7 @@ Evidence:
 - Oct 2026 creator test (character-creation article); field notes.
 - Patch notes: Beta Jul 27, Aug 3; Prod Sep 28; Alpha Jul 8, 2026.
 
-Key rule: Keep `"Template": {}` on every TraitCategory. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### PremadeCharacter
 
@@ -2103,10 +2114,10 @@ Not tested yet: attribute cap behavior at publish in play, voices on premades. [
 
 #### Pitfalls
 
-- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. [tested]
-- `traits` and `replacesNpc` links are unchecked; verify by hand. [tested]
+- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case. [tested prod v38 2026-12-09]
+- `traits` and `replacesNpc` links are unchecked; verify by hand. [tested prod v38 2026-12-09]
 - Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-08]
-- Give a premade its skills through its traits. [tested]
+- Give a premade its skills through its traits. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -2117,7 +2128,7 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct 2026 creator test; Dec 2026 full-document save of a premade.
 - Patch notes: Prod Oct 26, Dec 2, Dec 5, 2026.
 
-Key rule: Keep `"Template": {}` on every PremadeCharacter. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### Quest
 
@@ -2128,7 +2139,7 @@ A quest is an authored job with a giver, a place, a starting status, optional ob
 #### Where it lives
 
 - Entity with a `Quest` component plus `Template` (world definition). Same on all branches. 421 surveyed. [survey]
-- Links: `questSource` (NPC id), `questLocation` (location id), `objectives` (`{objectiveId: true}`), `arcId` (an `Arc` entity, not in this library's catalog), `StoryStart.startingQuests`. [official]
+- Links: `questSource` (NPC id), `questLocation` (location id), `objectives` (`{objectiveId: true}`), `arcId` (an `Arc` entity, not in this wiki's catalog), `StoryStart.startingQuests`. [official]
 - Trigger effects: `quest-plan`, `quest-init`, `quest-accept`, `quest-progress`, `quest-objective-reveal`, `quest-objective-complete`, `quest-next-step-set/clear`, `quest-complete`. Conditions: `quest-status`, `quests-completed`. [official]
 #### Fields
 
@@ -2202,10 +2213,10 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2): [tested prod v38 2026-12-09]
 
 - `quest-plan` -> `planned`: not shown to the player. `quest-init` -> `available`: a "New Quest" card with Reject and Accept and a journal entry under Available. `quest-accept` -> `accepted`: under In Progress, active, objective in the story. [validator 2026-12-08]
-- A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins. [tested]
-- The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open. [tested]
-- `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing. [tested]
-- An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active. [tested]
+- A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins. [tested prod v38 2026-12-09]
+- The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open. [tested prod v38 2026-12-09]
+- `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing. [tested prod v38 2026-12-09]
+- An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active. [tested prod v38 2026-12-09]
 
 Not tested yet: `onCompleteEffects` chains, `nextStep` display above the action box, `completionCondition` of type `narrative-event-completed` in play. [not yet tested]
 
@@ -2227,7 +2238,7 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article).
 - Patch notes: Prod Aug 25, Sep 21, Oct 5; Beta Jun 29, Jul 7; Alpha Sep 10, Dec 7.
 
-Key rule: Keep `"Template": {}` on every Quest. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### Arc
 
@@ -2241,13 +2252,13 @@ Key rule: Keep `"Template": {}` on every Quest. Downloaded worlds carry it on ev
 - <a id="f-record-Arc-surfacePremise"></a>`surfacePremise` (type not recorded; required [validator])
 - <a id="f-record-Arc-theme"></a>`theme` (type not recorded; required [validator])
 
-Key rule: Keep `"Template": {}` on every Arc. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### QuestTrigger
 
 #### What it is
 
-A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. It has the same condition and effect lists as a trigger-definition but is meant for quest steps. The server may regenerate quest-progress triggers on its own. [official]
+A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. It has the same condition and effect lists as a `TriggerDefinition` record but is meant for quest steps. The server may regenerate quest-progress triggers on its own. [official]
 
 #### Where it lives
 
@@ -2289,13 +2300,13 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 #### How it works in play
 
-Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see quest. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [not yet tested]
+Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see `Quest` record. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [not yet tested]
 
 #### Pitfalls
 
 - Missing `Template` fails as an unowned entity. [validator 2026-12-08]
 - A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-08]
-- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested v37] [retest due]
+- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [not yet tested]
 - Saving from an older layout once stored quest triggers empty. [not yet tested]
 
 #### Branch notes
@@ -2306,7 +2317,7 @@ Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.
 - Wiki quests-and-arcs; field notes (server rewrites).
 
-Key rule: Keep `"Template": {}` on every QuestTrigger. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### TriggerDefinition
 
@@ -2317,8 +2328,8 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 #### Where it lives
 
 - Entity with a `TriggerDefinition` component plus `Template` (world definition; replaces the old `triggerDefinitions`). 2,117 surveyed. Same on all branches. [survey]
-- Conditions and effects are typed objects; the lists are in the library's ../conditions/ and ../effects/ folders. `QuestTrigger` shares the lists (quest-trigger). [official]
-- List order is the `Order` component (order). [official]
+- Conditions and effects are typed objects; the lists are in the wiki's trigger condition list and trigger effect list. `QuestTrigger` shares the lists (`QuestTrigger` record). [official]
+- List order is the `Order` component (`Order` record). [official]
 #### Fields
 
 - <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,117 surveyed records [survey]): At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`.
@@ -2381,23 +2392,23 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rounds Sep-Dec 2026): [tested prod v38 2026-12-09]
 
-- Two phases: triggers with an `action`, `action-text` or `action-success-level` condition run in PLANNING (story effects reach the narrator the same turn); all others run in STATE (story notes arrive next turn). [tested]
-- Within a phase triggers ran in list (`Order`) order: `Order` 1, 2, 3 ran 1, 2, 3 on two turns. [tested]
-- A typed `write-boolean` is not seen by other triggers' conditions the same turn; a flag set by a script-based dispatcher did chain; script `storage` is shared (a state-phase value was read by planning triggers next turn); a planning-phase script read `story-text` as empty. [tested]
+- Two phases: triggers with an `action`, `action-text` or `action-success-level` condition run in PLANNING (story effects reach the narrator the same turn); all others run in STATE (story notes arrive next turn). [tested prod v38 2026-12-09]
+- Within a phase triggers ran in list (`Order`) order: `Order` 1, 2, 3 ran 1, 2, 3 on two turns. [tested prod v38 2026-12-09]
+- A typed `write-boolean` is not seen by other triggers' conditions the same turn; a flag set by a script-based dispatcher did chain; script `storage` is shared (a state-phase value was read by planning triggers next turn); a planning-phase script read `story-text` as empty. [tested prod v38 2026-12-09]
 - Five 150 ms planning-phase scripts: 3 finished, the 4th timed out, the 5th was skipped with a "Trigger scripts (planning): 1 failed, 1 skipped (timeout)" warning; their typed effects still applied. Budget is about 500 ms per phase per tick. [validator 2026-12-08]
 - A bare top-level `return` in a script never ran (431 of 436 scripts in one large world, Oct 2026); wrap in `(function () { ... })();`. [tested 2026-10]
-- A trigger that pushed 11 effects applied 10. [tested]
-- `npc-region`, `npc-realm`, `npc-type` conditions matched ids only; `skill-value` >= 0 matched an untrained skill. [tested]
+- A trigger that pushed 11 effects applied 10. [tested prod v38 2026-12-09]
+- `npc-region`, `npc-realm`, `npc-type` conditions matched ids only; `skill-value` >= 0 matched an untrained skill. [tested prod v38 2026-12-09]
 - On travel turns, planning conditions were checked before the engine traveled and planning scripts ran after it (Nov 2026). [tested 2026-11]
 
 #### Pitfalls
 
 - `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-08]
-- Typed effects still apply when the script is skipped, and a one-time trigger may still be used up. Push conditional effects from the script and leave typed effects empty. [tested]
+- Typed effects still apply when the script is skipped, and a one-time trigger may still be used up. Push conditional effects from the script and leave typed effects empty. [tested prod v38 2026-12-09]
 - The 5-condition and size limits pass the draft and fail at publish. Keep drafts within them. [validator 2026-12-08]
-- New records get generated ids in v38; add or check them only through typed triggers, never by a hard-coded id in a script. [tested v38]
+- New records get generated ids in v38; add or check them only through typed triggers, never by a hard-coded id in a script. [tested prod v38 2026-12-09]
 - Do not name a trigger `constructor`, `toString` or `__proto__` on branches without the Alpha Nov 13 fix. [tested alpha]
-- Wrong ids in effects and conditions are warnings, not errors. [tested]
+- Wrong ids in effects and conditions are warnings, not errors. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -2408,13 +2419,13 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct-Dec 2026 logs (trigger-phases, trigger-scripts, script-kills articles).
 - Patch notes: Alpha Sep 2, Oct 21, Nov 13, Nov 18; Prod Sep 14, Oct 26, Nov 19.
 
-Key rule: Keep `"Template": {}` on every TriggerDefinition. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### NarrativeEvent
 
 #### What it is
 
-A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. A trigger starts it, the beats steer the narrator and NPC intents while it runs, and it ends completed or stopped. Quests can wait for an event to complete and start the next one. [tested]
+A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. A trigger starts it, the beats steer the narrator and NPC intents while it runs, and it ends completed or stopped. Quests can wait for an event to complete and start the next one. [tested prod v38 2026-12-09]
 
 #### Where it lives
 
@@ -2465,9 +2476,9 @@ Not tested yet: `nextStep` display from an event; `onCompleteEffects` starting t
 - Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-08]
 - No effect stops or completes an event: `narrative-event-stop` and `narrative-event-complete` are unknown. Only `narrative-event-start` exists. [validator 2026-12-08]
 - A misspelled status value in the condition (`"finished"`) validates and never matches. A missing `eventId` is a warning or nothing. [validator 2026-12-08]
-- If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested]
-- Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested]
-- A save from an older layout once stored events empty; count before and after. [tested]
+- If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested prod v38 2026-12-09]
+- Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested prod v38 2026-12-09]
+- A save from an older layout once stored events empty; count before and after. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -2478,7 +2489,7 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026; large test worlds Oct-Nov 2026.
 - Patch notes: Beta Jul 7, Jul 10, Aug 25, Sep 15; Alpha Jul 1, Jul 8, Sep 10, Oct 16; Prod Aug 25, Sep 21.
 
-Key rule: Keep `"Template": {}` on every NarrativeEvent. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### WorldVoice
 
@@ -2489,7 +2500,7 @@ A World Voice is a reusable voice for character dialogue. Its `voiceTag` names a
 #### Where it lives
 
 - Entity with a `WorldVoice` component plus `Template` (world definition). 294 surveyed. Same on all branches. [survey]
-- Used by `NPC.worldVoiceId` and `PremadeCharacter.worldVoiceId` (a bad id is an `invalid-reference` warning). `worldVoiceId` overrides the record's `voiceTag` (field notes, v37). [validator 2026-12-08]
+- Used by `NPC.worldVoiceId` and `PremadeCharacter.worldVoiceId` (a bad id is an `invalid-reference` warning). `worldVoiceId` overrides the record's `voiceTag` (field notes, v37). [tested v37] [retest due]
 - `exposeInCharacterCreation: true` offers it in the player's voice picker. [official]
 #### Fields
 
@@ -2520,7 +2531,7 @@ Starter example (validated with the starter world) [validator]:
 
 #### Shape
 
-The validator checks types, not ranges (semitones 999 validated). Field notes note (v37): once `eq` is used, all six bands are required, though the wiki lists them optional; unused bands go in with `enabled: false`. An empty `WorldVoice` validated. [validator 2026-12-08]
+The validator checks types, not ranges (semitones 999 validated). Field notes note (v37): once `eq` is used, all six bands are required, though the wiki lists them optional; unused bands go in with `enabled: false`. An empty `WorldVoice` validated. [tested v37] [retest due]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -2559,7 +2570,7 @@ Evidence:
 - Live play: one large world, Oct 2026 (voices article). Field notes.
 - Patch notes: Prod 2.64.0 Dec 5, Beta Dec 4, Alpha Dec 3 and Dec 7, 2026.
 
-Key rule: Keep `"Template": {}` on every WorldVoice. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 
 ### Companion components
 
@@ -2597,10 +2608,10 @@ Not tested yet: the PATCH order endpoint and area ordering. [not yet tested]
 
 ##### Pitfalls
 
-- Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested]
-- Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested v38]
+- Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested prod v38 2026-12-09]
+- Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested prod v38 2026-12-09]
 - Previously published worlds need a republish to use new game-mode ordering (Alpha Sep 23 note). [tested alpha]
-- Arrays are not reorder targets; integer-key objects must stay ascending. [tested]
+- Arrays are not reorder targets; integer-key objects must stay ascending. [tested prod v38 2026-12-09]
 
 ##### Branch notes
 
@@ -2615,12 +2626,14 @@ Evidence:
 
 ##### What it is
 
-`Template` is an empty marker the server adds to world definitions: records that define things the game later copies or instantiates (quests, traits, items, triggers, game modes ...). Downloaded worlds carry `"Template": {}` next to the record component. A creator sends it as `{}`. [official]
+`Template` is an empty marker on world definitions: records that define things the game later copies or instantiates (quests, traits, items, triggers, game modes ...). Downloaded worlds carry `"Template": {}` next to the record component. A creator sends it as `{}`. [official]
+
+Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator 2026-12-09]
 
 ##### Where it lives
 
 - `initialGameState.entities.<id>.components.Template`, value `{}`. [official]
-- Present on 9,849 surveyed records. The agent guide marks these types as world definitions (server adds `Template`): `ItemDefinition`, `NPCType`, `Resource`, `Skill`, `Ability`, `StoryStart`, `GameMode`, `Trait`, `TraitCategory`, `PremadeCharacter`, `Quest`, `Arc`, `QuestTrigger`, `TriggerDefinition`, `NarrativeEvent`, `WorldVoice`. Not on `Realm`, `Region`, `Location`, `Area`, `Faction`, `NPC`, `WorldLore`, `Transform`, `Party`, `PlayerCharacter`. [survey]
+- Present on 9,849 surveyed records. The agent guide marks these types as world definitions (they carry `Template`): `ItemDefinition`, `NPCType`, `Resource`, `Skill`, `Ability`, `StoryStart`, `GameMode`, `Trait`, `TraitCategory`, `PremadeCharacter`, `Quest`, `Arc`, `QuestTrigger`, `TriggerDefinition`, `NarrativeEvent`, `WorldVoice`. Not on `Realm`, `Region`, `Location`, `Area`, `Faction`, `NPC`, `WorldLore`, `Transform`, `Party`, `PlayerCharacter`. [survey]
 - Its twin marker `Archived` (server managed, for hidden entities) is a different thing from a hidden location. [official]
 
 ##### Shape
@@ -2665,7 +2678,7 @@ Official default [official]:
 
 #### Where it lives
 
-`initialGameState.successLevelSettings`, a top-level world setting. The `action-success-level` trigger condition reads these tiers by name (../conditions/action-success-level.md). [official]
+`initialGameState.successLevelSettings`, a top-level world setting. The `action-success-level` trigger condition reads these tiers by name (`action-success-level` condition). [official]
 
 #### Fields
 
@@ -2761,8 +2774,8 @@ Validated at draft and publish on prod, beta and alpha (wiki skill-checks, 2026-
 
 Tested on a private production test world, engine v38, 2026-12-08/09. [tested prod v38 2026-12-08]
 
-- A check record (State Editor, Turn Data, Skill Checks) listed the skill, difficulty, tier (name, id, rank such as 2 of 7, magnitude, `isSuccess`), tick and modifiers. No roll or score was visible anywhere, so the score bands are documented but their use is not observable. [tested]
-- `firstSuccessfulTierId` decides what counts as a success: set to `success`, only Success had `isSuccess` true and Basic Success and Mixed Results had it false. With the default `mixed-results`, Mixed Results counted as a success. [tested]
+- A check record (State Editor, Turn Data, Skill Checks) listed the skill, difficulty, tier (name, id, rank such as 2 of 7, magnitude, `isSuccess`), tick and modifiers. No roll or score was visible anywhere, so the score bands are documented but their use is not observable. [tested prod v38 2026-12-09]
+- `firstSuccessfulTierId` decides what counts as a success: set to `success`, only Success had `isSuccess` true and Basic Success and Mixed Results had it false. With the default `mixed-results`, Mixed Results counted as a success. [tested prod v38 2026-12-09]
 - The `action-success-level` condition follows rank: `lessThan "success"` matched Failure, Mixed Results and Basic Success. It matches the tier name, not the id (Nov 2026 test world: with a custom tier whose id differed from its name, only the name matched). [tested 2026-11]
 - Field notes (v37): tiers keep their ids and score bands, but names and prompts can be rewritten. [tested v37] [retest due]
 - An NPC `successBonus` of 50 gave four critical-success attacks and -50 gave critical failure and mixed results; no damage line named it (prod v38, 2026-12-09). [tested prod v38 2026-12-09]
@@ -2772,8 +2785,8 @@ Not tested yet: a custom tier count in play (2 or 20 tiers), custom prompts and 
 #### Pitfalls
 
 - **Renaming a tier** leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-08]
-- **Using the id in a condition** also warns (`"great-success"` instead of `"Great Success"`). [tested]
-- **Gaps and overlaps** in score bands are errors; each band starts one above the previous maximum. [tested]
+- **Using the id in a condition** also warns (`"great-success"` instead of `"Great Success"`). [tested prod v38 2026-12-09]
+- **Gaps and overlaps** in score bands are errors; each band starts one above the previous maximum. [tested prod v38 2026-12-09]
 - **Story checks on the same trigger** as `action-success-level` are an error (`game-state.invariant.trigger-action-success-level-story`): use a separate trigger. [validator 2026-12-08]
 - **Image host.** Only official Latitude image-hosting HTTPS URLs pass. [official]
 
@@ -2837,25 +2850,25 @@ This is the blank-world value with the text shortened. Not validated as written 
 
 Tested on a private production test world, engine v38, 2026-12-08 and 2026-12-09. [tested prod v38 2026-12-09]
 
-**`permadeath: false`.** A trigger set the player's health to 0. The game did not end. [tested]
+**`permadeath: false`.** A trigger set the player's health to 0. The game did not end. [tested prod v38 2026-12-09]
 
-1. A card "You Are Near Death" with a Continue button; the action box was disabled. [tested]
-2. Continue led to "You Are Dying" with a Recover button; health still 0, box still disabled. [tested]
-3. Recover played a knock-out scene. The story jumped to the next morning at the inn, the day counter went from 1 to 2, health came back to 28 of 80 (56 after the narration's own healing), and the closing line that the `death` instructions asked for appeared in that scene. [tested]
-4. The player could type again. [tested]
+1. A card "You Are Near Death" with a Continue button; the action box was disabled. [tested prod v38 2026-12-09]
+2. Continue led to "You Are Dying" with a Recover button; health still 0, box still disabled. [tested prod v38 2026-12-09]
+3. Recover played a knock-out scene. The story jumped to the next morning at the inn, the day counter went from 1 to 2, health came back to 28 of 80 (56 after the narration's own healing), and the closing line that the `death` instructions asked for appeared in that scene. [tested prod v38 2026-12-09]
+4. The player could type again. [tested prod v38 2026-12-09]
 
-**`permadeath: true`** (second game, same world). [tested]
+**`permadeath: true`** (second game, same world). [tested prod v38 2026-12-09]
 
-1. "You Are Near Death" with Continue. [tested]
-2. "You Are Dying" with Continue again; no Recover button. [tested]
-3. The character was marked Dead. The narration described the death and then a past-tense epilogue. Its last line was the closing sentence from the `endGame.lose` instructions. [tested]
-4. A "You Lost" banner with Play Again appeared; the text box was disabled and read-only. [tested]
+1. "You Are Near Death" with Continue. [tested prod v38 2026-12-09]
+2. "You Are Dying" with Continue again; no Recover button. [tested prod v38 2026-12-09]
+3. The character was marked Dead. The narration described the death and then a past-tense epilogue. Its last line was the closing sentence from the `endGame.lose` instructions. [tested prod v38 2026-12-09]
+4. A "You Lost" banner with Play Again appeared; the text box was disabled and read-only. [tested prod v38 2026-12-09]
 
-Other live facts: [tested]
+Other live facts: [tested prod v38 2026-12-09]
 
-- Health stayed at 0 through the whole flow. [tested]
-- The game setup offered no permadeath choice in either game (Customize Settings had only Difficulty, Narration and Narration Speed). The world setting alone decides. [tested]
-- A `player-resource` condition on `health` with `lessThanOrEqual 0` matched on the turn health reached 0. [tested]
+- Health stayed at 0 through the whole flow. [tested prod v38 2026-12-09]
+- The game setup offered no permadeath choice in either game (Customize Settings had only Difficulty, Narration and Narration Speed). The world setting alone decides. [tested prod v38 2026-12-09]
+- A `player-resource` condition on `health` with `lessThanOrEqual 0` matched on the turn health reached 0. [tested prod v38 2026-12-09]
 - Field notes (v37, 2026-10) saw the same three steps in an earlier world: "unable to act" with Continue, "You Are Dying ... Select Recover", then Recover wakes the character at about 35% health. [tested v37 2026-10] [retest due]
 
 Not tested yet: a party member or companion reaching 0 (field notes say companions stay out of the death flow but never saw it happen), the length limit of `instructions`, ordinary non-lethal injury scenes (the patch notes say `instructions` guides revivals and the permadeath ending, not ordinary injuries), and what happens when the health resource's `usageInstructions` are rewritten. Multiplayer is not tested by policy. [not yet tested]
@@ -2863,10 +2876,10 @@ Not tested yet: a party member or companion reaching 0 (field notes say companio
 #### Pitfalls
 
 - **Expecting a player-facing permadeath toggle.** There is none; set `permadeath` in the world. [validator 2026-12-08]
-- **Rewriting the health Resource and losing the death rules.** The blank health resource's `usageInstructions` say healing clears Near Death/Dying, that in non-permadeath games explicit healing can revive a Dead character but rest cannot, that in permadeath games a Dead character cannot be revived, and that Recover/Revive restore 35% of max health. Keep what your world needs when you edit it. [tested]
+- **Rewriting the health Resource and losing the death rules.** The blank health resource's `usageInstructions` say healing clears Near Death/Dying, that in non-permadeath games explicit healing can revive a Dead character but rest cannot, that in permadeath games a Dead character cannot be revived, and that Recover/Revive restore 35% of max health. Keep what your world needs when you edit it. [tested prod v38 2026-12-09]
 - **Missing `instructions`.** Validator error `Expecting string at 0.death.instructions`. Send an empty string if you want none. [validator 2026-12-08]
-- **Old worlds.** The knock-out text became the default for new worlds in October; existing worlds keep what they saved. [tested]
-- **Health losses follow the health resource's `usageInstructions`**, not the action-resolution instructions (`generateActionInfo`); a narrated injury counted as a deduction in tests. [tested]
+- **Old worlds.** The knock-out text became the default for new worlds in October; existing worlds keep what they saved. [tested prod v38 2026-12-09]
+- **Health losses follow the health resource's `usageInstructions`**, not the action-resolution instructions (`generateActionInfo`); a narrated injury counted as a deduction in tests. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -2888,7 +2901,7 @@ Evidence:
 
 #### Where it lives
 
-`initialGameState.endGame`, a top-level world setting. It is read when an ending effect fires (in a `TriggerDefinition`, a `QuestTrigger` or a quest's `onCompleteEffects`) and, in a permadeath game, when the party dies (see death.md). [official]
+`initialGameState.endGame`, a top-level world setting. It is read when an ending effect fires (in a `TriggerDefinition`, a `QuestTrigger` or a quest's `onCompleteEffects`) and, in a permadeath game, when the party dies (see `death` setting). [official]
 
 #### Fields
 
@@ -2919,8 +2932,6 @@ Official default [official]:
 
 `endGame` is an object with exactly three required keys. Each value is an object with two required fields. [validator 2026-12-08]
 
-Validator answers (prod, beta and alpha, draft and publish, 2026-12-08): [validator 2026-12-08]
-
 Both surveyed worlds per branch carry all three blocks. No length limit for `instructions` appears in any source. [survey]
 
 ```json
@@ -2937,18 +2948,18 @@ Not validated as written; it follows the shape that validated. The blank-world d
 
 Tested on a private production test world, engine v38, 2026-12-08 to 2026-12-09. [tested prod v38 2026-12-09]
 
-- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and that sentence was the last line of the final story text. [tested]
-- Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending. [tested]
-- With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines. [tested]
-- A permadeath death (see death.md) ended with a "You Lost" banner and a final line taken from the `lose` instructions. [tested]
+- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and that sentence was the last line of the final story text. [tested prod v38 2026-12-09]
+- Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending. [tested prod v38 2026-12-09]
+- With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines. [tested prod v38 2026-12-09]
+- A permadeath death (see `death` setting) ended with a "You Lost" banner and a final line taken from the `lose` instructions. [tested prod v38 2026-12-09]
 
 Not tested yet: `endScope: "players"` and `othersOutcome` (multiplayer, not tested by policy), endings from a `QuestTrigger` or `onCompleteEffects` in play (validated only), how long `instructions` may be. [not yet tested]
 
 #### Pitfalls
 
 - **Dropping a block or changing an `endCondition`.** Each is a `game-state.schema.invalid-value` error (messages above). Keep all three and keep `endCondition` equal to its key. [validator 2026-12-08]
-- **Empty text is accepted** but the narrator then writes a generic closer. [tested]
-- **There is no `game-over` effect.** The effects are `win-game`, `lose-game`, `end-game`. [tested]
+- **Empty text is accepted** but the narrator then writes a generic closer. [tested prod v38 2026-12-09]
+- **There is no `game-over` effect.** The effects are `win-game`, `lose-game`, `end-game`. [tested prod v38 2026-12-09]
 - **Expecting the lose block to fire on defeat in non-permadeath worlds.** There, 0 health leads to the knock-out and recovery flow instead; write a trigger with `lose-game` if you want a defeat rule. [validator 2026-12-08]
 
 #### Branch notes
@@ -3034,7 +3045,7 @@ Official default [official]:
 
 #### Where it lives
 
-`initialGameState.locationSettings`, a top-level world setting. Location and region coordinates are checked against `regionSize`. `encountersEnabled` works with `encounterElements` and the `generateEncounters` task (encounter-elements.md, ai-instructions.md). [official]
+`initialGameState.locationSettings`, a top-level world setting. Location and region coordinates are checked against `regionSize`. `encountersEnabled` works with `encounterElements` and the `generateEncounters` task (`encounterElements` setting, `aiInstructions` setting). [official]
 
 #### Fields
 
@@ -3085,27 +3096,27 @@ Blank-world value; validated at draft and publish on prod, beta and alpha (2026-
 
 #### How it works in play
 
-From field notes live tests (Heroes engine v36 beta, Sept 2026; v37 later) and a Sept 2026 test world: [tested beta v37 2026-09] [retest due]
+From field notes live tests (Heroes engine v36 beta, Sept 2026; v37 later) and a Sept 2026 test world: [tested beta v36 2026-09] [retest due]
 
-- Distance is the straight-line pin distance in km; `regionSize` is the region's width in km, and the figure reaches the narration. `avgTravelDistance` is not the leg length: a higher value made a turn of map travel cover more ground but did not cap one turn. A journey leg ran until the engine interrupted it or the party arrived. [tested]
-- With `regionSize` 500, nearby places were far enough apart that short errands became journeys with travel encounters. [tested]
-- `encountersEnabled` was the only setting that reliably stopped travel encounters; the engine decided when travel was interrupted and world text only shaped what happened. [tested]
-- The engine moves the party only on an exact location name (field notes). [tested]
+- Distance is the straight-line pin distance in km; `regionSize` is the region's width in km, and the figure reaches the narration. `avgTravelDistance` is not the leg length: a higher value made a turn of map travel cover more ground but did not cap one turn. A journey leg ran until the engine interrupted it or the party arrived. [tested beta v36 2026-09-24] [retest due]
+- With `regionSize` 500, nearby places were far enough apart that short errands became journeys with travel encounters. [tested beta v36 2026-09-24] [retest due]
+- `encountersEnabled` was the only setting that reliably stopped travel encounters; the engine decided when travel was interrupted and world text only shaped what happened. [tested beta v36 2026-09-24] [retest due]
+- The engine moves the party only on an exact location name (field notes). [tested beta v36 2026-09-24] [retest due]
 
-Conflict on feathering: see Branch notes. [tested]
+Conflict on feathering: see Branch notes. [tested beta v36 2026-09-24] [retest due]
 
 Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`, and `encountersEnabled: true` with the new v38 engine. [not yet tested]
 
 #### Pitfalls
 
-- **Feathering on in old worlds.** `regionMapBorderFeatheringEnabled: true` fades each region image's edges, so neighboring maps do not join. Set it `false` when region art is painted to line up (house setting). [tested]
+- **Feathering on in old worlds.** `regionMapBorderFeatheringEnabled: true` fades each region image's edges, so neighboring maps do not join. Set it `false` when region art is painted to line up (house setting). [tested beta v36 2026-09-24] [retest due]
 - **Locations outside the region.** A `regionSize` smaller than your coordinates gives `game-state.invariant.invalid-map`. [validator 2026-12-08]
 - **Expecting `avgTravelDistance` to set a leg length or a per-turn cap.** It did not. [validator 2026-12-08]
-- **`encountersEnabled`** is the switch; changing encounter text alone does not stop interruptions. [tested]
+- **`encountersEnabled`** is the switch; changing encounter text alone does not stop interruptions. [tested beta v36 2026-09-24] [retest due]
 
 #### Branch notes
 
-Same defaults, types and probes on prod, beta and alpha (wiki field diff, 2026-12-08), except the alpha `invalid-map` message wording above. Conflict: the wiki and its 2026-12-08 blank worlds show `regionMapBorderFeatheringEnabled` `false` (and say production has crisp borders since Sept 2026), while the field notes (v37, Oct 2026) recorded it as defaulting to `true` on new worlds. The blank worlds from 2026-12-08 are newer; older worlds may still carry `true`, so check. [validator 2026-12-08]
+Same defaults, types and probes on prod, beta and alpha (wiki field diff, 2026-12-08), except the alpha `invalid-map` message wording above. Conflict: the wiki and its 2026-12-08 blank worlds show `regionMapBorderFeatheringEnabled` `false` (and say production has crisp borders since Sept 2026), while the field notes (v37, Oct 2026) recorded it as defaulting to `true` on new worlds. The blank worlds from 2026-12-08 are newer; older worlds may still carry `true`, so check. [tested v37 2026-12-08] [retest due]
 
 Evidence:
 - Blank-world `locationSettings`, three branches, fetched Dec 8, 2026 (wiki `docs/api/prod/settings/locationSettings.json`).
@@ -3262,9 +3273,9 @@ Not validated as one block. The pieces validated: the blank-world value, and `st
 
 Tested on a private production test world, engine v38, 2026-12-08/09. [tested prod v38 2026-12-08]
 
-- `startingItems` listed in a story start arrived equipped (gloves went into the Hands slot); inventory offered Equip and Unequip. An equipped item's skill bonus showed in the skill level; unequipping removed it (athletics 7 to 2) and re-equipping restored it. [tested]
-- `imageGenerationEnabled: false`: an item the story made had no image. `tierGenerationEnabled: false`: a story-made item had no tier; its record held only name, category, bonuses and description. [tested]
-- A coin item in category `Currency` showed in a Currencies section; a purchase narrated in the story took 2 of them. No separate money counter appeared: the item is the money. [tested]
+- `startingItems` listed in a story start arrived equipped (gloves went into the Hands slot); inventory offered Equip and Unequip. An equipped item's skill bonus showed in the skill level; unequipping removed it (athletics 7 to 2) and re-equipping restored it. [tested prod v38 2026-12-09]
+- `imageGenerationEnabled: false`: an item the story made had no image. `tierGenerationEnabled: false`: a story-made item had no tier; its record held only name, category, bonuses and description. [tested prod v38 2026-12-09]
+- A coin item in category `Currency` showed in a Currencies section; a purchase narrated in the story took 2 of them. No separate money counter appeared: the item is the money. [tested prod v38 2026-12-09]
 - Earlier shop tests (Oct 2026, trigger-run shops) used the same pattern. [tested 2026-10]
 
 Not tested yet: `currencyName` in play, custom `itemSlots` and `itemCategories`, `valueRange` and `generationAllowed` on AI-made items, `bonusPolicy.initialMaximumPicks`, and world-level `startingItems` in the creator. [not yet tested]
@@ -3273,9 +3284,9 @@ Not tested yet: `currencyName` in play, custom `itemSlots` and `itemCategories`,
 
 - **No `tiers`** fails validation. A world rebuilt from an older download lacks the migrated tiers; copy in the four default tiers. [validator 2026-12-08]
 - **Empty `currencyName`** validates but earlier bugs gave blank new items and placeholder descriptions (Prod Nov 13, Alpha Nov 13). Keep it filled. [validator 2026-12-08]
-- **An item's `category` or `slot`** must match these lists exactly. [tested]
-- **Unknown tier on an item** only warns and the item becomes "unclassified"; fix the key. [tested]
-- **Retired fields** (`itemValueVariation` and the two loot fields) are warnings only. [tested]
+- **An item's `category` or `slot`** must match these lists exactly. [tested prod v38 2026-12-09]
+- **Unknown tier on an item** only warns and the item becomes "unclassified"; fix the key. [tested prod v38 2026-12-09]
+- **Retired fields** (`itemValueVariation` and the two loot fields) are warnings only. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -3353,7 +3364,7 @@ Rules from validator probes (prod, beta, alpha, draft and publish, 2026-12-08): 
 - `abilityTiers` holds 1 to 10 tiers (code `ability-tier-settings`). Each `name` is unique, nonblank, at most 120 characters. `defaultTierId` must name an existing tier. [validator 2026-12-08]
 - `abilityBonus` and `abilityCooldown` stay required even when tiers exist. [validator 2026-12-08]
 - `abilityLearningInterval` `5` and `0` validated; `-1` and `1.5` fail with `ability-tier-settings`: "Use a non-negative whole-turn learning interval." Of 54 other guessed names in `combatSettings`, all drew `game-state.schema.unknown-field`. [validator 2026-12-08]
-- `damageTypePresentation`: field notes say it takes one emoji per damage type, shown on Combat Result chips (v37, 2026-10). Its exact value shape was not probed by the wiki; the blank value is `{}`. [validator 2026-10]
+- `damageTypePresentation`: field notes say it takes one emoji per damage type, shown on Combat Result chips (v37, 2026-10). Its exact value shape was not probed by the wiki; the blank value is `{}`. [tested v37 2026-10] [retest due]
 - NPC damage-type arrays with `"Fire"` (capitalized) drew a warning that lists the allowed lowercase values. [validator 2026-12-08]
 
 The `catalog.py` stub lists only the first ten fields; `abilityTiers`, `defaultTierId` and `abilityLearningInterval` come from the wiki progression article and are not in the blank world. [official]
@@ -3416,7 +3427,7 @@ Evidence:
 
 #### Where it lives
 
-`initialGameState.otherSettings`, a top-level world setting. NPC health feeds every NPC (a per-NPC `healthMultiplier` beside it, see field notes). `alwaysRunNPCIntents` relates to the `generateNPCIntents` task. [tested]
+`initialGameState.otherSettings`, a top-level world setting. NPC health feeds every NPC (a per-NPC `healthMultiplier` beside it, see field notes). `alwaysRunNPCIntents` relates to the `generateNPCIntents` task. [tested v37 2026-11-13] [retest due]
 
 #### Fields
 
@@ -3464,9 +3475,9 @@ Not tested yet: `visualNovelModeByDefault` false in a new game, `alwaysRunNPCInt
 
 #### Pitfalls
 
-- **Raising NPC health for one boss** by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested]
-- **Old worlds** may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested]
-- **Looking for difficulty or player-count switches here.** They do not exist. [tested]
+- **Raising NPC health for one boss** by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested v37 2026-11-13] [retest due]
+- **Old worlds** may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested v37 2026-11-13] [retest due]
+- **Looking for difficulty or player-count switches here.** They do not exist. [tested v37 2026-11-13] [retest due]
 
 #### Branch notes
 
@@ -3487,7 +3498,7 @@ Evidence:
 
 #### Where it lives
 
-`initialGameState.progressionSettings`, a top-level world setting. Related: `levelUpTraitPool` lists `Trait` ids; trigger effects `player-level` and `player-experience` change level and XP; the Level Up card in play summarizes what a level granted. [tested]
+`initialGameState.progressionSettings`, a top-level world setting. Related: `levelUpTraitPool` lists `Trait` ids; trigger effects `player-level` and `player-experience` change level and XP; the Level Up card in play summarizes what a level granted. [tested prod v38 2026-12-09]
 
 #### Fields
 
@@ -3581,7 +3592,7 @@ Tested on prod test worlds. [tested prod]
 
 - **Curve.** A Sept 2026 test world with start 600, extra 100 and `abilityPointEveryLevels` 2 showed the bar "36 / 700 XP" at level 2 and granted no ability point at level 2. So the XP bar at level N equals start + extra x (N - 1), and points follow the "every N levels" settings. Level-up grants matched the settings exactly. With the defaults, level 25 needed 10,600 XP (prod v38, 2026-12-09, round 3). Computed totals for the defaults: level 2 = 1,000 XP, level 3 = 1,400 more (2,400 total), level 5 total 6,400, level 10 total 23,400. These totals are computed, not observed. [tested prod v38 2026-12-09]
 - **`maxAttributeValue` 20** capped a `player-attribute` set of 40 to 20 (prod v38, Dec 8-9). It is separate from `attributeSettings.maxStartingAttribute`. [tested prod v38]
-- **`locationDiscoveryXP` 37**: a new character started with 37 XP (the starting location). Revealing a location with the `known-entity` effect gave none; the first visit came with a story event worth 164 XP. [tested]
+- **`locationDiscoveryXP` 37**: a new character started with 37 XP (the starting location). Revealing a location with the `known-entity` effect gave none; the first visit came with a story event worth 164 XP. [tested prod v38 2026-12-09]
 - `player-level` add 4 and set 25 mid-game each showed one Level Up card listing all levels gained. A `player-level` set below the current level kept attributes and points already spent; the XP bar restarted at 0 of the set level (field notes, v37, 2026-11-12). [tested v37 2026-11-12] [retest due]
 - XP pace seen in one world (Sept 2026): quest steps and Major Events gave about 150-190 XP; level 5 took 21-25 turns. [tested 2026-09]
 
@@ -3590,9 +3601,9 @@ Not tested yet: `levelUpTraitPool` in play, `traitPickEveryLevels` and `attribut
 #### Pitfalls
 
 - **Pool with unknown trait ids** is an error (code above). Create the trait first. [validator 2026-12-08]
-- **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in attribute-settings.md. [tested]
-- **XP lost above a cap.** A level set by trigger restarts the bar at 0, so XP above a cap is lost (field notes). [tested]
-- **Existing games** keep the world they started with; test curve changes in a new game. [tested]
+- **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in `attributeSettings` setting. [tested prod v38 2026-12-09]
+- **XP lost above a cap.** A level set by trigger restarts the bar at 0, so XP above a cap is lost (field notes). [tested prod v38 2026-12-09]
+- **Existing games** keep the world they started with; test curve changes in a new game. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -3614,7 +3625,7 @@ Evidence:
 
 #### Where it lives
 
-`initialGameState.skillSettings`, a top-level world setting. Skills themselves are `Skill` entities; skill checks use the world's success tiers. Skill level-ups also feed character XP (see progression-settings.md). [official]
+`initialGameState.skillSettings`, a top-level world setting. Skills themselves are `Skill` entities; skill checks use the world's success tiers. Skill level-ups also feed character XP (see `progressionSettings` setting). [official]
 
 #### Fields
 
@@ -3689,19 +3700,19 @@ This is the blank-world value; it validated at draft and publish on prod, beta a
 
 Tested on a private production test world, engine v38, 2026-12-08/09. [tested prod v38 2026-12-08]
 
-- **Character XP from a skill level-up.** With `charXPPerSkillLevel` 7, a skill level-up from 6 to 7 showed "+174 XP" and added 174 to the character's XP. With 500, the level-ups 6 to 7 and 7 to 8 gave 3,625 and 4,125. All three fit: `charXPPerSkillLevel` x new skill level + 125. The wiki did not find where the 125 comes from; it equals the default `baseXPFromSkillUpgrade`, but that link was not isolated by a test. Skills raised by a trigger gave no character XP. [tested]
-- **Learning a skill.** A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); until then the Trained Skills tab is empty and checks of that skill earn nothing toward it. Learn gave 200 character XP (equals the default `xpFromNewSkill`, not isolated) and started the skill at 0 of 100 skill XP; level 7 then needed 140 skill XP (matches 100 + 40, not isolated). When the card appears is unsettled: ten athletics turns at level 1 never brought it; at level 25 it came on the second athletics turn. [tested]
-- **Check modifiers.** A skill check record lists the skill, difficulty, tier and modifiers such as "athletics 6"; no roll or score is shown. [tested]
+- **Character XP from a skill level-up.** With `charXPPerSkillLevel` 7, a skill level-up from 6 to 7 showed "+174 XP" and added 174 to the character's XP. With 500, the level-ups 6 to 7 and 7 to 8 gave 3,625 and 4,125. All three fit: `charXPPerSkillLevel` x new skill level + 125. The wiki did not find where the 125 comes from; it equals the default `baseXPFromSkillUpgrade`, but that link was not isolated by a test. Skills raised by a trigger gave no character XP. [tested prod v38 2026-12-09]
+- **Learning a skill.** A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); until then the Trained Skills tab is empty and checks of that skill earn nothing toward it. Learn gave 200 character XP (equals the default `xpFromNewSkill`, not isolated) and started the skill at 0 of 100 skill XP; level 7 then needed 140 skill XP (matches 100 + 40, not isolated). When the card appears is unsettled: ten athletics turns at level 1 never brought it; at level 25 it came on the second athletics turn. [tested prod v38 2026-12-09]
+- **Check modifiers.** A skill check record lists the skill, difficulty, tier and modifiers such as "athletics 6"; no roll or score is shown. [tested prod v38 2026-12-09]
 - Patch notes: `maxSkillSuccessLevel`, when set, caps the total bonus across skills, attributes, abilities, random-roll bonuses and context modifiers (Beta Apr 24). `newSkillGenerationEnabled: false` stops the AI inventing skills (Beta Jun 5). Equipment skill bonuses no longer raise the XP needed to train (Prod Oct 27). [patch note, untested]
 
 Not tested yet: `maxSkillLevel`, `skillXPRewards` sizes, `trainingCooldown`, `skillBonusModifier`, `skillTypeDifficultyBonus`, `baseChanceToLearnNewSkill`, `skillLearningBonusModifier`, and `newSkillGenerationEnabled: false` in play. [not yet tested]
 
 #### Pitfalls
 
-- **Wrong types** (string numbers) are errors; keep numbers numeric. [tested]
+- **Wrong types** (string numbers) are errors; keep numbers numeric. [tested prod v38 2026-12-09]
 - **Typos** in key names are only warnings (`unknown-field`) and do nothing. [validator 2026-12-08]
-- **Do not expect trigger-raised skills to give character XP**; only natural level-ups did in tests. [tested]
-- **Skill `attribute`** must be in `attributeSettings.attributeNames` exactly (see attribute-settings.md). [tested]
+- **Do not expect trigger-raised skills to give character XP**; only natural level-ups did in tests. [tested prod v38 2026-12-09]
+- **Skill `attribute`** must be in `attributeSettings.attributeNames` exactly (see `attributeSettings` setting). [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -3835,10 +3846,10 @@ Validated at draft and publish on prod, beta and alpha on the starter world, wit
 
 #### How it works in play
 
-Mostly not tested. [tested]
+Mostly not tested. [not yet tested]
 
 - Field notes: the 0 HP flow plays the cues `near-death`, `dying`, `dead` and `recovery`; `music-track-set` overrides contextual music until `music-track-clear`; one pinned track per release is wise, with a flag so the release fires once (v37). [tested v37] [retest due]
-- A `music-track-set` for a grief theme validated on production (field notes). [validator 2026-12-08]
+- A `music-track-set` for a grief theme validated on production (field notes). [tested prod]
 - Patch notes: character creation cycles through all of its music tracks (Prod Oct 27). [patch note, untested]
 
 Not tested yet: how `matchTags` and `cues` pick music, how a pinned family interacts with them, whether files on other hosts or formats play, how `characterCreationMusic` relates to `characterCreationTrackId`, and whether a pinned track survives a save reload. [not yet tested]
@@ -3871,7 +3882,7 @@ Evidence:
 
 #### Where it lives
 
-`initialGameState.attributeSettings`, a top-level world setting. Referenced by each `Skill`'s `attribute` field, by `PremadeCharacter.attributes`, by the `player-attribute` effect and by the character creator. The level-based cap `maxAttributeValue` is in progression-settings.md. [official]
+`initialGameState.attributeSettings`, a top-level world setting. Referenced by each `Skill`'s `attribute` field, by `PremadeCharacter.attributes`, by the `player-attribute` effect and by the character creator. The level-based cap `maxAttributeValue` is in `progressionSettings` setting. [official]
 
 #### Fields
 
@@ -3936,7 +3947,7 @@ This is the blank-world value; it validated at draft and publish on prod, beta a
 
 #### How it works in play
 
-Little is tested. [tested]
+Little is tested. [not yet tested]
 
 - In a Dec 2026 prod v38 test, a skill check record listed modifiers such as "strength -5" for an attribute of 8 and "athletics 6" for a trained skill. The wiki does not connect "-5" to `attributeBonusModifier` (2.5) by a formula; no test isolated it. [not yet tested]
 - An untrained skill check includes the linked attribute modifier (Prod Sep 28 patch note). [patch note, untested]
@@ -3946,9 +3957,9 @@ Not tested yet: how `attributeBonusModifier` turns an attribute into a check mod
 
 #### Pitfalls
 
-- **Renaming attributes** without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [not yet tested]
+- **Renaming attributes** without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-08]
 - **Premade attributes above `maxStartingAttribute`** are a publish-blocking error. [validator 2026-12-08]
-- **Confusing the two caps.** `maxStartingAttribute` limits creation and premades; `progressionSettings.maxAttributeValue` limits the attribute in play. [tested]
+- **Confusing the two caps.** `maxStartingAttribute` limits creation and premades; `progressionSettings.maxAttributeValue` limits the attribute in play. [not yet tested]
 - **Unknown inner shapes.** Do not invent keys inside the modifier maps; none is documented. [not yet tested]
 
 #### Branch notes
@@ -4305,7 +4316,7 @@ Official default [official]:
 
 #### Shape
 
-- `premadeCustomizationEnabled` appeared in the Oct 26, 2026 production release; older worlds were migrated with `true` (field notes). [tested prod 2026-10-26]
+- `premadeCustomizationEnabled` appeared in the Oct 26, 2026 production release; older worlds were migrated with `true` (field notes). [tested prod v37 2026-10-26] [retest due]
 - Survey: both worlds per branch carry both fields. [survey]
 
 ```json
@@ -4325,7 +4336,7 @@ Test: set each to `false` on a test world and open the creator; check that custo
 
 #### Pitfalls
 
-- **`customizationEnabled: false` with no premades** leaves players nothing to pick (inferred, not tested). Add a premade first. [tested]
+- **`customizationEnabled: false` with no premades** leaves players nothing to pick (inferred, not tested). Add a premade first. [not yet tested]
 - **Premade attributes** must stay at or below `attributeSettings.maxStartingAttribute`. [not yet tested]
 - A premade has no `skills` field; give skills through its traits. [not yet tested]
 
@@ -4995,7 +5006,7 @@ Not tested yet. No source describes when the engine draws from these lists. Test
 
 - **Adding a `neutral` or other list** only warns and has no known effect. [not yet tested]
 - **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-08]
-- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see name-filter-settings.md. [not yet tested]
+- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see `nameFilterSettings` setting. [not yet tested]
 
 #### Branch notes
 
@@ -5022,7 +5033,7 @@ Official default [official]:
 
 #### Where it lives
 
-`initialGameState.aiInstructions`, a top-level world setting. Shape: task name, then section name, then string. A blank world has all 17 tasks. Related text lives elsewhere: `narratorStyle`, story-settings.md, game modes' `instructions`, trait narrative effects and the health Resource's `usageInstructions`. [official]
+`initialGameState.aiInstructions`, a top-level world setting. Shape: task name, then section name, then string. A blank world has all 17 tasks. Related text lives elsewhere: `narratorStyle`, `storySettings` setting, game modes' `instructions`, trait narrative effects and the health Resource's `usageInstructions`. [official]
 
 #### Fields
 
@@ -5091,8 +5102,6 @@ Official default [official]:
 
 `{ [task]: { [section]: string } }`. Required (removing the whole setting is an error), but any task, section or default section may be removed. [validator 2026-12-08]
 
-The 17 tasks, default sections besides `custom`, and limits (publish; draft is 1.5 times): [validator 2026-12-08]
-
 Limits (validator, all branches, 2026-12-08): [validator 2026-12-08]
 
 - One section: 5,000 characters at publish (7,500 draft); in `generateNPCIntents` 8,000 (12,000). Code `game-state.limit.ai-instruction`. [validator 2026-12-08]
@@ -5121,21 +5130,21 @@ Tested on private test worlds (Sept 2026 and prod v38 Dec 2026). [tested prod v3
 
 - **A new section added to `generateStory` is read**: a marker it asked for appeared in 5 of 13 replies (prod v38, 2026-12-09). **An unknown task is ignored**: a marker in `zqUnknownTask` never appeared in 13 replies. [tested prod v38 2026-12-09]
 - **`generateEncounters` `custom`** text reached the encounter writer: a marker at its top showed up in the story (Sept 2026). A region whose `basicInfo` called it dangerous got local trouble even when an encounter rule said otherwise. [tested 2026-09]
-- **`generateNPCUpdates`** output could only record a death, a relationship change or starting score, a rename, damage, healing, or a party join or leave; custom text could not make it change an NPC's text. [tested]
-- **`generateCharacterBackground`**: the Generate button on the creator's Backstory step runs it; the stock prompt gave about two paragraphs; each creator draft allowed 10 generations. [tested]
-- **`generateActionInfo`**: health deducted per turn followed the health resource's `usageInstructions`, not this task's wording. [tested]
-- **Standing rules beat trigger notes** when they disagreed; put the exception into the standing rule. [tested]
-- **Running games keep their original world text**; test changes in a new game. [tested]
+- **`generateNPCUpdates`** output could only record a death, a relationship change or starting score, a rename, damage, healing, or a party join or leave; custom text could not make it change an NPC's text. [tested prod v38 2026-12-09]
+- **`generateCharacterBackground`**: the Generate button on the creator's Backstory step runs it; the stock prompt gave about two paragraphs; each creator draft allowed 10 generations. [tested prod v38 2026-12-09]
+- **`generateActionInfo`**: health deducted per turn followed the health resource's `usageInstructions`, not this task's wording. [tested prod v38 2026-12-09]
+- **Standing rules beat trigger notes** when they disagreed; put the exception into the standing rule. [tested prod v38 2026-12-09]
+- **Running games keep their original world text**; test changes in a new game. [tested prod v38 2026-12-09]
 
 Not tested yet: what the engine does when a default section is removed; each task's custom section in play except those above; `summarization`, `ItemGenerationAndUsage`, `generateLocationDetails` and `generateRegionDetails` effects. [not yet tested]
 
 #### Pitfalls
 
-- **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested]
+- **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested prod v38 2026-12-09]
 - **Draft passes, publish fails.** Draft limits are 1.5 times publish; write to publish limits. [validator 2026-12-08]
 - **Typos in task names** do nothing and give no warning. [validator 2026-12-08]
 - **Removing `aiInstructions`** is an error; emptying it is not. [validator 2026-12-08]
-- **Trait narrative text** is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not measured by the wiki). [tested]
+- **Trait narrative text** is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not measured by the wiki). [tested prod v38 2026-12-09]
 - **Leaks.** Prod fixed instructions leaking into story text on Dec 5. [tested prod]
 
 #### Branch notes
@@ -5170,7 +5179,7 @@ Asks the AI judge a yes/no question about what the player's action means (for ex
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5178,21 +5187,19 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `query`: string, required. The question about the player's action. Same 1,000-character publish limit as `story`. [validator 2026-12-08]
 - There is no `operator` and no `value`. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (field notes, v37, 2026-10-19): the judge is unreliable for player commands. "Twenty-one days later." was judged not to be a time skip. Gate commands with a typed `action-text` regex and parse them strictly in the script. [tested v37 2026-10-19] [retest due]
-- Keep a test list of lines that must not trigger the command. [tested]
+- Tested (field notes, v37, 2026-10-19): the judge is unreliable for player commands. "Twenty-one days later." was judged not to be a time skip. Gate commands with a typed `action-text` regex and parse them strictly in the script. [tested prod v37 2026-10-19] [retest due]
+- Keep a test list of lines that must not trigger the command. [tested prod v37 2026-10-19] [retest due]
 - Not tested on v38. [not yet tested]
 
 Still needs a live test: judge accuracy on v38; interaction with multiplayer (`perCharacter`, alpha only). [not yet tested]
 
 #### Pitfalls
 
-- Using `action` to catch exact commands misses variants. Fix: use action-text with a regex, and keep `action` for fuzzy intent. [tested]
+- Using `action` to catch exact commands misses variants. Fix: use `action-text` condition with a regex, and keep `action` for fuzzy intent. [tested prod v37 2026-10-19] [retest due]
 - A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`). [validator 2026-12-08]
 
 #### Branch notes
@@ -5221,15 +5228,13 @@ Reacts to the tier of the player's current skill check (for example Great Succes
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). Tier names come from `successLevelSettings` (see skill-checks). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). Tier names come from `successLevelSettings` (see skill-checks). [validator 2026-12-08]
 
 #### Shape
 
 - `type`: `"action-success-level"`. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: string, optional. A tier name from `successLevelSettings.tiers`, matched by name, not id. A number or `true` is a schema error. A missing value or an unknown name draws the warning `inactive-success-level-condition` ("No matching tier; this condition is inactive until a tier with this name exists."). [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5275,7 +5280,7 @@ Compares the player's typed action text against a string. Use it for exact comma
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5283,30 +5288,28 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. Capped at 100 characters (JSON-escaped). [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (field notes, v37, 2026-10-19): regex values take no flags; spell case as `[Ss]kip`. [tested v37 2026-10-19] [retest due]
-- In a script, `check({type:'action-text'})` returns entries shaped `'Name: action'`, so never anchor a pattern with `^`. [tested]
-- An always-true `action-text` regex runs on every turn (travel turns too) and moves the trigger into the planning phase. [tested]
-- A pattern reads words, not intent: "killing time" matched a violence pattern, and "I will not take a job that kills civilians" counted as a crime. Add negative lookaheads for idioms you find. [tested]
-- Heavy every-turn scripts can stand down on a skip turn with a typed `action-text` `notContains` `"kip"` condition. [tested]
+- Tested (field notes, v37, 2026-10-19): regex values take no flags; spell case as `[Ss]kip`. [tested prod v37 2026-10-19] [retest due]
+- In a script, `check({type:'action-text'})` returns entries shaped `'Name: action'`, so never anchor a pattern with `^`. [tested prod v37 2026-10-19] [retest due]
+- An always-true `action-text` regex runs on every turn (travel turns too) and moves the trigger into the planning phase. [tested prod v37 2026-10-19] [retest due]
+- A pattern reads words, not intent: "killing time" matched a violence pattern, and "I will not take a job that kills civilians" counted as a crime. Add negative lookaheads for idioms you find. [tested prod v37 2026-10-19] [retest due]
+- Heavy every-turn scripts can stand down on a skip turn with a typed `action-text` `notContains` `"kip"` condition. [tested prod v37 2026-10-19] [retest due]
 
 Still needs a live test: behavior on v38; multiplayer per-character action reads. [not yet tested]
 
 #### Pitfalls
 
-- Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). One oversized value made the engine discard every trigger mutation of that phase ("Trigger mutations discarded ... exceeds the 100 character limit"), and the draft validator once missed it (field notes, v37, 2026-10-19). Fix: keep `len(json.dumps(value)) - 2 <= 100`. [validator 2026-10-19]
-- Case-insensitive flags such as `(?i)` are not supported. Fix: `[Ss]kip`. [tested]
-- Anchored patterns never match in a script's `check` because of the `Name:` prefix. [tested]
+- Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). One oversized value made the engine discard every trigger mutation of that phase ("Trigger mutations discarded ... exceeds the 100 character limit"), and the draft validator once missed it (field notes, v37, 2026-10-19). Fix: keep `len(json.dumps(value)) - 2 <= 100`. [tested prod v37 2026-10-19] [retest due]
+- Case-insensitive flags such as `(?i)` are not supported. Fix: `[Ss]kip`. [tested prod v37 2026-10-19] [retest due]
+- Anchored patterns never match in a script's `check` because of the `Name:` prefix. [tested prod v37 2026-10-19] [retest due]
 
 #### Branch notes
 
 - Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). [validator 2026-12-08]
-- Multiplayer: on alpha, `check()` can take `perCharacter: true` for `action` and `action-text` (alpha, Nov 18, 2026 patch note); prod and beta notes of Nov 18-19 mention per-player actions in scripts. Not tested here. [tested prod 2026-11-18]
+- Multiplayer: on alpha, `check()` can take `perCharacter: true` for `action` and `action-text` (alpha, Nov 18, 2026 patch note); prod and beta notes of Nov 18-19 mention per-player actions in scripts. Not tested here. [tested 2026-11-18]
 
 Evidence:
 - Live play, v37 (field notes, Oct 19, 2026): operators, no regex flags, `Name: action` format, always-true regex.
@@ -5330,15 +5333,13 @@ Compares the in-game day counter ("Day N"). Use it for calendar events, day wind
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the day effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
 - `type`: `"day"`. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5347,14 +5348,14 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (v38, prod, Dec 8-9, 2026): a planning-phase script saw the day from before the turn's time change, and a state-phase script saw it after. On a "I sleep until morning" turn the planning line read day 1 and the state line day 2. [tested prod v38 2026-12-09]
 - Tested (Sep 2026): the day counter held at Day 1 across about 800 km of flight; the narration of time passing is what moves it. [tested 2026-09]
 - A typed day window on a dispatcher keeps it asleep outside its rows (field notes, v37, 2026-10). [tested v37 2026-10] [retest due]
-- A state-phase script cannot see last turn's day once the planning phase changed it; keep your own copy of last turn's value. [tested]
+- A state-phase script cannot see last turn's day once the planning phase changed it; keep your own copy of last turn's value. [tested prod v38 2026-12-09]
 
 Still needs a live test: typed condition (not script `check`) in planning vs state phase on v38. [not yet tested]
 
 #### Pitfalls
 
-- The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it. [tested]
-- A script killed mid-turn once left the clock about 20 days behind the story. Fix: give the clock a catch-up path. [tested]
+- The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it. [tested prod v38 2026-12-09]
+- A script killed mid-turn once left the clock about 20 days behind the story. Fix: give the clock a catch-up path. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -5384,7 +5385,7 @@ Compares the game tick, the engine's turn counter. Use it to start loaders after
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5392,22 +5393,20 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
 - Tested (v38, prod, Dec 8-9, 2026): the tick rose by exactly 1 on each of 15 turns, the opening being tick 0. Travel to another location, "I sleep until morning" and "I wait for one hour" each still added 1. The tick counts turns, not time. [tested prod v38 2026-12-09]
-- Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`. [tested]
+- Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`. [tested prod v38 2026-12-09]
 - Field notes (v37): roll a few ticks in (3 or later) before a random pick to avoid identical starts. [tested v37] [retest due]
 
 Still needs a live test: why equals 0 failed: whether it fires at all on the opening tick. [not yet tested]
 
 #### Pitfalls
 
-- `equals 0` may miss the opening. Fix: use `greaterThanOrEqual 1`. [tested]
-- Do not use the tick for in-game time; it ignores skips. [tested]
+- `equals 0` may miss the opening. Fix: use `greaterThanOrEqual 1`. [tested prod v38 2026-12-09]
+- Do not use the tick for in-game time; it ignores skips. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -5436,7 +5435,7 @@ Checks whether the player has discovered a realm, region, location, faction or N
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-08]
 
 #### Shape
 
@@ -5444,8 +5443,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5461,15 +5458,15 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 #### Pitfalls
 
-- An area id is invalid. Fix: use the location, region or realm id. [tested]
-- To take a location away use `location-hidden`; `known-entity` set false does not. [tested]
-- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested]
-- A reveal in the planning phase shows up in this condition one turn later. [tested]
+- An area id is invalid. Fix: use the location, region or realm id. [tested alpha v39 2026-12-09]
+- To take a location away use `location-hidden`; `known-entity` set false does not. [tested alpha v39 2026-12-09]
+- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested alpha v39 2026-12-09]
+- A reveal in the planning phase shows up in this condition one turn later. [tested alpha v39 2026-12-09]
 
 #### Branch notes
 
 - Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). [validator 2026-12-08]
-- Live-tested on alpha v39 (Dec 9, 2026). Not yet tested as a typed condition on prod or beta. [tested prod v39 2026-12-09]
+- Live-tested on alpha v39 (Dec 9, 2026). Not yet tested as a typed condition on prod or beta. [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `known-entity` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
@@ -5495,7 +5492,7 @@ Compares the status of a narrative event. Use it to chain events, close stopped 
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `NarrativeEvent` entities (see narrative-event). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `NarrativeEvent` entities (see `NarrativeEvent` record). [validator 2026-12-08]
 
 #### Shape
 
@@ -5504,13 +5501,11 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. One of `inactive`, `active`, `stopped`, `completed`. The validator does not check the value: `"finished"` validated and never matches. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It drew the warning `game-state.invariant.invalid-reference`: the trigger references missing narrative-events "evnt0001" (the example ids do not exist in the probe world). [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (v37 and v38): an event can end `stopped` instead of `completed` when the engine judges the player turned away; a stopped event skips `onCompleteEffects`, so flags they write are never set. Handle `stopped` with a settle trigger (field notes, v37, 2026-10-24). [tested v38 2026-10-24]
+- Tested (v37 and v38): an event can end `stopped` instead of `completed` when the engine judges the player turned away; a stopped event skips `onCompleteEffects`, so flags they write are never set. Handle `stopped` with a settle trigger (field notes, v37, 2026-10-24). [tested prod v37 2026-10-24] [retest due]
 - Tested (v38, prod, Dec 8-9, 2026): a recurring trigger restarted a completed event; a one-time trigger did not (it logged applied, status stayed completed). An event whose completion check reads the story can finish on the turn it starts. [tested prod v38 2026-12-09]
 
 Still needs a live test: the typed condition read on v38. [not yet tested]
@@ -5518,7 +5513,7 @@ Still needs a live test: the typed condition read on v38. [not yet tested]
 #### Pitfalls
 
 - A typo in `value` never matches and gives no warning. Fix: use only the four statuses. [validator 2026-12-08]
-- Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`. [tested]
+- Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`. [tested prod v37 2026-10] [retest due]
 
 #### Branch notes
 
@@ -5547,7 +5542,7 @@ Compares the area an NPC is stored in. Use it to find which sub-area of a locati
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5555,8 +5550,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. An id (probed example `area0002`). A name draws the warning `invalid-reference`. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5569,7 +5562,7 @@ Still needs a live test: typed condition behavior. [not yet tested]
 
 #### Pitfalls
 
-- A name value draws `invalid-reference`. Fix: use area ids. [not yet tested]
+- A name value draws `invalid-reference`. Fix: use area ids. [validator 2026-12-08]
 
 #### Branch notes
 
@@ -5597,7 +5590,7 @@ Compares an NPC's current health points. Use it to revive a downed companion, ma
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5606,22 +5599,20 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
 - Tested (v38, prod, round 4, 2026-12-09): the revive-companion recipe (`npc-health` on `anyPartyNPC` `lessThanOrEqual 0`, then `npc-health` `set 10` on `satisfyingNPCs`) fired in the same turn a trigger set the companion's health to 0 and then to 10. [tested prod v38 2026-12-09]
 - Field notes (v37): NPC health is `(npcHealthPerLevel x level + npcMinHealth) x tier`, filled in at game start. Narrated wounds are often not in engine health, and the engine's heal can already refill the patient. [tested v37] [retest due]
-- A typed planning guard `npc-health anySceneNPC <= 0` then `set` works (field notes). Prod Oct 19, 2026 fixed companions shown as Near Death after a trigger healed them the same turn. [tested prod 2026-10-19]
+- A typed planning guard `npc-health anySceneNPC <= 0` then `set` works (field notes). Prod Oct 19, 2026 fixed companions shown as Near Death after a trigger healed them the same turn. [tested prod v37 2026-10-19] [retest due]
 
 Still needs a live test: `value` semantic for tiered NPCs; multiple NPCs matching at once. [not yet tested]
 
 #### Pitfalls
 
 - `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them."). [validator 2026-12-08]
-- Assuming narrated wounds change health. Fix: read health, not the prose. [tested]
+- Assuming narrated wounds change health. Fix: read health, not the prose. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -5651,7 +5642,7 @@ Compares an NPC's health as a percent of its maximum. Use it for "below half hea
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5659,8 +5650,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. The probed example uses 50. Whether the scale is 0-100 is inferred from that example; it is not verified. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5700,7 +5689,7 @@ Checks whether an NPC is in combat. Use it for fight-only rules or to start boss
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5709,21 +5698,19 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (large-world combat tests, about 55 games, v37, 2026-11-14): `npc-in-combat` on `anySceneNPC` is true only on turns with an exchange of blows. Heal and lull turns inside a fight read false; after a narrated bout ends it can stay true for several quiet turns. [tested v37 2026-11-14] [retest due]
-- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it. [tested]
+- Tested (large-world combat tests, about 55 games, v37, 2026-11-14): `npc-in-combat` on `anySceneNPC` is true only on turns with an exchange of blows. Heal and lull turns inside a fight read false; after a narrated bout ends it can stay true for several quiet turns. [tested prod v37 2026-11-14] [retest due]
+- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it. [tested prod v37 2026-11-14] [retest due]
 - A trigger with this condition and a `music-track-set` `Fighting` effect validated on prod, beta and alpha (stock catalog in place). Alpha notes give boss music as a use. [validator 2026-12-08]
 
 Still needs a live test: behavior on v38; per-NPC selector `anySceneNPC` vs a named id. [not yet tested]
 
 #### Pitfalls
 
-- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window. [tested]
+- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window. [tested prod v37 2026-11-14] [retest due]
 - `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-08]
 
 #### Branch notes
@@ -5754,7 +5741,7 @@ Checks whether an NPC is a member of the party. Use it with `anyPartyNPC` to hea
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5762,8 +5749,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5808,7 +5793,7 @@ Checks whether an NPC is in the current scene (on the scene strip). Use it to re
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5817,23 +5802,21 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (v38 test worlds, Dec 2026): the scene is keyed by NPC id. NPCs the game generates during play get random 8-character ids, so a script that looks for them by name misses them. [tested v38 2026-12]
-- Tested: the engine's placements of NPCs the story names land after state-phase triggers. A state-phase check right after the story saw none of the stray NPCs testers saw on screen (0 in 4 turns); only the next turn's planning-phase triggers could react. [tested]
-- Field notes (v37, 2026-11-13): an NPC in the player's area is not always in the scene; `check({type:'npc-in-scene',npc:'anySceneNPC'})` returns an object of names (v37 shape) and tells who is really in the scene. On v38 the keys are ids. [tested v38 2026-11-13]
+- Tested (v38 test worlds, Dec 2026): the scene is keyed by NPC id. NPCs the game generates during play get random 8-character ids, so a script that looks for them by name misses them. [tested prod v38 2026-12]
+- Tested: the engine's placements of NPCs the story names land after state-phase triggers. A state-phase check right after the story saw none of the stray NPCs testers saw on screen (0 in 4 turns); only the next turn's planning-phase triggers could react. [tested prod v38 2026-12]
+- Field notes (v37, 2026-11-13): an NPC in the player's area is not always in the scene; `check({type:'npc-in-scene',npc:'anySceneNPC'})` returns an object of names (v37 shape) and tells who is really in the scene. On v38 the keys are ids. [tested 2026-11-13]
 - Not tested: the typed condition on a named NPC id with `value true` across turns. [not yet tested]
 
 Still needs a live test: typed condition on a named NPC across several turns. [not yet tested]
 
 #### Pitfalls
 
-- Checking an NPC by name in a script on v38: keys are ids. Fix: use the id. [tested v38]
-- A state-phase check after the story misses newly placed NPCs. Fix: react in the next turn's planning phase. [tested]
+- Checking an NPC by name in a script on v38: keys are ids. Fix: use the id. [tested prod v38 2026-12]
+- A state-phase check after the story misses newly placed NPCs. Fix: react in the next turn's planning phase. [tested prod v38 2026-12]
 - `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-08]
 
 #### Branch notes
@@ -5865,7 +5848,7 @@ Compares the location an NPC is stored in. Use it to check whether an NPC is at 
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5873,8 +5856,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. An id (probed example `loc00001`). A name draws the warning `invalid-reference`. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5916,7 +5897,7 @@ Compares the realm an NPC is in. The NPC record has no realm field; the engine w
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5924,8 +5905,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. An id (probed example `realm001`). A name draws the warning `invalid-reference`. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5937,7 +5916,7 @@ Still needs a live test: regex over ids. [not yet tested]
 
 #### Pitfalls
 
-- A name value never matches and draws `invalid-reference`. Fix: use the id. [tested]
+- A name value never matches and draws `invalid-reference`. Fix: use the id. [validator 2026-12-08]
 
 #### Branch notes
 
@@ -5965,7 +5944,7 @@ Compares the region an NPC is in. The NPC record has no region field; the engine
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -5973,8 +5952,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. An id (probed example `regn0001`). A name draws the warning `invalid-reference`. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -5986,7 +5963,7 @@ Still needs a live test: regex over ids; NPC in a moving location. [not yet test
 
 #### Pitfalls
 
-- A name value never matches and draws `invalid-reference`. Fix: use the id. [tested]
+- A name value never matches and draws `invalid-reference`. Fix: use the id. [validator 2026-12-08]
 
 #### Branch notes
 
@@ -6014,7 +5991,7 @@ Compares an NPC's relationship score toward the player (range -100 to 100). Use 
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -6022,8 +5999,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. Scores run from -100 to 100. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -6038,7 +6013,7 @@ Still needs a live test: typed condition behavior; same-turn visibility after an
 
 #### Pitfalls
 
-- Reading stage names with this condition; use npc-relationship-stage for names. [not yet tested]
+- Reading stage names with this condition; use `npc-relationship-stage` condition for names. [not yet tested]
 - The old `relationship` field fails as `runtime-only-field`; use `initialRelationship` for the start and this condition to read. [validator 2026-12-08]
 
 #### Branch notes
@@ -6069,7 +6044,7 @@ Compares the name of an NPC's relationship stage (such as Friendly or Devoted). 
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Stages are defined in `relationshipStages` (the blank world has 11, Nemesis to Devoted; they must cover -100 to 100 with no gaps, overlaps or duplicate names). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Stages are defined in `relationshipStages` (the blank world has 11, Nemesis to Devoted; they must cover -100 to 100 with no gaps, overlaps or duplicate names). [validator 2026-12-08]
 
 #### Shape
 
@@ -6077,8 +6052,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. A stage name from the world's `relationshipStages`. An unknown name draws the warning `game-state.invariant.invalid-reference`. A `regex` such as `^(Ally|Devoted)$` also validated. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -6121,7 +6094,7 @@ Checks an NPC's type (the NPC type record). Use it to react to a kind of creatur
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -6129,8 +6102,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. An id (probed example `ntyp0001`). A name draws the warning `invalid-reference`. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -6171,15 +6142,13 @@ Compares the area the party is in, as a string. Use it to start events on arriva
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-area effect that moves the party. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-area effect that moves the party. [validator 2026-12-08]
 
 #### Shape
 
 - `type`: `"party-area"`. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. A area id on v38 (probed example `area0002`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -6200,15 +6169,15 @@ Still needs a live test: id vs name on prod v38; an "I leave" action on alpha. [
 
 #### Pitfalls
 
-- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested]
-- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested]
+- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested alpha v39 2026-12-09]
+- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested alpha v39 2026-12-09]
 - Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested v38]
 - Same-name areas: compare ids, never names; on alpha the two "The Old Well" areas matched only their own ids. [tested alpha]
-- `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested]
+- `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested alpha v39 2026-12-09]
 
 #### Branch notes
 
-- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Live-tested with ids on alpha v39 (Dec 9, 2026). [tested prod v39 2026-12-09]
+- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Live-tested with ids on alpha v39 (Dec 9, 2026). [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `party-area` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
@@ -6233,7 +6202,7 @@ Compares the location the party is in, as a string. Use it to start events on ar
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-location effect that moves the party. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-location effect that moves the party. [validator 2026-12-08]
 
 #### Shape
 
@@ -6241,13 +6210,11 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. A location id on v38 (probed example `loc00001`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (live beta test, Dec 2026; v38 conversions): a script's `check({type:'party-location'})` returned the location id, not its name. In v37 the value was the location name and a `regex` value drew `invalid-reference` (field notes, 2026-10-19). Live play supports ids on v38. [tested beta v38 2026-12]
+- Tested (live beta test, Dec 2026; v38 conversions): a script's `check({type:'party-location'})` returned the location id, not its name. In v37 the value was the location name and a `regex` value drew `invalid-reference` (field notes, 2026-10-19). Live play supports ids on v38. [tested beta 2026-12]
 - The engine applies the player's own movement before triggers run. On travel turns, planning-phase conditions were checked before the engine traveled and planning-phase scripts after it (Nov 2026; field notes v36-v37). [tested v37 2026-11] [retest due]
 - Triggers read the state from before the turn; an event gated on the party's place starts the turn after arrival (field notes, v37). [tested v37] [retest due]
 - The engine's own travel can label an in-transit scene with an unrelated place for a turn; triggers reading the place see the wrong one that turn (v37, 2026-10-27). [tested v37 2026-10-27] [retest due]
@@ -6262,15 +6229,15 @@ Still needs a live test: typed condition with a name on v38. [not yet tested]
 
 #### Pitfalls
 
-- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested]
-- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested]
-- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested v38]
-- A script that expects an id gets `"Wilderness"` outside locations, and on the arrival turn of some trips. Handle that value. [tested]
+- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested prod v38 2026-12]
+- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested prod v38 2026-12]
+- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested prod v38 2026-12]
+- A script that expects an id gets `"Wilderness"` outside locations, and on the arrival turn of some trips. Handle that value. [tested prod v38 2026-12]
 
 #### Branch notes
 
-- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Ids confirmed in live play on alpha v39 (Dec 9, 2026). [tested prod v39 2026-12-09]
-- Source conflict: field notes (v37) say `party-location` takes names only; the v38 live test shows ids. [tested v38]
+- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Ids confirmed in live play on alpha v39 (Dec 9, 2026). [tested alpha v39 2026-12-09]
+- Source conflict: field notes (v37) say `party-location` takes names only; the v38 live test shows ids. [tested prod v38 2026-12]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `party-location` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
@@ -6306,7 +6273,7 @@ Compares the region the party is in, as a string. Use it to start events on arri
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-region effect that moves the party. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-region effect that moves the party. [validator 2026-12-08]
 
 #### Shape
 
@@ -6314,23 +6281,21 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. A region id on v38 (probed example `regn0001`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Field notes (v37, 2026-10-19 and later): limit a system to one part of the map with `party-region` `equals` using a region that holds all its places; location-bound systems (timetables, roll calls) were gated this way. Not re-tested on v38. [tested v38 2026-10-19]
+- Field notes (v37, 2026-10-19 and later): limit a system to one part of the map with `party-region` `equals` using a region that holds all its places; location-bound systems (timetables, roll calls) were gated this way. Not re-tested on v38. [tested prod v37 2026-10-19] [retest due]
 - The engine applies the player's own movement before triggers run. On travel turns, planning-phase conditions were checked before the engine traveled and planning-phase scripts after it (Nov 2026; field notes v36-v37). [tested v37 2026-11] [retest due]
-- Triggers read the state from before the turn; an event gated on the party's place starts the turn after arrival (field notes, v37). [tested v37] [retest due]
+- Triggers read the state from before the turn; an event gated on the party's place starts the turn after arrival (field notes, v37). [tested prod v37 2026-10-19] [retest due]
 - The engine's own travel can label an in-transit scene with an unrelated place for a turn; triggers reading the place see the wrong one that turn (v37, 2026-10-27). [tested v37 2026-10-27] [retest due]
 
 Still needs a live test: id vs name on v38; regex on region ids. [not yet tested]
 
 #### Pitfalls
 
-- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested]
-- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested]
+- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested prod v37 2026-10-19] [retest due]
+- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested prod v37 2026-10-19] [retest due]
 - Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested v38]
 
 #### Branch notes
@@ -6360,37 +6325,35 @@ Compares how many of an item the player holds. Use it for shops, key-item gates 
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are item-add and item-remove; there is no `player-item` effect. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are `item-add` effect and `item-remove` effect; there is no `player-item` effect. [validator 2026-12-08]
 
 #### Shape
 
 - `type`: `"player-item"`. [validator 2026-12-08]
-- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see item-definition). [validator 2026-12-08]
+- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see `ItemDefinition` record). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. The quantity to compare. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (Oct 2026 test worlds): a shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. Watch for double-settled purchases. [tested 2026-10]
-- Tested (field notes, v37): one typed trigger per item, gated on the event's done flag and `player-item < 1`, gives each item once; a trigger's `player-item < 1` guard held. [tested v37] [retest due]
+- Tested (Oct 2026 test worlds): a shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. Watch for double-settled purchases. [tested prod v37 2026-10] [retest due]
+- Tested (field notes, v37): one typed trigger per item, gated on the event's done flag and `player-item < 1`, gives each item once; a trigger's `player-item < 1` guard held. [tested prod v37 2026-10] [retest due]
 - Tested (v38, prod, Dec 2026): a Currency-category item counts as money; a purchase in the story took 2 coins (effect side). [tested prod v38 2026-12]
-- In a script, `check({type:'player-item', item})` can return a map per character instead of a number. Turn it into a number before comparing, or an "enough coins?" test silently passes. [tested]
+- In a script, `check({type:'player-item', item})` can return a map per character instead of a number. Turn it into a number before comparing, or an "enough coins?" test silently passes. [tested prod v37 2026-10] [retest due]
 
 Still needs a live test: v38 typed condition with a per-character map in multiplayer. [not yet tested]
 
 #### Pitfalls
 
-- Comparing a per-character map as if it were a number. Fix: sum or pick the character. [tested]
-- Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). Use ids on v38. [validator 2026-12-08]
+- Comparing a per-character map as if it were a number. Fix: sum or pick the character. [tested prod v37 2026-10] [retest due]
+- Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). Use ids on v38. [tested prod v37 2026-10] [retest due]
 
 #### Branch notes
 
 - Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). [validator 2026-12-08]
-- Source note: first seen on alpha (Oct 17, 2026); prod validator accepted it with release 2.51.7 (field notes); beta rejected it on Oct 17, 2026 but accepts it now. [validator 2026-10-17]
+- Source note: first seen on alpha (Oct 17, 2026); prod validator accepted it with release 2.51.7 (field notes); beta rejected it on Oct 17, 2026 but accepts it now. [tested prod v37 2026-10-17] [retest due]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `player-item` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
@@ -6415,15 +6378,13 @@ Compares the player's character level. Use it to unlock content, change systems 
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-level effect changes the level. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-level effect changes the level. [validator 2026-12-08]
 
 #### Shape
 
 - `type`: `"player-level"`. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -6436,7 +6397,7 @@ Still needs a live test: condition behavior; multiplayer target. [not yet tested
 
 #### Pitfalls
 
-- In multiplayer, which character's level is read is not tested. [tested]
+- In multiplayer, which character's level is read is not tested. [not yet tested]
 
 #### Branch notes
 
@@ -6465,7 +6426,7 @@ Compares one of the player's resources (such as health or a custom mana). Use it
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see resource). The blank world has `health`. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see `Resource` record). The blank world has `health`. [validator 2026-12-08]
 
 #### Shape
 
@@ -6474,14 +6435,12 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It drew the warning `game-state.invariant.invalid-reference`: the trigger references missing resources "stamina" (the example ids do not exist in the probe world). [validator 2026-12-08]
 
 #### How it works in play
 
 - Tested (v38, prod, Dec 8-9, 2026): `player-resource` on `health` `lessThanOrEqual 0` matched on the turn health reached 0; the story only said the character's legs gave way. [tested prod v38 2026-12-09]
-- No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected. [tested]
+- No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected. [tested prod v38 2026-12-09]
 
 Still needs a live test: custom resource keys in play; multiplayer target. [not yet tested]
 
@@ -6516,21 +6475,19 @@ Checks whether the player has a trait. Use it to branch on a chosen Path or trai
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-traits effect adds or removes traits. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-traits effect adds or removes traits. [validator 2026-12-08]
 
 #### Shape
 
 - `type`: `"player-traits"`. [validator 2026-12-08]
 - `operator`: `contains`, `notContains`. Required. [validator 2026-12-08]
-- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see trait). [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
+- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see `Trait` record). [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (v38, Dec 2026): `check({type:'player-traits'})` in a script shows the trait id; a script that pushed a trait by its name did nothing. Traits added by PUT to two copies of a world got different ids in each. [tested v38 2026-12]
+- Tested (v38, Dec 2026): `check({type:'player-traits'})` in a script shows the trait id; a script that pushed a trait by its name did nothing. Traits added by PUT to two copies of a world got different ids in each. [tested prod v38 2026-12]
 - Field notes (v37, 2026-10-29): a `player`-scope trigger on `player-traits contains <trait>` adds a setup item or flag on turn 0; per-Path typed flags are set once by typed triggers on `player-traits contains`. [tested v37 2026-10-29] [retest due]
 - Patch notes: trigger trait changes no longer leave bonuses behind (prod Oct 26, 2026); trait names ignore capitalization and repeated adds do not duplicate (alpha Oct 22, 2026). [patch note, untested]
 
@@ -6538,7 +6495,7 @@ Still needs a live test: name vs id in the typed condition on v38. [not yet test
 
 #### Pitfalls
 
-- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers. [tested v38]
+- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers. [tested prod v38 2026-12]
 - A trait named like a lore entry failed on older worlds (Oct 2026) and worked on v38 prod (Dec 2026). [tested prod v38 2026-12]
 
 #### Branch notes
@@ -6604,7 +6561,7 @@ Reads a boolean flag from world storage by key. Use it as a done flag, a switch 
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the write-boolean effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the `write-boolean` effect effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -6612,8 +6569,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `key`: string, required. The storage key. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -6628,9 +6583,9 @@ Still needs a live test: same-turn visibility on v38 for typed writes (re-check)
 
 #### Pitfalls
 
-- Gating a follow-up on a flag written by a typed effect in the same turn sees false. Fix: gate on the starter's conditions or wait a turn. [tested]
-- Ending a one-shot by setting `skip = true` in its script left a non-recurring trigger firing every turn. Fix: use a recurring trigger gated on a done flag. [tested]
-- To clear a stored value, set it to `""`; `delete storage[key]` did not stick. [tested]
+- Gating a follow-up on a flag written by a typed effect in the same turn sees false. Fix: gate on the starter's conditions or wait a turn. [tested prod v38 2026-12-09]
+- Ending a one-shot by setting `skip = true` in its script left a non-recurring trigger firing every turn. Fix: use a recurring trigger gated on a done flag. [tested prod v38 2026-12-09]
+- To clear a stored value, set it to `""`; `delete storage[key]` did not stick. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -6660,7 +6615,7 @@ Reads a numeric value from world storage by key and compares it. Use it for coun
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the write-number effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-number` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -6669,21 +6624,19 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (about 50 test games, Nov 2026): a step counter read with `read-number` `equals` N drove each round of a tournament. The fixed setup passed 3 of 3 runs. Every remaining failure was a same-turn announcement made under the old note, so the next step waits a turn. [tested 2026-11]
-- Not tested: what an unwritten number key reads as (boolean keys read false; see read-boolean). Test: gate a trigger on `read-number` `equals 0` with nothing written. [not yet tested]
+- Tested (about 50 test games, Nov 2026): a step counter read with `read-number` `equals` N drove each round of a tournament. The fixed setup passed 3 of 3 runs. Every remaining failure was a same-turn announcement made under the old note, so the next step waits a turn. [tested prod v37 2026-11] [retest due]
+- Not tested: what an unwritten number key reads as (boolean keys read false; see `read-boolean` condition). Test: gate a trigger on `read-number` `equals 0` with nothing written. [not yet tested]
 
 Still needs a live test: unwritten key default; same-turn visibility on v38. [not yet tested]
 
 #### Pitfalls
 
-- The narrator cannot keep a tally over many turns. Fix: keep the count in storage and gate notes with `read-number`. [tested]
-- Same-turn writes by typed effects are not seen by other triggers (see read-boolean). [tested]
+- The narrator cannot keep a tally over many turns. Fix: keep the count in storage and gate notes with `read-number`. [tested prod v37 2026-11] [retest due]
+- Same-turn writes by typed effects are not seen by other triggers (see `read-boolean` condition). [tested prod v37 2026-11] [retest due]
 
 #### Branch notes
 
@@ -6724,7 +6677,7 @@ Compares a player's level in one skill. Use it to branch on trained skills or ga
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Skill` entities (see skill). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Skill` entities (see `Skill` record). [validator 2026-12-08]
 
 #### Shape
 
@@ -6733,20 +6686,18 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. A string `"5"` is an error. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
 - Tested (v38, prod, Dec 8-9, 2026): `skill-value` on `athletics` `greaterThanOrEqual 0` matched although the player had not trained athletics; `greaterThanOrEqual 99` did not. A missing skill reads as level 0 (alpha patch note, Nov 13-14, 2026; prod and beta notes silent). [tested prod v38 2026-12-09]
-- Item skill bonuses show in the skill level (v38 test, items article); whether `skill-value` includes them is not tested. [tested v38]
+- Item skill bonuses show in the skill level (v38 test, items article); whether `skill-value` includes them is not tested. [tested prod v38 2026-12-09]
 
 Still needs a live test: whether item bonuses count in the value; multiplayer target. [not yet tested]
 
 #### Pitfalls
 
-- Using the skill name: warns and never matches. Fix: use the id. [tested]
+- Using the skill name: warns and never matches. Fix: use the id. [tested prod v38 2026-12-09]
 - `value` as a string is a schema error. [validator 2026-12-08]
 
 #### Branch notes
@@ -6776,7 +6727,7 @@ Asks the engine's AI judge a yes/no question about the story (for example "The p
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The system attaches an `embeddingId` to the condition itself; Studio may warn "Unknown field 'embeddingId'" and a PUT that strips them gets them back. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The system attaches an `embeddingId` to the condition itself; Studio may warn "Unknown field 'embeddingId'" and a PUT that strips them gets them back. [validator 2026-12-08]
 
 #### Shape
 
@@ -6784,16 +6735,14 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `query`: string, required. The question the judge answers. Up to 1,000 characters, checked only at publish (`game-state.limit.trigger-item-text`); the draft stage accepted 1,600 and 3,000. [validator 2026-12-08]
 - There is no `operator` and no `value`. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (field notes, v37, 2026-11-13): a story check lands one turn late. An effect that depended on a story check applied the turn after the narration first showed the thing, and held for one wind-down turn. Plan for that lag. [tested v37 2026-11-13] [retest due]
-- Tested (about 50 test games of a tournament event, Nov 2026): phrase the query as "did *this* step end?" and add that a recap does not count. A narrator-judged question double-counted recap turns. Pair the story check with a typed counter (`read-number`) for sequences. [tested 2026-11]
-- Tested (field notes, v37): every typed + story condition pair gets story-checked, including unset `read-boolean` conditions that pass as false. A missing effect is not proof the trigger never fired; read the logs for the turn where the condition first passed. [tested v37] [retest due]
-- A trigger with a `story` condition counts as a semantic trigger (500 per world at publish), not a mechanical one (4,000). [tested]
+- Tested (field notes, v37, 2026-11-13): a story check lands one turn late. An effect that depended on a story check applied the turn after the narration first showed the thing, and held for one wind-down turn. Plan for that lag. [tested prod v37 2026-11-13] [retest due]
+- Tested (about 50 test games of a tournament event, Nov 2026): phrase the query as "did *this* step end?" and add that a recap does not count. A narrator-judged question double-counted recap turns. Pair the story check with a typed counter (`read-number`) for sequences. [tested prod v37 2026-11] [retest due]
+- Tested (field notes, v37): every typed + story condition pair gets story-checked, including unset `read-boolean` conditions that pass as false. A missing effect is not proof the trigger never fired; read the logs for the turn where the condition first passed. [tested prod v37 2026-11-13] [retest due]
+- A trigger with a `story` condition counts as a semantic trigger (500 per world at publish), not a mechanical one (4,000). [tested prod v37 2026-11-13] [retest due]
 
 Still needs a live test: story check timing on v38; how the judge treats a query that names an NPC by name vs id. [not yet tested]
 
@@ -6801,7 +6750,7 @@ Still needs a live test: story check timing on v38; how the judge treats a query
 
 - A `story` condition on the same trigger as `action-success-level` is an error: `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). Fix: split into two triggers. [validator 2026-12-08]
 - A query longer than 1,000 characters passes the draft stage and fails publish with `game-state.limit.trigger-item-text`. Fix: stay at or under 1,000. [validator 2026-12-08]
-- A recap of an earlier event can satisfy the question. Fix: write "A recap of an earlier match does not count." into the query. [tested]
+- A recap of an earlier event can satisfy the question. Fix: write "A recap of an earlier match does not count." into the query. [tested prod v37 2026-11-13] [retest due]
 
 #### Branch notes
 
@@ -6831,28 +6780,26 @@ Checks which Story Start the game began from, so a trigger can give one start it
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
 - `type`: `"story-start"`. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
-- `value`: string, required. The Story Start id (probed example `strt0001`). References `StoryStart` entities (see story-start). [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
+- `value`: string, required. The Story Start id (probed example `strt0001`). References `StoryStart` entities (see `StoryStart` record). [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
 - Not tested yet. Test: two Story Starts, one trigger per start that adds a distinct item, and check each start gets only its own item. [not yet tested]
-- A related live fact: a trigger gated on `game-tick` = 0 once failed to fire in a fresh game; start loaders at `game-tick >= 1` (see game-tick). Whether a `story-start` trigger fires on tick 0 is not tested. [tested]
+- A related live fact: a trigger gated on `game-tick` = 0 once failed to fire in a fresh game; start loaders at `game-tick >= 1` (see `game-tick` condition). Whether a `story-start` trigger fires on tick 0 is not tested. [not yet tested]
 
 Still needs a live test: id vs name value; firing on the opening tick; regex over start ids. [not yet tested]
 
 #### Pitfalls
 
-- Using the start's name instead of its id: the probe example uses the id. Whether a name is accepted or warned is not tested; use the id. [tested]
+- Using the start's name instead of its id: the probe example uses the id. Whether a name is accepted or warned is not tested; use the id. [not yet tested]
 
 #### Branch notes
 
@@ -6881,7 +6828,7 @@ Compares the stored story text against a string with `equals`, `contains` or `re
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -6889,13 +6836,11 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. Capped at 100 characters (JSON-escaped). [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
-- Tested (Nov-Dec 2026 test rounds): a planning-phase script reads `story-text` as empty. Anything that must see the narration belongs in the state phase. [tested 2026-12]
+- Tested (Nov-Dec 2026 test rounds): a planning-phase script reads `story-text` as empty. Anything that must see the narration belongs in the state phase. [tested prod v38 2026-12]
 - Tested (field notes, v37, 2026-10-20): the stored story is not what the screen shows. It reads `Narrator: <focus:Name> Wednesday, July 10, early morning, ...`, with paragraphs split by blank lines, dialogue in `Name: ...` paragraphs, and inline tags such as `<focus:...>` and `<arrival>`. A date parser anchored at the start never matched. Read the stored text by splitting on blank lines, keeping narrator paragraphs, stripping labels and tags, and taking the latest match. [tested v37 2026-10-20] [retest due]
 - Not tested: how a typed `story-text` condition behaves when it sits in a trigger that also runs in the planning phase. [not yet tested]
 
@@ -6905,7 +6850,7 @@ Still needs a live test: typed story-text condition inside a planning-phase trig
 
 - `story-text` together with `action-success-level` on one trigger is an error: `game-state.invariant.trigger-action-success-level-story`. Fix: separate triggers. [validator 2026-12-08]
 - Anchoring a regex with `^` fails because of the `Narrator:` label and tags. Fix: do not anchor. [validator 2026-12-08]
-- Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). One oversized value made the engine discard every trigger mutation of that phase ("Trigger mutations discarded ... exceeds the 100 character limit"), and the draft validator once missed it (field notes, v37, 2026-10-19). Fix: keep `len(json.dumps(value)) - 2 <= 100`. [validator 2026-10-19]
+- Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). One oversized value made the engine discard every trigger mutation of that phase ("Trigger mutations discarded ... exceeds the 100 character limit"), and the draft validator once missed it (field notes, v37, 2026-10-19). Fix: keep `len(json.dumps(value)) - 2 <= 100`. [tested v37 2026-10-19] [retest due]
 
 #### Branch notes
 
@@ -6933,7 +6878,7 @@ Compares the time-of-day band. Use it for night-only scenes, shop hours and swap
 
 #### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the time-of-day effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `time-of-day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 #### Shape
 
@@ -6941,15 +6886,13 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. The seven bands are `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight`. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 #### How it works in play
 
 - Round 5 (2026-12-09, prod v38): a night image does not switch back by itself. A place with only a night `location-image` trigger kept the night image the next morning and on return. A paired morning trigger restored the day image. A trigger with only a `time-of-day` condition fires every matching turn wherever the party is and still changes the named place; add `party-location` to limit it. The area image switched to night; its return to day was not confirmed on screen (crossfade still running). [tested prod v38 2026-12-09]
 - Tested (v38, prod, Dec 8-9, 2026): setting time-of-day to night held on the next turn. Narration of hours passing moved Noon to Afternoon; "I wait for one hour" moved morning to noon. [tested prod v38 2026-12-09]
-- Tested (v38): the planning phase sees the band from before the turn's change, the state phase after it. [tested v38]
+- Tested (v38): the planning phase sees the band from before the turn's change, the state phase after it. [tested prod v38 2026-12-09]
 - Tested (field notes, v36-v37): the band follows the prose; the opening names it (Morning if it names none); distance does not move it. [tested v37] [retest due]
 
 Still needs a live test: regex over bands; midnight vs night boundary. [not yet tested]
@@ -6957,7 +6900,7 @@ Still needs a live test: regex over bands; midnight vs night boundary. [not yet 
 #### Pitfalls
 
 - The validator has no `season` or `weather` condition type. Fix: track them with `read-string`. [validator 2026-12-08]
-- Field notes written in Oct 2026 (v36-v37) say no effect sets the band. That was before trigger time controls reached prod on Oct 26, 2026; on v38 the `time-of-day` effect works (see Branch notes). [tested prod v38 2026-10-26]
+- Field notes written in Oct 2026 (v36-v37) say no effect sets the band. That was before trigger time controls reached prod on Oct 26, 2026; on v38 the `time-of-day` effect works (see Branch notes). [tested prod v37 2026-10-26] [retest due]
 
 #### Branch notes
 
@@ -6973,7 +6916,7 @@ Evidence:
 
 ## 6. Trigger effects
 
-Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped. [tested]
+Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped (live play logs: 11 pushed, 10 applied, Sep and Dec 2026). [tested 2026-12]
 Each type below was sent alone to the beta validator; fields and operators are its answer. [validator 2026-12-08]
 
 ### day
@@ -7002,15 +6945,15 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 #### How it works in play
 
 - Tick versus day: on a prod v38 test world the game tick rose by 1 on each of 15 turns, including travel, "I sleep until morning" (day 1 to day 2 happened on its own) and "I wait for one hour". The tick counts turns; `day` is a separate counter that moves with the narration. [tested prod v38]
-- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2. [tested]
+- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2. [tested prod v37 2026-10-27] [retest due]
 - Clock push (v37, prod, 2026-10-26/27): the engine keeps its own clock and moves it by itself. A world that pushed `day` and `time-of-day` every turn kept the header equal to its stored clock; a header that disagreed with the narration meant the stored band moved, not the engine. [tested prod v37 2026-10-26] [retest due]
-- Tested only as a clock push on v37 and read on v38. Not tested yet: the `day` effect itself on v38, `subtract`, and `set` to 0 or a negative number. [tested v38]
+- Tested only as a clock push on v37 and read on v38. Not tested yet: the `day` effect itself on v38, `subtract`, and `set` to 0 or a negative number. [tested prod v37 2026-10-27] [retest due]
 
 #### Pitfalls
 
-- **The narration moves the clock too.** Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed). [tested]
-- **Timing.** A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only. [tested]
-- **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1. [tested]
+- **The narration moves the clock too.** Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed). [tested prod v37 2026-10-27] [retest due]
+- **Timing.** A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only. [tested prod v37 2026-10-27] [retest due]
+- **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1. [tested prod v37 2026-10-27] [retest due]
 - **Function values.** The validator lists a function as a value; a world file cannot send one. Untested whether a script can push one. [validator 2026-12-08]
 
 #### Branch notes
@@ -7052,14 +6995,14 @@ Bare `end-game` validates by itself on prod, beta and alpha (draft and publish f
 #### How it works in play
 
 - Tested on a private production test world (engine v38), Dec 8-9, 2026: the turn finished, the story closed with the `end` instruction's closing sentence as its last line, a banner "The Game Is Over" with "Click to play again" and a Play Again button showed, and the Abilities, Skills and Items buttons disappeared. [tested prod v38 2026-12-09]
-- The text box still took typing, but the send button was disabled and Enter did nothing, so play is over in practice. [tested]
-- With the `end` instructions empty (`""`) the ending still came, closed by a short narrator paragraph. You get no say over the last lines that way. [tested]
+- The text box still took typing, but the send button was disabled and Enter did nothing, so play is over in practice. [tested prod v38 2026-12-09]
+- With the `end` instructions empty (`""`) the ending still came, closed by a short narrator paragraph. You get no say over the last lines that way. [tested prod v38 2026-12-09]
 - The patch note says the final story text appears, input is locked and Play Again starts a fresh room. [patch note, untested]
-- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this library does not test multiplayer), what `endScope` defaults to, and which players `players` covers. [not yet tested]
+- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this wiki does not test multiplayer), what `endScope` defaults to, and which players `players` covers. [not yet tested]
 
 #### Pitfalls
 
-- **Empty `end` text** still ends the game but gives a generic closing paragraph. Write the instruction. [tested]
+- **Empty `end` text** still ends the game but gives a generic closing paragraph. Write the instruction. [tested prod v38 2026-12-09]
 - **Wrong enum value:** `game-state.schema.invalid-value`. Use only the listed values. [validator 2026-12-08]
 - **Not `game-over`.** That type is unknown to the validator. [validator 2026-12-08]
 
@@ -7102,14 +7045,14 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 #### How it works in play
 
 - v37 production play, Oct 2026: a trigger-run item delivery worked when it checked `player-item` before `item-add`. The effect was used with `target: "satisfyingPlayers"`. [tested prod v37 2026-10] [retest due]
-- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold. [tested]
-- Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested. [tested prod 2026-12-05]
-- Not tested yet: `target` with more than one player (this library does not test multiplayer) and `item-add` on v38. [not yet tested]
+- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold. [tested prod v37 2026-10-24] [retest due]
+- Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested. [tested 2026-12-05]
+- Not tested yet: `target` with more than one player (this wiki does not test multiplayer) and `item-add` on v38. [not yet tested]
 
 #### Pitfalls
 
 - **Missing item id** (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items "zzZZ9999"`. Read your warnings. [validator 2026-12-08]
-- **Double handing.** Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase. [tested]
+- **Double handing.** Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase. [tested prod v37 2026-10-24] [retest due]
 - **A script-created item record.** In v38 a script cannot name a record created by the same push; set a flag and let a typed trigger add the item by its id (wiki trigger recipe 10). [tested v38]
 - There is no `item-tier` effect (it failed validation). [validator 2026-12-08]
 
@@ -7155,8 +7098,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 #### Pitfalls
 
 - **Missing item id or an item name:** warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-08]
-- **Double charge** in shops: let the trigger own the whole purchase or pull it. [tested]
-- **A status that arrives with an item** (a license): remove the previous version in the same trigger that grants the new one. [tested]
+- **Double charge** in shops: let the trigger own the whole purchase or pull it. [tested prod v37 2026-10-24] [retest due]
+- **A status that arrives with an item** (a license): remove the previous version in the same trigger that grants the new one. [tested prod v37 2026-10-24] [retest due]
 
 #### Branch notes
 
@@ -7186,7 +7129,7 @@ Marks a realm, region, location, faction or NPC as known or unknown to the party
 
 #### Where it lives
 
-A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It sets the live known flag whose starting value is `initialKnown` (on alpha, `Discovery.initialKnown`). The `known-entity` condition reads it. On alpha the effect does not rewrite `Discovery.initialKnown` in the save (live play, Dec 9, 2026). [tested alpha 2026-12-09]
+A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It sets the live known flag whose starting value is `initialKnown` (on alpha, `Discovery.initialKnown`). The `known-entity` condition reads it. On alpha the effect does not rewrite `Discovery.initialKnown` in the save (live play, Dec 9, 2026). [tested alpha v39 2026-12-09]
 
 #### Shape
 
@@ -7195,22 +7138,22 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 #### How it works in play
 
 - Live prod v38 test, Dec 2026: `set` false on a location the party had already seen changed nothing visible; it stayed in the journal. To take a location away use `location-hidden`. [tested prod v38 2026-12]
-- Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP. [tested]
-- Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known. [tested]
+- Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP. [tested prod v38 2026-12-09]
+- Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known. [tested prod v38 2026-12-09]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `set` true on an unknown location from a typed (planning-phase) trigger. A planning-phase `known-entity` condition read false on that same turn and true on the next turn and every later turn. After the turn the map named the location (one "Unknown" pin took its name). No discovery card or notice appeared. The save's `Discovery.initialKnown` stayed false. [tested alpha v39 2026-12-09]
 - Not tested yet: `toggle`, `set` true on a faction or NPC from a trigger, and `set` true on a region on alpha. [not yet tested]
 
 #### Pitfalls
 
 - **An area id** draws the warning `game-state.invariant.invalid-reference`: "references missing known NPCs, factions, realms, regions, or locations". It is only a warning, so the world still validates and the effect points at nothing. [validator 2026-12-08]
-- **Hidden wins over known.** A known but hidden location stays off the map and journal; use `location-hidden`. [tested]
-- **Realms and regions** have no hidden effect; `known-entity` is the only trigger control. [tested]
-- **Same-turn reads:** a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later. [tested]
-- **No notice:** the reveal is silent (no card); have the story or a story note say what the party learned. [tested]
+- **Hidden wins over known.** A known but hidden location stays off the map and journal; use `location-hidden`. [tested prod v38 2026-12-09]
+- **Realms and regions** have no hidden effect; `known-entity` is the only trigger control. [tested prod v38 2026-12-09]
+- **Same-turn reads:** a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later. [tested prod v38 2026-12-09]
+- **No notice:** the reveal is silent (no card); have the story or a story note say what the party learned. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
-Same on prod, beta and alpha. On alpha the starting flag moves into the `Discovery` component (`initialKnown`); the effect is unchanged, and live play on alpha v39 (Dec 9, 2026) matched prod. Related notes: region discovery by mention (alpha Oct 28, beta Oct 29, prod Nov 2, 2026). [tested prod v39 2026-12-09]
+Same on prod, beta and alpha. On alpha the starting flag moves into the `Discovery` component (`initialKnown`); the effect is unchanged, and live play on alpha v39 (Dec 9, 2026) matched prod. Related notes: region discovery by mention (alpha Oct 28, beta Oct 29, prod Nov 2, 2026). [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
@@ -7258,12 +7201,12 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - **A story start whose only location is hidden** draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it. [validator 2026-12-08]
 - **No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition**; all fail as unknown types on every branch. [validator 2026-12-08]
 - **Hiding the place the party is in** shows no change until the party leaves (alpha v39, v37 notes agree). Do not expect the map to update that turn. [tested alpha v39]
-- **Hidden is not unknown:** the `known-entity` condition stays true for a hidden place. Track "hidden now" with your own flag if a trigger needs it, since no condition reads hidden. [tested]
+- **Hidden is not unknown:** the `known-entity` condition stays true for a hidden place. Track "hidden now" with your own flag if a trigger needs it, since no condition reads hidden. [tested prod v38 2026-12-09]
 - **Do not check the save** (`Discovery.hidden`) to see whether a place is hidden on alpha: it did not show a hide set during play. [tested alpha]
 
 #### Branch notes
 
-Same on prod, beta and alpha; alpha v39 live play (Dec 9, 2026) matched prod for hide-wins-over-known and reveal. Hidden locations announced alpha Oct 14, beta Oct 16, prod Oct 19, 2026. On alpha the starting flag is `Discovery.hidden`; the validator also accepts `Discovery.hidden` on other entity kinds, which shows the schema allows it, not that the engine uses it. [tested prod v39 2026-12-09]
+Same on prod, beta and alpha; alpha v39 live play (Dec 9, 2026) matched prod for hide-wins-over-known and reveal. Hidden locations announced alpha Oct 14, beta Oct 16, prod Oct 19, 2026. On alpha the starting flag is `Discovery.hidden`; the validator also accepts `Discovery.hidden` on other entity kinds, which shows the schema allows it, not that the engine uses it. [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
@@ -7302,8 +7245,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 - Round 5 (2026-12-09, prod v38): a night image does not switch back by itself. A place with only a night `location-image` trigger kept the night image the next morning and on return. A paired morning trigger restored the day image. A trigger with only a `time-of-day` condition fires every matching turn wherever the party is and still changes the named place; add `party-location` to limit it. The area image switched to night; its return to day was not confirmed on screen (crossfade still running). [tested prod v38 2026-12-09]
 - v37 production play (about 70 tester games, 2026-10-27): area and location images set by a trigger show in the place card and switch the same turn. [tested prod v37 2026-10-27] [retest due]
-- The full-screen backdrop and the card thumbnail are different images: testers saw the card change with the area while the backdrop kept the location's main image. [tested]
-- Area art shows only when the player turns that display option on. [tested]
+- The full-screen backdrop and the card thumbnail are different images: testers saw the card change with the area while the backdrop kept the location's main image. [tested prod v38 2026-12-09]
+- Area art shows only when the player turns that display option on. [tested prod v38 2026-12-09]
 - Not tested yet: whether a short `uploads/...` link displays; whether a night image switches back by itself (the effect has only `set`); v38 behavior. [not yet tested]
 
 #### Pitfalls
@@ -7311,8 +7254,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - **Off-site link or empty value:** error `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL." Use the full official link. [validator 2026-12-08]
 - **An `area` outside the location:** error `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). Use an area id of that location. [validator 2026-12-08]
 - **A region id as `location`:** warning "references missing locations". [validator 2026-12-08]
-- **Reset:** pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested]
-- Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested]
+- **Reset:** pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested prod v38 2026-12-09]
+- Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -7346,7 +7289,7 @@ Moves a location around the map or into another region, for example a traveling 
 
 #### Where it lives
 
-A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It changes the location's coordinates and region. On alpha (compatibility revision 3) it writes the location's `Transform.position` and, for a region change, `Location.parentRegion` (live play, Dec 9, 2026). [tested alpha 2026-12-09]
+A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It changes the location's coordinates and region. On alpha (compatibility revision 3) it writes the location's `Transform.position` and, for a region change, `Location.parentRegion` (live play, Dec 9, 2026). [tested alpha v39 2026-12-09]
 
 #### Shape
 
@@ -7355,7 +7298,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 #### How it works in play
 
 - Live prod v38 test, Dec 8-9, 2026: `add` 5 to `x` moved a ship from x 40 to 45, and again to 50, with the party aboard; the party stayed aboard. [tested prod v38 2026-12-09]
-- A `set` with another `region` and new `x` and `y` moved the ship into that region with the party aboard, and the map showed the new region. Moving a location into an undiscovered region (party aboard) made the region known. [tested]
+- A `set` with another `region` and new `x` and `y` moved the ship into that region with the party aboard, and the map showed the new region. Moving a location into an undiscovered region (party aboard) made the region known. [tested prod v38 2026-12-09]
 - The patch note says parties and NPCs inside move with it. Coordinates are local to the region. [patch note, untested]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, a barge location:
   - `add` `x` 5 changed the barge's saved `Transform.position` from (20, 20, 0) to (25, 20, 0); its region did not change.
@@ -7370,8 +7313,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - **A name instead of an id** (the alpha note's example uses a display name): warning "references missing locations". Use the id. [validator 2026-12-08]
 - **Missing region id:** warning "references missing regions". [validator 2026-12-08]
 - There is no `region-move` or `area-move`; both fail as unknown types. [validator 2026-12-08]
-- A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested]
-- **Action text that sounds like travel** ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat. [tested]
+- A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested prod v38 2026-12-09]
+- **Action text that sounds like travel** ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat. [tested prod v38 2026-12-09]
 - **Moving a location alone does not discover its new region** (alpha, party not aboard). Add a `known-entity` effect for the region if the player should see it. [tested alpha]
 
 #### Branch notes
@@ -7413,12 +7356,12 @@ Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from 
 #### How it works in play
 
 - Tested on a private production test world (engine v38), Dec 8-9, 2026: `lose-game` used the `lose` instruction text, whose requested closing sentence became the last line of the final story. The game then showed a "You Lost" banner with "Click to play again" and a Play Again button; the Abilities, Skills and Items buttons disappeared. After any ending the send button was disabled. [tested prod v38 2026-12-09]
-- Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc. [tested]
-- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this library). [not yet tested]
+- Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc. [tested prod v38 2026-12-09]
+- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this wiki). [not yet tested]
 
 #### Pitfalls
 
-- **A health check:** no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource. [tested]
+- **A health check:** no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource. [tested prod v38 2026-12-09]
 - **Wrong enum value:** `game-state.schema.invalid-value`. [validator 2026-12-08]
 
 #### Branch notes
@@ -7502,7 +7445,7 @@ Not tested yet in play. The patch notes say it persistently selects a family; on
 - **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-08]
 - **Case matters:** `"calm"` failed, `"Calm"` passed. [not yet tested]
 - **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-08]
-- Note the stock spelling "Travelling" (field notes note). [tested]
+- Note the stock spelling "Travelling" (field notes note). [not yet tested]
 
 #### Branch notes
 
@@ -7540,15 +7483,15 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 - Live prod v38 test, Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not. An event with a story completion check started and completed on the same turn (`turnsActive` 1 of 2). [tested prod v38 2026-12-09]
 - Large test worlds (Oct-Nov 2026): when the engine resumed events it re-ran only triggers whose typed effects held `narrative-event-start`; starts pushed by a trigger script were invisible to it. Give every scripted start a typed resume twin. [tested 2026-11]
-- A stopped event skipped its `onCompleteEffects`. [tested]
+- A stopped event skipped its `onCompleteEffects`. [tested prod v38 2026-12-09]
 - Not tested yet: two starts in one turn, and starting an event that is already running. [not yet tested]
 
 #### Pitfalls
 
 - **Missing event id:** warning `game-state.invariant.invalid-reference`, `references missing narrative-events "evnt0001"`. Check ids yourself. [validator 2026-12-08]
-- **Script-pushed starts** are not resumed by Voyage's auto-resume; use the typed effect. [tested]
-- **A start that needs the party on site** misses players who are elsewhere; start the event wherever the player is for events they must attend. [tested]
-- **No stop effect:** plan for a live event to finish. [tested]
+- **Script-pushed starts** are not resumed by Voyage's auto-resume; use the typed effect. [tested prod v38 2026-12-09]
+- **A start that needs the party on site** misses players who are elsewhere; start the event wherever the player is for events they must attend. [tested prod v38 2026-12-09]
+- **No stop effect:** plan for a live event to finish. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -7596,8 +7539,8 @@ NPC selectors (alpha patch note, Sep 14 and Oct 16, 2026): effects can address `
 #### Pitfalls
 
 - **`satisfyingNPCs` without a selecting condition:** error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.` [validator 2026-12-08]
-- **Narrated wounds** are often not in engine health; the engine's own heal can refill the patient. [tested]
-- **Off-scene harm** from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger. [tested]
+- **Narrated wounds** are often not in engine health; the engine's own heal can refill the patient. [tested prod v38 2026-12-09]
+- **Off-scene harm** from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -7644,8 +7587,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 #### Pitfalls
 
-- **Not enough on its own** to keep an NPC in the scene (see above). [tested]
-- **Large casts:** party NPCs level with the party, which may not suit them. [tested]
+- **Not enough on its own** to keep an NPC in the scene (see above). [tested prod v38 2026-12-09]
+- **Large casts:** party NPCs level with the party, which may not suit them. [tested prod v38 2026-12-09]
 - **Removal leaves the NPC nearby** (prod note Sep 28), so `set` false does not send them away; use `npc-placement` `moveAway` for that. [tested prod]
 
 #### Branch notes
@@ -7686,25 +7629,23 @@ A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc
 
 #### Shape
 
-Two shapes (the validator prints both): [validator 2026-12-08]
-
 Both validated on prod, beta and alpha (draft and publish, 2026-12-08). The alpha patch note adds group selectors `allSceneNPCs` and `allPartyNPCs` for effects; they were not probed here. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied). [patch note, untested]
 
 #### How it works in play
 
 - Live prod v38 test, Dec 8-9, 2026: a planning-phase one-shot `moveHere` put the NPC on the strip the same turn (it fired on the first player turn, not the opening). `moveTo` moved an NPC from another location to the inn where the party stood at once: its location, area and coordinates changed that turn and it appeared on the strip. `moveTo` brings someone to the party; it does not keep them there. [tested prod v38 2026-12-09]
-- Test builds on a private copy: 20 NPCs placed in the party's area, only 9 to 14 shown; `moveHere` put 10 of 11 missing NPCs on the strip; a script pushed 11 moves and 10 applied. [tested]
-- A state-phase trigger's moves show on the next turn. [tested]
+- Test builds on a private copy: 20 NPCs placed in the party's area, only 9 to 14 shown; `moveHere` put 10 of 11 missing NPCs on the strip; a script pushed 11 moves and 10 applied. [tested prod v38 2026-12-09]
+- A state-phase trigger's moves show on the next turn. [tested prod v38 2026-12-09]
 - v37 notes: only party members travel with the player, everyone else moves through this effect; `moveAway` was ignored on the tick the NPC reached 0 health. [tested v37] [retest due]
 - Not tested yet: `allSceneNPCs` and `allPartyNPCs`, and `moveAway` on v38. [not yet tested]
 
 #### Pitfalls
 
 - **`moveTo` without a valid area:** error `game-state.invariant.trigger-npc-placement`: `destination is unusable: Area "" not found in location "loc00001"`. An area the location does not have fails the same way. [validator 2026-12-08]
-- **Placing is not showing:** setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`. [tested]
-- **Over 10 effects:** split big group moves across follower triggers; put the story note first. [tested]
-- **State-phase timing:** the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable. [tested]
-- **Compare ids, not names** when a script checks `party-location` in v38. [tested v38]
+- **Placing is not showing:** setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`. [tested prod v38 2026-12-09]
+- **Over 10 effects:** split big group moves across follower triggers; put the story note first. [tested prod v38 2026-12-09]
+- **State-phase timing:** the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable. [tested prod v38 2026-12-09]
+- **Compare ids, not names** when a script checks `party-location` in v38. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -7744,7 +7685,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 #### How it works in play
 
-Not tested yet by this library: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `../systems/portrait-swaps.md`; they are not repeated here. [not yet tested]
+Not tested yet by this wiki: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `Portrait swaps: changing an NPC's picture during play`; they are not repeated here. [not yet tested]
 
 #### Pitfalls
 
@@ -7795,7 +7736,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 #### Pitfalls
 
-- **No stage effect.** `npc-relationship-stage` is rejected as an effect on all three branches. To move an NPC to a stage, `set` a score inside that stage's range. [tested]
+- **No stage effect.** `npc-relationship-stage` is rejected as an effect on all three branches. To move an NPC to a stage, `set` a score inside that stage's range. [tested prod v38 2026-12-09]
 - **Do not use the old `relationship` record field;** it fails as `runtime-only-field`. The start value is `initialRelationship`. [validator 2026-12-08]
 - **`satisfyingNPCs`** needs a selecting condition (`game-state.invariant.trigger-npc-selector`). [validator 2026-12-08]
 
@@ -7835,16 +7776,16 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 #### How it works in play
 
 - v37 production play, 2026-11-17: a typed `party-area` effect lost to the narrator's own `<arrival>` into another area on the same turn. [tested prod v37 2026-11-17] [retest due]
-- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead. [tested]
+- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead. [tested prod v37 2026-11-17] [retest due]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: from the wilderness, a planning-phase trigger set `party-area` alone to an area of another location (the Toll Booth of Heron Ferry), with the action text "I wander off toward the toll booth." The party ended at Heron Ferry, Toll Booth (header, `party-location` and `party-area` all agreed, Travel Update "The party has arrived at Heron Ferry."). But a planning-phase script that ran before this trigger already read Heron Ferry and the Toll Booth, so the engine's own travel did the trip; the effect alone was not isolated. [tested alpha v39 2026-12-09]
-- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see party-location). [tested alpha v39 2026-12-09]
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see `party-location` effect). [tested alpha v39 2026-12-09]
 - Not tested yet: the effect alone with no competing travel or arrival (action text "I wait"), on v38, and alone to an area of a different location. [not yet tested]
 
 #### Pitfalls
 
 - **The narrator can override it** by writing its own arrival into another area on the same turn, or by keeping the party where it was (alpha v39). [tested alpha v39]
 - **Value is an id.** An area id from another location was not probed; check it in a test before relying on it. [validator 2026-12-08]
-- **Do not key one-shot moves on the old area;** use `party-location`. [tested]
+- **Do not key one-shot moves on the old area;** use `party-location`. [tested prod v37 2026-11-17] [retest due]
 
 #### Branch notes
 
@@ -7883,21 +7824,21 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, planning-phase triggers that set `party-location` and `party-area` together: [tested alpha v39 2026-12-09]
 
-- The narration won over the effect. At a cave, "I climb aboard the Drifting Barge." fired a trigger that set the party to the barge location and its deck. The narrator wrote that no barge was there; the header, the narration and the party's saved position (Party `Transform.parentId` = the cave's area, `ridingVehicle` false) stayed at the cave. Only the state-phase `party-location` and `party-area` conditions read the barge that turn. [tested]
-- At the barge, the same trigger matched the place the party was already in; afterwards the Party's `ridingVehicle` flag was true (the narration had the player land on the deck, so the source of the flag is not isolated). [tested]
-- Other uses ("I head home to Glassmarket Square.", "I take the road to Heron Ferry ...") ended where the trigger said, but the action text asked for the same trip, and the engine's own travel (Travel Update card) ran before the trigger. The effect alone was not isolated. [tested]
+- The narration won over the effect. At a cave, "I climb aboard the Drifting Barge." fired a trigger that set the party to the barge location and its deck. The narrator wrote that no barge was there; the header, the narration and the party's saved position (Party `Transform.parentId` = the cave's area, `ridingVehicle` false) stayed at the cave. Only the state-phase `party-location` and `party-area` conditions read the barge that turn. [tested alpha v39 2026-12-09]
+- At the barge, the same trigger matched the place the party was already in; afterwards the Party's `ridingVehicle` flag was true (the narration had the player land on the deck, so the source of the flag is not isolated). [tested alpha v39 2026-12-09]
+- Other uses ("I head home to Glassmarket Square.", "I take the road to Heron Ferry ...") ended where the trigger said, but the action text asked for the same trip, and the engine's own travel (Travel Update card) ran before the trigger. The effect alone was not isolated. [tested alpha v39 2026-12-09]
 
-Related facts from the wiki and field notes: [tested]
+Related facts from the wiki and field notes: [tested alpha v39 2026-12-09]
 
-- The engine applies the player's own movement before triggers run. Key one-shot moves on the `party-location` condition, not on the old area. [tested]
-- In v38, location values are ids: a script's `check({ type: "party-location" })` returned the location id, not its name. (A v37 field notes note says the condition took names only, and a `regex` value was treated as a name and drew a validator warning; compare ids on v38 and re-test.) [validator 2026-12-08]
-- Test plan: set the effect from a typed trigger whose action text does not travel ("I wait"), confirm the location, the area and the scene strip afterward, and whether NPCs outside the party stay behind. [tested]
+- The engine applies the player's own movement before triggers run. Key one-shot moves on the `party-location` condition, not on the old area. [tested alpha v39 2026-12-09]
+- In v38, location values are ids: a script's `check({ type: "party-location" })` returned the location id, not its name. (A v37 field notes note says the condition took names only, and a `regex` value was treated as a name and drew a validator warning; compare ids on v38 and re-test.) [tested alpha v39 2026-12-09]
+- Test plan: set the effect from a typed trigger whose action text does not travel ("I wait"), confirm the location, the area and the scene strip afterward, and whether NPCs outside the party stay behind. [tested alpha v39 2026-12-09]
 
 #### Pitfalls
 
 - **Names versus ids.** v38 values are ids. A script that compares to a name never matches. [tested v38]
-- **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested]
-- **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested]
+- **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested alpha v39 2026-12-09]
+- **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested alpha v39 2026-12-09]
 - **The narrator can undo it** (alpha v39): when the turn's narration keeps the party where it was, the move does not stick, although same-turn state-phase conditions see the new place. Pair the move with a story note or an action that agrees with it. [tested alpha v39]
 - **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-08]
 
@@ -7946,7 +7887,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 #### How it works in play
 
-Not tested yet in this library's sources. Test plan: set it from a trigger, read the Next Step line in play, set a second one and confirm it replaces the first, then clear it, and compare `source: objective` with `source: narrative-event`. The wiki's quest guide and its narrative-event guide list the effect with `source: "objective"` and `source: "narrative-event"`. [not yet tested]
+Not tested yet in this wiki's sources. Test plan: set it from a trigger, read the Next Step line in play, set a second one and confirm it replaces the first, then clear it, and compare `source: objective` with `source: narrative-event`. The wiki's quest guide and its narrative-event guide list the effect with `source: "objective"` and `source: "narrative-event"`. [not yet tested]
 
 #### Pitfalls
 
@@ -8033,7 +7974,7 @@ A trigger effect that gives the player an ability or takes one away. A creator u
 
 #### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (quest). `value` is the id of an `Ability` record. [validator 2026-12-08]
+An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record. [validator 2026-12-08]
 
 #### Shape
 
@@ -8098,7 +8039,7 @@ Not tested yet: `add` and `subtract` results on the character sheet, interaction
 
 - `player-attribute` is not a condition type; the validator rejects it there. [validator 2026-12-08]
 - A string or object `value` fails with `game-state.schema.invalid-value` (seen for `player-level`; the validator lists the same value type here). [validator 2026-12-08]
-- Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999). [tested]
+- Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999). [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -8151,7 +8092,7 @@ Not tested yet: `subtract` and `set` results (does `set` below the current level
 
 #### Branch notes
 
-Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12) that no XP effect existed on production predates the validator probe of 2026-12-08, which accepts `player-experience`; the wiki and the 2026-11-17 field note agree that it exists. [validator 2026-12-08]
+Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12) that no XP effect existed on production predates the validator probe of 2026-12-08, which accepts `player-experience`; the wiki and the 2026-11-17 field note agree that it exists. [tested v37 2026-12-08] [retest due]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.
@@ -8188,7 +8129,7 @@ Validated alone at the draft stage on prod, beta and alpha; a starter-world trig
 
 Tested on prod, engine v38 (Dec 8-9, 2026): [tested prod v38 2026-12-09]
 
-- `add` 4 at level 1, and later `set` 25 at level 5, each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement; at level 25 the bar read 0 / 10,600, which fits the default curve (1,000 + 400 x 24). The card also noted that party NPCs had grown. [tested]
+- `add` 4 at level 1, and later `set` 25 at level 5, each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement; at level 25 the bar read 0 / 10,600, which fits the default curve (1,000 + 400 x 24). The card also noted that party NPCs had grown. [tested prod v38 2026-12-09]
 - `set` with `target: "satisfyingPlayers"` set a stage-skip character to level 6 with matching HP and points (v37). [tested v37] [retest due]
 - Lowering the level (`set` below the current one) kept the attributes and points already spent; the XP bar restarted at 0, so XP earned above a cap is lost (v37, 2026-11-12). Level caps by period use this. [tested v37 2026-11-12] [retest due]
 
@@ -8198,12 +8139,12 @@ Not tested yet: `subtract`, and `target` with more than one player. [not yet tes
 
 - At the very start of a game, one `player-level set` showed 19 Level Up cards on one story start (Nov 2026 test world). Granting the XP with `player-experience` at tick 0 showed one card. The cause is unknown; mid-game it did not happen. [tested 2026-11]
 - A `player-level` check from a script can return an object keyed by player instead of a number (v37, 2026-11-24). Read both forms. [tested v37 2026-11-24] [retest due]
-- Do not send a number as a string. [tested]
-- Skill and trait rewards come from `progressionSettings`, not from this effect, but the level-up gives them as usual. [tested]
+- Do not send a number as a string. [tested prod v38 2026-12-09]
+- Skill and trait rewards come from `progressionSettings`, not from this effect, but the level-up gives them as usual. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
-Same shape on prod, beta and alpha. `player-level` is also a condition type (`../conditions/player-level.md`). The patch notes say progression triggers can change level, XP, skills or attributes "including normal level-up rewards" (prod 2026-09-14). [patch note, untested]
+Same shape on prod, beta and alpha. `player-level` is also a condition type (``player-level` condition`). The patch notes say progression triggers can change level, XP, skills or attributes "including normal level-up rewards" (prod 2026-09-14). [patch note, untested]
 
 Evidence:
 - Validator probe and value-type probes, prod/beta/alpha, Dec 8, 2026.
@@ -8253,7 +8194,7 @@ Validated alone at the draft stage on prod, beta and alpha; a starter-world trig
 
 #### How it works in play
 
-Tested: [tested]
+Tested: [tested prod v38 2026-12-09]
 
 - `add` raises the skill level and adds the skill if the player lacks it (v37, 2026-11-17; Prod 2026-11-17 note: a trigger can grant a skill the character did not have). [tested prod v37 2026-11-17] [retest due]
 - On prod v38 (Dec 2026) a skill raised by `player-skill` gave no character XP and showed no "New skill unlocked" card. A level-up earned in play does give character XP (`charXPPerSkillLevel` x new level + 125 in four tests); the trigger path does not. [tested prod v38 2026-12]
@@ -8263,8 +8204,8 @@ Not tested yet: `subtract` and `set`, and `target`. [not yet tested]
 
 #### Pitfalls
 
-- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition. [tested]
-- A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested). [tested]
+- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition. [tested prod v38 2026-12-09]
+- A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested). [tested prod v38 2026-12-09]
 - A string or object `value` fails with `game-state.schema.invalid-value`. [validator 2026-12-08]
 
 #### Branch notes
@@ -8305,23 +8246,23 @@ Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08); t
 
 #### How it works in play
 
-Tested: [tested]
+Tested: [tested prod v38 2026-12-09]
 
 - On v38 prod (Dec 2026) an `add` reached the character even when a lore entry shared the trait's name; before v38 it did not (Oct 2026, fixed by renaming the lore entry). [tested prod v38 2026-12]
 - A trait added by trigger grants no starting items; put that trait's items on the trait the player picked (v37, seen again 2026-10-29). A non-recurring player-scope trigger on `player-traits contains <trait>` adds the implied trait at turn 0. [tested v37 2026-10-29] [retest due]
-- Typed triggers pair with a `write-boolean` flag: the script sets the flag, a typed trigger gated on it adds the trait on the next turn (recipe 10). [tested]
+- Typed triggers pair with a `write-boolean` flag: the script sets the flag, a typed trigger gated on it adds the trait on the next turn (recipe 10). [tested prod v38 2026-12-09]
 
 Not tested yet: `set` (replaces all traits?) and `remove`, and an array `value`. [not yet tested]
 
 #### Pitfalls
 
-- A script that pushes `{type: 'player-traits', value: '<new trait name>'}` for a record whose id the server generated silently does nothing; `check({type: 'player-traits'})` shows the id. Add and remove such traits only through typed triggers, and never hard-code a generated id (it differs per world). [tested]
-- A trait added to two copies of one world through PUT got a different id in each. [tested]
-- `value` is an id on v38, not a name. [tested v38]
+- A script that pushes `{type: 'player-traits', value: '<new trait name>'}` for a record whose id the server generated silently does nothing; `check({type: 'player-traits'})` shows the id. Add and remove such traits only through typed triggers, and never hard-code a generated id (it differs per world). [tested prod v38 2026-12-09]
+- A trait added to two copies of one world through PUT got a different id in each. [tested prod v38 2026-12-09]
+- `value` is an id on v38, not a name. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
-Same shape on prod, beta and alpha. `player-traits` is also a condition type (`../conditions/player-traits.md`). [validator 2026-12-08]
+Same shape on prod, beta and alpha. `player-traits` is also a condition type (``player-traits` condition`). [validator 2026-12-08]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (shape, three operators, array value).
@@ -8355,14 +8296,14 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). The sam
 
 Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidden quest: the quest appeared under In Progress, set active, with its objective in the story. No offer card. [tested prod v38 2026-12-09]
 
-- On the same turn, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. The player's action that turn was "I offer to help Oswin with his oar" and the other quest's offer card was on screen; this repeated in a second test. A later `quest-accept` on an action that only asked a question ("I ask Bram about the lost buoy") left another open offer alone. So the player's words can accept an open offer on their own. [tested]
-- `quest-plan` on a quest that was already accepted changed nothing (see `quest-plan`). [tested]
+- On the same turn, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. The player's action that turn was "I offer to help Oswin with his oar" and the other quest's offer card was on screen; this repeated in a second test. A later `quest-accept` on an action that only asked a question ("I ask Bram about the lost buoy") left another open offer alone. So the player's words can accept an open offer on their own. [tested prod v38 2026-12-09]
+- `quest-plan` on a quest that was already accepted changed nothing (see `quest-plan`). [tested prod v38 2026-12-09]
 
 #### Pitfalls
 
 - A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself. [validator 2026-12-08]
-- Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested]
-- Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested]
+- Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested prod v38 2026-12-09]
+- Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -8400,14 +8341,14 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). [valida
 
 Tested on a private production test world, engine v38 (Dec 8-9, 2026): [tested prod v38 2026-12-09]
 
-- On an accepted quest, it completed the quest, gave XP (357 for one quest) and showed a "Quest Completed" card. [tested]
-- On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back. After the player accepted it, the same trigger completed it. So a quest must be accepted first. [tested]
-- In the same test, completing both authored quests of an arc left the arc `active`; the effect does not end an arc. [tested]
-- the field notes' patterns use one `quest-complete` per closer trigger for events with several endings. [tested]
+- On an accepted quest, it completed the quest, gave XP (357 for one quest) and showed a "Quest Completed" card. [tested prod v38 2026-12-09]
+- On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back. After the player accepted it, the same trigger completed it. So a quest must be accepted first. [tested prod v38 2026-12-09]
+- In the same test, completing both authored quests of an arc left the arc `active`; the effect does not end an arc. [tested prod v38 2026-12-09]
+- the field notes' patterns use one `quest-complete` per closer trigger for events with several endings. [tested prod v38 2026-12-09]
 
 #### Pitfalls
 
-- Completing an `available` quest does nothing, and the offer card reappears. Run `quest-accept` first, or let the player accept. [tested]
+- Completing an `available` quest does nothing, and the offer card reappears. Run `quest-accept` first, or let the player accept. [tested prod v38 2026-12-09]
 - No effect fails, abandons, expires or rejects a quest: `quest-fail`, `quest-abandon`, `quest-expire` and `quest-reject` are not in the validator's lists. [validator 2026-12-08]
 - A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
 
@@ -8450,7 +8391,7 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 #### Pitfalls
 
 - A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
-- The player's wording can accept an open offer on its own (see `quest-accept`); an offer made here may be accepted by an action such as "I offer to help". [tested]
+- The player's wording can accept an open offer on its own (see `quest-accept`); an offer made here may be accepted by an action such as "I offer to help". [tested prod v38 2026-12-09]
 - A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting `status` fails with `game-state.invariant.invalid-quest-starting-status`. [validator 2026-12-08]
 
 #### Branch notes
@@ -8502,7 +8443,7 @@ Not tested yet. Test: fire the effect on an accepted quest and check the Next St
 
 #### Pitfalls
 
-- The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event. [tested]
+- The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event. [not yet tested]
 - A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
 - Without a quest, use `party-next-step-set`. [not yet tested]
 
@@ -8568,7 +8509,7 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 #### Pitfalls
 
 - A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
-- Planned does not mean offered; use `quest-init` to put it on offer. [tested]
+- Planned does not mean offered; use `quest-init` to put it on offer. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -8615,22 +8556,22 @@ Limit: a `story` effect's `instruction` may be 1,000 characters; 1,000 passed an
 
 #### How it works in play
 
-Tested (Nov-Dec 2026, prod and beta worlds, engine v37 and v38): [tested prod v38 2026-12]
+Tested (Nov-Dec 2026, prod and beta worlds, engine v37 and v38): [tested beta v37 2026-12] [retest due]
 
-- A trigger with an `action`, `action-text` or `action-success-level` condition runs in the planning phase, so its story note reaches the narrator the same turn. All other triggers run in the state phase, after the turn, and their story notes reach the following turn. [tested]
-- One trigger applies at most 10 effects a turn, counting effects its script pushes. A script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. Put the story note first. [tested]
-- Pairing a portrait swap with a `story` note naming the NPC makes the narrator show the change once; after the story has shown it, it carries forward. [tested]
+- A trigger with an `action`, `action-text` or `action-success-level` condition runs in the planning phase, so its story note reaches the narrator the same turn. All other triggers run in the state phase, after the turn, and their story notes reach the following turn. [tested prod v38 2026-12-09]
+- One trigger applies at most 10 effects a turn, counting effects its script pushes. A script that pushed 11 moves and a story note applied 10 moves; the 11th move and the note were lost. Put the story note first. [tested prod v38 2026-12-09]
+- Pairing a portrait swap with a `story` note naming the NPC makes the narrator show the change once; after the story has shown it, it carries forward. [tested prod v38 2026-12-09]
 - Story notes from triggers do not steer NPC intents; a running narrative event's beats do (v37, 2026-10-26). [tested v37 2026-10-26] [retest due]
-- A planning-phase script reads `story-text` as empty; the narration is visible only in the state phase. [tested]
+- A planning-phase script reads `story-text` as empty; the narration is visible only in the state phase. [tested prod v38 2026-12-09]
 
 Not tested yet: how strictly the narrator obeys notes near the 1,000-character limit. [not yet tested]
 
 #### Pitfalls
 
-- A note over 1,000 characters passes a draft validation and fails at publish. The field notes saw a 1,058-character note fail. [validator 2026-12-08]
-- Do not put an example value or a number in a story note that you do not want repeated; example values get copied into the story. [tested]
+- A note over 1,000 characters passes a draft validation and fails at publish. The field notes saw a 1,058-character note fail. [tested prod v38 2026-12-09]
+- Do not put an example value or a number in a story note that you do not want repeated; example values get copied into the story. [tested prod v38 2026-12-09]
 - `story-text` and `story` are condition types; `story-text` is not an effect (the validator lists it as not an effect type). [validator 2026-12-08]
-- Put the most important effect first so the 10-effect cap cuts something else. [tested]
+- Put the most important effect first so the 10-effect cap cuts something else. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -8674,14 +8615,14 @@ Not tested yet: whether the effect moves the band the same turn the narration ch
 
 #### Pitfalls
 
-- The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested]
-- There are only seven values; `season` and `weather` are not accepted. [tested]
-- Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested]
+- The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested prod v38 2026-12-09]
+- There are only seven values; `season` and `weather` are not accepted. [tested prod v38 2026-12-09]
+- Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09]
 - The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-08]
 
 #### Branch notes
 
-Same shape on prod, beta and alpha. Conflict between sources: the field notes' v36/v37 field note says "No effect sets" the time-of-day word. The validator probe of 2026-12-08 (all three branches) accepts the effect, and the v38 prod test shows it holding on the next turn, so the effect exists and works there; the field note most likely predates it. [validator 2026-12-08]
+Same shape on prod, beta and alpha. Conflict between sources: the field notes' v36/v37 field note says "No effect sets" the time-of-day word. The validator probe of 2026-12-08 (all three branches) accepts the effect, and the v38 prod test shows it holding on the next turn, so the effect exists and works there; the field note most likely predates it. [tested prod v38 2026-12-08]
 
 Evidence:
 - Validator probe and starter-world example triggers, prod/beta/alpha, Dec 8, 2026 (draft and publish).
@@ -8719,9 +8660,9 @@ Not tested yet: `endScope` and `othersOutcome` (they matter only in multiplayer,
 
 #### Pitfalls
 
-- If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested]
-- Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. The notes say `othersOutcome: ended` gives other players a neutral ending instead of winning. [tested]
-- A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested]
+- If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested prod v38 2026-12-09]
+- Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. The notes say `othersOutcome: ended` gives other players a neutral ending instead of winning. [tested prod v38 2026-12-09]
+- A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -8770,21 +8711,21 @@ Validated alone at the draft stage on prod, beta and alpha; the wiki's trigger-b
 
 #### How it works in play
 
-Tested (Nov-Dec 2026): [tested 2026-12]
+Tested (Nov-Dec 2026): [tested prod v38 2026-12]
 
-- A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn; a follow-up gated on it sees false (25-tester rounds on one event chain). A flag set by a script-based dispatcher did chain within the turn. [tested]
-- A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it. [tested prod 2026-12]
-- A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it. [tested]
-- Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth. [tested]
+- A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn; a follow-up gated on it sees false (25-tester rounds on one event chain). A flag set by a script-based dispatcher did chain within the turn. [tested prod v38 2026-12-09]
+- A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it. [tested prod v38 2026-12]
+- A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it. [tested prod v38 2026-12-09]
+- Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth. [tested prod v38 2026-12-09]
 
 Not tested yet: `toggle`. [not yet tested]
 
 #### Pitfalls
 
-- Do not gate a follow-up trigger on a flag written by its starter in the same turn. Gate it on the starter's conditions, or let it act next turn. [tested]
-- Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested]
-- Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested]
-- Gate one-shot triggers with a `read-boolean ... equals false` condition and set the flag in the same run that does the work (recipe 7). [tested]
+- Do not gate a follow-up trigger on a flag written by its starter in the same turn. Gate it on the starter's conditions, or let it act next turn. [tested prod v38 2026-12-09]
+- Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested prod v38 2026-12-09]
+- Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested prod v38 2026-12-09]
+- Gate one-shot triggers with a `read-boolean ... equals false` condition and set the flag in the same run that does the work (recipe 7). [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -8825,15 +8766,15 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08; the prob
 
 #### How it works in play
 
-Tested (Oct-Dec 2026, about 50 test games of a multi-round event, plus date-tracking runs): a step counter advanced by one end-of-step trigger per step (`write-number set` to the next step) with a note trigger per step gated on `read-number equals`. A missing storage key reads as 0. Typed writes are not visible to same-turn conditions (see `write-boolean`). A script that must decide should write storage and also push the same `write-number` as an effect object; effect objects apply after all scripts. [tested 2026-12]
+Tested (Oct-Dec 2026, about 50 test games of a multi-round event, plus date-tracking runs): a step counter advanced by one end-of-step trigger per step (`write-number set` to the next step) with a note trigger per step gated on `read-number equals`. A missing storage key reads as 0. Typed writes are not visible to same-turn conditions (see `write-boolean`). A script that must decide should write storage and also push the same `write-number` as an effect object; effect objects apply after all scripts. [tested prod v38 2026-12]
 
 Not tested yet: `multiply` and `divide` (division by zero), and negative or fractional values. [not yet tested]
 
 #### Pitfalls
 
-- The counter moves on the next turn for other triggers' conditions, not the same turn. [tested]
-- A script's direct storage write can be lost when a later script in the phase is killed; push the effect object too. [tested]
-- Do not run narrator rules for multi-turn rosters; a counter plus per-step notes held where rules did not. [tested]
+- The counter moves on the next turn for other triggers' conditions, not the same turn. [tested prod v38 2026-12-09]
+- A script's direct storage write can be lost when a later script in the phase is killed; push the effect object too. [tested prod v38 2026-12-09]
+- Do not run narrator rules for multi-turn rosters; a counter plus per-step notes held where rules did not. [tested prod v38 2026-12-09]
 
 #### Branch notes
 
@@ -9085,13 +9026,16 @@ Other limit messages [validator]:
 What each code means and how to fix it. Meanings restate the official messages; fixes are community advice. [validator]
 
 - `game-state.schema.invalid-value`: A field is missing or has the wrong type. “undefined” means the field is not set at all. Fix: Set the field at the path named in the message to the type after “Expecting”. The record page for that component lists its required fields.
-- `game-state.invariant.unowned-entity`: A record in the entities table is not a world record and nothing lists it as its own. Fix: Give the record its world component, or list it from the record that owns it (for example an Area in its Location’s areas).
+- `game-state.invariant.unowned-entity`: A record in the entities table is not a world record and nothing lists it as its own. The most common cause is a world definition sent without `"Template": {}`. Fix: First, if the record is a world definition, add `"Template": {}`. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s `areas`, an Objective in its Quest’s `objectives`). For a world definition: Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.
 - `game-state.invariant.area-location-required`: An Area is not listed in any Location. Fix: Add the Area’s id to a Location’s areas map, or remove the Area.
 - `game-state.invariant.invalid-map-number`: A map position is not a number. Fix: Set x and y to finite numbers.
 - `game-state.invariant.trigger-malformed`: A trigger has no conditions list or no effects list. Fix: Give the trigger both lists. Empty lists are allowed.
 - `game-state.invariant.invalid-reference`: A link points at an id that is not in the entities table. The message lists the ids it accepts. The world still saves, but the link points nowhere. Fix: Use one of the allowed ids from the message, or clear the field.
 - `game-state.invariant.entity-reference`: A map key names a record that does not exist (seen on a Location’s areas). Fix: Add the missing record or remove the key.
-- `game-state.invariant.invalid-map`: An Area’s paths name an area that does not exist. The message lists the allowed ids. Fix: Use an allowed area id or remove the path.
+- `game-state.invariant.spatial-edit`: Alpha only so far. A place position or area order that a world document may not set. Seen twice: a `Transform` position on an Area, or on a Location read back from an alpha world (“Only Region and Location X and Y coordinates can be edited.”); and, on 2026-12-09, a world in the v38 layout whose Location listed two areas and had no `entryAreaId` (“A location’s entry area is its first area. Reorder its areas to change it.”). Prod and beta accepted that same world. Fix: For a position: drop the `Transform` from Areas and from read-back Locations. For the entry area: on alpha, build places in the v39 layout (see the alpha record pages) or put the entry area first. Which of the two clears it is not yet tested.
+- `game-state.invariant.invalid-map`: A map problem. Either an Area’s `paths` name an area that does not exist (an error; the message lists the allowed ids), or a Location sits outside its region: its `x` or `y` is more than half the region size (`locationSettings.regionSize`, 100 in the blank world, so 50 units) from the region’s center (a warning, for example “x 60 is outside the local region bounds (50 units of distance from center)”). Fix: Use an allowed area id or remove the path; for a location, move it within the bound the message names.
+  - Verbatim: "x 51 is outside the local region bounds (50 units of distance from center)."
+  - Verbatim: "y -51 is outside the local region bounds (50 units of distance from center)."
 - `game-state.entity.invariant`: A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform). Fix: Add the component named in the message, or point the link at a record that has it.
 - `game-state.invariant.place-role`: A v39 place needs a Place component, exactly one place role, and a Transform. Fix: Give the record Place, one role and Transform.
 - `game-state.invariant.location-entry-area`: A v39 Location’s entry area is not one of its own Area children. Fix: Point entryAreaId at an Area whose parent is this Location.
@@ -9279,7 +9223,7 @@ Every record in `initialGameState.entities` is keyed by its id and holds this sh
 
 World-wide settings (`storySettings`, `itemSettings`, and so on) stay as top-level sections.
 
-The server manages two marker components: `Template` on world definitions (quests, traits, triggers and the other definition types) and `Archived` on hidden entities. `Archived` is not the place flag that keeps a location off the map; for that, see Places: hidden, discovered and moving. A parent component holds the ids and order of its own children, as a Location's `areas` does on production and beta. The official agent guide ("World content shape") lists which component replaced which old list and which ones you can edit.
+The official guide says the server manages two marker components: `Template` on world definitions (quests, traits, triggers and the other definition types) and `Archived` on hidden entities. That does not mean you can leave `Template` out of a document you send: Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. `Archived` is not the place flag that keeps a location off the map; for that, see Places: hidden, discovered and moving. A parent component holds the ids and order of its own children, as a Location's `areas` does on production and beta. The official agent guide ("World content shape") lists which component replaced which old list and which ones you can edit.
 
 #### How record ids are assigned
 
@@ -9382,7 +9326,7 @@ Work through this list before every publish. Each item is one check, with a link
 3. Run `POST /validate` with `{"stage": "draft"}`, then with `{"stage": "publish"}`, the stronger check. See Building and saving a world.
 4. Read the warnings, not only the verdict. A link to a missing id is a warning, so the world still validates. See Validator messages.
 5. Check `PremadeCharacter.traits`, `Quest.questSource`, `Quest.questLocation`, and `Quest.arcId` links by hand. See Building and saving a world and Quests and story arcs.
-6. Keep `"Template": {}` on every world definition. See Building and saving a world.
+6. Keep `"Template": {}` on every world definition: the validator rejects a `Trait`, `Quest`, `QuestTrigger`, `Arc` or `NarrativeEvent` without it. See Building and saving a world.
 7. Configure 1 to 10 item tiers under `itemSettings.tiers`, and give each item a `tier` key that exists. See Item tiers are required.
 8. On production and beta, list every Area in a Location's `areas` map. See Building and saving a world.
 9. Remove `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability`, which are now unknown fields. See Item tiers are required.
@@ -9492,9 +9436,9 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 ##### Validation says an entity "is not a world record or listed by any owner"
 
-**Cause:** A world definition, such as a `Trait` or `Quest`, is missing its `"Template": {}` component.
+**Cause:** A world definition is missing its `"Template": {}` component, or a record (such as an objective) belongs to one that is.
 
-**Fix:** Add `"Template": {}` to every world definition. In testing, that passed both stages. See Building and saving a world.
+**Fix:** Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. See Building and saving a world.
 
 ##### Validation fails with "Item tiers must be an object"
 
@@ -9773,6 +9717,531 @@ Each entry below quotes the code the validator returned in our probes. The Valid
 
 **Read more:** Validator messages, World checker, Limits, API errors, retries and access, Before you publish: a checklist, Glossary of Voyage terms.
 
+### Your first world in 30 minutes
+
+_A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns._ Verified 2026-12-09.
+
+Evidence:
+
+- POST /validate of the world after every step (the blank world, then steps 2 to 7 added one at a time) and of the final world, draft and publish stages, prod, beta and alpha, 2026-12-09: all valid with 0 errors and 0 warnings; nothing was saved [validator 2026-12-09]
+- POST /validate of common mistakes on the same world, draft and publish, prod, beta and alpha, 2026-12-09: an area missing from its location's areas, names instead of ids, a location 80 units from its region's center, a story effect with query, a premade without gender, a story start and a trigger without Template, prod-layout places on alpha [validator 2026-12-09]
+- Official agent guide and OpenAPI contract for each branch (Discover the contract, Safe world edit loop, World content shape; EditableWorld, ValidationRequest, ValidationResponse, GET and PUT /worlds/{shortId}), fetched 2026-12-08 [official]
+- Official blank world for each branch, fetched 2026-12-08 [official]
+- World checker, this wiki's in-browser copy of the validator's link and limit rules, run on the final world for each branch, 2026-12-09: one info note, no error or warning [validator 2026-12-09]
+- Live play on a private production test world (engine v38), Dec 8-9, 2026: five setup screens, the opening as turn 0, action-text keyword triggers firing on the typed action with their lines in the Logs, new records under 8-character keys keeping them on a save [tested prod v38 2026-12-09]
+- Live play and test rounds, Sep-Dec 2026, as recorded in Trigger phases: action and action-text triggers run in the planning phase and their story notes reach the narrator the same turn [tested 2026-12]
+- Live play on v38 test worlds, Dec 2026, as recorded in NPC records and The scene strip: an NPC joins the scene strip when the story names them; private chat reads hiddenInfo and tends to hint at it [tested v38 2026-12]
+- Field notes from test worlds on engine v37, Oct 2026: action-text regex takes no flags; patterns match words, not intent; a start with no locations opened in an arbitrary region [tested v37 2026-10] [retest due]
+- Validator length probes, 2026-12-08, as recorded in Limits and AI task instructions: narratorStyle 2,000 and worldBackground 5,000 characters at publish [validator 2026-12-08]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 5, Oct 12, Dec 5), Alpha (Aug 19, Nov 9), 2026 [patch note, untested]
+
+This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
+
+Each step's world, and the final world, went to the official validator at the draft and publish stages on prod, beta and alpha on December 9, 2026. Every result was valid, with 0 errors and 0 warnings. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
+
+#### Before you start
+
+- **A Voyage account with Creator Studio**, and for the API route a Creator API key. Keys are made in Studio, and the key belongs in a file, never in a chat or a script. See Building a world with an AI agent.
+- **Production.** Build on production unless you have a reason not to. Beta uses the same layout, and everything below gave the same results there. Alpha stores places differently; its version of step 3 is in a collapsed section under that step.
+- **A text editor**, and Python 3 or `curl` if you use the API.
+
+Each step ends with evidence pills. They mean the same as the badges in every article's evidence list:
+
+- [Validator] The official validator (`POST /validate`) answered it.
+- [Tested in play] We saw it in a game on a private test world. The pill names the branch and engine when we know them.
+- [Official docs] Voyage's agent guide, OpenAPI contract or blank world says so.
+- [Patch note — not yet tested] A Voyage patch note says so. We have not checked it.
+- [Not yet tested] Nobody has checked it yet. Treat it as open.
+
+The world uses these record ids. Each id is eight letters, digits, underscores or hyphens. A full-document save keeps a key like that. Any other key gets a generated id that differs in every world (How record ids are assigned).
+
+| Step | Id | Record | Reference page |
+| --- | --- | --- | --- |
+| 3 | `fwRealm1` | The Northern Strait | Realm |
+| 3 | `fwRegn01` | Gray Isle | Region |
+| 3 | `fwLoc001` | Gray Point Lighthouse | Location |
+| 3 | `fwArea01` | The Lamp Room | Area |
+| 4 | `fwNpc001` | Wren Calloway | NPC |
+| 5 | `fwStrt01` | Storm Night | StoryStart |
+| 6 | `fwPrem01` | Ash Morrow | PremadeCharacter |
+| 7 | `fwTrig01` | Ring the storm bell | TriggerDefinition |
+
+#### Step 1. Get the blank world
+
+**In Studio:** create a new world. The official guide points creators to `https://voyage.io/studio` to review their worlds.
+
+**Through the API:** `GET /worlds` lists the worlds you own, and `GET /worlds/{shortId}` downloads one. Keep the file as a checkpoint, and keep the `ETag` response header: you need it to save in step 9.
+
+```sh
+curl -s -D headers.txt -o download.json \
+  -H "Authorization: Bearer $(cat /path/outside/your/project/voyage.key)" \
+  https://api.aidungeon.com/creator/v1/worlds/YOUR_SHORT_ID
+```
+
+The download wraps the world in `data.world`. On production the blank world looks like this, shortened:
+
+```text
+data
+  revision
+  world
+    shortId, title, description, ...
+    initialGameState
+      entities            18 records: the health resource, 7 skills,
+                          the "Random" story start, 9 social_npc_* triggers
+      narratorStyle       ""
+      storySettings       { worldBackground: "", questGenerationGuidance: "" }
+      ... other settings ...
+      heroesVersion       38
+      compatibilityRevision 7
+```
+
+Keys such as `Random` and `health` are older, name-like ids. Keep them as they are. If you have no world yet, this wiki's copy of the official blank world (download) is fine for validator experiments. Saving needs a world of your own.
+
+**In play:** nothing to play yet. A start with an empty `locations` list, like `Random`, opened in an arbitrary region in a v37 test world (Story starts). The blank world you get through the API has only `Random`. The alpha notes say new Studio worlds include a Write Your Own start by default (Alpha, August 19).
+
+**Evidence:** [Official docs] [Validator · prod, beta, alpha · 2026-12-09] [Tested in play · v37 · Oct 2026] [Patch note — not yet tested · Alpha, Aug 19]
+
+**Most common mistake: working on the wrong branch.** A draft saved through beta or alpha can be upgraded beyond what production supports, and publishing on production does not downgrade it. Use one host for the whole world. If the download has `data.pendingVersionUpgrade`, read Read and check the version first before you change anything. See also the troubleshooting entry.
+
+#### Step 2. Name the world and set the narrator style
+
+```json
+{
+  "title": "The Last Lighthouse",
+  "description": "Keep the lamp burning on a storm-beaten island while ships search for the harbor.",
+  "initialGameState": {
+    "narratorStyle": "Second person, present tense. Plain, vivid sentences. Keep each reply to two or three short paragraphs and end on something the player can act on.",
+    "storySettings": {
+      "worldBackground": "Gray Isle is a rocky island at the mouth of a busy northern strait. Storms roll in most nights, and the lighthouse on its northern cliff is all that keeps ships off the rocks.",
+      "questGenerationGuidance": ""
+    }
+  }
+}
+```
+
+Change only these fields and keep everything else in the download.
+
+- `title` and `description` are world fields. They sit next to `initialGameState`, not inside it. `POST /validate` does not check them, because it takes only `initialGameState`. The alpha notes cap a new or edited world card description at 260 characters (Alpha, November 9).
+- `narratorStyle` is one string, empty in the blank world. See narratorStyle.
+- `storySettings``.worldBackground` describes the setting. The field is required, and the default NPC details text points the AI to it (storySettings).
+
+**In play:** no source describes what the narrator does with `narratorStyle`, and we have not measured how closely it follows one. Check it yourself in step 10.
+
+**Evidence:** [Official docs] [Validator · prod, beta, alpha · 2026-12-09] [Patch note — not yet tested · Alpha, Nov 9] [Not yet tested · narrator style in play]
+
+**Most common mistake: text that saves as a draft and fails at publish.** `narratorStyle` may be 2,000 characters at publish and 3,000 in a draft (`game-state.limit.narrator-style`). `worldBackground` may be 5,000 at publish and 7,500 in a draft. Always validate at the publish stage too (Limits).
+
+#### Step 3. Add a realm, a region, a location and an area
+
+Add these four records to `initialGameState.entities`:
+
+```json
+"fwRealm1": {
+  "id": "fwRealm1",
+  "components": {
+    "Realm": {
+      "name": "The Northern Strait",
+      "basicInfo": "A cold strait dotted with small islands.",
+      "initialKnown": true
+    }
+  }
+},
+"fwRegn01": {
+  "id": "fwRegn01",
+  "components": {
+    "Region": {
+      "name": "Gray Isle",
+      "basicInfo": "A rocky island of cliffs, sheep fields and one small harbor.",
+      "x": 0,
+      "y": 0,
+      "realm": "fwRealm1",
+      "initialKnown": true
+    }
+  }
+},
+"fwLoc001": {
+  "id": "fwLoc001",
+  "components": {
+    "Location": {
+      "name": "Gray Point Lighthouse",
+      "basicInfo": "A whitewashed lighthouse on the island's northern cliff.",
+      "hiddenInfo": "The great lens is cracked. One more bad storm could shatter it.",
+      "x": 10,
+      "y": 10,
+      "region": "fwRegn01",
+      "areas": { "fwArea01": true },
+      "initialKnown": true
+    }
+  }
+},
+"fwArea01": {
+  "id": "fwArea01",
+  "components": {
+    "Area": {
+      "name": "The Lamp Room",
+      "description": "A round glass room at the top of the tower that smells of lamp oil and salt.",
+      "paths": []
+    }
+  }
+}
+```
+
+The map has four levels, and each level points at the one above by id:
+
+- A Region needs `name`, `basicInfo` and numeric `x` and `y`. Its `realm` names the Realm. A region with no realm also validated (Realms). We keep one, as this wiki's starter world does, because we have not played a world without one.
+- A Location needs `name`, `basicInfo`, `region`, `x` and `y`. Its `x` and `y` are counted from the region's center, and must stay within 50 units of it.
+- An Area needs `description` and `paths`. It belongs to the location that lists it in `areas`.
+- `initialKnown: true` makes each place known from the start. See Places.
+
+**In play:** in December 2026 prod tests, a place the party did not know yet was discovered when the story named it, and a known but hidden location stayed off the map (Places). In November 2026 tester runs, players saw the location's image and saw area art only after turning that display option on (Images, uploads and approval). On alpha, an area's text reached the narrator on arrival (December 9 test).
+
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Official docs] [Tested in play · prod v38 · 2026-12-09] [Tested in play · alpha v39 · 2026-12-09]
+
+**Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod and beta with `game-state.invariant.area-location-required`: "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning `game-state.invariant.invalid-map` ("outside the local region bounds"); the world still validated.
+
+**On alpha: the same four places in the v39 layout**
+Alpha stores every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name`, `Description` and `Transform`. A place names its parent in `Transform.parentId`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. See Region maps: on alpha.
+
+```json
+"fwRealm1": { "id": "fwRealm1", "components": {
+  "Realm": {}, "Place": {},
+  "Name": { "name": "The Northern Strait" },
+  "Description": { "text": "A cold strait dotted with small islands." },
+  "Transform": { "position": { "x": 0, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 } },
+  "Discovery": { "initialKnown": true } } },
+"fwRegn01": { "id": "fwRegn01", "components": {
+  "Region": {}, "Place": {},
+  "Name": { "name": "Gray Isle" },
+  "Description": { "text": "A rocky island of cliffs, sheep fields and one small harbor." },
+  "Transform": { "position": { "x": 0, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "fwRealm1" },
+  "Discovery": { "initialKnown": true } } },
+"fwLoc001": { "id": "fwLoc001", "components": {
+  "Location": { "entryAreaId": "fwArea01" }, "Place": {},
+  "Name": { "name": "Gray Point Lighthouse" },
+  "Description": { "text": "A whitewashed lighthouse on the island's northern cliff." },
+  "Secrets": { "text": "The great lens is cracked. One more bad storm could shatter it." },
+  "Transform": { "position": { "x": 10, "y": 10, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "fwRegn01" },
+  "Discovery": { "initialKnown": true } } },
+"fwArea01": { "id": "fwArea01", "components": {
+  "Area": {}, "Place": {},
+  "Name": { "name": "The Lamp Room" },
+  "Description": { "text": "A round glass room at the top of the tower that smells of lamp oil and salt." },
+  "Transform": { "position": { "x": 0, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "fwLoc001" },
+  "PlacePaths": { "placeIds": [] } } }
+```
+
+With these places, every later step of this walkthrough validated on alpha unchanged, at draft and publish, with 0 errors and 0 warnings (December 9, 2026). The document was alpha's blank world from our snapshot, version 39, compatibility revision 2. The production records above failed on alpha with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm").
+
+Alpha's layout is still moving. Our December 9 alpha test world was on compatibility revision 3, where an area names its location in `Area.parentLocation`, and the server converted revision 2 uploads. Before you build on alpha, download a world through the alpha host and copy its shape. Saving through alpha can upgrade a world beyond production (Building and saving a world).
+
+#### Step 4. Add an NPC
+
+```json
+"fwNpc001": {
+  "id": "fwNpc001",
+  "components": {
+    "NPC": {
+      "name": "Wren Calloway",
+      "gender": "female",
+      "basicInfo": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing.",
+      "hiddenInfo": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm.",
+      "currentLocation": "fwLoc001",
+      "currentArea": "fwArea01"
+    }
+  }
+}
+```
+
+`basicInfo` is what anyone can know about Wren. `hiddenInfo` is her secret. `currentLocation` and `currentArea` put her in the lamp room, by id. An empty NPC component validated with no diagnostic, so every field is up to you. Every field is in NPC records.
+
+**In play:** in v38, an NPC joins the scene strip when the story names them. Being placed in the party's area is not enough on its own (The scene strip). Private chat with an NPC reads the whole record, `hiddenInfo` included, and tends to hint at it (Secrets and private chat). Wren's worry is fine to hint at. A secret that must stay hidden belongs in a narrator-only trigger note.
+
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Tested in play · prod v38 · Dec 2026]
+
+**Most common mistake: names where ids belong.** With `"currentLocation": "Gray Point Lighthouse"`, the world still validated on all three branches. The validator only warned, with `game-state.invariant.invalid-reference`: "Invalid currentLocation "Gray Point Lighthouse" ... Allowed IDs: Gray Point Lighthouse (fwLoc001)." A second warning followed for `currentArea`, which no longer matched any location. Read the warnings, not just `valid`. The message lists the ids you can use.
+
+#### Step 5. Add a story start that opens at the lighthouse
+
+```json
+"fwStrt01": {
+  "id": "fwStrt01",
+  "components": {
+    "StoryStart": {
+      "name": "Storm Night",
+      "description": "A storm hits on your first night as the keeper's apprentice.",
+      "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
+      "locations": ["fwLoc001"],
+      "locationAreas": ["fwArea01"],
+      "isDefault": true
+    },
+    "Template": {}
+  }
+}
+```
+
+A StoryStart needs `name`, `description`, `storyStart`, `locations` and `locationAreas`. `description` is the pitch on the Story Start screen. `storyStart` is the guidance the AI writes the opening from. `locations` and `locationAreas` set where the party wakes up. `isDefault` marks this start as the default; keep exactly one. The blank world's `Random` start stays, so players see both. Every field is in Story starts.
+
+**In play:** in a December 2026 prod test, a new single-player game showed five setup screens: Singleplayer or Multiplayer, Game Settings, Story Start, Character and Review. The opening scene was turn 0 and the first action was turn 1 (Story starts). In our v37 test worlds, people named in a start's text were placed in the start area before any trigger ran. We have not rechecked that on v38. What `isDefault` changes on the setup screen is not yet tested.
+
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Tested in play · prod v38 · 2026-12-09] [Tested in play · v37 · Oct 2026] [Not yet tested · isDefault]
+
+**Most common mistake: leaving out `"Template": {}`.** Every world definition (story starts, premades, triggers, traits, quests and the rest) carries `"Template": {}` in a download. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. The error reads "Entity ... is not a world record or listed by any owner" (Building and saving a world). This start and the step 7 trigger are among the types that pass without it, so the validator will not always catch the slip. Add it every time.
+
+#### Step 6. Add a premade character
+
+```json
+"fwPrem01": {
+  "id": "fwPrem01",
+  "components": {
+    "PremadeCharacter": {
+      "name": "Ash Morrow",
+      "gender": "male",
+      "description": "A young fisher who took the apprentice job to pay off his family's debt. Good with knots, bad with heights.",
+      "traits": []
+    },
+    "Template": {}
+  }
+}
+```
+
+A PremadeCharacter is a ready-made hero on the Character screen. It needs `name`, `gender` and `description`. `traits` lists trait ids. Ash has none, so the world needs no trait records. Custom characters stay available, because `characterCreationSettings.customizationEnabled` is `true` in the blank world. See Character creation.
+
+**In play:** in October and December 2026 tests, the Character screen offered Custom and each premade by name.
+
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Official docs] [Tested in play · prod v38 · 2026-12-08]
+
+**Most common mistake: a premade without a required field, or with traits that do not exist.** Without `gender`, the world failed at both stages on every branch with `game-state.schema.invalid-value`: "Expecting string at entities.fwPrem01.components.PremadeCharacter ... gender". The validator does not check `traits` links, so check them by hand. If you add new traits in the same save, save the traits first (Character creation).
+
+#### Step 7. Add a keyword trigger with the Trigger builder
+
+The trigger fires when the player's typed action contains "bell", and hands the narrator a story note.
+
+1. Open the Trigger builder and pick **prod** as the branch.
+2. Set **Record id** to `fwTrig01` and **Name** to `Ring the storm bell`. Tick **Recurring**, so it can fire again on later turns.
+3. Add the condition `action-text`. Set its operator to `contains` and its value to `bell`.
+4. Add the effect `story` and write the instruction.
+5. Copy the output into `entities`. The builder's output already holds `"Template": {}` next to `TriggerDefinition`.
+
+```json
+"fwTrig01": {
+  "id": "fwTrig01",
+  "components": {
+    "TriggerDefinition": {
+      "name": "Ring the storm bell",
+      "recurring": true,
+      "conditions": [
+        { "type": "action-text", "operator": "contains", "value": "bell" }
+      ],
+      "effects": [
+        { "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }
+      ]
+    },
+    "Template": {}
+  }
+}
+```
+
+The `action-text` condition compares the player's typed action with a string. Its operators are `equals`, `notEquals`, `contains`, `notContains` and `regex` (all conditions). The `story` effect gives the narrator an instruction, up to 1,000 characters (all effects). A sixth condition fails at publish, and a trigger applies at most 10 effects a turn (Limits).
+
+**In play:** in December 2026 prod tests, `action-text` `contains` triggers fired on the action the tester typed. The Logs showed a line naming the trigger with "condition triggered: action-text", then "effect applied:" and the effect type. A trigger with an `action-text` condition runs in the planning phase, so its story note reaches the narrator the same turn (Trigger phases). In v37 field notes, a `regex` value took no flags, and patterns matched words, not intent: "killing time" matched a violence pattern. We have not tested whether `contains` ignores letter case. To match "Bell" too, use `"operator": "regex", "value": "[Bb]ell"`, which also validated on all three branches.
+
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Tested in play · prod v38 · 2026-12-09] [Tested in play · v37 · Oct 2026] [Not yet tested · letter case in contains]
+
+**Most common mistake: mixing up the `story` condition and the `story` effect.** The condition asks a question with `query`; the effect gives an order with `instruction`. A `story` effect written with `query` failed at both stages on every branch with `game-state.schema.invalid-value` ("Expecting one of: { type: "story", instruction: string } ..."), plus a `game-state.schema.unknown-field` warning for `query`. More trigger patterns that held up in play are in Trigger recipes.
+
+#### Step 8. Check the world: World checker, then POST /validate
+
+First, paste the whole file into the World checker and pick the branch. It runs in your browser and sends nothing. It accepts a world or a `GET` download as it is. On the final world it reported one info note on each branch, an estimate of the trigger size ("about 50 arrays and objects"), and no errors or warnings.
+
+Then ask the official validator. `POST /validate` takes `{"stage": "draft" or "publish", "world": {"initialGameState": ...}}` and never saves. `publish` is the stronger check. This script checks a file at both stages. We ran it on the final world on December 9, 2026.
+
+```python
+### validate.py: check a world file at both stages.
+### Usage: VOYAGE_KEY_FILE=/path/outside/your/project/voyage.key python validate.py world.json
+import json, os, sys, urllib.request
+
+HOST = "https://api.aidungeon.com/creator/v1"
+KEY = open(os.environ["VOYAGE_KEY_FILE"]).read().strip()  # the key stays in its file
+
+doc = json.load(open(sys.argv[1], encoding="utf-8"))
+world = doc["data"]["world"] if "data" in doc else doc  # a GET download or a bare world
+for stage in ("draft", "publish"):
+    body = json.dumps({"stage": stage, "world": {"initialGameState": world["initialGameState"]}}).encode()
+    req = urllib.request.Request(HOST + "/validate", data=body, method="POST", headers={
+        "Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req) as response:
+        result = json.load(response)["data"]
+    print(stage, "valid" if result["valid"] else "NOT VALID",
+          len(result["errors"]), "errors,", len(result["warnings"]), "warnings")
+    for issue in result["errors"] + result["warnings"]:
+        print("  ", issue["code"], "at", issue["path"], "-", issue["message"])
+```
+
+On Windows PowerShell, set the variable first with `$env:VOYAGE_KEY_FILE = "C:\path\to\voyage.key"`.
+
+Our results, December 9, 2026. Each step's world held all the steps before it.
+
+| World | prod draft | prod publish | beta draft | beta publish | alpha draft | alpha publish |
+| --- | --- | --- | --- | --- | --- | --- |
+| Blank world (step 1) | valid | valid | valid | valid | valid | valid |
+| Each of steps 2 to 7 | valid | valid | valid | valid | valid | valid |
+| Final world | valid | valid | valid | valid | valid | valid |
+
+Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. The mistakes shown in each step gave these answers:
+
+| Mistake | Step | Answer | Branches |
+| --- | --- | --- | --- |
+| Area missing from `areas` | 3 | error, `area-location-required` | prod, beta |
+| Location 80 units from its region's center | 3 | warning, `invalid-map` | prod, beta |
+| Production place records on alpha | 3 | error, `invalid-value` | alpha |
+| Location name instead of id | 4, 5 | warning, `invalid-reference` | all three |
+| Story start or trigger without `Template` | 5, 7 | no diagnostic | all three |
+| Premade without `gender` | 6 | error, `invalid-value` | all three |
+| `story` effect with `query` | 7 | error, `invalid-value`, plus `unknown-field` | all three |
+
+If a message is new to you, paste it into Validator messages.
+
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Official docs]
+
+**Most common mistake: stopping at the draft stage, or reading only `valid`.** Some limits are checked only at publish, such as a trigger over 10,000 characters or a sixth condition (troubleshooting). And a link to a missing id is only a warning, so `valid: true` can hide a broken world.
+
+#### Step 9. Save safely
+
+**Through the API.** Put your changes into the world from your step 1 download and send it back with `PUT /worlds/{shortId}`. The body is `{"world": ...}`: the whole `data.world` object, with its `shortId`, its `title` and the complete `initialGameState`. Put the `ETag` from your download in `If-Match`, exactly as it came, quotes included.
+
+```sh
+curl -s -X PUT https://api.aidungeon.com/creator/v1/worlds/YOUR_SHORT_ID \
+  -H "Authorization: Bearer $(cat /path/outside/your/project/voyage.key)" \
+  -H "Content-Type: application/json" \
+  -H 'If-Match: "THE-ETAG-FROM-YOUR-DOWNLOAD"' \
+  --data-binary @put-body.json
+```
+
+This wiki makes read-only calls, so we did not run this save for this page. It follows the official contract and Building and saving a world. In a December 2026 prod test, new records saved under 8-character keys kept them (v38 entities), so `fwLoc001` stays `fwLoc001`.
+
+After the save, download the world again and check that all eight records are there under the same keys (Count collections before and after a save).
+
+Another way is `POST /worlds/{shortId}/entities`, one record per call. The server then picks each id, so later records must use the ids it returns, and an area also needs its location's `locationId` (Building and saving a world).
+
+**In Studio.** The patch notes say a pasted full world JSON keeps the order you gave story starts and trait categories (Prod, October 5), and that Studio's creator tools have searchable JSON editing (Prod, October 12). We have not tested pasting this world into Studio.
+
+**Evidence:** [Official docs] [Tested in play · prod v38 · 2026-12-09] [Patch note — not yet tested · Prod, Oct 5 and Oct 12]
+
+**Most common mistake: saving over a newer draft.** If the world changed since your download, the save fails with `412 revision_conflict`. Download again, redo your change on the fresh copy and save with the new `ETag`. Never resend an old full document. A missing `If-Match` gets `428` (API errors).
+
+#### Step 10. Play-test the first five turns
+
+Start a new game for every test, because a running game keeps the world it started with (Story starts). In Studio, the notes say Save & Play gives a freshly generated opening, while a repeat Save & Quick Play can reuse the last one (Prod, December 5). Turn numbers below are as the Logs count them: the opening is turn 0.
+
+| Turn | Do this | Look for |
+| --- | --- | --- |
+| Setup | Pick Singleplayer, then the start and the character | "Storm Night" and "Random" on the Story Start screen; Custom and "Ash Morrow" on the Character screen |
+| 0, the opening | Read it | The party in Gray Point Lighthouse, The Lamp Room. Is Wren named, and is she on the scene strip? If the story never names her, she is not shown. |
+| 1 | Type `I ring the storm bell.` | Lanterns in the harbor in this turn's narration. In the Logs, a "Ring the storm bell condition triggered: action-text" line and an "effect applied" line for it. |
+| 2 | Type an action without the word | No line for the trigger. Then try `I ignore the bell.`: it fires too, because the condition reads words, not intent. |
+| 3 | Do anything | Is the narration in second person and present tense, in two or three short paragraphs? We have not tested how well the narrator keeps a style. |
+| 4 | Talk to Wren in private chat | She may hint at her worry about the lens: private chat reads `hiddenInfo`. |
+| 5 | Open the map and journal | Gray Isle and the lighthouse are known from the start (`initialKnown`). |
+
+For a hands-off run, Studio AI Playtests send hosted testers through the world and do not charge for the opening turn (Studio AI Playtests). When the first five turns look right, work through Before you publish before you publish.
+
+**Evidence:** [Tested in play · prod v38 · 2026-12-09] [Patch note — not yet tested · Prod, Dec 5] [Not yet tested · this exact world]
+
+**Most common mistake: testing in an old game.** A changed start, record or trigger does not reach a game that is already running. Start fresh.
+
+#### The final world
+
+This is everything the walkthrough adds on production and beta. Save it as `first-world.json`, using the Copy button. On alpha, use the place records from step 3's alpha section instead of the four production ones.
+
+The whole world, these records on the blank world, is also a download that is revalidated on every refresh: prod, beta and alpha (alpha's uses the v39 place records). Each is `{"note", "initialGameState"}`; see Example worlds.
+
+```json
+{
+  "title": "The Last Lighthouse",
+  "description": "Keep the lamp burning on a storm-beaten island while ships search for the harbor.",
+  "initialGameState": {
+    "narratorStyle": "Second person, present tense. Plain, vivid sentences. Keep each reply to two or three short paragraphs and end on something the player can act on.",
+    "storySettings": {
+      "worldBackground": "Gray Isle is a rocky island at the mouth of a busy northern strait. Storms roll in most nights, and the lighthouse on its northern cliff is all that keeps ships off the rocks."
+    },
+    "entities": {
+      "fwRealm1": { "id": "fwRealm1", "components": { "Realm": {
+        "name": "The Northern Strait", "basicInfo": "A cold strait dotted with small islands.", "initialKnown": true } } },
+      "fwRegn01": { "id": "fwRegn01", "components": { "Region": {
+        "name": "Gray Isle", "basicInfo": "A rocky island of cliffs, sheep fields and one small harbor.",
+        "x": 0, "y": 0, "realm": "fwRealm1", "initialKnown": true } } },
+      "fwLoc001": { "id": "fwLoc001", "components": { "Location": {
+        "name": "Gray Point Lighthouse", "basicInfo": "A whitewashed lighthouse on the island's northern cliff.",
+        "hiddenInfo": "The great lens is cracked. One more bad storm could shatter it.",
+        "x": 10, "y": 10, "region": "fwRegn01", "areas": { "fwArea01": true }, "initialKnown": true } } },
+      "fwArea01": { "id": "fwArea01", "components": { "Area": {
+        "name": "The Lamp Room", "description": "A round glass room at the top of the tower that smells of lamp oil and salt.", "paths": [] } } },
+      "fwNpc001": { "id": "fwNpc001", "components": { "NPC": {
+        "name": "Wren Calloway", "gender": "female",
+        "basicInfo": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing.",
+        "hiddenInfo": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm.",
+        "currentLocation": "fwLoc001", "currentArea": "fwArea01" } } },
+      "fwStrt01": { "id": "fwStrt01", "components": { "StoryStart": {
+        "name": "Storm Night", "description": "A storm hits on your first night as the keeper's apprentice.",
+        "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
+        "locations": ["fwLoc001"], "locationAreas": ["fwArea01"], "isDefault": true }, "Template": {} } },
+      "fwPrem01": { "id": "fwPrem01", "components": { "PremadeCharacter": {
+        "name": "Ash Morrow", "gender": "male",
+        "description": "A young fisher who took the apprentice job to pay off his family's debt. Good with knots, bad with heights.",
+        "traits": [] }, "Template": {} } },
+      "fwTrig01": { "id": "fwTrig01", "components": { "TriggerDefinition": {
+        "name": "Ring the storm bell", "recurring": true,
+        "conditions": [{ "type": "action-text", "operator": "contains", "value": "bell" }],
+        "effects": [{ "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }] },
+        "Template": {} } }
+    }
+  }
+}
+```
+
+This script merges it into your step 1 download and writes `world.json`. Check that file with `validate.py`, then save its contents as the `world` of your `PUT` body. We ran the merge on the production blank world, and the result validated at both stages with 0 errors and 0 warnings.
+
+```python
+### merge.py: add first-world.json to download.json (a GET /worlds/{shortId} download).
+import json
+
+doc = json.load(open("download.json", encoding="utf-8"))
+world = doc["data"]["world"]
+add = json.load(open("first-world.json", encoding="utf-8"))
+
+world["title"] = add["title"]
+world["description"] = add["description"]
+state, new = world["initialGameState"], add["initialGameState"]
+state["narratorStyle"] = new["narratorStyle"]
+state["storySettings"].update(new["storySettings"])
+state["entities"].update(new["entities"])
+
+with open("world.json", "w", encoding="utf-8") as f:
+    json.dump(world, f, indent=2, ensure_ascii=False)
+```
+
+#### Where to go next
+
+- Grow the map: Places, Region maps, Realms.
+- Bring people to life: NPC records, Factions, NPC types, lore and relationships.
+- Shape the start: Story starts, Character creation, Designing traits.
+- Add goals: Quests and story arcs, Items.
+- More triggers: Trigger recipes, Trigger phases, the Example worlds.
+- Save and ship: Building and saving a world, Saving and publishing safely, Before you publish.
+- Build with an agent: Building a world with an AI agent.
+- When something breaks: Troubleshooting, Validator messages.
+
+#### Summary
+
+- Start from a fresh `GET /worlds/{shortId}` on production, keep the `ETag`, and keep every record you did not add.
+- Add records under 8-character ids, link them by id, list each area in its location's `areas`, and give every world definition `"Template": {}`.
+- Check with the World checker, then `POST /validate` at draft and publish. Read the warnings, not only `valid`.
+- Save with `PUT` and `If-Match`, download again and count your records.
+- Test in a new game, and check the opening, a keyword turn, the narrator style, private chat and the map.
+- On alpha, places use the v39 layout; everything else in this walkthrough is the same.
+
+**Read more:** Building and saving a world, Working with the v38 entity format, Story starts, Trigger recipes, Before you publish, Troubleshooting.
+
 ### Advanced narrator techniques
 
 _Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested._ Verified 2026-12-09.
@@ -9782,7 +10251,7 @@ Evidence:
 - Marker tests on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared [tested prod v38 2026-12-09]
 - Test worlds, Sep-Dec 2026: game-mode text overriding a world-wide rule; a standing story rule beating a contradicting trigger note; record wording beating a narrator rule (a pet name on 12 of 14 turns, then 0 of 14 after it was removed from about 165 records); region text beating an encounter rule; a rule at the end of the story instructions holding better than the same rule in the middle [tested 2026-12]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: npc-region, npc-realm and npc-type conditions matched ids, never names; a time-of-day trigger fired every matching turn wherever the party was [tested prod v38 2026-12-09]
-- Live play on a private alpha test world, Dec 9, 2026: NPCs created in play took levels from the region's and the location's level range (7 and 40) [tested alpha 2026-12-09]
+- Live play on a private alpha test world, Dec 9, 2026: NPCs created in play took levels from the region's and the location's level range (7 and 40) [tested alpha v39 2026-12-09]
 - properName test: 3 of 3 live runs with no duplicate NPC, Nov 2026 [tested 2026-11]
 - Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: the routing triggers on this page [validator 2026-12-09]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
@@ -9927,7 +10396,7 @@ Evidence:
 - Official agent guide for each branch (Discover the contract, Environment compatibility, Safe world edit loop, Mutation and failure rules, Playtests), fetched 2026-12-08 [official]
 - Official OpenAPI contract for each branch (creatorApiKey bearer scheme, POST /validate, GET /usage, Idempotency-Key and If-Match parameters), fetched 2026-12-08 [official]
 - This wiki's machine files per branch (llms.txt, index.json, records, settings, examples, fields, skeleton, articles) and the agents page's evidence boundaries, as built 2026-12-09 [tested 2026-12-09]
-- Our own read-only requests on prod, beta and alpha, 2026-12-08: RateLimit headers, an Origin header (403 browser_origin_forbidden), a 65 MiB body (413), as recorded in API errors, retries and access [tested prod 2026-12-08]
+- Our own read-only requests on prod, beta and alpha, 2026-12-08: RateLimit headers, an Origin header (403 browser_origin_forbidden), a 65 MiB body (413), as recorded in API errors, retries and access [tested 2026-12-08]
 - Bulk image uploads, Nov 2026: 3 parallel workers with back-off worked, 8 hit a 429 [tested 2026-11]
 - Saves through the Creator API on test worlds, Nov-Dec 2026: an old-layout backup that validated but saved four collections empty; generated ids differing per world; a 412 after a byte-identical re-save (see Saving and publishing safely and v38 entities) [validator 2026-12]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 14, Oct 12), Alpha (Sep 3), 2026 [patch note, untested]
@@ -10207,36 +10676,51 @@ The four records have the same required fields on prod, beta and alpha. The blan
 
 ### Contributing a guide or correction
 
-_How anyone can report a mistake, suggest a topic or send a whole article, and the evidence a claim needs before this wiki publishes it._ Verified 2026-12-09.
+_How anyone can report a mistake, send feedback, ask for a test or send a whole article, and the evidence a claim needs before this wiki publishes it._ Verified 2026-12-09.
 
 Evidence:
 
-- This wiki's page template and article builder as of 2026-12-09: the Report a mistake links in the side rail and footer, the prefilled issue text, the View article source link, the front matter fields and the content folders [tested 2026-12-09]
+- This wiki's page template and article builder as of 2026-12-09: the Report a mistake links in the side rail and footer, the View article source link, the front matter fields and the content folders [tested 2026-12-09]
+- This wiki's issue forms in .github/ISSUE_TEMPLATE as of 2026-12-09: correction, feedback and test request, with the fields listed on this page [tested 2026-12-09]
 - This wiki's product principles and evidence rules (evidence over assertion; honest about limits; never copy the Unofficial Voyage Wiki; no keys or private ids) [not yet tested]
 
-This wiki is written for Voyage creators and the agents they build with, and it gets better when creators send what they find. You can report a mistake on any page, suggest a topic, or write a whole guide. This page explains how, and what evidence a claim needs before it goes up.
+This wiki is written for Voyage creators and the agents they build with, and it gets better when creators send what they find. You can report a mistake on any page, send feedback, ask for a test, or write a whole guide. This page explains how, and what evidence a claim needs before it goes up.
+
+#### Three ways to reach us
+
+Each route is a short form on the wiki's public GitHub repository:
+
+| Route | Use it for | The form asks for |
+| --- | --- | --- |
+| Report a mistake | A page that is wrong, missing something or out of date | The page, what's wrong, the evidence you have, and the branch |
+| Send feedback | Anything else about the wiki: what helped, what didn't, what you'd like to see | Your feedback, what you were trying to do, and what was confusing |
+| Ask for a test | A Voyage behavior you want checked in play or against the validator | The behavior, the branch, and why it matters to you |
+
+You need a GitHub account to open an issue. The repository is public, so everything in an issue is public too (see Keep it public-safe).
+
+*Placeholder: a Discord or form link will be added here for readers without a GitHub account.*
 
 #### Report a mistake
 
-Every page has a **Report a mistake** link: under "Something wrong?" in the side rail and again in the footer ("Report a mistake on this page"). It opens a new issue on the wiki's public GitHub repository, already filled in with:
+Every page has a **Report a mistake** link: under "Something wrong?" in the side rail and again in the footer ("Report a mistake on this page"). It opens the correction form with the page's title and address already filled in, and nothing else about you. The form asks:
 
-- the page's title and address, and nothing else about you;
-- "What is wrong:";
-- "What it should say, and how you know (a patch note, a validator message, a test):".
+- **What's wrong:** quote or describe the line, and say what it should say;
+- **Evidence you have:** a patch note, a validator message or a test;
+- **Branch:** prod, beta, alpha, all branches, or not sure.
 
-Fill in both questions. The second one matters most: a correction with evidence can go up the same day, and one without evidence has to be tested first. You need a GitHub account to open an issue. The repository is public, so everything in an issue is public too (see Keep it public-safe).
+The evidence matters most: a correction with evidence can go up the same day, and one without evidence has to be tested first.
 
 If a page is out of date because Voyage changed something, link the patch note or paste the validator message. The changelog pages keep Voyage's posts word for word, so we don't edit their text; tell us if a post is missing.
 
-#### Suggest a topic
+#### Suggest a topic or ask for a test
 
-Open an issue on the repository (the footer's **GitHub repository** link) and say:
+Use Send feedback to suggest a topic, and Ask for a test when you want a behavior checked. Either way, say:
 
 - what a creator is trying to do, and where they got stuck;
 - what you already know, with your evidence;
 - which branch you build on: prod, beta or alpha.
 
-Topics with evidence behind them get written first. A topic we can't back yet goes on our test list.
+Topics with evidence behind them get written first. A topic we can't back yet goes on our test list. A claim marked **Retest due** is already on that list: it was tested on an older engine or document version, and we still believe it holds (How we verify).
 
 #### Write a guide
 
@@ -10303,8 +10787,8 @@ The wiki is community-run and not affiliated with Latitude. Each report is check
 
 #### Summary
 
-- Use **Report a mistake** on any page; answer both prefilled questions, especially how you know.
-- Suggest topics in an issue on the public repository, with what you know and which branch.
+- Use **Report a mistake** on any page; say what's wrong and, above all, how you know.
+- Send feedback or suggest topics with the feedback form, and ask for a test with the test-request form.
 - Write guides as Markdown in `content/` with the front matter above, and send them as a pull request or in an issue.
 - Every fact needs a source; validation is not play; untested is labeled; counts beat anecdotes.
 - Never post keys, private world ids or copied text.
@@ -10558,7 +11042,7 @@ Evidence:
 - Official agent guide for each branch, sections Environment compatibility, Safe world edit loop, Revision history and restore, Older worlds, Direct music upload flow, World deletion and trash and Mutation and failure rules, fetched 2026-12-08 [official]
 - Blank world snapshot for each branch: visibility private, 2026-12-08 [official]
 - Old saves kept the triggers they were created with while changed triggers reached only new games, observed in live play, Oct 2026 [tested 2026-10]
-- A restore through the alpha host saved the draft at alpha's version and beta then refused the world with 409 studio_version_mismatch, Oct 2026 [tested beta 2026-10]
+- A restore through the alpha host saved the draft at alpha's version and beta then refused the world with 409 studio_version_mismatch, Oct 2026 [tested 2026-10]
 - A PUT returned 412 revision_conflict after a Studio re-save that left the content byte-identical, Oct 2026 [tested 2026-10]
 - Publish responses showed visibility private while the world stayed public, Nov 2026 [tested 2026-11]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 28, Oct 12, Oct 19, Oct 23, Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Apr 24, Apr 28, May 13, May 21 and Jun 4, 2026), Alpha (Sep 23, Oct 19, Oct 28, Oct 31, Nov 30, Dec 1 and Dec 3, 2026) [patch note, untested]
@@ -10727,7 +11211,7 @@ Three record types give a world its social shape: `Faction` for groups, `NPCType
 | `WorldLore` | A named background fact | Nothing. An empty `WorldLore` validated. | 555 records |
 | `relationshipStages` | A world setting, not a record: named score bands | Must cover -100 to 100 with no gaps or overlaps | Not surveyed |
 
-The agent guide lists `NPCType` as a world definition, so the server adds `Template` to it. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha stores factions differently; see On alpha (v39).
+The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha stores factions differently; see On alpha (v39).
 
 #### Factions
 
@@ -12056,7 +12540,7 @@ Evidence:
 - Live play: frequency words and pet names in NPC records vs. a narrator rule against repetition, then pet names removed from about 165 records, Dec 2026 [tested 2026-12]
 - One run series comparing the same rule at the end and in the middle of the story instructions, Dec 2026 [tested 2026-12]
 - Story instructions reaching the 30,000-character save limit in testing, Dec 2026 [tested 2026-12]
-- Cross-checked 2026-12-08 against AI task instructions (section and task limits counted as JSON), Game modes (mode text overriding world rules) and Narrative events (Beta, July 7 notes: beats guide the storyteller and NPC intents) [tested beta 2026-12-08]
+- Cross-checked 2026-12-08 against AI task instructions (section and task limits counted as JSON), Game modes (mode text overriding world rules) and Narrative events (Beta, July 7 notes: beats guide the storyteller and NPC intents) [tested beta v38 2026-12-08]
 
 Voyage runs several AI tasks each turn, and each one has its own instructions. The narrator writes the story. NPC intents plan what NPCs try to do. Private chat writes an NPC's replies. Knowing which task reads which text tells you where a rule belongs.
 
@@ -13547,7 +14031,7 @@ Evidence:
 - POST /validate of the starter world with the recipe 5, 7, 10 and 11 triggers, draft and publish, prod, beta and alpha, 2026-12-08: all valid with no warnings; satisfyingNPCs without an anySceneNPC/anyPartyNPC condition is error trigger-npc-selector [validator 2026-12-08]
 - POST /validate of the starter world trigger with 5 and 6 read-boolean conditions, draft and publish, prod, beta and alpha, 2026-12-08: 6 fails at publish only, game-state.limit.trigger-condition-count [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 16), Production (Oct 23, 2026) [patch note, untested]
-- Live play evidence comes from prod and beta worlds; alpha is covered by validation only [tested prod]
+- Live play evidence comes from prod and beta worlds; alpha is covered by validation only [not yet tested]
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a never-written flag passed equals false and notEquals true but not equals true [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: the revive-companion recipe fired in the same turn a trigger set the companion's health to 0 and set it to 10 [tested prod v38 2026-12-09]
 
@@ -15034,7 +15518,7 @@ _In a very large world, your scripts can be killed mid-turn even when each one i
 
 Evidence:
 
-- Same 20-turn route replayed by automated testers on a large production world and a private copy, with 9 builds of different trigger/storage shapes, Oct 23-25, 2026 [tested prod 2026-10-25]
+- Same 20-turn route replayed by automated testers on a large production world and a private copy, with 9 builds of different trigger/storage shapes, Oct 23-25, 2026 [tested prod v37 2026-10-25] [retest due]
 - Kill counts with one tester alone versus 8 games at once on one account, Oct 2026 [tested 2026-10]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 21), Beta (Oct 23), Production (Oct 26, 2026) [patch note, untested]
 
@@ -15594,7 +16078,7 @@ Evidence:
 - Validator condition probe (conditions.json) on prod, beta and alpha, 2026-12-08: npc-in-scene, npc-region, npc-realm, npc-type, skill-value, action-success-level and npc-relationship-stage accepted [validator 2026-12-08]
 - POST /validate of an action-success-level trigger on the starter world, draft and publish, prod, beta and alpha, 2026-12-08: valid; combined with a story condition it is error trigger-action-success-level-story [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Sep 2), Production (Sep 14, 2026) [patch note, untested]
-- Live play evidence comes from prod and beta worlds; alpha is covered by validation only [tested prod]
+- Live play evidence comes from prod and beta worlds; alpha is covered by validation only [not yet tested]
 - Live play logs, Nov 2026: on travel turns, planning conditions were checked before the engine traveled and planning scripts ran after [tested 2026-11]
 - Test worlds before v38, 2026: a derived value lagged a tick when its trigger was listed before the trigger that changed the source; scripts listed last were skipped on busy turns [not yet tested]
 - v38 test worlds, Dec 2026: npc-in-scene read from script check() is keyed by NPC id (generated NPCs get random 8-character ids); engine placements of story-named NPCs landed after state-phase triggers [tested v38 2026-12]
@@ -16394,9 +16878,9 @@ _Every number we have seen the engine compute, with the formula where the data f
 Evidence:
 
 - Damage and heal calculation lines (damageCalculation logs) read in the State Editor on a private production test world (engine v38), Dec 8-9, 2026: 13 lines with every multiplier named [tested prod v38 2026-12-09]
-- Skill check records (successScore, modifiers, difficulty) from the same test world, Dec 8-9, 2026, and from a private alpha test world, Dec 9, 2026 [tested alpha 2026-12-09]
-- NPC records read in the State Editor: a level 1 NPC on prod (78 / 78 health) and NPCs created at levels 7 and 40 on alpha (150 and 546 health), all tier average, Dec 9, 2026 [tested prod 2026-12-09]
-- Character sheet and Level Up cards at levels 1, 5 and 25 on prod, Dec 8-9, 2026 (health, XP bar, points) [tested prod 2026-12-09]
+- Skill check records (successScore, modifiers, difficulty) from the same test world, Dec 8-9, 2026, and from a private alpha test world, Dec 9, 2026 [tested alpha v39 2026-12-09]
+- NPC records read in the State Editor: a level 1 NPC on prod (78 / 78 health) and NPCs created at levels 7 and 40 on alpha (150 and 546 health), all tier average, Dec 9, 2026 [tested 2026-12-09]
+- Character sheet and Level Up cards at levels 1, 5 and 25 on prod, Dec 8-9, 2026 (health, XP bar, points) [tested prod v38 2026-12-09]
 - Our v37 field notes, Nov 2026: NPC health by tier, damage inputs explained by a creator and cross-checked against logs (Oct 2026) [tested v37 2026-11] [retest due]
 - Official blank world for each branch (otherSettings, combatSettings, skillSettings, progressionSettings, successLevelSettings, the health Resource), fetched 2026-12-08 [official]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
@@ -16760,7 +17244,7 @@ Evidence:
 
 - This wiki's articles linked from each term, each verified on the date shown on its own page [not yet tested]
 - Official agent guide for each branch, component table, world edit loop, revision history and game modes sections, fetched 2026-12-08 [official]
-- Starter world records and blank-world settings for production, 2026-12-08 [official]
+- Starter world records and blank-world settings for production, 2026-12-08 [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2 and Dec 5, 2026) [patch note, untested]
 - Terms added 2026-12-08 (abilities, arcs, factions, items, mods, narrative events, places, relationship stages, skill checks, game modes and others) restate facts from the linked articles and their evidence lists; 'our name' marks terms this wiki uses for its own trigger patterns [tested 2026-12-08]
 
@@ -16837,6 +17321,9 @@ A `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `
 **Feedback report**:
 A rating and comment a player sends from a turn. `GET /feedback` lists reports, and each one records the turn's game mode, difficulty, models and the `environment` (branch) it came from. See Reading your world's analytics.
 
+**Field notes**:
+The community notes this wiki's reference pages are built from: what a record, setting, condition or effect does, with the live tests and validator runs behind each line. A line marked "field notes, v37" was seen on an older engine version. See How we verify.
+
 **Follower trigger**:
 Our name for a trigger that picks up work another trigger left in `storage`, such as the moves beyond one trigger's 10-effect cap. See Trigger recipes.
 
@@ -16908,6 +17395,9 @@ A `PremadeCharacter` is a ready-made player character with `traits` and an optio
 **properName**:
 An NPC's true name behind a public name, such as a title or alias, in the `properName` field. Setting it stopped duplicate NPCs when the story used the real name. See NPC records.
 
+**Probe**:
+A small world sent to the official validator, `POST /validate`, to learn one thing, such as which fields an empty record needs or where a limit sits. Probes never save anything. The placeholder id `PrObE001` on record pages is the probe's own record. See How we verify.
+
 **Publish**:
 Making the draft the version players play. Publishing on production does not downgrade a draft, the response always shows `visibility: private`, and existing saves kept the triggers they started with in our tests. See Drafts, publishing and updating a live world, Saving and publishing safely and Before you publish.
 
@@ -16936,6 +17426,9 @@ A new world made from a published world, with a "Remixed from" link back to the 
 
 **Resource**:
 A `Resource` is a world definition, such as the blank world's `health`, with seven required fields and an integer `rechargeRate`. `description` is for players and `usageInstructions` for the AI. See Resource and Levels, XP, abilities and resources.
+
+**Retest due**:
+A pill on a claim that was tested before the engine or document version on its branch changed. It is still our best advice: keep following it, and check it in your own world if your design depends on it. See How we verify.
 
 **Revision**:
 An immutable saved draft, listed by `GET /worlds/{shortId}/revisions`. Restoring one is forward-only: it saves the old content as a new head revision and changes only the draft. See Saving and publishing safely and Drafts, publishing and updating a live world.
@@ -16979,7 +17472,7 @@ A hosted test in which AI testers play a frozen copy of your saved draft and you
 #### T to Z
 
 **Template**:
-The empty `"Template": {}` component that marks world definitions such as items, traits, quests, triggers, and voices. The server manages it, and a `Trait` or `Quest` without it failed validation. See Building and saving a world.
+The empty `"Template": {}` component that marks world definitions such as items, traits, quests, triggers, and voices. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. See Building and saving a world.
 
 **Trait**:
 A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See Trait and TraitCategory.
@@ -17004,6 +17497,9 @@ The document version a blank world had on alpha on 2026-12-08, when production a
 
 **Visual Novel Mode**:
 A display mode that shows characters as cut-outs over full-screen location art. `otherSettings.visualNovelModeByDefault` (`true` in a blank world) sets your world's default, and a player's own choice overrides it. See What players control.
+
+**World definition**:
+A record that defines something the game copies or uses later, such as an item, trait, quest, trigger, story start or premade character. World definitions carry the empty marker `"Template": {}`; see **Template** below for which types the validator rejects without it. Places, NPCs, factions and lore are world records, not definitions.
 
 **World lore**:
 A `WorldLore` entry has a `name` and `text`; the validator checks neither for blanks nor duplicates. A lore entry named after an event, with the date written out, helped keep dates from drifting. See Factions, NPC types, lore and relationships, WorldLore and Getting reliable behavior from the narrator.
@@ -17034,7 +17530,7 @@ Evidence:
 
 - Official OpenAPI for each branch, fetched 2026-12-08: imageModelSource (string) and imagePromptConfiguration (areas, items, locations, npcs and regions strings) as shared fields of every image-generation request (ImageRequestBase) [official]
 - Official blank world for each branch, fetched 2026-12-08: neither setting is present [official]
-- A world of ours read through the Creator API on prod, Dec 2026: both settings at the top of initialGameState, with a model id string and three prompt fields of about 5,000 characters each [tested prod 2026-12]
+- A world of ours read through the Creator API on prod, Dec 2026: both settings at the top of initialGameState, with a model id string and three prompt fields of about 5,000 characters each [tested prod v38 2026-12]
 - Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: model id strings (known, unknown, empty), null and number values; prompt objects (full, empty, unknown key, number, string, null); prompt field sizes from 2,000 to 20,000 characters; the example on this page [validator 2026-12-09]
 - A test world, Nov 2026: removing and re-adding a mod dropped a region image prompt [tested 2026-11]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
@@ -17742,7 +18238,7 @@ Evidence:
 - Validator probes of music settings and the music effects (POST /validate, draft and publish) on prod, beta and alpha, 2026-12-08 [validator 2026-12-08]
 - Official Creator API description and agent guide, music upload and music generation sections (including the vocals request field and the note that data.lyrics can be saved with the track), fetched 2026-12-08 [official]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha July 29 and Beta August 3, 2026 (world music settings); Production September 28 to December 2, 2026 (Studio and API music, muting) [patch note, untested]
-- Observed on a production draft, November 2026: music links kept in full when the server shortened image links [tested prod 2026-11]
+- Observed on a production draft, November 2026: music links kept in full when the server shortened image links [tested prod v37 2026-11] [retest due]
 - POST /validate, 2026-12-08: a music family and a variant sent as numbers on prod (the validator prints their types), and a second set of 39 guessed field names on a variant and on gameplayMusicSettings on prod and alpha [validator 2026-12-08]
 
 A world's music is two settings in `initialGameState`: `characterCreationMusic` and `gameplayMusicSettings`. Studio shows the same data as the file `settings/audio.json`, and the validator names that file in its messages. Triggers change the music with two effects, `music-track-set` and `music-track-clear`. Creator-provided sound effects and ambience are not supported (Alpha, July 29).
@@ -18217,17 +18713,17 @@ The validator already knows the field on all three branches. Its type for `World
 
 The first line of every pitfall above, by item, with its evidence tag.
 
-- `Realm`: No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested]
+- `Realm`: No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09]
 - `Realm`: On alpha, new realms start with Known off in Studio (Alpha Oct 28). [tested alpha]
-- `Realm`: A realm without a region has nothing to explore; check the world map after adding one. [tested]
-- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [tested]
-- `Region`: A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [tested]
-- `Region`: Feathering on makes regions look blurred at the edges; check older worlds. [tested]
+- `Realm`: A realm without a region has nothing to explore; check the world map after adding one. [tested prod v38 2026-12-09]
+- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-08]
+- `Region`: A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-08]
+- `Region`: Feathering on makes regions look blurred at the edges; check older worlds. [tested prod v38 2026-12-09]
 - `Region`: On alpha there are no `x` and `y`. [tested alpha]
-- `Region`: Players see no hidden region art at first; plan the opening view. [tested]
+- `Region`: Players see no hidden region art at first; plan the opening view. [tested prod v38 2026-12-09]
 - `Location`: If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... [validator 2026-12-08]
 - `Location`: `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. [validator 2026-12-08]
-- `Location`: Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [tested]
+- `Location`: Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-08]
 - `Location`: Area names must be unique across the world (field notes v37). [tested v37] [retest due]
 - `Location`: Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-08]
 - `Location`: Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). [validator 2026-12-08]
@@ -18237,55 +18733,55 @@ The first line of every pitfall above, by item, with its evidence tag.
 - `Area`: Alpha reorders areas per location with `{"component": "Area", "locationId": ..., "keys": [...]}`; prod and beta use the `Location.areas` path form (agent guide; not called by us). [official]
 - `Faction`: Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-08]
 - `Faction`: Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. [validator 2026-12-08]
-- `Faction`: `known-entity` accepts a faction id. [tested]
-- `NPC`: Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested]
-- `NPC`: A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested]
+- `Faction`: `known-entity` accepts a faction id. [tested prod v38 2026-12-09]
+- `NPC`: Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09]
+- `NPC`: A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested prod v38 2026-12-09]
 - `NPC`: Records sharing a near-identical name were once matched wrong by description (Oct 2026, pre-v38); keep same-name records clearly different. [tested v38 2026-10]
-- `NPC`: Link fields take ids; names draw `invalid-reference` warnings. [tested]
-- `NPC`: Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested]
+- `NPC`: Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-08]
+- `NPC`: Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested prod v38 2026-12-09]
 - `WorldLore`: Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-08]
 - `WorldLore`: Do not give a trait the exact name of a lore entry on pre-v38 worlds. [not yet tested]
 - `WorldLore`: There is no trigger access to lore; use trigger story notes to steer the narrator mid-game. [not yet tested]
 - `ItemDefinition`: `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. [validator 2026-12-08]
 - `ItemDefinition`: An unknown `tier` is a warning (`item-tier`: "This tier is not configured. [validator 2026-12-08]
-- `ItemDefinition`: Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [tested]
+- `ItemDefinition`: Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [validator 2026-12-08]
 - `ItemDefinition`: Keep `currencyName` filled in (blank items bug, Prod Nov 13). [tested prod]
-- `ItemDefinition`: The item catalog as a whole is limited to 350,000 characters. [tested]
+- `ItemDefinition`: The item catalog as a whole is limited to 350,000 characters. [tested prod v38 2026-12-09]
 - `NPCType`: `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. [validator 2026-12-08]
 - `NPCType`: `npc-type` condition with a name warns `references missing npc-types`; use the id. [not yet tested]
 - `NPCType`: No effect changes an NPC's type. [not yet tested]
 - `NPCType`: On converted v38 worlds an NPC and an NPC type with the same name got generated ids; link by id. [not yet tested]
-- `Resource`: Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [not yet tested]
+- `Resource`: Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-08]
 - `Resource`: Keep one `isHealth` resource and avoid ids that differ only in case (alpha fixed this Nov 13; prod/beta notes silent). [not yet tested]
 - `Resource`: Test changes in a new game: running games keep their old resources. [not yet tested]
 - `Resource`: A clamp on a narrator-changed resource belongs in the planning phase of the next turn. [not yet tested]
-- `Skill`: `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested]
-- `Skill`: A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested]
-- `Skill`: The effect and condition take the skill id. [tested]
-- `Ability`: Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested]
+- `Skill`: `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09]
+- `Skill`: A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested prod v38 2026-12-09]
+- `Skill`: The effect and condition take the skill id. [tested prod v38 2026-12-09]
+- `Ability`: Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09]
 - `Ability`: Remove obsolete cost fields from generated abilities (Prod Aug 20 fix). [tested prod]
-- `Ability`: `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested]
-- `StoryStart`: Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested]
-- `StoryStart`: If every location in a start is hidden, warning `game-state.invariant.invalid-choice`: it becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-08]
-- `StoryStart`: The whole record counts toward 8,000 characters at publish. [tested]
-- `StoryStart`: On v38, check `story-start` through typed triggers. [tested v38]
+- `Ability`: `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested prod v38 2026-12-09]
+- `StoryStart`: Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09]
+- `StoryStart`: If every location in a start is hidden, warning `game-state.invariant.invalid-choice`: it becomes hidden after the party leaves unless a trigger reveals it. [tested prod v38 2026-12-09]
+- `StoryStart`: The whole record counts toward 8,000 characters at publish. [tested prod v38 2026-12-09]
+- `StoryStart`: On v38, check `story-start` through typed triggers. [tested prod v38 2026-12-09]
 - `GameMode`: Write to the publish limits; drafts accept 1.5 times more. [not yet tested]
 - `GameMode`: A typo in `difficulty` saves without a complaint; copy a surveyed spelling. [survey]
 - `GameMode`: If NPCs ignore a world rule, read every mode's text first. [not yet tested]
 - `GameMode`: Previously published worlds must republish to use the new mode ordering (Alpha Sep 23). [not yet tested]
 - `GameMode`: Renaming a mode once blocked publishing (fixed Prod Nov 13). [not yet tested]
-- `Trait`: Link ids are warnings when broken (`invalid-reference`), not errors. [tested]
-- `Trait`: A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. [tested v38]
-- `Trait`: Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested]
+- `Trait`: Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-08]
+- `Trait`: A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. [tested prod v38 2026-12-09]
+- `Trait`: Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested prod v38 2026-12-09]
 - `Trait`: Removing a creator option strands it in old characters and premades (field notes, v37). [tested v37] [retest due]
-- `Trait`: `unlockedBy` and `excludedBy` accept story start ids too. [tested]
+- `Trait`: `unlockedBy` and `excludedBy` accept story start ids too. [tested prod v38 2026-12-09]
 - `TraitCategory`: Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-08]
 - `TraitCategory`: A category with all traits locked by `unlockedBy` appears only once something unlocks it. [not yet tested]
 - `TraitCategory`: Keep `traits` ids exact; broken ids are warnings only. [not yet tested]
-- `PremadeCharacter`: Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". [tested]
-- `PremadeCharacter`: `traits` and `replacesNpc` links are unchecked; verify by hand. [tested]
+- `PremadeCharacter`: Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". [tested prod v38 2026-12-09]
+- `PremadeCharacter`: `traits` and `replacesNpc` links are unchecked; verify by hand. [tested prod v38 2026-12-09]
 - `PremadeCharacter`: Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-08]
-- `PremadeCharacter`: Give a premade its skills through its traits. [tested]
+- `PremadeCharacter`: Give a premade its skills through its traits. [tested prod v38 2026-12-09]
 - `Quest`: Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-08]
 - `Quest`: Starting as `completed`, `expired`, `abandoned` or `rejected` fails. [validator 2026-12-08]
 - `Quest`: `objectives` as an array fails; use `{ "obj00001": true }`. [validator 2026-12-08]
@@ -18294,68 +18790,68 @@ The first line of every pitfall above, by item, with its evidence tag.
 - `Quest`: Saving from an older-layout backup validated with warnings and stored quests empty; count quests before and after each save. [validator 2026-12-08]
 - `QuestTrigger`: Missing `Template` fails as an unowned entity. [validator 2026-12-08]
 - `QuestTrigger`: A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-08]
-- `QuestTrigger`: Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested v37] [retest due]
+- `QuestTrigger`: Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [not yet tested]
 - `QuestTrigger`: Saving from an older layout once stored quest triggers empty. [not yet tested]
 - `TriggerDefinition`: `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-08]
-- `TriggerDefinition`: Typed effects still apply when the script is skipped, and a one-time trigger may still be used up. [tested]
+- `TriggerDefinition`: Typed effects still apply when the script is skipped, and a one-time trigger may still be used up. [tested prod v38 2026-12-09]
 - `TriggerDefinition`: The 5-condition and size limits pass the draft and fail at publish. [validator 2026-12-08]
-- `TriggerDefinition`: New records get generated ids in v38; add or check them only through typed triggers, never by a hard-coded id in a script. [tested v38]
+- `TriggerDefinition`: New records get generated ids in v38; add or check them only through typed triggers, never by a hard-coded id in a script. [tested prod v38 2026-12-09]
 - `TriggerDefinition`: Do not name a trigger `constructor`, `toString` or `__proto__` on branches without the Alpha Nov 13 fix. [tested alpha]
-- `TriggerDefinition`: Wrong ids in effects and conditions are warnings, not errors. [tested]
+- `TriggerDefinition`: Wrong ids in effects and conditions are warnings, not errors. [tested prod v38 2026-12-09]
 - `NarrativeEvent`: Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-08]
 - `NarrativeEvent`: No effect stops or completes an event: `narrative-event-stop` and `narrative-event-complete` are unknown. [validator 2026-12-08]
 - `NarrativeEvent`: A misspelled status value in the condition (`"finished"`) validates and never matches. [validator 2026-12-08]
-- `NarrativeEvent`: If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested]
-- `NarrativeEvent`: Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested]
-- `NarrativeEvent`: A save from an older layout once stored events empty; count before and after. [tested]
+- `NarrativeEvent`: If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested prod v38 2026-12-09]
+- `NarrativeEvent`: Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested prod v38 2026-12-09]
+- `NarrativeEvent`: A save from an older layout once stored events empty; count before and after. [tested prod v38 2026-12-09]
 - `WorldVoice`: Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37). [tested v37] [retest due]
 - `WorldVoice`: Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches. [validator 2026-12-08]
 - `WorldVoice`: A voice mix-up (goblin voice for a human) in large worlds was fixed in Prod Dec 5. [not yet tested]
-- `Order`: Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested]
-- `Order`: Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested v38]
+- `Order`: Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested prod v38 2026-12-09]
+- `Order`: Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested prod v38 2026-12-09]
 - `Order`: Previously published worlds need a republish to use new game-mode ordering (Alpha Sep 23 note). [tested alpha]
-- `Order`: Arrays are not reorder targets; integer-key objects must stay ascending. [tested]
+- `Order`: Arrays are not reorder targets; integer-key objects must stay ascending. [tested prod v38 2026-12-09]
 - `Template`: Dropping `Template` on a quest, quest trigger, trait or event: unowned-entity error. [validator 2026-12-08]
 - `Template`: Do not add `Template` to `NPC`, `Location` and the like; they are not definitions. [not yet tested]
 - `successLevelSettings`: Renaming a tier leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-08]
-- `successLevelSettings`: Using the id in a condition also warns (`"great-success"` instead of `"Great Success"`). [tested]
-- `successLevelSettings`: Gaps and overlaps in score bands are errors; each band starts one above the previous maximum. [tested]
+- `successLevelSettings`: Using the id in a condition also warns (`"great-success"` instead of `"Great Success"`). [tested prod v38 2026-12-09]
+- `successLevelSettings`: Gaps and overlaps in score bands are errors; each band starts one above the previous maximum. [tested prod v38 2026-12-09]
 - `successLevelSettings`: Story checks on the same trigger as `action-success-level` are an error (`game-state.invariant.trigger-action-success-level-story`): use a separate trigger. [validator 2026-12-08]
 - `successLevelSettings`: Image host. [official]
 - `death`: Expecting a player-facing permadeath toggle. [validator 2026-12-08]
-- `death`: Rewriting the health Resource and losing the death rules. [tested]
+- `death`: Rewriting the health Resource and losing the death rules. [tested prod v38 2026-12-09]
 - `death`: Missing `instructions`. [validator 2026-12-08]
-- `death`: Old worlds. [tested]
-- `death`: Health losses follow the health resource's `usageInstructions`, not the action-resolution instructions (`generateActionInfo`); a narrated injury counted as a deduction in tests. [tested]
+- `death`: Old worlds. [tested prod v38 2026-12-09]
+- `death`: Health losses follow the health resource's `usageInstructions`, not the action-resolution instructions (`generateActionInfo`); a narrated injury counted as a deduction in tests. [tested prod v38 2026-12-09]
 - `endGame`: Dropping a block or changing an `endCondition`. [validator 2026-12-08]
-- `endGame`: Empty text is accepted but the narrator then writes a generic closer. [tested]
-- `endGame`: There is no `game-over` effect. [tested]
+- `endGame`: Empty text is accepted but the narrator then writes a generic closer. [tested prod v38 2026-12-09]
+- `endGame`: There is no `game-over` effect. [tested prod v38 2026-12-09]
 - `endGame`: Expecting the lose block to fire on defeat in non-permadeath worlds. [validator 2026-12-08]
-- `locationSettings`: Feathering on in old worlds. [tested]
+- `locationSettings`: Feathering on in old worlds. [tested beta v36 2026-09-24] [retest due]
 - `locationSettings`: Locations outside the region. [validator 2026-12-08]
 - `locationSettings`: Expecting `avgTravelDistance` to set a leg length or a per-turn cap. [validator 2026-12-08]
-- `locationSettings`: `encountersEnabled` is the switch; changing encounter text alone does not stop interruptions. [tested]
+- `locationSettings`: `encountersEnabled` is the switch; changing encounter text alone does not stop interruptions. [tested beta v36 2026-09-24] [retest due]
 - `itemSettings`: No `tiers` fails validation. [validator 2026-12-08]
 - `itemSettings`: Empty `currencyName` validates but earlier bugs gave blank new items and placeholder descriptions (Prod Nov 13, Alpha Nov 13). [validator 2026-12-08]
-- `itemSettings`: An item's `category` or `slot` must match these lists exactly. [tested]
-- `itemSettings`: Unknown tier on an item only warns and the item becomes "unclassified"; fix the key. [tested]
-- `itemSettings`: Retired fields (`itemValueVariation` and the two loot fields) are warnings only. [tested]
+- `itemSettings`: An item's `category` or `slot` must match these lists exactly. [tested prod v38 2026-12-09]
+- `itemSettings`: Unknown tier on an item only warns and the item becomes "unclassified"; fix the key. [tested prod v38 2026-12-09]
+- `itemSettings`: Retired fields (`itemValueVariation` and the two loot fields) are warnings only. [tested prod v38 2026-12-09]
 - `combatSettings`: Changing one tier reward only. [not yet tested]
 - `combatSettings`: Tiers without `defaultTierId` (or with an unknown id) fail validation (`ability-tier-settings`). [validator 2026-12-08]
 - `combatSettings`: Capitalized damage types in NPC arrays only warn, but they will not match. [not yet tested]
 - `combatSettings`: The Ability record has no tier field. [validator 2026-12-08]
 - `combatSettings`: On alpha, combat XP no longer uses the New Game+ multiplier and every party member gets the amount shown (Alpha Nov 18 note; not in prod or beta notes yet). [not yet tested]
-- `otherSettings`: Raising NPC health for one boss by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested]
-- `otherSettings`: Old worlds may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested]
-- `otherSettings`: Looking for difficulty or player-count switches here. [tested]
+- `otherSettings`: Raising NPC health for one boss by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested v37 2026-11-13] [retest due]
+- `otherSettings`: Old worlds may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested v37 2026-11-13] [retest due]
+- `otherSettings`: Looking for difficulty or player-count switches here. [tested v37 2026-11-13] [retest due]
 - `progressionSettings`: Pool with unknown trait ids is an error (code above). [validator 2026-12-08]
-- `progressionSettings`: Changing the cap but not the points. [tested]
-- `progressionSettings`: XP lost above a cap. [tested]
-- `progressionSettings`: Existing games keep the world they started with; test curve changes in a new game. [tested]
-- `skillSettings`: Wrong types (string numbers) are errors; keep numbers numeric. [tested]
+- `progressionSettings`: Changing the cap but not the points. [tested prod v38 2026-12-09]
+- `progressionSettings`: XP lost above a cap. [tested prod v38 2026-12-09]
+- `progressionSettings`: Existing games keep the world they started with; test curve changes in a new game. [tested prod v38 2026-12-09]
+- `skillSettings`: Wrong types (string numbers) are errors; keep numbers numeric. [tested prod v38 2026-12-09]
 - `skillSettings`: Typos in key names are only warnings (`unknown-field`) and do nothing. [validator 2026-12-08]
-- `skillSettings`: Do not expect trigger-raised skills to give character XP; only natural level-ups did in tests. [tested]
-- `skillSettings`: Skill `attribute` must be in `attributeSettings.attributeNames` exactly (see attribute-settings.md). [tested]
+- `skillSettings`: Do not expect trigger-raised skills to give character XP; only natural level-ups did in tests. [tested prod v38 2026-12-09]
+- `skillSettings`: Skill `attribute` must be in `attributeSettings.attributeNames` exactly (see `attributeSettings` setting). [tested prod v38 2026-12-09]
 - `storySettings`: Over the limit. [validator 2026-12-08]
 - `storySettings`: Missing `worldBackground`. [not yet tested]
 - `storySettings`: Testing in an old game. [not yet tested]
@@ -18364,9 +18860,9 @@ The first line of every pitfall above, by item, with its evidence tag.
 - `gameplayMusicSettings`: A family needs one variant with a link; an empty variant fails. [validator 2026-12-08]
 - `gameplayMusicSettings`: Leaving `characterCreationTrackId` pointing at a removed family is an error. [validator 2026-12-08]
 - `gameplayMusicSettings`: Music links are not rehosted automatically. [not yet tested]
-- `attributeSettings`: Renaming attributes without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [not yet tested]
+- `attributeSettings`: Renaming attributes without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-08]
 - `attributeSettings`: Premade attributes above `maxStartingAttribute` are a publish-blocking error. [validator 2026-12-08]
-- `attributeSettings`: Confusing the two caps. [tested]
+- `attributeSettings`: Confusing the two caps. [not yet tested]
 - `attributeSettings`: Unknown inner shapes. [not yet tested]
 - `nameFilterSettings`: A string where an object belongs (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-08]
 - `nameFilterSettings`: String `replacements` crashes the limit check with `game-state.limit.validation-failed`. [validator 2026-12-08]
@@ -18374,7 +18870,7 @@ The first line of every pitfall above, by item, with its evidence tag.
 - `tipSettings`: Tips never show: `tipDisplayEnabled` is `false` by default, and a player may also have tips off. [not yet tested]
 - `tipSettings`: Impossible values (minimum above maximum, interval 0) validate; the engine's reaction is unknown. [validator 2026-12-08]
 - `tipSettings`: Removing a field is an error; send all five. [validator 2026-12-08]
-- `characterCreationSettings`: `customizationEnabled: false` with no premades leaves players nothing to pick (inferred, not tested). [tested]
+- `characterCreationSettings`: `customizationEnabled: false` with no premades leaves players nothing to pick (inferred, not tested). [not yet tested]
 - `characterCreationSettings`: Premade attributes must stay at or below `attributeSettings.maxStartingAttribute`. [not yet tested]
 - `characterCreationSettings`: A premade has no `skills` field; give skills through its traits. [not yet tested]
 - `authorSeeds`: Assuming a seed is picked by name. [not yet tested]
@@ -18396,158 +18892,158 @@ The first line of every pitfall above, by item, with its evidence tag.
 - `encounterElements`: A region described as dangerous got local trouble even when an encounter rule said otherwise. [not yet tested]
 - `randomNames`: Adding a `neutral` or other list only warns and has no known effect. [not yet tested]
 - `randomNames`: Removing a list is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-08]
-- `randomNames`: Overlap with `nameFilterSettings`: banned names are replaced by the filter, see name-filter-settings.md. [not yet tested]
-- `aiInstructions`: Counting characters as plain text. [tested]
+- `randomNames`: Overlap with `nameFilterSettings`: banned names are replaced by the filter, see `nameFilterSettings` setting. [not yet tested]
+- `aiInstructions`: Counting characters as plain text. [tested prod v38 2026-12-09]
 - `aiInstructions`: Draft passes, publish fails. [validator 2026-12-08]
 - `aiInstructions`: Typos in task names do nothing and give no warning. [validator 2026-12-08]
 - `aiInstructions`: Removing `aiInstructions` is an error; emptying it is not. [validator 2026-12-08]
-- `aiInstructions`: Trait narrative text is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not… [tested]
+- `aiInstructions`: Trait narrative text is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not… [tested prod v38 2026-12-09]
 - `aiInstructions`: Leaks. [tested prod]
-- `action`: Using `action` to catch exact commands misses variants. [tested]
+- `action`: Using `action` to catch exact commands misses variants. [tested prod v37 2026-10-19] [retest due]
 - `action`: A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`). [validator 2026-12-08]
 - `action-success-level`: Value is the tier name, not the id. [validator 2026-12-08]
 - `action-success-level`: Combining with `story` or `story-text` is the error `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). [validator 2026-12-08]
 - `action-success-level`: Renaming a tier leaves triggers inactive with only a warning. [validator 2026-12-08]
-- `action-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [validator 2026-10-19]
-- `action-text`: Case-insensitive flags such as `(?i)` are not supported. [tested]
-- `action-text`: Anchored patterns never match in a script's `check` because of the `Name:` prefix. [tested]
-- `day`: The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. [tested]
-- `day`: A script killed mid-turn once left the clock about 20 days behind the story. [tested]
-- `game-tick`: `equals 0` may miss the opening. [tested]
-- `game-tick`: Do not use the tick for in-game time; it ignores skips. [tested]
-- `known-entity`: An area id is invalid. [tested]
-- `known-entity`: To take a location away use `location-hidden`; `known-entity` set false does not. [tested]
-- `known-entity`: It cannot tell you whether a place is on the map: a hidden place still reads known. [tested]
-- `known-entity`: A reveal in the planning phase shows up in this condition one turn later. [tested]
+- `action-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [tested prod v37 2026-10-19] [retest due]
+- `action-text`: Case-insensitive flags such as `(?i)` are not supported. [tested prod v37 2026-10-19] [retest due]
+- `action-text`: Anchored patterns never match in a script's `check` because of the `Name:` prefix. [tested prod v37 2026-10-19] [retest due]
+- `day`: The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. [tested prod v38 2026-12-09]
+- `day`: A script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09]
+- `game-tick`: `equals 0` may miss the opening. [tested prod v38 2026-12-09]
+- `game-tick`: Do not use the tick for in-game time; it ignores skips. [tested prod v38 2026-12-09]
+- `known-entity`: An area id is invalid. [tested alpha v39 2026-12-09]
+- `known-entity`: To take a location away use `location-hidden`; `known-entity` set false does not. [tested alpha v39 2026-12-09]
+- `known-entity`: It cannot tell you whether a place is on the map: a hidden place still reads known. [tested alpha v39 2026-12-09]
+- `known-entity`: A reveal in the planning phase shows up in this condition one turn later. [tested alpha v39 2026-12-09]
 - `narrative-event-status`: A typo in `value` never matches and gives no warning. [validator 2026-12-08]
-- `narrative-event-status`: Relying on `completed` only; a `stopped` event never completes. [tested]
-- `npc-area`: A name value draws `invalid-reference`. [not yet tested]
+- `narrative-event-status`: Relying on `completed` only; a `stopped` event never completes. [tested prod v37 2026-10] [retest due]
+- `npc-area`: A name value draws `invalid-reference`. [validator 2026-12-08]
 - `npc-health`: `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select… [validator 2026-12-08]
-- `npc-health`: Assuming narrated wounds change health. [tested]
+- `npc-health`: Assuming narrated wounds change health. [tested prod v38 2026-12-09]
 - `npc-health-percent`: A percent versus fraction mistake would make the condition never or always match. [not yet tested]
-- `npc-in-combat`: Treating the flag as a steady fight state; it flickers. [tested]
+- `npc-in-combat`: Treating the flag as a steady fight state; it flickers. [tested prod v37 2026-11-14] [retest due]
 - `npc-in-combat`: `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-08]
 - `npc-in-party`: Party membership, location and scene strip are separate facts; a true here does not mean the NPC is on screen. [not yet tested]
 - `npc-in-party`: `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-08]
-- `npc-in-scene`: Checking an NPC by name in a script on v38: keys are ids. [tested v38]
-- `npc-in-scene`: A state-phase check after the story misses newly placed NPCs. [tested]
+- `npc-in-scene`: Checking an NPC by name in a script on v38: keys are ids. [tested prod v38 2026-12]
+- `npc-in-scene`: A state-phase check after the story misses newly placed NPCs. [tested prod v38 2026-12]
 - `npc-in-scene`: `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-08]
 - `npc-location`: On v38 location values are ids; comparing to a location name never matches. [not yet tested]
 - `npc-location`: `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-08]
-- `npc-realm`: A name value never matches and draws `invalid-reference`. [tested]
-- `npc-region`: A name value never matches and draws `invalid-reference`. [tested]
-- `npc-relationship`: Reading stage names with this condition; use npc-relationship-stage for names. [not yet tested]
+- `npc-realm`: A name value never matches and draws `invalid-reference`. [validator 2026-12-08]
+- `npc-region`: A name value never matches and draws `invalid-reference`. [validator 2026-12-08]
+- `npc-relationship`: Reading stage names with this condition; use `npc-relationship-stage` condition for names. [not yet tested]
 - `npc-relationship`: The old `relationship` field fails as `runtime-only-field`; use `initialRelationship` for the start and this condition to read. [validator 2026-12-08]
 - `npc-relationship-stage`: Renaming a stage leaves the trigger inactive with only a warning. [validator 2026-12-08]
 - `npc-type`: A type name draws `references missing npc-types "Townsfolk"` and never matches. [patch note, untested]
-- `party-area`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested]
-- `party-area`: When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested]
+- `party-area`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested alpha v39 2026-12-09]
+- `party-area`: When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested alpha v39 2026-12-09]
 - `party-area`: Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. [tested v38]
 - `party-area`: Same-name areas: compare ids, never names; on alpha the two "The Old Well" areas matched only their own ids. [tested alpha]
-- `party-area`: `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested]
-- `party-location`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested]
-- `party-location`: When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested]
-- `party-location`: Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. [tested v38]
-- `party-location`: A script that expects an id gets `"Wilderness"` outside locations, and on the arrival turn of some trips. [tested]
-- `party-region`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested]
-- `party-region`: When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested]
+- `party-area`: `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested alpha v39 2026-12-09]
+- `party-location`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v38 2026-12]
+- `party-location`: When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested prod v38 2026-12]
+- `party-location`: Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. [tested prod v38 2026-12]
+- `party-location`: A script that expects an id gets `"Wilderness"` outside locations, and on the arrival turn of some trips. [tested prod v38 2026-12]
+- `party-region`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v37 2026-10-19] [retest due]
+- `party-region`: When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested prod v37 2026-10-19] [retest due]
 - `party-region`: Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. [tested v38]
-- `player-item`: Comparing a per-character map as if it were a number. [tested]
-- `player-item`: Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). [validator 2026-12-08]
-- `player-level`: In multiplayer, which character's level is read is not tested. [tested]
+- `player-item`: Comparing a per-character map as if it were a number. [tested prod v37 2026-10] [retest due]
+- `player-item`: Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). [tested prod v37 2026-10] [retest due]
+- `player-level`: In multiplayer, which character's level is read is not tested. [not yet tested]
 - `player-resource`: Case matters: `"Health"` validates but warns `invalid-reference`; `"health"` is clean. [validator 2026-12-08]
 - `player-resource`: A resource that does not exist yet warns but still validates; it never matches. [validator 2026-12-08]
-- `player-traits`: Naming a trait by name in a script on v38 does nothing. [tested v38]
+- `player-traits`: Naming a trait by name in a script on v38 does nothing. [tested prod v38 2026-12]
 - `player-traits`: A trait named like a lore entry failed on older worlds (Oct 2026) and worked on v38 prod (Dec 2026). [tested prod v38 2026-12]
-- `read-boolean`: Gating a follow-up on a flag written by a typed effect in the same turn sees false. [tested]
-- `read-boolean`: Ending a one-shot by setting `skip = true` in its script left a non-recurring trigger firing every turn. [tested]
-- `read-boolean`: To clear a stored value, set it to `""`; `delete storage[key]` did not stick. [tested]
-- `read-number`: The narrator cannot keep a tally over many turns. [tested]
-- `read-number`: Same-turn writes by typed effects are not seen by other triggers (see read-boolean). [tested]
-- `skill-value`: Using the skill name: warns and never matches. [tested]
+- `read-boolean`: Gating a follow-up on a flag written by a typed effect in the same turn sees false. [tested prod v38 2026-12-09]
+- `read-boolean`: Ending a one-shot by setting `skip = true` in its script left a non-recurring trigger firing every turn. [tested prod v38 2026-12-09]
+- `read-boolean`: To clear a stored value, set it to `""`; `delete storage[key]` did not stick. [tested prod v38 2026-12-09]
+- `read-number`: The narrator cannot keep a tally over many turns. [tested prod v37 2026-11] [retest due]
+- `read-number`: Same-turn writes by typed effects are not seen by other triggers (see `read-boolean` condition). [tested prod v37 2026-11] [retest due]
+- `skill-value`: Using the skill name: warns and never matches. [tested prod v38 2026-12-09]
 - `skill-value`: `value` as a string is a schema error. [validator 2026-12-08]
 - `story`: A `story` condition on the same trigger as `action-success-level` is an error: `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). [validator 2026-12-08]
 - `story`: A query longer than 1,000 characters passes the draft stage and fails publish with `game-state.limit.trigger-item-text`. [validator 2026-12-08]
-- `story`: A recap of an earlier event can satisfy the question. [tested]
-- `story-start`: Using the start's name instead of its id: the probe example uses the id. [tested]
+- `story`: A recap of an earlier event can satisfy the question. [tested prod v37 2026-11-13] [retest due]
+- `story-start`: Using the start's name instead of its id: the probe example uses the id. [not yet tested]
 - `story-text`: `story-text` together with `action-success-level` on one trigger is an error: `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-08]
 - `story-text`: Anchoring a regex with `^` fails because of the `Narrator:` label and tags. [validator 2026-12-08]
-- `story-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [validator 2026-10-19]
+- `story-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [tested v37 2026-10-19] [retest due]
 - `time-of-day`: The validator has no `season` or `weather` condition type. [validator 2026-12-08]
-- `time-of-day`: Field notes written in Oct 2026 (v36-v37) say no effect sets the band. [tested prod v38 2026-10-26]
-- `day`: The narration moves the clock too. [tested]
-- `day`: Timing. [tested]
-- `day`: Startup. [tested]
+- `time-of-day`: Field notes written in Oct 2026 (v36-v37) say no effect sets the band. [tested prod v37 2026-10-26] [retest due]
+- `day`: The narration moves the clock too. [tested prod v37 2026-10-27] [retest due]
+- `day`: Timing. [tested prod v37 2026-10-27] [retest due]
+- `day`: Startup. [tested prod v37 2026-10-27] [retest due]
 - `day`: Function values. [validator 2026-12-08]
-- `end-game`: Empty `end` text still ends the game but gives a generic closing paragraph. [tested]
+- `end-game`: Empty `end` text still ends the game but gives a generic closing paragraph. [tested prod v38 2026-12-09]
 - `end-game`: Wrong enum value: `game-state.schema.invalid-value`. [validator 2026-12-08]
 - `end-game`: Not `game-over`. [validator 2026-12-08]
 - `item-add`: Missing item id (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items "zzZZ9999"`. [validator 2026-12-08]
-- `item-add`: Double handing. [tested]
+- `item-add`: Double handing. [tested prod v37 2026-10-24] [retest due]
 - `item-add`: A script-created item record. [tested v38]
 - `item-add`: There is no `item-tier` effect (it failed validation). [validator 2026-12-08]
 - `item-remove`: Missing item id or an item name: warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-08]
-- `item-remove`: Double charge in shops: let the trigger own the whole purchase or pull it. [tested]
-- `item-remove`: A status that arrives with an item (a license): remove the previous version in the same trigger that grants the new one. [tested]
+- `item-remove`: Double charge in shops: let the trigger own the whole purchase or pull it. [tested prod v37 2026-10-24] [retest due]
+- `item-remove`: A status that arrives with an item (a license): remove the previous version in the same trigger that grants the new one. [tested prod v37 2026-10-24] [retest due]
 - `known-entity`: An area id draws the warning `game-state.invariant.invalid-reference`: "references missing known NPCs, factions, realms, regions, or locations". [validator 2026-12-08]
-- `known-entity`: Hidden wins over known. [tested]
-- `known-entity`: Realms and regions have no hidden effect; `known-entity` is the only trigger control. [tested]
-- `known-entity`: Same-turn reads: a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). [tested]
-- `known-entity`: No notice: the reveal is silent (no card); have the story or a story note say what the party learned. [tested]
+- `known-entity`: Hidden wins over known. [tested prod v38 2026-12-09]
+- `known-entity`: Realms and regions have no hidden effect; `known-entity` is the only trigger control. [tested prod v38 2026-12-09]
+- `known-entity`: Same-turn reads: a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). [tested prod v38 2026-12-09]
+- `known-entity`: No notice: the reveal is silent (no card); have the story or a story note say what the party learned. [tested prod v38 2026-12-09]
 - `location-hidden`: A region or area id draws the warning `game-state.invariant.invalid-reference` ("references missing locations"). [validator 2026-12-08]
 - `location-hidden`: A story start whose only location is hidden draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it. [validator 2026-12-08]
 - `location-hidden`: No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition; all fail as unknown types on every branch. [validator 2026-12-08]
 - `location-hidden`: Hiding the place the party is in shows no change until the party leaves (alpha v39, v37 notes agree). [tested alpha v39]
-- `location-hidden`: Hidden is not unknown: the `known-entity` condition stays true for a hidden place. [tested]
+- `location-hidden`: Hidden is not unknown: the `known-entity` condition stays true for a hidden place. [tested prod v38 2026-12-09]
 - `location-hidden`: Do not check the save (`Discovery.hidden`) to see whether a place is hidden on alpha: it did not show a hide set during play. [tested alpha]
 - `location-image`: Off-site link or empty value: error `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL." Use the full official link. [validator 2026-12-08]
 - `location-image`: An `area` outside the location: error `game-state.invariant.trigger-location-image-area` ("Area ... [validator 2026-12-08]
 - `location-image`: A region id as `location`: warning "references missing locations". [validator 2026-12-08]
-- `location-image`: Reset: pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested]
-- `location-image`: Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested]
+- `location-image`: Reset: pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested prod v38 2026-12-09]
+- `location-image`: Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested prod v38 2026-12-09]
 - `location-move`: Far from the region center: the validator warns `invalid-map` when a location is more than 50 units from the region's center. [validator 2026-12-08]
 - `location-move`: A name instead of an id (the alpha note's example uses a display name): warning "references missing locations". [validator 2026-12-08]
 - `location-move`: Missing region id: warning "references missing regions". [validator 2026-12-08]
 - `location-move`: There is no `region-move` or `area-move`; both fail as unknown types. [validator 2026-12-08]
-- `location-move`: A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested]
-- `location-move`: Action text that sounds like travel ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. [tested]
+- `location-move`: A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested prod v38 2026-12-09]
+- `location-move`: Action text that sounds like travel ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. [tested prod v38 2026-12-09]
 - `location-move`: Moving a location alone does not discover its new region (alpha, party not aboard). [tested alpha]
-- `lose-game`: A health check: no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). [tested]
+- `lose-game`: A health check: no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). [tested prod v38 2026-12-09]
 - `lose-game`: Wrong enum value: `game-state.schema.invalid-value`. [validator 2026-12-08]
 - `music-track-clear`: Stray clears release other events' pinned tracks. [not yet tested]
 - `music-track-clear`: Extra `trackId` only produces an unknown-field warning and is ignored. [validator 2026-12-08]
 - `music-track-set`: Unknown family: error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a… [validator 2026-12-08]
 - `music-track-set`: Case matters: `"calm"` failed, `"Calm"` passed. [not yet tested]
 - `music-track-set`: Replacing the catalog removes the stock families, so `"Fighting"` then fails with the same error. [validator 2026-12-08]
-- `music-track-set`: Note the stock spelling "Travelling" (field notes note). [tested]
+- `music-track-set`: Note the stock spelling "Travelling" (field notes note). [not yet tested]
 - `narrative-event-start`: Missing event id: warning `game-state.invariant.invalid-reference`, `references missing narrative-events "evnt0001"`. [validator 2026-12-08]
-- `narrative-event-start`: Script-pushed starts are not resumed by Voyage's auto-resume; use the typed effect. [tested]
-- `narrative-event-start`: A start that needs the party on site misses players who are elsewhere; start the event wherever the player is for events they must attend. [tested]
-- `narrative-event-start`: No stop effect: plan for a live event to finish. [tested]
+- `narrative-event-start`: Script-pushed starts are not resumed by Voyage's auto-resume; use the typed effect. [tested prod v38 2026-12-09]
+- `narrative-event-start`: A start that needs the party on site misses players who are elsewhere; start the event wherever the player is for events they must attend. [tested prod v38 2026-12-09]
+- `narrative-event-start`: No stop effect: plan for a live event to finish. [tested prod v38 2026-12-09]
 - `npc-health`: `satisfyingNPCs` without a selecting condition: error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or… [validator 2026-12-08]
-- `npc-health`: Narrated wounds are often not in engine health; the engine's own heal can refill the patient. [tested]
-- `npc-health`: Off-scene harm from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger. [tested]
-- `npc-in-party`: Not enough on its own to keep an NPC in the scene (see above). [tested]
-- `npc-in-party`: Large casts: party NPCs level with the party, which may not suit them. [tested]
+- `npc-health`: Narrated wounds are often not in engine health; the engine's own heal can refill the patient. [tested prod v38 2026-12-09]
+- `npc-health`: Off-scene harm from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger. [tested prod v38 2026-12-09]
+- `npc-in-party`: Not enough on its own to keep an NPC in the scene (see above). [tested prod v38 2026-12-09]
+- `npc-in-party`: Large casts: party NPCs level with the party, which may not suit them. [tested prod v38 2026-12-09]
 - `npc-in-party`: Removal leaves the NPC nearby (prod note Sep 28), so `set` false does not send them away; use `npc-placement` `moveAway` for that. [tested prod]
 - `npc-placement`: `moveTo` without a valid area: error `game-state.invariant.trigger-npc-placement`: `destination is unusable: Area "" not found in location "loc00001"`. [validator 2026-12-08]
-- `npc-placement`: Placing is not showing: setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`. [tested]
-- `npc-placement`: Over 10 effects: split big group moves across follower triggers; put the story note first. [tested]
-- `npc-placement`: State-phase timing: the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable. [tested]
-- `npc-placement`: Compare ids, not names when a script checks `party-location` in v38. [tested v38]
+- `npc-placement`: Placing is not showing: setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`. [tested prod v38 2026-12-09]
+- `npc-placement`: Over 10 effects: split big group moves across follower triggers; put the story note first. [tested prod v38 2026-12-09]
+- `npc-placement`: State-phase timing: the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable. [tested prod v38 2026-12-09]
+- `npc-placement`: Compare ids, not names when a script checks `party-location` in v38. [tested prod v38 2026-12-09]
 - `npc-portrait`: Short link: a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the… [validator 2026-12-08]
 - `npc-portrait`: Key mismatch: a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-08]
 - `npc-portrait`: Link over 510 characters fails at publish only; a draft accepts it. [validator 2026-12-08]
 - `npc-portrait`: Record versus trigger link forms: record image fields store short links; the effect needs the full form. [not yet tested]
-- `npc-relationship`: No stage effect. [tested]
+- `npc-relationship`: No stage effect. [tested prod v38 2026-12-09]
 - `npc-relationship`: Do not use the old `relationship` record field; it fails as `runtime-only-field`. [validator 2026-12-08]
 - `npc-relationship`: `satisfyingNPCs` needs a selecting condition (`game-state.invariant.trigger-npc-selector`). [validator 2026-12-08]
 - `party-area`: The narrator can override it by writing its own arrival into another area on the same turn, or by keeping the party where it was (alpha v39). [tested alpha v39]
 - `party-area`: Value is an id. [validator 2026-12-08]
-- `party-area`: Do not key one-shot moves on the old area; use `party-location`. [tested]
+- `party-area`: Do not key one-shot moves on the old area; use `party-location`. [tested prod v37 2026-11-17] [retest due]
 - `party-location`: Names versus ids. [tested v38]
-- `party-location`: Only party members travel with the player; move other NPCs with `npc-placement` after arrival. [tested]
-- `party-location`: State-phase moves show next turn. [tested]
+- `party-location`: Only party members travel with the player; move other NPCs with `npc-placement` after arrival. [tested alpha v39 2026-12-09]
+- `party-location`: State-phase moves show next turn. [tested alpha v39 2026-12-09]
 - `party-location`: The narrator can undo it (alpha v39): when the turn's narration keeps the party where it was, the move does not stick, although same-turn state-phase conditions see the new place. [tested alpha v39]
 - `party-location`: Unknown id: not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-08]
 - `party-next-step-set`: Both fields are required; leaving out `source` or `text` fails the shape. [validator 2026-12-08]
@@ -18561,53 +19057,53 @@ The first line of every pitfall above, by item, with its evidence tag.
 - `player-abilities`: JSON has no function type, so the `<function1>` value the validator lists for other `player-*` effects does not apply here (`value` is a plain string). [validator 2026-12-08]
 - `player-attribute`: `player-attribute` is not a condition type; the validator rejects it there. [validator 2026-12-08]
 - `player-attribute`: A string or object `value` fails with `game-state.schema.invalid-value` (seen for `player-level`; the validator lists the same value type here). [validator 2026-12-08]
-- `player-attribute`: Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999). [tested]
+- `player-attribute`: Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999). [tested prod v38 2026-12-09]
 - `player-experience`: The old field note "there is no XP effect on production (`player-xp` is rejected)" is still right about the name: `player-xp` is not a type. [not yet tested]
 - `player-experience`: `player-experience` is not a condition type; the validator rejects it there. [validator 2026-12-08]
 - `player-experience`: Quest and event steps give about 150 to 190 XP each (September 2026 play); size trigger XP against that. [not yet tested]
 - `player-experience`: Skills raised by a `player-skill` trigger give no character XP, so do not expect this effect to be implied. [not yet tested]
 - `player-level`: At the very start of a game, one `player-level set` showed 19 Level Up cards on one story start (Nov 2026 test world). [tested 2026-11]
 - `player-level`: A `player-level` check from a script can return an object keyed by player instead of a number (v37, 2026-11-24). [tested v37 2026-11-24] [retest due]
-- `player-level`: Do not send a number as a string. [tested]
-- `player-level`: Skill and trait rewards come from `progressionSettings`, not from this effect, but the level-up gives them as usual. [tested]
-- `player-skill`: `player-skill` is not a condition type. [tested]
-- `player-skill`: A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. [tested]
+- `player-level`: Do not send a number as a string. [tested prod v38 2026-12-09]
+- `player-level`: Skill and trait rewards come from `progressionSettings`, not from this effect, but the level-up gives them as usual. [tested prod v38 2026-12-09]
+- `player-skill`: `player-skill` is not a condition type. [tested prod v38 2026-12-09]
+- `player-skill`: A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. [tested prod v38 2026-12-09]
 - `player-skill`: A string or object `value` fails with `game-state.schema.invalid-value`. [validator 2026-12-08]
-- `player-traits`: A script that pushes `{type: 'player-traits', value: '<new trait name>'}` for a record whose id the server generated silently does nothing; `check({type: 'player-traits'})` shows the id. [tested]
-- `player-traits`: A trait added to two copies of one world through PUT got a different id in each. [tested]
-- `player-traits`: `value` is an id on v38, not a name. [tested v38]
+- `player-traits`: A script that pushes `{type: 'player-traits', value: '<new trait name>'}` for a record whose id the server generated silently does nothing; `check({type: 'player-traits'})` shows the id. [tested prod v38 2026-12-09]
+- `player-traits`: A trait added to two copies of one world through PUT got a different id in each. [tested prod v38 2026-12-09]
+- `player-traits`: `value` is an id on v38, not a name. [tested prod v38 2026-12-09]
 - `quest-accept`: A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. [validator 2026-12-08]
-- `quest-accept`: Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested]
-- `quest-accept`: Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested]
-- `quest-complete`: Completing an `available` quest does nothing, and the offer card reappears. [tested]
+- `quest-accept`: Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested prod v38 2026-12-09]
+- `quest-accept`: Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested prod v38 2026-12-09]
+- `quest-complete`: Completing an `available` quest does nothing, and the offer card reappears. [tested prod v38 2026-12-09]
 - `quest-complete`: No effect fails, abandons, expires or rejects a quest: `quest-fail`, `quest-abandon`, `quest-expire` and `quest-reject` are not in the validator's lists. [validator 2026-12-08]
 - `quest-complete`: A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
 - `quest-init`: A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
-- `quest-init`: The player's wording can accept an open offer on its own (see `quest-accept`); an offer made here may be accepted by an action such as "I offer to help". [tested]
+- `quest-init`: The player's wording can accept an open offer on its own (see `quest-accept`); an offer made here may be accepted by an action such as "I offer to help". [tested prod v38 2026-12-09]
 - `quest-init`: A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. [validator 2026-12-08]
-- `quest-next-step-set`: The probe lists `source` as required (not tested without it). [tested]
+- `quest-next-step-set`: The probe lists `source` as required (not tested without it). [not yet tested]
 - `quest-next-step-set`: A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
 - `quest-next-step-set`: Without a quest, use `party-next-step-set`. [not yet tested]
 - `quest-plan`: A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
-- `quest-plan`: Planned does not mean offered; use `quest-init` to put it on offer. [tested]
-- `story`: A note over 1,000 characters passes a draft validation and fails at publish. [validator 2026-12-08]
-- `story`: Do not put an example value or a number in a story note that you do not want repeated; example values get copied into the story. [tested]
+- `quest-plan`: Planned does not mean offered; use `quest-init` to put it on offer. [tested prod v38 2026-12-09]
+- `story`: A note over 1,000 characters passes a draft validation and fails at publish. [tested prod v38 2026-12-09]
+- `story`: Do not put an example value or a number in a story note that you do not want repeated; example values get copied into the story. [tested prod v38 2026-12-09]
 - `story`: `story-text` and `story` are condition types; `story-text` is not an effect (the validator lists it as not an effect type). [validator 2026-12-08]
-- `story`: Put the most important effect first so the 10-effect cap cuts something else. [tested]
-- `time-of-day`: The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. [tested]
-- `time-of-day`: There are only seven values; `season` and `weather` are not accepted. [tested]
-- `time-of-day`: Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested]
+- `story`: Put the most important effect first so the 10-effect cap cuts something else. [tested prod v38 2026-12-09]
+- `time-of-day`: The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. [tested prod v38 2026-12-09]
+- `time-of-day`: There are only seven values; `season` and `weather` are not accepted. [tested prod v38 2026-12-09]
+- `time-of-day`: Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09]
 - `time-of-day`: The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-08]
-- `win-game`: If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested]
-- `win-game`: Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. [tested]
-- `win-game`: A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested]
-- `write-boolean`: Do not gate a follow-up trigger on a flag written by its starter in the same turn. [tested]
-- `write-boolean`: Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested]
-- `write-boolean`: Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested]
-- `write-boolean`: Gate one-shot triggers with a `read-boolean ... [tested]
-- `write-number`: The counter moves on the next turn for other triggers' conditions, not the same turn. [tested]
-- `write-number`: A script's direct storage write can be lost when a later script in the phase is killed; push the effect object too. [tested]
-- `write-number`: Do not run narrator rules for multi-turn rosters; a counter plus per-step notes held where rules did not. [tested]
+- `win-game`: If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested prod v38 2026-12-09]
+- `win-game`: Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. [tested prod v38 2026-12-09]
+- `win-game`: A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested prod v38 2026-12-09]
+- `write-boolean`: Do not gate a follow-up trigger on a flag written by its starter in the same turn. [tested prod v38 2026-12-09]
+- `write-boolean`: Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested prod v38 2026-12-09]
+- `write-boolean`: Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested prod v38 2026-12-09]
+- `write-boolean`: Gate one-shot triggers with a `read-boolean ... [tested prod v38 2026-12-09]
+- `write-number`: The counter moves on the next turn for other triggers' conditions, not the same turn. [tested prod v38 2026-12-09]
+- `write-number`: A script's direct storage write can be lost when a later script in the phase is killed; push the effect object too. [tested prod v38 2026-12-09]
+- `write-number`: Do not run narrator rules for multi-turn rosters; a counter plus per-step notes held where rules did not. [tested prod v38 2026-12-09]
 
 ## 11. Freshness
 

@@ -50,25 +50,25 @@ This is the blank-world value with the text shortened. Not validated as written 
 
 Tested on a private production test world, engine v38, 2026-12-08 and 2026-12-09. [tested prod v38 2026-12-09]
 
-**`permadeath: false`.** A trigger set the player's health to 0. The game did not end. [tested]
+**`permadeath: false`.** A trigger set the player's health to 0. The game did not end. [tested prod v38 2026-12-09]
 
-1. A card "You Are Near Death" with a Continue button; the action box was disabled. [tested]
-2. Continue led to "You Are Dying" with a Recover button; health still 0, box still disabled. [tested]
-3. Recover played a knock-out scene. The story jumped to the next morning at the inn, the day counter went from 1 to 2, health came back to 28 of 80 (56 after the narration's own healing), and the closing line that the `death` instructions asked for appeared in that scene. [tested]
-4. The player could type again. [tested]
+1. A card "You Are Near Death" with a Continue button; the action box was disabled. [tested prod v38 2026-12-09]
+2. Continue led to "You Are Dying" with a Recover button; health still 0, box still disabled. [tested prod v38 2026-12-09]
+3. Recover played a knock-out scene. The story jumped to the next morning at the inn, the day counter went from 1 to 2, health came back to 28 of 80 (56 after the narration's own healing), and the closing line that the `death` instructions asked for appeared in that scene. [tested prod v38 2026-12-09]
+4. The player could type again. [tested prod v38 2026-12-09]
 
-**`permadeath: true`** (second game, same world). [tested]
+**`permadeath: true`** (second game, same world). [tested prod v38 2026-12-09]
 
-1. "You Are Near Death" with Continue. [tested]
-2. "You Are Dying" with Continue again; no Recover button. [tested]
-3. The character was marked Dead. The narration described the death and then a past-tense epilogue. Its last line was the closing sentence from the `endGame.lose` instructions. [tested]
-4. A "You Lost" banner with Play Again appeared; the text box was disabled and read-only. [tested]
+1. "You Are Near Death" with Continue. [tested prod v38 2026-12-09]
+2. "You Are Dying" with Continue again; no Recover button. [tested prod v38 2026-12-09]
+3. The character was marked Dead. The narration described the death and then a past-tense epilogue. Its last line was the closing sentence from the `endGame.lose` instructions. [tested prod v38 2026-12-09]
+4. A "You Lost" banner with Play Again appeared; the text box was disabled and read-only. [tested prod v38 2026-12-09]
 
-Other live facts: [tested]
+Other live facts: [tested prod v38 2026-12-09]
 
-- Health stayed at 0 through the whole flow. [tested]
-- The game setup offered no permadeath choice in either game (Customize Settings had only Difficulty, Narration and Narration Speed). The world setting alone decides. [tested]
-- A `player-resource` condition on `health` with `lessThanOrEqual 0` matched on the turn health reached 0. [tested]
+- Health stayed at 0 through the whole flow. [tested prod v38 2026-12-09]
+- The game setup offered no permadeath choice in either game (Customize Settings had only Difficulty, Narration and Narration Speed). The world setting alone decides. [tested prod v38 2026-12-09]
+- A `player-resource` condition on `health` with `lessThanOrEqual 0` matched on the turn health reached 0. [tested prod v38 2026-12-09]
 - Field notes (v37, 2026-10) saw the same three steps in an earlier world: "unable to act" with Continue, "You Are Dying ... Select Recover", then Recover wakes the character at about 35% health. [tested v37 2026-10] [retest due]
 
 Not tested yet: a party member or companion reaching 0 (field notes say companions stay out of the death flow but never saw it happen), the length limit of `instructions`, ordinary non-lethal injury scenes (the patch notes say `instructions` guides revivals and the permadeath ending, not ordinary injuries), and what happens when the health resource's `usageInstructions` are rewritten. Multiplayer is not tested by policy. [not yet tested]
@@ -76,10 +76,10 @@ Not tested yet: a party member or companion reaching 0 (field notes say companio
 ### Pitfalls
 
 - **Expecting a player-facing permadeath toggle.** There is none; set `permadeath` in the world. [validator 2026-12-08]
-- **Rewriting the health Resource and losing the death rules.** The blank health resource's `usageInstructions` say healing clears Near Death/Dying, that in non-permadeath games explicit healing can revive a Dead character but rest cannot, that in permadeath games a Dead character cannot be revived, and that Recover/Revive restore 35% of max health. Keep what your world needs when you edit it. [tested]
+- **Rewriting the health Resource and losing the death rules.** The blank health resource's `usageInstructions` say healing clears Near Death/Dying, that in non-permadeath games explicit healing can revive a Dead character but rest cannot, that in permadeath games a Dead character cannot be revived, and that Recover/Revive restore 35% of max health. Keep what your world needs when you edit it. [tested prod v38 2026-12-09]
 - **Missing `instructions`.** Validator error `Expecting string at 0.death.instructions`. Send an empty string if you want none. [validator 2026-12-08]
-- **Old worlds.** The knock-out text became the default for new worlds in October; existing worlds keep what they saved. [tested]
-- **Health losses follow the health resource's `usageInstructions`**, not the action-resolution instructions (`generateActionInfo`); a narrated injury counted as a deduction in tests. [tested]
+- **Old worlds.** The knock-out text became the default for new worlds in October; existing worlds keep what they saved. [tested prod v38 2026-12-09]
+- **Health losses follow the health resource's `usageInstructions`**, not the action-resolution instructions (`generateActionInfo`); a narrated injury counted as a deduction in tests. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

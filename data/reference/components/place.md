@@ -20,7 +20,7 @@ On prod and beta there is no `Place` component. Those branches keep four separat
 ## Where it lives
 
 - An entity under `initialGameState.entities.<id>.components.Place`, always sent as `{}`.
-- Companions it needs: exactly one of `Realm`, `Region`, `Location`, `Area`; plus `Name` and `Description`. See [name](name.md), [description](description.md). On compatibility revision 2 a `Transform` was required too; on revision 3 the server manages `Transform` (see [transform](transform.md)).
+- Companions it needs: exactly one of `Realm`, `Region`, `Location`, `Area`; plus `Name` and `Description`. See [`Name` record](name.md), [`Description` record](description.md). On compatibility revision 2 a `Transform` was required too; on revision 3 the server manages `Transform` (see [`Transform` record](transform.md)).
 - The parent link, compatibility revision 3 (alpha since 2026-12-09): it sits in the role component: `Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`. On revision 2 it was `Transform.parentId`.
 - Other entities point at a place by its entity id: the role's parent field, `Location.entryAreaId`, `PlacePaths.placeIds`, `NPC.currentLocation`, `StoryStart.locations`.
 - The agent guide does not list `Place` in its component table. The field survey and the validator both show it.
@@ -58,7 +58,7 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, two ru
 - Places built from `Place` entities appeared everywhere a player sees places: the story header showed "Location — Area" (for example "Brightwater — Glassmarket Square"), the map showed the realm name in its realm selector and the region name as the map title, known locations showed as named pins, and Travel Update and location cards used the place names.
 - Undiscovered places did not show their names: the map showed "Unknown" and "?" pins (accessible names "Unexplored region" and "Unknown location"). After a reveal, one "Unknown" pin took the revealed location's name.
 - In the save (State Editor, read-only), each location carried `Location` `{entryAreaId, parentRegion}`, `Place`, `Name`, `Description`, a full `Transform` (position, rotation, scale), an `Order` number (0, 1, 2 ... in world order) and an empty `MemoryEmbedding` component, plus whatever optional components were authored. `Order` and `MemoryEmbedding` were added by the server.
-- The engine created a new area during play under a location: the area had a random 8-character id, a `Name` and a parent location (see [detail-generation](detail-generation.md)).
+- The engine created a new area during play under a location: the area had a random 8-character id, a `Name` and a parent location (see [`DetailGeneration` record](detail-generation.md)).
 
 Not tested yet: the journal's World lists (Regions, Locations) for places; the sub-lists did not open in the test browser.
 
@@ -73,12 +73,12 @@ Not tested yet: the journal's World lists (Regions, Locations) for places; the s
 
 - alpha, compatibility revision 3 (seen 2026-12-09): parents in the role components (`Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`); `Transform` is server-managed. A revision-2 upload is converted by the server.
 - alpha, compatibility revision 2 (2026-12-08): place entities with `Transform.parentId` as the parent link.
-- prod and beta (document v38): separate `Realm`, `Region`, `Location` and `Area` records with their own fields. See [realm](realm.md), [region](region.md), [location](location.md), [area](area.md).
+- prod and beta (document v38): separate `Realm`, `Region`, `Location` and `Area` records with their own fields. See [`Realm` record](realm.md), [`Region` record](region.md), [`Location` record](location.md), [`Area` record](area.md).
 - A save through the alpha host can upgrade a world beyond what production accepts (agent guide, "Environment compatibility"). Keep one branch per world.
 
 ## Related
 
-[realm](realm.md), [region](region.md), [location](location.md), [area](area.md), [name](name.md), [description](description.md), [transform](transform.md), [discovery](discovery.md), [place-paths](place-paths.md), scene-images, [secrets](secrets.md), [detail-generation](detail-generation.md), [../systems/places.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+[`Realm` record](realm.md), [`Region` record](region.md), [`Location` record](location.md), [`Area` record](area.md), [`Name` record](name.md), [`Description` record](description.md), [`Transform` record](transform.md), [`Discovery` record](discovery.md), [`PlacePaths` record](place-paths.md), `SceneImages` record, [`Secrets` record](secrets.md), [`DetailGeneration` record](detail-generation.md), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
 
 ## Evidence
 

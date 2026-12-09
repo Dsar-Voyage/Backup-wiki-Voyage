@@ -21,7 +21,7 @@ How an area names its location differs by branch:
 | prod, beta (v38) | The location lists the area: `"areas": { "<areaId>": true }` | `"areas": { "area0001": true, "area0002": true }` |
 | alpha (v39) | The area names the location: `Transform.parentId` | `"parentId": "loc00001"` |
 
-More on both layouts is in [Places](../guides/places.md#on-alpha-v39) and [Building with v38 entities](../guides/v38-entities.md).
+More on both layouts is in [Places](places.md#on-alpha-v39) and [Building with v38 entities](v38-entities.md).
 
 ## What the validator says
 
@@ -62,7 +62,7 @@ A world document with a top-level `unassignedAreas` key, even an empty list, was
 Could not import initialGameState: Unsupported V38 layout: compatibility revision 7 contains top-level entity lists (unassignedAreas -> Area). In the current format each record belongs under entities[id].components.<Type>, using the component named for its list. An older-format document is converted only when it keeps its original heroesVersion and compatibilityRevision.
 ```
 
-That was prod's wording; alpha named a different compatibility revision. The message says an older-format document is converted only when it keeps its original `heroesVersion` and `compatibilityRevision`. We have not tested that conversion. To move an old file by hand, make each unassigned area an `Area` entity and give it a location, as above. See [API errors](../reference/api-errors.md) for the 400 family.
+That was prod's wording; alpha named a different compatibility revision. The message says an older-format document is converted only when it keeps its original `heroesVersion` and `compatibilityRevision`. We have not tested that conversion. To move an old file by hand, make each unassigned area an `Area` entity and give it a location, as above. See [API errors](api-errors.md) for the 400 family.
 
 ## How to fix an orphan area
 
@@ -136,4 +136,4 @@ Validation shows the records are well formed. It does not show how the area play
 - An area listed by two locations gives a misleading "has no record" error.
 - A top-level `unassignedAreas` list is refused with 400 `invalid_game_state`; convert each entry to an `Area` entity.
 
-**Read more:** [Places: hidden, discovered and moving](../guides/places.md), [Building with v38 entities](../guides/v38-entities.md), [Building and saving a world](../guides/save-a-world.md), [Validator messages](../messages.html).
+**Read more:** [Places: hidden, discovered and moving](places.md), [Building with v38 entities](v38-entities.md), [Building and saving a world](save-a-world.md), [Validator messages](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html).

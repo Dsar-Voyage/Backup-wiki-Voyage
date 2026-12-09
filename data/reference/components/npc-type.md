@@ -55,7 +55,7 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ## How it works in play
 
-Only partial live evidence: NPCs inherit their type's damage arrays at runtime (see [../systems/combat-damage.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)). Sep 2026: an encounter NPC got a type the world did not define, and players saw location, faction and tier in the NPC popup, not the type. A December 2026 prod v38 run checked `npc-type` as a condition: it matched when the value was the type id (`ntyp0001`) and never with a name.
+Only partial live evidence: NPCs inherit their type's damage arrays at runtime (see [How damage and healing are calculated](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)). Sep 2026: an encounter NPC got a type the world did not define, and players saw location, faction and tier in the NPC popup, not the type. A December 2026 prod v38 run checked `npc-type` as a condition: it matched when the value was the type id (`ntyp0001`) and never with a name.
 
 Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` values on a hit; `successBonus` default vs NPC override in a skill check.
 
@@ -72,7 +72,7 @@ Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` va
 
 ## Related
 
-[npc](npc.md), [template](template.md), [../conditions/npc-type.md](../conditions/npc-type.md), [../settings/combat-settings.md](../settings/combat-settings.md), [../systems/combat-damage.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html), [../systems/skill-checks.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html), [../systems/factions-and-lore.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)
+[`NPC` record](npc.md), [`Template` record](template.md), [`npc-type` condition](../conditions/npc-type.md), [`combatSettings` setting](../settings/combat-settings.md), [How damage and healing are calculated](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html), [Skill checks, success tiers and skills](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html), [Factions, NPC types, lore and relationships](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)
 
 ## Evidence
 

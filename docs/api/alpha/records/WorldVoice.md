@@ -11,7 +11,7 @@ A World Voice is a reusable voice for character dialogue. Its `voiceTag` names a
 ### Where it lives
 
 - Entity with a `WorldVoice` component plus `Template` (world definition). 294 surveyed. Same on all branches. [survey]
-- Used by `NPC.worldVoiceId` and `PremadeCharacter.worldVoiceId` (a bad id is an `invalid-reference` warning). `worldVoiceId` overrides the record's `voiceTag` (field notes, v37). [validator 2026-12-08]
+- Used by `NPC.worldVoiceId` and `PremadeCharacter.worldVoiceId` (a bad id is an `invalid-reference` warning). `worldVoiceId` overrides the record's `voiceTag` (field notes, v37). [tested v37] [retest due]
 - `exposeInCharacterCreation: true` offers it in the player's voice picker. [official]
 ### Fields
 
@@ -42,7 +42,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-The validator checks types, not ranges (semitones 999 validated). Field notes note (v37): once `eq` is used, all six bands are required, though the wiki lists them optional; unused bands go in with `enabled: false`. An empty `WorldVoice` validated. [validator 2026-12-08]
+The validator checks types, not ranges (semitones 999 validated). Field notes note (v37): once `eq` is used, all six bands are required, though the wiki lists them optional; unused bands go in with `enabled: false`. An empty `WorldVoice` validated. [tested v37] [retest due]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -81,4 +81,4 @@ Evidence:
 - Live play: one large world, Oct 2026 (voices article). Field notes.
 - Patch notes: Prod 2.64.0 Dec 5, Beta Dec 4, Alpha Dec 3 and Dec 7, 2026.
 
-Key rule: Keep `"Template": {}` on every WorldVoice. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

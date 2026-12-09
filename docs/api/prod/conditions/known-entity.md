@@ -20,7 +20,7 @@ Checks whether the player has discovered a realm, region, location, faction or N
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-08]
 
 ### Shape
 
@@ -28,8 +28,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -45,15 +43,15 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 ### Pitfalls
 
-- An area id is invalid. Fix: use the location, region or realm id. [tested]
-- To take a location away use `location-hidden`; `known-entity` set false does not. [tested]
-- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested]
-- A reveal in the planning phase shows up in this condition one turn later. [tested]
+- An area id is invalid. Fix: use the location, region or realm id. [tested alpha v39 2026-12-09]
+- To take a location away use `location-hidden`; `known-entity` set false does not. [tested alpha v39 2026-12-09]
+- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested alpha v39 2026-12-09]
+- A reveal in the planning phase shows up in this condition one turn later. [tested alpha v39 2026-12-09]
 
 ### Branch notes
 
 - Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). [validator 2026-12-08]
-- Live-tested on alpha v39 (Dec 9, 2026). Not yet tested as a typed condition on prod or beta. [tested prod v39 2026-12-09]
+- Live-tested on alpha v39 (Dec 9, 2026). Not yet tested as a typed condition on prod or beta. [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `known-entity` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).

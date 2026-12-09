@@ -52,8 +52,8 @@ Same shape on prod, beta and alpha.
 
 - `quest-next-step-clear`, [`party-next-step-set`](party-next-step-set.md), `quest-objective-complete`
 - [`narrative-event-start`](narrative-event-start.md)
-- [`../components/quest.md`](../components/quest.md), [`../components/narrative-event.md`](../components/narrative-event.md)
-- [`../systems/quests-and-arcs.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html), [`../systems/narrative-events.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrative-events.html)
+- [``Quest` record`](../components/quest.md), [``NarrativeEvent` record`](../components/narrative-event.md)
+- [`Quests and story arcs`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html), [`Narrative events`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrative-events.html)
 
 ## Evidence
 

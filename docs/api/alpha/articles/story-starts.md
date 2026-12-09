@@ -14,11 +14,11 @@ summary: "What a story start holds, what happens between the player's last setup
 ---
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
 
-Traits, premade characters and the character creator are covered in [Character creation](../guides/character-creation.md). This page links there instead of repeating it.
+Traits, premade characters and the character creator are covered in [Character creation](character-creation.md). This page links there instead of repeating it.
 
 ## What a story start holds
 
-A story start is an entity with a `StoryStart` component and `"Template": {}`, like every world definition ([StoryStart record](../prod/records/StoryStart.html)). The validator requires the first five fields below on all three branches.
+A story start is an entity with a `StoryStart` component and `"Template": {}`, like every world definition ([StoryStart record](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/StoryStart.html)). The validator requires the first five fields below on all three branches.
 
 | Field | Required | What the evidence says |
 | --- | --- | --- |
@@ -35,31 +35,31 @@ A story start is an entity with a `StoryStart` component and `"Template": {}`, l
 | `authoredOpening` | no | A fixed opening; see [Fixed openings](#fixed-openings). |
 | `allowPlayerInput` | no | A boolean; see [Write Your Own](#write-your-own-and-allowplayerinput). |
 
-A world can have up to 101 story starts ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). One start can hold up to 8,000 characters at publish and 12,000 in a draft, and the validator counts the whole record as compact JSON, not only the `storyStart` text ([Beta, June 18](../beta/changelog.html#r-1517269517967823010); details in [Limits](../reference/limits.md#text-fields)). Story starts are included when Voyage judges publishing moderation ([Beta, July 10](../beta/changelog.html#r-1525261016592683159)).
+A world can have up to 101 story starts ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). One start can hold up to 8,000 characters at publish and 12,000 in a draft, and the validator counts the whole record as compact JSON, not only the `storyStart` text ([Beta, June 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1517269517967823010); details in [Limits](limits.md#text-fields)). Story starts are included when Voyage judges publishing moderation ([Beta, July 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1525261016592683159)).
 
 Most bad ids in a start draw only a warning (`game-state.invariant.invalid-reference`), so the world still validates. The fixed opening is the exception, as shown below.
 
 ## Before the first turn
 
-In live play on production (engine v38, December 2026), a new single-player game showed five setup screens in this order: Singleplayer or Multiplayer, Game Settings (the game mode), Story Start, Character (Custom or a premade), and Review. An October 2026 test showed the same order without the first screen. Players see your story starts in the order you set in Studio ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)), and pasting a whole world's JSON keeps the order you supplied ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). Alpha added a setup overview that opens Story Start and Settings ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)), so expect these screens to change.
+In live play on production (engine v38, December 2026), a new single-player game showed five setup screens in this order: Singleplayer or Multiplayer, Game Settings (the game mode), Story Start, Character (Custom or a premade), and Review. An October 2026 test showed the same order without the first screen. Players see your story starts in the order you set in Studio ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)), and pasting a whole world's JSON keeps the order you supplied ([Prod, October 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1556717366841450626)). Alpha added a setup overview that opens Story Start and Settings ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)), so expect these screens to change.
 
-The chosen start can change the character creator. Traits can be unlocked or excluded by the selected start, and the options update when the player changes their start ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)). See [Designing traits](../guides/designing-traits.md#gating-by-story-start).
+The chosen start can change the character creator. Traits can be unlocked or excluded by the selected start, and the options update when the player changes their start ([Prod, September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636)). See [Designing traits](designing-traits.md#gating-by-story-start).
 
 ## What happens at the opening
 
 Voyage does not publish a startup order. This is what our evidence shows, in the order a game runs. Each line says how we know it.
 
-1. **The opening is turn 0.** In December 2026 tests on production, the opening scene was tick 0 and the first player action was tick 1. Studio AI Playtests also call the opening turn 0 and do not charge for it (official agent guide; see [Studio AI Playtests](../guides/ai-playtests.md)).
+1. **The opening is turn 0.** In December 2026 tests on production, the opening scene was tick 0 and the first player action was tick 1. Studio AI Playtests also call the opening turn 0 and do not charge for it (official agent guide; see [Studio AI Playtests](ai-playtests.md)).
 2. **Named people are placed first.** In our v37 test worlds, characters named in a start's text were placed into the start area before any trigger ran. We have not rechecked this on v38.
-3. **The opening is written, or read as you wrote it.** Without `authoredOpening`, the AI writes the opening from the `storyStart` text and the `generateInitialStart` task (see [Writing the AI task instructions](../guides/writing-ai-instructions.md#generateinitialstart)). With it, players see your prose exactly as written, with no generation wait ([Alpha, November 16](../alpha/changelog.html#r-1572046889065644044); [Prod, November 19](../prod/changelog.html#r-1573098564966547577)).
-4. **Starting quests and items arrive.** A quest listed in `startingQuests` was offered at the opening even though its own `status` was `hidden`: the start wins ([Quests and story arcs](../guides/quests-and-arcs.md)). Items in `startingItems` arrived already equipped ([Items](../guides/items.md)). Starting companions placed in another area appear in the opening scene, according to [Beta, May 29](../beta/changelog.html#r-1510036095545376889).
-5. **Setup triggers run after the opening narration.** The notes say story-start conditions let you give each start its own resources, quests or other setup "after the opening narration" ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). We have not timed this ourselves.
+3. **The opening is written, or read as you wrote it.** Without `authoredOpening`, the AI writes the opening from the `storyStart` text and the `generateInitialStart` task (see [Writing the AI task instructions](writing-ai-instructions.md#generateinitialstart)). With it, players see your prose exactly as written, with no generation wait ([Alpha, November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572046889065644044); [Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577)).
+4. **Starting quests and items arrive.** A quest listed in `startingQuests` was offered at the opening even though its own `status` was `hidden`: the start wins ([Quests and story arcs](quests-and-arcs.md)). Items in `startingItems` arrived already equipped ([Items](items.md)). Starting companions placed in another area appear in the opening scene, according to [Beta, May 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1510036095545376889).
+5. **Setup triggers run after the opening narration.** The notes say story-start conditions let you give each start its own resources, quests or other setup "after the opening narration" ([Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803)). We have not timed this ourselves.
 
-Two warnings from our tests belong here. A trigger gated on `game-tick` = 0 once failed to fire in a fresh game ([Time and the clock](../engine/time-and-clock.md#pitfalls)). And a `player-level` `set` at the opening showed 19 Level Up cards on one start, where `player-experience` showed one ([Levels, XP, abilities and resources](../reference/progression.md)). Check every start's first turn in a new game.
+Two warnings from our tests belong here. A trigger gated on `game-tick` = 0 once failed to fire in a fresh game ([Time and the clock](time-and-clock.md#pitfalls)). And a `player-level` `set` at the opening showed 19 Level Up cards on one start, where `player-experience` showed one ([Levels, XP, abilities and resources](progression.md)). Check every start's first turn in a new game.
 
 ## Fixed openings
 
-`authoredOpening` replaces the generated opening with your own text. Creators can write one default opening per start plus an opening for each starting location ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)). Everyone in the party sees the same text, and starts without one keep generating openings ([Prod, November 19](../prod/changelog.html#r-1573098564966547577)).
+`authoredOpening` replaces the generated opening with your own text. Creators can write one default opening per start plus an opening for each starting location ([Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256)). Everyone in the party sees the same text, and starts without one keep generating openings ([Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577)).
 
 | Field | Required | Validator answer, all three branches, draft and publish |
 | --- | --- | --- |
@@ -102,9 +102,9 @@ Validation shows the record is well formed. We have not yet played a fixed openi
 
 ## Write Your Own and allowPlayerInput
 
-A start named `Write Your Own` lets the host type their own opening instructions, up to 8,000 characters, and pick a starting location when the start lists more than one ([Prod, August 24](../prod/changelog.html#r-1541504917217484951)). Games show it only when the world defines it; worlds with no story starts fall back to Quick Play, and new Studio worlds include the option by default ([Alpha, August 19](../alpha/changelog.html#r-1539765243918684195)). The blank world made through the API has only the `Random` start.
+A start named `Write Your Own` lets the host type their own opening instructions, up to 8,000 characters, and pick a starting location when the start lists more than one ([Prod, August 24](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541504917217484951)). Games show it only when the world defines it; worlds with no story starts fall back to Quick Play, and new Studio worlds include the option by default ([Alpha, August 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1539765243918684195)). The blank world made through the API has only the `Random` start.
 
-The alpha note of [August 18](../alpha/changelog.html#r-1539402429798293524) adds that creators customize this start by defining a story start named `Write Your Own`, that its `locations` supply the location `name` and `basicInfo` values, and that `allowPlayerInput` "is applied automatically". The validator knows the field on all three branches: `true` and `false` validated with no warning, and a string failed with "Expecting boolean". No source says what `allowPlayerInput` does on a start with another name, and we have not tested it.
+The alpha note of [August 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1539402429798293524) adds that creators customize this start by defining a story start named `Write Your Own`, that its `locations` supply the location `name` and `basicInfo` values, and that `allowPlayerInput` "is applied automatically". The validator knows the field on all three branches: `true` and `false` validated with no warning, and a string failed with "Expecting boolean". No source says what `allowPlayerInput` does on a start with another name, and we have not tested it.
 
 This minimal start validated at the draft and publish stages on prod, beta and alpha:
 
@@ -124,15 +124,15 @@ This minimal start validated at the draft and publish stages on prod, beta and a
 }
 ```
 
-An unfinished Write Your Own opening in an official public lobby no longer replaces the last valid shared opening ([Alpha, September 29](../alpha/changelog.html#r-1554678793690550272)).
+An unfinished Write Your Own opening in an official public lobby no longer replaces the last valid shared opening ([Alpha, September 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1554678793690550272)).
 
 ## The default start
 
-`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default (preselect it, list it first) is not yet tested in play.
+`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default (preselect it, list it first) is not yet tested in play.
 
 ## Different setup for each start
 
-Triggers can check which start a game began from with the [`story-start` condition](../conditions.html#c-story-start) ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Use the start's id. A start's name drew `game-state.invariant.invalid-reference` ("references missing story-starts") on all three branches.
+Triggers can check which start a game began from with the [`story-start` condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-story-start) ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). Use the start's id. A start's name drew `game-state.invariant.invalid-reference` ("references missing story-starts") on all three branches.
 
 This start and trigger validated at the draft and publish stages on prod, beta and alpha. The trigger takes the starter item away, sets a flag other triggers can read, and adds a story note:
 
@@ -170,13 +170,13 @@ This start and trigger validated at the draft and publish stages on prod, beta a
 }
 ```
 
-Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in [Beta, May 13](../beta/changelog.html#r-1504211243676733490). We have not yet tested the `story-start` condition in play on v38, including whether it fires on the opening turn or the first action.
+Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in [Beta, May 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1504211243676733490). We have not yet tested the `story-start` condition in play on v38, including whether it fires on the opening turn or the first action.
 
-Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See [Designing traits](../guides/designing-traits.md#gating-by-story-start).
+Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See [Designing traits](designing-traits.md#gating-by-story-start).
 
 ## Premade characters and the start
 
-Premade characters are picked on the Character screen, after the story start. Their fields, the attribute cap and the save order are in [Character creation](../guides/character-creation.md#premadecharacter). Two facts matter for openings:
+Premade characters are picked on the Character screen, after the story start. Their fields, the attribute cap and the save order are in [Character creation](character-creation.md#premadecharacter). Two facts matter for openings:
 
 - A premade with `replacesNpc` left no NPC of that name in the game in a December 2026 prod test, so the opening could not show both.
 - Starting companions come from the start's `startingPartyNPCs`, not from the character: the premade record has no party field.
@@ -186,12 +186,12 @@ Premade characters are picked on the Character screen, after the story start. Th
 A generated opening differs from game to game. A fixed opening is the same every time by design. If you want variety at the start, our evidence points to these traps:
 
 - **Random rolls repeat at turn 0.** In a v37 test world, a once-per-game `Math.random()` roll on the opening turn gave the same value in three new games of the same start. Rolling a few turns in, mixed with the story text, gave different results.
-- **Heavy scripts on the opening turn get killed.** Data loaders that filled storage on turn 0 were killed and took the clock's start with them (v37). Start loaders at `game-tick` 1 or later, and make start triggers able to retry. See [Script kills and the object budget](../engine/script-kills.md).
+- **Heavy scripts on the opening turn get killed.** Data loaders that filled storage on turn 0 were killed and took the clock's start with them (v37). Start loaders at `game-tick` 1 or later, and make start triggers able to retry. See [Script kills and the object budget](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/script-kills.html).
 - **An empty `locations` list is left to chance.** In a v37 test world, a start like the blank world's `Random` opened in an arbitrary region. Give it a curated list.
 
 ## Pitfalls
 
-- **Hidden starting places.** If every location in a start is hidden, the validator warns with `game-state.invariant.invalid-choice`. In our v37 test worlds, setting the hidden state with triggers on the first turn, rather than in the location data, kept a start at that place from beginning hidden. See [Places](../guides/places.md).
+- **Hidden starting places.** If every location in a start is hidden, the validator warns with `game-state.invariant.invalid-choice`. In our v37 test worlds, setting the hidden state with triggers on the first turn, rather than in the location data, kept a start at that place from beginning hidden. See [Places](places.md).
 - **The size limit covers the whole record.** Lists, names and the fixed opening all count toward 8,000 characters at publish. A draft accepts more, so check at the publish stage.
 - **Running games keep their world.** Test a changed start in a new game.
 - **Ids, not names.** Use ids in `story-start` conditions and in every list.
@@ -215,4 +215,4 @@ The fields, the required list and every validator answer on this page were the s
 - A start named `Write Your Own` lets the host type the opening. `allowPlayerInput` is a known boolean field; what it does elsewhere is untested.
 - Check starts with the `story-start` condition by id, keep exactly one default, and test every start's first turn in a new game.
 
-**Read more:** [Character creation](../guides/character-creation.md), [Designing traits](../guides/designing-traits.md), [Writing the AI task instructions](../guides/writing-ai-instructions.md), [Quests and story arcs](../guides/quests-and-arcs.md), [Time and the clock](../engine/time-and-clock.md), [Limits](../reference/limits.md).
+**Read more:** [Character creation](character-creation.md), [Designing traits](designing-traits.md), [Writing the AI task instructions](writing-ai-instructions.md), [Quests and story arcs](quests-and-arcs.md), [Time and the clock](time-and-clock.md), [Limits](limits.md).

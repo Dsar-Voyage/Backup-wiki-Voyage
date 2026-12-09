@@ -521,8 +521,12 @@
     const ids = new Set(Object.keys(entities));
     const byComponent = {};
     let mismatched = 0;
+    const shapeless = [];
     for (const [id, entity] of Object.entries(entities)) {
-      if (!isObject(entity) || !isObject(entity.components)) continue;
+      if (!isObject(entity) || !isObject(entity.components)) {
+        shapeless.push(id);
+        continue;
+      }
       if (entity.id !== undefined && entity.id !== id) mismatched += 1;
       for (const name of Object.keys(entity.components)) (byComponent[name] = byComponent[name] || []).push(id);
     }
@@ -547,6 +551,46 @@
       add('warning', 'entities', plural(mismatched, 'record') + ' with an id that differs from its key',
         'Each record in ' + code('entities') + ' is stored under its own id. A different ' + code('id') + ' inside the record makes links ambiguous.');
     }
+
+    // Records without a components object. Evidence: a trigger record pasted as {"TriggerDefinition": {…}, "Template": {}}
+    // with no id and no components failed POST /validate at draft and publish on prod (2026-12-09, hand-built world
+    // review) with game-state.entity.schema "Invalid entity record." and game-state.schema.invalid-value
+    // "Expecting UnknownRecord at …components but instead got: undefined"; its components drew unknown-field warnings.
+    if (shapeless.length) {
+      const componentNames = new Set(branch.components.concat(branch.extraComponents));
+      const describe = id => {
+        const entity = entities[id];
+        if (!isObject(entity)) return code(id) + ': ' + (Array.isArray(entity) ? 'a list' : entity === null ? 'null' : 'a ' + typeof entity) + ', not a record object';
+        if (entity.components !== undefined) return code(id) + ': ' + code('components') + ' is not an object';
+        const top = Object.keys(entity).filter(k => componentNames.has(k));
+        return code(id) + ': no ' + code('components') + (top.length ? '; ' + top.map(k => code(k)).join(', ') + ' sit' + (top.length === 1 ? 's' : '') + ' at the top level of the record' : '');
+      };
+      add('error', 'entity-shape', plural(shapeless.length, 'record') + ' without a ' + code('components') + ' object',
+        'Every record in ' + code('entities') + ' needs the shape ' + code('{"id": "…", "components": {…}}') + '. A record whose components sat at its top level failed at draft and publish with ' +
+        code('game-state.entity.schema') + ' “Invalid entity record.” and ' + code('game-state.schema.invalid-value') + ' “Expecting UnknownRecord at …components”. The other checks skip these records.',
+        shapeless.map(describe), 'Wrap the record’s components: ' + code('"abcd1234": {"id": "abcd1234", "components": {"TriggerDefinition": {…}, "Template": {}}}') + '.');
+    }
+
+    // Template. Evidence: tools/probe_template.py (sources/<branch>/examples/template.json) dropped "Template": {} from
+    // one record of each type in the blank + starter world and sent it to POST /validate. The `required` types failed
+    // at draft and publish with game-state.invariant.unowned-entity ("Entity … is not a world record or listed by any
+    // owner."); the `optional` types passed. Both reviews of 2026-12-09 hit it (Trait, Quest, QuestTrigger).
+    const template = branch.template || {required: [], optional: []};
+    const lacking = kinds => {
+      const out = [];
+      for (const kind of kinds) for (const id of byComponent[kind] || []) if (!('Template' in entities[id].components)) out.push(label(id) + ' (' + kind + ')');
+      return out;
+    };
+    const noTemplate = lacking(template.required || []);
+    if (noTemplate.length) add('error', 'template', plural(noTemplate.length, 'record') + ' without ' + code('"Template": {}') + ' that the validator rejects',
+      'The validator rejected ' + listOf((template.required || []).map(k => code(k)), 10) + ' records without ' + code('"Template": {}') + ' in their components, at draft and publish, with ' +
+      code('game-state.invariant.unowned-entity') + ': “Entity … is not a world record or listed by any owner.”' + (template.date ? ' (probed ' + escapeHtml(template.date) + ')' : '') +
+      '. Links to a rejected record then draw ' + code('invalid-reference') + ' warnings too.',
+      noTemplate, 'Add ' + code('"Template": {}') + ' next to the record’s main component, for example ' + code('"components": {"Quest": {…}, "Template": {}}') + '.');
+    const optionalTemplate = lacking(template.optional || []);
+    if (optionalTemplate.length) add('info', 'template-optional', plural(optionalTemplate.length, 'definition record') + ' without ' + code('"Template": {}'),
+      'These types passed the validator without ' + code('"Template": {}') + ', so this is not an error. The blank world and the starter world carry it on every definition record.',
+      optionalTemplate, 'Adding ' + code('"Template": {}') + ' keeps the record in the same shape as the blank world.');
 
     // Unknown components.
     const known = new Set(branch.components.concat(branch.extraComponents));
@@ -580,6 +624,40 @@
       }
       if (problems.length) add('error', 'required', plural(problems.length, component + ' record', component + ' records') + ' with missing or mistyped required fields',
         'The validator rejects a ' + code(component) + ' without these fields (“Expecting … but instead got: undefined”).', problems);
+    }
+
+    // Value types of optional fields. Evidence: tools/probe_field_types.py (sources/<branch>/examples/field_types.json),
+    // POST /validate at draft and publish on the blank + starter world with one value changed. build_site.py passes a
+    // rule on only when the wrong values failed and the right ones passed:
+    //   NPC.personality "gruff" -> invalid-value "Expecting Array<string>"; ["gruff", 3] -> "Expecting string" (item 2);
+    //   NPC.tier "legendary" or 3 -> invalid-value "Expecting one of: trivial, weak, average, strong, elite, boss, mythic";
+    //   NPC.initialRelationship 101 or -101 -> npc-relationship-range; "40" -> invalid-value "Expecting number".
+    // The hand-built world review (2026-12-09) hit the personality case: the checker said nothing, the validator refused it.
+    for (const rule of branch.valueRules || []) {
+      const bad = [];
+      for (const id of byComponent[rule.component] || []) {
+        const record = entities[id].components[rule.component];
+        if (!isObject(record) || record[rule.field] === undefined || record[rule.field] === null) continue;
+        const value = record[rule.field];
+        const shown = typeof value === 'string' ? code(shorten(JSON.stringify(value))) : Array.isArray(value) ? 'a list' : code(shorten(JSON.stringify(value)));
+        if (rule.kind === 'string-list') {
+          if (!Array.isArray(value)) bad.push(label(id) + ': ' + shown + ' is not a list');
+          else if (value.some(v => typeof v !== 'string')) bad.push(label(id) + ': item ' + (value.findIndex(v => typeof v !== 'string') + 1) + ' is not a string');
+        } else if (rule.kind === 'enum') {
+          if (!rule.options.includes(value)) bad.push(label(id) + ': ' + shown);
+        } else if (rule.kind === 'number') {
+          if (typeof value !== 'number' || !Number.isFinite(value)) bad.push(label(id) + ': ' + shown + ' is not a number');
+          else if ((rule.min !== undefined && value < rule.min) || (rule.max !== undefined && value > rule.max)) bad.push(label(id) + ': ' + shown + ' is outside ' + rule.min + ' to ' + rule.max);
+        }
+      }
+      if (!bad.length) continue;
+      const want = rule.kind === 'string-list' ? 'a list of strings' : rule.kind === 'enum' ? 'one of ' + rule.options.map(o => code(o)).join(', ')
+        : 'a number' + (rule.min !== undefined ? ' from ' + rule.min + ' to ' + rule.max : '');
+      add('error', 'field-types', plural(bad.length, rule.component + ' record') + ' with a ' + code(rule.field) + ' the validator rejects',
+        'The validator expects ' + code(rule.component + '.' + rule.field) + ' to be ' + want + '. A wrong value failed at draft and publish with ' + code(rule.code) +
+        ': “' + escapeHtml(rule.quote) + '”' + (rule.kind === 'number' ? '; a number written as a string failed with ' + code('game-state.schema.invalid-value') + ' “Expecting number”' : '') + '.',
+        bad, rule.kind === 'string-list' ? 'Write it as a list, such as ' + code('["gruff", "protective"]') + '.' : rule.kind === 'enum' ? 'Use one of the listed values, or leave the field out.'
+          : 'Use a plain number in range, or leave the field out.');
     }
 
     // Item tiers.
@@ -623,6 +701,36 @@
         'An Area must be listed in a Location’s ' + code('areas') + '. The validator says “Area … has no Location”.', loose.map(label));
     }
 
+    // Location coordinates are local to the region and may sit at most regionSize / 2 from its center. Evidence:
+    // tools/probe_field_types.py (sources/<branch>/examples/field_types.json): with the blank world's regionSize 100,
+    // x 50 passed, x 51 and y -51 drew the warning game-state.invariant.invalid-map at draft and publish ("x 51 is outside
+    // the local region bounds (50 units of distance from center)."; v39 alpha: Transform.position, "outside the containing
+    // region's bounds"), and x 60 passed with regionSize 200. The hand-built world review hit it with x 60 (2026-12-09).
+    const bounds = branch.mapBounds;
+    if (bounds) {
+      const setting = isObject(state.locationSettings) ? state.locationSettings.regionSize : undefined;
+      const size = typeof setting === 'number' && Number.isFinite(setting) ? setting : bounds.defaultRegionSize;
+      const half = size / 2;
+      const outside = [];
+      for (const id of byComponent.Location || []) {
+        const c = entities[id].components;
+        let point = null;
+        if (isObject(c.Location) && (typeof c.Location.x === 'number' || typeof c.Location.y === 'number')) point = {x: c.Location.x, y: c.Location.y, where: ''};
+        else if (isObject(c.Transform) && isObject(c.Transform.position) && typeof c.Transform.parentId === 'string' &&
+          isObject(((entities[c.Transform.parentId] || {}).components || {}).Region)) point = {x: c.Transform.position.x, y: c.Transform.position.y, where: 'Transform.position.'};
+        if (!point) continue;
+        for (const axis of ['x', 'y']) {
+          const v = point[axis];
+          if (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) > half) outside.push(label(id) + ': ' + code(point.where + axis) + ' ' + escapeHtml(String(v)));
+        }
+      }
+      if (outside.length) add('warning', 'map-bounds', plural(outside.length, 'location coordinate') + ' outside the region',
+        'A location’s ' + code('x') + ' and ' + code('y') + ' are counted from its region’s center and may be at most half of ' + code('locationSettings.regionSize') +
+        ' (' + escapeHtml(String(size)) + (typeof setting === 'number' ? '' : ', the blank world’s value') + ') away, so ±' + escapeHtml(String(half)) + ' here. Past that the validator warns ' + code(bounds.code) +
+        ', for example “' + escapeHtml(bounds.quote) + '” The world still saves.',
+        outside, 'Move the location within ±' + escapeHtml(String(half)) + ' of the region’s center, or put it in the region whose map shows it.');
+    }
+
     // Triggers.
     const triggers = byComponent.TriggerDefinition || [];
     const malformed = [];
@@ -652,7 +760,7 @@
     // npc-portrait effects anywhere in the world (triggers, quest triggers, event effects).
     const portraitLinks = [];
     for (const id of ids) {
-      const stack = [entities[id].components];
+      const stack = [(entities[id] || {}).components];
       while (stack.length) {
         const item = stack.pop();
         if (!item || typeof item !== 'object') continue;
@@ -677,7 +785,7 @@
     const written = new Set(isObject(state.storage) ? Object.keys(state.storage) : []);
     let scriptText = '';
     for (const id of ids) {
-      const stack = [entities[id].components];
+      const stack = [(entities[id] || {}).components];
       while (stack.length) {
         const item = stack.pop();
         if (!item || typeof item !== 'object') continue;

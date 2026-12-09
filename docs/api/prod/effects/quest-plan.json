@@ -140,9 +140,9 @@
       "section": "Pitfalls",
       "text": "- Planned does not mean offered; use `quest-init` to put it on offer.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -153,7 +153,7 @@
       "text": "Same shape on prod, beta and alpha. The patch notes pair `quest-plan` with reserved questlines (alpha 2026-09-10); the `planned` status is also a legal starting status.",
       "evidence": "patch",
       "date": "2026-09-10",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

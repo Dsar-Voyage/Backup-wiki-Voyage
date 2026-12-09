@@ -1,0 +1,332 @@
+{
+ "probe": "blank world + starter records; one field of one starter record changed per case; POST /validate draft and publish",
+ "date": "2026-12-09",
+ "branch": "alpha",
+ "baseline": {
+  "draft": {
+   "valid": true,
+   "errors": [],
+   "warnings": []
+  },
+  "publish": {
+   "valid": true,
+   "errors": [],
+   "warnings": []
+  }
+ },
+ "cases": {
+  "npc-personality-string": {
+   "change": "NPC personality = \"gruff\"",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.npc00001.components.NPC.0.0.0.0.1.personality but instead got: \"gruff\"",
+      "path": "$.entities.npc00001.components.NPC.personality"
+     }
+    ],
+    "warnings": []
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting Array<string> at entities.npc00001.components.NPC.0.0.0.0.1.personality but instead got: \"gruff\"",
+      "path": "$.entities.npc00001.components.NPC.personality"
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "npc-personality-list": {
+   "change": "NPC personality = [\"gruff\", \"kind\"]",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "npc-personality-number-item": {
+   "change": "NPC personality = [\"gruff\", 3]",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.npc00001.components.NPC.0.0.0.0.1.personality.1 but instead got: 3",
+      "path": "$.entities.npc00001.components.NPC.personality[1]"
+     }
+    ],
+    "warnings": []
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting string at entities.npc00001.components.NPC.0.0.0.0.1.personality.1 but instead got: 3",
+      "path": "$.entities.npc00001.components.NPC.personality[1]"
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "npc-tier-known": {
+   "change": "NPC tier = \"elite\"",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "npc-tier-unknown": {
+   "change": "NPC tier = \"legendary\"",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: \"legendary\"",
+      "path": "$.entities.npc00001.components.NPC.tier"
+     }
+    ],
+    "warnings": []
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: \"legendary\"",
+      "path": "$.entities.npc00001.components.NPC.tier"
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "npc-tier-number": {
+   "change": "NPC tier = 3",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: 3",
+      "path": "$.entities.npc00001.components.NPC.tier"
+     }
+    ],
+    "warnings": []
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: 3",
+      "path": "$.entities.npc00001.components.NPC.tier"
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "npc-relationship-100": {
+   "change": "NPC initialRelationship = 100",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "npc-relationship-minus-100": {
+   "change": "NPC initialRelationship = -100",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "npc-relationship-101": {
+   "change": "NPC initialRelationship = 101",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.npc-relationship-range",
+      "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     }
+    ],
+    "warnings": []
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.npc-relationship-range",
+      "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "npc-relationship-minus-101": {
+   "change": "NPC initialRelationship = -101",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.npc-relationship-range",
+      "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     }
+    ],
+    "warnings": []
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.invariant.npc-relationship-range",
+      "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "npc-relationship-string": {
+   "change": "NPC initialRelationship = \"40\"",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.npc00001.components.NPC.0.0.0.0.1.initialRelationship but instead got: \"40\"",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     },
+     {
+      "code": "game-state.invariant.npc-relationship-range",
+      "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     }
+    ],
+    "warnings": []
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting number at entities.npc00001.components.NPC.0.0.0.0.1.initialRelationship but instead got: \"40\"",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     },
+     {
+      "code": "game-state.invariant.npc-relationship-range",
+      "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
+      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+     }
+    ],
+    "warnings": []
+   }
+  },
+  "location-x-50": {
+   "change": "Location x = 50 (regionSize 100)",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   }
+  },
+  "location-x-51": {
+   "change": "Location x = 51 (regionSize 100)",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+     {
+      "code": "game-state.invariant.invalid-map",
+      "message": "x 51 is outside the containing region's bounds.",
+      "path": "$.entities.loc00001.components.Transform.position.x"
+     }
+    ]
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+     {
+      "code": "game-state.invariant.invalid-map",
+      "message": "x 51 is outside the containing region's bounds.",
+      "path": "$.entities.loc00001.components.Transform.position.x"
+     }
+    ]
+   }
+  },
+  "location-y-minus-51": {
+   "change": "Location y = -51 (regionSize 100)",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+     {
+      "code": "game-state.invariant.invalid-map",
+      "message": "y -51 is outside the containing region's bounds.",
+      "path": "$.entities.loc00001.components.Transform.position.y"
+     }
+    ]
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+     {
+      "code": "game-state.invariant.invalid-map",
+      "message": "y -51 is outside the containing region's bounds.",
+      "path": "$.entities.loc00001.components.Transform.position.y"
+     }
+    ]
+   }
+  },
+  "location-x-60-size-200": {
+   "change": "Location x = 60 with regionSize 200",
+   "draft": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   },
+   "publish": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+   }
+  }
+ }
+}

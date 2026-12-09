@@ -76,7 +76,7 @@
       "text": "Validated bare on prod, beta and alpha (probe 2026-12-08, draft and publish for the wiki's music triggers). Adding a `trackId` to it only draws an unknown-field warning. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -120,7 +120,7 @@
       "text": "Same on prod, beta and alpha. Announced with world music settings on alpha July 29 and beta August 3, 2026.",
       "evidence": "patch",
       "date": "2026-08-03",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

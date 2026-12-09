@@ -123,7 +123,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. `toggle` with no `value` validated. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -213,8 +213,7 @@
       "date": null,
       "branch": "alpha",
       "engine": "v39",
-      "retest_due": false,
-      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "retest_due": false
     },
     {
       "page": null,
@@ -222,9 +221,9 @@
       "section": "Pitfalls",
       "text": "- Hidden is not unknown: the `known-entity` condition stays true for a hidden place. Track \"hidden now\" with your own flag if a trigger needs it, since no condition reads hidden.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": "v39",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
@@ -237,8 +236,7 @@
       "date": null,
       "branch": "alpha",
       "engine": null,
-      "retest_due": false,
-      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "retest_due": false
     },
     {
       "page": null,
@@ -247,7 +245,7 @@
       "text": "Same on prod, beta and alpha; alpha v39 live play (Dec 9, 2026) matched prod for hide-wins-over-known and reveal. Hidden locations announced alpha Oct 14, beta Oct 16, prod Oct 19, 2026. On alpha the starting flag is `Discovery.hidden`; the validator also accepts `Discovery.hidden` on other entity kinds, which shows the schema allows it, not that the engine uses it.",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": "v39",
       "retest_due": false
     }

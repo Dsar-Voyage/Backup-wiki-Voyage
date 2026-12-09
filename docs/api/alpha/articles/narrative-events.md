@@ -16,7 +16,7 @@ summary: "How the NarrativeEvent record works, how triggers start and read event
 ---
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
 
-The patch notes introduced them this way: creators can make "multi-turn Narrative Events with titles and beats, starting them with triggers," and the beats "continuously guide the storyteller and NPC intents, until the event completes or stops" ([Beta, July 7](../beta/changelog.html#r-1524068287045177515); [Alpha, July 1](../alpha/changelog.html#r-1521988394748743821)). In Studio they are under World, Advanced, Narrative Events. Record page: [NarrativeEvent](../prod/records/NarrativeEvent.html).
+The patch notes introduced them this way: creators can make "multi-turn Narrative Events with titles and beats, starting them with triggers," and the beats "continuously guide the storyteller and NPC intents, until the event completes or stops" ([Beta, July 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1524068287045177515); [Alpha, July 1](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1521988394748743821)). In Studio they are under World, Advanced, Narrative Events. Record page: [NarrativeEvent](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/NarrativeEvent.html).
 
 ## The NarrativeEvent record
 
@@ -29,7 +29,7 @@ A narrative event is a world definition. Keep `"Template": {}` on it, as surveye
 | `targetTurns` | number | no | A string such as `"3"` fails validation |
 | `onCompleteEffects` | list of effects | no | Same shapes as trigger effects; an unknown effect type fails validation |
 
-Studio has a multiline editor for `beats` ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
+Studio has a multiline editor for `beats` ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
 
 ### Why the empty-record probe asks for status and turnsActive
 
@@ -63,7 +63,7 @@ In the surveyed worlds, every event had `onCompleteEffects`. The 444 entries mos
 
 ## Starting an event
 
-Use the [`narrative-event-start`](../effects.html#e-narrative-event-start) effect:
+Use the [`narrative-event-start`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-narrative-event-start) effect:
 
 ```json
 { "type": "narrative-event-start", "eventId": "evnt0001" }
@@ -73,15 +73,15 @@ It is in the validator's effect lists for both `TriggerDefinition` and `QuestTri
 
 There is no effect that stops or completes an event. `narrative-event-stop` and `narrative-event-complete` fail validation as unknown effect types on every branch.
 
-See [Trigger phases](../engine/trigger-phases.md) for when a trigger runs within a turn.
+See [Trigger phases](trigger-phases.md) for when a trigger runs within a turn.
 
 ### Recurring events
 
-Per the notes, an event recurs when a recurring trigger starts it, "while one-time triggers still keep completed events closed" ([Beta, July 10](../beta/changelog.html#r-1525247313079959623); [Alpha, July 8](../alpha/changelog.html#r-1524561466286670036)). A December 2026 prod test matched the notes. A recurring trigger started an event twice: after it completed, the second start made it active again. A one-time trigger aimed at an already-completed event logged its effect as applied, but the event stayed completed, with no warning. The test also showed that an event whose completion check reads the story can finish on the turn it starts: `turnsActive` was 1 of a `targetTurns` of 2, and the card read "Narrative Event Started" and "Narrative Event Completed" together. A state-phase trigger reading `narrative-event-status` that turn still saw `active`, and saw `completed` on the next turn.
+Per the notes, an event recurs when a recurring trigger starts it, "while one-time triggers still keep completed events closed" ([Beta, July 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1525247313079959623); [Alpha, July 8](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1524561466286670036)). A December 2026 prod test matched the notes. A recurring trigger started an event twice: after it completed, the second start made it active again. A one-time trigger aimed at an already-completed event logged its effect as applied, but the event stayed completed, with no warning. The test also showed that an event whose completion check reads the story can finish on the turn it starts: `turnsActive` was 1 of a `targetTurns` of 2, and the card read "Narrative Event Started" and "Narrative Event Completed" together. A state-phase trigger reading `narrative-event-status` that turn still saw `active`, and saw `completed` on the next turn.
 
 ## Reading an event's status
 
-The [`narrative-event-status`](../conditions.html#c-narrative-event-status) condition takes an `eventId`, an operator (`equals`, `notEquals`, `contains`, `notContains` or `regex`) and a `value`:
+The [`narrative-event-status`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-narrative-event-status) condition takes an `eventId`, an operator (`equals`, `notEquals`, `contains`, `notContains` or `regex`) and a `value`:
 
 ```json
 { "type": "narrative-event-status", "eventId": "evnt0001", "operator": "equals", "value": "active" }
@@ -97,19 +97,19 @@ A quest can wait for an event, point the player at it, and start one when it com
 | --- | --- |
 | `Quest.completionCondition` | `{ "type": "narrative-event-completed", "eventId": "…" }` |
 | `Quest.nextStep` | `{ "text": "…", "source": "narrative-event" }` |
-| [`quest-next-step-set`](../effects.html#e-quest-next-step-set) effect | `questId`, `text`, `source: "narrative-event"` |
-| [`party-next-step-set`](../effects.html#e-party-next-step-set) effect | `text`, `source: "narrative-event"` |
+| [`quest-next-step-set`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-next-step-set) effect | `questId`, `text`, `source: "narrative-event"` |
+| [`party-next-step-set`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-party-next-step-set) effect | `text`, `source: "narrative-event"` |
 | `Quest.onCompleteEffects` | any effect, including `narrative-event-start` |
 
 `source` is `objective` or `narrative-event` in every one of these shapes. A `completionCondition` that names a missing event drew no warning at all, so check that id yourself.
 
-Since September, completing a quest can "launch follow-up quests or narrative events" ([Prod, September 21](../prod/changelog.html#r-1551680245076074636); [Beta, September 15](../beta/changelog.html#r-1549568839099088936)). An event's own `onCompleteEffects` can start the next event too: `narrative-event-start` there validated. Alpha's notes add that "narrative-event rewards" can give and take items ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)); an [`item-add`](../effects.html#e-item-add) in `onCompleteEffects` validated on all three branches.
+Since September, completing a quest can "launch follow-up quests or narrative events" ([Prod, September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636); [Beta, September 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1549568839099088936)). An event's own `onCompleteEffects` can start the next event too: `narrative-event-start` there validated. Alpha's notes add that "narrative-event rewards" can give and take items ([Alpha, October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560843112602017953)); an [`item-add`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-item-add) in `onCompleteEffects` validated on all three branches.
 
-For quest fields, starting statuses and quest triggers, see [Quests and story arcs](../guides/quests-and-arcs.md).
+For quest fields, starting statuses and quest triggers, see [Quests and story arcs](quests-and-arcs.md).
 
 ## A complete example
 
-This validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. Build it on the [starter world](../guides/save-a-world.md), which holds `npc00001` and `loc00001`.
+This validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. Build it on the [starter world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/build.html#starter), which holds `npc00001` and `loc00001`.
 
 - `trig0002` starts the event, accepts the quest and sets its Next Step.
 - `ques0002` completes when `evnt0001` completes, then starts the follow-up event `evnt0002`.
@@ -172,12 +172,12 @@ Validation shows the records are well formed. It does not show how the chain pla
 These come from live play in large test worlds. They are observations, not documented rules.
 
 - **An event can end stopped instead of completed.** The engine stopped one event when it judged the player had turned away from it (the player asked about an injured character just as the event ended). The stopped event did not run its `onCompleteEffects`, so the flags they wrote were never set. If later content depends on those flags, also handle the `stopped` status, for example with a recurring trigger that reads `narrative-event-status` and checks the story.
-- **Typed starts matter.** In the same world, when the engine resumed events it re-ran only triggers whose typed effects list held `narrative-event-start`. Starts pushed by a [trigger script](../engine/trigger-scripts.md) were invisible to it. Prefer the typed effect.
+- **Typed starts matter.** In the same world, when the engine resumed events it re-ran only triggers whose typed effects list held `narrative-event-start`. Starts pushed by a [trigger script](trigger-scripts.md) were invisible to it. Prefer the typed effect.
 - **Completion timing.** Events completed close to their `targetTurns` once the story showed their end (12 of 12 in one series). The engine decides completion from the story: in another world it once closed an event earlier than the beats intended.
 - **Describe the end as a story moment.** Beats that told the engine to complete "on any day after" a date did not work. Rewording the end as something the story shows did.
-- **Long structured events need triggers.** For tournaments, rotations or exams with many steps, rules alone did not keep the narrator on track. A step counter and a story note per step did; see [Narrator reliability](../engine/narrator-reliability.md).
+- **Long structured events need triggers.** For tournaments, rotations or exams with many steps, rules alone did not keep the narrator on track. A step counter and a story note per step did; see [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
 
-Beats guide the narrator and NPC intents, so they interact with your other AI instructions. See [Narrator instructions and NPC intents](../guides/narrator-and-intents.md).
+Beats guide the narrator and NPC intents, so they interact with your other AI instructions. See [Narrator instructions and NPC intents](narrator-and-intents.md).
 
 ## Common mistakes
 
@@ -186,11 +186,11 @@ Beats guide the narrator and NPC intents, so they interact with your other AI in
 - **Writing `targetTurns` as a string.** It must be a number.
 - **Trying to stop or complete an event with an effect.** `narrative-event-stop` and `narrative-event-complete` don't exist.
 - **Trusting the validator on event ids and status values.** A missing `eventId` is a warning or nothing; a misspelled status value is accepted and never matches.
-- **Losing events on save.** A save from an older-layout backup once validated with warnings only and stored every narrative event empty. Count events before and after each save; see [Saving and publishing safely](../guides/safe-saves.md).
+- **Losing events on save.** A save from an older-layout backup once validated with warnings only and stored every narrative event empty. Count events before and after each save; see [Saving and publishing safely](safe-saves.md).
 
 ## Branch differences
 
-The validator answered every probe in this guide the same way on prod, beta and alpha, and the empty-record probe is identical on all three. Production's stored notes start in August, so the July notes that introduced events and recurring events appear only in the beta and alpha changelogs. Alpha's newest notes change when story-based quest checks run ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)); see [Quests and story arcs](../guides/quests-and-arcs.md#branch-differences). We have not tested whether that touches quests that complete on an event.
+The validator answered every probe in this guide the same way on prod, beta and alpha, and the empty-record probe is identical on all three. Production's stored notes start in August, so the July notes that introduced events and recurring events appear only in the beta and alpha changelogs. Alpha's newest notes change when story-based quest checks run ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)); see [Quests and story arcs](quests-and-arcs.md#branch-differences). We have not tested whether that touches quests that complete on an event.
 
 ## Summary
 
@@ -201,4 +201,4 @@ The validator answered every probe in this guide the same way on prod, beta and 
 - A quest can complete on `narrative-event-completed`, show a `narrative-event` Next Step, and start a follow-up event in `onCompleteEffects`.
 - In play, a stopped event skips `onCompleteEffects`; plan for both endings.
 
-**Read more:** [Quests and story arcs](../guides/quests-and-arcs.md) · [Trigger phases](../engine/trigger-phases.md) · [Narrator instructions and NPC intents](../guides/narrator-and-intents.md) · [Trigger recipes](../guides/trigger-recipes.md) · [Saving and publishing safely](../guides/safe-saves.md)
+**Read more:** [Quests and story arcs](quests-and-arcs.md) · [Trigger phases](trigger-phases.md) · [Narrator instructions and NPC intents](narrator-and-intents.md) · [Trigger recipes](trigger-recipes.md) · [Saving and publishing safely](safe-saves.md)

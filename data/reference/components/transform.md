@@ -67,7 +67,7 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (world 
 - The save kept a full `Transform` on each location: the authored position (for example (10, 10, 0)), rotation (0, 0, 0) and scale (1, 1, 1). The parent showed in `Location.parentRegion`, not in `Transform`.
 - `location-move` `add` `x` 5 changed the moved location's `Transform.position` from (20, 20, 0) to (25, 20, 0). `location-move` `set` with a new `region` and `x` 10, `y` 10 wrote position (10, 10, 0) and changed `Location.parentRegion` to the new region.
 - The Party entity's `Transform.parentId` held the party's current area id (position (0, 0, 0) or (1, 0, 0) inside an area). When the header said "Wilderness", `parentId` held the region id, with a position such as (20, 0, 0).
-- Two locations with `CircleCollider2D` radius 1 and 3 drew as the same plain dot on the map (see [circle-collider2d](circle-collider2d.md)).
+- Two locations with `CircleCollider2D` radius 1 and 3 drew as the same plain dot on the map (see [`CircleCollider2D` record](circle-collider2d.md)).
 
 Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; whether a Location position authored as revision-3 `position.x`/`y` ever validates; how the party position inside an area is used.
 
@@ -87,7 +87,7 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; whether a
 
 ## Related
 
-[place](place.md), [circle-collider2d](circle-collider2d.md), scene-images, [location](location.md), [region](region.md), [area](area.md), [../systems/scene-objects.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html), [../systems/places.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [../effects/location-move.md](../effects/location-move.md)
+[`Place` record](place.md), [`CircleCollider2D` record](circle-collider2d.md), `SceneImages` record, [`Location` record](location.md), [`Region` record](region.md), [`Area` record](area.md), [Scene objects and the story header](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [`location-move` effect](../effects/location-move.md)
 
 ## Evidence
 

@@ -16,7 +16,7 @@ We did not upload, remove or generate anything for this page. The API steps belo
 
 ## Where a trailer shows
 
-The production notes say "trailers appear on world pages" ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The alpha notes say players can watch a trailer straight from the world's cover ([Alpha, September 17](../alpha/changelog.html#r-1550271635330695208)). While a new trailer is processing, the old one stays visible until the new one is ready ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)).
+The production notes say "trailers appear on world pages" ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). The alpha notes say players can watch a trailer straight from the world's cover ([Alpha, September 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1550271635330695208)). While a new trailer is processing, the old one stays visible until the new one is ready ([Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803)).
 
 The trailer is attached to the world itself, not written into the world file. You never paste a trailer link into the JSON, and the official contract says "No world replacement is needed" after an upload.
 
@@ -24,43 +24,43 @@ The trailer is attached to the world itself, not written into the world file. Yo
 
 | Rule | Value | Source |
 | --- | --- | --- |
-| Account age | At least 48 hours. Images dropped this wait, but music and trailers kept it. | [Prod, October 19](../prod/changelog.html#r-1561835820418338956), [Beta, November 30](../beta/changelog.html#r-1577047371785703614) |
-| World plays | 500 total world plays (1,000 before November 13). The alpha notes say "active, non-mod worlds" and "combined plays". | [Prod, November 13](../prod/changelog.html#r-1570977160317898936), [Alpha, November 13](../alpha/changelog.html#r-1570981219003400192) |
-| Mods | No trailers for [Mods](../guides/mods-and-remixes.md). Only the alpha notes say this. | [Alpha, October 10](../alpha/changelog.html#r-1558614814987780200) |
-| Daily cap | 20 completed uploads a day. Canceled and failed uploads do not count. Before that it was 5 a day. | [Prod, December 5](../prod/changelog.html#r-1578863514242646037), [Alpha, December 3](../alpha/changelog.html#r-1578212404767227915) |
+| Account age | At least 48 hours. Images dropped this wait, but music and trailers kept it. | [Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956), [Beta, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1577047371785703614) |
+| World plays | 500 total world plays (1,000 before November 13). The alpha notes say "active, non-mod worlds" and "combined plays". | [Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936), [Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192) |
+| Mods | No trailers for [Mods](mods-and-remixes.md). Only the alpha notes say this. | [Alpha, October 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1558614814987780200) |
+| Daily cap | 20 completed uploads a day. Canceled and failed uploads do not count. Before that it was 5 a day. | [Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037), [Alpha, December 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1578212404767227915) |
 
-For the full list of caps, see [Limits](../reference/limits.md). The API checks the same rules. The upload request description says it "Preserves account age, play count, daily limits, account restrictions, and world eligibility." If you are not eligible, the completion step answers `403` ("Trailer upload is unavailable for this account or world").
+For the full list of caps, see [Limits](limits.md). The API checks the same rules. The upload request description says it "Preserves account age, play count, daily limits, account restrictions, and world eligibility." If you are not eligible, the completion step answers `403` ("Trailer upload is unavailable for this account or world").
 
 ## The trailer file
 
 | Property | Rule | Source |
 | --- | --- | --- |
-| Format | MP4 (`video/mp4`), MOV (`video/quicktime`) or WebM (`video/webm`) | OpenAPI `mimeType` enum on [`POST /worlds/{shortId}/trailer/uploads`](../prod/api.html#endpoint-post-worlds-shortid-trailer-uploads) |
+| Format | MP4 (`video/mp4`), MOV (`video/quicktime`) or WebM (`video/webm`) | OpenAPI `mimeType` enum on [`POST /worlds/{shortId}/trailer/uploads`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-trailer-uploads) |
 | Size | `fileSize` from 12 to 262,144,000 bytes. That is exactly 250 MiB. The API description and the agent guide write it as "250 MB". | Same OpenAPI request body |
-| Length | Five minutes. This appears only in the alpha notes ("the existing 250 MB and five-minute limits"), not in the OpenAPI. | [Alpha, October 14](../alpha/changelog.html#r-1560070156540190803) |
+| Length | Five minutes. This appears only in the alpha notes ("the existing 250 MB and five-minute limits"), not in the OpenAPI. | [Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803) |
 | Resolution and aspect ratio | Nothing published | - |
 
-The OpenAPI `x-media-constraints` block covers images only. Its targets are `WORLD_COVER`, `AREA_IMAGE`, `ITEM_IMAGE`, `LOCATION_IMAGE`, `NPC_PORTRAIT` and `REGION_MAP_IMAGE`, with a 5 MiB cap and PNG, JPEG or WebP. It has no trailer target, so the image rules on [Image sizes](../images.html) and [Images, uploads and approval](../engine/images-uploads.md) do not apply to trailers.
+The OpenAPI `x-media-constraints` block covers images only. Its targets are `WORLD_COVER`, `AREA_IMAGE`, `ITEM_IMAGE`, `LOCATION_IMAGE`, `NPC_PORTRAIT` and `REGION_MAP_IMAGE`, with a 5 MiB cap and PNG, JPEG or WebP. It has no trailer target, so the image rules on [Image sizes](https://dsar-voyage.github.io/Backup-wiki-Voyage/images.html) and [Images, uploads and approval](images-uploads.md) do not apply to trailers.
 
 Notes about the file:
 
-- Trailers whose audio ran longer than the video used to fail. That was fixed on [Prod, December 2](../prod/changelog.html#r-1577843894308306964). The alpha notes say audio may end "slightly after the video", and if Studio cannot read a frame it suggests exporting a fresh MP4 ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)).
-- Large trailers that timed out or failed during processing were fixed on [Prod, October 19](../prod/changelog.html#r-1561835820418338956).
+- Trailers whose audio ran longer than the video used to fail. That was fixed on [Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964). The alpha notes say audio may end "slightly after the video", and if Studio cannot read a frame it suggests exporting a fresh MP4 ([Alpha, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572762184855986176)).
+- Large trailers that timed out or failed during processing were fixed on [Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956).
 
 ## Uploading in Studio
 
-Eligible creators upload trailers in Studio ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The alpha notes say Studio can upload, replace or remove a trailer ([Alpha, September 17](../alpha/changelog.html#r-1550271635330695208)), but only for saved worlds ([Alpha, October 10](../alpha/changelog.html#r-1558614814987780200)).
+Eligible creators upload trailers in Studio ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). The alpha notes say Studio can upload, replace or remove a trailer ([Alpha, September 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1550271635330695208)), but only for saved worlds ([Alpha, October 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1558614814987780200)).
 
-If the connection drops right after the file finishes uploading, "Try processing again" stays available, so you do not have to upload again ([Prod, November 17](../prod/changelog.html#r-1572338754666889256)). The alpha notes add that this retry does not use another daily upload slot ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)). Several uploads at once may wait for processing capacity ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)).
+If the connection drops right after the file finishes uploading, "Try processing again" stays available, so you do not have to upload again ([Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256)). The alpha notes add that this retry does not use another daily upload slot ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)). Several uploads at once may wait for processing capacity ([Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803)).
 
 ## Uploading through the Creator API
 
-API trailer uploads came to production on [December 2](../prod/changelog.html#r-1577843894308306964) ([Beta, November 20](../beta/changelog.html#r-1573448006185910493); [Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). Every POST and DELETE below needs its own `Idempotency-Key` header. Reuse a key only to retry the exact same request.
+API trailer uploads came to production on [December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964) ([Beta, November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1573448006185910493); [Alpha, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572762184855986176)). Every POST and DELETE below needs its own `Idempotency-Key` header. Reuse a key only to retry the exact same request.
 
-1. **Check eligibility.** Call [`GET /worlds/{shortId}/trailer?includeEligibility=true`](../prod/api.html#endpoint-get-worlds-shortid-trailer). It returns `data.trailerUrl`, the upload eligibility and `data.processing`.
-2. **Ask for an upload link.** Call [`POST /worlds/{shortId}/trailer/uploads`](../prod/api.html#endpoint-post-worlds-shortid-trailer-uploads) with `{ "fileSize": <bytes>, "mimeType": "video/mp4" }`. Both fields are required. The answer holds `data.uploadId` and `data.uploadUrl`.
+1. **Check eligibility.** Call [`GET /worlds/{shortId}/trailer?includeEligibility=true`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-worlds-shortid-trailer). It returns `data.trailerUrl`, the upload eligibility and `data.processing`.
+2. **Ask for an upload link.** Call [`POST /worlds/{shortId}/trailer/uploads`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-trailer-uploads) with `{ "fileSize": <bytes>, "mimeType": "video/mp4" }`. Both fields are required. The answer holds `data.uploadId` and `data.uploadUrl`.
 3. **Send the file.** PUT the raw bytes to `uploadUrl` with a `Content-Type` that matches your `mimeType`.
-4. **Start processing.** Call [`POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete`](../prod/api.html#endpoint-post-worlds-shortid-trailer-uploads-uploadid-complete) with a new key. A `202` means processing started, and the answer has `data.processing: true` and `data.uploadId`. A `200` means this upload is already attached, and `data.trailerUrl` holds the link.
+4. **Start processing.** Call [`POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-trailer-uploads-uploadid-complete) with a new key. A `202` means processing started, and the answer has `data.processing: true` and `data.uploadId`. A `200` means this upload is already attached, and `data.trailerUrl` holds the link.
 5. **Poll.** Call `GET /worlds/{shortId}/trailer` without `includeEligibility`, which skips the play-total and quota checks. Repeat until `data.processing.state` is `ATTACHED`, then read `data.trailerUrl`.
 
 Things the contract warns about:
@@ -74,22 +74,22 @@ Things the contract warns about:
 
 Completion starts conversion, moderation and attachment in the background. The agent guide calls the result "the approved trailer", and the media summary says "Trailer completion attaches the approved trailer directly." Rejected and retryable outcomes show up in `data.processing`. The contract names only the `ATTACHED` state, not the others.
 
-We have not tested whether trailer moderation follows the per-world image approval described in [Images, uploads and approval](../engine/images-uploads.md).
+We have not tested whether trailer moderation follows the per-world image approval described in [Images, uploads and approval](images-uploads.md).
 
 ## Removing a trailer
 
-[`DELETE /worlds/{shortId}/trailer`](../prod/api.html#endpoint-delete-worlds-shortid-trailer) with an `Idempotency-Key` removes the trailer, cancels any pending attachment and returns `data.trailerUrl: null`. In Studio, removal sits next to upload and replace ([Alpha, September 17](../alpha/changelog.html#r-1550271635330695208)).
+[`DELETE /worlds/{shortId}/trailer`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-delete-worlds-shortid-trailer) with an `Idempotency-Key` removes the trailer, cancels any pending attachment and returns `data.trailerUrl: null`. In Studio, removal sits next to upload and replace ([Alpha, September 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1550271635330695208)).
 
 ## Gameplay videos (Video Creator)
 
-The Creator API can also generate video from your own gameplay. This came to production on [December 2](../prod/changelog.html#r-1577843894308306964) ([Beta, November 20](../beta/changelog.html#r-1573448006185910493)).
+The Creator API can also generate video from your own gameplay. This came to production on [December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964) ([Beta, November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1573448006185910493)).
 
 | Endpoint | What it does |
 | --- | --- |
-| [`GET /saves`](../prod/api.html#endpoint-get-saves) | Lists your active gameplay saves. Saves stay owner-only, even for staff keys. |
-| [`GET /saves/{saveId}/video-creator`](../prod/api.html#endpoint-get-saves-saveid-video-creator) | Returns `data.characters`, `turns` (with moment ids and `eligibleFormats`), `generatedContent` and `save`. Add `focusTurn` to include an older turn. It shares the costly request budget. |
-| [`POST /saves/{saveId}/videos`](../prod/api.html#endpoint-post-saves-saveid-videos) | Queues a generation and answers `202` with the job in `data`. |
-| [`GET /saves/{saveId}/videos`](../prod/api.html#endpoint-get-saves-saveid-videos) | Returns generation statuses. Reload `video-creator` to get finished media links. |
+| [`GET /saves`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-saves) | Lists your active gameplay saves. Saves stay owner-only, even for staff keys. |
+| [`GET /saves/{saveId}/video-creator`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-saves-saveid-video-creator) | Returns `data.characters`, `turns` (with moment ids and `eligibleFormats`), `generatedContent` and `save`. Add `focusTurn` to include an older turn. It shares the costly request budget. |
+| [`POST /saves/{saveId}/videos`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-saves-saveid-videos) | Queues a generation and answers `202` with the job in `data`. |
+| [`GET /saves/{saveId}/videos`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-saves-saveid-videos) | Returns generation statuses. Reload `video-creator` to get finished media links. |
 
 The POST body:
 
@@ -110,12 +110,12 @@ The trailer and Video Creator parts of the OpenAPI and agent guide are the same 
 
 | Change | Prod | Beta | Alpha |
 | --- | --- | --- | --- |
-| Studio trailers | [October 19](../prod/changelog.html#r-1561835820418338956) | [October 12](../beta/changelog.html#r-1559338021755555873) | [September 17](../alpha/changelog.html#r-1550271635330695208), with eligibility rules on [October 10](../alpha/changelog.html#r-1558614814987780200) |
-| Fix for large trailers | [October 19](../prod/changelog.html#r-1561835820418338956) | [October 16](../beta/changelog.html#r-1560754365873127505) | [October 14](../alpha/changelog.html#r-1560070156540190803) |
-| 500 plays instead of 1,000 | [November 13](../prod/changelog.html#r-1570977160317898936) | [November 13](../beta/changelog.html#r-1570845390369063032) | [November 13](../alpha/changelog.html#r-1570981219003400192) |
-| Retry processing without uploading again | [November 17](../prod/changelog.html#r-1572338754666889256) | [November 16](../beta/changelog.html#r-1572029541562716392) | [November 13](../alpha/changelog.html#r-1570981219003400192) |
-| API trailers | [December 2](../prod/changelog.html#r-1577843894308306964) | [November 20](../beta/changelog.html#r-1573448006185910493) | [November 18](../alpha/changelog.html#r-1572762184855986176) |
-| 20 uploads a day | [December 5](../prod/changelog.html#r-1578863514242646037) | [December 4](../beta/changelog.html#r-1578587222721175732) | [December 3](../alpha/changelog.html#r-1578212404767227915) |
+| Studio trailers | [October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956) | [October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1559338021755555873) | [September 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1550271635330695208), with eligibility rules on [October 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1558614814987780200) |
+| Fix for large trailers | [October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956) | [October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1560754365873127505) | [October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803) |
+| 500 plays instead of 1,000 | [November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936) | [November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1570845390369063032) | [November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192) |
+| Retry processing without uploading again | [November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256) | [November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1572029541562716392) | [November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192) |
+| API trailers | [December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964) | [November 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1573448006185910493) | [November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572762184855986176) |
+| 20 uploads a day | [December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037) | [December 4](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1578587222721175732) | [December 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1578212404767227915) |
 
 Alpha's wording of the cap is "per account in a rolling 24-hour period", and on alpha expired uploads do not count either. The five-minute length and the ban on Mods appear only in the alpha notes.
 
@@ -136,4 +136,4 @@ Alpha's wording of the cap is "per account in a rolling 24-hour period", and on 
 - `x-media-constraints` and the 5 MiB cap cover images only.
 - Video Creator turns moments from your own saves into `cutscene`, `music_text`, `trailer` or `comic` output. Its output is never attached as a world trailer automatically.
 
-**Read more:** [Limits](../reference/limits.md), [Images, uploads and approval](../engine/images-uploads.md), [Music and audio](../reference/music-and-audio.md), [Publish checklist](../guides/publish-checklist.md).
+**Read more:** [Limits](limits.md), [Images, uploads and approval](images-uploads.md), [Music and audio](music-and-audio.md), [Publish checklist](publish-checklist.md).

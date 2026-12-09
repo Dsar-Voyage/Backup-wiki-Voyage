@@ -17,13 +17,13 @@ Checks whether the player has a trait. Use it to branch on a chosen Path or trai
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). The matching [player-traits effect](../effects/player-traits.md) adds or removes traits.
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). The matching [player-traits effect](../effects/player-traits.md) adds or removes traits.
 
 ## Shape
 
 - `type`: `"player-traits"`.
 - `operator`: `contains`, `notContains`. Required.
-- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see [trait](../components/trait.md)).
+- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see [`Trait` record](../components/trait.md)).
 
 Minimal example (probed condition):
 
@@ -57,9 +57,9 @@ Still needs a live test: name vs id in the typed condition on v38.
 ## Related
 
 - [player-traits effect](../effects/player-traits.md)
-- [trait](../components/trait.md)
+- [`Trait` record](../components/trait.md)
 - [character-creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
-- [story-start](story-start.md)
+- [`story-start` condition](story-start.md)
 
 ## Evidence
 

@@ -53,9 +53,9 @@ Same shape on prod, beta and alpha. The patch notes pair `quest-accept` with que
 ## Related
 
 - [`quest-plan`](quest-plan.md), [`quest-init`](quest-init.md), [`quest-complete`](quest-complete.md)
-- [`../components/quest.md`](../components/quest.md), [`../components/quest-trigger.md`](../components/quest-trigger.md)
-- `../conditions/quest-status.md`
-- [`../systems/quests-and-arcs.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
+- [``Quest` record`](../components/quest.md), [``QuestTrigger` record`](../components/quest-trigger.md)
+- ``quest-status` condition`
+- [`Quests and story arcs`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
 
 ## Evidence
 

@@ -39,7 +39,7 @@ Not tested yet: `add` and `subtract` results on the character sheet, interaction
 
 - `player-attribute` is not a condition type; the validator rejects it there. [validator 2026-12-08]
 - A string or object `value` fails with `game-state.schema.invalid-value` (seen for `player-level`; the validator lists the same value type here). [validator 2026-12-08]
-- Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999). [tested]
+- Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999). [tested prod v38 2026-12-09]
 
 ### Branch notes
 

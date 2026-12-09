@@ -426,3 +426,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   form.addEventListener('submit', e => e.preventDefault());
 });
+
+// API page: an operation's contract or a schema's full definition loads from this branch's openapi.json only when its
+// disclosure opens, so the page stays light on phones. Without JavaScript the disclosure links to the file.
+(() => {
+  const boxes = document.querySelectorAll('details[data-openapi]');
+  if (!boxes.length) return;
+  const specs = {};
+  const load = src => specs[src] || (specs[src] = fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+  boxes.forEach(box => box.addEventListener('toggle', () => {
+    if (!box.open || box.dataset.loaded) return;
+    box.dataset.loaded = '1';
+    const out = box.querySelector('.contract-body');
+    out.textContent = 'Loading…';
+    load(box.dataset.openapi).then(spec => {
+      let value = spec;
+      for (const part of JSON.parse(box.dataset.pointer)) value = value == null ? value : value[part];
+      const pre = document.createElement('pre');
+      pre.className = 'contract';
+      pre.tabIndex = 0;
+      const code = document.createElement('code');
+      code.textContent = JSON.stringify(value, null, 2);
+      pre.append(code);
+      out.replaceChildren(pre);
+    }).catch(() => { out.textContent = 'The contract could not be loaded. Open the OpenAPI file linked above instead.'; delete box.dataset.loaded; });
+  }));
+})();

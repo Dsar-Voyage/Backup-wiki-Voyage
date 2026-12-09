@@ -144,7 +144,7 @@
       "item": "music-track-set",
       "section": "Pitfalls",
       "text": "- Note the stock spelling \"Travelling\" (field notes note).",
-      "evidence": "tested",
+      "evidence": "untested",
       "date": null,
       "branch": null,
       "engine": null,
@@ -157,7 +157,7 @@
       "text": "Same on prod, beta and alpha. Announced alpha July 29 and beta August 3, 2026.",
       "evidence": "patch",
       "date": "2026-08-03",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

@@ -20,7 +20,7 @@ An NPC record is an authored character: name, text the narrator reads, where the
 - Entity with an `NPC` component (not a world definition, no `Template`). Same record shape on prod, beta and alpha. 1,034 surveyed.
 - Links out (ids): `type` (NPCType), `faction` (Faction), `currentLocation`, `currentArea`, `worldVoiceId` (WorldVoice).
 - Links in: `StoryStart.startingPartyNPCs`, `StoryStart.authoredOpening.sceneNPCs`, `Quest.questSource`, `PremadeCharacter.replacesNpc`, trigger effects `npc-relationship`, `npc-portrait`, `npc-placement`, `npc-in-party`, `npc-health` and the matching conditions.
-- The scene strip is the save's `partyState.sceneNPCs`; see [../systems/scene-strip.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-strip.html).
+- The scene strip is the save's `partyState.sceneNPCs`; see [The scene strip and NPC placement (v38)](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-strip.html).
 
 ## Shape
 
@@ -82,7 +82,7 @@ Earlier live play: `properName` stopped duplicate NPCs when the story used the r
 
 No trigger changes `basicInfo`, `hiddenInfo`, `personality` or `abilities`, nor tier, level or max HP (no `npc-tier` or `npc-level` effect). Show growth with separate stage records swapped by triggers, with a story note at the swap.
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two strangers the story introduced were created as NPC records with `properName`, `aliases` ("Ferryman Dorn"), `level` from the place's [npc-level-range](npc-level-range.md) (7 in a region ranged 7-9; 40 at a location ranged 40-42), `tier` `average`, `hpMax` 150 at level 7 and 546 at level 40, `detailType` `basic`, `currentLocation`/`currentArea` set to where they met the party, and a type the world did not define. `needsDetailGeneration` was false for the first and true for the second.
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two strangers the story introduced were created as NPC records with `properName`, `aliases` ("Ferryman Dorn"), `level` from the place's [`NPCLevelRange` record](npc-level-range.md) (7 in a region ranged 7-9; 40 at a location ranged 40-42), `tier` `average`, `hpMax` 150 at level 7 and 546 at level 40, `detailType` `basic`, `currentLocation`/`currentArea` set to where they met the party, and a type the world did not define. `needsDetailGeneration` was false for the first and true for the second.
 
 Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov 19), `healthMultiplier` and `hpMax` authoring, `voiceTag` vs `worldVoiceId` precedence on alpha.
 
@@ -100,7 +100,7 @@ Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov
 
 ## Related
 
-[npc-type](npc-type.md), [faction](faction.md), [world-voice](world-voice.md), [premade-character](premade-character.md), [story-start](story-start.md), [location](location.md), [area](area.md), [../effects/npc-relationship.md](../effects/npc-relationship.md), [../effects/npc-portrait.md](../effects/npc-portrait.md), [../effects/npc-placement.md](../effects/npc-placement.md), [../systems/npc-records.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/npc-records.html), [../systems/portrait-swaps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/portrait-swaps.html), [../systems/scene-strip.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-strip.html), [../systems/party-member-missing.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/party-member-missing.html)
+[`NPCType` record](npc-type.md), [`Faction` record](faction.md), [`WorldVoice` record](world-voice.md), [`PremadeCharacter` record](premade-character.md), [`StoryStart` record](story-start.md), [`Location` record](location.md), [`Area` record](area.md), [`npc-relationship` effect](../effects/npc-relationship.md), [`npc-portrait` effect](../effects/npc-portrait.md), [`npc-placement` effect](../effects/npc-placement.md), [NPC records: what can change in play](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/npc-records.html), [Portrait swaps: changing an NPC's picture during play](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/portrait-swaps.html), [The scene strip and NPC placement (v38)](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-strip.html), [When a party member or companion is missing from the scene](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/party-member-missing.html)
 
 ## Evidence
 

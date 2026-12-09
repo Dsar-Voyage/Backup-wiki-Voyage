@@ -15,27 +15,27 @@ evidence:
   - "Narrator read limit for trait narrative effects, as reported by the Voyage team"
 summary: "How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play."
 ---
-Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in [Character creation](../guides/character-creation.md#trait); this page does not repeat it.
+Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in [Character creation](character-creation.md#trait); this page does not repeat it.
 
 ## Categories are the creator's steps
 
-Each [`TraitCategory`](../prod/records/TraitCategory.html) is one step of the custom character creator. It needs `name`, `maxSelections` and `traits` (trait ids), and its optional `description` shows above the choices.
+Each [`TraitCategory`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/TraitCategory.html) is one step of the custom character creator. It needs `name`, `maxSelections` and `traits` (trait ids), and its optional `description` shows above the choices.
 
-- **Order.** The creator shows categories in the order you set in Studio ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
-- **Skipped when empty.** The creator skips categories with no available options ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)). The alpha note adds that navigation, drafts and Review no longer get stuck on empty required categories ([Alpha, September 23](../alpha/changelog.html#r-1552452221453737997)). A category with an empty `traits` list validates.
-- **Subcategories.** `subcategories`, a list of `{ name, description, traits }`, groups traits inside one step. 10 of the 32 surveyed categories use it. There is no per-group limit: a `maxSelections` inside a subcategory drew `game-state.schema.unknown-field` on prod. Older notes describe a `subcategory` field on each trait; the validator no longer knows it ([Character creation](../guides/character-creation.md#traitcategory)).
-- **The 40-trait cap.** Players keep up to 40 starting traits, and the validator errors when a custom or premade character can start with more ([Alpha, July 8](../alpha/changelog.html#r-1524561466286670036)).
+- **Order.** The creator shows categories in the order you set in Studio ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)).
+- **Skipped when empty.** The creator skips categories with no available options ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)). The alpha note adds that navigation, drafts and Review no longer get stuck on empty required categories ([Alpha, September 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1552452221453737997)). A category with an empty `traits` list validates.
+- **Subcategories.** `subcategories`, a list of `{ name, description, traits }`, groups traits inside one step. 10 of the 32 surveyed categories use it. There is no per-group limit: a `maxSelections` inside a subcategory drew `game-state.schema.unknown-field` on prod. Older notes describe a `subcategory` field on each trait; the validator no longer knows it ([Character creation](character-creation.md#traitcategory)).
+- **The 40-trait cap.** Players keep up to 40 starting traits, and the validator errors when a custom or premade character can start with more ([Alpha, July 8](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1524561466286670036)).
 
 How `maxSelections` is enforced when a category has subcategories is not yet tested.
 
 ## Chains and prerequisites
 
-Two trait fields make one choice depend on another ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)):
+Two trait fields make one choice depend on another ([Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)):
 
 - `unlockedBy`: the trait is offered only when the character has one of these.
 - `excludedBy`: the trait is hidden when the character has one of these.
 
-Both take trait ids or story start ids. The creator applies them as the player picks, and randomizing a character follows the same rules. The alpha note adds that the creator clears selections that become incompatible ([Alpha, September 3](../alpha/changelog.html#r-1545220185500418202)).
+Both take trait ids or story start ids. The creator applies them as the player picks, and randomizing a character follows the same rules. The alpha note adds that the creator clears selections that become incompatible ([Alpha, September 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1545220185500418202)).
 
 What we saw:
 
@@ -117,17 +117,17 @@ Every broken id in `unlockedBy`, `excludedBy` or a category's `traits` is only a
 
 Voyage has no class record. A class is a category whose traits open the rest of the build. The same fields do the work:
 
-- **Abilities through traits.** A trait's `abilities` lists ability ids. Trigger-added traits that reference world abilities make those abilities available at once ([Beta, July 10](../beta/changelog.html#r-1525261016592683159)). On alpha, traits can also grant discovered custom abilities that are not in the world's ability list, and granted abilities leave the purchase list ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)). See [Abilities](../reference/progression.md#abilities).
-- **Skills and attributes.** `skills` and `attributes` carry modifiers. Trigger-granted skill bonuses apply when a trigger adds a trait and reverse when it is removed ([Alpha, May 18](../alpha/changelog.html#r-1506037171130335232)).
+- **Abilities through traits.** A trait's `abilities` lists ability ids. Trigger-added traits that reference world abilities make those abilities available at once ([Beta, July 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1525261016592683159)). On alpha, traits can also grant discovered custom abilities that are not in the world's ability list, and granted abilities leave the purchase list ([Alpha, October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560843112602017953)). See [Abilities](progression.md#abilities).
+- **Skills and attributes.** `skills` and `attributes` carry modifiers. Trigger-granted skill bonuses apply when a trigger adds a trait and reverse when it is removed ([Alpha, May 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1506037171130335232)).
 - **Follow-up choices.** Put each class's specializations in a later category, each `unlockedBy` its class trait. Because empty categories are skipped, a class with no specializations shows no extra step.
 
 ## Gating by story start
 
-`unlockedBy` and `excludedBy` also accept story start ids, and the available traits update when a player changes their start ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)). A trait with `"unlockedBy": ["strt0001"]` validated on all three branches. This gives each start its own backgrounds without a trigger. See [Story starts and openings](../guides/story-starts.md).
+`unlockedBy` and `excludedBy` also accept story start ids, and the available traits update when a player changes their start ([Prod, September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636)). A trait with `"unlockedBy": ["strt0001"]` validated on all three branches. This gives each start its own backgrounds without a trigger. See [Story starts and openings](story-starts.md).
 
 ## Level-up picks
 
-`progressionSettings.levelUpTraitPool` lists trait ids offered after creation, every `traitPickEveryLevels` levels (10 in a blank world), `traitPicksPerGrant` at a time ([Beta, July 10](../beta/changelog.html#r-1525247313079959623); [progressionSettings](../prod/settings/progressionSettings.html)). A missing trait id in the pool is an error, `game-state.invariant.progression-level-up-trait-missing`. A trait in the pool needs no category. A crash when a level-up trait granted a new skill was fixed in [Prod, September 21](../prod/changelog.html#r-1551680245076074636), and on alpha invalid level-up selections now leave trait picks unspent ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)). We have not yet seen a level-up trait pick in play. See [Levels, XP, abilities and resources](../reference/progression.md).
+`progressionSettings.levelUpTraitPool` lists trait ids offered after creation, every `traitPickEveryLevels` levels (10 in a blank world), `traitPicksPerGrant` at a time ([Beta, July 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1525247313079959623); [progressionSettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/progressionSettings.html)). A missing trait id in the pool is an error, `game-state.invariant.progression-level-up-trait-missing`. A trait in the pool needs no category. A crash when a level-up trait granted a new skill was fixed in [Prod, September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636), and on alpha invalid level-up selections now leave trait picks unspent ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)). We have not yet seen a level-up trait pick in play. See [Levels, XP, abilities and resources](progression.md).
 
 ## Traits players never pick
 
@@ -137,7 +137,7 @@ Whether a trait in no category can ever appear in the v38 creator is not yet tes
 
 ## Adding and removing traits in play
 
-The [`player-traits` effect](../effects.html#e-player-traits) takes `add`, `remove` or `set`, and its `value` is a trait id or a list of ids. The [`player-traits` condition](../conditions.html#c-player-traits) takes `contains` or `notContains`. These three triggers validated at the draft and publish stages on prod, beta and alpha:
+The [`player-traits` effect](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-player-traits) takes `add`, `remove` or `set`, and its `value` is a trait id or a list of ids. The [`player-traits` condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-player-traits) takes `contains` or `notContains`. These three triggers validated at the draft and publish stages on prod, beta and alpha:
 
 ```json
 "trig0301": {
@@ -183,10 +183,10 @@ Here `trat0105` is a trait record of your own, built like the chain above.
 What we know from play and the notes:
 
 - **Adding works.** In December 2026 on prod, triggers added traits, and each showed on the character sheet the same turn. The State Editor listed the added trait as a copy on the character with its own id, pointing back to the world's trait.
-- **Use ids, and typed triggers for new traits.** In v38, a trait added by a full-document save under a temporary key gets a generated id that differs per world. A script that named the trait did nothing. Let the script set a flag and let a typed trigger add the trait: [recipe 10](../guides/trigger-recipes.md#10-add-new-v38-records-through-typed-triggers).
-- **Items don't come along.** In our v37 tests, traits added by a trigger granted no starting items, so put the items on the trait the player picks. The alpha notes say trait changes made by the narrator can grant configured skills, abilities and starting items ([Alpha, August 18](../alpha/changelog.html#r-1539402429798293524)); we have not tested that.
-- **Removal fixes.** Triggers that change player traits no longer remove custom traits while leaving their bonuses behind ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). Undoing a trigger that removed a trait no longer corrupts traits and skill bonuses ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). On alpha, trait names ignore capitalization and repeated adds don't duplicate a trait or its bonuses ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)).
-- **The narrator can change traits too.** The AI adds, updates and removes player traits more reliably since [Prod, August 25](../prod/changelog.html#r-1541961897086160986).
+- **Use ids, and typed triggers for new traits.** In v38, a trait added by a full-document save under a temporary key gets a generated id that differs per world. A script that named the trait did nothing. Let the script set a flag and let a typed trigger add the trait: [recipe 10](trigger-recipes.md#10-add-new-v38-records-through-typed-triggers).
+- **Items don't come along.** In our v37 tests, traits added by a trigger granted no starting items, so put the items on the trait the player picks. The alpha notes say trait changes made by the narrator can grant configured skills, abilities and starting items ([Alpha, August 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1539402429798293524)); we have not tested that.
+- **Removal fixes.** Triggers that change player traits no longer remove custom traits while leaving their bonuses behind ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067)). Undoing a trigger that removed a trait no longer corrupts traits and skill bonuses ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). On alpha, trait names ignore capitalization and repeated adds don't duplicate a trait or its bonuses ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)).
+- **The narrator can change traits too.** The AI adds, updates and removes player traits more reliably since [Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986).
 
 Not yet tested in play: `remove`, `set`, a list `value`, and the typed `player-traits` condition on v38.
 
@@ -200,19 +200,19 @@ The Voyage team reported that the narrator reads only the first 1,000 characters
 - Keep flavor for players in `description`.
 - Check lengths before you save. Nothing warns you.
 
-See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md#ordering-trait-narrative-effects).
+See [Getting reliable behavior from the narrator](narrator-reliability.md#ordering-trait-narrative-effects).
 
 ## Changing traits after release
 
-- New characters created after a world update get the updated traits ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
+- New characters created after a world update get the updated traits ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)).
 - In our v37 test worlds, traits removed from the creator stayed on premades and saved characters that already had them. Keep retired trait names out of new categories, or remove the old traits with a trigger at the start of a new game.
-- Customizing a premade lost its original traits until [Prod, December 2](../prod/changelog.html#r-1577843894308306964), and changing a premade's traits blocked the start until [Prod, December 5](../prod/changelog.html#r-1578863514242646037).
+- Customizing a premade lost its original traits until [Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964), and changing a premade's traits blocked the start until [Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037).
 
 ## Pitfalls
 
-- **Save traits before premades that list them.** A save that added both under temporary keys failed with 400 "Create the entity first" ([Character creation](../guides/character-creation.md#gotchas)).
+- **Save traits before premades that list them.** A save that added both under temporary keys failed with 400 "Create the entity first" ([Character creation](character-creation.md#gotchas)).
 - **Broken links are quiet.** A typo in `unlockedBy`, `excludedBy` or `traits` is a warning; a typo in a premade's `traits` draws nothing.
-- **Lore with the same name.** Before v38, a trait that shared its name with a lore entry never reached the character; on v38 in December 2026 it worked ([Factions, NPC types, lore and relationships](../guides/factions-and-lore.md)).
+- **Lore with the same name.** Before v38, a trait that shared its name with a lore entry never reached the character; on v38 in December 2026 it worked ([Factions, NPC types, lore and relationships](factions-and-lore.md)).
 
 ## Branch differences
 
@@ -234,4 +234,4 @@ Trait and trait category fields, and every validator answer on this page, were t
 - `player-traits` adds, removes or sets traits by id. Adding is tested on v38; use typed triggers for records added by a save.
 - Put narrator rules in the first 1,000 characters of narrative effects; the exact cut is being retested.
 
-**Read more:** [Character creation](../guides/character-creation.md), [Story starts and openings](../guides/story-starts.md), [Levels, XP, abilities and resources](../reference/progression.md), [Trigger recipes](../guides/trigger-recipes.md), [Working with the v38 entity format](../guides/v38-entities.md), [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+**Read more:** [Character creation](character-creation.md), [Story starts and openings](story-starts.md), [Levels, XP, abilities and resources](progression.md), [Trigger recipes](trigger-recipes.md), [Working with the v38 entity format](v38-entities.md), [Getting reliable behavior from the narrator](narrator-reliability.md).

@@ -84,6 +84,9 @@ A `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `
 **Feedback report**:
 A rating and comment a player sends from a turn. `GET /feedback` lists reports, and each one records the turn's game mode, difficulty, models and the `environment` (branch) it came from. See [Reading your world's analytics](../guides/world-analytics.md#player-feedback).
 
+**Field notes**:
+The community notes this wiki's reference pages are built from: what a record, setting, condition or effect does, with the live tests and validator runs behind each line. A line marked "field notes, v37" was seen on an older engine version. See [How we verify](../evidence.html).
+
 **Follower trigger**:
 Our name for a trigger that picks up work another trigger left in `storage`, such as the moves beyond one trigger's 10-effect cap. See [Trigger recipes](../guides/trigger-recipes.md#3-stay-under-10-effects-per-trigger).
 
@@ -155,6 +158,9 @@ A `PremadeCharacter` is a ready-made player character with `traits` and an optio
 **properName**:
 An NPC's true name behind a public name, such as a title or alias, in the `properName` field. Setting it stopped duplicate NPCs when the story used the real name. See [NPC records](../engine/npc-records.md).
 
+**Probe**:
+A small world sent to the official validator, `POST /validate`, to learn one thing, such as which fields an empty record needs or where a limit sits. Probes never save anything. The placeholder id `PrObE001` on record pages is the probe's own record. See [How we verify](../evidence.html#tests).
+
 **Publish**:
 Making the draft the version players play. Publishing on production does not downgrade a draft, the response always shows `visibility: private`, and existing saves kept the triggers they started with in our tests. See [Drafts, publishing and updating a live world](../guides/revisions-and-trash.md), [Saving and publishing safely](../guides/safe-saves.md) and [Before you publish](../guides/publish-checklist.md).
 
@@ -183,6 +189,9 @@ A new world made from a published world, with a "Remixed from" link back to the 
 
 **Resource**:
 A `Resource` is a world definition, such as the blank world's `health`, with seven required fields and an integer `rechargeRate`. `description` is for players and `usageInstructions` for the AI. See [Resource](../prod/records/Resource.html) and [Levels, XP, abilities and resources](../reference/progression.md#resources).
+
+**Retest due**:
+A pill on a claim that was tested before the engine or document version on its branch changed. It is still our best advice: keep following it, and check it in your own world if your design depends on it. See [How we verify](../evidence.html#retest-due).
 
 **Revision**:
 An immutable saved draft, listed by `GET /worlds/{shortId}/revisions`. Restoring one is forward-only: it saves the old content as a new head revision and changes only the draft. See [Saving and publishing safely](../guides/safe-saves.md#go-back-to-an-earlier-draft) and [Drafts, publishing and updating a live world](../guides/revisions-and-trash.md#revisions-and-publishing).
@@ -226,7 +235,7 @@ A hosted test in which AI testers play a frozen copy of your saved draft and you
 ## T to Z
 
 **Template**:
-The empty `"Template": {}` component that marks world definitions such as items, traits, quests, triggers, and voices. The server manages it, and a `Trait` or `Quest` without it failed validation. See [Building and saving a world](../guides/save-a-world.md).
+The empty `"Template": {}` component that marks world definitions such as items, traits, quests, triggers, and voices. {{template-rule}} See [Building and saving a world](../guides/save-a-world.md).
 
 **Trait**:
 A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See [Trait](../prod/records/Trait.html) and [TraitCategory](../prod/records/TraitCategory.html).
@@ -251,6 +260,9 @@ The document version a blank world had on alpha on 2026-12-08, when production a
 
 **Visual Novel Mode**:
 A display mode that shows characters as cut-outs over full-screen location art. `otherSettings.visualNovelModeByDefault` (`true` in a blank world) sets your world's default, and a player's own choice overrides it. See [What players control](../guides/player-settings.md#display).
+
+**World definition**:
+A record that defines something the game copies or uses later, such as an item, trait, quest, trigger, story start or premade character. World definitions carry the empty marker `"Template": {}`; see **Template** below for which types the validator rejects without it. Places, NPCs, factions and lore are world records, not definitions.
 
 **World lore**:
 A `WorldLore` entry has a `name` and `text`; the validator checks neither for blanks nor duplicates. A lore entry named after an event, with the date written out, helped keep dates from drifting. See [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md#world-lore), [WorldLore](../prod/records/WorldLore.html) and [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).

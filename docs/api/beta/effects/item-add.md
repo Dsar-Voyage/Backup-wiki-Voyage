@@ -31,14 +31,14 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### How it works in play
 
 - v37 production play, Oct 2026: a trigger-run item delivery worked when it checked `player-item` before `item-add`. The effect was used with `target: "satisfyingPlayers"`. [tested prod v37 2026-10] [retest due]
-- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold. [tested]
-- Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested. [tested prod 2026-12-05]
-- Not tested yet: `target` with more than one player (this library does not test multiplayer) and `item-add` on v38. [not yet tested]
+- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold. [tested prod v37 2026-10-24] [retest due]
+- Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested. [tested 2026-12-05]
+- Not tested yet: `target` with more than one player (this wiki does not test multiplayer) and `item-add` on v38. [not yet tested]
 
 ### Pitfalls
 
 - **Missing item id** (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items "zzZZ9999"`. Read your warnings. [validator 2026-12-08]
-- **Double handing.** Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase. [tested]
+- **Double handing.** Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase. [tested prod v37 2026-10-24] [retest due]
 - **A script-created item record.** In v38 a script cannot name a record created by the same push; set a flag and let a typed trigger add the item by its id (wiki trigger recipe 10). [tested v38]
 - There is no `item-tier` effect (it failed validation). [validator 2026-12-08]
 

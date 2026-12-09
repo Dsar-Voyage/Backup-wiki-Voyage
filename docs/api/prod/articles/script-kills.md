@@ -31,7 +31,7 @@ Measure with one test game at a time. In our runs, 8 games at once on one accoun
 
 ## Voyage's fix after these tests
 
-These numbers were measured on production on October 23 to 25, 2026, just before production got Voyage's fix for trigger scripts sometimes stopping in large worlds ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); beta listed it on [October 23](../beta/changelog.html#r-1563307165496770641)). The alpha note for the same change says fast trigger scripts in large worlds are less likely to time out or cause later scripts to be skipped, because of less unnecessary data copying ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). We have not remeasured kill rates since, so the table shows the size of the effect before the fix, not today's numbers. The habits below cost little either way.
+These numbers were measured on production on October 23 to 25, 2026, just before production got Voyage's fix for trigger scripts sometimes stopping in large worlds ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067); beta listed it on [October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1563307165496770641)). The alpha note for the same change says fast trigger scripts in large worlds are less likely to time out or cause later scripts to be skipped, because of less unnecessary data copying ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)). We have not remeasured kill rates since, so the table shows the size of the effect before the fix, not today's numbers. The habits below cost little either way.
 
 ## What lowered the kill rate
 
@@ -60,4 +60,4 @@ In testing, several patterns made script kills worse:
 - Measure after each release, because small additions such as dozens of small typed triggers can double the kill rate.
 - The numbers predate Voyage's October 26, 2026 fix for scripts stopping in large worlds and have not been remeasured; measure with one test game at a time.
 
-**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Time and the clock](../engine/time-and-clock.md), [Limits](../reference/limits.md).
+**Read more:** [Trigger scripts](trigger-scripts.md), [Trigger phases and same-turn order](trigger-phases.md), [Time and the clock](time-and-clock.md), [Limits](limits.md).

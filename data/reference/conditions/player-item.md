@@ -17,12 +17,12 @@ Compares how many of an item the player holds. Use it for shops, key-item gates 
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). The item effects are [item-add](../effects/item-add.md) and [item-remove](../effects/item-remove.md); there is no `player-item` effect.
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). The item effects are [`item-add` effect](../effects/item-add.md) and [`item-remove` effect](../effects/item-remove.md); there is no `player-item` effect.
 
 ## Shape
 
 - `type`: `"player-item"`.
-- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see [item-definition](../components/item-definition.md)).
+- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see [`ItemDefinition` record](../components/item-definition.md)).
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required.
 - `value`: number, required. The quantity to compare.
 
@@ -60,9 +60,9 @@ Still needs a live test: v38 typed condition with a per-character map in multipl
 
 ## Related
 
-- [item-add](../effects/item-add.md)
-- [item-remove](../effects/item-remove.md)
-- [item-definition](../components/item-definition.md)
+- [`item-add` effect](../effects/item-add.md)
+- [`item-remove` effect](../effects/item-remove.md)
+- [`ItemDefinition` record](../components/item-definition.md)
 - [items](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html)
 
 ## Evidence

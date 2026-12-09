@@ -17,13 +17,13 @@ Checks which Story Start the game began from, so a trigger can give one start it
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
 - `type`: `"story-start"`.
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.
-- `value`: string, required. The Story Start id (probed example `strt0001`). References `StoryStart` entities (see [story-start](../components/story-start.md)).
+- `value`: string, required. The Story Start id (probed example `strt0001`). References `StoryStart` entities (see [`StoryStart` record](../components/story-start.md)).
 
 Minimal example (probed condition):
 
@@ -40,7 +40,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ## How it works in play
 
 - Not tested yet. Test: two Story Starts, one trigger per start that adds a distinct item, and check each start gets only its own item.
-- A related live fact: a trigger gated on `game-tick` = 0 once failed to fire in a fresh game; start loaders at `game-tick >= 1` (see [game-tick](game-tick.md)). Whether a `story-start` trigger fires on tick 0 is not tested.
+- A related live fact: a trigger gated on `game-tick` = 0 once failed to fire in a fresh game; start loaders at `game-tick >= 1` (see [`game-tick` condition](game-tick.md)). Whether a `story-start` trigger fires on tick 0 is not tested.
 
 Still needs a live test: id vs name value; firing on the opening tick; regex over start ids.
 
@@ -56,7 +56,7 @@ Still needs a live test: id vs name value; firing on the opening tick; regex ove
 ## Related
 
 - [story-start component](../components/story-start.md)
-- [game-tick](game-tick.md)
+- [`game-tick` condition](game-tick.md)
 - [character-creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
 
 ## Evidence

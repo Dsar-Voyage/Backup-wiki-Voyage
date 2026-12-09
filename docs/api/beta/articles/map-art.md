@@ -15,7 +15,7 @@ summary: "How to plan, paint, cut, upscale, upload and attach region map art so 
 ---
 Voyage draws its world map from region records. Each region is one square on a grid, and each square shows one image. If you paint those images as pieces of one picture, players see a single continuous map. This guide covers the whole job: planning the grid, the image rules, painting and cutting, upscaling, uploading and attaching the art.
 
-The Region record, discovery and feathering are covered in [Region maps and world maps](../guides/region-maps.md). Upload and approval rules for every kind of image are in [Images, uploads and approval](../engine/images-uploads.md).
+The Region record, discovery and feathering are covered in [Region maps and world maps](region-maps.md). Upload and approval rules for every kind of image are in [Images, uploads and approval](images-uploads.md).
 
 ## 1. Plan the grid
 
@@ -31,11 +31,11 @@ game-state.invariant.invalid-map: x 51 is outside the local region bounds (50 un
 
 So the bounds are half of `regionSize` in each direction. It is a warning, so the world still saves. Alpha words it as "outside the containing region's bounds". Lay out your art so that the places a location sits on are where its coordinates put it.
 
-**Region size and scale.** `regionSize` is one number for the whole world. It also changes travel: with `regionSize` 500, nearby places in our tests were far enough apart that short errands turned into journeys with travel encounters ([AI task instructions and generation settings](../reference/ai-instructions.md#locationsettings)). Pick it for travel feel, then paint to it.
+**Region size and scale.** `regionSize` is one number for the whole world. It also changes travel: with `regionSize` 500, nearby places in our tests were far enough apart that short errands turned into journeys with travel encounters ([AI task instructions and generation settings](ai-instructions.md#locationsettings)). Pick it for travel feel, then paint to it.
 
 ## 2. Image rules
 
-From the OpenAPI `x-media-constraints` (the same on all three branches; also on [Image sizes](../images.html)):
+From the OpenAPI `x-media-constraints` (the same on all three branches; also on [Image sizes](https://dsar-voyage.github.io/Backup-wiki-Voyage/images.html)):
 
 | Rule | Region map image (`REGION_MAP_IMAGE`) |
 | --- | --- |
@@ -45,7 +45,7 @@ From the OpenAPI `x-media-constraints` (the same on all three branches; also on 
 | Aspect ratio | no required ratio |
 | File | at most 5 MiB; PNG, JPEG or WebP |
 
-Region art is square by default ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)), and generated region maps are 1000 x 1000 ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). Since [Prod, December 2](../prod/changelog.html#r-1577843894308306964) newly generated maps stay sharp when zoomed in.
+Region art is square by default ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)), and generated region maps are 1000 x 1000 ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). Since [Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964) newly generated maps stay sharp when zoomed in.
 
 Our 400 region tiles were 2048 x 2048 JPEGs, the largest 2.8 MiB. They uploaded and passed moderation, and looked sharp to us at the map's zoom. One upload got a `422` dimension error that passed on retry. Keep files well under 5 MiB: a 2048-pixel PNG of a detailed map can pass it.
 
@@ -57,7 +57,7 @@ Squares painted one at a time almost never meet at the edges. What worked for us
 2. Cut it into equal squares on the grid, one per region, with no gaps and no overlap between the final tiles.
 3. Keep a small margin of real map around each square while you work on it (we used 1/16 of a tile), so edits near an edge can be blended with the neighbor before the final cut.
 
-Studio has an Import Map tool that splits one image across selected map cells, with crop and grid controls ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). We cut our tiles ourselves.
+Studio has an Import Map tool that splits one image across selected map cells, with crop and grid controls ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). We cut our tiles ourselves.
 
 Things that don't fit the grid, such as a far-off island, can be a separate square placed away from the main map. Its scale won't match its neighbors, so keep it apart.
 
@@ -82,16 +82,16 @@ Traps we hit:
 
 ## 5. Turn feathering off
 
-`locationSettings.regionMapBorderFeatheringEnabled` fades each region's edges. With it on, a world painted to join up showed blurred seams; with it off, the tiles read as one map (live play, October 2026). New worlds have it off by default, but older worlds may not ([Region maps](../guides/region-maps.md#making-regions-join-up)). It must be a boolean: `"false"` as a string was an error.
+`locationSettings.regionMapBorderFeatheringEnabled` fades each region's edges. With it on, a world painted to join up showed blurred seams; with it off, the tiles read as one map (live play, October 2026). New worlds have it off by default, but older worlds may not ([Region maps](region-maps.md#making-regions-join-up)). It must be a boolean: `"false"` as a string was an error.
 
 ## 6. Upload and approve under the world
 
-Upload each tile with the `REGION_MAP_IMAGE` target, then moderate it under the world that will use it. The full flow is in [Images, uploads and approval](../engine/images-uploads.md#upload-your-own-image). What decides whether a big map goes in cleanly:
+Upload each tile with the `REGION_MAP_IMAGE` target, then moderate it under the world that will use it. The full flow is in [Images, uploads and approval](images-uploads.md#upload-your-own-image). What decides whether a big map goes in cleanly:
 
 - **Approval belongs to one world.** An image uploaded and moderated under another world, even from the same account, made publish fail. A draft save did not catch it: only publish did. Upload the files again under the target world.
 - **2,000 uploads per account per day.** A 400-region map is a fifth of that.
 - **Go slowly.** About 3 parallel uploads with back-off worked; 8 hit the rate limit.
-- **The image cap.** Worlds with more than 2,048 uploaded images could not publish until [Prod, December 5](../prod/changelog.html#r-1578863514242646037). Our world over that cap got a publish error that named no image field.
+- **The image cap.** Worlds with more than 2,048 uploaded images could not publish until [Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037). Our world over that cap got a publish error that named no image field.
 
 The validator does not check where a region image link points. A full official link, a short `uploads/...` link and an off-site link all validated on all three branches. So a clean validation says nothing about approval or hosting: only images uploaded and approved for this world will publish.
 
@@ -137,13 +137,13 @@ On alpha the same image validated as a component of the region entity:
 }
 ```
 
-The link in both is a placeholder. Use the `imageUrl` that moderation returns. The server stores record image links in the short `uploads/...` form ([Images, uploads and approval](../engine/images-uploads.md#short-links-and-full-links)). Validation shows the records are well formed; it does not show how the map draws.
+The link in both is a placeholder. Use the `imageUrl` that moderation returns. The server stores record image links in the short `uploads/...` form ([Images, uploads and approval](images-uploads.md#short-links-and-full-links)). Validation shows the records are well formed; it does not show how the map draws.
 
-Save the world with the conditional replace flow in [Building and saving a world](../guides/save-a-world.md), then read it back and count the regions that have art.
+Save the world with the conditional replace flow in [Building and saving a world](save-a-world.md), then read it back and count the regions that have art.
 
 ## Generating instead of painting
 
-`POST /worlds/{shortId}/images/region-map` generates one region at a time. It uses Usage from a paid plan, and its result does not edit the world. It can take the region's name, description, position, `regionSize`, realm, the other regions and the region's locations, the world background and an `imagePrompt` ([Region maps](../guides/region-maps.md#adding-region-map-art)). The world's `regions` image prompt holds style text for generated maps; see [Image model and image prompt settings](../reference/image-settings.md). Generated squares are made one by one, so expect to blend their edges or repaint them as one picture.
+`POST /worlds/{shortId}/images/region-map` generates one region at a time. It uses Usage from a paid plan, and its result does not edit the world. It can take the region's name, description, position, `regionSize`, realm, the other regions and the region's locations, the world background and an `imagePrompt` ([Region maps](region-maps.md#adding-region-map-art)). The world's `regions` image prompt holds style text for generated maps; see [Image model and image prompt settings](image-settings.md). Generated squares are made one by one, so expect to blend their edges or repaint them as one picture.
 
 ## Not yet tested
 
@@ -160,4 +160,4 @@ Save the world with the conditional replace flow in [Building and saving a world
 - Turn feathering off, upload and approve every tile under the world that uses it, and keep under the daily upload cap.
 - Every map image needs a `crop`; `focus` 50, 50 and `zoom` 100 showed the full square for us.
 
-**Read more:** [Region maps and world maps](../guides/region-maps.md), [Images, uploads and approval](../engine/images-uploads.md), [Image sizes](../images.html), [Image model and image prompt settings](../reference/image-settings.md), [Realms](../guides/realms.md).
+**Read more:** [Region maps and world maps](region-maps.md), [Images, uploads and approval](images-uploads.md), [Image sizes](https://dsar-voyage.github.io/Backup-wiki-Voyage/images.html), [Image model and image prompt settings](image-settings.md), [Realms](realms.md).

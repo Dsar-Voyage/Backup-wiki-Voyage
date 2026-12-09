@@ -42,7 +42,7 @@ Not tested yet: large radii (10 and more), overlap of two circles, and any effec
 
 ## Pitfalls
 
-- Do not assume this is a scene collider. The scene components (`Scene`, `Camera`, `Label`, `Image`, mesh) are a different feature (see [../systems/scene-objects.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html)).
+- Do not assume this is a scene collider. The scene components (`Scene`, `Camera`, `Label`, `Image`, mesh) are a different feature (see [Scene objects and the story header](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html)).
 - Do not expect a bigger pin from a small radius change: 1 and 3 looked the same.
 - Keep the units in line with surveyed worlds; copy a real location's value instead of guessing.
 
@@ -52,7 +52,7 @@ Not tested yet: large radii (10 and more), overlap of two circles, and any effec
 
 ## Related
 
-[location](location.md), [transform](transform.md), [detail-generation](detail-generation.md), [place](place.md)
+[`Location` record](location.md), [`Transform` record](transform.md), [`DetailGeneration` record](detail-generation.md), [`Place` record](place.md)
 
 ## Evidence
 

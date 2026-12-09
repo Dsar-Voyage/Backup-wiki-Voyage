@@ -51,13 +51,13 @@ Real worlds in our field survey also carry these Region fields:
 | Field | What we know |
 | --- | --- |
 | `realm` | The realm the region belongs to. |
-| `hiddenInfo` | Optional hidden text. The notes say it shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); [Alpha, October 19](../alpha/changelog.html#r-1561894540066168963)). |
-| `npcLevelRange` | `min` and `max`. Map headers can show a region's level range ([Prod, September 3](../prod/changelog.html#r-1545151882748760137)). |
-| `initialKnown` | A boolean. The agent guide does not describe it; see [Places: hidden, discovered and moving](../guides/places.md#known-and-hidden-are-two-flags). |
+| `hiddenInfo` | Optional hidden text. The notes say it shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067); [Alpha, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1561894540066168963)). |
+| `npcLevelRange` | `min` and `max`. Map headers can show a region's level range ([Prod, September 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1545151882748760137)). |
+| `initialKnown` | A boolean. The agent guide does not describe it; see [Places: hidden, discovered and moving](places.md#known-and-hidden-are-two-flags). |
 | `images.map.imageUrl` | The region's map image. |
 | `images.map.crop` | `focus.x`, `focus.y`, and `zoom`, the crop Studio saves with the image. |
 
-Map behavior for the whole world lives in `initialGameState.locationSettings`. The blank world on all three branches sets `regionSize` to 100, `regionLocationCount` to 8, `newRegionGenerationEnabled` to `true`, and `regionMapBorderFeatheringEnabled` to `false`. Every field, what the validator checks and our travel tests are in [AI task instructions and generation settings](../reference/ai-instructions.md#locationsettings). A region's `factions` list links it to [factions](../guides/factions-and-lore.md#linking-npcs-and-places-to-a-faction).
+Map behavior for the whole world lives in `initialGameState.locationSettings`. The blank world on all three branches sets `regionSize` to 100, `regionLocationCount` to 8, `newRegionGenerationEnabled` to `true`, and `regionMapBorderFeatheringEnabled` to `false`. Every field, what the validator checks and our travel tests are in [AI task instructions and generation settings](ai-instructions.md#locationsettings). A region's `factions` list links it to [factions](factions-and-lore.md#linking-npcs-and-places-to-a-faction).
 
 ## Adding region map art
 
@@ -71,29 +71,29 @@ You can upload your own image or have Voyage generate one.
 
 Call `POST /uploads` with `target`, `width`, `height`, and `mimeType`. A 422 means the dimensions do not satisfy the target, for example an image under 600 pixels on a side. Send the bytes to the returned upload link, then moderate the upload with `{"target": "REGION_MAP_IMAGE"}`. Put the returned `data.imageUrl` into the region's `images.map.imageUrl` and save with the conditional replace flow.
 
-Approval belongs to one world, and uploads have a daily cap. See [Images and uploads](../engine/images-uploads.md) before a big batch.
+Approval belongs to one world, and uploads have a daily cap. See [Images and uploads](images-uploads.md) before a big batch.
 
 **Generate.** `POST /worlds/{shortId}/images/region-map` generates a region map. It needs a paid Voyage plan and uses that plan's Usage; without one it returns 403 `paid_plan_required`. The request can carry the region's name, `basicInfo`, position (`regionX`, `regionY`), `regionSize`, and realm, plus the world's regions, the region's locations, the world background, and an `imagePrompt`. Like every image response, the result does not edit the world. You place the returned link yourself. Uploading your own image uses no Usage.
 
-Patch notes say generated region maps use 1000 x 1000 ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)), region art is square by default ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)), and newly generated maps stay sharp when zoomed in ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). Existing maps were not changed.
+Patch notes say generated region maps use 1000 x 1000 ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)), region art is square by default ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)), and newly generated maps stay sharp when zoomed in ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)). Existing maps were not changed.
 
 ## Making regions join up
 
 `locationSettings.regionMapBorderFeatheringEnabled` controls feathering, a soft fade at the edges of each region's map image.
 
-- Beta added the setting in June 2026. With it off, region maps render as square tiles ([Beta, June 5](../beta/changelog.html#r-1512601707299733554)).
-- New worlds use crisp borders by default since late August on alpha and early September on production ([Alpha, August 27](../alpha/changelog.html#r-1542598775833493524); [Prod, September 3](../prod/changelog.html#r-1545151882748760137)). You can still turn feathering on.
-- Worlds that had feathering switched on explicitly keep it ([Alpha, October 31](../alpha/changelog.html#r-1566135086330675313)).
+- Beta added the setting in June 2026. With it off, region maps render as square tiles ([Beta, June 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512601707299733554)).
+- New worlds use crisp borders by default since late August on alpha and early September on production ([Alpha, August 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1542598775833493524); [Prod, September 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1545151882748760137)). You can still turn feathering on.
+- Worlds that had feathering switched on explicitly keep it ([Alpha, October 31](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1566135086330675313)).
 
 In live play in October 2026, a world with feathering on showed blurred edges around each region image. With it off, neighboring region images lined up and read as one continuous map. If your region art is painted to join up, set the field to `false`. Check older worlds too, because they may still have it on.
 
-To spread one large picture across many regions, Studio's Import Map tool splits an image across selected map cells, with crop and grid controls ([Prod, October 19](../prod/changelog.html#r-1561835820418338956); [Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)).
+To spread one large picture across many regions, Studio's Import Map tool splits an image across selected map cells, with crop and grid controls ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956); [Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803)).
 
 ## Undiscovered regions
 
-Since November 2026 on production, undiscovered regions show as fog with a "?" until the party finds them. Their names and art appear once they are discovered ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). Undiscovered realms and their maps also stay hidden until players find them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). Alpha's notes add that the narrator no longer gets details about undiscovered neighboring regions ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). Plan your opening view with that in mind: players will not see a hidden region's art at first.
+Since November 2026 on production, undiscovered regions show as fog with a "?" until the party finds them. Their names and art appear once they are discovered ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246)). Undiscovered realms and their maps also stay hidden until players find them ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067)). Alpha's notes add that the narrator no longer gets details about undiscovered neighboring regions ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)). Plan your opening view with that in mind: players will not see a hidden region's art at first.
 
-The notes say a region and its realm become discovered when the narrator mentions them in the story ([Prod, November 2](../prod/changelog.html#r-1566920885154349246); on alpha, the latest story message, [Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)). Since December 2, in-game Studio can also find an undiscovered region and reveal it on the party map ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). In a December 2026 prod test, one question that named an undiscovered region discovered it and its realm. To set a place's starting state, reveal or hide it with a trigger, or move a location, see [Places: hidden, discovered and moving](../guides/places.md).
+The notes say a region and its realm become discovered when the narrator mentions them in the story ([Prod, November 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1566920885154349246); on alpha, the latest story message, [Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)). Since December 2, in-game Studio can also find an undiscovered region and reveal it on the party map ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964)). In a December 2026 prod test, one question that named an undiscovered region discovered it and its realm. To set a place's starting state, reveal or hide it with a trigger, or move a location, see [Places: hidden, discovered and moving](places.md).
 
 ## Location and area art in play
 
@@ -101,11 +101,11 @@ Region maps sit on the map. Places inside them have their own images: `images.es
 
 In tester runs on default display settings (November 2026), players saw the location's image, not the area's own art. Area art showed only after the player turned that display option on. Do not put anything a player must see only in area art.
 
-Triggers can change place images. The validator lists a `location-image` effect with a `location` id, `operator: "set"`, a `value`, and an optional `area`. Patch notes added it in October 2026, for example to show a town at night or in ruins ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); [Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). An [example trigger](../engine/time-and-clock.md#example-triggers) with a full `https://images.aidungeon.com/user_content/` link validated at the draft and publish stages on all three branches. A short `uploads/<uid>/<file>` link, the form the server stores in record image fields ([Images, uploads and approval](../engine/images-uploads.md)), also validated, and an off-site link failed with `game-state.invariant.trigger-location-image-url`. We have not tested in play whether the short form displays, so use the full link. More probe results, including the area error, are in [Places](../guides/places.md#changing-a-place-s-image). The effect list has no effect for region map images, so region art stays as you authored it.
+Triggers can change place images. The validator lists a `location-image` effect with a `location` id, `operator: "set"`, a `value`, and an optional `area`. Patch notes added it in October 2026, for example to show a town at night or in ruins ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067); [Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)). An [example trigger](time-and-clock.md#example-triggers) with a full `https://images.aidungeon.com/user_content/` link validated at the draft and publish stages on all three branches. A short `uploads/<uid>/<file>` link, the form the server stores in record image fields ([Images, uploads and approval](images-uploads.md)), also validated, and an off-site link failed with `game-state.invariant.trigger-location-image-url`. We have not tested in play whether the short form displays, so use the full link. More probe results, including the area error, are in [Places](places.md#changing-a-place-s-image). The effect list has no effect for region map images, so region art stays as you authored it.
 
 ## On alpha (v39)
 
-Alpha stores every place (realm, region, location and area) as one entity built from shared components. Read through the alpha host, a world comes back in this layout. See [Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts) for what that means for saving.
+Alpha stores every place (realm, region, location and area) as one entity built from shared components. Read through the alpha host, a world comes back in this layout. See [Building and saving a world](save-a-world.md#errors-and-branch-layouts) for what that means for saving.
 
 Each place needs `Place`, exactly one place role (`Realm`, `Region`, `Location` or `Area`), and `Transform`. An empty Region failed with `game-state.invariant.place-role` ("needs Place, exactly one place role, and Transform") and with `game-state.entity.invariant` errors for each missing `Place`, `Name`, `Description` and `Transform`. Realms, locations and areas failed the same way.
 
@@ -120,7 +120,7 @@ Each place needs `Place`, exactly one place role (`Realm`, `Region`, `Location` 
 | `SceneImages` | `map.imageUrl` and `map.crop` for the region map. Locations and areas use `establishingShot` instead. |
 | `Secrets` | `text`, the hidden information |
 | `NPCLevelRange` | `min` and `max` |
-| `FactionPresence` | `factionIds`; see [Factions on alpha](../guides/factions-and-lore.md#on-alpha-v39) |
+| `FactionPresence` | `factionIds`; see [Factions on alpha](factions-and-lore.md#on-alpha-v39) |
 
 In the two surveyed worlds read through alpha, regions carried `Secrets`, `NPCLevelRange`, `FactionPresence` and `SceneImages.map` where the production read had `hiddenInfo`, `npcLevelRange`, `factions` and `images.map`. This region validated at the draft and publish stages on alpha, with no errors or warnings. Validation does not prove how it plays.
 
@@ -156,9 +156,9 @@ Locations and areas hang under it through `Transform.parentId`:
 
 - A Location's parent is a Region. Without one, the validator warns "needs a containing Region" (`game-state.invariant.invalid-reference`). A Location names its entry area in `entryAreaId`.
 - An Area's parent is a Location. An Area with no Location fails with `game-state.invariant.area-location-required`.
-- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)). We have not tested either.
+- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)). We have not tested either.
 
-To reorder areas within a location on alpha, see [Working with the v38 entity format](../guides/v38-entities.md#ordering-records).
+To reorder areas within a location on alpha, see [Working with the v38 entity format](v38-entities.md#ordering-records).
 
 ## Summary
 
@@ -170,4 +170,4 @@ To reorder areas within a location on alpha, see [Working with the v38 entity fo
 - Undiscovered regions and realms stay hidden; the notes say a narrator mention reveals a region and its realm.
 - On alpha (v39), a region is a place entity: `Region`, `Place`, `Name`, `Description` and `Transform` are required, and the map image moves to `SceneImages.map`.
 
-**Read more:** [Realms: parallel worlds and realm travel](../guides/realms.md), [Places: hidden, discovered and moving](../guides/places.md), [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md), [Images, uploads and approval](../engine/images-uploads.md), [Working with the v38 entity format](../guides/v38-entities.md), [Building and saving a world through the Creator API](../guides/save-a-world.md), [Time and the clock](../engine/time-and-clock.md), [Making map art](../guides/map-art.md), [Areas without a location](../reference/orphan-areas.md).
+**Read more:** [Realms: parallel worlds and realm travel](realms.md), [Places: hidden, discovered and moving](places.md), [Factions, NPC types, lore and relationships](factions-and-lore.md), [Images, uploads and approval](images-uploads.md), [Working with the v38 entity format](v38-entities.md), [Building and saving a world through the Creator API](save-a-world.md), [Time and the clock](time-and-clock.md), [Making map art](map-art.md), [Areas without a location](orphan-areas.md).

@@ -24,7 +24,7 @@ summary: "Copy-paste patterns for world triggers that held up in live play, each
 ---
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
 
-The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](../guides/save-a-world.md); use ids from your own world.
+The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/build.html#starter); use ids from your own world.
 
 ## 1. Wrap every script in a function
 
@@ -41,7 +41,7 @@ The trigger fields used below are the ones real worlds carry: `name`, `recurring
 
 Compile-check scripts at the top level before you save, for example with Node's `vm.Script`. Testing them with `new Function(...)` hides this error.
 
-**Read more:** [Trigger scripts](../engine/trigger-scripts.md).
+**Read more:** [Trigger scripts](trigger-scripts.md).
 
 ## 2. Let the script decide, and push the effects
 
@@ -63,9 +63,9 @@ Compile-check scripts at the top level before you save, for example with Node's 
 
 Keep every gate that can be a typed condition in typed conditions (at most 5 per trigger: a sixth passes draft validation and fails at publish with `game-state.limit.trigger-condition-count`, "condition count exceeds the limit of 5 by 1", on prod, beta and alpha), and split a trigger per case instead of OR-ing cases inside a script.
 
-**Read more:** [Trigger scripts](../engine/trigger-scripts.md).
+**Read more:** [Trigger scripts](trigger-scripts.md).
 
-**Try it:** open the example in the [Trigger builder](../builder.html#ex-script-decides) or download it from [Example worlds](../examples.html).
+**Try it:** open the example in the [Trigger builder](https://dsar-voyage.github.io/Backup-wiki-Voyage/builder.html#ex-script-decides) or download it from [Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html).
 
 ## 3. Stay under 10 effects per trigger
 
@@ -88,9 +88,9 @@ A follower trigger runs the same script shape on whatever is left in `storage.pe
 
 A state-phase trigger's `npc-placement` moves show on the next turn.
 
-**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [The scene strip and NPC placement](../engine/scene-strip.md).
+**Read more:** [Trigger scripts](trigger-scripts.md), [The scene strip and NPC placement](scene-strip.md).
 
-**Try it:** open the example in the [Trigger builder](../builder.html#ex-npc-moves-here) or download it from [Example worlds](../examples.html).
+**Try it:** open the example in the [Trigger builder](https://dsar-voyage.github.io/Backup-wiki-Voyage/builder.html#ex-npc-moves-here) or download it from [Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html).
 
 ## 4. Chain triggers within one turn
 
@@ -109,7 +109,7 @@ Two more ordering facts help here:
 - A planning-phase script could not read the story text: `check({ type: "story-text" })` came back empty. Anything that must see the narration belongs in the state phase.
 - The engine applies the player's own movement before triggers run, so key one-shot moves on `party-location` rather than on the old `party-area`.
 
-**Read more:** [Trigger phases and same-turn order](../engine/trigger-phases.md).
+**Read more:** [Trigger phases and same-turn order](trigger-phases.md).
 
 ## 5. Count steps across turns
 
@@ -144,9 +144,9 @@ This trigger validated at the draft and publish stages on prod, beta and alpha.
 
 Never put example values in a rule; they get copied into the story.
 
-**Read more:** [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+**Read more:** [Getting reliable behavior from the narrator](narrator-reliability.md).
 
-**Try it:** open the example in the [Trigger builder](../builder.html#ex-step-counter-1) or download it from [Example worlds](../examples.html).
+**Try it:** open the example in the [Trigger builder](https://dsar-voyage.github.io/Backup-wiki-Voyage/builder.html#ex-step-counter-1) or download it from [Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html).
 
 ## 6. Keep the date from drifting
 
@@ -174,7 +174,7 @@ One large world added a state-phase script that reads the story text and, when t
 
 The day's note is picked before a sleep turn moves the clock, so give the note on the eve of the event only the date.
 
-**Read more:** [Time and the clock](../engine/time-and-clock.md), [Getting reliable behavior from the narrator](../engine/narrator-reliability.md), [Script kills and the object budget](../engine/script-kills.md).
+**Read more:** [Time and the clock](time-and-clock.md), [Getting reliable behavior from the narrator](narrator-reliability.md), [Script kills and the object budget](script-kills.md).
 
 ## 7. A one-shot that retries until it is done
 
@@ -205,9 +205,9 @@ This is the same trigger as the Trigger builder example below, which validated a
 
 To clear a storage value, set it to `""`. Deleting the key with `delete storage[key]` did not stick in testing.
 
-**Read more:** [Trigger scripts](../engine/trigger-scripts.md).
+**Read more:** [Trigger scripts](trigger-scripts.md).
 
-**Try it:** open the example in the [Trigger builder](../builder.html#ex-one-shot-done-flag) or download it from [Example worlds](../examples.html).
+**Try it:** open the example in the [Trigger builder](https://dsar-voyage.github.io/Backup-wiki-Voyage/builder.html#ex-one-shot-done-flag) or download it from [Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html).
 
 ## 8. Keep every-turn scripts few
 
@@ -221,7 +221,7 @@ To clear a storage value, set it to `""`. Deleting the key with `delete storage[
 
 Do not go the other way: folding script-less typed triggers into every-turn scripts made script kills worse, and so did any collector or interpreter script that runs every turn.
 
-**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [Script kills and the object budget](../engine/script-kills.md).
+**Read more:** [Trigger scripts](trigger-scripts.md), [Script kills and the object budget](script-kills.md).
 
 ## 9. Pack storage into strings
 
@@ -242,7 +242,7 @@ Do not go the other way: folding script-less typed triggers into every-turn scri
 
 Keep each trigger under the 10,000-character limit checked at publish; long packed data in one trigger can pass draft validation and fail at publish. Measure kills with one test game at a time: 8 games at once on one account roughly tripled the counts.
 
-**Read more:** [Script kills and the object budget](../engine/script-kills.md), [Saving and publishing safely](../guides/safe-saves.md).
+**Read more:** [Script kills and the object budget](script-kills.md), [Saving and publishing safely](safe-saves.md).
 
 ## 10. Add new v38 records through typed triggers
 
@@ -272,7 +272,7 @@ Then a typed trigger, gated by a `read-boolean` condition on `grantSeaBorn`, add
 }
 ```
 
-With the starter world's trait `trat0001`, this validated at the draft and publish stages on prod, beta and alpha. The Trigger builder example below does the same with an item (`item-add`); for shops and item rewards, see [Items](../guides/items.md#example-a-shop).
+With the starter world's trait `trat0001`, this validated at the draft and publish stages on prod, beta and alpha. The Trigger builder example below does the same with an item (`item-add`); for shops and item rewards, see [Items](items.md#example-a-shop).
 
 Because a typed `write-boolean` is not seen by same-turn conditions (recipe 4), the typed trigger acts on the next turn.
 
@@ -280,9 +280,9 @@ Because a typed `write-boolean` is not seen by same-turn conditions (recipe 4), 
 
 If a script must name a new record, add it under your own valid key: eight ASCII letters, digits, underscores, or hyphens. Never hard-code a generated id.
 
-**Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Building and saving a world](../guides/save-a-world.md).
+**Read more:** [Working with the v38 entity format](v38-entities.md), [Building and saving a world](save-a-world.md).
 
-**Try it:** open the example in the [Trigger builder](../builder.html#ex-flag-then-typed-record-1) or download it from [Example worlds](../examples.html).
+**Try it:** open the example in the [Trigger builder](https://dsar-voyage.github.io/Backup-wiki-Voyage/builder.html#ex-flag-then-typed-record-1) or download it from [Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html).
 
 ## 11. Act only on the NPCs that matched
 
@@ -303,7 +303,7 @@ If a script must name a new record, add it under your own valid key: eight ASCII
 ```
 
 - A condition with `"npc": "anyPartyNPC"` or `"npc": "anySceneNPC"` selects NPCs.
-- An effect with `"npc": "satisfyingNPCs"` then targets only the NPCs that met all of the trigger's NPC conditions. The alpha notes say the same NPCs stay the targets through all the effects ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)); prod added it on [October 23](../prod/changelog.html#r-1563268275587121212).
+- An effect with `"npc": "satisfyingNPCs"` then targets only the NPCs that met all of the trigger's NPC conditions. The alpha notes say the same NPCs stay the targets through all the effects ([Alpha, October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560843112602017953)); prod added it on [October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1563268275587121212).
 
 This trigger validated at the draft and publish stages on prod, beta and alpha. So did one with an `npc-in-scene` condition on `anySceneNPC` and an `npc-relationship` effect on `satisfyingNPCs`. Without a selecting condition, the validator refuses `satisfyingNPCs` on every branch:
 
@@ -313,11 +313,11 @@ game-state.invariant.trigger-npc-selector: triggerDefinitions.<trigger id> effec
 
 **Tested once (December 2026, prod):** a trigger set a party companion's health to 0. In the same turn the recipe fired and set it to 10, and the player saw one card: "loses 90 health" then "recovers 10 health". The companion never showed a downed label, because the revive came first. It did not fire again on later turns, since her health stayed above 0. The `story` line was not played out that turn; she got up in the next reply. This shows the recipe catches a 0 set by a trigger. We have not checked a companion knocked out in a real fight.
 
-**Read more:** [When a party member or companion is missing](../guides/party-member-missing.md), [Trigger conditions](../conditions.html#c-npc-health), [Trigger effects](../effects.html#e-npc-health).
+**Read more:** [When a party member or companion is missing](party-member-missing.md), [Trigger conditions](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-health), [Trigger effects](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-npc-health).
 
 ## Shops and item rewards
 
-Triggers can give, take and check items ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)). A validated shop and our live shop findings are in [Items](../guides/items.md).
+Triggers can give, take and check items ([Prod, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1563268275587121212)). A validated shop and our live shop findings are in [Items](items.md).
 
 ## Summary
 
@@ -330,6 +330,6 @@ Triggers can give, take and check items ([Prod, October 23](../prod/changelog.ht
 - Keep every-turn scripts near 20, use gated dispatchers, and pack storage as one JSON string per key.
 - In v38, add, remove, and check records added by an upload through typed triggers, or give them your own valid 8-character keys.
 - To act only on the NPCs that matched, pair an `anyPartyNPC` or `anySceneNPC` condition with `satisfyingNPCs` in the effect.
-- To end a game from a trigger, use `win-game`, `lose-game` or `end-game`; see [Endings, death and permadeath](../engine/endings-and-death.md).
+- To end a game from a trigger, use `win-game`, `lose-game` or `end-game`; see [Endings, death and permadeath](endings-and-death.md).
 
-**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Items](../guides/items.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Narrative events](../guides/narrative-events.md), [Places: hidden, discovered and moving](../guides/places.md), [Time and the clock](../engine/time-and-clock.md).
+**Read more:** [Trigger scripts](trigger-scripts.md), [Trigger phases and same-turn order](trigger-phases.md), [Items](items.md), [Endings, death and permadeath](endings-and-death.md), [Narrative events](narrative-events.md), [Places: hidden, discovered and moving](places.md), [Time and the clock](time-and-clock.md).

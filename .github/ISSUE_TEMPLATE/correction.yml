@@ -1,0 +1,48 @@
+name: Correction
+description: Something on a wiki page is wrong, missing or out of date.
+title: "Mistake on: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking the wiki. This repository is public, so everything you write here is public too. Before you submit, remove API keys (a Creator API key starts with `sk-voyage-v1-`), private world ids and emails.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page. The "Report a mistake" link on each page fills this in.
+      placeholder: https://dsar-voyage.github.io/Backup-wiki-Voyage/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong
+      description: Quote or describe the line, and say what it should say instead.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence you have
+      description: |
+        How you know. Any of these helps:
+        - a Voyage patch note (a link to the post in the wiki's changelog is enough);
+        - a validator message, verbatim, with the stage (draft or publish);
+        - a test you ran: the date, the engine version, what you did, what you saw, and how often (for example 2 of 6 turns).
+        A correction with evidence can be fixed quickly. One without evidence goes on the test list first.
+    validations:
+      required: false
+  - type: dropdown
+    id: branch
+    attributes:
+      label: Branch
+      description: Which branch does this concern?
+      options:
+        - prod
+        - beta
+        - alpha
+        - All branches
+        - Not sure
+    validations:
+      required: true

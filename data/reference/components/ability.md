@@ -72,7 +72,7 @@ Not tested yet: tier assignment of AI-learned abilities, `player-abilities` thro
 
 ## Related
 
-[trait](trait.md), [skill](skill.md), [resource](resource.md), [template](template.md), [../effects/player-abilities.md](../effects/player-abilities.md), [../settings/combat-settings.md](../settings/combat-settings.md), [../systems/progression.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html), [../systems/combat-damage.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
+[`Trait` record](trait.md), [`Skill` record](skill.md), [`Resource` record](resource.md), [`Template` record](template.md), [`player-abilities` effect](../effects/player-abilities.md), [`combatSettings` setting](../settings/combat-settings.md), [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html), [How damage and healing are calculated](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/combat-damage.html)
 
 ## Evidence
 

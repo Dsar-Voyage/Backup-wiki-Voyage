@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.aiInstructions`, a top-level world setting. Shape: task name, then section name, then string. A blank world has all 17 tasks. Related text lives elsewhere: `narratorStyle`, story-settings.md, game modes' `instructions`, trait narrative effects and the health Resource's `usageInstructions`. [official]
+`initialGameState.aiInstructions`, a top-level world setting. Shape: task name, then section name, then string. A blank world has all 17 tasks. Related text lives elsewhere: `narratorStyle`, `storySettings` setting, game modes' `instructions`, trait narrative effects and the health Resource's `usageInstructions`. [official]
 
 ### Fields
 
@@ -79,8 +79,6 @@ Official default [official]:
 
 `{ [task]: { [section]: string } }`. Required (removing the whole setting is an error), but any task, section or default section may be removed. [validator 2026-12-08]
 
-The 17 tasks, default sections besides `custom`, and limits (publish; draft is 1.5 times): [validator 2026-12-08]
-
 Limits (validator, all branches, 2026-12-08): [validator 2026-12-08]
 
 - One section: 5,000 characters at publish (7,500 draft); in `generateNPCIntents` 8,000 (12,000). Code `game-state.limit.ai-instruction`. [validator 2026-12-08]
@@ -109,21 +107,21 @@ Tested on private test worlds (Sept 2026 and prod v38 Dec 2026). [tested prod v3
 
 - **A new section added to `generateStory` is read**: a marker it asked for appeared in 5 of 13 replies (prod v38, 2026-12-09). **An unknown task is ignored**: a marker in `zqUnknownTask` never appeared in 13 replies. [tested prod v38 2026-12-09]
 - **`generateEncounters` `custom`** text reached the encounter writer: a marker at its top showed up in the story (Sept 2026). A region whose `basicInfo` called it dangerous got local trouble even when an encounter rule said otherwise. [tested 2026-09]
-- **`generateNPCUpdates`** output could only record a death, a relationship change or starting score, a rename, damage, healing, or a party join or leave; custom text could not make it change an NPC's text. [tested]
-- **`generateCharacterBackground`**: the Generate button on the creator's Backstory step runs it; the stock prompt gave about two paragraphs; each creator draft allowed 10 generations. [tested]
-- **`generateActionInfo`**: health deducted per turn followed the health resource's `usageInstructions`, not this task's wording. [tested]
-- **Standing rules beat trigger notes** when they disagreed; put the exception into the standing rule. [tested]
-- **Running games keep their original world text**; test changes in a new game. [tested]
+- **`generateNPCUpdates`** output could only record a death, a relationship change or starting score, a rename, damage, healing, or a party join or leave; custom text could not make it change an NPC's text. [tested prod v38 2026-12-09]
+- **`generateCharacterBackground`**: the Generate button on the creator's Backstory step runs it; the stock prompt gave about two paragraphs; each creator draft allowed 10 generations. [tested prod v38 2026-12-09]
+- **`generateActionInfo`**: health deducted per turn followed the health resource's `usageInstructions`, not this task's wording. [tested prod v38 2026-12-09]
+- **Standing rules beat trigger notes** when they disagreed; put the exception into the standing rule. [tested prod v38 2026-12-09]
+- **Running games keep their original world text**; test changes in a new game. [tested prod v38 2026-12-09]
 
 Not tested yet: what the engine does when a default section is removed; each task's custom section in play except those above; `summarization`, `ItemGenerationAndUsage`, `generateLocationDetails` and `generateRegionDetails` effects. [not yet tested]
 
 ### Pitfalls
 
-- **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested]
+- **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested prod v38 2026-12-09]
 - **Draft passes, publish fails.** Draft limits are 1.5 times publish; write to publish limits. [validator 2026-12-08]
 - **Typos in task names** do nothing and give no warning. [validator 2026-12-08]
 - **Removing `aiInstructions`** is an error; emptying it is not. [validator 2026-12-08]
-- **Trait narrative text** is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not measured by the wiki). [tested]
+- **Trait narrative text** is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not measured by the wiki). [tested prod v38 2026-12-09]
 - **Leaks.** Prod fixed instructions leaking into story text on Dec 5. [tested prod]
 
 ### Branch notes

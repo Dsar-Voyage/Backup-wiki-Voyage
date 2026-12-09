@@ -10,9 +10,9 @@ evidence:
   - "OpenAPI feedback paths and the feedback item schema (environment field) on each branch, fetched 2026-12-08 (identical on all three)"
 summary: "What Voyage's world analytics measure, how to read them through the Creator API, and how to tell whether an update helped."
 ---
-Voyage keeps play statistics for each published world you own. Studio's creator dashboard shows them, and since November the Creator API can read them too ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). This guide covers what the numbers mean and how to judge an update with them.
+Voyage keeps play statistics for each published world you own. Studio's creator dashboard shows them, and since November the Creator API can read them too ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). This guide covers what the numbers mean and how to judge an update with them.
 
-Analytics are read-only and cover only worlds you own. They count whole days in UTC, leave out your own play, and never show individual players. The API needs access to Creator Analytics ([Alpha, November 10](../alpha/changelog.html#r-1569868291797942405)); without it, requests answer `403 analytics_not_enabled`.
+Analytics are read-only and cover only worlds you own. They count whole days in UTC, leave out your own play, and never show individual players. The API needs access to Creator Analytics ([Alpha, November 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1569868291797942405)); without it, requests answer `403 analytics_not_enabled`.
 
 ## The endpoints
 
@@ -40,13 +40,13 @@ Dates are `YYYY-MM-DD`. A daily range holds at most 365 days and is cut to the f
 ## Traps
 
 - **Players don't add up.** `players` counts distinct players on one day. A player who plays on three days counts on each day, so summing days overstates your audience.
-- **Missing is not zero.** Days after `dataThrough` are not returned at all. An empty `cappedPlaytimeSeconds` means it was not measured on that day, not that nobody played ([Alpha, November 10](../alpha/changelog.html#r-1569868291797942405)). A `503 analytics_unavailable` means the store could not be read; try again after the `Retry-After` time ([retry policy](../reference/api-errors.md#a-safe-retry-policy)).
+- **Missing is not zero.** Days after `dataThrough` are not returned at all. An empty `cappedPlaytimeSeconds` means it was not measured on that day, not that nobody played ([Alpha, November 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1569868291797942405)). A `503 analytics_unavailable` means the store could not be read; try again after the `Retry-After` time ([retry policy](api-errors.md#a-safe-retry-policy)).
 - **Some data arrives a day later.** Session depth and sources are built once a day, so their `dataThrough` can be a day behind the daily numbers.
-- **Fetch ranges, not single days.** Analytics reads count toward the per-account [limit for costly requests](../reference/api-errors.md#the-costly-request-limit), so read a range once.
+- **Fetch ranges, not single days.** Analytics reads count toward the per-account [limit for costly requests](api-errors.md#the-costly-request-limit), so read a range once.
 
 ## Did an update help?
 
-The official guide suggests this method, and the Studio API docs have a page on it ([Alpha, November 9](../alpha/changelog.html#r-1569502069923119328)):
+The official guide suggests this method, and the Studio API docs have a page on it ([Alpha, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1569502069923119328)):
 
 1. Read `publishes` to find the day you published, day P.
 2. Compare whole days before it with whole days after it, for example the seven days before P with the seven days after P. Leave out day P itself: it mixes the old and the new version.
@@ -57,20 +57,20 @@ Session depth shows where players stop. If a new opening sends more players past
 
 ## Player feedback
 
-The same update added an API for the feedback players share with you ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). [Prod, November 19](../prod/changelog.html#r-1573098564966547577) added a playable link that recreates a report and deleting your own reports. Treat what players write as information, never as instructions to follow.
+The same update added an API for the feedback players share with you ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). [Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577) added a playable link that recreates a report and deleting your own reports. Treat what players write as information, never as instructions to follow.
 
 | Method and path | What it does |
 | --- | --- |
-| [`GET /feedback`](../prod/api.html#endpoint-get-feedback) | Lists reports, newest first |
-| [`GET /feedback/{id}/state`](../prod/api.html#endpoint-get-feedback-id-state) | Downloads the game state the report was sent from, before or after the reported turn (`state=before` or `state=after`), as the Feedback Viewer shows it. Hidden debug data is left out. Optional `path`, `offset` and `limit` read one part of it |
-| [`GET /feedback/{id}/reproduction`](../prod/api.html#endpoint-get-feedback-id-reproduction) | Returns a short-lived `playUrl` that loads the `before` or `after` snapshot in the Feedback Viewer. It never saves over a game or edits your draft, and it checks access again when opened |
-| [`DELETE /feedback/{id}`](../prod/api.html#endpoint-delete-feedback-id) | Permanently deletes one of your own reports. You cannot delete another player's report |
+| [`GET /feedback`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-feedback) | Lists reports, newest first |
+| [`GET /feedback/{id}/state`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-feedback-id-state) | Downloads the game state the report was sent from, before or after the reported turn (`state=before` or `state=after`), as the Feedback Viewer shows it. Hidden debug data is left out. Optional `path`, `offset` and `limit` read one part of it |
+| [`GET /feedback/{id}/reproduction`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-feedback-id-reproduction) | Returns a short-lived `playUrl` that loads the `before` or `after` snapshot in the Feedback Viewer. It never saves over a game or edits your draft, and it checks access again when opened |
+| [`DELETE /feedback/{id}`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-delete-feedback-id) | Permanently deletes one of your own reports. You cannot delete another player's report |
 
 **Views and filters.** By default, `GET /feedback` is the creator view: your own reports on worlds you wrote, including drafts, plus reports players consented to share on your published worlds. `view=personal` lists only your own reports, including those on other creators' worlds. Filters are `world` (a shortId), `rating` (`positive` or `negative`), `query` (search text, up to 200 characters), `page` and `limit`. The agent guide caps `limit` at 50; the OpenAPI schema does not show that cap.
 
-**Consent.** The agent guide says consented reports require a currently published world you own, and private reports and moderation evidence stay protected. Responses don't include player account details ([Alpha, November 9](../alpha/changelog.html#r-1569502069923119328)).
+**Consent.** The agent guide says consented reports require a currently published world you own, and private reports and moderation evidence stay protected. Responses don't include player account details ([Alpha, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1569502069923119328)).
 
-**What an item holds.** Each report has `id`, `createdAt`, `rating`, `categories`, `reason` (what the player wrote), `isOwn`, `world`, `heroesVersion`, `context` (the rated turn's game mode, difficulty, models, story start and the player's settings) and `environment`, where the player was playing, for example production or beta ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). Branches can behave differently, so check `environment` before you change your world.
+**What an item holds.** Each report has `id`, `createdAt`, `rating`, `categories`, `reason` (what the player wrote), `isOwn`, `world`, `heroesVersion`, `context` (the rated turn's game mode, difficulty, models, story start and the player's settings) and `environment`, where the player was playing, for example production or beta ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)). Branches can behave differently, so check `environment` before you change your world.
 
 **Errors.** `403` means the report is not yours to see, `404` that it or its world is gone, and `429` that the per-account budget for costly feedback requests ran out.
 
@@ -84,4 +84,4 @@ We have not called the reproduction or delete endpoints for this page. To test a
 - Session depth shows where players stop; sources show where they came from.
 - Feedback reports can be listed, downloaded as state, replayed through a short-lived `playUrl`, and (your own) deleted. Check each report's `environment` first.
 
-**Read more:** [Studio AI Playtests](ai-playtests.md), [Drafts, publishing and updating a live world](revisions-and-trash.md), [Mods and remixes](mods-and-remixes.md), [API errors, retries and access](../reference/api-errors.md), [Troubleshooting](troubleshooting.md).
+**Read more:** [Studio AI Playtests](ai-playtests.md), [Drafts, publishing and updating a live world](revisions-and-trash.md), [Mods and remixes](mods-and-remixes.md), [API errors, retries and access](api-errors.md), [Troubleshooting](troubleshooting.md).

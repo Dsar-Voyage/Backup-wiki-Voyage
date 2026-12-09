@@ -56,7 +56,7 @@ Not tested yet: the PATCH order endpoint and area ordering.
 
 ## Related
 
-[trigger-definition](trigger-definition.md), [game-mode](game-mode.md), [trait-category](trait-category.md), [template](template.md), [../systems/v38-entities.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html), [../systems/trigger-phases.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [../systems/game-modes.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/game-modes.html)
+[`TriggerDefinition` record](trigger-definition.md), [`GameMode` record](game-mode.md), [`TraitCategory` record](trait-category.md), [`Template` record](template.md), [Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html), [Trigger phases and same-turn order](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [Game modes and difficulty](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/game-modes.html)
 
 ## Evidence
 

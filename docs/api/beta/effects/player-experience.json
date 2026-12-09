@@ -141,7 +141,7 @@
       "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a starter-world trigger with `add` 300 validated at draft and publish on all three.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -216,11 +216,11 @@
       "item": "player-experience",
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12) that no XP effect existed on production predates the validator probe of 2026-12-08, which accepts `player-experience`; the wiki and the 2026-11-17 field note agree that it exists.",
-      "evidence": "validator",
+      "evidence": "tested",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": null,
       "engine": "v37",
-      "retest_due": false
+      "retest_due": true
     }
   ],
   "links": {

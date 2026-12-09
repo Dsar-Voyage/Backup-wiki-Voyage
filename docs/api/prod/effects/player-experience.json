@@ -216,11 +216,11 @@
       "item": "player-experience",
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12) that no XP effect existed on production predates the validator probe of 2026-12-08, which accepts `player-experience`; the wiki and the 2026-11-17 field note agree that it exists.",
-      "evidence": "validator",
+      "evidence": "tested",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": null,
       "engine": "v37",
-      "retest_due": false
+      "retest_due": true
     }
   ],
   "links": {

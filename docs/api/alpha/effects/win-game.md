@@ -33,9 +33,9 @@ Not tested yet: `endScope` and `othersOutcome` (they matter only in multiplayer,
 
 ### Pitfalls
 
-- If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested]
-- Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. The notes say `othersOutcome: ended` gives other players a neutral ending instead of winning. [tested]
-- A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested]
+- If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested prod v38 2026-12-09]
+- Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. The notes say `othersOutcome: ended` gives other players a neutral ending instead of winning. [tested prod v38 2026-12-09]
+- A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

@@ -74,7 +74,7 @@
       "page": null,
       "item": "player-traits",
       "section": "Where it lives",
-      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-traits effect adds or removes traits.",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-traits effect adds or removes traits.",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "prod",
@@ -129,11 +129,11 @@
       "page": null,
       "item": "player-traits",
       "section": "Shape",
-      "text": "- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see trait).",
+      "text": "- `value`: any. A trait id on v38 (probed example `trat0001`). References `Trait` entities (see `Trait` record).",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "prod",
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -165,7 +165,7 @@
       "text": "- Tested (v38, Dec 2026): `check({type:'player-traits'})` in a script shows the trait id; a script that pushed a trait by its name did nothing. Traits added by PUT to two copies of a world got different ids in each.",
       "evidence": "tested",
       "date": "2026-12",
-      "branch": null,
+      "branch": "prod",
       "engine": "v38",
       "retest_due": false
     },
@@ -187,7 +187,7 @@
       "text": "- Patch notes: trigger trait changes no longer leave bonuses behind (prod Oct 26, 2026); trait names ignore capitalization and repeated adds do not duplicate (alpha Oct 22, 2026).",
       "evidence": "patch",
       "date": "2026-10-26",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     },
@@ -199,7 +199,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -208,8 +208,8 @@
       "section": "Pitfalls",
       "text": "- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-12",
+      "branch": "prod",
       "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12 prod v38"

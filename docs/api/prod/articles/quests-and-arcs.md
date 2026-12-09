@@ -19,16 +19,16 @@ summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
 
-Since September, creators can choose when authored quests become available or accepted, make quests trigger-only, and start follow-up quests or [narrative events](../guides/narrative-events.md) when a quest completes ([Prod, September 21](../prod/changelog.html#r-1551680245076074636)).
+Since September, creators can choose when authored quests become available or accepted, make quests trigger-only, and start follow-up quests or [narrative events](narrative-events.md) when a quest completes ([Prod, September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636)).
 
 ## The records at a glance
 
 | Record | What it holds | Template | Reference page |
 | --- | --- | --- | --- |
-| `Quest` | Name, giver, place, starting status, objectives, completion rule | yes | [Quest](../prod/records/Quest.html) |
+| `Quest` | Name, giver, place, starting status, objectives, completion rule | yes | [Quest](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Quest.html) |
 | `Objective` | One step of a quest: its text and status | no | (owned by a quest) |
-| `QuestTrigger` | Conditions and effects that change a quest | yes | [QuestTrigger](../prod/records/QuestTrigger.html) |
-| `Arc` | A storyline: its theme, premise, expected ending and status | yes | [Arc](../prod/records/Arc.html) |
+| `QuestTrigger` | Conditions and effects that change a quest | yes | [QuestTrigger](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/QuestTrigger.html) |
+| `Arc` | A storyline: its theme, premise, expected ending and status | yes | [Arc](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Arc.html) |
 
 Quests, quest triggers and arcs are world definitions: keep `"Template": {}` on each, as downloaded worlds do. Objectives in surveyed worlds carry only their `Objective` component.
 
@@ -45,7 +45,7 @@ The validator reports these fields as missing on an empty `Quest`:
 | `detailType` | `basic` or `detailed` | |
 | `status` | see below | The quest's starting state |
 
-When the rest of a quest was filled in, leaving out `questLocation` or `creationTick` still validated on every branch, which matches the September note that `questLocation` became optional "when appropriate" ([Alpha, September 10](../alpha/changelog.html#r-1547748972137807934)). Keep both, as the starter world does, unless you have a reason not to.
+When the rest of a quest was filled in, leaving out `questLocation` or `creationTick` still validated on every branch, which matches the September note that `questLocation` became optional "when appropriate" ([Alpha, September 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1547748972137807934)). Keep both, as the starter world does, unless you have a reason not to.
 
 These optional fields are known to the validator (no unknown-field warning) on all three branches:
 
@@ -55,17 +55,17 @@ These optional fields are known to the validator (no unknown-field warning) on a
 | `questStatement` | string |
 | `questDesignBrief` | string |
 | `conclusive` | boolean |
-| `completionCondition` | `{ "type": "story", "query": "…" }` or `{ "type": "narrative-event-completed", "eventId": "…" }`; see [Narrative events](../guides/narrative-events.md#events-and-quests) |
+| `completionCondition` | `{ "type": "story", "query": "…" }` or `{ "type": "narrative-event-completed", "eventId": "…" }`; see [Narrative events](narrative-events.md#events-and-quests) |
 | `objectives` | a map of objective ids to `true`, such as `{ "obj00001": true }` |
 | `nextStep` | `{ "text": "…", "source": "objective" }` (source is `objective` or `narrative-event`) |
-| `onCompleteEffects` | a list of effects, in the same shapes as trigger effects, including [`item-add` and `item-remove`](../guides/items.md#example-quest-and-event-rewards) and the [ending effects](../engine/endings-and-death.md#the-ending-effects) |
+| `onCompleteEffects` | a list of effects, in the same shapes as trigger effects, including [`item-add` and `item-remove`](items.md#example-quest-and-event-rewards) and the [ending effects](endings-and-death.md#the-ending-effects) |
 | `arcId` | string |
 
-In the surveyed worlds every quest carried `mainObjective`, `questStatement`, `completionCondition` and `conclusive`, and 181 of 421 carried `questDesignBrief`. Studio gives new quests a `completionCondition` by default ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
+In the surveyed worlds every quest carried `mainObjective`, `questStatement`, `completionCondition` and `conclusive`, and 181 of 421 carried `questDesignBrief`. Studio gives new quests a `completionCondition` by default ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
 
 ### Starting status
 
-`status` accepts eight values: `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned` and `rejected`. A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting value fails with `game-state.invariant.invalid-quest-starting-status` ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)).
+`status` accepts eight values: `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned` and `rejected`. A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting value fails with `game-state.invariant.invalid-quest-starting-status` ([Prod, October 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1556717366841450626)).
 
 Older JSON used `initialStatus`. The validator now flags it as an unknown field that "may have no effect", so move the value to `status`.
 
@@ -81,7 +81,7 @@ A `QuestTrigger` needs `name`, `conditions` and `effects`. It validated without 
 
 A quest trigger with a `story` condition and a `quest-status` condition validated on every branch. The validator's full condition list for quest triggers is cut short in its answer, so we can't list every condition it takes.
 
-The server may regenerate quest-progress triggers on its own. When you check a save, compare the triggers you wrote; see [Saving and publishing safely](../guides/safe-saves.md).
+The server may regenerate quest-progress triggers on its own. When you check a save, compare the triggers you wrote; see [Saving and publishing safely](safe-saves.md).
 
 ## Arc
 
@@ -99,7 +99,7 @@ The validator requires all seven `Arc` fields:
 
 An arc has no `name`; the validator warns that it is an unknown field. A quest points at its arc with `arcId`.
 
-Patch notes describe storylines in the same terms. Abandoning a storyline's last active quest makes it dormant ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)), unresolved arcs act as continuity rather than a complication that must happen now ([Alpha, July 13](../alpha/changelog.html#r-1526332385954893985)), and finishing a conclusive storyline gives the party an extra level-up ([Alpha, May 7](../alpha/changelog.html#r-1502078625938149466)). In a December 2026 prod test, an authored arc (status `active`, `minQuestsForConclusion` 1) with two quests behaved like this:
+Patch notes describe storylines in the same terms. Abandoning a storyline's last active quest makes it dormant ([Prod, October 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1556717366841450626)), unresolved arcs act as continuity rather than a complication that must happen now ([Alpha, July 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1526332385954893985)), and finishing a conclusive storyline gives the party an extra level-up ([Alpha, May 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1502078625938149466)). In a December 2026 prod test, an authored arc (status `active`, `minQuestsForConclusion` 1) with two quests behaved like this:
 
 - The server gave the arc a new id and kept the authored one as its "Origin Id". Its creation tick read -1 and its escalation level 0.
 - The engine attached a quest of its own to the arc ("Arc Quest Ordinal 1"), which later expired.
@@ -107,17 +107,17 @@ Patch notes describe storylines in the same terms. Abandoning a storyline's last
 
 So `minQuestsForConclusion` did not close the arc on its own. We have not found what does.
 
-The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine no longer consumes or deletes them ([Alpha, September 27](../alpha/changelog.html#r-1553890119054917744)), and recurring ones no longer stop after their first use ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)). Neither note, the agent guide nor the OpenAPI says what the name itself does.
+The notes also mention creator triggers named `arcSurfacing_<arcId>`. The engine no longer consumes or deletes them ([Alpha, September 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1553890119054917744)), and recurring ones no longer stop after their first use ([Prod, October 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1556717366841450626)). Neither note, the agent guide nor the OpenAPI says what the name itself does.
 
 ## How a quest starts, advances and ends
 
 **Start.** A quest can start in the world with its `status`, or be listed in a story start's `startingQuests`. The story start wins: in a December 2026 prod test, a quest whose `status` was `hidden` but which the story start listed was offered at the opening anyway. Triggers and `onCompleteEffects` can start quests with these effects, each `{ "operator": "set", "value": "<questId>" }`:
 
-- [`quest-accept`](../effects.html#e-quest-accept)
-- [`quest-plan`](../effects.html#e-quest-plan)
-- [`quest-init`](../effects.html#e-quest-init)
+- [`quest-accept`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-accept)
+- [`quest-plan`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-plan)
+- [`quest-init`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-init)
 
-The patch notes pair `quest-plan` with reserved questlines and `quest-accept` with quests that start accepted ([Alpha, September 10](../alpha/changelog.html#r-1547748972137807934)). A December 2026 prod test on hidden quests showed the status each one sets:
+The patch notes pair `quest-plan` with reserved questlines and `quest-accept` with quests that start accepted ([Alpha, September 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1547748972137807934)). A December 2026 prod test on hidden quests showed the status each one sets:
 
 | Effect | Status | What the player saw |
 |---|---|---|
@@ -129,24 +129,24 @@ On the same turn as `quest-accept`, another authored quest that was on offer als
 
 **Advance.** These effects take a `questId`:
 
-- [`quest-progress`](../effects.html#e-quest-progress)
-- [`quest-objective-reveal`](../effects.html#e-quest-objective-reveal) and [`quest-objective-complete`](../effects.html#e-quest-objective-complete), which also take an `objectiveId`
-- [`quest-next-step-set`](../effects.html#e-quest-next-step-set), with `text` and `source` like the quest's `nextStep`, and [`quest-next-step-clear`](../effects.html#e-quest-next-step-clear)
+- [`quest-progress`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-progress)
+- [`quest-objective-reveal`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-objective-reveal) and [`quest-objective-complete`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-objective-complete), which also take an `objectiveId`
+- [`quest-next-step-set`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-next-step-set), with `text` and `source` like the quest's `nextStep`, and [`quest-next-step-clear`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-next-step-clear)
 
-[`party-next-step-set`](../effects.html#e-party-next-step-set) and [`party-next-step-clear`](../effects.html#e-party-next-step-clear) work without a quest id. Players see the current objective above the action box as "Next Step" ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
+[`party-next-step-set`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-party-next-step-set) and [`party-next-step-clear`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-party-next-step-clear) work without a quest id. Players see the current objective above the action box as "Next Step" ([Beta, June 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1521265243857223971)).
 
-**End.** [`quest-complete`](../effects.html#e-quest-complete) completes an accepted quest. On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 for one quest in that test) and a "Quest Completed" card. `onCompleteEffects` then lets the completion start what comes next. A `win-game` effect there ends the whole game; see [Endings, death and permadeath](../engine/endings-and-death.md#win-when-a-quest-completes). No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](../beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](../beta/changelog.html#r-1521265243857223971)).
+**End.** [`quest-complete`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-quest-complete) completes an accepted quest. On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 for one quest in that test) and a "Quest Completed" card. `onCompleteEffects` then lets the completion start what comes next. A `win-game` effect there ends the whole game; see [Endings, death and permadeath](endings-and-death.md#win-when-a-quest-completes). No effect ends a quest any other way: the validator's effect lists do not include `quest-fail`, `quest-abandon`, `quest-expire` or `quest-reject`, and there is no `failed` status. Players can reject and abandon authored quests themselves ([Beta, July 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1524068287045177515)), and an offer stays up until it is accepted, rejected, dismissed or expires ([Beta, June 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1521265243857223971)).
 
 **Read.** Two conditions read quests:
 
-- [`quest-status`](../conditions.html#c-quest-status): `questId`, an operator (`equals`, `notEquals`, `contains`, `notContains` or `regex`) and a status as `value`
-- [`quests-completed`](../conditions.html#c-quests-completed): `contains` or `notContains` and a quest id as `value`
+- [`quest-status`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-quest-status): `questId`, an operator (`equals`, `notEquals`, `contains`, `notContains` or `regex`) and a status as `value`
+- [`quests-completed`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-quests-completed): `contains` or `notContains` and a quest id as `value`
 
 The validator does not know `arc-status` or `objective-status` conditions.
 
 ## A complete example
 
-This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the [starter world](../guides/save-a-world.md), which holds `npc00001` and `loc00001`.
+This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the [starter world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/build.html#starter), which holds `npc00001` and `loc00001`.
 
 ```json
 {
@@ -196,11 +196,11 @@ Validation shows the records are well formed. It does not show how the chain pla
 - **Listing objectives as an array.** Use `{ "<id>": true }`, and list every objective in its quest.
 - **Dropping `Template`.** In testing, a quest without it failed as an unowned entity.
 - **Naming an effect or condition that doesn't exist.** `quest-fail`, `quest-abandon`, `quest-expire`, `quest-reject`, `arc-status` and `objective-status` are not in the validator's lists.
-- **Saving quests in an old layout.** A current-format upload with old top-level lists is rejected with 400 (official agent guide). Before v38, a save from an older-layout backup validated with warnings only and stored every quest, quest trigger and arc empty. Count quests and quest triggers before and after each save; see [Saving and publishing safely](../guides/safe-saves.md).
+- **Saving quests in an old layout.** A current-format upload with old top-level lists is rejected with 400 (official agent guide). Before v38, a save from an older-layout backup validated with warnings only and stored every quest, quest trigger and arc empty. Count quests and quest triggers before and after each save; see [Saving and publishing safely](safe-saves.md).
 
 ## Branch differences
 
-The validator answered every probe in this guide the same way on prod, beta and alpha. Alpha's newest release changes timing: story-based quest checks wait until the player accepts the quest, and run at most once per turn ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)). Prod and beta notes don't list this yet.
+The validator answered every probe in this guide the same way on prod, beta and alpha. Alpha's newest release changes timing: story-based quest checks wait until the player accepts the quest, and run at most once per turn ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)). Prod and beta notes don't list this yet.
 
 ## Summary
 
@@ -209,6 +209,6 @@ The validator answered every probe in this guide the same way on prod, beta and 
 - Quest triggers and `onCompleteEffects` start, advance and complete quests; no effect fails one.
 - An `Arc` has seven required fields and no name; quests point to it with `arcId`.
 - Check quest, objective and arc ids yourself, and count quests after every save.
-- An [AI playtest](../guides/ai-playtests.md) can stop when a quest completes (`stopWhen` `quest-completed`).
+- An [AI playtest](ai-playtests.md) can stop when a quest completes (`stopWhen` `quest-completed`).
 
-**Read more:** [Narrative events](../guides/narrative-events.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Items: definitions, settings, shops and rewards](../guides/items.md), [Trigger recipes](../guides/trigger-recipes.md), [Saving and publishing safely](../guides/safe-saves.md).
+**Read more:** [Narrative events](narrative-events.md), [Endings, death and permadeath](endings-and-death.md), [Items: definitions, settings, shops and rewards](items.md), [Trigger recipes](trigger-recipes.md), [Saving and publishing safely](safe-saves.md).

@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<placeId>.components.VisualTags`, on a Location or an Area (agent guide). [official]
 - Survey (2 worlds via alpha): 244 records, all on locations that also carry `NPCLevelRange`, `Secrets`, `DetailGeneration` and `CircleCollider2D` (128 + 116). [survey]
-- The same two worlds read through prod show no `visualTags` on `Location`, and the alpha starter world has none. [official]
+- The same two worlds read through prod show no `visualTags` on `Location`, and the alpha starter world has none. [validator 2026-12-08]
 
 ## Shape
 
@@ -30,9 +30,9 @@ Not tested yet: whether the tags feed image generation (establishing shots), Stu
 
 ## Pitfalls
 
-- Do not use tags to put a look into the story. In the one test the narrator ignored them; put a must-see look in `Description`. [tested]
-- Do not send `{}` or a bare list; the shape is `{ "tags": [...] }`. [tested]
-- Do not create it on prod or beta: unknown there. [tested prod]
+- Do not use tags to put a look into the story. In the one test the narrator ignored them; put a must-see look in `Description`. [tested alpha v39 2026-12-09]
+- Do not send `{}` or a bare list; the shape is `{ "tags": [...] }`. [tested alpha v39 2026-12-09]
+- Do not create it on prod or beta: unknown there. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 

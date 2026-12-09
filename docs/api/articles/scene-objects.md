@@ -96,7 +96,7 @@ A `parentId` that points at an entity without a `Transform` fails validation at 
 ## Don't confuse these
 
 - **Location images:** The alpha field survey shows a `SceneImages` component on places. It holds an `establishingShot` and a `map`, each with an `imageUrl` and a crop. No source links it to story-header scene objects, and it is a different component from `Scene` and `Image`.
-- **The scene strip:** The row of NPC portraits in a scene is a separate system. See [The scene strip and NPC placement (v38)](../engine/scene-strip.md).
+- **The scene strip:** The row of NPC portraits in a scene is a separate system. See [The scene strip and NPC placement (v38)](scene-strip.md).
 
 ## Until the schema is published
 
@@ -110,4 +110,4 @@ The alpha validator accepts the components above, but neither the contract nor t
 - Top-level `sceneObjects` or `scene` fields are only unknown-field warnings on every branch.
 - The alpha agent guide maps an older `sceneObjects` list to the `Transform` component (position, rotation, scale, and usually `parentId`), but it does not say this is the header feature.
 
-**Read more:** [Working with the v38 entity format](../guides/v38-entities.md), [Images, uploads and approval](../engine/images-uploads.md), [The scene strip and NPC placement (v38)](../engine/scene-strip.md), [Places](../guides/places.md).
+**Read more:** [Working with the v38 entity format](v38-entities.md), [Images, uploads and approval](images-uploads.md), [The scene strip and NPC placement (v38)](scene-strip.md), [Places](places.md).

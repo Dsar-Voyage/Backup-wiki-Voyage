@@ -17,7 +17,7 @@ Reads a boolean flag from world storage by key. Use it as a done flag, a switch 
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the [write-boolean](../effects/write-boolean.md) effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the [`write-boolean` effect](../effects/write-boolean.md) effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -60,9 +60,9 @@ Still needs a live test: same-turn visibility on v38 for typed writes (re-check)
 
 ## Related
 
-- [write-boolean](../effects/write-boolean.md)
-- [read-number](read-number.md)
-- read-string
+- [`write-boolean` effect](../effects/write-boolean.md)
+- [`read-number` condition](read-number.md)
+- `read-string` condition
 - [trigger recipes](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
 - [trigger scripts](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html)
 

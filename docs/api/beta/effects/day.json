@@ -112,7 +112,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. It also validated as `{ \"type\": \"day\", \"operator\": \"set\", \"value\": 1 }` inside a start-of-story trigger on all three branches at the draft and publish stages (0 errors, 0 warnings, 2026-12-08). One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -125,8 +125,7 @@
       "date": null,
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false,
-      "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
+      "retest_due": false
     },
     {
       "page": null,
@@ -134,10 +133,10 @@
       "section": "How it works in play",
       "text": "- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-27",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
     },
     {
@@ -157,10 +156,10 @@
       "section": "How it works in play",
       "text": "- Tested only as a clock push on v37 and read on v38. Not tested yet: the `day` effect itself on v38, `subtract`, and `set` to 0 or a negative number.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": "v38",
-      "retest_due": false,
+      "date": "2026-10-27",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
     },
     {
@@ -169,10 +168,10 @@
       "section": "Pitfalls",
       "text": "- The narration moves the clock too. Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed).",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-27",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
     },
     {
@@ -181,10 +180,10 @@
       "section": "Pitfalls",
       "text": "- Timing. A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-27",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
     },
     {
@@ -193,10 +192,10 @@
       "section": "Pitfalls",
       "text": "- Startup. A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-27",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
     },
     {
@@ -217,7 +216,7 @@
       "text": "Same on prod, beta and alpha. The wiki records the time controls reaching alpha October 21, beta October 23 and prod October 26, 2026 (wiki changelog entries for those dates).",
       "evidence": "validator",
       "date": "2026-10-26",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     }

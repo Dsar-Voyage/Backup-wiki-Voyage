@@ -62,7 +62,7 @@ Not tested yet: `maxSelections` enforcement for subcategories, skip of empty cat
 
 ## Related
 
-[trait](trait.md), [order](order.md), [template](template.md), [premade-character](premade-character.md), [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
+[`Trait` record](trait.md), [`Order` record](order.md), [`Template` record](template.md), [`PremadeCharacter` record](premade-character.md), [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
 
 ## Evidence
 

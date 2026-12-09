@@ -59,9 +59,9 @@ Same shape and limit on prod, beta and alpha.
 
 ## Related
 
-- [`../conditions/story.md`](../conditions/story.md), [`../conditions/story-text.md`](../conditions/story-text.md)
+- [``story` condition`](../conditions/story.md), [``story-text` condition`](../conditions/story-text.md)
 - [`npc-portrait`](npc-portrait.md)
-- [`../systems/trigger-phases.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [`../systems/trigger-scripts.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html), [`../systems/trigger-recipes.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
+- [`Trigger phases and same-turn order`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [`Trigger scripts: how they run and how they fail`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html), [`Trigger recipes`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
 
 ## Evidence
 

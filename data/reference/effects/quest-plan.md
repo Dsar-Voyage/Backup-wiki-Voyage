@@ -49,9 +49,9 @@ Same shape on prod, beta and alpha. The patch notes pair `quest-plan` with reser
 ## Related
 
 - [`quest-init`](quest-init.md), [`quest-accept`](quest-accept.md)
-- [`../components/quest.md`](../components/quest.md)
-- `../conditions/quest-status.md`
-- [`../systems/quests-and-arcs.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
+- [``Quest` record`](../components/quest.md)
+- ``quest-status` condition`
+- [`Quests and story arcs`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
 
 ## Evidence
 

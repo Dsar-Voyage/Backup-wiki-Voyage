@@ -59,10 +59,10 @@ Same default entries and validator answers on prod, beta and alpha (wiki field d
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
-- [ai-instructions.md](ai-instructions.md), [author-seeds.md](author-seeds.md)
-- [../components/npc.md](../components/npc.md)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html)
+- [`aiInstructions` setting](ai-instructions.md), [`authorSeeds` setting](author-seeds.md)
+- [`NPC` record](../components/npc.md)
 
 ## Evidence
 

@@ -28,14 +28,14 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). [valida
 
 Tested on a private production test world, engine v38 (Dec 8-9, 2026): [tested prod v38 2026-12-09]
 
-- On an accepted quest, it completed the quest, gave XP (357 for one quest) and showed a "Quest Completed" card. [tested]
-- On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back. After the player accepted it, the same trigger completed it. So a quest must be accepted first. [tested]
-- In the same test, completing both authored quests of an arc left the arc `active`; the effect does not end an arc. [tested]
-- the field notes' patterns use one `quest-complete` per closer trigger for events with several endings. [tested]
+- On an accepted quest, it completed the quest, gave XP (357 for one quest) and showed a "Quest Completed" card. [tested prod v38 2026-12-09]
+- On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back. After the player accepted it, the same trigger completed it. So a quest must be accepted first. [tested prod v38 2026-12-09]
+- In the same test, completing both authored quests of an arc left the arc `active`; the effect does not end an arc. [tested prod v38 2026-12-09]
+- the field notes' patterns use one `quest-complete` per closer trigger for events with several endings. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- Completing an `available` quest does nothing, and the offer card reappears. Run `quest-accept` first, or let the player accept. [tested]
+- Completing an `available` quest does nothing, and the offer card reappears. Run `quest-accept` first, or let the player accept. [tested prod v38 2026-12-09]
 - No effect fails, abandons, expires or rejects a quest: `quest-fail`, `quest-abandon`, `quest-expire` and `quest-reject` are not in the validator's lists. [validator 2026-12-08]
 - A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
 

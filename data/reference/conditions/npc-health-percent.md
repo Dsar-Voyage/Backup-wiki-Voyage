@@ -17,7 +17,7 @@ Compares an NPC's health as a percent of its maximum. Use it for "below half hea
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -56,10 +56,10 @@ Still needs a live test: value scale (0-100 vs 0-1); all play behavior.
 
 ## Related
 
-- [npc](../components/npc.md)
+- [`NPC` record](../components/npc.md)
 - [npc-health effect](../effects/npc-health.md)
-- [npc-in-party](npc-in-party.md)
-- [npc-in-scene](npc-in-scene.md)
+- [`npc-in-party` condition](npc-in-party.md)
+- [`npc-in-scene` condition](npc-in-scene.md)
 - [endings-and-death](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
 
 ## Evidence

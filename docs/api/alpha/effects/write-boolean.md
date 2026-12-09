@@ -28,21 +28,21 @@ Validated alone at the draft stage on prod, beta and alpha; the wiki's trigger-b
 
 ### How it works in play
 
-Tested (Nov-Dec 2026): [tested 2026-12]
+Tested (Nov-Dec 2026): [tested prod v38 2026-12]
 
-- A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn; a follow-up gated on it sees false (25-tester rounds on one event chain). A flag set by a script-based dispatcher did chain within the turn. [tested]
-- A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it. [tested prod 2026-12]
-- A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it. [tested]
-- Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth. [tested]
+- A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn; a follow-up gated on it sees false (25-tester rounds on one event chain). A flag set by a script-based dispatcher did chain within the turn. [tested prod v38 2026-12-09]
+- A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it. [tested prod v38 2026-12]
+- A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it. [tested prod v38 2026-12-09]
+- Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth. [tested prod v38 2026-12-09]
 
 Not tested yet: `toggle`. [not yet tested]
 
 ### Pitfalls
 
-- Do not gate a follow-up trigger on a flag written by its starter in the same turn. Gate it on the starter's conditions, or let it act next turn. [tested]
-- Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested]
-- Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested]
-- Gate one-shot triggers with a `read-boolean ... equals false` condition and set the flag in the same run that does the work (recipe 7). [tested]
+- Do not gate a follow-up trigger on a flag written by its starter in the same turn. Gate it on the starter's conditions, or let it act next turn. [tested prod v38 2026-12-09]
+- Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested prod v38 2026-12-09]
+- Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested prod v38 2026-12-09]
+- Gate one-shot triggers with a `read-boolean ... equals false` condition and set the flag in the same run that does the work (recipe 7). [tested prod v38 2026-12-09]
 
 ### Branch notes
 

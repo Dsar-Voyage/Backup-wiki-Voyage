@@ -276,6 +276,124 @@
           "document": "api/alpha/examples/flag-then-typed-record-world.json"
         }
       }
+    },
+    {
+      "slug": "first-world",
+      "title": "Your first world",
+      "about": "The finished world from the Your first world walkthrough: a realm, a region, a lighthouse with one area, a keeper, a story start, a premade character and a keyword trigger, on the blank world with the article's narrator style.",
+      "article": "articles/first-world.html",
+      "records": {
+        "fwRealm1": {
+          "Realm": {
+            "name": "The Northern Strait",
+            "basicInfo": "A cold strait dotted with small islands.",
+            "initialKnown": true
+          }
+        },
+        "fwRegn01": {
+          "Region": {
+            "name": "Gray Isle",
+            "basicInfo": "A rocky island of cliffs, sheep fields and one small harbor.",
+            "x": 0,
+            "y": 0,
+            "realm": "fwRealm1",
+            "initialKnown": true
+          }
+        },
+        "fwLoc001": {
+          "Location": {
+            "name": "Gray Point Lighthouse",
+            "basicInfo": "A whitewashed lighthouse on the island's northern cliff.",
+            "hiddenInfo": "The great lens is cracked. One more bad storm could shatter it.",
+            "x": 10,
+            "y": 10,
+            "region": "fwRegn01",
+            "areas": {
+              "fwArea01": true
+            },
+            "initialKnown": true
+          }
+        },
+        "fwArea01": {
+          "Area": {
+            "name": "The Lamp Room",
+            "description": "A round glass room at the top of the tower that smells of lamp oil and salt.",
+            "paths": []
+          }
+        },
+        "fwNpc001": {
+          "NPC": {
+            "name": "Wren Calloway",
+            "gender": "female",
+            "basicInfo": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing.",
+            "hiddenInfo": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm.",
+            "currentLocation": "fwLoc001",
+            "currentArea": "fwArea01"
+          }
+        },
+        "fwStrt01": {
+          "StoryStart": {
+            "name": "Storm Night",
+            "description": "A storm hits on your first night as the keeper's apprentice.",
+            "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
+            "locations": [
+              "fwLoc001"
+            ],
+            "locationAreas": [
+              "fwArea01"
+            ],
+            "isDefault": true
+          },
+          "Template": {}
+        },
+        "fwPrem01": {
+          "PremadeCharacter": {
+            "name": "Ash Morrow",
+            "gender": "male",
+            "description": "A young fisher who took the apprentice job to pay off his family's debt. Good with knots, bad with heights.",
+            "traits": []
+          },
+          "Template": {}
+        },
+        "fwTrig01": {
+          "TriggerDefinition": {
+            "name": "Ring the storm bell",
+            "recurring": true,
+            "conditions": [
+              {
+                "type": "action-text",
+                "operator": "contains",
+                "value": "bell"
+              }
+            ],
+            "effects": [
+              {
+                "type": "story",
+                "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats."
+              }
+            ]
+          },
+          "Template": {}
+        }
+      },
+      "branches": {
+        "prod": {
+          "draft": true,
+          "publish": true,
+          "document": "api/prod/examples/first-world-world.json"
+        },
+        "beta": {
+          "draft": true,
+          "publish": true,
+          "document": "api/beta/examples/first-world-world.json"
+        },
+        "alpha": {
+          "draft": true,
+          "publish": true,
+          "document": "api/alpha/examples/first-world-world.json"
+        }
+      },
+      "base": "blank"
     }
   ]
 }

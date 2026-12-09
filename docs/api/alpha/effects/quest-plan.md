@@ -32,7 +32,7 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 ### Pitfalls
 
 - A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-08]
-- Planned does not mean offered; use `quest-init` to put it on offer. [tested]
+- Planned does not mean offered; use `quest-init` to put it on offer. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

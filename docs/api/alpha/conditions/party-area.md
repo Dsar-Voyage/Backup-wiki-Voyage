@@ -19,15 +19,13 @@ Compares the area the party is in, as a string. Use it to start events on arriva
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-area effect that moves the party. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-area effect that moves the party. [validator 2026-12-08]
 
 ### Shape
 
 - `type`: `"party-area"`. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
 - `value`: string, required. A area id on v38 (probed example `area0002`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -48,15 +46,15 @@ Still needs a live test: id vs name on prod v38; an "I leave" action on alpha. [
 
 ### Pitfalls
 
-- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested]
-- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested]
+- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested alpha v39 2026-12-09]
+- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested alpha v39 2026-12-09]
 - Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested v38]
 - Same-name areas: compare ids, never names; on alpha the two "The Old Well" areas matched only their own ids. [tested alpha]
-- `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested]
+- `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested alpha v39 2026-12-09]
 
 ### Branch notes
 
-- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Live-tested with ids on alpha v39 (Dec 9, 2026). [tested prod v39 2026-12-09]
+- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Live-tested with ids on alpha v39 (Dec 9, 2026). [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `party-area` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).

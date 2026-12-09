@@ -4,33 +4,48 @@ section: guides
 branches: [prod, beta, alpha]
 verified: 2026-12-09
 evidence:
-  - "This wiki's page template and article builder as of 2026-12-09: the Report a mistake links in the side rail and footer, the prefilled issue text, the View article source link, the front matter fields and the content folders"
+  - "This wiki's page template and article builder as of 2026-12-09: the Report a mistake links in the side rail and footer, the View article source link, the front matter fields and the content folders"
+  - "This wiki's issue forms in .github/ISSUE_TEMPLATE as of 2026-12-09: correction, feedback and test request, with the fields listed on this page"
   - "This wiki's product principles and evidence rules (evidence over assertion; honest about limits; never copy the Unofficial Voyage Wiki; no keys or private ids)"
-summary: "How anyone can report a mistake, suggest a topic or send a whole article, and the evidence a claim needs before this wiki publishes it."
+summary: "How anyone can report a mistake, send feedback, ask for a test or send a whole article, and the evidence a claim needs before this wiki publishes it."
 ---
-This wiki is written for Voyage creators and the agents they build with, and it gets better when creators send what they find. You can report a mistake on any page, suggest a topic, or write a whole guide. This page explains how, and what evidence a claim needs before it goes up.
+This wiki is written for Voyage creators and the agents they build with, and it gets better when creators send what they find. You can report a mistake on any page, send feedback, ask for a test, or write a whole guide. This page explains how, and what evidence a claim needs before it goes up.
+
+## Three ways to reach us
+
+Each route is a short form on the wiki's public GitHub repository:
+
+| Route | Use it for | The form asks for |
+| --- | --- | --- |
+| [Report a mistake](https://github.com/Dsar-Voyage/Backup-wiki-Voyage/issues/new?template=correction.yml) | A page that is wrong, missing something or out of date | The page, what's wrong, the evidence you have, and the branch |
+| [Send feedback](https://github.com/Dsar-Voyage/Backup-wiki-Voyage/issues/new?template=feedback.yml) | Anything else about the wiki: what helped, what didn't, what you'd like to see | Your feedback, what you were trying to do, and what was confusing |
+| [Ask for a test](https://github.com/Dsar-Voyage/Backup-wiki-Voyage/issues/new?template=test-request.yml) | A Voyage behavior you want checked in play or against the validator | The behavior, the branch, and why it matters to you |
+
+You need a GitHub account to open an issue. The repository is public, so everything in an issue is public too (see [Keep it public-safe](#keep-it-public-safe)).
+
+*Placeholder: a Discord or form link will be added here for readers without a GitHub account.*
 
 ## Report a mistake
 
-Every page has a **Report a mistake** link: under "Something wrong?" in the side rail and again in the footer ("Report a mistake on this page"). It opens a new issue on the wiki's public GitHub repository, already filled in with:
+Every page has a **Report a mistake** link: under "Something wrong?" in the side rail and again in the footer ("Report a mistake on this page"). It opens the correction form with the page's title and address already filled in, and nothing else about you. The form asks:
 
-- the page's title and address, and nothing else about you;
-- "What is wrong:";
-- "What it should say, and how you know (a patch note, a validator message, a test):".
+- **What's wrong:** quote or describe the line, and say what it should say;
+- **Evidence you have:** a patch note, a validator message or a test;
+- **Branch:** prod, beta, alpha, all branches, or not sure.
 
-Fill in both questions. The second one matters most: a correction with evidence can go up the same day, and one without evidence has to be tested first. You need a GitHub account to open an issue. The repository is public, so everything in an issue is public too (see [Keep it public-safe](#keep-it-public-safe)).
+The evidence matters most: a correction with evidence can go up the same day, and one without evidence has to be tested first.
 
 If a page is out of date because Voyage changed something, link the patch note or paste the validator message. The changelog pages keep Voyage's posts word for word, so we don't edit their text; tell us if a post is missing.
 
-## Suggest a topic
+## Suggest a topic or ask for a test
 
-Open an issue on the repository (the footer's **GitHub repository** link) and say:
+Use [Send feedback](https://github.com/Dsar-Voyage/Backup-wiki-Voyage/issues/new?template=feedback.yml) to suggest a topic, and [Ask for a test](https://github.com/Dsar-Voyage/Backup-wiki-Voyage/issues/new?template=test-request.yml) when you want a behavior checked. Either way, say:
 
 - what a creator is trying to do, and where they got stuck;
 - what you already know, with your evidence;
 - which branch you build on: prod, beta or alpha.
 
-Topics with evidence behind them get written first. A topic we can't back yet goes on our test list.
+Topics with evidence behind them get written first. A topic we can't back yet goes on our test list. A claim marked **Retest due** is already on that list: it was tested on an older engine or document version, and we still believe it holds ([How we verify](../evidence.html#retest-due)).
 
 ## Write a guide
 
@@ -97,8 +112,8 @@ The wiki is community-run and not affiliated with Latitude. Each report is check
 
 ## Summary
 
-- Use **Report a mistake** on any page; answer both prefilled questions, especially how you know.
-- Suggest topics in an issue on the public repository, with what you know and which branch.
+- Use **Report a mistake** on any page; say what's wrong and, above all, how you know.
+- Send feedback or suggest topics with the feedback form, and ask for a test with the test-request form.
 - Write guides as Markdown in `content/` with the front matter above, and send them as a pull request or in an issue.
 - Every fact needs a source; validation is not play; untested is labeled; counts beat anecdotes.
 - Never post keys, private world ids or copied text.

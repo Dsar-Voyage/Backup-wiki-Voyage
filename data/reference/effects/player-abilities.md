@@ -17,7 +17,7 @@ A trigger effect that gives the player an ability or takes one away. A creator u
 
 ## Where it lives
 
-An entry in the `effects` list of a [`TriggerDefinition`](../components/trigger-definition.md). The validator gives a [`QuestTrigger`](../components/quest-trigger.md) the same effect list, and a quest's `onCompleteEffects` takes the same shapes ([quest](../components/quest.md)). `value` is the id of an [`Ability`](../components/ability.md) record.
+An entry in the `effects` list of a [`TriggerDefinition`](../components/trigger-definition.md). The validator gives a [`QuestTrigger`](../components/quest-trigger.md) the same effect list, and a quest's `onCompleteEffects` takes the same shapes ([`Quest` record](../components/quest.md)). `value` is the id of an [`Ability`](../components/ability.md) record.
 
 ## Shape
 
@@ -52,10 +52,10 @@ Same shape on prod, beta and alpha. The patch notes say triggers can grant and r
 
 ## Related
 
-- [`../components/ability.md`](../components/ability.md)
+- [``Ability` record`](../components/ability.md)
 - [`player-level` effect](player-level.md), [`player-traits` effect](player-traits.md)
-- [`../conditions/player-level.md`](../conditions/player-level.md)
-- [`../systems/progression.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [``player-level` condition`](../conditions/player-level.md)
+- [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 
 ## Evidence
 

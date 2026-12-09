@@ -151,9 +151,9 @@ Not validated as one block. The pieces validated: the blank-world value, and `st
 
 Tested on a private production test world, engine v38, 2026-12-08/09. [tested prod v38 2026-12-08]
 
-- `startingItems` listed in a story start arrived equipped (gloves went into the Hands slot); inventory offered Equip and Unequip. An equipped item's skill bonus showed in the skill level; unequipping removed it (athletics 7 to 2) and re-equipping restored it. [tested]
-- `imageGenerationEnabled: false`: an item the story made had no image. `tierGenerationEnabled: false`: a story-made item had no tier; its record held only name, category, bonuses and description. [tested]
-- A coin item in category `Currency` showed in a Currencies section; a purchase narrated in the story took 2 of them. No separate money counter appeared: the item is the money. [tested]
+- `startingItems` listed in a story start arrived equipped (gloves went into the Hands slot); inventory offered Equip and Unequip. An equipped item's skill bonus showed in the skill level; unequipping removed it (athletics 7 to 2) and re-equipping restored it. [tested prod v38 2026-12-09]
+- `imageGenerationEnabled: false`: an item the story made had no image. `tierGenerationEnabled: false`: a story-made item had no tier; its record held only name, category, bonuses and description. [tested prod v38 2026-12-09]
+- A coin item in category `Currency` showed in a Currencies section; a purchase narrated in the story took 2 of them. No separate money counter appeared: the item is the money. [tested prod v38 2026-12-09]
 - Earlier shop tests (Oct 2026, trigger-run shops) used the same pattern. [tested 2026-10]
 
 Not tested yet: `currencyName` in play, custom `itemSlots` and `itemCategories`, `valueRange` and `generationAllowed` on AI-made items, `bonusPolicy.initialMaximumPicks`, and world-level `startingItems` in the creator. [not yet tested]
@@ -162,9 +162,9 @@ Not tested yet: `currencyName` in play, custom `itemSlots` and `itemCategories`,
 
 - **No `tiers`** fails validation. A world rebuilt from an older download lacks the migrated tiers; copy in the four default tiers. [validator 2026-12-08]
 - **Empty `currencyName`** validates but earlier bugs gave blank new items and placeholder descriptions (Prod Nov 13, Alpha Nov 13). Keep it filled. [validator 2026-12-08]
-- **An item's `category` or `slot`** must match these lists exactly. [tested]
-- **Unknown tier on an item** only warns and the item becomes "unclassified"; fix the key. [tested]
-- **Retired fields** (`itemValueVariation` and the two loot fields) are warnings only. [tested]
+- **An item's `category` or `slot`** must match these lists exactly. [tested prod v38 2026-12-09]
+- **Unknown tier on an item** only warns and the item becomes "unclassified"; fix the key. [tested prod v38 2026-12-09]
+- **Retired fields** (`itemValueVariation` and the two loot fields) are warnings only. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

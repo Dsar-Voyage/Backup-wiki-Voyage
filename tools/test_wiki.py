@@ -215,8 +215,15 @@ class OutputTests(unittest.TestCase):
         sample_effects = [x for e in data['sample']['initialGameState']['entities'].values()
                           for x in (e['components'].get('TriggerDefinition') or {}).get('effects') or []]
         self.assertTrue(any(x.get('type') == 'npc-portrait' for x in sample_effects))  # the sample shows the portrait check
-        # Every page offers a prefilled "report a mistake" issue that carries only the title and address.
-        self.assertIn('/issues/new?title=Mistake%20on%3A%20World%20checker', html_page)
+        # Every page offers the correction form, prefilled with only the title and address.
+        self.assertIn('/issues/new?template=correction.yml&amp;title=Mistake%20on%3A%20World%20checker&amp;page=https%3A%2F%2F', html_page)
+        from build_site import issue_form
+        forms = ROOT / '.github/ISSUE_TEMPLATE'
+        for name in ('correction', 'feedback', 'test-request'):
+            self.assertTrue(issue_form(name).endswith('/issues/new?template=' + name + '.yml'))
+            self.assertTrue((forms / (name + '.yml')).is_file(), name)
+        self.assertIn('id: page', (forms / 'correction.yml').read_text(encoding='utf-8'))  # the report link fills this field
+        self.assertIn('blank_issues_enabled: true', (forms / 'config.yml').read_text(encoding='utf-8'))
         site.examples_page()
         examples = outputs['api/examples.json']['examples']
         self.assertGreaterEqual(len(examples), 5)
@@ -446,6 +453,19 @@ class SiteQualityTests(unittest.TestCase):
         self.assertIn('drawer-close"', home)
         self.assertIn('href="builder.html"', home)  # the Trigger builder tile
         self.assertIn('href="articles/index.html"', home)
+        # The note for first-time readers: a heading, at most five lines, the What's new link and the feedback forms.
+        welcome = re.search(r'<section class="welcome".*?</section>', home, flags=re.S).group(0)
+        self.assertIn('id="new-here"', welcome)
+        self.assertLessEqual(welcome.count('<dt>'), 5)
+        self.assertIn('not affiliated with Latitude', welcome)
+        self.assertIn('href="whats-new.html"', welcome)
+        self.assertIn('template=feedback.yml', welcome)
+        self.assertEqual('articles/first-world.html' in welcome, 'articles/first-world.html' in self.site.planned)  # linked only once it exists
+        self.site.whats_new_page()
+        news = self.outputs['whats-new.html']
+        from build_site import WHATS_NEW
+        self.assertEqual([d for d, _, _ in WHATS_NEW], sorted((d for d, _, _ in WHATS_NEW), reverse=True))  # newest first
+        self.assertIn('id="d-' + WHATS_NEW[0][0] + '"', news)
 
     def test_not_found_page_robots_and_sitemap(self):
         self.site.not_found_page(False)
@@ -639,6 +659,10 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn('badge ev', sample)
         self.assertIn('data-copy-link', sample)
         self.assertIn('How we verify', outputs['evidence.html'])
+        from reference import RETEST_TITLE
+        self.assertNotRegex(''.join(v for v in outputs.values() if isinstance(v, str)), r'<span class="[^"]*"(?! title="' + re.escape(RETEST_TITLE) + r'")[^>]*>Retest due')  # every pill explains itself
+        if ledger['retest_due']:
+            self.assertIn('Claims due for a retest by branch', outputs['evidence.html'])
         bible.write_bibles(site)
         for b in ('prod', 'beta', 'alpha'):
             full, lite = outputs['api/' + b + '/voyage-bible.md'], outputs['api/' + b + '/voyage-bible-lite.md']
@@ -765,3 +789,9 @@ class AgentFileTests(unittest.TestCase):
         art = next(p for p in self.outputs if re.fullmatch(r'api/prod/articles/[\w-]+\.json', p))
         self.assertTrue({'title', 'verified', 'evidence', 'body'} <= set(self.outputs[art]))
         self.assertTrue(all(e['kind'] for e in self.outputs[art]['evidence']))
+
+
+# Tests for the 2026-12-09 review fixes live in their own modules; importing them here runs them with `python -m unittest test_wiki`.
+from test_review_pages import *  # noqa: E402,F401,F403
+from test_review_agent import *  # noqa: E402,F401,F403
+from test_review_checker import *  # noqa: E402,F401,F403

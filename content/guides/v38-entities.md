@@ -27,7 +27,7 @@ Every record in `initialGameState.entities` is keyed by its id and holds this sh
 
 World-wide settings (`storySettings`, `itemSettings`, and so on) stay as top-level sections.
 
-The server manages two marker components: `Template` on world definitions (quests, traits, triggers and the other definition types) and `Archived` on hidden entities. `Archived` is not the place flag that keeps a location off the map; for that, see [Places: hidden, discovered and moving](../guides/places.md#known-and-hidden-are-two-flags). A parent component holds the ids and order of its own children, as a Location's `areas` does on production and beta. The official agent guide ("World content shape") lists which component replaced which old list and which ones you can edit.
+The official guide says the server manages two marker components: `Template` on world definitions (quests, traits, triggers and the other definition types) and `Archived` on hidden entities. That does not mean you can leave `Template` out of a document you send: {{template-rule}} `Archived` is not the place flag that keeps a location off the map; for that, see [Places: hidden, discovered and moving](../guides/places.md#known-and-hidden-are-two-flags). A parent component holds the ids and order of its own children, as a Location's `areas` does on production and beta. The official agent guide ("World content shape") lists which component replaced which old list and which ones you can edit.
 
 ## How record ids are assigned
 

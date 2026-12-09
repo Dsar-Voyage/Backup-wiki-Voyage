@@ -55,7 +55,7 @@
       "page": null,
       "item": "story",
       "section": "Where it lives",
-      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The system attaches an `embeddingId` to the condition itself; Studio may warn \"Unknown field 'embeddingId'\" and a PUT that strips them gets them back.",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The system attaches an `embeddingId` to the condition itself; Studio may warn \"Unknown field 'embeddingId'\" and a PUT that strips them gets them back.",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "alpha",
@@ -135,7 +135,7 @@
       "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -146,7 +146,7 @@
       "text": "- Tested (field notes, v37, 2026-11-13): a story check lands one turn late. An effect that depended on a story check applied the turn after the narration first showed the thing, and held for one wind-down turn. Plan for that lag.",
       "evidence": "tested",
       "date": "2026-11-13",
-      "branch": null,
+      "branch": "prod",
       "engine": "v37",
       "retest_due": true
     },
@@ -157,9 +157,9 @@
       "text": "- Tested (about 50 test games of a tournament event, Nov 2026): phrase the query as \"did *this* step end?\" and add that a recap does not count. A narrator-judged question double-counted recap turns. Pair the story check with a typed counter (`read-number`) for sequences.",
       "evidence": "tested",
       "date": "2026-11",
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true
     },
     {
       "page": null,
@@ -167,8 +167,8 @@
       "section": "How it works in play",
       "text": "- Tested (field notes, v37): every typed + story condition pair gets story-checked, including unset `read-boolean` conditions that pass as false. A missing effect is not proof the trigger never fired; read the logs for the turn where the condition first passed.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-11-13",
+      "branch": "prod",
       "engine": "v37",
       "retest_due": true,
       "item_last_tested": "2026-11-13 prod v37"
@@ -179,10 +179,10 @@
       "section": "How it works in play",
       "text": "- A trigger with a `story` condition counts as a semantic trigger (500 per world at publish), not a mechanical one (4,000).",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-11-13",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-11-13 prod v37"
     },
     {
@@ -193,7 +193,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -224,10 +224,10 @@
       "section": "Pitfalls",
       "text": "- A recap of an earlier event can satisfy the question. Fix: write \"A recap of an earlier match does not count.\" into the query.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-11-13",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-11-13 prod v37"
     },
     {
@@ -237,7 +237,7 @@
       "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },

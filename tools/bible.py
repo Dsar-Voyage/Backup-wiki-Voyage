@@ -9,10 +9,30 @@ import html
 import json
 import re
 
-from wiki_common import BRANCHES, SITE_NAME, required_issues, version_summary
-from reference import EVIDENCE, ORDER, blocks, classify, dates_in, drop_examples, fmt_limit, plain, section_default
+import agent_files
+from wiki_common import BRANCHES, SITE_NAME, required_issues, template_rule, version_summary
+from wiki_common import machine_md  # noqa: E402
+from reference import EVIDENCE, ORDER, blocks, classify, dates_in, drop_examples, fmt_limit, plain, section_default, test_context, tidy
 
 LITE_LIMIT = 60000
+# Place conditions compare ids. A name drew game-state.invariant.invalid-reference (a warning) and an id drew nothing,
+# at the draft stage on prod, beta and alpha (POST /validate on the starter world, 2026-12-09).
+PLACE_ID_CONDITIONS = {'party-location': 'location', 'party-area': 'area', 'party-region': 'region', 'party-realm': 'realm',
+                       'npc-location': 'location', 'npc-area': 'area', 'npc-region': 'region', 'npc-realm': 'realm'}
+PLACE_ID_DATE = '2026-12-09'
+# Pitfalls of the record types most worlds use come first in the lite index; the rest follow in page order.
+COMMON_RECORDS = ('Location', 'Area', 'NPC', 'StoryStart', 'PremadeCharacter', 'Quest', 'QuestTrigger', 'TriggerDefinition', 'Region', 'Realm',
+                  'Trait', 'TraitCategory', 'ItemDefinition', 'Faction', 'NPCType', 'WorldLore')
+
+
+def renumber(text):
+    """Number the '## N. Title' sections 1, 2, 3 ... in order, so a dropped section leaves no gap."""
+    count = [0]
+
+    def one(m):
+        count[0] += 1
+        return '## %d. ' % count[0]
+    return re.sub(r'(?m)^## \d+\. ', one, text)
 
 
 def unlink(text):
@@ -83,6 +103,7 @@ class Writer:
             md = doc['parts'].get(name, '') if doc else ''
             if name == 'Shape':
                 md = drop_examples(re.sub(r'(?m)^\|.*\n?', '', md), list(shown))
+            md = tidy(md)  # no empty headings or lead-ins whose table was left out
             if md.strip():
                 default = {'What it is': 'official', 'Where it lives': 'official', 'Shape': 'validator', 'Branch notes': 'validator'}.get(name)
                 out.append(level + ' ' + name + '\n\n' + self.tagged(item, name, md, doc, default))
@@ -112,23 +133,12 @@ class Writer:
 
     def start_here(self, lite=False):
         b, H = self.b, self.ref.H
-        steps = [
-            'Use production unless the creator chose another environment. This branch’s host is `' + H.HOSTS[b] + '`; send every call for one world to the same host. '
-            'Alpha and beta can upgrade a shared draft beyond what production supports. Never change version fields to get past a compatibility check. [official]',
-            '`GET /worlds/{shortId}`. Keep a copy of the download as a checkpoint and keep its `ETag`. Read `data.savedVersion` and, if present, `data.pendingVersionUpgrade`; '
-            'they sit next to `data.world` and are not world fields. [official]',
-            'If an upgrade is pending, explain that upgrading saves the world at the newer version and older engines can no longer play it once published. Only with the creator’s '
-            'explicit approval call `POST /worlds/{shortId}/version-upgrade` with both versions and an `Idempotency-Key`, then read the world again. [official]',
-            'Add a record with `POST /worlds/{shortId}/entities` (with `If-Match`, a fresh `Idempotency-Key` and the record’s fields; an Area also sends its Location’s `locationId`), '
-            'or edit the full document: keep `shortId`, the complete `initialGameState` and every existing id. A key that is already a valid id (8 letters, digits, `_` or `-`) is kept; '
-            'any other key is replaced and the response maps it in `data.entityIds`. [official]',
-            'Wire the links between records (see the Records section: every link field and what the validator says about a bad id). [validator]',
-            '`POST /validate` with `{"stage": "draft", "world": {...}}`, then `"publish"`. Fix every error; read every warning. [official]',
-            '`PUT /worlds/{shortId}` with `If-Match: <ETag>`. `412 revision_conflict`: read again, redo the change on the fresh copy, retry. `409 studio_version_upgrade_required`: '
-            'go back to step 3. `409 world_changed`: nothing was written; read again and confirm the version pair with the creator. [official]',
-            'Read the world again and count the records you meant to keep. [tested]',
-        ]
-        out = ['## 1. Start here: the safe edit loop', ''] + ['%d. %s' % (i + 1, s) for i, s in enumerate(steps)]
+        out = ['## 1. Start here: the safe edit loop', '',
+               'Use production unless the creator chose another environment. This branch’s host is `' + H.HOSTS[b] + '`; send every call for one world to the same host. '
+               'Alpha and beta can upgrade a shared draft beyond what production supports. Never change version fields to get past a compatibility check. [official]', '',
+               'Every change, every time (the same loop as llms.txt and agent-setup.md):', ''] + agent_files.loop_block(b, tags=True) + [
+               '', '### New world (step 0)', ''] + agent_files.new_world_lines(b, tags=True) + [
+               '', 'On `409 studio_version_upgrade_required`, go back to step 2; on `409 world_changed` nothing was written: read again and confirm the version pair with the creator. [official]']
         if not lite:
             for slug_ in ('save-a-world', 'safe-saves'):
                 a = next((x for x in self.site.articles if x['slug'] == slug_ and b in x['branches']), None)
@@ -139,13 +149,27 @@ class Writer:
     def world_file(self, lite=False):
         d, starter = self.data, self.data['starter'] or {}
         state = d['state']
+        stock = [k for k in state.get('entities', {}) if not re.fullmatch(r'[A-Za-z0-9_-]{8}', k)]
         out = ['## 2. The world file', '',
                'A world is one JSON document. Its `initialGameState` holds the world settings (one key each) and an `entities` table: every record is '
-               '`"<id>": {"id": "<id>", "components": {"<Component>": {...}}}`. Ids are 8 characters (letters, digits, `_`, `-`). [official]', '',
+               '`"<id>": {"id": "<id>", "components": {"<Component>": {...}}}`. [official]', '',
+               '- Ids: give each new record an 8-character key (letters, digits, `_` or `-`). A key that is already a valid 8-character id is kept; the server replaces '
+               'any other key on save and returns the mapping in `data.entityIds` [official]. `POST /validate` does not flag longer keys [validator]. '
+               + ('The blank world’s own records keep longer stock ids (' + ', '.join('`' + k + '`' for k in stock[:5]) + (' …' if len(stock) > 5 else '') +
+                  '); keep them as they are. [official]' if stock else ''),
+               '- World definitions: ' + template_rule(self.b) + ' [validator]',
                '- Document version fields: `heroesVersion` ' + str(state.get('heroesVersion')) + ', `compatibilityRevision` ' + str(state.get('compatibilityRevision')) + '. Never edit them by hand. [official]',
                '- Layout on this branch: ' + str(starter.get('layout', 'unknown')) + '. [validator]',
                '- World settings in the blank world: ' + ', '.join('`' + k + '`' for k in d['settings'] if k not in ('heroesVersion', 'compatibilityRevision')) + '. [official]',
                '- Record types a creator edits: ' + ', '.join('`' + k + '`' for k in d['components']) + '. [official]']
+        if starter and lite:
+            verdict = starter.get('validation') or {}
+            rows = ',\n'.join(json.dumps(k) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in starter['entities'].items())
+            out += ['', '### Validated starter records', '',
+                    'One validated example of each common record: these ' + str(len(starter['entities'])) + ' records, added to the blank world (skeleton.json), passed the ' + self.b +
+                    ' validator (draft: ' + ('valid' if (verdict.get('draft') or {}).get('valid') else 'not valid') + ', publish: ' +
+                    ('valid' if (verdict.get('publish') or {}).get('valid') else 'not valid') + '). They show the shapes of `areas`, `paths`, `locationAreas`, `status` and the rest; '
+                    'they are valid only together. [validator ' + str(self.data['last_checked'] or '')[:10] + ']', '', fence('{\n' + rows + '\n}')]
         if starter and not lite:
             verdict = starter.get('validation') or {}
             out += ['', '### The starter world', '',
@@ -196,7 +220,8 @@ class Writer:
         if examples:
             out += ['', 'Starter example (validated with the starter world) [validator]:', '', fence(examples)]
         if doc:
-            out += ['', self.doc_sections(name, doc, ('Shape', 'How it works in play', 'Pitfalls', 'Branch notes'), level=sub), '', self.evidence_lines(doc)]
+            shown = [e for e in (examples or {}).values()] + [e.get('components', {}).get(name) for e in (examples or {}).values()]
+            out += ['', self.doc_sections(name, doc, ('Shape', 'How it works in play', 'Pitfalls', 'Branch notes'), level=sub, shown=shown), '', self.evidence_lines(doc)]
         general = self.site.general_note(self.b, name, self.site.branches[self.b]['components'][name])
         if general:
             out += ['', 'Key rule: ' + unhtml(general) + ' [validator]']
@@ -216,6 +241,13 @@ class Writer:
                            (' Links: ' + ', '.join('`' + x + '`' for x in links) + '.' if links else ''))
                 continue
             out += self.record_entry(name)
+        quests = next((a for a in self.site.articles if a['slug'] == 'quests-and-arcs' and self.b in a['branches']), None)
+        probe_dates = [d for line in (quests or {}).get('evidence') or [] if re.search(r'validat|probe', line, re.I) and 'objective' in line.lower() for d in dates_in(line)]
+        if lite and quests and 'Objective' not in self.data['components']:
+            out.append('- **Objective** (owned by a quest, not in the component table): one step of a quest, its own entity with an `Objective` component: `text` (string) and '
+                       '`status` (`hidden`, `active` or `completed`). The quest lists it in `objectives` as `{"<objectiveId>": true}`; there is no create operation, so add it '
+                       'in a full-document edit under a new key. An objective no quest lists fails as `unowned-entity`. [validator ' +
+                       str(max(probe_dates or [''])) + '] (article: ' + quests['title'] + ')')
         extra = self.ref.extra_components(self.b)
         if extra and not lite:
             out += ['', '### Companion components', '', 'Components that ride on another record rather than standing alone.']
@@ -258,9 +290,12 @@ class Writer:
     def triggers(self, kind, number, lite=False):
         spec = self.site.specs.get(self.b, {}).get(kind, {})
         title = 'Trigger conditions' if kind == 'conditions' else 'Trigger effects'
-        intro = ('A trigger runs its effects when all of its conditions are true. At most 5 conditions per trigger (the publish stage rejects a sixth). [validator]'
-                 if kind == 'conditions' else
-                 'Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped. [tested]')
+        if kind == 'conditions':
+            intro = 'A trigger runs its effects when all of its conditions are true. At most 5 conditions per trigger (the publish stage rejects a sixth). [validator]'
+        else:
+            text = ('Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; '
+                    'extras are dropped (live play logs: 11 pushed, 10 applied, Sep and Dec 2026).')
+            intro = text + ' ' + self.ref.tag(self.ref.claim(None, 'effects', 'Intro', text, 'tested', self.b))
         out = ['## ' + str(number) + '. ' + title, '', intro,
                'Each type below was sent alone to the ' + self.b + ' validator; fields and operators are its answer. [validator ' + str(self.data['last_checked'] or '')[:10] + ']']
         for t in sorted(spec):
@@ -270,6 +305,8 @@ class Writer:
                               for v in variants) or ('cut short by the validator: ' + (spec[t]['raw'][0] if spec[t]['raw'] else ''))
             if lite:
                 what = first_sentence(doc['parts'].get('What it is', ''), 160) if doc else ''
+                if kind == 'conditions' and t in PLACE_ID_CONDITIONS:
+                    what = (what.rstrip('.') + '. ' if what else '') + 'The value is the ' + PLACE_ID_CONDITIONS[t] + '’s id, not its name: a name warns `invalid-reference`. [validator ' + PLACE_ID_DATE + ']'
                 out.append('- `' + t + '` (' + shape + ')' + (': ' + what if what else '') + (' ' + self.ref.tag(self.tested_claim(t, doc)) if doc else ''))
                 continue
             out += self.trigger_entry(kind, t)
@@ -311,7 +348,11 @@ class Writer:
     def tested_claim(self, t, doc):
         tested = str(doc.get('tested') or 'none')
         if tested != 'none':
-            return self.ref.claim(None, t, 'Status', 'Tested ' + tested, 'tested', self.b, doc=doc)
+            # one recorded test: the one on this branch, else the newest (a date from one test must not meet the version of another)
+            parts = [x.strip() for x in tested.split(';') if x.strip()]
+            mine = [x for x in parts if test_context(x)[0] == self.b]
+            part = mine[0] if mine else max(parts, key=lambda x: max(dates_in(x) or ['']))
+            return self.ref.claim(None, t, 'Status', 'Tested ' + part, 'tested', self.b, doc=doc)
         return self.ref.claim(None, t, 'Status', 'Not yet tested in play', 'untested', self.b, doc=doc)
 
     def limits(self, lite=False):
@@ -324,8 +365,18 @@ class Writer:
             enforced = [x for x in rows if x.get('error_code')]
             covered = {x['error_code'] for x in enforced}
             out += ['Probed on ' + self.b + ' on ' + (probed or 'a recorded date') + ' with POST /validate, growing one thing at a time at the draft and publish stages. [validator ' + probed + ']', '']
-            if lite:  # only the limits the validator enforces; "no limit found" rows are in the full edition
-                out += ['- `%s`: draft %s, publish %s (`%s`)' % (x.get('key', ''), fmt_limit(x.get('draft')), fmt_limit(x.get('publish')), x['error_code']) for x in enforced]
+            if lite:  # only the limits the validator enforces, one short line each; "no limit found" rows are in the full edition
+                out += ['Draft limit / publish limit, grouped by record or setting. Each error code is `game-state.limit.<name>`; the codes are in voyage-bible.md and limits.json.', '']
+                groups = {}
+                for x in enforced:
+                    key = str(x.get('key', ''))
+                    head, _, rest = re.match(r'^([^.\[ ]+)(\.|\[\]\.?|)(.*)$', key).groups()
+                    groups.setdefault(head, []).append((rest.strip(), x))
+
+                def num(v):
+                    return fmt_limit(v).replace('no limit found up to ', 'none up to ')
+                for head, items in groups.items():
+                    out.append('- ' + head + ': ' + '; '.join(((name + ' ') if name else '') + num(x.get('draft')) + '/' + num(x.get('publish')) for name, x in items))
             else:
                 out += ['| Limit | What | Draft | Publish | Code |', '| --- | --- | --- | --- | --- |'] + [
                     '| `%s` | %s | %s | %s | %s |' % (x.get('key', ''), x.get('what', ''), fmt_limit(x.get('draft')), fmt_limit(x.get('publish')),
@@ -345,14 +396,19 @@ class Writer:
         for code, note in self.ref.H.MESSAGE_NOTES.items():
             if code.startswith('game-state.limit.') and lite:
                 continue
-            line = '- `' + code + '`: ' + unhtml(note[0]) + ' Fix: ' + unhtml(note[1])
+            meaning, fix = unhtml(note[0]), unhtml(note[1])
+            if lite:  # one sentence each; the full edition and messages.json keep the rest
+                meaning, fix = first_sentence(meaning, 200), first_sentence(fix, 200)
+            if code == 'game-state.invariant.unowned-entity':
+                fix += ' For a world definition: ' + template_rule(self.b)
+            line = '- `' + code + '`: ' + meaning + ' Fix: ' + fix
             if not lite and extra.get(code):
                 line += '\n  - Verbatim: ' + '\n  - Verbatim: '.join('"' + x + '"' for x in extra[code][:2])
             out.append(line)
         return '\n'.join(out)
 
     def article_block(self, a, level='###'):
-        body = unlink(a['body'])
+        body = machine_md(unlink(a['body']))
         body = re.sub(r'(?m)^(#{1,4})(\s)', lambda m: '#' * min(6, len(m.group(1)) + len(level) - 1) + m.group(2), body)
         tags = []
         for text in a.get('evidence') or []:
@@ -371,18 +427,37 @@ class Writer:
         return '\n'.join(out)
 
     def pitfall_index(self, limit=None):
-        out = ['## 10. Pitfalls index', '', 'The first line of every pitfall above, by item, with its evidence tag.', '']
-        rows = ['- `' + item + '`: ' + text + ' ' + tag for item, text, tag in self.pitfalls]
-        if limit is not None:
-            rows = rows[:limit]
-        return '\n'.join(out + rows)
+        """The first line of every pitfall. With a character budget (lite): the record types most worlds use first, then a
+        round-robin over every item (each item's first pitfall, then each item's second ...), and the cut is marked."""
+        rows = [('- `' + item + '`: ' + text + ' ' + tag, item) for item, text, tag in self.pitfalls]
+        if limit is None:
+            return '\n'.join(['## 10. Pitfalls index', '', 'The first line of every pitfall above, by item, with its evidence tag.', ''] + [r for r, _ in rows])
+        items = list(dict.fromkeys(item for _, item in rows))
+        order = {i: n for n, i in enumerate(items)}
+        items.sort(key=lambda i: (COMMON_RECORDS.index(i) if i in COMMON_RECORDS else len(COMMON_RECORDS), order[i]))
+        per = {i: [r for r, item in rows if item == i] for i in items}
+        chosen, used, depth = set(), 0, 0
+        while depth < max([len(v) for v in per.values()] or [0]):
+            for i in items:
+                if depth < len(per[i]) and used + len(per[i][depth]) + 1 <= limit:
+                    chosen.add((i, depth))
+                    used += len(per[i][depth]) + 1
+            depth += 1
+        shown = [per[i][d] for i in items for d in range(len(per[i])) if (i, d) in chosen]
+        left = len(rows) - len(shown)
+        head = ['## 10. Pitfalls index', '',
+                ('The first line of %d of the %d pitfalls in voyage-bible.md, by item: the record types most worlds use first, then every other item. '
+                 '%d more are in the Pitfalls index of voyage-bible.md.' % (len(shown), len(rows), left)) if left else
+                'The first line of every pitfall, by item, with its evidence tag.', '']
+        tail = ['', '… %d more pitfalls in voyage-bible.md (search it for "Pitfalls index").' % left] if left else []
+        return '\n'.join(head + shown + tail)
 
     def full(self):
         parts = [self.header(), self.start_here(), self.world_file(), self.records(), self.settings(),
                  self.triggers('conditions', 5), self.triggers('effects', 6), self.limits(), self.messages(), self.articles(), self.pitfall_index(),
                  '## 11. Freshness\n\nGenerated ' + self.ref.H.BUILT + ' UTC on every build. A fact tagged [retest due] was tested before the engine or document version on its branch changed. '
                  'The per-claim ledger is api/claims.json on the wiki.']
-        return re.sub(r'\n{3,}', '\n\n', '\n\n'.join(p for p in parts if p).strip()) + '\n'
+        return renumber(re.sub(r'\n{3,}', '\n\n', '\n\n'.join(p for p in parts if p).strip())) + '\n'
 
     def lite(self):
         self.pitfalls = []
@@ -393,20 +468,30 @@ class Writer:
                 doc = self.ref.doc(folder, name)
                 if doc and doc['parts'].get('Pitfalls'):
                     self.tagged(name, 'Pitfalls', doc['parts']['Pitfalls'], doc)
-        head = [self.header(lite=True), 'The lite edition keeps the rules, shapes and pitfalls; the full voyage-bible.md adds field meanings, play behavior, examples and the articles.',
+        head = [self.header(lite=True), 'The lite edition keeps the rules, shapes, validated starter records and the most-used pitfalls; it is the file to read first. '
+                'The full voyage-bible.md (the whole branch, far larger) adds field meanings, play behavior, examples, the articles and every pitfall: search it, do not load it whole. '
+                'For one record or trigger type, read its own file (records/<Type>.md, conditions/<type>.md, effects/<type>.md).',
                 self.start_here(lite=True), self.world_file(lite=True), self.records(lite=True), self.settings(lite=True),
                 self.triggers('conditions', 5, lite=True), self.triggers('effects', 6, lite=True), self.limits(lite=True)]
-        tail = [self.messages(lite=True), self.articles(lite=True)]
-        for limit in (None, 200, 140, 100, 70, 40, 20, 0):
-            text = '\n\n'.join(head + tail + [self.pitfall_index(limit)])
-            if len(text) <= LITE_LIMIT:
-                return re.sub(r'\n{3,}', '\n\n', text).strip() + '\n'
-        for drop in (tail[1], tail[0]):  # still too long: drop the article list, then the message list
-            tail.remove(drop)
-            text = '\n\n'.join(head + tail + [self.pitfall_index(20)])
-            if len(text) <= LITE_LIMIT:
-                break
-        return re.sub(r'\n{3,}', '\n\n', text).strip() + '\n'
+
+        def build(tail, budget):
+            return renumber(re.sub(r'\n{3,}', '\n\n', '\n\n'.join(head + tail + [self.pitfall_index(budget)])).strip()) + '\n'
+        messages, articles = self.messages(lite=True), self.articles(lite=True)
+        cut_messages = ('## 8. Validator messages\n\nCut from the lite edition for space. Every code, with what it means and how to fix it, is in ../messages.json '
+                        '(the site’s api/messages.json) and in voyage-bible.md (search it for the code).')
+        cut_articles = ('## 9. Guides, engine notes and reference notes\n\nCut from the lite edition for space. The articles for this branch are listed with their paths '
+                        'in llms.txt and index.json ("articles"); each is articles/<slug>.md.')
+        # the pitfall budget is what the other parts leave: cut the article list first, then the messages, and say so where they were
+        options = ([messages, articles], [messages, cut_articles], [cut_messages, cut_articles])
+        for n, tail in enumerate(options):
+            fixed = len(build(tail, 0))
+            if LITE_LIMIT - fixed >= 5000 or n == len(options) - 1:
+                text = build(tail, max(0, LITE_LIMIT - fixed - 400))
+                while len(text) > LITE_LIMIT:  # the marker line and its numbers: trim the budget until it fits
+                    fixed += 200
+                    text = build(tail, max(0, LITE_LIMIT - fixed - 400))
+                return text
+        return text
 
 
 def write_bibles(site):

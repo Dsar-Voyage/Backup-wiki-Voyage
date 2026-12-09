@@ -684,6 +684,35 @@
       ]
     },
     {
+      "code": "game-state.invariant.spatial-edit",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "Alpha only so far. A place position or area order that a world document may not set. Seen twice: a Transform position on an Area, or on a Location read back from an alpha world (“Only Region and Location X and Y coordinates can be edited.”); and, on 2026-12-09, a world in the v38 layout whose Location listed two areas and had no entryAreaId (“A location’s entry area is its first area. Reorder its areas to change it.”). Prod and beta accepted that same world.",
+      "fix": "For a position: drop the Transform from Areas and from read-back Locations. For the entry area: on alpha, build places in the v39 layout (see the alpha record pages) or put the entry area first. Which of the two clears it is not yet tested.",
+      "article": null,
+      "messages": [
+        {
+          "message": "A location’s entry area is its first area. Reorder its areas to change it.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Only Region and Location X and Y coordinates can be edited.",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Re-validation of a v38-layout review world on alpha, 2026-12-09 (prod and beta: valid)",
+        "Validator probe of alpha limits (data/limits/alpha.json), 2026-12-09"
+      ]
+    },
+    {
       "code": "game-state.invariant.trigger-action-success-level-story",
       "severity": "error",
       "branches": [
@@ -849,9 +878,9 @@
         "beta",
         "alpha"
       ],
-      "meaning": "A record in the entities table is not a world record and nothing lists it as its own.",
-      "fix": "Give the record its world component, or list it from the record that owns it (for example an Area in its Location’s areas).",
-      "article": null,
+      "meaning": "A record in the entities table is not a world record and nothing lists it as its own. The most common cause is a world definition sent without \"Template\": {}.",
+      "fix": "First, if the record is a world definition, add \"Template\": {}. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s areas, an Objective in its Quest’s objectives).",
+      "article": "articles/save-a-world.html",
       "messages": [
         {
           "message": "Entity \"PrObE001\" is not a world record or listed by any owner.",
@@ -3020,10 +3049,11 @@
       "severity": "warning",
       "branches": [
         "prod",
-        "beta"
+        "beta",
+        "alpha"
       ],
-      "meaning": "An Area’s paths name an area that does not exist. The message lists the allowed ids.",
-      "fix": "Use an allowed area id or remove the path.",
+      "meaning": "A map problem. Either an Area’s paths name an area that does not exist (an error; the message lists the allowed ids), or a Location sits outside its region: its x or y is more than half the region size (locationSettings.regionSize, 100 in the blank world, so 50 units) from the region’s center (a warning, for example “x 60 is outside the local region bounds (50 units of distance from center)”).",
+      "fix": "Use an allowed area id or remove the path; for a location, move it within the bound the message names.",
       "article": null,
       "messages": [
         {
@@ -3032,10 +3062,31 @@
             "prod",
             "beta"
           ]
+        },
+        {
+          "message": "x 51 is outside the local region bounds (50 units of distance from center).",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "y -51 is outside the local region bounds (50 units of distance from center).",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "x 51 is outside the containing region's bounds.",
+          "branches": [
+            "alpha"
+          ]
         }
       ],
       "message_recorded": true,
       "sources": [
+        "Validator probe for the World checker map bound (tools/probe_field_types.py), 2026-12-09",
         "sources/beta/examples/links.json",
         "sources/prod/examples/links.json"
       ]

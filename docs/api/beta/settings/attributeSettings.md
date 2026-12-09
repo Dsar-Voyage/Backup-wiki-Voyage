@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.attributeSettings`, a top-level world setting. Referenced by each `Skill`'s `attribute` field, by `PremadeCharacter.attributes`, by the `player-attribute` effect and by the character creator. The level-based cap `maxAttributeValue` is in progression-settings.md. [official]
+`initialGameState.attributeSettings`, a top-level world setting. Referenced by each `Skill`'s `attribute` field, by `PremadeCharacter.attributes`, by the `player-attribute` effect and by the character creator. The level-based cap `maxAttributeValue` is in `progressionSettings` setting. [official]
 
 ### Fields
 
@@ -75,7 +75,7 @@ This is the blank-world value; it validated at draft and publish on prod, beta a
 
 ### How it works in play
 
-Little is tested. [tested]
+Little is tested. [not yet tested]
 
 - In a Dec 2026 prod v38 test, a skill check record listed modifiers such as "strength -5" for an attribute of 8 and "athletics 6" for a trained skill. The wiki does not connect "-5" to `attributeBonusModifier` (2.5) by a formula; no test isolated it. [not yet tested]
 - An untrained skill check includes the linked attribute modifier (Prod Sep 28 patch note). [patch note, untested]
@@ -85,9 +85,9 @@ Not tested yet: how `attributeBonusModifier` turns an attribute into a check mod
 
 ### Pitfalls
 
-- **Renaming attributes** without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [not yet tested]
+- **Renaming attributes** without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-08]
 - **Premade attributes above `maxStartingAttribute`** are a publish-blocking error. [validator 2026-12-08]
-- **Confusing the two caps.** `maxStartingAttribute` limits creation and premades; `progressionSettings.maxAttributeValue` limits the attribute in play. [tested]
+- **Confusing the two caps.** `maxStartingAttribute` limits creation and premades; `progressionSettings.maxAttributeValue` limits the attribute in play. [not yet tested]
 - **Unknown inner shapes.** Do not invent keys inside the modifier maps; none is documented. [not yet tested]
 
 ### Branch notes

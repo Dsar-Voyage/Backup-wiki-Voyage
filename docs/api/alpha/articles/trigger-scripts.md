@@ -38,15 +38,15 @@ We measured it in December 2026 on prod. Five planning-phase scripts ran on one 
 
 So the budget ran out after more than 450 ms and less than 600 ms of script time, which fits 500 ms. The "effect applied" rows for triggers 4 and 5 still appeared: their typed effects ran without their scripts.
 
-The notes confirm this from Voyage's side. On alpha, when scripts fail or are skipped, the game log can warn which triggers are affected, and explain that some effects may still run or that one-time triggers may still be used up ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). So a skipped script can still spend a one-shot trigger. The same alpha note says fast scripts in large worlds are less likely to time out or cause later scripts to be skipped, because of less unnecessary data copying. Prod and beta list the matching fix as "Fixed trigger scripts sometimes stopping in large worlds" ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); [Beta, October 23](../beta/changelog.html#r-1563307165496770641)).
+The notes confirm this from Voyage's side. On alpha, when scripts fail or are skipped, the game log can warn which triggers are affected, and explain that some effects may still run or that one-time triggers may still be used up ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)). So a skipped script can still spend a one-shot trigger. The same alpha note says fast scripts in large worlds are less likely to time out or cause later scripts to be skipped, because of less unnecessary data copying. Prod and beta list the matching fix as "Fixed trigger scripts sometimes stopping in large worlds" ([Prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067); [Beta, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1563307165496770641)).
 
-What we did see: on busy turns in October 2026, shop scripts placed last in the planning phase were skipped while scripts earlier in the list ran. Put player-facing scripts first. A timing probe on a test world measured whole phases under 100 ms, so mid-turn script kills in large worlds have another cause; see [Script kills and the object budget](../engine/script-kills.md).
+What we did see: on busy turns in October 2026, shop scripts placed last in the planning phase were skipped while scripts earlier in the list ran. Put player-facing scripts first. A timing probe on a test world measured whole phases under 100 ms, so mid-turn script kills in large worlds have another cause; see [Script kills and the object budget](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/script-kills.html).
 
-> **Warning**: Even when a script never runs or is skipped, the trigger's typed effects still apply, and a one-time trigger may still be used up. If a script decides whether something should happen, push the effect from the script (`effects.push(...)`) and leave the typed effects empty. A skipped script then does nothing instead of applying half the work. For one-shots, make the trigger recurring and gate it on a done flag the script sets, as in [Trigger recipes](../guides/trigger-recipes.md#7-a-one-shot-that-retries-until-it-is-done).
+> **Warning**: Even when a script never runs or is skipped, the trigger's typed effects still apply, and a one-time trigger may still be used up. If a script decides whether something should happen, push the effect from the script (`effects.push(...)`) and leave the typed effects empty. A skipped script then does nothing instead of applying half the work. For one-shots, make the trigger recurring and gate it on a done flag the script sets, as in [Trigger recipes](trigger-recipes.md#7-a-one-shot-that-retries-until-it-is-done).
 
 A world with many every-turn scripts is fragile. Cutting every-turn scripts from about 150 to about 20 removed skipped work in testing. Keep gating logic out of scripts when you can:
 
-- Put every gate that can be expressed as a typed condition into typed conditions rather than script checks. A trigger may have up to 5 conditions; a sixth passes draft validation and fails at publish ([Limits](../reference/limits.md#triggers-and-scripts)).
+- Put every gate that can be expressed as a typed condition into typed conditions rather than script checks. A trigger may have up to 5 conditions; a sixth passes draft validation and fails at publish ([Limits](limits.md#triggers-and-scripts)).
 - Split a trigger per case instead of OR-ing in a script.
 
 ## Effect cap per trigger
@@ -54,7 +54,7 @@ A world with many every-turn scripts is fragile. Cutting every-turn scripts from
 One trigger applies at most 10 effects in a turn, and that cap includes effects pushed by its script. Extra effects are dropped or slip to a later tick.
 
 - Put the most important effect first, for example the story note.
-- Hand the rest to follower triggers that read leftovers from `storage`. Script `storage` is shared across triggers: in testing, a flag set by a script-based dispatcher chained within the turn, and a value a state-phase script saved was read by planning-phase triggers on the next turn. One script-to-script handoff in the same phase failed, so test each handoff in play; see [Trigger phases](../engine/trigger-phases.md#sharing-values-between-triggers-in-the-same-turn) and [Trigger recipes](../guides/trigger-recipes.md#4-chain-triggers-within-one-turn).
+- Hand the rest to follower triggers that read leftovers from `storage`. Script `storage` is shared across triggers: in testing, a flag set by a script-based dispatcher chained within the turn, and a value a state-phase script saved was read by planning-phase triggers on the next turn. One script-to-script handoff in the same phase failed, so test each handoff in play; see [Trigger phases](trigger-phases.md#sharing-values-between-triggers-in-the-same-turn) and [Trigger recipes](trigger-recipes.md#4-chain-triggers-within-one-turn).
 - A planning-phase script read `story-text` as empty. A script that must see the narration belongs in the state phase.
 
 | Issue | Result | Fix |
@@ -66,11 +66,11 @@ One trigger applies at most 10 effects in a turn, and that cap includes effects 
 
 ## Reading each character's action (multiplayer)
 
-On alpha, multiplayer trigger scripts can call `check()` for `action` or `action-text` with `perCharacter: true` to read each character's action. Characters who submit nothing return a blank entry ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). Prod's and beta's notes say multiplayer scripts can now tell which player typed each action ([Prod, November 19](../prod/changelog.html#r-1573098564966547577); [Beta, November 18](../beta/changelog.html#r-1572725830927392818)). The notes do not show the full call or what it returns, and we do not test multiplayer, so this is untested here.
+On alpha, multiplayer trigger scripts can call `check()` for `action` or `action-text` with `perCharacter: true` to read each character's action. Characters who submit nothing return a blank entry ([Alpha, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572762184855986176)). Prod's and beta's notes say multiplayer scripts can now tell which player typed each action ([Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577); [Beta, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1572725830927392818)). The notes do not show the full call or what it returns, and we do not test multiplayer, so this is untested here.
 
 ## Trigger names and fire counts
 
-Two alpha fixes matter for one-shot triggers ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)):
+Two alpha fixes matter for one-shot triggers ([Alpha, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1570981219003400192)):
 
 - Triggers named `constructor`, `toString` or `__proto__` failed to fire correctly or affected the wrong players. Avoid those names on branches without the fix.
 - Trigger counts now survive saving and reloading, which keeps one-shot triggers from firing again.
@@ -85,4 +85,4 @@ We have not tested either. Prod and beta notes do not list these fixes yet.
 - Stay within 10 effects per trigger per turn by placing the most important effect first and passing leftovers to follower triggers through `storage`.
 - On alpha, `perCharacter: true` with `check()` reads each character's action in multiplayer, and triggers named `constructor`, `toString` or `__proto__` were fixed.
 
-**Read more:** [Trigger recipes](../guides/trigger-recipes.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Script kills and the object budget](../engine/script-kills.md).
+**Read more:** [Trigger recipes](trigger-recipes.md), [Trigger phases and same-turn order](trigger-phases.md), [Script kills and the object budget](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/script-kills.html).

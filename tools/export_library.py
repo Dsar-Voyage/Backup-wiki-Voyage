@@ -21,7 +21,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from wiki_common import ROOT, BRANCHES, read_json
+from wiki_common import ROOT, BRANCHES, read_json, template_rule
 from wiki_markdown import front_matter, scalar
 
 KINDS = ('components', 'settings', 'conditions', 'effects')
@@ -162,6 +162,67 @@ def scrub(text, terms=(), titles=None):
     return text
 
 
+KIND_WORD = {'components': 'record', 'settings': 'setting', 'conditions': 'condition', 'effects': 'effect'}
+FOLDER_LINKS = {'conditions': ('trigger condition list', 'conditions.html'), 'effects': ('trigger effect list', 'effects.html'),
+                'components': ('record pages', None), 'settings': ('world settings', None)}
+# Public corrections, applied at export after the scrubber: wording the library uses for itself, and statements the
+# validator probes contradict (the server does not add Template for you: tools/probe_template.py).
+CORRECTIONS = (
+    (r"\b[Tt]his library's\b", "this wiki's"), (r"\b[Tt]he library's\b", "the wiki's"), (r'\b[Tt]his library\b', 'this wiki'),
+    (r'\ban empty marker the server adds to world definitions\b', 'an empty marker on world definitions'),
+    (r'\(server adds `Template`\)', '(they carry `Template`)'),
+    (r'\bthe server adds `?Template`?\b', 'world definitions carry `Template`'),
+    # Review 2026-12-09 (#29): the premade pitfall carries the same caveat as the Character creation article.
+    (r'(Save traits, read back ids, then add the premade\.)(?! The official)',
+     r'\1 The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case.'),
+)
+
+
+def label_words(folder, slug_, titles, names):
+    """Plain words for a link whose label is a raw library path such as ../effects/party-region.md."""
+    if folder == 'systems':
+        return titles.get(slug_, slug_.replace('-', ' '))
+    name = names.get((folder, slug_), slug_)
+    return '`' + name + '` ' + KIND_WORD.get(folder, '') if folder in KIND_WORD else name
+
+
+def correct(text, folder=None, titles=None, names=None):
+    """Public corrections for one exported doc. Safe to run twice."""
+    titles, names = titles or {}, names or {}
+    for pattern, repl in CORRECTIONS:
+        text = re.sub(pattern, repl, text)
+
+    def folder_link(m):  # [../conditions/](../conditions/) -> the wiki's list page, or plain words
+        words, page = FOLDER_LINKS.get(m[1], (m[1], None))
+        return '[' + words + '](' + SITE + page + ')' if page else words
+    text = re.sub(r'\[[^\]]*\]\(\.\./(conditions|effects|components|settings)/\)', folder_link, text)
+    text = re.sub(r'((?:conditions|effects)\.html\)) folders\b', r'\1', text)
+
+    def raw_label(m):  # a link label that is a library path: the target's name in plain words
+        label, target = m[1], m[2]
+        lm = re.fullmatch(r'(?:\.\./)?(?:(systems|components|settings|conditions|effects)/)?([a-z0-9-]+)\.md', label.strip())
+        tm = re.search(r'(?:\.\./(components|settings|conditions|effects)/)?([a-z0-9-]+)\.md(?:#.*)?$', target)
+        if not lm and tm and label.strip() == tm[2]:  # a label that is just the target's file name
+            lm = tm
+        if not lm:
+            return m[0]
+        words = label_words(lm[1] or folder or '', lm[2], titles, names)
+        return '[' + words + '](' + target + ')'
+    text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', raw_label, text)
+    # a bare library path left in prose (an unexported target already lost its link)
+    text = re.sub(r'(?<![\w(/])(?:\.\./)?(systems|components|settings|conditions|effects)/([a-z0-9-]+)\.md\b',
+                  lambda m: label_words(m[1], m[2], titles, names), text)
+    return text
+
+
+def template_note(body):
+    """The Template note states the one Template rule (from the validator probe) right after its first paragraph."""
+    rule = template_rule('prod', 'md')
+    if rule in body:
+        return body
+    return re.sub(r'(## What it is\n\n[^\n]+(?:\n[^\n#]+)*)', lambda m: m[1] + '\n\n' + rule, body, count=1)
+
+
 def to_test_plan(text):
     """Drop internal to-do sentences ("To test on ...: ...") from Not-tested notes."""
     return re.sub(r'(?<=[.!?])\s+To (?:test|learn|check)[^.]*?(?:\.(?=\s|$)|$)', '', text)
@@ -234,6 +295,7 @@ def export(library, verbose=True):
                      'status': meta.get('status'), 'tested': meta.get('tested'), 'updated': str(meta.get('updated') or ''), 'published_because': reasons}
             (docs if reasons else held).append((entry, raw))
     exported = {(e['folder'], e['slug']) for e, _ in docs}
+    names = {(e['folder'], e['slug']): e['title'] for e, _ in docs + held}
     content_slugs = {p.stem for p in (ROOT / 'content').rglob('*.md')}
 
     def relink(text, folder):
@@ -247,10 +309,11 @@ def export(library, verbose=True):
             else:
                 return label
             if tfolder == 'systems':
-                return '[' + label + '](' + SITE + 'articles/' + tslug + '.html)' if tslug in content_slugs else label
+                words = label_words('systems', tslug, titles, names) if re.search(r'\.md$', label.strip()) else label
+                return '[' + words + '](' + SITE + 'articles/' + tslug + '.html)' if tslug in content_slugs else words
             if (tfolder, tslug) in exported:
                 return '[' + label + '](' + ('../' + tfolder + '/' if tfolder != folder else '') + tslug + '.md' + anchor + ')'
-            return label
+            return label_words(tfolder, tslug, titles, names) if re.search(r'\.md$', label.strip()) or label.strip() == tslug else label
         return re.sub(r'\[([^\]]+)\]\(([^)\s]+?\.md)(#[^)]*)?\)', one, text)
 
     if OUT.exists():
@@ -258,7 +321,9 @@ def export(library, verbose=True):
     index = []
     for entry, raw in docs:
         meta, body = doc_meta(raw)
-        body = to_test_plan(relink(scrub(body, terms, titles), entry['folder']))
+        body = to_test_plan(correct(relink(scrub(body, terms, titles), entry['folder']), entry['folder'], titles, names))
+        if entry['folder'] == 'components' and entry['title'] == 'Template':
+            body = template_note(body)
         order, parts = sections(body)
         if 'Evidence' in parts:  # public evidence lines read like the articles' evidence
             ev = '\n'.join(human_date(x) if x.lstrip().startswith('-') else x for x in parts['Evidence'].split('\n'))

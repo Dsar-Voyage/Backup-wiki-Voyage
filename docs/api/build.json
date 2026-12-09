@@ -13,7 +13,7 @@
     "sources/alpha/agent-guide.md": "94048ca12f621313b89f5b5e6889e0b1c9778b81e4b2af5d0286028a700ba225",
     "sources/alpha/examples/conditions.json": "0cc617f4ce02ab61e199541334a9ef44f7b4582f17f5865fc41c974357c4bde3",
     "sources/alpha/examples/effects.json": "1661bcd2fcaeddafc4141e1c5de33aaa667d564c9bbe8331ed2149c0ec5388b6",
-    "sources/alpha/examples/features.json": "a163de9150a2bdb08f402bf5824f8b8082715d73bd47d197e370103bb6ace873",
+    "sources/alpha/examples/features.json": "1709f02214fec423f5b469596fe1ba0688a9bf09195b8a908537e6b8ac6256a4",
     "sources/alpha/examples/links.json": "7dfb94f2e1fe24996a17e4508ae631c006562c8c8062651f6228eade737f11e9",
     "sources/alpha/examples/starter.json": "392451be02c4a9ac22ae0c4c227eac660ea8546f4991f4dc826ab3898854616f",
     "sources/alpha/examples/vocab.json": "a246793471755dc5b087e24d0b93d4e53e86b73eff6833bf5ebd415a8bb9b385",
@@ -46,7 +46,7 @@
     "sources/beta/agent-guide.md": "2b777bbc3bb4c7c76a8681c04d366ab92255a2b62aae4e7c048b263011be9f2b",
     "sources/beta/examples/conditions.json": "39448206b69c53e560f22c08b3563ad2686ebd38c02d4266f4ad880586b47ac7",
     "sources/beta/examples/effects.json": "72add091534a6af28ea22f6f9996075bd5316ef4b531a4882ea6d3056ac0cff9",
-    "sources/beta/examples/features.json": "875415607234944082423372c1e260b7d0f38b9494cb8613e716e8b19ce9f4ab",
+    "sources/beta/examples/features.json": "995ad5c217f8b9b53299b97c3a7e16a93240ea8bba1b308ccc5dde676133821f",
     "sources/beta/examples/links.json": "d73798e854cf932374ac0622567e64ffdfdac4b99c8ceda405f49e8d6e68f7c2",
     "sources/beta/examples/starter.json": "4ba2f99acd8a3437190124e4b16e13c0ecba19b488e75510445d47fd49bf6abb",
     "sources/beta/examples/vocab.json": "b332940cb5d8cd52d5aadaee4230394ee1e4df55fbc1089d1305c3262ba24121",
@@ -79,7 +79,7 @@
     "sources/prod/agent-guide.md": "2b777bbc3bb4c7c76a8681c04d366ab92255a2b62aae4e7c048b263011be9f2b",
     "sources/prod/examples/conditions.json": "92ee772b7914f5ac4ec21325001ec49ee4ae7b9e23433c7d3cee1cde4c1d940b",
     "sources/prod/examples/effects.json": "fd25cdc5efe272c54c782023d5a89420d71cbc5b7cef96e7429918edbc649643",
-    "sources/prod/examples/features.json": "b0cc272e74ad099c19ce3ceccbc716af5ac871cb5416f7992430fcadc3bf43b4",
+    "sources/prod/examples/features.json": "eafedad0aa16cfbe1acdbe8db12e33525ef623e34a254f02e4d148e48b8cfbb8",
     "sources/prod/examples/links.json": "fd748a8b06ba7bb23aff0ceb16b9d0c375f0883ca377b0cd8d06cc8f2177e89f",
     "sources/prod/examples/starter.json": "308dda3184be0b9e08b5fd0726d488c54363c796026b1af752af930373683e0f",
     "sources/prod/examples/vocab.json": "db08d36f3b8c4445d9f35168f1798a4a6e32164bf6af5c0466dd7a9115378052",
@@ -116,6 +116,7 @@
     "content/guides/v38-entities.md",
     "content/guides/publish-checklist.md",
     "content/guides/troubleshooting.md",
+    "content/guides/first-world.md",
     "content/guides/advanced-narrator-techniques.md",
     "content/guides/building-with-an-ai-agent.md",
     "content/guides/character-creation.md",
@@ -168,5 +169,5 @@
     "content/reference/voice-tags.md",
     "content/reference/voices.md"
   ],
-  "html_pages": 475
+  "html_pages": 477
 }

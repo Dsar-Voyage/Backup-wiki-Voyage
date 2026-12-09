@@ -31,7 +31,7 @@ Validated alone at the draft stage on prod, beta and alpha; a starter-world trig
 
 ### How it works in play
 
-Tested: [tested]
+Tested: [tested prod v38 2026-12-09]
 
 - `add` raises the skill level and adds the skill if the player lacks it (v37, 2026-11-17; Prod 2026-11-17 note: a trigger can grant a skill the character did not have). [tested prod v37 2026-11-17] [retest due]
 - On prod v38 (Dec 2026) a skill raised by `player-skill` gave no character XP and showed no "New skill unlocked" card. A level-up earned in play does give character XP (`charXPPerSkillLevel` x new level + 125 in four tests); the trigger path does not. [tested prod v38 2026-12]
@@ -41,8 +41,8 @@ Not tested yet: `subtract` and `set`, and `target`. [not yet tested]
 
 ### Pitfalls
 
-- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition. [tested]
-- A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested). [tested]
+- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition. [tested prod v38 2026-12-09]
+- A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested). [tested prod v38 2026-12-09]
 - A string or object `value` fails with `game-state.schema.invalid-value`. [validator 2026-12-08]
 
 ### Branch notes

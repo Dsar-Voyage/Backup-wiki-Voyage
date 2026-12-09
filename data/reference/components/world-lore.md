@@ -47,7 +47,7 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 Not tested as a record. Live tests touched lore only sideways:
 - Oct 2026 (before v38): a `player-traits` add of a trait never reached the character while a lore entry had the same name; renaming the lore entry fixed it. A December 2026 prod v38 run of the same setup worked: the trait reached the character. On older worlds, keep trait names and lore names different (field notes note, v37).
-- A lore entry named after an event, with its date written out, kept the narrator's dates from drifting (see [../systems/narrator-reliability.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)).
+- A lore entry named after an event, with its date written out, kept the narrator's dates from drifting (see [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)).
 
 Patch notes (not tested): World Lore can hold 1,000,000 characters (Beta Jul 22); during play lore can grow to 1.5 times the authored limit (Prod Sep 9); books and letters use the world's lore (Prod Oct 26).
 
@@ -65,7 +65,7 @@ Test next: a distinctive lore fact and ask the narrator about it; check that it 
 
 ## Related
 
-[faction](faction.md), [trait](trait.md), [../systems/factions-and-lore.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html), [../systems/limits.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html), [../systems/narrator-reliability.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
+[`Faction` record](faction.md), [`Trait` record](trait.md), [Factions, NPC types, lore and relationships](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html), [Limits](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html), [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
 
 ## Evidence
 

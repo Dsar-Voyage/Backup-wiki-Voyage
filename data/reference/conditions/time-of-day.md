@@ -17,7 +17,7 @@ Compares the time-of-day band. Use it for night-only scenes, shop hours and swap
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the [time-of-day](../effects/time-of-day.md) effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the [`time-of-day` effect](../effects/time-of-day.md) effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -59,8 +59,8 @@ Still needs a live test: regex over bands; midnight vs night boundary.
 ## Related
 
 - [time-of-day effect](../effects/time-of-day.md)
-- [day](day.md)
-- [game-tick](game-tick.md)
+- [`day` condition](day.md)
+- [`game-tick` condition](game-tick.md)
 - [time and clock](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/time-and-clock.html)
 - [portrait swaps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/portrait-swaps.html)
 

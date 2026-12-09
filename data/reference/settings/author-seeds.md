@@ -58,10 +58,10 @@ Same default entries and validator answers on prod, beta and alpha (wiki field d
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [ai-instructions.md](ai-instructions.md)
-- [character-archetypes.md](character-archetypes.md), [location-archetypes.md](location-archetypes.md), [region-archetypes.md](region-archetypes.md)
-- [../components/npc.md](../components/npc.md)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [`aiInstructions` setting](ai-instructions.md)
+- [`characterArchetypes` setting](character-archetypes.md), [`locationArchetypes` setting](location-archetypes.md), [`regionArchetypes` setting](region-archetypes.md)
+- [`NPC` record](../components/npc.md)
 
 ## Evidence
 

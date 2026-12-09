@@ -73,7 +73,7 @@ Not tested yet: what difficulty changes numerically, Ask the Narrator prompt eff
 
 ## Related
 
-[order](order.md), [template](template.md), [../systems/game-modes.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/game-modes.html), [../systems/narrator-and-intents.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-and-intents.html), [../settings/death.md](../settings/death.md)
+[`Order` record](order.md), [`Template` record](template.md), [Game modes and difficulty](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/game-modes.html), [Narrator instructions and NPC intents](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-and-intents.html), [`death` setting](../settings/death.md)
 
 ## Evidence
 

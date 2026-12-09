@@ -77,10 +77,10 @@ Same blank-world catalog and validator answers on prod, beta and alpha (2026-12-
 
 ## Related
 
-- [../systems/music-and-audio.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html)
-- [../effects/music-track-set.md](../effects/music-track-set.md), [../effects/music-track-clear.md](../effects/music-track-clear.md)
-- [death.md](death.md)
-- [../systems/voices.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/voices.html)
+- [Music and audio](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html)
+- [`music-track-set` effect](../effects/music-track-set.md), [`music-track-clear` effect](../effects/music-track-clear.md)
+- [`death` setting](death.md)
+- [Voices and voice tags](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/voices.html)
 
 ## Evidence
 

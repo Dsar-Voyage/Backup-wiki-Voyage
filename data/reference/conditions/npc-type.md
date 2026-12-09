@@ -17,7 +17,7 @@ Checks an NPC's type (the NPC type record). Use it to react to a kind of creatur
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -57,7 +57,7 @@ Still needs a live test: regex over ids.
 ## Related
 
 - [npc-type component](../components/npc-type.md)
-- [npc-in-combat](npc-in-combat.md)
+- [`npc-in-combat` condition](npc-in-combat.md)
 - [factions-and-lore](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)
 
 ## Evidence

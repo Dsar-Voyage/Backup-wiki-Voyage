@@ -61,9 +61,9 @@ Same default entries and validator answers on prod, beta and alpha (wiki field d
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [location-settings.md](location-settings.md), [ai-instructions.md](ai-instructions.md)
-- [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [`locationSettings` setting](location-settings.md), [`aiInstructions` setting](ai-instructions.md)
+- [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
 
 ## Evidence
 

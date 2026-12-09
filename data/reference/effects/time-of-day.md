@@ -55,8 +55,8 @@ Same shape on prod, beta and alpha. Conflict between sources: the field notes' v
 ## Related
 
 - [`day`](day.md)
-- [`../conditions/time-of-day.md`](../conditions/time-of-day.md), [`../conditions/day.md`](../conditions/day.md), [`../conditions/game-tick.md`](../conditions/game-tick.md)
-- [`../systems/time-and-clock.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/time-and-clock.html)
+- [``time-of-day` condition`](../conditions/time-of-day.md), [``day` condition`](../conditions/day.md), [``game-tick` condition`](../conditions/game-tick.md)
+- [`Time and the clock`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/time-and-clock.html)
 
 ## Evidence
 

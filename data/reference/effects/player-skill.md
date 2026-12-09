@@ -60,9 +60,9 @@ Same shape on prod, beta and alpha. Notes: progression triggers can change exist
 ## Related
 
 - [`player-attribute`](player-attribute.md), [`player-level`](player-level.md), [`player-experience`](player-experience.md)
-- [`../conditions/skill-value.md`](../conditions/skill-value.md)
-- [`../components/skill.md`](../components/skill.md)
-- [`../systems/progression.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [``skill-value` condition`](../conditions/skill-value.md)
+- [``Skill` record`](../components/skill.md)
+- [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 
 ## Evidence
 

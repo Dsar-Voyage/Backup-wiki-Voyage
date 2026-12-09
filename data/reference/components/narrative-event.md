@@ -73,7 +73,7 @@ Not tested yet: `nextStep` display from an event; `onCompleteEffects` starting t
 
 ## Related
 
-[quest](quest.md), [trigger-definition](trigger-definition.md), [template](template.md), [../effects/narrative-event-start.md](../effects/narrative-event-start.md), [../conditions/narrative-event-status.md](../conditions/narrative-event-status.md), [../systems/narrative-events.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrative-events.html), [../systems/narrator-reliability.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
+[`Quest` record](quest.md), [`TriggerDefinition` record](trigger-definition.md), [`Template` record](template.md), [`narrative-event-start` effect](../effects/narrative-event-start.md), [`narrative-event-status` condition](../conditions/narrative-event-status.md), [Narrative events](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrative-events.html), [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
 
 ## Evidence
 

@@ -80,7 +80,7 @@ Not tested yet: `authoredOpening` rendering, `isDefault`, `questGenerationGuidan
 
 ## Related
 
-[location](location.md), [area](area.md), [quest](quest.md), [npc](npc.md), [item-definition](item-definition.md), [trait](trait.md), [template](template.md), [../conditions/story-start.md](../conditions/story-start.md), [../systems/character-creation.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html), [../systems/limits.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html)
+[`Location` record](location.md), [`Area` record](area.md), [`Quest` record](quest.md), [`NPC` record](npc.md), [`ItemDefinition` record](item-definition.md), [`Trait` record](trait.md), [`Template` record](template.md), [`story-start` condition](../conditions/story-start.md), [Character creation](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html), [Limits](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html)
 
 ## Evidence
 

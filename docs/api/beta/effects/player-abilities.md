@@ -20,7 +20,7 @@ A trigger effect that gives the player an ability or takes one away. A creator u
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (quest). `value` is the id of an `Ability` record. [validator 2026-12-08]
+An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record. [validator 2026-12-08]
 
 ### Shape
 

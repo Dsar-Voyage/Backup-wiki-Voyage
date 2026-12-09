@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.successLevelSettings`, a top-level world setting. The `action-success-level` trigger condition reads these tiers by name (../conditions/action-success-level.md). [official]
+`initialGameState.successLevelSettings`, a top-level world setting. The `action-success-level` trigger condition reads these tiers by name (`action-success-level` condition). [official]
 
 ### Fields
 
@@ -106,8 +106,8 @@ Validated at draft and publish on prod, beta and alpha (wiki skill-checks, 2026-
 
 Tested on a private production test world, engine v38, 2026-12-08/09. [tested prod v38 2026-12-08]
 
-- A check record (State Editor, Turn Data, Skill Checks) listed the skill, difficulty, tier (name, id, rank such as 2 of 7, magnitude, `isSuccess`), tick and modifiers. No roll or score was visible anywhere, so the score bands are documented but their use is not observable. [tested]
-- `firstSuccessfulTierId` decides what counts as a success: set to `success`, only Success had `isSuccess` true and Basic Success and Mixed Results had it false. With the default `mixed-results`, Mixed Results counted as a success. [tested]
+- A check record (State Editor, Turn Data, Skill Checks) listed the skill, difficulty, tier (name, id, rank such as 2 of 7, magnitude, `isSuccess`), tick and modifiers. No roll or score was visible anywhere, so the score bands are documented but their use is not observable. [tested prod v38 2026-12-09]
+- `firstSuccessfulTierId` decides what counts as a success: set to `success`, only Success had `isSuccess` true and Basic Success and Mixed Results had it false. With the default `mixed-results`, Mixed Results counted as a success. [tested prod v38 2026-12-09]
 - The `action-success-level` condition follows rank: `lessThan "success"` matched Failure, Mixed Results and Basic Success. It matches the tier name, not the id (Nov 2026 test world: with a custom tier whose id differed from its name, only the name matched). [tested 2026-11]
 - Field notes (v37): tiers keep their ids and score bands, but names and prompts can be rewritten. [tested v37] [retest due]
 - An NPC `successBonus` of 50 gave four critical-success attacks and -50 gave critical failure and mixed results; no damage line named it (prod v38, 2026-12-09). [tested prod v38 2026-12-09]
@@ -117,8 +117,8 @@ Not tested yet: a custom tier count in play (2 or 20 tiers), custom prompts and 
 ### Pitfalls
 
 - **Renaming a tier** leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-08]
-- **Using the id in a condition** also warns (`"great-success"` instead of `"Great Success"`). [tested]
-- **Gaps and overlaps** in score bands are errors; each band starts one above the previous maximum. [tested]
+- **Using the id in a condition** also warns (`"great-success"` instead of `"Great Success"`). [tested prod v38 2026-12-09]
+- **Gaps and overlaps** in score bands are errors; each band starts one above the previous maximum. [tested prod v38 2026-12-09]
 - **Story checks on the same trigger** as `action-success-level` are an error (`game-state.invariant.trigger-action-success-level-story`): use a separate trigger. [validator 2026-12-08]
 - **Image host.** Only official Latitude image-hosting HTTPS URLs pass. [official]
 

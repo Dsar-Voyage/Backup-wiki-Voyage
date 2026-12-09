@@ -20,7 +20,7 @@ Reads a boolean flag from world storage by key. Use it as a done flag, a switch 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the write-boolean effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the `write-boolean` effect effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 ### Shape
 
@@ -28,8 +28,6 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `key`: string, required. The storage key. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -44,9 +42,9 @@ Still needs a live test: same-turn visibility on v38 for typed writes (re-check)
 
 ### Pitfalls
 
-- Gating a follow-up on a flag written by a typed effect in the same turn sees false. Fix: gate on the starter's conditions or wait a turn. [tested]
-- Ending a one-shot by setting `skip = true` in its script left a non-recurring trigger firing every turn. Fix: use a recurring trigger gated on a done flag. [tested]
-- To clear a stored value, set it to `""`; `delete storage[key]` did not stick. [tested]
+- Gating a follow-up on a flag written by a typed effect in the same turn sees false. Fix: gate on the starter's conditions or wait a turn. [tested prod v38 2026-12-09]
+- Ending a one-shot by setting `skip = true` in its script left a non-recurring trigger firing every turn. Fix: use a recurring trigger gated on a done flag. [tested prod v38 2026-12-09]
+- To clear a stored value, set it to `""`; `delete storage[key]` did not stick. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

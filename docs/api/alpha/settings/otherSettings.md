@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.otherSettings`, a top-level world setting. NPC health feeds every NPC (a per-NPC `healthMultiplier` beside it, see field notes). `alwaysRunNPCIntents` relates to the `generateNPCIntents` task. [tested]
+`initialGameState.otherSettings`, a top-level world setting. NPC health feeds every NPC (a per-NPC `healthMultiplier` beside it, see field notes). `alwaysRunNPCIntents` relates to the `generateNPCIntents` task. [tested v37 2026-11-13] [retest due]
 
 ### Fields
 
@@ -58,9 +58,9 @@ Not tested yet: `visualNovelModeByDefault` false in a new game, `alwaysRunNPCInt
 
 ### Pitfalls
 
-- **Raising NPC health for one boss** by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested]
-- **Old worlds** may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested]
-- **Looking for difficulty or player-count switches here.** They do not exist. [tested]
+- **Raising NPC health for one boss** by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested v37 2026-11-13] [retest due]
+- **Old worlds** may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested v37 2026-11-13] [retest due]
+- **Looking for difficulty or player-count switches here.** They do not exist. [tested v37 2026-11-13] [retest due]
 
 ### Branch notes
 

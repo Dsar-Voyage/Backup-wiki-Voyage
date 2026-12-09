@@ -41,7 +41,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - v37 production play, Oct 2026: a trigger-run item delivery worked when it checked `player-item` before `item-add`. The effect was used with `target: "satisfyingPlayers"`.
 - The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold.
 - Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested.
-- Not tested yet: `target` with more than one player (this library does not test multiplayer) and `item-add` on v38.
+- Not tested yet: `target` with more than one player (this wiki does not test multiplayer) and `item-add` on v38.
 
 ## Pitfalls
 

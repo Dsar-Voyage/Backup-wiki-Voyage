@@ -129,7 +129,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -164,8 +164,7 @@
       "date": null,
       "branch": null,
       "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-12-09 prod v38 (one test)"
+      "retest_due": true
     },
     {
       "page": null,
@@ -195,9 +194,9 @@
       "section": "Pitfalls",
       "text": "- Narrated wounds are often not in engine health; the engine's own heal can refill the patient.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38 (one test)"
     },
@@ -207,9 +206,9 @@
       "section": "Pitfalls",
       "text": "- Off-scene harm from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38 (one test)"
     },
@@ -220,7 +219,7 @@
       "text": "Same shape on prod, beta and alpha. The NPC trigger controls were announced on alpha Sep 14, 2026; the `satisfyingNPCs` targeting on alpha Oct 16 and prod Oct 23, 2026.",
       "evidence": "patch",
       "date": "2026-10-23",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

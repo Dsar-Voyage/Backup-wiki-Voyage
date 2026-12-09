@@ -28,7 +28,7 @@ Official default [official]:
 
 ### Shape
 
-- `premadeCustomizationEnabled` appeared in the Oct 26, 2026 production release; older worlds were migrated with `true` (field notes). [tested prod 2026-10-26]
+- `premadeCustomizationEnabled` appeared in the Oct 26, 2026 production release; older worlds were migrated with `true` (field notes). [tested prod v37 2026-10-26] [retest due]
 - Survey: both worlds per branch carry both fields. [survey]
 
 ```json
@@ -48,7 +48,7 @@ Test: set each to `false` on a test world and open the creator; check that custo
 
 ### Pitfalls
 
-- **`customizationEnabled: false` with no premades** leaves players nothing to pick (inferred, not tested). Add a premade first. [tested]
+- **`customizationEnabled: false` with no premades** leaves players nothing to pick (inferred, not tested). Add a premade first. [not yet tested]
 - **Premade attributes** must stay at or below `attributeSettings.maxStartingAttribute`. [not yet tested]
 - A premade has no `skills` field; give skills through its traits. [not yet tested]
 

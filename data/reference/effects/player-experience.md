@@ -56,8 +56,8 @@ Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12)
 ## Related
 
 - [`player-level`](player-level.md), [`player-skill`](player-skill.md)
-- [`../conditions/player-level.md`](../conditions/player-level.md)
-- [`../systems/progression.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [``player-level` condition`](../conditions/player-level.md)
+- [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 - `../settings/progressionSettings.md`
 
 ## Evidence

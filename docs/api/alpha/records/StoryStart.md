@@ -64,7 +64,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-A story start holds up to 8,000 characters at publish, 12,000 in a draft, counted over the whole record as compact JSON (`game-state.limit.story-start`); up to 101 starts. The name `Write Your Own` is reserved. Names in the `storyStart` text are placed into the start area before any trigger runs (field notes, v37). [validator 2026-12-08]
+A story start holds up to 8,000 characters at publish, 12,000 in a draft, counted over the whole record as compact JSON (`game-state.limit.story-start`); up to 101 starts. The name `Write Your Own` is reserved. Names in the `storyStart` text are placed into the start area before any trigger runs (field notes, v37). [tested v37] [retest due]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -97,10 +97,10 @@ Not tested yet: `authoredOpening` rendering, `isDefault`, `questGenerationGuidan
 
 ### Pitfalls
 
-- Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested]
-- If every location in a start is hidden, warning `game-state.invariant.invalid-choice`: it becomes hidden after the party leaves unless a trigger reveals it. Field notes: set hidden state with triggers on the first turn. [validator 2026-12-08]
-- The whole record counts toward 8,000 characters at publish. [tested]
-- On v38, check `story-start` through typed triggers. [tested v38]
+- Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09]
+- If every location in a start is hidden, warning `game-state.invariant.invalid-choice`: it becomes hidden after the party leaves unless a trigger reveals it. Field notes: set hidden state with triggers on the first turn. [tested prod v38 2026-12-09]
+- The whole record counts toward 8,000 characters at publish. [tested prod v38 2026-12-09]
+- On v38, check `story-start` through typed triggers. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -111,4 +111,4 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article); Oct and Nov 2026 test worlds.
 - Patch notes: Beta Jun 18; Prod Aug 24, Aug 25, Nov 19; Alpha Aug 18, Aug 19, Nov 16, 2026.
 
-Key rule: Keep `"Template": {}` on every StoryStart. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

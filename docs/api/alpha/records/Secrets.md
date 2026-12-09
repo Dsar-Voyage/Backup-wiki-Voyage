@@ -4,7 +4,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 ## What it is
 
-`Secrets` holds the hidden information about an alpha place or faction: facts that shape the story but are not shown to the player up front. It is the alpha counterpart of the prod field `hiddenInfo` (location, region, faction). It is not visibility; for that see discovery. [official]
+`Secrets` holds the hidden information about an alpha place or faction: facts that shape the story but are not shown to the player up front. It is the alpha counterpart of the prod field `hiddenInfo` (location, region, faction). It is not visibility; for that see `Discovery` record. [official]
 
 ## Where it lives
 
@@ -24,18 +24,18 @@ Example (validated on alpha, draft and publish, 2026-12-08; on a location, a reg
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026. The world's NPCs had no `hiddenInfo`, so hidden facts in the story came from place and faction `Secrets`: [tested alpha v39 2026-12-09]
 
-- Location secret (a ledger of forged river tolls hidden beneath the mill wheel, bound in green eel-skin, locked with a heron-shaped key): asking the mayor straight out got a denial ("Brightwater hides nothing."). Searching the mill (an Investigation check, mixed result) turned up a strip of green eel-skin leather caught at the mill wheel and a patched seam of old bricks under its arch, and a mill worker called it "Mayor's color". An hour of gossip added a missing toll book. The words "forged" and the heron-shaped key never came up in 12 turns. The narrator dealt the secret out as clues found by searching and listening, never as a statement. [tested]
-- Region secret (a drowned chapel under the vale whose bell still rings at low water): came up unasked in gossip ("a bell heard ringing under the water at low tide"), then almost in full when the player asked about old legends ("a chapel stood by the river once, before the great flood took it under ... on low water ... you can hear the bell still ringing"). [tested]
-- Faction secret (the guild melts stolen temple bells): not mentioned in one question about who runs the town. [tested]
+- Location secret (a ledger of forged river tolls hidden beneath the mill wheel, bound in green eel-skin, locked with a heron-shaped key): asking the mayor straight out got a denial ("Brightwater hides nothing."). Searching the mill (an Investigation check, mixed result) turned up a strip of green eel-skin leather caught at the mill wheel and a patched seam of old bricks under its arch, and a mill worker called it "Mayor's color". An hour of gossip added a missing toll book. The words "forged" and the heron-shaped key never came up in 12 turns. The narrator dealt the secret out as clues found by searching and listening, never as a statement. [tested alpha v39 2026-12-09]
+- Region secret (a drowned chapel under the vale whose bell still rings at low water): came up unasked in gossip ("a bell heard ringing under the water at low tide"), then almost in full when the player asked about old legends ("a chapel stood by the river once, before the great flood took it under ... on low water ... you can hear the bell still ringing"). [tested alpha v39 2026-12-09]
+- Faction secret (the guild melts stolen temple bells): not mentioned in one question about who runs the town. [tested alpha v39 2026-12-09]
 
 Not tested yet: a faction secret over several questions; realm and area `Secrets` (prod has no `hiddenInfo` on them); whether `Secrets` shape quests, new locations or encounters (patch notes say they do on prod). [not yet tested]
 
 ## Pitfalls
 
 - A `hiddenInfo` string inside `Location` on alpha is not the right place; the field belongs in `Secrets`. [tested alpha]
-- Region secrets surface fast: one came up in gossip before the player asked. Do not put a twist in region `Secrets` that must stay hidden for long. [tested]
-- Location secrets surface as clues: details from the text (a color, a material) appear early, the core fact later or never. Write the secret so its parts make good clues. [tested]
-- Do not store secrets you must keep gated in a record the narrator reads. The NPC tests found hidden text leaks into private chat; keep must-hide facts in narrator-only trigger notes. [tested]
+- Region secrets surface fast: one came up in gossip before the player asked. Do not put a twist in region `Secrets` that must stay hidden for long. [tested alpha v39 2026-12-09]
+- Location secrets surface as clues: details from the text (a color, a material) appear early, the core fact later or never. Write the secret so its parts make good clues. [tested alpha v39 2026-12-09]
+- Do not store secrets you must keep gated in a record the narrator reads. The NPC tests found hidden text leaks into private chat; keep must-hide facts in narrator-only trigger notes. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 

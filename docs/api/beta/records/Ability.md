@@ -6,7 +6,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### What it is
 
-An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI. [tested]
+An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI. [tested prod v38 2026-12-09]
 
 ### Where it lives
 
@@ -74,9 +74,9 @@ Not tested yet: tier assignment of AI-learned abilities, `player-abilities` thro
 
 ### Pitfalls
 
-- Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested]
+- Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09]
 - Remove obsolete cost fields from generated abilities (Prod Aug 20 fix). [tested prod]
-- `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested]
+- `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -88,4 +88,4 @@ Evidence:
 - Live play: Sep 2026 and Nov 2026 test worlds; private production test world, engine v38, Dec 8-9, 2026 (round 3).
 - Patch notes: Prod Aug 20, Oct 27, Nov 13, Dec 5; Alpha Oct 28, Nov 11, 2026. Field notes.
 
-Key rule: Keep `"Template": {}` on every Ability. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

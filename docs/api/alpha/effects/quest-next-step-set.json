@@ -123,7 +123,7 @@
       "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08). In the wiki's quest chain (with `source: \"objective\"`) and narrative-event chain (with `source: \"narrative-event\"`) it validated with no errors or warnings at draft and publish on all three.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -143,7 +143,7 @@
       "item": "quest-next-step-set",
       "section": "Pitfalls",
       "text": "- The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event.",
-      "evidence": "tested",
+      "evidence": "untested",
       "date": null,
       "branch": null,
       "engine": null,
@@ -178,7 +178,7 @@
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     }

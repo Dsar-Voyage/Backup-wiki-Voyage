@@ -12,13 +12,13 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
 summary: "What each AI task in aiInstructions steers, how to write and test your own sections, which tasks we have seen respond to custom text, and which are still untested."
 ---
-Every Voyage world carries the instructions its AI tasks read: one task for the story, one for the opening, one for NPC chat, one for memory, and so on. You can add your own text to each. This page is about writing that text and checking that it works. The size limits, the default text and the other generation settings are listed in [AI task instructions and generation settings](../reference/ai-instructions.md).
+Every Voyage world carries the instructions its AI tasks read: one task for the story, one for the opening, one for NPC chat, one for memory, and so on. You can add your own text to each. This page is about writing that text and checking that it works. The size limits, the default text and the other generation settings are listed in [AI task instructions and generation settings](ai-instructions.md).
 
 ## How the text is organized
 
-`initialGameState.aiInstructions` holds 17 tasks. Each task is a map of named sections, and every section is a string. A blank world gives every task an empty `custom` section next to the sections Voyage wrote. You can edit those default sections too, while "runtime-generated context and structured output mechanics remain engine-owned" ([Beta, August 3](../beta/changelog.html#r-1533961676813242461)).
+`initialGameState.aiInstructions` holds 17 tasks. Each task is a map of named sections, and every section is a string. A blank world gives every task an empty `custom` section next to the sections Voyage wrote. You can edit those default sections too, while "runtime-generated context and structured output mechanics remain engine-owned" ([Beta, August 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1533961676813242461)).
 
-What the validator enforces, the same on all three branches (details in the [reference](../reference/ai-instructions.md#how-instruction-text-is-shaped-and-measured)):
+What the validator enforces, the same on all three branches (details in the [reference](ai-instructions.md#how-instruction-text-is-shaped-and-measured)):
 
 - A section may hold 5,000 characters at publish (8,000 in `generateNPCIntents`). Drafts allow 1.5 times as much, so a draft can save text that will not publish.
 - Each task has a total: 30,000 for `generateStory`, 40,000 for `generateNPCIntents`, 26,000 for `generateNPCDetails`, 24,000 for `generateNPCUpdates` and 20,000 for the rest, at publish.
@@ -44,7 +44,7 @@ Other findings from our test worlds:
 - **Standing rules beat trigger notes.** When a `generateStory` rule and a trigger's story note disagreed, the standing rule won. Put the exception into the standing rule.
 - **Region text can beat an encounter rule.** A region whose `basicInfo` called it dangerous got local trouble even when an encounter rule said otherwise.
 - **Some tasks can only do certain things.** `generateNPCUpdates` output could record a death, a relationship change, a rename, damage, healing or a party change. Custom text could not make it rewrite an NPC's description.
-- **Players pick the model.** Your instructions run on whichever story and character models the player chooses ([What players control](../guides/player-settings.md#ai-models-and-images)). Test key moments on more than one model.
+- **Players pick the model.** Your instructions run on whichever story and character models the player chooses ([What players control](player-settings.md#ai-models-and-images)). Test key moments on more than one model.
 
 ## How to test one of your sections
 
@@ -67,34 +67,34 @@ A count beats a single sighting. 5 of 13 tells you the section is read but not o
 | `generateDialogue` | NPC chat replies | Untested by marker |
 | `generateConversationStarters` | Suggested openers in NPC chat | Untested |
 | `generateNpcChatSummary` | The summary written when a chat ends | Untested |
-| `generateNPCIntents` | NPC action plans, mostly combat | See [Narrator and intents](../guides/narrator-and-intents.md) |
+| `generateNPCIntents` | NPC action plans, mostly combat | See [Narrator and intents](narrator-and-intents.md) |
 | `generateNPCDetails` | Text for NPCs the game fills in | Untested by marker |
 | `generateNPCUpdates` | Relationship and party changes | Limits tested (above) |
 | `generateNewNPC` | No source describes it | Untested |
 | `generateLocationDetails` | Details for locations the game generates | Untested |
 | `generateRegionDetails` | Details for regions the game generates | Untested |
 | `generateEncounters` | Travel encounters | Yes (marker, September 2026) |
-| `ItemGenerationAndUsage` | How items are found and used | See [Items](../guides/items.md) |
+| `ItemGenerationAndUsage` | How items are found and used | See [Items](items.md) |
 | `summarization` | Story memory | Untested |
 | `generateCharacterBackground` | Backstory and portrait prompt in the creator | The Generate button runs it (October 2026) |
-| `generateActionInfo` | How actions are rated, including attack impact | See [Damage and healing](../engine/combat-damage.md) |
-| `generateLearnedAbilities` | Abilities learned in play | See [Progression](../reference/progression.md) |
+| `generateActionInfo` | How actions are rated, including attack impact | See [Damage and healing](combat-damage.md) |
+| `generateLearnedAbilities` | Abilities learned in play | See [Progression](progression.md) |
 
 ### generateInitialStart
 
-The default sections, Opening Structure and Style Principles, ask for a short scene-setting beat, then an active, dialogue-driven scene, and say to stop and let the player act once the scene is set. A story start's own `storyStart` text describes the specific opening; this task describes how every opening is written. A fixed opening (`authoredOpening`) skips generation altogether ([Story starts and openings](../guides/story-starts.md#fixed-openings)). Use `custom` for rules that hold for every start in your world, such as how the first scene should end.
+The default sections, Opening Structure and Style Principles, ask for a short scene-setting beat, then an active, dialogue-driven scene, and say to stop and let the player act once the scene is set. A story start's own `storyStart` text describes the specific opening; this task describes how every opening is written. A fixed opening (`authoredOpening`) skips generation altogether ([Story starts and openings](story-starts.md#fixed-openings)). Use `custom` for rules that hold for every start in your world, such as how the first scene should end.
 
 ### generateConversationStarters and generateNpcChatSummary
 
-Creators can customize Conversation Starters, NPC Chat Replies and NPC Chat Summary ([Prod, September 14](../prod/changelog.html#r-1549167909933293568)). The default starter guidance asks for very short openers, "ideally under 38 characters", grounded in the current scene. The default summary asks for 2 to 3 sentences in third person, past tense. A custom line for starters works best as a topic rule ("one opener about the harbor"); a custom line for summaries as a "keep this" rule (promises, debts, names). Neither is tested yet.
+Creators can customize Conversation Starters, NPC Chat Replies and NPC Chat Summary ([Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)). The default starter guidance asks for very short openers, "ideally under 38 characters", grounded in the current scene. The default summary asks for 2 to 3 sentences in third person, past tense. A custom line for starters works best as a topic rule ("one opener about the harbor"); a custom line for summaries as a "keep this" rule (promises, debts, names). Neither is tested yet.
 
 ### generateLocationDetails, generateRegionDetails and generateNewNPC
 
-These three have only an empty `custom` section by default. The patch notes connect the detail tasks to generating NPC, location and region details, and say empty creative seed or archetype sections no longer make them fail ([Beta, May 7](../beta/changelog.html#r-1501987890274766938)). No source describes what triggers `generateNewNPC`. Write short, concrete rules about what generated places and people in your world are like, and check them with a marker on a place or NPC the game creates.
+These three have only an empty `custom` section by default. The patch notes connect the detail tasks to generating NPC, location and region details, and say empty creative seed or archetype sections no longer make them fail ([Beta, May 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1501987890274766938)). No source describes what triggers `generateNewNPC`. Write short, concrete rules about what generated places and people in your world are like, and check them with a marker on a place or NPC the game creates.
 
 ### summarization
 
-This is "Story Memory" in Studio's Advanced AI Tasks. Its custom text guides how the AI summarizes recent and past story ([Beta, June 5](../beta/changelog.html#r-1512601707299733554)). It has no default sections. Ask it to keep what your world depends on: debts, promises, names, dates. Whether that keeps those details alive longer in play is not yet tested; see [Getting reliable behavior from the narrator](../engine/narrator-reliability.md) for what did work for dates.
+This is "Story Memory" in Studio's Advanced AI Tasks. Its custom text guides how the AI summarizes recent and past story ([Beta, June 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1512601707299733554)). It has no default sections. Ask it to keep what your world depends on: debts, promises, names, dates. Whether that keeps those details alive longer in play is not yet tested; see [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html) for what did work for dates.
 
 ## Example
 
@@ -132,10 +132,10 @@ In a full-document save, a task you send with only `custom` replaces the whole t
 
 ## Instruction text outside aiInstructions
 
-- **The narrator style and world background** sit in `narratorStyle` and `storySettings`, counted as plain characters ([reference](../reference/ai-instructions.md#generation-settings)).
-- **Game modes** carry `instructions`, `npcIntentInstructions` and `askTheNarratorPrompt` ([Game modes and difficulty](../guides/game-modes.md)).
-- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules in the first 1,000 characters ([Designing traits](../guides/designing-traits.md#narrative-effects-and-the-1-000-character-read)).
-- **Story notes from triggers** add one-turn instructions ([Trigger recipes](../guides/trigger-recipes.md)).
+- **The narrator style and world background** sit in `narratorStyle` and `storySettings`, counted as plain characters ([reference](ai-instructions.md#generation-settings)).
+- **Game modes** carry `instructions`, `npcIntentInstructions` and `askTheNarratorPrompt` ([Game modes and difficulty](game-modes.md)).
+- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules in the first 1,000 characters ([Designing traits](designing-traits.md#narrative-effects-and-the-1-000-character-read)).
+- **Story notes from triggers** add one-turn instructions ([Trigger recipes](trigger-recipes.md)).
 
 ## Not yet tested in play
 
@@ -151,4 +151,4 @@ In a full-document save, a task you send with only `custom` replaces the whole t
 - Test with markers and a control, in a new game, counting replies.
 - Only `generateStory` and `generateEncounters` have marker evidence so far; the other tasks are untested.
 
-**Read more:** [AI task instructions and generation settings](../reference/ai-instructions.md), [Narrator instructions and NPC intents](../guides/narrator-and-intents.md), [Getting reliable behavior from the narrator](../engine/narrator-reliability.md), [Story starts and openings](../guides/story-starts.md), [Limits](../reference/limits.md), [Advanced narrator techniques](../guides/advanced-narrator-techniques.md).
+**Read more:** [AI task instructions and generation settings](ai-instructions.md), [Narrator instructions and NPC intents](narrator-and-intents.md), [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html), [Story starts and openings](story-starts.md), [Limits](limits.md), [Advanced narrator techniques](advanced-narrator-techniques.md).

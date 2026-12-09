@@ -52,7 +52,7 @@ Not tested yet: whether the tags feed image generation (establishing shots), Stu
 
 ## Related
 
-[location](location.md), [area](area.md), [description](description.md), [npc-level-range](npc-level-range.md), [detail-generation](detail-generation.md), [place](place.md)
+[`Location` record](location.md), [`Area` record](area.md), [`Description` record](description.md), [`NPCLevelRange` record](npc-level-range.md), [`DetailGeneration` record](detail-generation.md), [`Place` record](place.md)
 
 ## Evidence
 

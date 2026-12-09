@@ -17,27 +17,71 @@ Each fact ends with a tag naming its evidence, strongest first:
 - `[not yet tested]` No evidence yet. Stated as an open question or as the expected behavior; treat it as unconfirmed.
 - `[retest due]` The engine or document version on that branch changed after the test; the fact may still hold, but it has not been rechecked.
 
-The lite edition keeps the rules, shapes and pitfalls; the full voyage-bible.md adds field meanings, play behavior, examples and the articles.
+The lite edition keeps the rules, shapes, validated starter records and the most-used pitfalls; it is the file to read first. The full voyage-bible.md (the whole branch, far larger) adds field meanings, play behavior, examples, the articles and every pitfall: search it, do not load it whole. For one record or trigger type, read its own file (records/<Type>.md, conditions/<type>.md, effects/<type>.md).
 
 ## 1. Start here: the safe edit loop
 
-1. Use production unless the creator chose another environment. This branch’s host is `https://api-alpha.aidungeon.com/creator/v1`; send every call for one world to the same host. Alpha and beta can upgrade a shared draft beyond what production supports. Never change version fields to get past a compatibility check. [official]
-2. `GET /worlds/{shortId}`. Keep a copy of the download as a checkpoint and keep its `ETag`. Read `data.savedVersion` and, if present, `data.pendingVersionUpgrade`; they sit next to `data.world` and are not world fields. [official]
-3. If an upgrade is pending, explain that upgrading saves the world at the newer version and older engines can no longer play it once published. Only with the creator’s explicit approval call `POST /worlds/{shortId}/version-upgrade` with both versions and an `Idempotency-Key`, then read the world again. [official]
-4. Add a record with `POST /worlds/{shortId}/entities` (with `If-Match`, a fresh `Idempotency-Key` and the record’s fields; an Area also sends its Location’s `locationId`), or edit the full document: keep `shortId`, the complete `initialGameState` and every existing id. A key that is already a valid id (8 letters, digits, `_` or `-`) is kept; any other key is replaced and the response maps it in `data.entityIds`. [official]
-5. Wire the links between records (see the Records section: every link field and what the validator says about a bad id). [validator]
-6. `POST /validate` with `{"stage": "draft", "world": {...}}`, then `"publish"`. Fix every error; read every warning. [official]
-7. `PUT /worlds/{shortId}` with `If-Match: <ETag>`. `412 revision_conflict`: read again, redo the change on the fresh copy, retry. `409 studio_version_upgrade_required`: go back to step 3. `409 world_changed`: nothing was written; read again and confirm the version pair with the creator. [official]
-8. Read the world again and count the records you meant to keep. [tested]
+Use production unless the creator chose another environment. This branch’s host is `https://api-alpha.aidungeon.com/creator/v1`; send every call for one world to the same host. Alpha and beta can upgrade a shared draft beyond what production supports. Never change version fields to get past a compatibility check. [official]
+
+Every change, every time (the same loop as llms.txt and agent-setup.md):
+
+0. No world yet (no shortId)? Read the files of step 1, then do the "New world" steps: prove the key with GET /worlds, build and validate offline from skeleton.json (POST /validate needs no shortId), and get a shortId from the creator or, only with their explicit go, from POST /worlds. Then continue at step 2. [official]
+1. Read voyage-bible-lite.md first, then records/<Type>.md (and conditions/<type>.md, effects/<type>.md) for each type you touch. voyage-bible.md is the whole branch in one file and too large for most context windows: search it for one fact, do not load it whole.
+2. GET /worlds/{shortId}. Save the download as a checkpoint and keep its ETag. Check data.savedVersion and data.pendingVersionUpgrade before editing; upgrade (POST /worlds/{shortId}/version-upgrade) only after explaining it and getting the creator’s explicit approval. [official]
+3. Edit the downloaded document. Keep shortId, the whole initialGameState and every existing id. Give each new record a new 8-character key (letters, digits, _ or -) and follow the record rules in section 2 of the lite bible. Or add one record at a time with POST /worlds/{shortId}/entities (If-Match and a fresh Idempotency-Key). [official]
+4. POST /validate with {"stage": "draft", "world": ...}, then again with "stage": "publish". [official]
+5. Fix every error and validate again. Then fix every warning on a record you added or changed, at least game-state.invariant.invalid-reference (a link to an id that is not there; place conditions take ids, not names) and game-state.schema.unknown-field (a field the schema does not define); ../messages.json explains every code. The blank world and the starter world validate with 0 errors and 0 warnings, so aim for 0 and 0. [validator]
+6. PUT /worlds/{shortId} with If-Match: <ETag>. On 412 revision_conflict, GET again and redo the change on the fresh copy. [official]
+7. GET the world again and confirm your change is there (count the records you meant to keep). [official]
+
+### New world (step 0)
+
+- Key: the Creator API takes a Player API key as `Authorization: Bearer <key>`. It works only for an active account with Creator Studio and Creator API access, and only on worlds that account owns. The official guide and OpenAPI do not say where keys are made; Voyage’s patch notes (alpha 2026-09-03, prod 2026-09-14) say creators make them in Studio under Settings > API keys. The creator puts the key in the key file themselves, never in chat. [official] [patch note, untested]
+- Prove the key without a world: `GET /worlds` (optional `?type=world`) lists the worlds the key’s account owns. A 200 proves the key. The response body is described only as "Owned worlds"; its fields are not documented. [official]
+- Build offline before a world exists: start from this branch’s skeleton.json (the official blank world), add your records and send `POST /validate` with `{"stage": "draft", "world": {"initialGameState": ...}}`, then `"publish"`. The request needs only `initialGameState`; a body with no shortId validated on prod, beta and alpha (2026-12-09). [validator 2026-12-09]
+- Get a shortId: ask the creator. They give you the shortId of a world they made in Voyage Studio (how to make one in Studio is not documented in the official API documents), or, only with their explicit go, you call `POST /worlds` with a fresh `Idempotency-Key` and `{"world": {"title": "...", "visibility": "private"}}` (visibility `private` or `unlisted`, default `private`; title defaults to "Untitled"). The 201 response body is not documented: find the new shortId with `GET /worlds`. [official]
+- Then continue the loop at step 2: download the new world, add your validated records to its entities, validate again, save with If-Match. [official]
+
+On `409 studio_version_upgrade_required`, go back to step 2; on `409 world_changed` nothing was written: read again and confirm the version pair with the creator. [official]
 
 ## 2. The world file
 
-A world is one JSON document. Its `initialGameState` holds the world settings (one key each) and an `entities` table: every record is `"<id>": {"id": "<id>", "components": {"<Component>": {...}}}`. Ids are 8 characters (letters, digits, `_`, `-`). [official]
+A world is one JSON document. Its `initialGameState` holds the world settings (one key each) and an `entities` table: every record is `"<id>": {"id": "<id>", "components": {"<Component>": {...}}}`. [official]
 
+- Ids: give each new record an 8-character key (letters, digits, `_` or `-`). A key that is already a valid 8-character id is kept; the server replaces any other key on save and returns the mapping in `data.entityIds` [official]. `POST /validate` does not flag longer keys [validator]. The blank world’s own records keep longer stock ids (`health`, `acrobatics`, `athletics`, `intimidation`, `investigation` …); keep them as they are. [official]
+- World definitions: Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
 - Document version fields: `heroesVersion` 39, `compatibilityRevision` 2. Never edit them by hand. [official]
 - Layout on this branch: v39-split-places. [validator]
 - World settings in the blank world: `narratorStyle`, `successLevelSettings`, `death`, `endGame`, `relationshipStages`, `locationSettings`, `itemSettings`, `combatSettings`, `otherSettings`, `progressionSettings`, `skillSettings`, `storySettings`, `characterCreationMusic`, `gameplayMusicSettings`, `attributeSettings`, `nameFilterSettings`, `tipSettings`, `characterCreationSettings`, `authorSeeds`, `characterArchetypes`, `locationArchetypes`, `regionArchetypes`, `encounterElements`, `randomNames`, `mods`, `aiInstructions`. [official]
 - Record types a creator edits: `Realm`, `Region`, `Location`, `Transform`, `Area`, `Faction`, `NPC`, `WorldLore`, `ItemDefinition`, `NPCType`, `Resource`, `Skill`, `Ability`, `StoryStart`, `GameMode`, `Trait`, `TraitCategory`, `PremadeCharacter`, `Quest`, `Arc`, `QuestTrigger`, `TriggerDefinition`, `NarrativeEvent`, `WorldVoice`. [official]
+
+### Validated starter records
+
+One validated example of each common record: these 19 records, added to the blank world (skeleton.json), passed the alpha validator (draft: valid, publish: valid). They show the shapes of `areas`, `paths`, `locationAreas`, `status` and the rest; they are valid only together. [validator 2026-12-08]
+
+```json
+{
+"realm001":{"id":"realm001","components":{"Realm":{},"Place":{},"Name":{"name":"The Known Lands"},"Description":{"text":"The only realm in this starter world."},"Transform":{"position":{"x":0,"y":0,"z":0},"rotation":{"x":0,"y":0,"z":0},"scale":{"x":1,"y":1,"z":1}},"Discovery":{"initialKnown":true}}},
+"regn0001":{"id":"regn0001","components":{"Region":{},"Place":{},"Name":{"name":"Saltmarsh Coast"},"Description":{"text":"A windy coast of marsh and fishing villages."},"Transform":{"position":{"x":0,"y":0,"z":0},"rotation":{"x":0,"y":0,"z":0},"scale":{"x":1,"y":1,"z":1},"parentId":"realm001"},"Discovery":{"initialKnown":true}}},
+"loc00001":{"id":"loc00001","components":{"Location":{"entryAreaId":"area0001"},"Place":{},"Name":{"name":"Gullhaven"},"Description":{"text":"A small fishing town on stilts."},"Transform":{"position":{"x":10,"y":10,"z":0},"rotation":{"x":0,"y":0,"z":0},"scale":{"x":1,"y":1,"z":1},"parentId":"regn0001"},"Discovery":{"initialKnown":true},"Secrets":{"text":"The innkeeper smuggles salt."},"DetailGeneration":{"complexityType":"simple","detailType":"basic"},"CircleCollider2D":{"radius":1}}},
+"area0001":{"id":"area0001","components":{"Area":{},"Place":{},"Name":{"name":"The Docks"},"Description":{"text":"Creaking piers and drying nets."},"Transform":{"position":{"x":0,"y":0,"z":0},"rotation":{"x":0,"y":0,"z":0},"scale":{"x":1,"y":1,"z":1},"parentId":"loc00001"},"PlacePaths":{"placeIds":["area0002"]}}},
+"area0002":{"id":"area0002","components":{"Area":{},"Place":{},"Name":{"name":"The Lantern Inn"},"Description":{"text":"A warm inn above the harbor."},"Transform":{"position":{"x":0,"y":0,"z":0},"rotation":{"x":0,"y":0,"z":0},"scale":{"x":1,"y":1,"z":1},"parentId":"loc00001"},"PlacePaths":{"placeIds":["area0001"]}}},
+"fact0001":{"id":"fact0001","components":{"Faction":{"factionType":"minor"},"Name":{"name":"Net Menders' Guild"},"Description":{"text":"The fishers' guild that runs the town."},"Discovery":{"initialKnown":true},"Transform":{"position":{"x":0,"y":0,"z":0},"rotation":{"x":0,"y":0,"z":0},"scale":{"x":1,"y":1,"z":1},"parentId":"loc00001"}}},
+"npc00001":{"id":"npc00001","components":{"NPC":{"name":"Mara Venn","basicInfo":"The innkeeper of the Lantern Inn.","currentLocation":"loc00001","currentArea":"area0002","faction":"fact0001","worldVoiceId":"voic0001","type":"ntyp0001"}}},
+"lore0001":{"id":"lore0001","components":{"WorldLore":{"name":"The Grey Tide","text":"Once a year the sea turns grey and the fish vanish for a week."}}},
+"item0001":{"id":"item0001","components":{"ItemDefinition":{"name":"Gutting Knife","category":"Weapon","description":"A short, sharp fishing knife.","bonuses":[]},"Template":{}}},
+"trig0001":{"id":"trig0001","components":{"TriggerDefinition":{"name":"Inn welcome","conditions":[{"type":"story","query":"The player enters the Lantern Inn"}],"effects":[{"type":"story","instruction":"Mara greets the player by the fire."}]},"Template":{}}},
+"voic0001":{"id":"voic0001","components":{"WorldVoice":{"label":"Innkeeper","voiceTag":"warm older woman, coastal accent"},"Template":{}}},
+"ntyp0001":{"id":"ntyp0001","components":{"NPCType":{"name":"Townsfolk","description":"Ordinary people of the coast.","vulnerabilities":[],"resistances":[],"immunities":[]},"Template":{}}},
+"abil0001":{"id":"abil0001","components":{"Ability":{"name":"Steady Hands","description":"Calm focus under pressure.","requirements":[],"bonus":1,"cooldown":3},"Template":{}}},
+"trat0001":{"id":"trat0001","components":{"Trait":{"name":"Sea-Born","description":"Raised on the water.","traitNarrativeEffects":"The character knows boats and weather.","skills":[],"attributes":[],"resources":[],"startingItems":[{"item":"item0001","quantity":1}],"abilities":["abil0001"],"requirements":[],"unlockedBy":[],"excludedBy":[]},"Template":{}}},
+"tcat0001":{"id":"tcat0001","components":{"TraitCategory":{"name":"Upbringing","maxSelections":1,"traits":["trat0001"]},"Template":{}}},
+"prem0001":{"id":"prem0001","components":{"PremadeCharacter":{"name":"Tobin Reed","gender":"male","description":"A young deckhand looking for work.","traits":["trat0001"]},"Template":{}}},
+"mode0001":{"id":"mode0001","components":{"GameMode":{"name":"Standard","description":"The usual experience.","instructions":"Keep the tone grounded and coastal."},"Template":{}}},
+"ques0001":{"id":"ques0001","components":{"Quest":{"name":"Fresh Nets","questSource":"npc00001","questLocation":"loc00001","creationTick":0,"detailType":"basic","status":"available","mainObjective":"Bring Mara new nets."},"Template":{}}},
+"strt0001":{"id":"strt0001","components":{"StoryStart":{"name":"Arrival","description":"You arrive in Gullhaven by boat.","storyStart":"The ferry bumps against the dock as gulls scream overhead.","locations":["loc00001"],"locationAreas":["area0001"],"startingQuests":["ques0001"],"startingPartyNPCs":["npc00001"],"startingItems":[{"item":"item0001","quantity":1}]},"Template":{}}}
+}
+```
 
 ## 3. Records
 
@@ -66,6 +110,7 @@ One part per record type. Field lists merge the validator’s required fields an
 - **TriggerDefinition**: A trigger is a rule: when its conditions hold, its effects run. Required: `conditions`, `effects`, `name` [validator].
 - **NarrativeEvent**: A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. Required: `beats`, `status`, `title`, `turnsActive` [validator].
 - **WorldVoice**: A World Voice is a reusable voice for character dialogue. Required: none [validator].
+- **Objective** (owned by a quest, not in the component table): one step of a quest, its own entity with an `Objective` component: `text` (string) and `status` (`hidden`, `active` or `completed`). The quest lists it in `objectives` as `{"<objectiveId>": true}`; there is no create operation, so add it in a full-document edit under a new key. An objective no quest lists fails as `unowned-entity`. [validator 2026-12-08] (article: Quests and story arcs)
 
 ## 4. World settings
 
@@ -108,22 +153,22 @@ Each type below was sent alone to the alpha validator; fields and operators are 
 - `game-tick` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the game tick, the engine's turn counter. [tested prod v38 2026-12-09]
 - `known-entity` (`entity`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether the player has discovered a realm, region, location, faction or NPC. [tested alpha v39 2026-12-09]
 - `narrative-event-status` (`eventId`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the status of a narrative event. [tested prod v37 2026-10] [retest due]
-- `npc-area` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area an NPC is stored in. [not yet tested]
+- `npc-area` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area an NPC is stored in. The value is the area’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [not yet tested]
 - `npc-health` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's current health points. [tested prod v38 2026-12-09]
 - `npc-health-percent` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's health as a percent of its maximum. [not yet tested]
 - `npc-in-combat` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is in combat. [tested prod v37 2026-11-14] [retest due]
 - `npc-in-party` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is a member of the party. [not yet tested]
 - `npc-in-scene` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is in the current scene (on the scene strip). [tested prod v38 2026-12]
-- `npc-location` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location an NPC is stored in. [not yet tested]
-- `npc-realm` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the realm an NPC is in. [tested prod v38 2026-12-09]
-- `npc-region` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region an NPC is in. [tested prod v38 2026-12-09]
+- `npc-location` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location an NPC is stored in. The value is the location’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [not yet tested]
+- `npc-realm` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the realm an NPC is in. The value is the realm’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
+- `npc-region` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region an NPC is in. The value is the region’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
 - `npc-relationship` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's relationship score toward the player (range -100 to 100). [not yet tested]
 - `npc-relationship-stage` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the name of an NPC's relationship stage (such as Friendly or Devoted). [not yet tested]
 - `npc-type` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Checks an NPC's type (the NPC type record). [tested prod v38 2026-12-09]
-- `party-area` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area the party is in, as a string. [tested alpha v39 2026-12-09]
-- `party-location` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location the party is in, as a string. [tested prod v39 2026-12-09]
-- `party-realm` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string)
-- `party-region` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region the party is in, as a string. [tested prod v37 2026-10-19] [retest due]
+- `party-area` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area the party is in, as a string. The value is the area’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested alpha v39 2026-12-09]
+- `party-location` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location the party is in, as a string. The value is the location’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested alpha v39 2026-12-09]
+- `party-realm` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): The value is the realm’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09]
+- `party-region` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region the party is in, as a string. The value is the region’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v37 2026-10-19] [retest due]
 - `player-item` (`item`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares how many of an item the player holds. [tested prod v37 2026-10] [retest due]
 - `player-level` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the player's character level. [not yet tested]
 - `player-resource` (`resource`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares one of the player's resources (such as health or a custom mana). [tested prod v38 2026-12-09]
@@ -142,16 +187,16 @@ Each type below was sent alone to the alpha validator; fields and operators are 
 
 ## 6. Trigger effects
 
-Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped. [tested]
+Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped (live play logs: 11 pushed, 10 applied, Sep and Dec 2026). [tested 2026-12]
 Each type below was sent alone to the alpha validator; fields and operators are its answer. [validator 2026-12-08]
-- `day` (`operator`: add | subtract | set, `value`: number): Moves the world's day counter ("Day N" in the header). [tested prod v38 2026-10-27]
+- `day` (`operator`: add | subtract | set, `value`: number): Moves the world's day counter ("Day N" in the header). [tested prod v37 2026-10-27] [retest due]
 - `end-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): Ends the game from a trigger with a neutral ending. [tested prod v38 2026-12-09]
-- `item-add` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Gives the players an authored item from a trigger, quest or event reward. [tested prod v38 2026-10-24]
-- `item-remove` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Takes an authored item from the players from a trigger, quest or event reward. [tested prod v38 2026-10-24]
-- `known-entity` (`entity`: string, `operator`: set | toggle, `value`?: boolean): Marks a realm, region, location, faction or NPC as known or unknown to the party. [tested prod v39 2026-12-09]
-- `location-hidden` (`location`: string, `operator`: set | toggle, `value`?: boolean): Hides a location from the map and journal, or reveals it again. [tested prod v39 2026-12-09]
+- `item-add` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Gives the players an authored item from a trigger, quest or event reward. [tested prod v37 2026-10-24] [retest due]
+- `item-remove` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Takes an authored item from the players from a trigger, quest or event reward. [tested prod v37 2026-10-24] [retest due]
+- `known-entity` (`entity`: string, `operator`: set | toggle, `value`?: boolean): Marks a realm, region, location, faction or NPC as known or unknown to the party. [tested alpha v39 2026-12-09]
+- `location-hidden` (`location`: string, `operator`: set | toggle, `value`?: boolean): Hides a location from the map and journal, or reveals it again. [tested alpha v39 2026-12-09]
 - `location-image` (`location`: string, `operator`: set, `value`: string, `area`?: string): Changes the picture of a location, or of one of its areas, during play. [tested prod v38 2026-12-09]
-- `location-move` (`location`: string, `operator`: set | add, `x`?: number, `y`?: number, `region`?: string): Moves a location around the map or into another region, for example a traveling ship or a roaming settlement. [tested prod v39 2026-12-09]
+- `location-move` (`location`: string, `operator`: set | add, `x`?: number, `y`?: number, `region`?: string): Moves a location around the map or into another region, for example a traveling ship or a roaming settlement. [tested alpha v39 2026-12-09]
 - `lose-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): Ends the game from a trigger as a loss. [tested prod v38 2026-12-09]
 - `music-track-clear` (cut short by the validator: { type: "music-track-clear" }): Returns the music to contextual selection after `music-track-set` pinned a family. [not yet tested]
 - `music-track-set` (`trackId`: string): Pins one music family so it plays instead of the contextual music until a clear. [not yet tested]
@@ -161,7 +206,7 @@ Each type below was sent alone to the alpha validator; fields and operators are 
 - `npc-placement` (`npc`: string, `operation`: moveHere | moveAway; `npc`: string, `location`: string, `operation`: moveTo, `area`: string): Puts an NPC on the scene strip, moves it away, or moves it to a given location and area. [tested prod v38 2026-12-09]
 - `npc-portrait` (`npc`: string, `operator`: set, `value`: string): Sets an NPC's displayed picture from a trigger, by image link or by a named portrait key. [not yet tested]
 - `npc-relationship` (`npc`: string, `operator`: add | subtract | multiply | divide | set, `value`: number): Changes an NPC's relationship score toward the player from a trigger. [tested prod v38 2026-12-09]
-- `party-area` (`operator`: set, `value`: string): Moves the party to another area of its current location from a trigger. [tested prod v39 2026-12-09]
+- `party-area` (`operator`: set, `value`: string): Moves the party to another area of its current location from a trigger. [tested alpha v39 2026-12-09]
 - `party-location` (`operator`: set, `value`: string): Moves the party to a location from a trigger. [tested alpha v39 2026-12-09]
 - `party-next-step-clear` (cut short by the validator: { type: "party-next-step-clear" })
 - `party-next-step-set` (`text`: string, `source`: objective | narrative-event): Sets the party's "Next Step" line, the current objective players see above the action box. [not yet tested]
@@ -195,141 +240,50 @@ Each type below was sent alone to the alpha validator; fields and operators are 
 
 Probed on alpha on 2026-12-09 with POST /validate, growing one thing at a time at the draft and publish stages. [validator 2026-12-09]
 
-- `Ability.description`: draft 3,000, publish 2,000 (`game-state.limit.ability-description`)
-- `Area.Description.text`: draft 6,000, publish 4,000 (`game-state.limit.area-description`)
-- `Faction.Description.text`: draft 6,000, publish 4,000 (`game-state.limit.faction-basic-info`)
-- `GameMode.description`: draft 750, publish 500 (`game-state.limit.game-mode-description`)
-- `GameMode.instructions`: draft 7,500, publish 5,000 (`game-state.limit.game-mode-instructions`)
-- `GameMode.name`: draft 180, publish 120 (`game-state.limit.game-mode-name`)
-- `ItemDefinition.description`: draft 6,000, publish 4,000 (`game-state.limit.item-description`)
-- `ItemDefinition.name`: draft 180, publish 120 (`game-state.limit.item-name`)
-- `Location.Description.text`: draft 6,000, publish 4,000 (`game-state.limit.location-basic-info`)
-- `Location.Secrets.text`: draft 6,000, publish 4,000 (`game-state.limit.location-hidden-info`)
-- `NPC`: draft 12,000, publish 8,000 (`game-state.limit.npc`)
-- `NPCType.description`: draft 12,000, publish 8,000 (`game-state.limit.npc-type-description`)
-- `PremadeCharacter`: draft 30,000, publish 20,000 (`game-state.limit.premade-character`)
-- `Region.Description.text`: draft 6,000, publish 4,000 (`game-state.limit.region-basic-info`)
-- `StoryStart`: draft 12,000, publish 8,000 (`game-state.limit.story-start`)
-- `Trait`: draft 9,000, publish 6,000 (`game-state.limit.trait-text-total`)
-- `TriggerDefinition`: draft no limit found up to 200,000, publish 10,000 (`game-state.limit.trigger-size`)
-- `TriggerDefinition.conditions[].text`: draft no limit found up to 200,000, publish 1,000 (`game-state.limit.trigger-item-text`)
-- `TriggerDefinition.effects[].text`: draft no limit found up to 200,000, publish 1,000 (`game-state.limit.trigger-item-text`)
-- `WorldLore.text`: draft 6,000, publish 4,000 (`game-state.limit.world-lore-text`)
-- `aiInstructions.ItemGenerationAndUsage.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateActionInfo.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateCharacterBackground.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateConversationStarters.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateDialogue.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateEncounters.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateInitialStart.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateLearnedAbilities.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateLocationDetails.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateNPCDetails.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateNPCIntents.*`: draft 12,000, publish 8,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateNPCUpdates.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateNewNPC.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateNpcChatSummary.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateRegionDetails.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.generateStory.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `aiInstructions.summarization.*`: draft 7,500, publish 5,000 (`game-state.limit.ai-instruction`)
-- `attributeSettings.attributeNames[]`: draft 96, publish 64 (`game-state.limit.attribute-name`)
-- `combatSettings.damageTypes[]`: draft 90, publish 60 (`game-state.limit.damage-type`)
-- `death.instructions`: draft 6,000, publish 4,000 (`game-state.limit.death-instructions`)
-- `factions`: draft 150,000, publish 100,000 (`game-state.limit.factions`)
-- `gameplayMusicSettings.characterCreationTrackId`: draft 128, publish 128 (`gameplay-music.character-creation-track-too-long`)
-- `itemSettings.currencyName`: draft 96, publish 64 (`game-state.limit.currency-name`)
-- `itemSettings.itemCategories[]`: draft 90, publish 60 (`game-state.limit.item-category`)
-- `itemSettings.itemSlots[].category`: draft 90, publish 60 (`game-state.limit.item-slot-category`)
-- `itemSettings.itemSlots[].slot`: draft 96, publish 64 (`game-state.limit.item-slot-name`)
-- `itemSettings.tiers`: draft 300,000, publish 200,000 (`game-state.limit.item-tiers`)
-- `itemSettings.tiers.*.description`: draft 3,000, publish 2,000 (`game-state.limit.item-tier-instructions`)
-- `itemSettings.tiers.*.displayName`: draft 48, publish 48 (`item-tier`)
-- `nameFilterSettings.*.replacements[]`: draft 96, publish 64 (`game-state.limit.name-filter-replacement`)
-- `narratorStyle`: draft 3,000, publish 2,000 (`game-state.limit.narrator-style`)
-- `realms`: draft 150,000, publish 100,000 (`game-state.limit.realms`)
-- `storySettings.questGenerationGuidance`: draft 7,500, publish 5,000 (`game-state.limit.story-quest-generation-guidance`)
-- `storySettings.worldBackground`: draft 7,500, publish 5,000 (`game-state.limit.story-world-background`)
-- `successLevelSettings.tiers[].id`: draft 128, publish 128 (`success-level-settings`)
-- `successLevelSettings.tiers[].imageUrl`: draft 2,048, publish 2,048 (`success-level-settings`)
-- `successLevelSettings.tiers[].name`: draft 120, publish 120 (`success-level-settings`)
-- `successLevelSettings.tiers[].prompt`: draft 5,000, publish 5,000 (`success-level-settings`)
-- `traitCategories`: draft 150,000, publish 100,000 (`game-state.limit.trait-categories`)
-- `TriggerDefinition (mechanical) records`: draft no limit found up to 5,000, publish 4,000 (`game-state.limit.mechanical-trigger-count`)
-- `TriggerDefinition (semantic) records`: draft no limit found up to 5,010, publish 500 (`game-state.limit.semantic-trigger-count`)
-- `abilities`: draft 2,250, publish 1,500 (`game-state.limit.ability-count`)
-- `gameModes`: draft 150,000, publish 100,000 (`game-state.limit.game-modes`)
-- `itemTypes`: draft 525,000, publish 350,000 (`game-state.limit.items`)
-- `premadeCharacters`: draft 150, publish 100 (`game-state.limit.premade-character-count`)
-- `regions`: draft 750,000, publish 500,000 (`game-state.limit.regions`)
-- `skills`: draft 375, publish 250 (`game-state.limit.skill-count`)
-- `storyStarts`: draft 152, publish 101 (`game-state.limit.story-start-count`)
-- `traitCategories (maxSelections of all categories together)`: draft 60, publish 40 (`game-state.limit.trait-category-selections`)
-- `(whole world)`: draft 19,275,000, publish 12,850,000 (`game-state.limit.total-size`)
-- `aiInstructions.ItemGenerationAndUsage (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateActionInfo (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateCharacterBackground (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateConversationStarters (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateDialogue (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateEncounters (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateInitialStart (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateLearnedAbilities (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateLocationDetails (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateNPCDetails (all sections)`: draft 39,000, publish 26,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateNPCIntents (all sections)`: draft 60,000, publish 40,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateNPCUpdates (all sections)`: draft 36,000, publish 24,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateNewNPC (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateNpcChatSummary (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateRegionDetails (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.generateStory (all sections)`: draft 45,000, publish 30,000 (`game-state.limit.ai-task-instructions`)
-- `aiInstructions.summarization (all sections)`: draft 30,000, publish 20,000 (`game-state.limit.ai-task-instructions`)
-- `locations`: draft 3,525,000, publish 2,350,000 (`game-state.limit.locations`)
-- `npcTypes`: draft 750,000, publish 500,000 (`game-state.limit.npc-types`)
-- `npcs`: draft 3,000,000, publish 2,000,000 (`game-state.limit.npcs`)
-- `traits`: draft 2,625,000, publish 1,750,000 (`game-state.limit.traits`)
-- `worldLore`: draft 1,500,000, publish 1,000,000 (`game-state.limit.world-lore`)
-- `NPC.portraits`: draft 8, publish 8 (`game-state.schema.invalid-value`)
-- `PremadeCharacter.traits`: draft 60, publish 40 (`game-state.limit.premade-character-traits`)
-- `TriggerDefinition.conditions`: draft no limit found up to 1,000, publish 5 (`game-state.limit.trigger-condition-count`)
-- `TriggerDefinition.effects`: draft no limit found up to 1,000, publish 10 (`game-state.limit.trigger-effect-count`)
-- `attributeSettings.attributeNames`: draft 45, publish 30 (`game-state.limit.attribute-name-count`)
-- `combatSettings.abilityTiers`: draft 10, publish 10 (`ability-tier-settings`)
-- `combatSettings.abilityTiers (minimum)`: draft 1, publish 1 (`ability-tier-settings`)
-- `combatSettings.damageTypes`: draft 60, publish 40 (`game-state.limit.damage-type-count`)
-- `gameplayMusicSettings.tracks`: draft 48, publish 48 (`gameplay-music.too-many-families`)
-- `gameplayMusicSettings.tracks (minimum)`: draft 1, publish 1 (`gameplay-music.empty-catalog`)
-- `gameplayMusicSettings.tracks.*.matchTags`: draft 24, publish 24 (`gameplay-music.too-many-match-tags`)
-- `gameplayMusicSettings.tracks.*.variants`: draft 12, publish 12 (`gameplay-music.too-many-variants`)
-- `gameplayMusicSettings.tracks.*.variants (minimum)`: draft 1, publish 1 (`gameplay-music.empty-variants`)
-- `itemSettings`: draft 7,500, publish 5,000 (`game-state.limit.item-settings`)
-- `itemSettings.itemCategories`: draft 60, publish 40 (`game-state.limit.item-category-count`)
-- `itemSettings.itemSlots`: draft 90, publish 60 (`game-state.limit.item-slot-count`)
-- `itemSettings.tiers`: draft 10, publish 10 (`item-tier`)
-- `itemSettings.tiers (minimum)`: draft 1, publish 1 (`item-tier`)
-- `successLevelSettings.tiers`: draft 20, publish 20 (`success-level-settings`)
-- `successLevelSettings.tiers (minimum)`: draft 2, publish 2 (`success-level-settings`)
-- `Location.CircleCollider2D.radius (minimum)`: draft more than 0, publish more than 0 (`game-state.schema.invalid-value`)
-- `itemSettings.tiers.*.bonusPolicy.initialMaximumPicks`: draft 9,007,199,254,740,991, publish 9,007,199,254,740,991 (`item-tier`)
-- `itemSettings.tiers.*.bonusPolicy.initialMaximumPicks (minimum)`: draft 0, publish 0 (`item-tier`)
-- `itemSettings.tiers.*.valueRange.max`: draft 9,007,199,254,740,991, publish 9,007,199,254,740,991 (`item-tier`)
-- `itemSettings.tiers.*.valueRange.max (minimum)`: draft 0, publish 0 (`item-tier`)
-- `itemSettings.tiers.*.valueRange.min`: draft 9,007,199,254,740,991, publish 9,007,199,254,740,991 (`item-tier`)
-- `itemSettings.tiers.*.valueRange.min (minimum)`: draft 0, publish 0 (`item-tier`)
-- `progressionSettings.abilityPointEveryLevels (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-abilityPointEveryLevels`)
-- `progressionSettings.abilityPointsPerGrant (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-abilityPointsPerGrant`)
-- `progressionSettings.attributePointEveryLevels (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-attributePointEveryLevels`)
-- `progressionSettings.attributePointsPerGrant (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-attributePointsPerGrant`)
-- `progressionSettings.extraRequiredXPPerCharacterLevel (minimum)`: draft 0, publish 0 (`game-state.invariant.progression-extra-xp`)
-- `progressionSettings.locationDiscoveryXP (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-locationDiscoveryXP`)
-- `progressionSettings.maxAttributeValue (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-maxAttributeValue`)
-- `progressionSettings.maxCharacterLevel (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-maxCharacterLevel`)
-- `progressionSettings.milestoneTitles[].levelGranted (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-milestone-title-level`)
-- `progressionSettings.startingCharacterLevelUpRequirement (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-startingCharacterLevelUpRequirement`)
-- `progressionSettings.traitPickEveryLevels (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-traitPickEveryLevels`)
-- `progressionSettings.traitPicksPerGrant (minimum)`: draft 1, publish 1 (`game-state.invariant.progression-traitPicksPerGrant`)
-- `relationshipStages[].maxScore`: draft 100, publish 100 (`game-state.invariant.relationship-stage-score-range`)
-- `relationshipStages[].minScore (minimum)`: draft -100, publish -100 (`game-state.invariant.relationship-stage-score-range`)
-- `successLevelSettings.tiers[].maxScore`: draft 9,007,199,254,740,991, publish 9,007,199,254,740,991 (`success-level-settings`)
-- `successLevelSettings.tiers[].maxScore (minimum)`: draft -9,007,199,254,740,991, publish -9,007,199,254,740,991 (`success-level-settings`)
+Draft limit / publish limit, grouped by record or setting. Each error code is `game-state.limit.<name>`; the codes are in voyage-bible.md and limits.json.
+
+- Ability: description 3,000/2,000
+- Area: Description.text 6,000/4,000
+- Faction: Description.text 6,000/4,000
+- GameMode: description 750/500; instructions 7,500/5,000; name 180/120
+- ItemDefinition: description 6,000/4,000; name 180/120
+- Location: Description.text 6,000/4,000; Secrets.text 6,000/4,000; CircleCollider2D.radius (minimum) more than 0/more than 0
+- NPC: 12,000/8,000; portraits 8/8
+- NPCType: description 12,000/8,000
+- PremadeCharacter: 30,000/20,000; traits 60/40
+- Region: Description.text 6,000/4,000
+- StoryStart: 12,000/8,000
+- Trait: 9,000/6,000
+- TriggerDefinition: none up to 200,000/10,000; conditions[].text none up to 200,000/1,000; effects[].text none up to 200,000/1,000; (mechanical) records none up to 5,000/4,000; (semantic) records none up to 5,010/500; conditions none up to 1,000/5; effects none up to 1,000/10
+- WorldLore: text 6,000/4,000
+- aiInstructions: ItemGenerationAndUsage.* 7,500/5,000; generateActionInfo.* 7,500/5,000; generateCharacterBackground.* 7,500/5,000; generateConversationStarters.* 7,500/5,000; generateDialogue.* 7,500/5,000; generateEncounters.* 7,500/5,000; generateInitialStart.* 7,500/5,000; generateLearnedAbilities.* 7,500/5,000; generateLocationDetails.* 7,500/5,000; generateNPCDetails.* 7,500/5,000; generateNPCIntents.* 12,000/8,000; generateNPCUpdates.* 7,500/5,000; generateNewNPC.* 7,500/5,000; generateNpcChatSummary.* 7,500/5,000; generateRegionDetails.* 7,500/5,000; generateStory.* 7,500/5,000; summarization.* 7,500/5,000; ItemGenerationAndUsage (all sections) 30,000/20,000; generateActionInfo (all sections) 30,000/20,000; generateCharacterBackground (all sections) 30,000/20,000; generateConversationStarters (all sections) 30,000/20,000; generateDialogue (all sections) 30,000/20,000; generateEncounters (all sections) 30,000/20,000; generateInitialStart (all sections) 30,000/20,000; generateLearnedAbilities (all sections) 30,000/20,000; generateLocationDetails (all sections) 30,000/20,000; generateNPCDetails (all sections) 39,000/26,000; generateNPCIntents (all sections) 60,000/40,000; generateNPCUpdates (all sections) 36,000/24,000; generateNewNPC (all sections) 30,000/20,000; generateNpcChatSummary (all sections) 30,000/20,000; generateRegionDetails (all sections) 30,000/20,000; generateStory (all sections) 45,000/30,000; summarization (all sections) 30,000/20,000
+- attributeSettings: attributeNames[] 96/64; attributeNames 45/30
+- combatSettings: damageTypes[] 90/60; abilityTiers 10/10; abilityTiers (minimum) 1/1; damageTypes 60/40
+- death: instructions 6,000/4,000
+- factions: 150,000/100,000
+- gameplayMusicSettings: characterCreationTrackId 128/128; tracks 48/48; tracks (minimum) 1/1; tracks.*.matchTags 24/24; tracks.*.variants 12/12; tracks.*.variants (minimum) 1/1
+- itemSettings: currencyName 96/64; itemCategories[] 90/60; itemSlots[].category 90/60; itemSlots[].slot 96/64; tiers 300,000/200,000; tiers.*.description 3,000/2,000; tiers.*.displayName 48/48; 7,500/5,000; itemCategories 60/40; itemSlots 90/60; tiers 10/10; tiers (minimum) 1/1; tiers.*.bonusPolicy.initialMaximumPicks 9,007,199,254,740,991/9,007,199,254,740,991; tiers.*.bonusPolicy.initialMaximumPicks (minimum) 0/0; tiers.*.valueRange.max 9,007,199,254,740,991/9,007,199,254,740,991; tiers.*.valueRange.max (minimum) 0/0; tiers.*.valueRange.min 9,007,199,254,740,991/9,007,199,254,740,991; tiers.*.valueRange.min (minimum) 0/0
+- nameFilterSettings: *.replacements[] 96/64
+- narratorStyle: 3,000/2,000
+- realms: 150,000/100,000
+- storySettings: questGenerationGuidance 7,500/5,000; worldBackground 7,500/5,000
+- successLevelSettings: tiers[].id 128/128; tiers[].imageUrl 2,048/2,048; tiers[].name 120/120; tiers[].prompt 5,000/5,000; tiers 20/20; tiers (minimum) 2/2; tiers[].maxScore 9,007,199,254,740,991/9,007,199,254,740,991; tiers[].maxScore (minimum) -9,007,199,254,740,991/-9,007,199,254,740,991
+- traitCategories: 150,000/100,000; (maxSelections of all categories together) 60/40
+- abilities: 2,250/1,500
+- gameModes: 150,000/100,000
+- itemTypes: 525,000/350,000
+- premadeCharacters: 150/100
+- regions: 750,000/500,000
+- skills: 375/250
+- storyStarts: 152/101
+- (whole: world) 19,275,000/12,850,000
+- locations: 3,525,000/2,350,000
+- npcTypes: 750,000/500,000
+- npcs: 3,000,000/2,000,000
+- traits: 2,625,000/1,750,000
+- worldLore: 1,500,000/1,000,000
+- progressionSettings: abilityPointEveryLevels (minimum) 1/1; abilityPointsPerGrant (minimum) 1/1; attributePointEveryLevels (minimum) 1/1; attributePointsPerGrant (minimum) 1/1; extraRequiredXPPerCharacterLevel (minimum) 0/0; locationDiscoveryXP (minimum) 1/1; maxAttributeValue (minimum) 1/1; maxCharacterLevel (minimum) 1/1; milestoneTitles[].levelGranted (minimum) 1/1; startingCharacterLevelUpRequirement (minimum) 1/1; traitPickEveryLevels (minimum) 1/1; traitPicksPerGrant (minimum) 1/1
+- relationshipStages: maxScore 100/100; minScore (minimum) -100/-100
 
 Other limit messages [validator]:
 
@@ -341,72 +295,97 @@ Other limit messages [validator]:
 
 ## 8. Validator messages
 
-What each code means and how to fix it. Meanings restate the official messages; fixes are community advice. [validator]
+Cut from the lite edition for space. Every code, with what it means and how to fix it, is in ../messages.json (the site’s api/messages.json) and in voyage-bible.md (search it for the code).
 
-- `game-state.schema.invalid-value`: A field is missing or has the wrong type. “undefined” means the field is not set at all. Fix: Set the field at the path named in the message to the type after “Expecting”. The record page for that component lists its required fields.
-- `game-state.invariant.unowned-entity`: A record in the entities table is not a world record and nothing lists it as its own. Fix: Give the record its world component, or list it from the record that owns it (for example an Area in its Location’s areas).
-- `game-state.invariant.area-location-required`: An Area is not listed in any Location. Fix: Add the Area’s id to a Location’s areas map, or remove the Area.
-- `game-state.invariant.invalid-map-number`: A map position is not a number. Fix: Set x and y to finite numbers.
-- `game-state.invariant.trigger-malformed`: A trigger has no conditions list or no effects list. Fix: Give the trigger both lists. Empty lists are allowed.
-- `game-state.invariant.invalid-reference`: A link points at an id that is not in the entities table. The message lists the ids it accepts. The world still saves, but the link points nowhere. Fix: Use one of the allowed ids from the message, or clear the field.
-- `game-state.invariant.entity-reference`: A map key names a record that does not exist (seen on a Location’s areas). Fix: Add the missing record or remove the key.
-- `game-state.invariant.invalid-map`: An Area’s paths name an area that does not exist. The message lists the allowed ids. Fix: Use an allowed area id or remove the path.
-- `game-state.entity.invariant`: A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform). Fix: Add the component named in the message, or point the link at a record that has it.
-- `game-state.invariant.place-role`: A v39 place needs a Place component, exactly one place role, and a Transform. Fix: Give the record Place, one role and Transform.
-- `game-state.invariant.location-entry-area`: A v39 Location’s entry area is not one of its own Area children. Fix: Point entryAreaId at an Area whose parent is this Location.
-- `gameplay-music.trigger-track-missing`: A `music-track-set` effect names a music family that is not in the world’s music catalog (`gameplayMusicSettings.tracks`). Family ids are case-sensitive: `calm` fails where `Calm` exists, and replacing the catalog removes the stock families. Fix: Use a family id exactly as it appears in `gameplayMusicSettings.tracks`, or add that family.
-- `gameplay-music.empty-variants`: A music family in `gameplayMusicSettings.tracks` has an empty `variants` list. Fix: Give each family at least one variant with an HTTPS link, or remove the family.
-- `gameplay-music.variant-without-url`: A music variant has no audio link. Fix: Give the variant at least one HTTPS link: `url`, `narrationUrl` or `gameplayUrl`.
-- `gameplay-music.non-https-url`: A music variant’s link is not an HTTPS address (an `http://` link or a bare file name). Fix: Use a full `https://` link to the audio file.
-- `gameplay-music.character-creation-track-missing`: `gameplayMusicSettings.characterCreationTrackId` names a family that is not in the music catalog. The blank world uses `CharacterCreationFantasy`, which fails once a replaced catalog leaves it out. Fix: Point it at a family in `gameplayMusicSettings.tracks`, or keep that family in the catalog.
-- `gameplay-music.empty-catalog`: `gameplayMusicSettings.tracks` has no music families at all. Fix: Keep at least one family; the blank world’s stock catalog is a safe start.
-- `game-state.invariant.invalid-quest-starting-status`: A Quest starts with a status a world may not begin with. A quest can start only as `hidden`, `planned`, `available` or `accepted`. Fix: Start the quest as one of those four and move it on with quest effects in play.
-- `game-state.schema.unknown-field`: A field the current schema does not define. This is a warning: the world still saves, but the field may do nothing (a misspelling, a field from an older layout, or one placed on the wrong record). Fix: Check the spelling and the place against the record page for that component, then rename, move or remove the field.
-- `game-state.invariant.invalid-choice`: A value is not one of the ids this world allows, such as an item category or slot, a bonus variable or a skill’s attribute. The message lists the allowed ids. Matching is exact, so `weapon` is not `Weapon`. Fix: Use one of the allowed ids from the message, written exactly as listed.
-- `game-state.entity.schema`: A record uses a component name the validator does not know (for example `Hidden`). Fix: Use the component names on the record pages; on alpha, hidden and known flags live in `Discovery`.
-- `game-state.invariant.scene-image-transform-missing`: An `Image` in an alpha scene has no `Transform`. Fix: Give the image entity a `Transform`.
-- `game-state.invariant.scene-member-missing`: An alpha `Scene` lists an entity id that does not exist. Fix: Remove the id from `entityIds` or create the entity.
-- `game-state.invariant.scene-mesh-url`: A `MeshFilter` points at a file that is not an official Latitude asset. Fix: Use an official Latitude asset URL.
-- `game-state.invariant.trigger-npc-placement`: An `npc-placement` `moveTo` names no area, or an area that is not in the named location. Fix: Give both `location` and an `area` of that location.
-- `game-state.invariant.trigger-npc-selector`: An effect targets `satisfyingNPCs`, but no condition on the trigger selects NPCs. Fix: Add an `anySceneNPC` or `anyPartyNPC` condition, or name one NPC instead.
-- `game-state.invariant.trigger-action-success-level-story`: A trigger combines an `action-success-level` condition with a `story` or `story-text` condition. Fix: Put the story check on a separate trigger, as the message says.
-- `game-state.invariant.progression-level-up-trait-missing`: The level-up trait pool names a trait that does not exist. Fix: Use the id of an existing Trait, or remove the entry from the pool.
-- `success-level-settings`: `successLevelSettings` breaks one of its rules: the number of tiers, the first successful tier, the score bands, the tier names or the tier images. The message names the rule. Fix: Fix the tier the message points at; the bands must run from the lowest tier to the highest with no gaps or overlaps.
-- `ability-tier-settings`: The ability tiers are missing, more than 10, or the default names a tier that does not exist. Fix: Define 1 to 10 ability tiers and pick one of them as the default.
-- `item-tier`: Item tier problems. As an error: `itemSettings.tiers` is missing or not an object. As a warning: an item names a tier the world does not configure, so it is treated as unclassified. Fix: Add 1 to 10 tiers in `itemSettings.tiers`, and give items a tier that exists.
-- `inactive-success-level-condition`: An `action-success-level` condition names a tier that does not exist, so the condition never matches. It matches tiers by name, not by id. Fix: Use the name of one of your success tiers.
-- `game-state.invariant.premade-attribute-cap`: A premade character’s attribute is above the world’s maximum starting attribute (`maxStartingAttribute`). An error at draft and publish on all three branches. Fix: Lower the premade’s value or raise the cap.
-- `game-state.invariant.npc-relationship-range`: An NPC’s starting relationship is outside -100 to 100. Fix: Set `initialRelationship` to a number from -100 to 100, or leave it out.
-- `game-state.invariant.relationship-stage-gap`: The relationship stages leave some scores uncovered. The message names the missing range when it can. Fix: Widen or add stages until every score from -100 to 100 belongs to one stage.
-- `game-state.invariant.relationship-stage-overlap`: Two relationship stages share a score. Fix: Adjust `minScore` and `maxScore` so each score belongs to exactly one stage.
-- `game-state.invariant.relationship-stage-score-range`: A relationship stage reaches below -100 or above 100. Fix: Keep the stage’s scores within -100 to 100.
-- `game-state.invariant.relationship-stage-score-number`: A relationship stage’s `minScore` or `maxScore` is not a finite number. Fix: Give both a number.
-- `game-state.invariant.relationship-stage-duplicate-name`: Two relationship stages have the same name. Fix: Give each stage its own name.
-- `game-state.invariant.trigger-location-image-url`: A `location-image` effect’s image is empty or not on Latitude’s image hosting. Fix: Upload the image to Voyage and use the link it gives you.
-- `game-state.invariant.trigger-location-image-area`: A `location-image` effect names an area that is not in that location. Fix: Use an area that belongs to that location, or leave `area` out.
-- `game-state.invariant.authored-opening`: A story start’s `authoredOpening` points at something the start cannot use: an NPC in `sceneNPCs` that does not exist, or a `locationOpenings` entry for a location that is not in the start’s `locations`. Fix: Use an existing NPC id, and add the location to the start’s `locations` (or drop its opening).
+## 9. Guides, engine notes and reference notes
+
+Cut from the lite edition for space. The articles for this branch are listed with their paths in llms.txt and index.json ("articles"); each is articles/<slug>.md.
 
 ## 10. Pitfalls index
 
-The first line of every pitfall above, by item, with its evidence tag.
+The first line of 82 of the 390 pitfalls in voyage-bible.md, by item: the record types most worlds use first, then every other item. 308 more are in the Pitfalls index of voyage-bible.md.
 
-- `Realm`: No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested]
-- `Realm`: On alpha, new realms start with Known off in Studio (Alpha Oct 28). [tested alpha]
-- `Realm`: A realm without a region has nothing to explore; check the world map after adding one. [tested]
-- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [tested]
-- `Region`: A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [tested]
-- `Region`: Feathering on makes regions look blurred at the edges; check older worlds. [tested]
-- `Region`: On alpha there are no `x` and `y`. [tested alpha]
-- `Region`: Players see no hidden region art at first; plan the opening view. [tested]
 - `Location`: If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... [validator 2026-12-08]
-- `Location`: `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. [validator 2026-12-08]
-- `Location`: Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [tested]
-- `Location`: Area names must be unique across the world (field notes v37). [tested v37] [retest due]
-- `Location`: Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-08]
-- `Location`: Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). [validator 2026-12-08]
-- `Transform`: Revision 3: a `Transform` on a realm, region, area or faction fails at import. [validator 2026-12-08]
-- `Transform`: Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. [validator 2026-12-08]
-- `Transform`: Prod fields `x` and `y` do not exist inside `Transform`; use `position.x` and `position.y`. [tested prod]
-- `Transform`: `z` is not an effect field: `location-move` with `z` drew an unknown-field warning. [validator 2026-12-08]
-- `Transform`: The area order inside a location comes from the `Order` component of each Area, reordered per location with `{"component": "Area", "locationId": "...", "keys": [...]}` (agent guide, not called by us). [official]
 - `Area`: Do not put anything a player must see only in area art. [not yet tested]
+- `NPC`: Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09]
+- `StoryStart`: Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09]
+- `PremadeCharacter`: Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". [tested prod v38 2026-12-09]
+- `Quest`: Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-08]
+- `QuestTrigger`: Missing `Template` fails as an unowned entity. [validator 2026-12-08]
+- `TriggerDefinition`: `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-08]
+- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-08]
+- `Realm`: No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09]
+- `Trait`: Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-08]
+- `TraitCategory`: Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-08]
+- `ItemDefinition`: `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. [validator 2026-12-08]
+- `Faction`: Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-08]
+- `NPCType`: `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. [validator 2026-12-08]
+- `WorldLore`: Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-08]
+- `Transform`: Revision 3: a `Transform` on a realm, region, area or faction fails at import. [validator 2026-12-08]
+- `Resource`: Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-08]
+- `Skill`: `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09]
+- `Ability`: Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09]
+- `GameMode`: Write to the publish limits; drafts accept 1.5 times more. [not yet tested]
+- `NarrativeEvent`: Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-08]
+- `WorldVoice`: Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37). [tested v37] [retest due]
+- `successLevelSettings`: Renaming a tier leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-08]
+- `death`: Expecting a player-facing permadeath toggle. [validator 2026-12-08]
+- `endGame`: Dropping a block or changing an `endCondition`. [validator 2026-12-08]
+- `locationSettings`: Feathering on in old worlds. [tested beta v36 2026-09-24] [retest due]
+- `itemSettings`: No `tiers` fails validation. [validator 2026-12-08]
+- `combatSettings`: Changing one tier reward only. [not yet tested]
+- `otherSettings`: Raising NPC health for one boss by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested v37 2026-11-13] [retest due]
+- `progressionSettings`: Pool with unknown trait ids is an error (code above). [validator 2026-12-08]
+- `skillSettings`: Wrong types (string numbers) are errors; keep numbers numeric. [tested prod v38 2026-12-09]
+- `storySettings`: Over the limit. [validator 2026-12-08]
+- `gameplayMusicSettings`: Replacing the catalog deletes the stock families; keep any you reference. [not yet tested]
+- `attributeSettings`: Renaming attributes without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-08]
+- `nameFilterSettings`: A string where an object belongs (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-08]
+- `tipSettings`: Tips never show: `tipDisplayEnabled` is `false` by default, and a player may also have tips off. [not yet tested]
+- `characterCreationSettings`: `customizationEnabled: false` with no premades leaves players nothing to pick (inferred, not tested). [not yet tested]
+- `authorSeeds`: Assuming a seed is picked by name. [not yet tested]
+- `characterArchetypes`: Using the name `archetypes`. [not yet tested]
+- `locationArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-08]
+- `regionArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-08]
+- `encounterElements`: There is no `encounters` key. [not yet tested]
+- `randomNames`: Adding a `neutral` or other list only warns and has no known effect. [not yet tested]
+- `aiInstructions`: Counting characters as plain text. [tested prod v38 2026-12-09]
+- `action`: Using `action` to catch exact commands misses variants. [tested prod v37 2026-10-19] [retest due]
+- `action-success-level`: Value is the tier name, not the id. [validator 2026-12-08]
+- `action-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [tested prod v37 2026-10-19] [retest due]
+- `day`: The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. [tested prod v38 2026-12-09]
+- `game-tick`: `equals 0` may miss the opening. [tested prod v38 2026-12-09]
+- `known-entity`: An area id is invalid. [tested alpha v39 2026-12-09]
+- `narrative-event-status`: A typo in `value` never matches and gives no warning. [validator 2026-12-08]
+- `npc-area`: A name value draws `invalid-reference`. [validator 2026-12-08]
+- `npc-health`: `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select… [validator 2026-12-08]
+- `npc-health-percent`: A percent versus fraction mistake would make the condition never or always match. [not yet tested]
+- `npc-in-combat`: Treating the flag as a steady fight state; it flickers. [tested prod v37 2026-11-14] [retest due]
+- `npc-in-party`: Party membership, location and scene strip are separate facts; a true here does not mean the NPC is on screen. [not yet tested]
+- `npc-in-scene`: Checking an NPC by name in a script on v38: keys are ids. [tested prod v38 2026-12]
+- `npc-location`: On v38 location values are ids; comparing to a location name never matches. [not yet tested]
+- `npc-realm`: A name value never matches and draws `invalid-reference`. [validator 2026-12-08]
+- `npc-region`: A name value never matches and draws `invalid-reference`. [validator 2026-12-08]
+- `npc-relationship`: Reading stage names with this condition; use `npc-relationship-stage` condition for names. [not yet tested]
+- `npc-relationship-stage`: Renaming a stage leaves the trigger inactive with only a warning. [validator 2026-12-08]
+- `npc-type`: A type name draws `references missing npc-types "Townsfolk"` and never matches. [patch note, untested]
+- `party-area`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested alpha v39 2026-12-09]
+- `party-location`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested alpha v39 2026-12-09]
+- `party-region`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v37 2026-10-19] [retest due]
+- `player-item`: Comparing a per-character map as if it were a number. [tested prod v37 2026-10] [retest due]
+- `player-level`: In multiplayer, which character's level is read is not tested. [not yet tested]
+- `player-resource`: Case matters: `"Health"` validates but warns `invalid-reference`; `"health"` is clean. [validator 2026-12-08]
+- `player-traits`: Naming a trait by name in a script on v38 does nothing. [tested prod v38 2026-12]
+- `read-boolean`: Gating a follow-up on a flag written by a typed effect in the same turn sees false. [tested prod v38 2026-12-09]
+- `read-number`: The narrator cannot keep a tally over many turns. [tested prod v37 2026-11] [retest due]
+- `skill-value`: Using the skill name: warns and never matches. [tested prod v38 2026-12-09]
+- `story`: A `story` condition on the same trigger as `action-success-level` is an error: `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). [validator 2026-12-08]
+- `story-start`: Using the start's name instead of its id: the probe example uses the id. [not yet tested]
+- `story-text`: `story-text` together with `action-success-level` on one trigger is an error: `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-08]
+- `time-of-day`: The validator has no `season` or `weather` condition type. [validator 2026-12-08]
+- `end-game`: Empty `end` text still ends the game but gives a generic closing paragraph. [tested prod v38 2026-12-09]
+- `item-add`: Missing item id (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items "zzZZ9999"`. [validator 2026-12-08]
+- `item-remove`: Missing item id or an item name: warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-08]
+- `music-track-clear`: Stray clears release other events' pinned tracks. [not yet tested]
+
+… 308 more pitfalls in voyage-bible.md (search it for "Pitfalls index").

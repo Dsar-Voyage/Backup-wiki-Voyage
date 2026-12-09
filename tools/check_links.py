@@ -102,12 +102,30 @@ def check(root):
             for entry in data:
                 inspect(path, entry['url'], root)
         elif isinstance(data, dict) and path.parent.name in ('prod', 'beta', 'alpha') and path.name == 'index.json':
-            for group in ('records', 'settings', 'links'):
-                for target in data.get(group, {}).values():
-                    inspect(path, target)
+            for group in ('records', 'settings', 'links', 'examples', 'start', 'conditions', 'effects', 'articles'):
+                for target in (data.get(group) or {}).values():
+                    if isinstance(target, str):
+                        inspect(path, target)
+            if isinstance(data.get('limits'), str):
+                inspect(path, data['limits'])
         elif isinstance(data, dict) and path.parent.name in ('records', 'settings'):
             for target in data.get('links', {}).values():
                 inspect(path, target)
+    # Machine Markdown: every relative link in api/**/*.md must resolve inside docs/ (external links are not fetched;
+    # code blocks and inline code are skipped).
+    for path in sorted((root / 'api').rglob('*.md')) if (root / 'api').is_dir() else []:
+        fence = False
+        for line in path.read_text(encoding='utf-8').splitlines():
+            if line.lstrip().startswith(('```', '~~~')):
+                fence = not fence
+                continue
+            if fence:
+                continue
+            for match in re.finditer(r'(?<!!)\[(?:[^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)', re.sub(r'`[^`]*`', '', line)):
+                href = match[1]
+                if href.startswith('#') or href.startswith('<'):
+                    continue
+                inspect(path, href)
     for path in root.rglob('*'):
         if path.is_file():
             if 'local' in path.relative_to(root).parts:

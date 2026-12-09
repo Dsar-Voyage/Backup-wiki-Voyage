@@ -133,7 +133,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. The wiki example trigger (night image, `time-of-day` equals `night` plus `party-location`) validated at the draft and publish stages on all three branches. A short `uploads/<uid>/<file>` link also validated; an off-site link failed. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -165,9 +165,9 @@
       "section": "How it works in play",
       "text": "- The full-screen backdrop and the card thumbnail are different images: testers saw the card change with the area while the backdrop kept the location's main image.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -177,9 +177,9 @@
       "section": "How it works in play",
       "text": "- Area art shows only when the player turns that display option on.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -191,7 +191,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -233,9 +233,9 @@
       "section": "Pitfalls",
       "text": "- Reset: pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -245,9 +245,9 @@
       "section": "Pitfalls",
       "text": "- Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -258,7 +258,7 @@
       "text": "Same shape and messages on prod, beta and alpha. Announced alpha Oct 21 and prod Oct 26, 2026 (the wiki changelog entries for those dates; the July and August \"location-image pins\" lines are an unrelated editor change).",
       "evidence": "patch",
       "date": "2026-10-26",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

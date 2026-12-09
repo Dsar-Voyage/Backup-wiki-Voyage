@@ -574,6 +574,72 @@
             "options": []
           }
         ]
+      },
+      "template": {
+        "required": [
+          "Arc",
+          "NarrativeEvent",
+          "Quest",
+          "QuestTrigger",
+          "Trait"
+        ],
+        "optional": [
+          "Ability",
+          "GameMode",
+          "ItemDefinition",
+          "NPCType",
+          "PremadeCharacter",
+          "Resource",
+          "Skill",
+          "StoryStart",
+          "TraitCategory",
+          "TriggerDefinition",
+          "WorldVoice"
+        ],
+        "date": "2026-12-09"
+      },
+      "valueRules": [
+        {
+          "component": "NPC",
+          "field": "personality",
+          "kind": "string-list",
+          "code": "game-state.schema.invalid-value",
+          "quote": "Expecting Array<string>",
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-09"
+        },
+        {
+          "component": "NPC",
+          "field": "tier",
+          "kind": "enum",
+          "options": [
+            "trivial",
+            "weak",
+            "average",
+            "strong",
+            "elite",
+            "boss",
+            "mythic"
+          ],
+          "code": "game-state.schema.invalid-value",
+          "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-09"
+        },
+        {
+          "component": "NPC",
+          "field": "initialRelationship",
+          "kind": "number",
+          "min": -100,
+          "max": 100,
+          "code": "game-state.invariant.npc-relationship-range",
+          "quote": "relationship must stay within -100 to 100.",
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-09"
+        }
+      ],
+      "mapBounds": {
+        "code": "game-state.invariant.invalid-map",
+        "quote": "x 51 is outside the local region bounds (50 units of distance from center).",
+        "evidence": "POST /validate, draft and publish, prod, 2026-12-09",
+        "defaultRegionSize": 100
       }
     },
     "beta": {
@@ -1150,6 +1216,72 @@
             "options": []
           }
         ]
+      },
+      "template": {
+        "required": [
+          "Arc",
+          "NarrativeEvent",
+          "Quest",
+          "QuestTrigger",
+          "Trait"
+        ],
+        "optional": [
+          "Ability",
+          "GameMode",
+          "ItemDefinition",
+          "NPCType",
+          "PremadeCharacter",
+          "Resource",
+          "Skill",
+          "StoryStart",
+          "TraitCategory",
+          "TriggerDefinition",
+          "WorldVoice"
+        ],
+        "date": "2026-12-09"
+      },
+      "valueRules": [
+        {
+          "component": "NPC",
+          "field": "personality",
+          "kind": "string-list",
+          "code": "game-state.schema.invalid-value",
+          "quote": "Expecting Array<string>",
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-09"
+        },
+        {
+          "component": "NPC",
+          "field": "tier",
+          "kind": "enum",
+          "options": [
+            "trivial",
+            "weak",
+            "average",
+            "strong",
+            "elite",
+            "boss",
+            "mythic"
+          ],
+          "code": "game-state.schema.invalid-value",
+          "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-09"
+        },
+        {
+          "component": "NPC",
+          "field": "initialRelationship",
+          "kind": "number",
+          "min": -100,
+          "max": 100,
+          "code": "game-state.invariant.npc-relationship-range",
+          "quote": "relationship must stay within -100 to 100.",
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-09"
+        }
+      ],
+      "mapBounds": {
+        "code": "game-state.invariant.invalid-map",
+        "quote": "x 51 is outside the local region bounds (50 units of distance from center).",
+        "evidence": "POST /validate, draft and publish, beta, 2026-12-09",
+        "defaultRegionSize": 100
       }
     },
     "alpha": {
@@ -1662,6 +1794,72 @@
             "options": []
           }
         ]
+      },
+      "template": {
+        "required": [
+          "Arc",
+          "NarrativeEvent",
+          "Quest",
+          "QuestTrigger",
+          "Trait"
+        ],
+        "optional": [
+          "Ability",
+          "GameMode",
+          "ItemDefinition",
+          "NPCType",
+          "PremadeCharacter",
+          "Resource",
+          "Skill",
+          "StoryStart",
+          "TraitCategory",
+          "TriggerDefinition",
+          "WorldVoice"
+        ],
+        "date": "2026-12-09"
+      },
+      "valueRules": [
+        {
+          "component": "NPC",
+          "field": "personality",
+          "kind": "string-list",
+          "code": "game-state.schema.invalid-value",
+          "quote": "Expecting Array<string>",
+          "evidence": "POST /validate, draft and publish, alpha, 2026-12-09"
+        },
+        {
+          "component": "NPC",
+          "field": "tier",
+          "kind": "enum",
+          "options": [
+            "trivial",
+            "weak",
+            "average",
+            "strong",
+            "elite",
+            "boss",
+            "mythic"
+          ],
+          "code": "game-state.schema.invalid-value",
+          "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
+          "evidence": "POST /validate, draft and publish, alpha, 2026-12-09"
+        },
+        {
+          "component": "NPC",
+          "field": "initialRelationship",
+          "kind": "number",
+          "min": -100,
+          "max": 100,
+          "code": "game-state.invariant.npc-relationship-range",
+          "quote": "relationship must stay within -100 to 100.",
+          "evidence": "POST /validate, draft and publish, alpha, 2026-12-09"
+        }
+      ],
+      "mapBounds": {
+        "code": "game-state.invariant.invalid-map",
+        "quote": "x 51 is outside the containing region's bounds.",
+        "evidence": "POST /validate, draft and publish, alpha, 2026-12-09",
+        "defaultRegionSize": 100
       }
     }
   },
@@ -1725,6 +1923,26 @@
     "storage-keys": {
       "url": "conditions.html#storage",
       "label": "Storage conditions"
+    },
+    "entity-shape": {
+      "url": "messages.html#game-state-entity-schema",
+      "label": "About this message"
+    },
+    "template": {
+      "url": "articles/troubleshooting.html#validation-says-an-entity-is-not-a-world-record-or-listed-by-any-owner",
+      "label": "Troubleshooting: not a world record or listed by any owner"
+    },
+    "template-optional": {
+      "url": "articles/troubleshooting.html#validation-says-an-entity-is-not-a-world-record-or-listed-by-any-owner",
+      "label": "Troubleshooting: not a world record or listed by any owner"
+    },
+    "field-types": {
+      "url": "messages.html#game-state-schema-invalid-value",
+      "label": "About this message"
+    },
+    "map-bounds": {
+      "url": "articles/map-art.html",
+      "label": "Read: Making map art for regions and the world map"
     }
   },
   "sample": {

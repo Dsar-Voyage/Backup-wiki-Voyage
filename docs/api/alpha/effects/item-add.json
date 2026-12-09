@@ -133,7 +133,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. `item-add` inside an `onCompleteEffects` list validated on all three branches. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -154,10 +154,10 @@
       "section": "How it works in play",
       "text": "- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's \"has none\" guard hold.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-24",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
     },
     {
@@ -167,7 +167,7 @@
       "text": "- Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested.",
       "evidence": "tested",
       "date": "2026-12-05",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     },
@@ -175,11 +175,11 @@
       "page": null,
       "item": "item-add",
       "section": "How it works in play",
-      "text": "- Not tested yet: `target` with more than one player (this library does not test multiplayer) and `item-add` on v38.",
+      "text": "- Not tested yet: `target` with more than one player (this wiki does not test multiplayer) and `item-add` on v38.",
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -199,10 +199,10 @@
       "section": "Pitfalls",
       "text": "- Double handing. Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-24",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
     },
     {
@@ -214,8 +214,7 @@
       "date": null,
       "branch": null,
       "engine": "v38",
-      "retest_due": false,
-      "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
+      "retest_due": false
     },
     {
       "page": null,
@@ -235,7 +234,7 @@
       "text": "Same shape on prod, beta and alpha now. Alpha announced it October 16, prod October 23, 2026. On October 17 beta's validator still rejected the item types (field notes field note); the 2026-12-08 probe accepts them on beta.",
       "evidence": "patch",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

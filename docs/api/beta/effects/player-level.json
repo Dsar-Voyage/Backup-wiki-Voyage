@@ -141,7 +141,7 @@
       "text": "Validated alone at the draft stage on prod, beta and alpha; a starter-world trigger with `set` 5 validated at draft and publish on all three (2026-12-08).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -162,9 +162,9 @@
       "section": "How it works in play",
       "text": "- `add` 4 at level 1, and later `set` 25 at level 5, each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement; at level 25 the bar read 0 / 10,600, which fits the default curve (1,000 + 400 x 24). The card also noted that party NPCs had grown.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -177,8 +177,7 @@
       "date": null,
       "branch": null,
       "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-12-09 prod v38"
+      "retest_due": true
     },
     {
       "page": null,
@@ -230,9 +229,9 @@
       "section": "Pitfalls",
       "text": "- Do not send a number as a string.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -242,9 +241,9 @@
       "section": "Pitfalls",
       "text": "- Skill and trait rewards come from `progressionSettings`, not from this effect, but the level-up gives them as usual.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -252,10 +251,10 @@
       "page": null,
       "item": "player-level",
       "section": "Branch notes",
-      "text": "Same shape on prod, beta and alpha. `player-level` is also a condition type (`../conditions/player-level.md`). The patch notes say progression triggers can change level, XP, skills or attributes \"including normal level-up rewards\" (prod 2026-09-14).",
+      "text": "Same shape on prod, beta and alpha. `player-level` is also a condition type (``player-level` condition`). The patch notes say progression triggers can change level, XP, skills or attributes \"including normal level-up rewards\" (prod 2026-09-14).",
       "evidence": "patch",
       "date": "2026-09-14",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

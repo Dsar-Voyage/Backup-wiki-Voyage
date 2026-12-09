@@ -29,9 +29,9 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 ### Validation says an entity "is not a world record or listed by any owner"
 
-**Cause:** A world definition, such as a `Trait` or `Quest`, is missing its `"Template": {}` component.
+**Cause:** A world definition is missing its `"Template": {}` component, or a record (such as an objective) belongs to one that is.
 
-**Fix:** Add `"Template": {}` to every world definition. In testing, that passed both stages. See [Building and saving a world](../guides/save-a-world.md).
+**Fix:** {{template-rule}} See [Building and saving a world](../guides/save-a-world.md).
 
 ### Validation fails with "Item tiers must be an object"
 

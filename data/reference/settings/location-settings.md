@@ -17,7 +17,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.
 
 ## Where it lives
 
-`initialGameState.locationSettings`, a top-level world setting. Location and region coordinates are checked against `regionSize`. `encountersEnabled` works with `encounterElements` and the `generateEncounters` task ([encounter-elements.md](encounter-elements.md), [ai-instructions.md](ai-instructions.md)).
+`initialGameState.locationSettings`, a top-level world setting. Location and region coordinates are checked against `regionSize`. `encountersEnabled` works with `encounterElements` and the `generateEncounters` task ([`encounterElements` setting](encounter-elements.md), [`aiInstructions` setting](ai-instructions.md)).
 
 ## Shape
 
@@ -75,10 +75,10 @@ Same defaults, types and probes on prod, beta and alpha (wiki field diff, 2026-1
 
 ## Related
 
-- [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
-- [../systems/places.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
-- [encounter-elements.md](encounter-elements.md), [ai-instructions.md](ai-instructions.md)
-- [../components/region.md](../components/region.md), [../components/location.md](../components/location.md)
+- [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+- [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
+- [`encounterElements` setting](encounter-elements.md), [`aiInstructions` setting](ai-instructions.md)
+- [`Region` record](../components/region.md), [`Location` record](../components/location.md)
 
 ## Evidence
 

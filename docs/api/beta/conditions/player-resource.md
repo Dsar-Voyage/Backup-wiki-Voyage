@@ -20,7 +20,7 @@ Compares one of the player's resources (such as health or a custom mana). Use it
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see resource). The blank world has `health`. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see `Resource` record). The blank world has `health`. [validator 2026-12-08]
 
 ### Shape
 
@@ -29,14 +29,12 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It drew the warning `game-state.invariant.invalid-reference`: the trigger references missing resources "stamina" (the example ids do not exist in the probe world). [validator 2026-12-08]
 
 ### How it works in play
 
 - Tested (v38, prod, Dec 8-9, 2026): `player-resource` on `health` `lessThanOrEqual 0` matched on the turn health reached 0; the story only said the character's legs gave way. [tested prod v38 2026-12-09]
-- No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected. [tested]
+- No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected. [tested prod v38 2026-12-09]
 
 Still needs a live test: custom resource keys in play; multiplayer target. [not yet tested]
 

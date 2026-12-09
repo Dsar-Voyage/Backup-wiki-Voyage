@@ -64,12 +64,12 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [../systems/narrator-and-intents.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-and-intents.html)
-- [../systems/player-settings.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/player-settings.html)
-- [../systems/game-modes.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/game-modes.html)
-- [../components/npc.md](../components/npc.md)
-- [ai-instructions.md](ai-instructions.md)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [Narrator instructions and NPC intents](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-and-intents.html)
+- [What players control](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/player-settings.html)
+- [Game modes and difficulty](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/game-modes.html)
+- [`NPC` record](../components/npc.md)
+- [`aiInstructions` setting](ai-instructions.md)
 
 ## Evidence
 

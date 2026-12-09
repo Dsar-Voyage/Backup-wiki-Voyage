@@ -1,0 +1,35 @@
+name: Test request
+description: Ask us to test a Voyage behavior in play or against the official validator.
+title: "Test request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We test in singleplayer on private test worlds and publish the result with its evidence. This repository is public, so leave out API keys, private world ids and emails.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Behavior to test
+      description: What should happen, or what you saw happen. Include the record, field, trigger or setting involved if you know it.
+    validations:
+      required: true
+  - type: dropdown
+    id: branch
+    attributes:
+      label: Branch
+      description: Which branch should we test on?
+      options:
+        - prod
+        - beta
+        - alpha
+        - All branches
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What you are building, or what goes wrong for you if this behaves differently than expected.
+    validations:
+      required: false

@@ -146,7 +146,7 @@ The validator does not know `arc-status` or `objective-status` conditions.
 
 ## A complete example
 
-This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the [starter world](../guides/save-a-world.md), which holds `npc00001` and `loc00001`.
+This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the [starter world](../prod/build.html#starter), which holds `npc00001` and `loc00001`.
 
 ```json
 {

@@ -16,7 +16,7 @@ The agent guide lists `Transform` as the component that replaces the old `sceneO
 
 - `initialGameState.entities.<id>.components.Transform`. [official]
 - Revision 3, authoring: only a Location may send it, and only `{"position": {"x": ..., "y": ...}}`. Every other entity leaves it out. [official]
-- In a save: the server keeps a full `Transform` on places, and the Party entity carries one too (see How it works in play). [tested]
+- In a save: the server keeps a full `Transform` on places, and the Party entity carries one too (see How it works in play). [tested alpha v39 2026-12-09]
 ### Fields
 
 - <a id="f-record-Transform-parentId"></a>`parentId` (string; optional; seen in 3,215 surveyed records [survey]): Who May Send It: nobody; Server-managed.
@@ -259,8 +259,6 @@ Revision 3 (alpha since 2026-12-09): [validator 2026-12-09]
 - What works today: upload the revision-2 form (`heroesVersion` 39, `compatibilityRevision` 2, `Transform.parentId` on every place); the server converts it to revision 3 and it validates (0 errors, 0 warnings, draft and publish, 2026-12-09). Or send the native revision-3 form with no `Transform` at all; the locations then have no authored position. [validator 2026-12-09]
 - Region placement on revision 3 is `Region.gridPosition` with whole-number `x` and `y`, one region per cell per realm (alpha agent guide). A revision-2 region at `position.x` 100 came back with `gridPosition` (1, 0). [official]
 
-Revision 2 (alpha, 2026-12-08; still accepted as an upload and converted): [validator 2026-12-08]
-
 Revision-2 parent rules seen in the validator (2026-12-08): a Location without a containing Region: warning `game-state.invariant.invalid-reference`, "Location ... needs a containing Region."; an Area without a Location: error `game-state.invariant.area-location-required`; a `parentId` that names nothing or an entity with no `Transform`: error `game-state.entity.invariant`, "Expected zzZZ9999 to reference an entity with Transform."; a location far from its region drew `regionSize` "outside the containing region's bounds". [validator 2026-12-08]
 
 Revision-2 example (a location; the server converts it): [validator 2026-12-08]
@@ -278,10 +276,10 @@ Revision-2 example (a location; the server converts it): [validator 2026-12-08]
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (world uploaded in the revision-2 form): [tested alpha v39 2026-12-09]
 
-- The save kept a full `Transform` on each location: the authored position (for example (10, 10, 0)), rotation (0, 0, 0) and scale (1, 1, 1). The parent showed in `Location.parentRegion`, not in `Transform`. [tested]
-- `location-move` `add` `x` 5 changed the moved location's `Transform.position` from (20, 20, 0) to (25, 20, 0). `location-move` `set` with a new `region` and `x` 10, `y` 10 wrote position (10, 10, 0) and changed `Location.parentRegion` to the new region. [tested]
-- The Party entity's `Transform.parentId` held the party's current area id (position (0, 0, 0) or (1, 0, 0) inside an area). When the header said "Wilderness", `parentId` held the region id, with a position such as (20, 0, 0). [tested]
-- Two locations with `CircleCollider2D` radius 1 and 3 drew as the same plain dot on the map (see circle-collider2d). [tested]
+- The save kept a full `Transform` on each location: the authored position (for example (10, 10, 0)), rotation (0, 0, 0) and scale (1, 1, 1). The parent showed in `Location.parentRegion`, not in `Transform`. [tested alpha v39 2026-12-09]
+- `location-move` `add` `x` 5 changed the moved location's `Transform.position` from (20, 20, 0) to (25, 20, 0). `location-move` `set` with a new `region` and `x` 10, `y` 10 wrote position (10, 10, 0) and changed `Location.parentRegion` to the new region. [tested alpha v39 2026-12-09]
+- The Party entity's `Transform.parentId` held the party's current area id (position (0, 0, 0) or (1, 0, 0) inside an area). When the header said "Wilderness", `parentId` held the region id, with a position such as (20, 0, 0). [tested alpha v39 2026-12-09]
+- Two locations with `CircleCollider2D` radius 1 and 3 drew as the same plain dot on the map (see `CircleCollider2D` record). [tested alpha v39 2026-12-09]
 
 Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; whether a Location position authored as revision-3 `position.x`/`y` ever validates; how the party position inside an area is used. [not yet tested]
 

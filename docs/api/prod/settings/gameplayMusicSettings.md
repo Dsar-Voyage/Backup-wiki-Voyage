@@ -50,10 +50,10 @@ Validated at draft and publish on prod, beta and alpha on the starter world, wit
 
 ### How it works in play
 
-Mostly not tested. [tested]
+Mostly not tested. [not yet tested]
 
 - Field notes: the 0 HP flow plays the cues `near-death`, `dying`, `dead` and `recovery`; `music-track-set` overrides contextual music until `music-track-clear`; one pinned track per release is wise, with a flag so the release fires once (v37). [tested v37] [retest due]
-- A `music-track-set` for a grief theme validated on production (field notes). [validator 2026-12-08]
+- A `music-track-set` for a grief theme validated on production (field notes). [tested prod]
 - Patch notes: character creation cycles through all of its music tracks (Prod Oct 27). [patch note, untested]
 
 Not tested yet: how `matchTags` and `cues` pick music, how a pinned family interacts with them, whether files on other hosts or formats play, how `characterCreationMusic` relates to `characterCreationTrackId`, and whether a pinned track survives a save reload. [not yet tested]

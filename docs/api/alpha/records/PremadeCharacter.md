@@ -78,10 +78,10 @@ Not tested yet: attribute cap behavior at publish in play, voices on premades. [
 
 ### Pitfalls
 
-- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. [tested]
-- `traits` and `replacesNpc` links are unchecked; verify by hand. [tested]
+- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case. [tested prod v38 2026-12-09]
+- `traits` and `replacesNpc` links are unchecked; verify by hand. [tested prod v38 2026-12-09]
 - Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-08]
-- Give a premade its skills through its traits. [tested]
+- Give a premade its skills through its traits. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -92,4 +92,4 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct 2026 creator test; Dec 2026 full-document save of a premade.
 - Patch notes: Prod Oct 26, Dec 2, Dec 5, 2026.
 
-Key rule: Keep `"Template": {}` on every PremadeCharacter. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

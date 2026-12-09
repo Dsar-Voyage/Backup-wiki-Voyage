@@ -121,7 +121,7 @@
       "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -144,7 +144,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -164,10 +164,10 @@
       "section": "Pitfalls",
       "text": "- Double charge in shops: let the trigger own the whole purchase or pull it.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-24",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-24 prod v37 (cleanup use); v38 not tested"
     },
     {
@@ -176,10 +176,10 @@
       "section": "Pitfalls",
       "text": "- A status that arrives with an item (a license): remove the previous version in the same trigger that grants the new one.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false,
+      "date": "2026-10-24",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true,
       "item_last_tested": "2026-10-24 prod v37 (cleanup use); v38 not tested"
     },
     {
@@ -189,7 +189,7 @@
       "text": "Same on prod, beta and alpha; announced together with `item-add` (alpha Oct 16, prod Oct 23, 2026).",
       "evidence": "patch",
       "date": "2026-10-23",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

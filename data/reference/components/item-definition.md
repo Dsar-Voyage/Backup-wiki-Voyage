@@ -72,7 +72,7 @@ Not tested yet: `pickCount`, tier `bonusPolicy` limits (not enforced by the vali
 
 ## Related
 
-[trait](trait.md), [story-start](story-start.md), [skill](skill.md), [template](template.md), [../effects/item-add.md](../effects/item-add.md), [../effects/item-remove.md](../effects/item-remove.md), [../conditions/player-item.md](../conditions/player-item.md), [../settings/item-settings.md](../settings/item-settings.md), [../systems/items.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html), [../systems/item-tiers.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/item-tiers.html)
+[`Trait` record](trait.md), [`StoryStart` record](story-start.md), [`Skill` record](skill.md), [`Template` record](template.md), [`item-add` effect](../effects/item-add.md), [`item-remove` effect](../effects/item-remove.md), [`player-item` condition](../conditions/player-item.md), [`itemSettings` setting](../settings/item-settings.md), [Items: definitions, settings, shops and rewards](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html), [Item tiers are required](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/item-tiers.html)
 
 ## Evidence
 

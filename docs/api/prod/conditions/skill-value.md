@@ -20,7 +20,7 @@ Compares a player's level in one skill. Use it to branch on trained skills or ga
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Skill` entities (see skill). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Skill` entities (see `Skill` record). [validator 2026-12-08]
 
 ### Shape
 
@@ -29,20 +29,18 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. A string `"5"` is an error. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Tested (v38, prod, Dec 8-9, 2026): `skill-value` on `athletics` `greaterThanOrEqual 0` matched although the player had not trained athletics; `greaterThanOrEqual 99` did not. A missing skill reads as level 0 (alpha patch note, Nov 13-14, 2026; prod and beta notes silent). [tested prod v38 2026-12-09]
-- Item skill bonuses show in the skill level (v38 test, items article); whether `skill-value` includes them is not tested. [tested v38]
+- Item skill bonuses show in the skill level (v38 test, items article); whether `skill-value` includes them is not tested. [tested prod v38 2026-12-09]
 
 Still needs a live test: whether item bonuses count in the value; multiplayer target. [not yet tested]
 
 ### Pitfalls
 
-- Using the skill name: warns and never matches. Fix: use the id. [tested]
+- Using the skill name: warns and never matches. Fix: use the id. [tested prod v38 2026-12-09]
 - `value` as a string is a schema error. [validator 2026-12-08]
 
 ### Branch notes

@@ -32,10 +32,10 @@ Not tested yet: the PATCH order endpoint and area ordering. [not yet tested]
 
 ## Pitfalls
 
-- Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested]
-- Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested v38]
+- Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested prod v38 2026-12-09]
+- Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested prod v38 2026-12-09]
 - Previously published worlds need a republish to use new game-mode ordering (Alpha Sep 23 note). [tested alpha]
-- Arrays are not reorder targets; integer-key objects must stay ascending. [tested]
+- Arrays are not reorder targets; integer-key objects must stay ascending. [tested prod v38 2026-12-09]
 
 ## Branch notes
 

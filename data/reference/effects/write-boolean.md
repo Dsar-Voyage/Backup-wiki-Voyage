@@ -59,9 +59,9 @@ Same shape on prod, beta and alpha.
 ## Related
 
 - [`write-number`](write-number.md), `write-string`, `write-array`
-- [`../conditions/read-boolean.md`](../conditions/read-boolean.md)
-- [`../components/narrative-event.md`](../components/narrative-event.md)
-- [`../systems/trigger-phases.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [`../systems/trigger-recipes.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
+- [``read-boolean` condition`](../conditions/read-boolean.md)
+- [``NarrativeEvent` record`](../components/narrative-event.md)
+- [`Trigger phases and same-turn order`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [`Trigger recipes`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
 
 ## Evidence
 

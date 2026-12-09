@@ -39,7 +39,7 @@ Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from 
 
 - Tested on a private production test world (engine v38), Dec 8-9, 2026: `lose-game` used the `lose` instruction text, whose requested closing sentence became the last line of the final story. The game then showed a "You Lost" banner with "Click to play again" and a Play Again button; the Abilities, Skills and Items buttons disappeared. After any ending the send button was disabled.
 - Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc.
-- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this library).
+- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this wiki).
 
 ## Pitfalls
 

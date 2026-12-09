@@ -97,7 +97,7 @@ Players can switch to Gemini TTS in their own settings. World Voice settings do 
 
 Two releases changed how voices are picked. The notes below are quoted verbatim from Voyage's patch notes.
 
-**Production and Beta 2.64.0** ([Prod, December 5](../prod/changelog.html#r-1578863514242646037), [Beta, December 4](../beta/changelog.html#r-1578587222721175732)):
+**Production and Beta 2.64.0** ([Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037), [Beta, December 4](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1578587222721175732)):
 
 > "Creators can now add tags to a World Voice (for example, "dwarf" or "dwarf" and "female"), and characters generated during play who match those tags will automatically speak with that voice."
 
@@ -105,11 +105,11 @@ The same release fixed a voice mix-up:
 
 > "Fixed an issue where characters could be given a mismatched voice, such as a goblin voice for a human, in worlds with many characters."
 
-**Alpha, December 3, 2026** ([Alpha, December 3](../alpha/changelog.html#r-1578212404767227915)):
+**Alpha, December 3, 2026** ([Alpha, December 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1578212404767227915)):
 
 > "Add `tags` to your `worldVoices` entries to help new characters get a matching voice from their first line. Existing characters keep their voices."
 
-**Alpha, December 7, 2026** ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)):
+**Alpha, December 7, 2026** ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)):
 
 > "Creators can use `exact: <description>` in a World Voice's `voiceTag` to give every character who uses it the same base voice."
 
@@ -155,4 +155,4 @@ The validator already knows the field on all three branches. Its type for `World
 - On alpha since December 7, 2026, `exact: <description>` in a `voiceTag` gives every character who uses the voice the same base voice.
 - The validator checks the playback `effects` for types only; `reverb.space` must be `room`, `hall` or `cavern`.
 
-**Read more:** [Voice tag list](../reference/voice-tags.md), [Music and audio](../reference/music-and-audio.md), [Character creation](../guides/character-creation.md), [What players control](../guides/player-settings.md), [WorldVoice](../prod/records/WorldVoice.html).
+**Read more:** [Voice tag list](voice-tags.md), [Music and audio](music-and-audio.md), [Character creation](character-creation.md), [What players control](player-settings.md), [WorldVoice](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/WorldVoice.html).

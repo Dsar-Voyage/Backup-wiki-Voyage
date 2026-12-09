@@ -30,14 +30,14 @@ Bare `end-game` validates by itself on prod, beta and alpha (draft and publish f
 ### How it works in play
 
 - Tested on a private production test world (engine v38), Dec 8-9, 2026: the turn finished, the story closed with the `end` instruction's closing sentence as its last line, a banner "The Game Is Over" with "Click to play again" and a Play Again button showed, and the Abilities, Skills and Items buttons disappeared. [tested prod v38 2026-12-09]
-- The text box still took typing, but the send button was disabled and Enter did nothing, so play is over in practice. [tested]
-- With the `end` instructions empty (`""`) the ending still came, closed by a short narrator paragraph. You get no say over the last lines that way. [tested]
+- The text box still took typing, but the send button was disabled and Enter did nothing, so play is over in practice. [tested prod v38 2026-12-09]
+- With the `end` instructions empty (`""`) the ending still came, closed by a short narrator paragraph. You get no say over the last lines that way. [tested prod v38 2026-12-09]
 - The patch note says the final story text appears, input is locked and Play Again starts a fresh room. [patch note, untested]
-- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this library does not test multiplayer), what `endScope` defaults to, and which players `players` covers. [not yet tested]
+- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this wiki does not test multiplayer), what `endScope` defaults to, and which players `players` covers. [not yet tested]
 
 ### Pitfalls
 
-- **Empty `end` text** still ends the game but gives a generic closing paragraph. Write the instruction. [tested]
+- **Empty `end` text** still ends the game but gives a generic closing paragraph. Write the instruction. [tested prod v38 2026-12-09]
 - **Wrong enum value:** `game-state.schema.invalid-value`. Use only the listed values. [validator 2026-12-08]
 - **Not `game-over`.** That type is unknown to the validator. [validator 2026-12-08]
 

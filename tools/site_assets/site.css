@@ -253,7 +253,8 @@ pre code{background:none;padding:0;font-size:inherit;border-radius:0}
 .hub-body{min-width:0}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 0 8px}
 .hero h1{font-size:clamp(2.5rem,5.6vw,4.1rem);letter-spacing:-.02em;margin:0 0 16px;max-width:16ch}
-.hero-lead{font-size:1.2rem;line-height:1.55;color:var(--text-2);max-width:58ch;margin:0 0 30px;text-wrap:pretty}
+.hero-lead{font-size:1.2rem;line-height:1.55;color:var(--text-2);max-width:58ch;margin:0 0 14px;text-wrap:pretty}
+.hero-audience{font-size:15px;line-height:1.55;color:var(--text-3);max-width:62ch;margin:0 0 28px;text-wrap:pretty}
 .hero-search{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;height:58px;padding:0 14px 0 20px;border-radius:999px;
   background:var(--surface);border:1px solid var(--line-2);color:var(--text-3);font-size:16.5px;text-align:left;cursor:text;transition:background-color .2s,border-color .2s}
 .hero-search:hover{background:var(--surface-2);border-color:color-mix(in srgb,var(--accent) 45%,transparent);text-decoration:none}
@@ -263,6 +264,22 @@ pre code{background:none;padding:0;font-size:inherit;border-radius:0}
 .hero .hero-actions{justify-content:center;margin:22px 0 0}
 .hero-facts{margin:20px 0 0;font-size:14px;color:var(--text-3);max-width:62ch}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:52px 0 0}
+/* the home page's note for first-time readers */
+.welcome{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:6px 32px;margin:48px 0 0;padding:24px 28px 20px;border-radius:var(--r-lg);background:var(--raised);border:1px solid var(--line-2)}
+.welcome h2{margin:0;font-size:1.55rem}
+.welcome-list{margin:0;display:grid;gap:8px}
+.welcome-list>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:2px 16px;align-items:baseline}
+.welcome-list dt{font-weight:600;font-size:15px;color:var(--text)}
+.welcome-list dd{margin:0;font-size:15px;line-height:1.55;color:var(--text-2)}
+.welcome-list .badge{margin:1px 4px 1px 0}
+.welcome-news{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:var(--text-3)}
+.welcome-news a{font-weight:600}
+.welcome+.tiles{margin-top:28px}
+@media (max-width:760px){
+  .welcome{grid-template-columns:minmax(0,1fr);padding:18px 18px 16px;margin-top:36px}
+  .welcome-list{gap:12px}
+  .welcome-list>div{grid-template-columns:minmax(0,1fr)}
+}
 .tile{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:16px 18px;border-radius:var(--r-lg);background:var(--surface);color:var(--text);
   transition:background-color .2s,transform .15s var(--ease)}
 .tile:hover{background:var(--surface-2);text-decoration:none}
@@ -378,7 +395,8 @@ pre code{background:none;padding:0;font-size:inherit;border-radius:0}
   h2{font-size:1.55rem}
   .facts{gap:8px 20px}
   .hero{padding-top:28px}
-  .hero-lead{font-size:1.06rem;margin-bottom:24px}
+  .hero-lead{font-size:1.06rem;margin-bottom:12px}
+  .hero-audience{margin-bottom:22px}
   .hero-search{height:52px;font-size:15.5px;padding:0 12px 0 16px}
   .hero-search kbd{display:none}
   .hero .hero-actions{width:100%}
@@ -632,3 +650,6 @@ tr:target td{background:var(--accent-wash)}
 a.type-link{text-decoration:none}
 @media (hover:none){.field-link{opacity:.7}}
 @media (prefers-reduced-motion:reduce){.field-link{transition:none}}
+
+/* Lazy-loaded API contracts wrap long lines instead of scrolling sideways on phones. */
+pre.contract{white-space:pre-wrap;overflow-wrap:anywhere;max-height:40rem}

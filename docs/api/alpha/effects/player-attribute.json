@@ -154,7 +154,7 @@
       "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a starter-world trigger with the same effect validated at draft and publish on all three.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
@@ -208,9 +208,9 @@
       "section": "Pitfalls",
       "text": "- Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999).",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -221,7 +221,7 @@
       "text": "Same shape on prod, beta and alpha. The patch notes say progression triggers can change level, XP, existing skills or attributes, \"including normal level-up rewards\" (prod 2026-09-14).",
       "evidence": "patch",
       "date": "2026-09-14",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

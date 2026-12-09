@@ -20,7 +20,7 @@ Checks whether an NPC is in combat. Use it for fight-only rules or to start boss
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 ### Shape
 
@@ -29,21 +29,19 @@ An entry in the `conditions` list of a trigger (`triggerDefinitions` in the worl
 - `operator`: `equals`, `notEquals`. Required. [validator 2026-12-08]
 - `value`: boolean, required. [validator 2026-12-08]
 
-Minimal example (probed condition): [validator 2026-12-08]
-
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (large-world combat tests, about 55 games, v37, 2026-11-14): `npc-in-combat` on `anySceneNPC` is true only on turns with an exchange of blows. Heal and lull turns inside a fight read false; after a narrated bout ends it can stay true for several quiet turns. [tested v37 2026-11-14] [retest due]
-- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it. [tested]
+- Tested (large-world combat tests, about 55 games, v37, 2026-11-14): `npc-in-combat` on `anySceneNPC` is true only on turns with an exchange of blows. Heal and lull turns inside a fight read false; after a narrated bout ends it can stay true for several quiet turns. [tested prod v37 2026-11-14] [retest due]
+- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it. [tested prod v37 2026-11-14] [retest due]
 - A trigger with this condition and a `music-track-set` `Fighting` effect validated on prod, beta and alpha (stock catalog in place). Alpha notes give boss music as a use. [validator 2026-12-08]
 
 Still needs a live test: behavior on v38; per-NPC selector `anySceneNPC` vs a named id. [not yet tested]
 
 ### Pitfalls
 
-- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window. [tested]
+- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window. [tested prod v37 2026-11-14] [retest due]
 - `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-08]
 
 ### Branch notes

@@ -20,7 +20,7 @@ Marks a realm, region, location, faction or NPC as known or unknown to the party
 
 ### Where it lives
 
-A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It sets the live known flag whose starting value is `initialKnown` (on alpha, `Discovery.initialKnown`). The `known-entity` condition reads it. On alpha the effect does not rewrite `Discovery.initialKnown` in the save (live play, Dec 9, 2026). [tested alpha 2026-12-09]
+A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It sets the live known flag whose starting value is `initialKnown` (on alpha, `Discovery.initialKnown`). The `known-entity` condition reads it. On alpha the effect does not rewrite `Discovery.initialKnown` in the save (live play, Dec 9, 2026). [tested alpha v39 2026-12-09]
 
 ### Shape
 
@@ -29,22 +29,22 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### How it works in play
 
 - Live prod v38 test, Dec 2026: `set` false on a location the party had already seen changed nothing visible; it stayed in the journal. To take a location away use `location-hidden`. [tested prod v38 2026-12]
-- Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP. [tested]
-- Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known. [tested]
+- Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP. [tested alpha v39 2026-12-09]
+- Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known. [tested alpha v39 2026-12-09]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `set` true on an unknown location from a typed (planning-phase) trigger. A planning-phase `known-entity` condition read false on that same turn and true on the next turn and every later turn. After the turn the map named the location (one "Unknown" pin took its name). No discovery card or notice appeared. The save's `Discovery.initialKnown` stayed false. [tested alpha v39 2026-12-09]
 - Not tested yet: `toggle`, `set` true on a faction or NPC from a trigger, and `set` true on a region on alpha. [not yet tested]
 
 ### Pitfalls
 
 - **An area id** draws the warning `game-state.invariant.invalid-reference`: "references missing known NPCs, factions, realms, regions, or locations". It is only a warning, so the world still validates and the effect points at nothing. [validator 2026-12-08]
-- **Hidden wins over known.** A known but hidden location stays off the map and journal; use `location-hidden`. [tested]
-- **Realms and regions** have no hidden effect; `known-entity` is the only trigger control. [tested]
-- **Same-turn reads:** a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later. [tested]
-- **No notice:** the reveal is silent (no card); have the story or a story note say what the party learned. [tested]
+- **Hidden wins over known.** A known but hidden location stays off the map and journal; use `location-hidden`. [tested alpha v39 2026-12-09]
+- **Realms and regions** have no hidden effect; `known-entity` is the only trigger control. [tested alpha v39 2026-12-09]
+- **Same-turn reads:** a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later. [tested alpha v39 2026-12-09]
+- **No notice:** the reveal is silent (no card); have the story or a story note say what the party learned. [tested alpha v39 2026-12-09]
 
 ### Branch notes
 
-Same on prod, beta and alpha. On alpha the starting flag moves into the `Discovery` component (`initialKnown`); the effect is unchanged, and live play on alpha v39 (Dec 9, 2026) matched prod. Related notes: region discovery by mention (alpha Oct 28, beta Oct 29, prod Nov 2, 2026). [tested prod v39 2026-12-09]
+Same on prod, beta and alpha. On alpha the starting flag moves into the `Discovery` component (`initialKnown`); the effect is unchanged, and live play on alpha v39 (Dec 9, 2026) matched prod. Related notes: region discovery by mention (alpha Oct 28, beta Oct 29, prod Nov 2, 2026). [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).

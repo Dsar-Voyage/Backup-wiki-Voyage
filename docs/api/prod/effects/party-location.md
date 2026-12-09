@@ -29,21 +29,21 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, planning-phase triggers that set `party-location` and `party-area` together: [tested alpha v39 2026-12-09]
 
-- The narration won over the effect. At a cave, "I climb aboard the Drifting Barge." fired a trigger that set the party to the barge location and its deck. The narrator wrote that no barge was there; the header, the narration and the party's saved position (Party `Transform.parentId` = the cave's area, `ridingVehicle` false) stayed at the cave. Only the state-phase `party-location` and `party-area` conditions read the barge that turn. [tested]
-- At the barge, the same trigger matched the place the party was already in; afterwards the Party's `ridingVehicle` flag was true (the narration had the player land on the deck, so the source of the flag is not isolated). [tested]
-- Other uses ("I head home to Glassmarket Square.", "I take the road to Heron Ferry ...") ended where the trigger said, but the action text asked for the same trip, and the engine's own travel (Travel Update card) ran before the trigger. The effect alone was not isolated. [tested]
+- The narration won over the effect. At a cave, "I climb aboard the Drifting Barge." fired a trigger that set the party to the barge location and its deck. The narrator wrote that no barge was there; the header, the narration and the party's saved position (Party `Transform.parentId` = the cave's area, `ridingVehicle` false) stayed at the cave. Only the state-phase `party-location` and `party-area` conditions read the barge that turn. [tested alpha v39 2026-12-09]
+- At the barge, the same trigger matched the place the party was already in; afterwards the Party's `ridingVehicle` flag was true (the narration had the player land on the deck, so the source of the flag is not isolated). [tested alpha v39 2026-12-09]
+- Other uses ("I head home to Glassmarket Square.", "I take the road to Heron Ferry ...") ended where the trigger said, but the action text asked for the same trip, and the engine's own travel (Travel Update card) ran before the trigger. The effect alone was not isolated. [tested alpha v39 2026-12-09]
 
-Related facts from the wiki and field notes: [tested]
+Related facts from the wiki and field notes: [tested alpha v39 2026-12-09]
 
-- The engine applies the player's own movement before triggers run. Key one-shot moves on the `party-location` condition, not on the old area. [tested]
-- In v38, location values are ids: a script's `check({ type: "party-location" })` returned the location id, not its name. (A v37 field notes note says the condition took names only, and a `regex` value was treated as a name and drew a validator warning; compare ids on v38 and re-test.) [validator 2026-12-08]
-- Test plan: set the effect from a typed trigger whose action text does not travel ("I wait"), confirm the location, the area and the scene strip afterward, and whether NPCs outside the party stay behind. [tested]
+- The engine applies the player's own movement before triggers run. Key one-shot moves on the `party-location` condition, not on the old area. [tested alpha v39 2026-12-09]
+- In v38, location values are ids: a script's `check({ type: "party-location" })` returned the location id, not its name. (A v37 field notes note says the condition took names only, and a `regex` value was treated as a name and drew a validator warning; compare ids on v38 and re-test.) [tested alpha v39 2026-12-09]
+- Test plan: set the effect from a typed trigger whose action text does not travel ("I wait"), confirm the location, the area and the scene strip afterward, and whether NPCs outside the party stay behind. [tested alpha v39 2026-12-09]
 
 ### Pitfalls
 
 - **Names versus ids.** v38 values are ids. A script that compares to a name never matches. [tested v38]
-- **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested]
-- **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested]
+- **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested alpha v39 2026-12-09]
+- **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested alpha v39 2026-12-09]
 - **The narrator can undo it** (alpha v39): when the turn's narration keeps the party where it was, the move does not stick, although same-turn state-phase conditions see the new place. Pair the move with a story note or an action that agrees with it. [tested alpha v39]
 - **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-08]
 

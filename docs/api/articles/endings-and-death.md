@@ -20,7 +20,7 @@ A Voyage game can end in two ways: a trigger fires an ending effect, or the part
 
 ## The endGame setting
 
-[`endGame`](../prod/settings/endGame.html) sits in `initialGameState` next to the other world settings. It holds three objects, one per outcome. Each has an `endCondition` and `instructions` for the narrator.
+[`endGame`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/endGame.html) sits in `initialGameState` next to the other world settings. It holds three objects, one per outcome. Each has an `endCondition` and `instructions` for the narrator.
 
 | Key | `endCondition` | Blank-world `instructions` (summary) |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Keep all three objects, and keep each `endCondition` equal to its key. Both surv
 
 ## The death setting
 
-[`death`](../prod/settings/death.html) has two required fields:
+[`death`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/death.html) has two required fields:
 
 | Field | Type | Blank-world value |
 | --- | --- | --- |
@@ -51,16 +51,16 @@ Keep all three objects, and keep each `endCondition` equal to its key. Both surv
 
 Leaving out `instructions` fails with ``Expecting string at 0.death.instructions``, and leaving out the whole setting fails too. An extra field such as `resurrectionInstructions` only draws the warning `game-state.schema.unknown-field` ("may have no effect"). All three branches answered the same way.
 
-**What `instructions` is for.** Studio now labels `death.instructions` "Resurrection instructions". The notes say this text guides successful revivals and the party's final ending in permadeath games, not ordinary injury or death scenes ([Alpha, September 23](../alpha/changelog.html#r-1552452221453737997), [Beta, September 25](../beta/changelog.html#r-1553182215486050366), [Prod, September 28](../prod/changelog.html#r-1554225141062307870)). The knockout text became the default for new worlds in October; existing worlds keep the text they saved ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)).
+**What `instructions` is for.** Studio now labels `death.instructions` "Resurrection instructions". The notes say this text guides successful revivals and the party's final ending in permadeath games, not ordinary injury or death scenes ([Alpha, September 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1552452221453737997), [Beta, September 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1553182215486050366), [Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)). The knockout text became the default for new worlds in October; existing worlds keep the text they saved ([Alpha, October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560843112602017953)).
 
-**The health resource carries death rules too.** The blank world's `health` [Resource](../prod/records/Resource.html) (`isHealth: true`) has `usageInstructions` that say, among other things:
+**The health resource carries death rules too.** The blank world's `health` [Resource](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Resource.html) (`isHealth: true`) has `usageInstructions` that say, among other things:
 
 - positive healing clears Near Death or Dying;
 - in non-permadeath games, explicit healing from an NPC, player action, item, spell or story event can revive a Dead character, but passive recharge and ordinary rest cannot;
 - in permadeath games, a Dead character cannot be revived;
 - Recover and Revive restore 35% of maximum health.
 
-If you rewrite that text, keep the death rules your world needs. In our tests, health losses followed the health resource's `usageInstructions` (including its "Don't Deduct Health When" list), not the wording of the action-resolution instructions (`generateActionInfo`), and a narrated injury counted as a deduction. See [How damage and healing are calculated](../engine/combat-damage.md) for the numbers.
+If you rewrite that text, keep the death rules your world needs. In our tests, health losses followed the health resource's `usageInstructions` (including its "Don't Deduct Health When" list), not the wording of the action-resolution instructions (`generateActionInfo`), and a narrated injury counted as a deduction. See [How damage and healing are calculated](combat-damage.md) for the numbers.
 
 ### What happens at 0 health
 
@@ -80,19 +80,19 @@ In a December 2026 prod test, a trigger set the player's health to 0 in a world 
 
 Health stayed at 0 through all of it. The game setup still offered no permadeath choice to the player; the world setting alone decided it.
 
-A [`player-resource`](../conditions.html#c-player-resource) condition on `health` with `lessThanOrEqual` 0 matched on the turn health reached 0. The narration did not need to describe a wound: the story said only that the character's legs gave way.
+A [`player-resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-player-resource) condition on `health` with `lessThanOrEqual` 0 matched on the turn health reached 0. The narration did not need to describe a wound: the story said only that the character's legs gave way.
 
 ### Permadeath in the patch notes
 
 We played one permadeath game; the flow is above. In December 2026 prod tests, with `permadeath` false and with it true, the game setup offered no permadeath choice: Customize Settings held only Difficulty (Very Easy, Easy, Medium as the default, Hard, Very Hard), Narration (Synced or Independent) and Narration Speed. The notes say:
 
-- Near Death, Dying and Dead are consistent across combat, character details, narration, prompts and multiplayer. Recovery restores 35% health when allowed, and permanent party deaths receive a shared ending ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
-- Permadeath produces an AI-written denouement instead of a canned paragraph ([Prod, August 25](../prod/changelog.html#r-1541961897086160986); [Alpha, August 19](../alpha/changelog.html#r-1539765243918684195)).
-- In solo permadeath worlds, the downed flow shows Continue at the right time, so the player moves on into the final death turn instead of recovering ([Beta, May 7](../beta/changelog.html#r-1501987890274766938)).
-- The recovery prompt appears in the story feed, and the input bar stays editable while dying or dead; revive narration focuses on the death or revival itself ([Beta, May 21](../beta/changelog.html#r-1507098036038402221)).
-- Same-turn damage and healing resolve as one total, which prevents incorrect revivals ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
+- Near Death, Dying and Dead are consistent across combat, character details, narration, prompts and multiplayer. Recovery restores 35% health when allowed, and permanent party deaths receive a shared ending ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
+- Permadeath produces an AI-written denouement instead of a canned paragraph ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986); [Alpha, August 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1539765243918684195)).
+- In solo permadeath worlds, the downed flow shows Continue at the right time, so the player moves on into the final death turn instead of recovering ([Beta, May 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1501987890274766938)).
+- The recovery prompt appears in the story feed, and the input bar stays editable while dying or dead; revive narration focuses on the death or revival itself ([Beta, May 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1507098036038402221)).
+- Same-turn damage and healing resolve as one total, which prevents incorrect revivals ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
 
-Worlds can also set music for the `near-death`, `dying`, `dead` and `recovery` moments; see [Music and audio](../reference/music-and-audio.md).
+Worlds can also set music for the `near-death`, `dying`, `dead` and `recovery` moments; see [Music and audio](music-and-audio.md).
 
 ## The ending effects
 
@@ -105,13 +105,13 @@ Three trigger effects end a game. The validator gives all three the same shape o
 
 | Effect | Outcome |
 | --- | --- |
-| [`win-game`](../effects.html#e-win-game) | Win |
-| [`lose-game`](../effects.html#e-lose-game) | Loss |
-| [`end-game`](../effects.html#e-end-game) | Neutral end |
+| [`win-game`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-win-game) | Win |
+| [`lose-game`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-lose-game) | Loss |
+| [`end-game`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-end-game) | Neutral end |
 
 Both extra fields are optional; the bare `{ "type": "win-game" }` validates. Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`. There is no `game-over` effect.
 
-The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room ([Beta, July 20](../beta/changelog.html#r-1528853176541774045); [Alpha, July 15](../alpha/changelog.html#r-1527077397554528467)). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. In a December 2026 prod test, each effect used its own instruction: `win-game` the `win` text, `lose-game` the `lose` text and `end-game` the `end` text. Each text asked for a different closing sentence, and that sentence was the last line of the final story every time. The game then showed a banner ("You Won", "You Lost" or "The Game Is Over", each with "Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. After `end-game` the text box still took typing, but the send button was disabled and pressing Enter did nothing, so play is over in practice.
+The effects arrived with Studio's "End of Game Rules". The notes say that when an ending fires, the turn finishes, the final story text appears, gameplay input is locked, and Play Again starts a fresh room ([Beta, July 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1528853176541774045); [Alpha, July 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1527077397554528467)). The stored prod notes start in August, after this release, but prod's validator accepts all three effects. In a December 2026 prod test, each effect used its own instruction: `win-game` the `win` text, `lose-game` the `lose` text and `end-game` the `end` text. Each text asked for a different closing sentence, and that sentence was the last line of the final story every time. The game then showed a banner ("You Won", "You Lost" or "The Game Is Over", each with "Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. After `end-game` the text box still took typing, but the send button was disabled and pressing Enter did nothing, so play is over in practice.
 
 With the `end` instructions left empty (`""`), the ending still came: the narrator closed the scene with a short paragraph that read like a soft ending ("The morning, and the story, close on a good ring."), and the same banner followed. Empty text works, but it gives you no say over the last lines.
 
@@ -123,7 +123,7 @@ The ending effects validated in all three places that take effects:
 
 ## Example triggers
 
-These records validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. They use the [starter world](../guides/save-a-world.md), which holds the quest `ques0001`. Validation shows the records are well formed. It does not show how they play.
+These records validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. They use the [starter world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/build.html#starter), which holds the quest `ques0001`. Validation shows the records are well formed. It does not show how they play.
 
 ### Win when a quest completes
 
@@ -143,11 +143,11 @@ These records validated with no errors or warnings at the draft and publish stag
 }
 ```
 
-[`quests-completed`](../conditions.html#c-quests-completed) with `"operator": "contains", "value": "ques0001"` works in place of [`quest-status`](../conditions.html#c-quest-status). A shorter route also validated: put `{ "type": "win-game" }` in the quest's own `onCompleteEffects`. See [Quests and story arcs](../guides/quests-and-arcs.md) for how quests complete.
+[`quests-completed`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-quests-completed) with `"operator": "contains", "value": "ques0001"` works in place of [`quest-status`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-quest-status). A shorter route also validated: put `{ "type": "win-game" }` in the quest's own `onCompleteEffects`. See [Quests and story arcs](quests-and-arcs.md) for how quests complete.
 
 ### Lose when health reaches 0
 
-No condition reads the party's health as a whole: the validator rejects `player-health`, `player-health-percent` and `party-size`. [`player-resource`](../conditions.html#c-player-resource) with the blank world's `health` resource is the closest fit:
+No condition reads the party's health as a whole: the validator rejects `player-health`, `player-health-percent` and `party-size`. [`player-resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-player-resource) with the blank world's `health` resource is the closest fit:
 
 ```json
 {
@@ -181,30 +181,30 @@ The `resource` value is the resource's id. A missing id, such as `stamina` on a 
 }
 ```
 
-An [AI playtest](../guides/ai-playtests.md) can stop when a named trigger fires (`stopWhen` `trigger-fired`), so it can reach an ending trigger without you playing to the end.
+An [AI playtest](ai-playtests.md) can stop when a named trigger fires (`stopWhen` `trigger-fired`), so it can reach an ending trigger without you playing to the end.
 
 ## Multiplayer: endScope and othersOutcome
 
-We never test multiplayer, so this section comes only from the validator and the notes. Which multiplayer choices belong to players and hosts is in [Game modes and difficulty](../guides/game-modes.md#what-players-and-hosts-choose).
+We never test multiplayer, so this section comes only from the validator and the notes. Which multiplayer choices belong to players and hosts is in [Game modes and difficulty](game-modes.md#what-players-and-hosts-choose).
 
 - `endScope` takes `game` or `players`. The notes say `endScope: game` ends the whole game.
-- `othersOutcome` takes `won`, `lost` or `ended`. The notes say `othersOutcome: ended` gives everyone else in multiplayer a neutral ending instead of winning ([Beta, July 20](../beta/changelog.html#r-1528853176541774045)).
+- `othersOutcome` takes `won`, `lost` or `ended`. The notes say `othersOutcome: ended` gives everyone else in multiplayer a neutral ending instead of winning ([Beta, July 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1528853176541774045)).
 
 Our sources don't say which players `players` covers, or what `endScope` defaults to when it is left out. For `othersOutcome`, the note's wording ("instead of winning") implies that without it, the other players of a `win-game` share the win; we have not checked this. Each value of both fields validated on all three branches: `endScope: game` alone, and the combinations `players` + `won`, `players` + `lost`, `players` + `ended` and `game` + `ended`.
 
 ## Death, defeat and NPCs
 
-The engine tracks NPC health and death on its own; see [NPC records](../engine/npc-records.md) for what the NPC-update pass may report. The conditions [`npc-health`](../conditions.html#c-npc-health) and [`npc-health-percent`](../conditions.html#c-npc-health-percent) and the `npc-health` effect read and change an NPC's health.
+The engine tracks NPC health and death on its own; see [NPC records](npc-records.md) for what the NPC-update pass may report. The conditions [`npc-health`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-health) and [`npc-health-percent`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-health-percent) and the `npc-health` effect read and change an NPC's health.
 
 **From the patch notes (not tested by us):**
 
-- Dead NPCs no longer follow the party to the next scene ([Prod, December 2](../prod/changelog.html#r-1577843894308306964); [Beta, November 30](../beta/changelog.html#r-1577047371785703614); [Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)).
-- On alpha, NPCs that are successfully subdued keep their health and show as Subdued ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)). Prod and beta notes don't list this yet.
-- New living NPCs no longer take the identity of an NPC who already died ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)), and a new enemy that shares a name with a defeated one no longer appears already dead ([Prod, December 5](../prod/changelog.html#r-1578863514242646037)).
-- Companions healed by a trigger in the same turn are no longer described as Near Death or shown as downed ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)).
-- The Assistant and in-game Studio can revive dead, dying or incapacitated NPCs, restoring at least 35% of maximum health and marking them as recovering ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)). Revived NPCs are no longer treated as permanently recovering ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)).
-- Triggers can affect only the NPCs that met their conditions, for example to revive just the companion who went down ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)).
-- On alpha, dead characters' portraits turn grayscale and return to color when revived ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)).
+- Dead NPCs no longer follow the party to the next scene ([Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964); [Beta, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1577047371785703614); [Alpha, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1577004416328933538)).
+- On alpha, NPCs that are successfully subdued keep their health and show as Subdued ([Alpha, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1577004416328933538)). Prod and beta notes don't list this yet.
+- New living NPCs no longer take the identity of an NPC who already died ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)), and a new enemy that shares a name with a defeated one no longer appears already dead ([Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)).
+- Companions healed by a trigger in the same turn are no longer described as Near Death or shown as downed ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)).
+- The Assistant and in-game Studio can revive dead, dying or incapacitated NPCs, restoring at least 35% of maximum health and marking them as recovering ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)). Revived NPCs are no longer treated as permanently recovering ([Prod, October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1559238294921945218)).
+- Triggers can affect only the NPCs that met their conditions, for example to revive just the companion who went down ([Prod, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1563268275587121212)).
+- On alpha, dead characters' portraits turn grayscale and return to color when revived ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)).
 
 **From our own tests on test worlds:**
 
@@ -228,4 +228,4 @@ Every probe on this page got the same answer on prod, beta and alpha: the `endGa
 - With `permadeath` true, 0 health led through Near Death and Dying (Continue only) to death, an epilogue that ended on the `lose` closing line, a "You Lost" banner and a locked text box.
 - The engine does not keep a downed NPC down when the player orders it to fight.
 
-**Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Quests and story arcs](../guides/quests-and-arcs.md), [NPC records](../engine/npc-records.md), [Trigger recipes](../guides/trigger-recipes.md), [AI playtests](../guides/ai-playtests.md).
+**Read more:** [How damage and healing are calculated](combat-damage.md), [Quests and story arcs](quests-and-arcs.md), [NPC records](npc-records.md), [Trigger recipes](trigger-recipes.md), [AI playtests](ai-playtests.md).

@@ -41,12 +41,12 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - **A story start whose only location is hidden** draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it. [validator 2026-12-08]
 - **No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition**; all fail as unknown types on every branch. [validator 2026-12-08]
 - **Hiding the place the party is in** shows no change until the party leaves (alpha v39, v37 notes agree). Do not expect the map to update that turn. [tested alpha v39]
-- **Hidden is not unknown:** the `known-entity` condition stays true for a hidden place. Track "hidden now" with your own flag if a trigger needs it, since no condition reads hidden. [tested]
+- **Hidden is not unknown:** the `known-entity` condition stays true for a hidden place. Track "hidden now" with your own flag if a trigger needs it, since no condition reads hidden. [tested alpha v39 2026-12-09]
 - **Do not check the save** (`Discovery.hidden`) to see whether a place is hidden on alpha: it did not show a hide set during play. [tested alpha]
 
 ### Branch notes
 
-Same on prod, beta and alpha; alpha v39 live play (Dec 9, 2026) matched prod for hide-wins-over-known and reveal. Hidden locations announced alpha Oct 14, beta Oct 16, prod Oct 19, 2026. On alpha the starting flag is `Discovery.hidden`; the validator also accepts `Discovery.hidden` on other entity kinds, which shows the schema allows it, not that the engine uses it. [tested prod v39 2026-12-09]
+Same on prod, beta and alpha; alpha v39 live play (Dec 9, 2026) matched prod for hide-wins-over-known and reveal. Hidden locations announced alpha Oct 14, beta Oct 16, prod Oct 19, 2026. On alpha the starting flag is `Discovery.hidden`; the validator also accepts `Discovery.hidden` on other entity kinds, which shows the schema allows it, not that the engine uses it. [tested alpha v39 2026-12-09]
 
 Evidence:
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).

@@ -17,7 +17,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.
 
 ## Where it lives
 
-`initialGameState.aiInstructions`, a top-level world setting. Shape: task name, then section name, then string. A blank world has all 17 tasks. Related text lives elsewhere: `narratorStyle`, [story-settings.md](story-settings.md), game modes' `instructions`, trait narrative effects and the health Resource's `usageInstructions`.
+`initialGameState.aiInstructions`, a top-level world setting. Shape: task name, then section name, then string. A blank world has all 17 tasks. Related text lives elsewhere: `narratorStyle`, [`storySettings` setting](story-settings.md), game modes' `instructions`, trait narrative effects and the health Resource's `usageInstructions`.
 
 ## Shape
 
@@ -94,11 +94,11 @@ Same 17 tasks, default text, limits and validator answers on prod, beta and alph
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [../systems/narrator-and-intents.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-and-intents.html)
-- [../systems/narrator-reliability.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
-- [story-settings.md](story-settings.md), [other-settings.md](other-settings.md), [encounter-elements.md](encounter-elements.md)
-- [author-seeds.md](author-seeds.md), [character-archetypes.md](character-archetypes.md), [location-archetypes.md](location-archetypes.md), [region-archetypes.md](region-archetypes.md)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [Narrator instructions and NPC intents](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-and-intents.html)
+- [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)
+- [`storySettings` setting](story-settings.md), [`otherSettings` setting](other-settings.md), [`encounterElements` setting](encounter-elements.md)
+- [`authorSeeds` setting](author-seeds.md), [`characterArchetypes` setting](character-archetypes.md), [`locationArchetypes` setting](location-archetypes.md), [`regionArchetypes` setting](region-archetypes.md)
 
 ## Evidence
 

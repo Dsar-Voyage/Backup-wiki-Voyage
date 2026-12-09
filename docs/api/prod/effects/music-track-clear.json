@@ -120,7 +120,7 @@
       "text": "Same on prod, beta and alpha. Announced with world music settings on alpha July 29 and beta August 3, 2026.",
       "evidence": "patch",
       "date": "2026-08-03",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

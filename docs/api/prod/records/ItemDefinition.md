@@ -70,10 +70,10 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2): [tested prod v38 2026-12-09]
 
-- Items in the story start's `startingItems` arrived equipped (gloves in the Hands slot); the inventory offered Equip and Unequip. [tested]
-- An equipped item's skill bonus showed in the skill level ("Level modifiers +5 from Climbing Gloves"); the check listed only the skill ("Athletics +6"). Unequipped, the bonus was gone (athletics 7 to 2, next check "+2"); re-equipped it was back to 7. [tested]
-- A Currency-category item was spent in a story purchase. [tested]
-- With `imageGenerationEnabled` and `tierGenerationEnabled` off, a story-made item had no image and no tier. [tested]
+- Items in the story start's `startingItems` arrived equipped (gloves in the Hands slot); the inventory offered Equip and Unequip. [tested prod v38 2026-12-09]
+- An equipped item's skill bonus showed in the skill level ("Level modifiers +5 from Climbing Gloves"); the check listed only the skill ("Athletics +6"). Unequipped, the bonus was gone (athletics 7 to 2, next check "+2"); re-equipped it was back to 7. [tested prod v38 2026-12-09]
+- A Currency-category item was spent in a story purchase. [tested prod v38 2026-12-09]
+- With `imageGenerationEnabled` and `tierGenerationEnabled` off, a story-made item had no image and no tier. [tested prod v38 2026-12-09]
 
 Oct 2026 live tests of trigger-run shops; field notes (v37): the narrator can hand items over itself and shops charged twice when a shop trigger and the engine's item update both read the same purchase; guard items and traits separately. [tested v37 2026-10] [retest due]
 
@@ -83,9 +83,9 @@ Not tested yet: `pickCount`, tier `bonusPolicy` limits (not enforced by the vali
 
 - `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. A slot must match the item's category (a Weapon with `slot: "head"` warns). [validator 2026-12-08]
 - An unknown `tier` is a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."), not an error (Prod Dec 2). `itemSettings.tiers` is required; without it error `item-tier`. [validator 2026-12-08]
-- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [tested]
+- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [validator 2026-12-08]
 - Keep `currencyName` filled in (blank items bug, Prod Nov 13). [tested prod]
-- The item catalog as a whole is limited to 350,000 characters. [tested]
+- The item catalog as a whole is limited to 350,000 characters. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

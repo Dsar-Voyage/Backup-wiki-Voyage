@@ -19,15 +19,13 @@ Compares the in-game day counter ("Day N"). Use it for calendar events, day wind
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the day effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
 
 ### Shape
 
 - `type`: `"day"`. [validator 2026-12-08]
 - `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-08]
 - `value`: number, required. [validator 2026-12-08]
-
-Minimal example (probed condition): [validator 2026-12-08]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -36,14 +34,14 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (v38, prod, Dec 8-9, 2026): a planning-phase script saw the day from before the turn's time change, and a state-phase script saw it after. On a "I sleep until morning" turn the planning line read day 1 and the state line day 2. [tested prod v38 2026-12-09]
 - Tested (Sep 2026): the day counter held at Day 1 across about 800 km of flight; the narration of time passing is what moves it. [tested 2026-09]
 - A typed day window on a dispatcher keeps it asleep outside its rows (field notes, v37, 2026-10). [tested v37 2026-10] [retest due]
-- A state-phase script cannot see last turn's day once the planning phase changed it; keep your own copy of last turn's value. [tested]
+- A state-phase script cannot see last turn's day once the planning phase changed it; keep your own copy of last turn's value. [tested prod v38 2026-12-09]
 
 Still needs a live test: typed condition (not script `check`) in planning vs state phase on v38. [not yet tested]
 
 ### Pitfalls
 
-- The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it. [tested]
-- A script killed mid-turn once left the clock about 20 days behind the story. Fix: give the clock a catch-up path. [tested]
+- The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it. [tested prod v38 2026-12-09]
+- A script killed mid-turn once left the clock about 20 days behind the story. Fix: give the clock a catch-up path. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

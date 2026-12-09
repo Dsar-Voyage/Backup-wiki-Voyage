@@ -36,7 +36,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ## How it works in play
 
-Not tested yet by this library: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `../systems/portrait-swaps.md`; they are not repeated here.
+Not tested yet by this wiki: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `Portrait swaps: changing an NPC's picture during play`; they are not repeated here.
 
 ## Pitfalls
 

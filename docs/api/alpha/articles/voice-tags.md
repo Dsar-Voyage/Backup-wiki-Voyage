@@ -12,17 +12,17 @@ evidence:
   - "Live play in one large world, Oct 2026: a human character on male goblin chaotic sounded too raspy; male young charismatic with pitch raised by 2 fixed it"
 summary: "The voiceTag values seen in real worlds, where a voiceTag goes, what the validator checks, and which tags we have heard in play."
 ---
-A `voiceTag` picks the base voice a character speaks with. The official agent guide says it "matches a base voice by description from Voyage's curated cast". Voyage has not published that cast, and neither the agent guide nor the OpenAPI contract lists the tags. This page lists the values we found in real worlds, so you have a starting set. How World Voices shape a voice (speed, effects, the December 2026 `tags` and `exact:` features) is in [Voices and voice tags](../reference/voices.md).
+A `voiceTag` picks the base voice a character speaks with. The official agent guide says it "matches a base voice by description from Voyage's curated cast". Voyage has not published that cast, and neither the agent guide nor the OpenAPI contract lists the tags. This page lists the values we found in real worlds, so you have a starting set. How World Voices shape a voice (speed, effects, the December 2026 `tags` and `exact:` features) is in [Voices and voice tags](voices.md).
 
 ## Where a voiceTag goes
 
 | Record | Field | Notes |
 | --- | --- | --- |
-| [`WorldVoice`](../prod/records/WorldVoice.html) | `voiceTag` | A reusable voice. Assign it with `worldVoiceId`. Set `exposeInCharacterCreation: true` to offer it in the player's voice picker (agent guide). |
-| [`NPC`](../prod/records/NPC.html) | `voiceTag`, or `worldVoiceId` | 1,026 surveyed NPC records had a `voiceTag`; 410 had a `worldVoiceId`. |
-| [`PremadeCharacter`](../prod/records/PremadeCharacter.html) | `voiceTag`, or `worldVoiceId` | 98 of 103 surveyed premades had a `voiceTag`. |
+| [`WorldVoice`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/WorldVoice.html) | `voiceTag` | A reusable voice. Assign it with `worldVoiceId`. Set `exposeInCharacterCreation: true` to offer it in the player's voice picker (agent guide). |
+| [`NPC`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/NPC.html) | `voiceTag`, or `worldVoiceId` | 1,026 surveyed NPC records had a `voiceTag`; 410 had a `worldVoiceId`. |
+| [`PremadeCharacter`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/PremadeCharacter.html) | `voiceTag`, or `worldVoiceId` | 98 of 103 surveyed premades had a `voiceTag`. |
 
-Players making a custom character can choose a voice, or leave it on Automatic ([Alpha, May 18](../alpha/changelog.html#r-1506037171130335232)). New characters created after a world update get the updated voices ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
+Players making a custom character can choose a voice, or leave it on Automatic ([Alpha, May 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1506037171130335232)). New characters created after a world update get the updated voices ([Prod, October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)).
 
 ## What the validator checks
 
@@ -37,10 +37,10 @@ So a typo validates. Which of `voiceTag` and `worldVoiceId` wins when a record h
 
 Every listed value follows one pattern: a gender word (`female`, `male` or `nonbinary`), then two or three descriptors. The patch notes point the same way:
 
-- Voice descriptors such as "Voice Tag: Female warm" are recognized regardless of capitalization ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)).
-- Voice-tag parsing for nonbinary NPCs was fixed ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
-- On alpha, newly assigned adult voices avoid child voices and incompatible gender matches when suitable voices exist ([Alpha, November 16](../alpha/changelog.html#r-1572046889065644044)).
-- On alpha, `exact: <description>` in a World Voice's `voiceTag` gives every character who uses it the same base voice ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)). Not yet tested by us.
+- Voice descriptors such as "Voice Tag: Female warm" are recognized regardless of capitalization ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
+- Voice-tag parsing for nonbinary NPCs was fixed ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)).
+- On alpha, newly assigned adult voices avoid child voices and incompatible gender matches when suitable voices exist ([Alpha, November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572046889065644044)).
+- On alpha, `exact: <description>` in a World Voice's `voiceTag` gives every character who uses it the same base voice ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)). Not yet tested by us.
 
 Without `exact:`, the agent guide's word "matches" suggests the description is matched to the nearest base voice. How close a free-text tag has to be is not documented and not tested.
 
@@ -127,13 +127,13 @@ Only two tags have been heard and judged in our play:
 | `male goblin chaotic` | On a human character it sounded too raspy (October 2026). |
 | `male young charismatic` | Replaced it for that character, with `pitch` raised by 2 semitones, and fixed the problem. |
 
-Every other tag above is listed because a real world uses it, not because we have listened to it. Voyage's voices are Inworld TTS voices; the likely Inworld match for some tags is in [Voices and voice tags](../reference/voices.md#voice-tags-are-inworld-voices). Listen before you commit, and keep in mind that new players start with voices off and some players use Gemini voices, which ignore World Voice tuning ([What players control](../guides/player-settings.md#audio)).
+Every other tag above is listed because a real world uses it, not because we have listened to it. Voyage's voices are Inworld TTS voices; the likely Inworld match for some tags is in [Voices and voice tags](voices.md#voice-tags-are-inworld-voices). Listen before you commit, and keep in mind that new players start with voices off and some players use Gemini voices, which ignore World Voice tuning ([What players control](player-settings.md#audio)).
 
 ## Choosing tags
 
-- **Match the creature, not only the mood.** Creature tags (`goblin`, `monster`) carry that sound onto any character. A goblin voice for a human was also a known mix-up in worlds with many characters, fixed in [Prod, December 5](../prod/changelog.html#r-1578863514242646037).
+- **Match the creature, not only the mood.** Creature tags (`goblin`, `monster`) carry that sound onto any character. A goblin voice for a human was also a known mix-up in worlds with many characters, fixed in [Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037).
 - **Reuse with a World Voice.** Put a tag you use often in a World Voice and assign it by `worldVoiceId`, so one edit changes every character using it.
-- **Label lines don't leak.** The narrator no longer reads "voice:" tags aloud ([Prod, October 5](../prod/changelog.html#r-1556717366841450626)).
+- **Label lines don't leak.** The narrator no longer reads "voice:" tags aloud ([Prod, October 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1556717366841450626)).
 
 ## Not yet tested
 
@@ -149,4 +149,4 @@ Every other tag above is listed because a real world uses it, not because we hav
 - Tags go on World Voices, NPCs and premade characters. Prefer a World Voice for anything you reuse.
 - Only `male goblin chaotic` and `male young charismatic` have been heard in our play. Listen before you commit.
 
-**Read more:** [Voices and voice tags](../reference/voices.md), [Music and audio](../reference/music-and-audio.md), [What players control](../guides/player-settings.md), [Character creation](../guides/character-creation.md).
+**Read more:** [Voices and voice tags](voices.md), [Music and audio](music-and-audio.md), [What players control](player-settings.md), [Character creation](character-creation.md).

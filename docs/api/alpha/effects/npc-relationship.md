@@ -35,7 +35,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **No stage effect.** `npc-relationship-stage` is rejected as an effect on all three branches. To move an NPC to a stage, `set` a score inside that stage's range. [tested]
+- **No stage effect.** `npc-relationship-stage` is rejected as an effect on all three branches. To move an NPC to a stage, `set` a score inside that stage's range. [tested prod v38 2026-12-09]
 - **Do not use the old `relationship` record field;** it fails as `runtime-only-field`. The start value is `initialRelationship`. [validator 2026-12-08]
 - **`satisfyingNPCs`** needs a selecting condition (`game-state.invariant.trigger-npc-selector`). [validator 2026-12-08]
 

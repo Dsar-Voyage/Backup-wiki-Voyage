@@ -13,7 +13,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.
 
 ## What it is
 
-A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. It has the same condition and effect lists as a [trigger-definition](trigger-definition.md) but is meant for quest steps. The server may regenerate quest-progress triggers on its own.
+A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. It has the same condition and effect lists as a [`TriggerDefinition` record](trigger-definition.md) but is meant for quest steps. The server may regenerate quest-progress triggers on its own.
 
 ## Where it lives
 
@@ -56,7 +56,7 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ## How it works in play
 
-Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see [quest](quest.md). Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it.
+Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see [`Quest` record](quest.md). Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it.
 
 ## Pitfalls
 
@@ -71,7 +71,7 @@ Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `q
 
 ## Related
 
-[quest](quest.md), objective, [trigger-definition](trigger-definition.md), ../effects/quest-progress.md, ../conditions/quest-status.md, [../systems/quests-and-arcs.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html), [../systems/safe-saves.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/safe-saves.html)
+[`Quest` record](quest.md), `Objective` record, [`TriggerDefinition` record](trigger-definition.md), `quest-progress` effect, `quest-status` condition, [Quests and story arcs](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html), [Saving and publishing safely through the API](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/safe-saves.html)
 
 ## Evidence
 

@@ -18,7 +18,7 @@ A quest is an authored job with a giver, a place, a starting status, optional ob
 ## Where it lives
 
 - Entity with a `Quest` component plus `Template` (world definition). Same on all branches. 421 surveyed.
-- Links: `questSource` (NPC id), `questLocation` (location id), `objectives` (`{objectiveId: true}`), `arcId` (an `Arc` entity, not in this library's catalog), `StoryStart.startingQuests`.
+- Links: `questSource` (NPC id), `questLocation` (location id), `objectives` (`{objectiveId: true}`), `arcId` (an `Arc` entity, not in this wiki's catalog), `StoryStart.startingQuests`.
 - Trigger effects: `quest-plan`, `quest-init`, `quest-accept`, `quest-progress`, `quest-objective-reveal`, `quest-objective-complete`, `quest-next-step-set/clear`, `quest-complete`. Conditions: `quest-status`, `quests-completed`.
 
 ## Shape
@@ -78,7 +78,7 @@ Not tested yet: `onCompleteEffects` chains, `nextStep` display above the action 
 
 ## Related
 
-objective, [quest-trigger](quest-trigger.md), [narrative-event](narrative-event.md), [story-start](story-start.md), [npc](npc.md), [location](location.md), [template](template.md), [../effects/quest-accept.md](../effects/quest-accept.md), [../effects/quest-init.md](../effects/quest-init.md), [../effects/quest-plan.md](../effects/quest-plan.md), [../effects/quest-complete.md](../effects/quest-complete.md), ../conditions/quest-status.md, [../systems/quests-and-arcs.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
+`Objective` record, [`QuestTrigger` record](quest-trigger.md), [`NarrativeEvent` record](narrative-event.md), [`StoryStart` record](story-start.md), [`NPC` record](npc.md), [`Location` record](location.md), [`Template` record](template.md), [`quest-accept` effect](../effects/quest-accept.md), [`quest-init` effect](../effects/quest-init.md), [`quest-plan` effect](../effects/quest-plan.md), [`quest-complete` effect](../effects/quest-complete.md), `quest-status` condition, [Quests and story arcs](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
 
 ## Evidence
 

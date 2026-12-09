@@ -56,7 +56,7 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 Not tested as a record. Live tests touched lore only sideways: [not yet tested]
 
 - Oct 2026 (before v38): a `player-traits` add of a trait never reached the character while a lore entry had the same name; renaming the lore entry fixed it. A December 2026 prod v38 run of the same setup worked: the trait reached the character. On older worlds, keep trait names and lore names different (field notes note, v37). [tested prod v38 2026-12]
-- A lore entry named after an event, with its date written out, kept the narrator's dates from drifting (see ../systems/narrator-reliability.md). [not yet tested]
+- A lore entry named after an event, with its date written out, kept the narrator's dates from drifting (see Getting reliable behavior from the narrator). [not yet tested]
 
 Patch notes (not tested): World Lore can hold 1,000,000 characters (Beta Jul 22); during play lore can grow to 1.5 times the authored limit (Prod Sep 9); books and letters use the world's lore (Prod Oct 26). [patch note, untested]
 

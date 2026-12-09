@@ -17,7 +17,7 @@ Asks the engine's AI judge a yes/no question about the story (for example "The p
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). The system attaches an `embeddingId` to the condition itself; Studio may warn "Unknown field 'embeddingId'" and a PUT that strips them gets them back.
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). The system attaches an `embeddingId` to the condition itself; Studio may warn "Unknown field 'embeddingId'" and a PUT that strips them gets them back.
 
 ## Shape
 
@@ -58,10 +58,10 @@ Still needs a live test: story check timing on v38; how the judge treats a query
 
 ## Related
 
-- [action](action.md)
-- [story-text](story-text.md)
+- [`action` condition](action.md)
+- [`story-text` condition](story-text.md)
 - [story effect](../effects/story.md)
-- [read-number](read-number.md)
+- [`read-number` condition](read-number.md)
 - [limits](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/limits.html)
 
 ## Evidence

@@ -18,7 +18,7 @@ A realm is the top level of the map: a large area that holds regions. A world ne
 ## Where it lives
 
 - Prod and beta: entity with a `Realm` component. A region links up to it with `Region.realm` (realm id).
-- Alpha: `Realm` is an empty role component on a place entity (see [place](place.md)); the realm's text and position live in [name](name.md), [description](description.md), [transform](transform.md) and [discovery](discovery.md). A region names its realm in `Region.parentRealm` (compatibility revision 3, since 2026-12-09); on revision 2 it was the region's `Transform.parentId`.
+- Alpha: `Realm` is an empty role component on a place entity (see [`Place` record](place.md)); the realm's text and position live in [`Name` record](name.md), [`Description` record](description.md), [`Transform` record](transform.md) and [`Discovery` record](discovery.md). A region names its realm in `Region.parentRealm` (compatibility revision 3, since 2026-12-09); on revision 2 it was the region's `Transform.parentId`.
 - Triggers: `known-entity` (effect and condition) accepts a realm id; `party-realm` effect and condition track the party's realm; `npc-realm` condition matches an NPC's realm by id.
 
 ## Shape
@@ -68,7 +68,7 @@ Not tested yet: `party-realm` movement between realms, realm-level travel, realm
 
 ## Related
 
-[region](region.md), [location](location.md), [discovery](discovery.md), [place](place.md), [../effects/known-entity.md](../effects/known-entity.md), [../effects/party-realm.md](../effects/party-realm.md), [../conditions/npc-realm.md](../conditions/npc-realm.md), [../systems/places.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [../systems/region-maps.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+[`Region` record](region.md), [`Location` record](location.md), [`Discovery` record](discovery.md), [`Place` record](place.md), [`known-entity` effect](../effects/known-entity.md), [`party-realm` effect](../effects/party-realm.md), [`npc-realm` condition](../conditions/npc-realm.md), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
 
 ## Evidence
 

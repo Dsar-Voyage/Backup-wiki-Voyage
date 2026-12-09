@@ -29,14 +29,14 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). The sam
 
 Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidden quest: the quest appeared under In Progress, set active, with its objective in the story. No offer card. [tested prod v38 2026-12-09]
 
-- On the same turn, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. The player's action that turn was "I offer to help Oswin with his oar" and the other quest's offer card was on screen; this repeated in a second test. A later `quest-accept` on an action that only asked a question ("I ask Bram about the lost buoy") left another open offer alone. So the player's words can accept an open offer on their own. [tested]
-- `quest-plan` on a quest that was already accepted changed nothing (see `quest-plan`). [tested]
+- On the same turn, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. The player's action that turn was "I offer to help Oswin with his oar" and the other quest's offer card was on screen; this repeated in a second test. A later `quest-accept` on an action that only asked a question ("I ask Bram about the lost buoy") left another open offer alone. So the player's words can accept an open offer on their own. [tested prod v38 2026-12-09]
+- `quest-plan` on a quest that was already accepted changed nothing (see `quest-plan`). [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
 - A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself. [validator 2026-12-08]
-- Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested]
-- Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested]
+- Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested prod v38 2026-12-09]
+- Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested prod v38 2026-12-09]
 
 ### Branch notes
 

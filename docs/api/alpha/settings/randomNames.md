@@ -174,7 +174,7 @@ Not tested yet. No source describes when the engine draws from these lists. Test
 
 - **Adding a `neutral` or other list** only warns and has no known effect. [not yet tested]
 - **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-08]
-- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see name-filter-settings.md. [not yet tested]
+- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see `nameFilterSettings` setting. [not yet tested]
 
 ### Branch notes
 

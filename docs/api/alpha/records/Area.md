@@ -11,7 +11,7 @@ An area is a spot inside a location, such as a dock, an inn or a cellar. Areas c
 ### Where it lives
 
 - Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error. [validator 2026-12-08]
-- Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); place-paths lists connections; text in name and description; art in scene-images. [official]
+- Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); `PlacePaths` record lists connections; text in `Name` record and `Description` record; art in `SceneImages` record. [official]
 - Referenced by `NPC.currentArea`, `StoryStart.locationAreas`, `Location.entryAreaId` (alpha), `location-image` (`area`), `party-area`, `npc-placement` `moveTo`. [official]
 ### Fields
 
@@ -101,8 +101,6 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Prod and beta (empty-record probe, survey of 1,977 areas): [validator 2026-12-08]
-
 `initialKnown`, `hidden` and `factions` on an Area draw unknown-field warnings on prod and beta. An Area with no Location fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-08]
 
 Example (the starter areas, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
@@ -124,16 +122,16 @@ Example (the starter areas, validated at draft and publish on prod and beta, 202
 
 ### How it works in play
 
-Tester runs on default display settings (Nov 2026, prod, engine version not recorded): players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. `location-image` with the optional `area` field changes an area's image (validated; not tested in play). [tested prod 2026-11]
+Tester runs on default display settings (Nov 2026, prod, engine version not recorded): players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. `location-image` with the optional `area` field changes an area's image (validated; not tested in play). [tested prod v37 2026-11] [retest due]
 
 Field notes (v37): a trip to an area by name landed in another location's area with the same name; rename one. [tested v37] [retest due]
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
 
-- Area text reached the narrator on arrival (almost word for word). [tested]
-- Two same-name areas in two locations: "I walk to The Old Well." went to the one in the party's current location, both times. [tested]
-- A walk along a path inside one location took one turn; a path to another location's area also took one turn (that area was the other location's entry area). Trips no path listed worked too. [tested]
-- The engine created an area during play under a location with `complexityType` `complex`: random 8-character id, a name borrowed from a nearby place, parent that location. [tested]
+- Area text reached the narrator on arrival (almost word for word). [not yet tested]
+- Two same-name areas in two locations: "I walk to The Old Well." went to the one in the party's current location, both times. [not yet tested]
+- A walk along a path inside one location took one turn; a path to another location's area also took one turn (that area was the other location's entry area). Trips no path listed worked too. [not yet tested]
+- The engine created an area during play under a location with `complexityType` `complex`: random 8-character id, a name borrowed from a nearby place, parent that location. [not yet tested]
 
 Not tested yet: a path to a non-entry area of another location (alpha notes, Dec 7), `npc-placement moveTo` with and without `area`, area art on alpha. [not yet tested]
 

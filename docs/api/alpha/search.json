@@ -830,6 +830,11 @@
     "kind": "Guides"
   },
   {
+    "title": "Your first world in 30 minutes",
+    "url": "../../articles/first-world.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Advanced narrator techniques",
     "url": "../../articles/advanced-narrator-techniques.html",
     "kind": "Guides"
@@ -1553,6 +1558,11 @@
     "title": "Community articles",
     "url": "../../articles/index.html",
     "kind": "Article list"
+  },
+  {
+    "title": "What’s new on the wiki",
+    "url": "../../whats-new.html",
+    "kind": "Site updates"
   },
   {
     "title": "How we verify",

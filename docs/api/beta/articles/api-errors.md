@@ -31,7 +31,7 @@ The contract's `ErrorResponse` schema and the guide's "Mutation and failure rule
 | `error.details` | Optional object of "structured facts for acting on the error". The contract names one use: `studio_version_upgrade_required` carries `sourceVersion` and `targetVersion`. |
 | `requestId` | Required, a UUID. Our error responses carried the same value in an `x-request-id` header. The guide says to give this id when you report repeated failures. |
 
-A failed validation is not an HTTP error. `POST /validate` answers `200` with `data.valid`, `data.stage`, `data.errors` and `data.warnings`; each issue has `code`, `message` and `path` ([ValidationResponse](../prod/api.html#schema-validationresponse)). The validator codes are listed on [Validator messages](../messages.html).
+A failed validation is not an HTTP error. `POST /validate` answers `200` with `data.valid`, `data.stage`, `data.errors` and `data.warnings`; each issue has `code`, `message` and `path` ([ValidationResponse](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#schema-validationresponse)). The validator codes are listed on [Validator messages](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html).
 
 ## What our test requests returned
 
@@ -47,10 +47,10 @@ We sent these on 2026-12-08 to prod, beta and alpha. Nothing was saved. Every br
 | `POST /validate`, a made-up key in the right format | 401 | `unauthenticated`: "Authorization bearer token is invalid" |
 | `POST /validate` with an `Origin` header | 403 | `browser_origin_forbidden`: "Browser-origin requests are not supported" |
 | `POST /validate`, a 65 MiB body | 413 | `request_too_large`: "Request body exceeds 64 MiB" |
-| `POST /validate`, `{}` or `{"world": {}}` | 200 | `valid: false`, 30 errors, all [`game-state.schema.invalid-value`](../messages.html#game-state-schema-invalid-value) |
+| `POST /validate`, `{}` or `{"world": {}}` | 200 | `valid: false`, 30 errors, all [`game-state.schema.invalid-value`](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html#game-state-schema-invalid-value) |
 | `POST /validate`, the starter world at `draft` | 200 | `valid: true` |
 
-The contract's status lists are not complete. It lists only `200` for [`POST /validate`](../prod/api.html#endpoint-post-validate), and it lists `401`, `413` and `415` for no operation at all. Neither the contract nor the guide names `browser_origin_forbidden` or `request_too_large`. It also marks `world` and `world.initialGameState` as required, yet a body without them was validated as an empty world instead of being rejected. Handle any status, not only the ones the contract lists.
+The contract's status lists are not complete. It lists only `200` for [`POST /validate`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-validate), and it lists `401`, `413` and `415` for no operation at all. Neither the contract nor the guide names `browser_origin_forbidden` or `request_too_large`. It also marks `world` and `world.initialGameState` as required, yet a body without them was validated as an empty world instead of being rejected. Handle any status, not only the ones the contract lists.
 
 ## Status codes
 
@@ -72,9 +72,9 @@ The middle column summarizes the contract's response descriptions across all 60 
 | 500 | Listed once: "Trailer operation failed" | none | Check state with a read before trying again. |
 | 503 | Service unavailable, or a change whose outcome is unknown | `studio_unavailable`, `request_status_unknown`, `analytics_unavailable` | `studio_unavailable` and `analytics_unavailable`: retry after `Retry-After`. `request_status_unknown`: reconcile first. |
 
-Two `403` codes on saves and publishes come from images, not keys. A `PUT` that uses an image approved under another world answered `403 unapproved_image_upload` in our tests, and a publish can answer `403 studio_action_failed`. See [Images, uploads and approval](../engine/images-uploads.md#image-approval-and-publishing). Since November the notes say Studio and the API reject unapproved images or images that belong to another creator, and name the image ([Prod, November 19](../prod/changelog.html#r-1573098564966547577); [Beta, November 18](../beta/changelog.html#r-1572725830927392818)).
+Two `403` codes on saves and publishes come from images, not keys. A `PUT` that uses an image approved under another world answered `403 unapproved_image_upload` in our tests, and a publish can answer `403 studio_action_failed`. See [Images, uploads and approval](images-uploads.md#image-approval-and-publishing). Since November the notes say Studio and the API reject unapproved images or images that belong to another creator, and name the image ([Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577); [Beta, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1572725830927392818)).
 
-The version-mismatch codes became clear, non-retryable errors in October; before that the API retried them endlessly ([Alpha, October 6](../alpha/changelog.html#r-1557166499213348975), [Beta, October 9](../beta/changelog.html#r-1558243594559557632), [Prod, October 12](../prod/changelog.html#r-1559238294921945218)). `revision_version_mismatch` replaced a generic error a week later ([Alpha, October 12](../alpha/changelog.html#r-1559336112021835826), [Beta, October 12](../beta/changelog.html#r-1559338021755555873), [Prod, October 19](../prod/changelog.html#r-1561835820418338956)). What each version code means for your draft is in [Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts).
+The version-mismatch codes became clear, non-retryable errors in October; before that the API retried them endlessly ([Alpha, October 6](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1557166499213348975), [Beta, October 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1558243594559557632), [Prod, October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1559238294921945218)). `revision_version_mismatch` replaced a generic error a week later ([Alpha, October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1559336112021835826), [Beta, October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1559338021755555873), [Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). What each version code means for your draft is in [Building and saving a world](save-a-world.md#errors-and-branch-layouts).
 
 ## Rate limits
 
@@ -96,18 +96,18 @@ The contract lists `429` on 26 of its 60 operations. It does not list it for `GE
 
 Some calls share a separate per-account "costly" limit. The contract and guide don't give its size.
 
-- Publishing ([`POST /worlds/{shortId}/publish`](../prod/api.html#endpoint-post-worlds-shortid-publish))
-- All analytics reads; the guide says to "fetch a range once rather than one day at a time" (see [World analytics](../guides/world-analytics.md))
-- Starting a playtest ([`POST /worlds/{shortId}/playtests`](../prod/api.html#endpoint-post-worlds-shortid-playtests)); polling and estimates use the normal limits
-- Reading Video Creator moments ([`GET /saves/{saveId}/video-creator`](../prod/api.html#endpoint-get-saves-saveid-video-creator))
+- Publishing ([`POST /worlds/{shortId}/publish`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-publish))
+- All analytics reads; the guide says to "fetch a range once rather than one day at a time" (see [World analytics](world-analytics.md))
+- Starting a playtest ([`POST /worlds/{shortId}/playtests`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-playtests)); polling and estimates use the normal limits
+- Reading Video Creator moments ([`GET /saves/{saveId}/video-creator`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-saves-saveid-video-creator))
 - Feedback state, reproduction links and deletes, with a "Per-account costly feedback budget"
 
 ### Daily limits
 
-Daily caps also answer `429`. The numbers are on [Limits](../reference/limits.md#images-music-and-trailers).
+Daily caps also answer `429`. The numbers are on [Limits](limits.md#images-music-and-trailers).
 
 - **Moderation.** Publishing can answer `429 moderation_daily_limit`; "no publication occurred". The claim on your key is released, so the same request and key can be retried after the limit resets.
-- **Image uploads.** [`POST /uploads`](../prod/api.html#endpoint-post-uploads) answers `429` for the "daily or pending upload limit". We have seen `upload_rate_limited` after 2,000 uploads in a day ([Upload limits](../engine/images-uploads.md#upload-limits)).
+- **Image uploads.** [`POST /uploads`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-uploads) answers `429` for the "daily or pending upload limit". We have seen `upload_rate_limited` after 2,000 uploads in a day ([Upload limits](images-uploads.md#upload-limits)).
 - **Music uploads.** Each issued slot counts toward the 200-a-day limit, including failed or abandoned uploads.
 - **Trailers.** A daily-quota `429` includes `Retry-After` and releases the key, so the same request and key can go again after recovery.
 
@@ -118,7 +118,7 @@ When we uploaded images in bulk, 3 parallel workers that backed off on `429` wor
 The guide: "Every side-effecting `POST` and world/trailer `DELETE` requires a unique `Idempotency-Key`. Reuse the same key only for an exact retry of the same request."
 
 - **Which calls.** The contract requires the header on 25 operations. On 19 of them it allows at most 128 characters; on the other 6 (world restore from trash, music generation, trailer uploads, completion and removal, and video generation) it sets no maximum. Keep keys to 128 characters.
-- **Calls that need none.** `PUT /worlds/{shortId}` and `PATCH /worlds/{shortId}/order` (they use `If-Match`), `POST /validate`, playtest estimates and [`POST /worlds/{shortId}/mod-impact`](../prod/api.html#endpoint-post-worlds-shortid-mod-impact).
+- **Calls that need none.** `PUT /worlds/{shortId}` and `PATCH /worlds/{shortId}/order` (they use `If-Match`), `POST /validate`, playtest estimates and [`POST /worlds/{shortId}/mod-impact`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-mod-impact).
 - **Contract and guide differ.** The guide asks for a "separate `Idempotency-Key`" on `POST /uploads/music/{uploadId}/finalize`; the contract lists no header there. Sending one costs nothing.
 - **Replay window.** A protected key stays protected for 24 hours.
 
@@ -134,7 +134,7 @@ What happens to a key after an error decides whether you may reuse it:
 
 ## ETag and If-Match
 
-Four calls require `If-Match`: [`PUT /worlds/{shortId}`](../prod/api.html#endpoint-put-worlds-shortid), [`POST /worlds/{shortId}/entities`](../prod/api.html#endpoint-post-worlds-shortid-entities), [`PATCH /worlds/{shortId}/order`](../prod/api.html#endpoint-patch-worlds-shortid-order) and [revision restore](../prod/api.html#endpoint-post-worlds-shortid-revisions-revisionid-restore). Three responses carry a fresh `ETag`: `GET /worlds/{shortId}`, a created record (`201`) and a restore (`200`). Use the newest one for the next write.
+Four calls require `If-Match`: [`PUT /worlds/{shortId}`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-put-worlds-shortid), [`POST /worlds/{shortId}/entities`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-entities), [`PATCH /worlds/{shortId}/order`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-patch-worlds-shortid-order) and [revision restore](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-revisions-revisionid-restore). Three responses carry a fresh `ETag`: `GET /worlds/{shortId}`, a created record (`201`) and a restore (`200`). Use the newest one for the next write.
 
 | Answer | Meaning |
 | --- | --- |
@@ -142,16 +142,16 @@ Four calls require `If-Match`: [`PUT /worlds/{shortId}`](../prod/api.html#endpoi
 | `400 invalid_revision` | `If-Match` is not a quoted revision. Send the `ETag` exactly as it came, quotes included. |
 | `412 revision_conflict` | The world changed since that `ETag`. Read again, reconcile, retry. The guide: "Never retry a stale full replacement blindly." |
 
-A `412` doesn't always mean someone edited the world. In one of our saves it came after a Studio or platform re-save that left the content byte-identical. We read the world again, confirmed nothing had changed, and saved with the new `ETag`. The full save loop is in [Building and saving a world](../guides/save-a-world.md) and [Saving and publishing safely](../guides/safe-saves.md).
+A `412` doesn't always mean someone edited the world. In one of our saves it came after a Studio or platform re-save that left the content byte-identical. We read the world again, confirmed nothing had changed, and saved with the new `ETag`. The full save loop is in [Building and saving a world](save-a-world.md) and [Saving and publishing safely](safe-saves.md).
 
 ## Keys and access
 
 - **Header.** Send `Authorization: Bearer <key>` on every call except `GET /openapi.json` and `GET /agent-guide.md`. The contract's one security scheme is `creatorApiKey`, HTTP bearer, format `[redacted API key]<token>`.
-- **Keys.** Creators make keys in Studio under Settings > API keys ([Prod, September 14](../prod/changelog.html#r-1549167909933293568); [Alpha, September 3](../alpha/changelog.html#r-1545220185500418202)), and a key needs a name ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)).
+- **Keys.** Creators make keys in Studio under Settings > API keys ([Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568); [Alpha, September 3](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1545220185500418202)), and a key needs a name ([Prod, October 12](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1559238294921945218)).
 - **When a key works.** The guide says only while it exists in that environment's key store, "has the required scope", belongs to an active account, and the account is a developer or has both Creator Studio and Creator API rollout access. The contract names no scopes: every operation lists `creatorApiKey` with an empty scope list. A missing header and a made-up key both answered `401 unauthenticated` ("is required" and "is invalid"). Which status a missing scope, a deleted key or a lost rollout returns is not documented, and we did not test it.
 - **No `Origin` header.** "Browser-origin requests are rejected." The status is not documented. In our test, a `POST /validate` with an `Origin` header answered `403 browser_origin_forbidden` on all three branches.
 - **Owner only.** World operations are owner-only, even for developers, and foreign worlds answer `404`. Keys "never inherit staff access to foreign drafts".
-- **Past fix.** The alpha notes fixed wrong access-denied errors for eligible open-beta creators using keys ([Alpha, October 31](../alpha/changelog.html#r-1566135086330675313)).
+- **Past fix.** The alpha notes fixed wrong access-denied errors for eligible open-beta creators using keys ([Alpha, October 31](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1566135086330675313)).
 
 Keys are secrets. Keep them out of files you share or commit.
 
@@ -159,8 +159,8 @@ Keys are secrets. Keep them out of files you share or commit.
 
 - The JSON request limit is 64 MiB (guide, "Mutation and failure rules"). The guide does not say which status a larger body gets. Our 65 MiB `POST /validate` answered `413 request_too_large` ("Request body exceeds 64 MiB") on all three branches.
 - Send `Content-Type: application/json`; a `text/plain` body got `415` (see above).
-- Uploaded files have their own limits (images 5 MiB, music 25 MiB, trailers 250 MB); see [Limits](../reference/limits.md#images-music-and-trailers).
-- The alpha notes say world create and replace requests reject duplicate mod references and lists of more than 100 mods ([Alpha, November 18](../alpha/changelog.html#r-1572762184855986176)). We found no matching beta or prod note.
+- Uploaded files have their own limits (images 5 MiB, music 25 MiB, trailers 250 MB); see [Limits](limits.md#images-music-and-trailers).
+- The alpha notes say world create and replace requests reject duplicate mod references and lists of more than 100 mods ([Alpha, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572762184855986176)). We found no matching beta or prod note.
 
 ## A safe retry policy
 
@@ -189,4 +189,4 @@ None for errors. The contract's error schema, shared responses, per-operation er
 - Writes need the latest `ETag` as `If-Match`: `428` if missing, `400` if unquoted, `412` if stale. A `412` can follow a Studio or platform re-save with no content change.
 - Wait on `429` and `503 studio_unavailable`, reconcile on `request_status_unknown`, re-read on `412`, stop and ask on version mismatches, and never retry on another host.
 
-**Read more:** [Building and saving a world through the Creator API](../guides/save-a-world.md), [Saving and publishing safely](../guides/safe-saves.md), [Limits](../reference/limits.md), [Images, uploads and approval](../engine/images-uploads.md), [Validator messages](../messages.html), [Creator API reference](../prod/api.html), [Troubleshooting](../guides/troubleshooting.md).
+**Read more:** [Building and saving a world through the Creator API](save-a-world.md), [Saving and publishing safely](safe-saves.md), [Limits](limits.md), [Images, uploads and approval](images-uploads.md), [Validator messages](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html), [Creator API reference](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html), [Troubleshooting](troubleshooting.md).

@@ -17,7 +17,7 @@ Reacts to the tier of the player's current skill check (for example Great Succes
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). Tier names come from `successLevelSettings` (see [skill-checks](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)). Tier names come from `successLevelSettings` (see [skill-checks](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)).
 
 ## Shape
 
@@ -60,8 +60,8 @@ Still needs a live test: greaterThan ordering on custom tier sets; multiplayer: 
 
 - [skill-checks](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
 - [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)
-- [skill-value](skill-value.md)
-- [story](story.md)
+- [`skill-value` condition](skill-value.md)
+- [`story` condition](story.md)
 
 ## Evidence
 

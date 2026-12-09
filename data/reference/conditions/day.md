@@ -17,7 +17,7 @@ Compares the in-game day counter ("Day N"). Use it for calendar events, day wind
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the [day](../effects/day.md) effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the [`day` effect](../effects/day.md) effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -59,8 +59,8 @@ Still needs a live test: typed condition (not script `check`) in planning vs sta
 ## Related
 
 - [day effect](../effects/day.md)
-- [time-of-day](time-of-day.md)
-- [game-tick](game-tick.md)
+- [`time-of-day` condition](time-of-day.md)
+- [`game-tick` condition](game-tick.md)
 - [time and clock](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/time-and-clock.html)
 
 ## Evidence

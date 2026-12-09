@@ -59,10 +59,10 @@ Same defaults, limits and validator answers on prod, beta and alpha (2026-12-08,
 
 ## Related
 
-- [../systems/ai-instructions.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
-- [ai-instructions.md](ai-instructions.md)
-- [author-seeds.md](author-seeds.md), [character-archetypes.md](character-archetypes.md)
-- [../systems/v38-entities.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
+- [AI task instructions and generation settings](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html)
+- [`aiInstructions` setting](ai-instructions.md)
+- [`authorSeeds` setting](author-seeds.md), [`characterArchetypes` setting](character-archetypes.md)
+- [Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)
 
 ## Evidence
 

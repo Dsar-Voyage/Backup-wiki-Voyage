@@ -9,7 +9,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 ## Where it lives
 
 - `initialGameState.entities.<id>.components.Description`, one field, `text`. [official]
-- Required on every place role (place); the starter faction carries it too. Hidden text goes in secrets, not here. [official]
+- Required on every place role (`Place` record); the starter faction carries it too. Hidden text goes in `Secrets` record, not here. [official]
 
 ## Shape
 
@@ -25,21 +25,21 @@ Example (validated on alpha, draft and publish, 2026-12-08; unchanged on compati
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
 
-- Location text reaches the narrator. Brightwater's text ("every roof is tiled with blue river glass that hums faintly in the wind") came back on the first look at the rooftops as "Every roof is tiled in blue river glass ... and a faint hum rises off them", and NPCs talked about the singing roofs. [tested]
-- Area text reaches the narrator. Millrace Walk's "copper wind-chimes hang from every post" was narrated almost word for word on arrival; the red and yellow buckets of two same-name wells were narrated in the right well. [tested]
-- The UI shows location text too: the loading screen before the first turn and a location card under the first turn showed Brightwater's text, and a location card under a Travel Update showed Heron Ferry's text. [tested]
-- The narrator does not always use it: on arrival at Heron Ferry the narration used none of its text ("rope ferry", "toll booth") beyond a tarred rope and "the booth"; "toll booth" came two turns later. [tested]
-- Region text: "lantern-boats at dusk" in the region's text did not come up in one question about the valley's legends. [tested]
-- Faction text fit the answer about who runs the town ("the guild stamps the glass"), but the faction was also linked to an NPC in the scene, so the source is not isolated. [tested]
+- Location text reaches the narrator. Brightwater's text ("every roof is tiled with blue river glass that hums faintly in the wind") came back on the first look at the rooftops as "Every roof is tiled in blue river glass ... and a faint hum rises off them", and NPCs talked about the singing roofs. [tested alpha v39 2026-12-09]
+- Area text reaches the narrator. Millrace Walk's "copper wind-chimes hang from every post" was narrated almost word for word on arrival; the red and yellow buckets of two same-name wells were narrated in the right well. [tested alpha v39 2026-12-09]
+- The UI shows location text too: the loading screen before the first turn and a location card under the first turn showed Brightwater's text, and a location card under a Travel Update showed Heron Ferry's text. [tested alpha v39 2026-12-09]
+- The narrator does not always use it: on arrival at Heron Ferry the narration used none of its text ("rope ferry", "toll booth") beyond a tarred rope and "the booth"; "toll booth" came two turns later. [tested alpha v39 2026-12-09]
+- Region text: "lantern-boats at dusk" in the region's text did not come up in one question about the valley's legends. [tested alpha v39 2026-12-09]
+- Faction text fit the answer about who runs the town ("the guild stamps the glass"), but the faction was also linked to an NPC in the scene, so the source is not isolated. [tested alpha v39 2026-12-09]
 
 Not tested yet: realm text; a region text test that asks about the region's look; the 4,000-character text in play. [not yet tested]
 
 ## Pitfalls
 
 - An empty place role fails: "Region requires Description." (`game-state.entity.invariant`). [validator 2026-12-08]
-- Do not put hidden facts here. Prod keeps them in `hiddenInfo` and alpha in `Secrets`. The location text is shown to the player on cards and the loading screen. [tested prod]
+- Do not put hidden facts here. Prod keeps them in `hiddenInfo` and alpha in `Secrets`. The location text is shown to the player on cards and the loading screen. [tested alpha v39 2026-12-09]
 - Going over 4,000 characters passes the draft and fails at publish. [validator 2026-12-08]
-- Do not rely on the narrator repeating a location's text on arrival; put must-see details in the area text of the area the party arrives in, or in a story note. [tested]
+- Do not rely on the narrator repeating a location's text on arrival; put must-see details in the area text of the area the party arrives in, or in a story note. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 

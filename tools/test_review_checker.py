@@ -1,0 +1,217 @@
+"""World checker rules added after the 2026-12-09 reviews: records without components, Template on the types the
+validator requires it on, NPC value types, and the location bound. Runs tools/site_assets/checker.js in node with a DOM
+stub on checker data built by Site.checker_page() from this checkout, so it needs no built docs/. Skips without node."""
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from wiki_common import ROOT, template_required
+
+ASSETS = ROOT / 'tools' / 'site_assets'
+NODE = shutil.which('node')
+
+# Loads scriptlint.js and checker.js the way checker.html does, then checks one world per argument.
+HARNESS = r"""
+const fs = require('fs'), vm = require('vm');
+const [assets, dataFile, branch, ...worlds] = process.argv.slice(2);
+const el = () => ({addEventListener(){}, classList: {add(){}, remove(){}}, value: 'prod', files: [], focus(){}, scrollIntoView(){}, hidden: true, innerHTML: ''});
+const nodes = {'checker-data': {textContent: fs.readFileSync(dataFile, 'utf8')}, 'checker-branch': el(), 'checker-file': el(), 'checker-text': el(), 'checker-results': el()};
+const window = {matchMedia: () => ({matches: true})};
+const document = {getElementById: id => nodes[id] || null, querySelector: () => el(), body: {dataset: {root: './'}}, documentElement: {dataset: {branch: 'prod'}}};
+const ctx = {window, document, localStorage: {getItem: () => null}, console};
+vm.createContext(ctx);
+for (const f of ['scriptlint.js', 'checker.js']) vm.runInContext(fs.readFileSync(assets + '/' + f, 'utf8'), ctx);
+const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const out = worlds.map(w => window.voyageChecker.check(fs.readFileSync(w, 'utf8'), branch).findings
+  .map(f => ({severity: f.severity, rule: f.rule, title: strip(f.title), detail: strip(f.detail), items: f.items.map(strip)})));
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def base_world(branch='prod'):
+    """The blank world plus the starter records: the document the probes validated (valid, 0 warnings)."""
+    world = read(ROOT / 'skeleton' / branch / 'world.json')
+    world['initialGameState']['entities'].update(read(ROOT / 'sources' / branch / 'examples' / 'starter.json')['entities'])
+    return world
+
+
+def first_with(world, component):
+    return next(k for k, e in world['initialGameState']['entities'].items() if component in e['components'])
+
+
+NEW_RULES = {'entity-shape', 'template', 'template-optional', 'field-types', 'map-bounds'}
+
+
+@unittest.skipUnless(NODE, 'node is not installed')
+class ReviewCheckerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from build_site import Site
+        site = Site()
+        cls.outputs = {}
+        site.write = lambda path, value: cls.outputs.__setitem__(path, value)
+        site.checker_page()
+        cls.data = cls.outputs['api/checker.json']
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dir = Path(cls.tmp.name)
+        (cls.dir / 'harness.js').write_text(HARNESS, encoding='utf-8')
+        # The page embeds public_data(payload); the checker reads that block.
+        import re
+        blob = re.search(r'id="checker-data">(.*?)</script>', cls.outputs['checker.html'], flags=re.S).group(1)
+        (cls.dir / 'data.json').write_text(blob, encoding='utf-8')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def run_checker(self, *worlds, branch='prod'):
+        paths = []
+        for i, world in enumerate(worlds):
+            p = self.dir / ('world%d.json' % i)
+            p.write_text(json.dumps(world), encoding='utf-8')
+            paths.append(str(p))
+        res = subprocess.run([NODE, str(self.dir / 'harness.js'), str(ASSETS), str(self.dir / 'data.json'), branch] + paths,
+                             capture_output=True, text=True, encoding='utf-8', timeout=120)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return json.loads(res.stdout)
+
+    def rules(self, findings, severity=None):
+        return [f['rule'] for f in findings if severity is None or f['severity'] == severity]
+
+    # ---- data from evidence ----
+    def test_data_comes_from_the_probe_files(self):
+        for b in ('prod', 'beta', 'alpha'):
+            branch = self.data['branches'][b]
+            self.assertEqual(branch['template']['required'], template_required(b))
+            probe = read(ROOT / 'sources' / b / 'examples' / 'template.json')
+            self.assertEqual(branch['template']['optional'], probe['not_required'])
+            ft = ROOT / 'sources' / b / 'examples' / 'field_types.json'
+            if not ft.exists():
+                self.assertEqual(branch['valueRules'], [])
+                self.assertIsNone(branch['mapBounds'])
+                continue
+            cases = read(ft)['cases']
+            fields = {r['field']: r for r in branch['valueRules']}
+            if 'personality' in fields:
+                self.assertFalse(cases['npc-personality-string']['draft']['valid'])
+            if 'tier' in fields:
+                self.assertIn('average', fields['tier']['options'])
+                self.assertFalse(cases['npc-tier-unknown']['publish']['valid'])
+            if 'initialRelationship' in fields:
+                self.assertEqual((fields['initialRelationship']['min'], fields['initialRelationship']['max']), (-100, 100))
+            if branch['mapBounds']:
+                self.assertTrue(cases['location-x-51']['draft']['warnings'])
+                self.assertFalse(cases['location-x-50']['draft']['warnings'])
+        page = self.outputs['checker.html'].replace('<wbr>', '')  # table cells break long codes with <wbr>
+        for rule in ('entity-shape', 'template', 'field-types', 'map-bounds'):
+            self.assertIn(rule, self.data['rules'])
+            self.assertIn('href="' + self.data['rules'][rule]['url'] + '"', page)
+        self.assertIn('game-state.invariant.unowned-entity', page)
+        self.assertIn('game-state.entity.schema', page)
+
+    # ---- no false positives ----
+    def test_blank_and_starter_worlds_raise_none_of_the_new_rules(self):
+        for b in ('prod', 'beta', 'alpha'):
+            blank = read(ROOT / 'skeleton' / b / 'world.json')
+            for findings in self.run_checker(blank, base_world(b), branch=b):
+                self.assertFalse(NEW_RULES & set(self.rules(findings)), (b, findings))
+                self.assertEqual(self.rules(findings, 'error'), [], b)
+
+    # ---- 1. records without components ----
+    def test_record_without_components_is_an_error(self):
+        world = base_world()
+        ents = world['initialGameState']['entities']
+        ents['exmp0001'] = {'TriggerDefinition': {'name': 'Pasted', 'conditions': [], 'effects': []}, 'Template': {}}
+        ents['exmp0002'] = None
+        ents['exmp0003'] = {'id': 'exmp0003', 'components': ['Quest']}
+        findings, = self.run_checker(world)
+        shape = [f for f in findings if f['rule'] == 'entity-shape']
+        self.assertEqual(len(shape), 1)
+        self.assertEqual(shape[0]['severity'], 'error')
+        self.assertEqual(len(shape[0]['items']), 3)
+        self.assertIn('TriggerDefinition, Template sit at the top level', shape[0]['items'][0])
+        self.assertIn('game-state.entity.schema', shape[0]['detail'])
+
+    # ---- 2. Template ----
+    def test_required_template_types_without_template_are_errors(self):
+        world = base_world()
+        ents = world['initialGameState']['entities']
+        for comp in ('Quest', 'Trait'):
+            del ents[first_with(world, comp)]['components']['Template']
+        findings, = self.run_checker(world)
+        tmpl = [f for f in findings if f['rule'] == 'template']
+        self.assertEqual([f['severity'] for f in tmpl], ['error'])
+        self.assertEqual(len(tmpl[0]['items']), 2)
+        self.assertIn('unowned-entity', tmpl[0]['detail'])
+        self.assertNotIn('template-optional', self.rules(findings))
+
+    def test_template_optional_types_get_only_a_note(self):
+        world = base_world()
+        ents = world['initialGameState']['entities']
+        for comp in ('StoryStart', 'PremadeCharacter', 'TriggerDefinition'):
+            del ents[first_with(world, comp)]['components']['Template']
+        findings, = self.run_checker(world)
+        self.assertNotIn('template', self.rules(findings))
+        note = [f for f in findings if f['rule'] == 'template-optional']
+        self.assertEqual([f['severity'] for f in note], ['info'])
+        self.assertEqual(len(note[0]['items']), 3)
+
+    def test_download_wrapper_is_still_unwrapped(self):
+        world = base_world()
+        del world['initialGameState']['entities'][first_with(world, 'Quest')]['components']['Template']
+        findings, = self.run_checker({'data': {'world': world}})
+        self.assertIn('template', self.rules(findings, 'error'))
+
+    # ---- 3. value types ----
+    def npc_world(self, **fields):
+        world = base_world()
+        world['initialGameState']['entities'][first_with(world, 'NPC')]['components']['NPC'].update(fields)
+        return world
+
+    def test_npc_value_types(self):
+        bad = [{'personality': 'gruff and protective'}, {'personality': ['gruff', 3]}, {'tier': 'legendary'}, {'tier': 3},
+               {'initialRelationship': 101}, {'initialRelationship': -101}, {'initialRelationship': '40'}]
+        good = [{'personality': ['gruff', 'protective']}, {'tier': 'elite'}, {'tier': 'weak'}, {'initialRelationship': 100},
+                {'initialRelationship': -100}, {'initialRelationship': 0}]
+        fields = {r['field'] for r in self.data['branches']['prod']['valueRules']}
+        self.assertEqual(fields, {'personality', 'tier', 'initialRelationship'})
+        for change, findings in zip(bad, self.run_checker(*[self.npc_world(**c) for c in bad])):
+            hits = [f for f in findings if f['rule'] == 'field-types']
+            self.assertEqual([f['severity'] for f in hits], ['error'], change)
+            self.assertIn(next(iter(change)), hits[0]['title'])
+        for change, findings in zip(good, self.run_checker(*[self.npc_world(**c) for c in good])):
+            self.assertNotIn('field-types', self.rules(findings), change)
+
+    # ---- 4. location bounds ----
+    def location_world(self, branch='prod', size=None, **coords):
+        world = base_world(branch)
+        loc = world['initialGameState']['entities'][first_with(world, 'Location')]['components']
+        target = loc['Transform']['position'] if 'Transform' in loc else loc['Location']
+        target.update(coords)
+        if size is not None:
+            world['initialGameState']['locationSettings']['regionSize'] = size
+        return world
+
+    def test_location_outside_the_region_warns(self):
+        cases = [({'x': 60}, None, True), ({'y': -51}, None, True), ({'x': 50}, None, False), ({'x': -50, 'y': 50}, None, False),
+                 ({'x': 60}, 200, False), ({'x': 101}, 200, True)]
+        for branch in ('prod', 'alpha'):
+            if not self.data['branches'][branch]['mapBounds']:
+                continue
+            results = self.run_checker(*[self.location_world(branch, size, **coords) for coords, size, _ in cases], branch=branch)
+            for (coords, size, warns), findings in zip(cases, results):
+                hits = [f for f in findings if f['rule'] == 'map-bounds']
+                self.assertEqual([f['severity'] for f in hits], ['warning'] if warns else [], (branch, coords, size))
+                if warns:
+                    self.assertIn('invalid-map', hits[0]['detail'])
+
+
+if __name__ == '__main__':
+    unittest.main()

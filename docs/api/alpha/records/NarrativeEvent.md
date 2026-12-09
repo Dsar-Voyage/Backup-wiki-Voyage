@@ -6,7 +6,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### What it is
 
-A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. A trigger starts it, the beats steer the narrator and NPC intents while it runs, and it ends completed or stopped. Quests can wait for an event to complete and start the next one. [tested]
+A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. A trigger starts it, the beats steer the narrator and NPC intents while it runs, and it ends completed or stopped. Quests can wait for an event to complete and start the next one. [tested prod v38 2026-12-09]
 
 ### Where it lives
 
@@ -57,9 +57,9 @@ Not tested yet: `nextStep` display from an event; `onCompleteEffects` starting t
 - Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-08]
 - No effect stops or completes an event: `narrative-event-stop` and `narrative-event-complete` are unknown. Only `narrative-event-start` exists. [validator 2026-12-08]
 - A misspelled status value in the condition (`"finished"`) validates and never matches. A missing `eventId` is a warning or nothing. [validator 2026-12-08]
-- If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested]
-- Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested]
-- A save from an older layout once stored events empty; count before and after. [tested]
+- If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested prod v38 2026-12-09]
+- Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested prod v38 2026-12-09]
+- A save from an older layout once stored events empty; count before and after. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -70,4 +70,4 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026; large test worlds Oct-Nov 2026.
 - Patch notes: Beta Jul 7, Jul 10, Aug 25, Sep 15; Alpha Jul 1, Jul 8, Sep 10, Oct 16; Prod Aug 25, Sep 21.
 
-Key rule: Keep `"Template": {}` on every NarrativeEvent. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

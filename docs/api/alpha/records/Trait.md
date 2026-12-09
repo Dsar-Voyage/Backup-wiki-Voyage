@@ -64,8 +64,6 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-All fields below are required by the validator (lists may be empty): [validator 2026-12-08]
-
 Optional, accepted: `resistances`, `vulnerabilities` (damage types). `subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-08]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
@@ -93,19 +91,19 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 Live play (Oct 2026 test world; Dec 8-9, 2026 private production test world, v38): [tested prod v38 2026-12-09]
 
 - The creator enforced `unlockedBy`: picking one trait hid every trait whose `unlockedBy` did not include it (Oct 2026). Field notes (v37): a gated step appears and disappears live; categories whose traits are all locked show as steps only once something unlocks them. [tested v37 2026-10] [retest due]
-- Narrator reads limit: the Voyage team reported only the first 1,000 characters of `traitNarrativeEffects` are read. A Dec 2026 test placed a rule after character 1,040 of a 1,110-character text; it was still followed on 2 of 6 turns, so the cut may be looser. Put the rules first. [tested 2026-12]
-- A `player-traits` add of a trait never reached the character while a lore entry had the same name (Oct 2026, pre-v38); in the Dec 2026 v38 test it worked. [tested v38 2026-12]
+- Narrator reads limit: the Voyage team reported only the first 1,000 characters of `traitNarrativeEffects` are read. A Dec 2026 test placed a rule after character 1,040 of a 1,110-character text; it was still followed on 2 of 6 turns, so the cut may be looser. Put the rules first. [tested prod v38 2026-12]
+- A `player-traits` add of a trait never reached the character while a lore entry had the same name (Oct 2026, pre-v38); in the Dec 2026 v38 test it worked. [tested prod v38 2026-12]
 - Field notes (v37): traits added by a trigger grant no starting items; put the items on the trait the player picked. [tested v37] [retest due]
 
 Not tested yet: `levelUpTraitPool` picks, `requirements` on traits in the creator, `resistances` and `vulnerabilities` effects. [not yet tested]
 
 ### Pitfalls
 
-- Link ids are warnings when broken (`invalid-reference`), not errors. [tested]
-- A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits (../systems/v38-entities.md). [tested v38]
-- Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested]
+- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-08]
+- A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits (Working with the v38 entity format). [tested prod v38 2026-12-09]
+- Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested prod v38 2026-12-09]
 - Removing a creator option strands it in old characters and premades (field notes, v37). [tested v37] [retest due]
-- `unlockedBy` and `excludedBy` accept story start ids too. [tested]
+- `unlockedBy` and `excludedBy` accept story start ids too. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -117,4 +115,4 @@ Evidence:
 - Field notes and "Names and records". Platform guidance on the 1,000-character read via the wiki.
 - Patch notes: Prod Sep 14, Sep 21; Alpha Jul 8, 2026.
 
-Key rule: Keep `"Template": {}` on every Trait. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

@@ -41,7 +41,7 @@ Bare `end-game` validates by itself on prod, beta and alpha (draft and publish f
 - The text box still took typing, but the send button was disabled and Enter did nothing, so play is over in practice.
 - With the `end` instructions empty (`""`) the ending still came, closed by a short narrator paragraph. You get no say over the last lines that way.
 - The patch note says the final story text appears, input is locked and Play Again starts a fresh room.
-- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this library does not test multiplayer), what `endScope` defaults to, and which players `players` covers.
+- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this wiki does not test multiplayer), what `endScope` defaults to, and which players `players` covers.
 
 ## Pitfalls
 

@@ -47,19 +47,19 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1-4): [tested prod v38 2026-12-09]
 
-- The check record held only the skill, difficulty, tier reached and modifiers ("athletics 6", "strength -5" for an attribute of 8); no roll or score was shown. [tested]
-- A skill level-up gave character XP equal to `charXPPerSkillLevel` x new skill level + 125 (7 x 7 + 125 = 174; 500 x 7 + 125 = 3,625; 500 x 8 + 125 = 4,125); a skill raised by a `player-skill` trigger gave none. [tested]
-- A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); Learn gave 200 XP and started it at 0 of 100 skill XP; level 7 then needed 140. When the card appears is not settled (10 turns at level 1 never brought it; at level 25 it came on the second athletics turn). [tested]
-- `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not. [tested]
-- An equipped item's skill bonus counted toward the skill level. [tested]
+- The check record held only the skill, difficulty, tier reached and modifiers ("athletics 6", "strength -5" for an attribute of 8); no roll or score was shown. [tested prod v38 2026-12-09]
+- A skill level-up gave character XP equal to `charXPPerSkillLevel` x new skill level + 125 (7 x 7 + 125 = 174; 500 x 7 + 125 = 3,625; 500 x 8 + 125 = 4,125); a skill raised by a `player-skill` trigger gave none. [tested prod v38 2026-12-09]
+- A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); Learn gave 200 XP and started it at 0 of 100 skill XP; level 7 then needed 140. When the card appears is not settled (10 turns at level 1 never brought it; at level 25 it came on the second athletics turn). [tested prod v38 2026-12-09]
+- `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not. [tested prod v38 2026-12-09]
+- An equipped item's skill bonus counted toward the skill level. [tested prod v38 2026-12-09]
 
 Not tested yet: `newSkillGenerationEnabled` false, `type` effect on difficulty bonuses. [not yet tested]
 
 ### Pitfalls
 
-- `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested]
-- A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested]
-- The effect and condition take the skill **id**. [tested]
+- `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09]
+- A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested prod v38 2026-12-09]
+- The effect and condition take the skill **id**. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -70,4 +70,4 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (progression, skill-checks, trigger-phases articles).
 - Patch notes: Beta Jun 5, Jun 12; Prod Sep 28, Nov 17; Alpha Nov 13, 2026.
 
-Key rule: Keep `"Template": {}` on every Skill. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

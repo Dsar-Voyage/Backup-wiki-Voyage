@@ -152,7 +152,7 @@ What the probes showed:
 
 The notes say the official trigger guide includes a Shop purchase example ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)). The agent guide this wiki stores has no such example, so this one is our own.
 
-It defines a coin item and two goods, gives each new character 20 coins, and adds two triggers: one sells a lantern for 10 coins, the other answers when the player cannot pay. Build it on the [starter world](../guides/save-a-world.md), which holds `npc00001` (Mara Venn).
+It defines a coin item and two goods, gives each new character 20 coins, and adds two triggers: one sells a lantern for 10 coins, the other answers when the player cannot pay. Build it on the [starter world](../prod/build.html#starter), which holds `npc00001` (Mara Venn).
 
 ```json
 {

@@ -95,6 +95,11 @@ def code_block(text, language=''):
             '<pre tabindex="0" role="group" aria-label="' + esc((language or 'text') + ' code') + '"><code>' + esc(text) + '</code></pre></div>')
 
 
+# Inline evidence pills ([[Label ...]]): label -> badge class, matching the evidence kinds in reference.py.
+EVIDENCE_PILLS = {'Tested in play': 'verified', 'Validator': 'verified', 'Official docs': '', 'Patch note': 'warn',
+                  'Field survey': '', 'Not yet tested': 'warn'}
+
+
 class Markdown:
     def __init__(self, link_resolver=None):
         self.link_resolver = link_resolver or (lambda x: x)
@@ -112,6 +117,10 @@ class Markdown:
         source = source.replace('\x00', '')
         source = re.sub(r'(`+)(.+?)\1(?!`)', lambda m: hold('<code>' + esc(m[2]) + '</code>', m[0]), source)
         source = re.sub(r'\\([\\`*{}\[\]()#+.!_|>~-])', lambda m: hold(esc(m[1]), m[0]), source)
+        # [[Validator · 2026-12-09]] becomes an evidence pill; the label must start with one of the ledger's evidence kinds.
+        source = re.sub(r'\[\[((' + '|'.join(EVIDENCE_PILLS) + r')\b[^\[\]\n]*)\]\]',
+                        lambda m: hold('<span class="' + ' '.join(x for x in ('badge', 'ev', EVIDENCE_PILLS[m[2]]) if x) + '">' + esc(m[1]) + '</span>', m[0]),
+                        source)
         # Image syntax becomes an explicit link, never a remote runtime fetch.
         pattern = r'!?\[([^\]\n]+)\]\(((?:[^\s()]|\([^()]*\))+)(?:\s+"[^"]*")?\)'
 
@@ -156,11 +165,22 @@ class Markdown:
         list_re = re.compile(r'^(\s*)([-+*]|\d+[.)])\s+(.*)$')
 
         def starts(line):
-            return bool(re.match(r'^\s*(?:#{1,6}\s|`{3,}|~{3,}|>|[-+*]\s|\d+[.)]\s)', line))
+            return bool(re.match(r'^\s*(?:#{1,6}\s|`{3,}|~{3,}|>|[-+*]\s|\d+[.)]\s|:::)', line))
 
         while i < len(lines):
             line = lines[i]
             if not line.strip():
+                i += 1
+                continue
+            # ":::details Summary" ... ":::" becomes a collapsed disclosure (escaped Markdown inside, no raw HTML).
+            box = re.match(r'^\s*:::\s*details\s+(.+?)\s*$', line)
+            if box:
+                inner, i = [], i + 1
+                while i < len(lines) and not re.match(r'^\s*:::\s*$', lines[i]):
+                    inner.append(lines[i])
+                    i += 1
+                out.append('<details class="disclosure"><summary>' + self.inline(box[1]) + '</summary>' +
+                           self.render('\n'.join(inner)) + '</details>')
                 i += 1
                 continue
             fence = re.match(r'^\s*(`{3,}|~{3,})(.*)$', line)

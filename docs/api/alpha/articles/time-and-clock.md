@@ -21,36 +21,36 @@ Voyage keeps an in-game day counter and a time of day. Triggers can check both a
 
 We found no clock setting in the official sources on any branch. The world settings and record fields have no day length, start time or calendar. Time lives in game state, and you work with it through trigger conditions and effects.
 
-The engine keeps its own day counter ("Day N") and shows it with the time of day in the game header. Trigger time controls arrived in October 2026: [alpha, October 21](../alpha/changelog.html#r-1562626488275312700), [beta, October 23](../beta/changelog.html#r-1563307165496770641) and [prod, October 26](../prod/changelog.html#r-1564325848658477067). The prod note says triggers can set the starting time, move the in-game clock forward and check the day counter.
+The engine keeps its own day counter ("Day N") and shows it with the time of day in the game header. Trigger time controls arrived in October 2026: [alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700), [beta, October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1563307165496770641) and [prod, October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067). The prod note says triggers can set the starting time, move the in-game clock forward and check the day counter.
 
 ## Time conditions
 
-These three conditions are accepted on all three branches. See [Trigger conditions](../conditions.html#time).
+These three conditions are accepted on all three branches. See [Trigger conditions](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#time).
 
 | Type | Operators | Value | Example |
 | --- | --- | --- | --- |
-| [`day`](../conditions.html#c-day) | `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual` | number | `{"type": "day", "operator": "greaterThanOrEqual", "value": 3}` |
-| [`time-of-day`](../conditions.html#c-time-of-day) | `equals`, `notEquals`, `contains`, `notContains`, `regex` | string | `{"type": "time-of-day", "operator": "equals", "value": "evening"}` |
-| [`game-tick`](../conditions.html#c-game-tick) | same as `day` | number | `{"type": "game-tick", "operator": "greaterThan", "value": 10}` |
+| [`day`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-day) | `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual` | number | `{"type": "day", "operator": "greaterThanOrEqual", "value": 3}` |
+| [`time-of-day`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-time-of-day) | `equals`, `notEquals`, `contains`, `notContains`, `regex` | string | `{"type": "time-of-day", "operator": "equals", "value": "evening"}` |
+| [`game-tick`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-game-tick) | same as `day` | number | `{"type": "game-tick", "operator": "greaterThan", "value": 10}` |
 
 The time-of-day values are the seven that the effect sets: `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night` and `midnight`. The validator does not accept `season` or `weather` as condition types. To track a season, keep it in storage and read it with `read-string`.
 
 In a December 2026 test on prod (engine v38), the game tick rose by exactly 1 on every one of 15 turns, the opening included as tick 0. Travel to another location, "I sleep until morning" (day 1 to day 2) and "I wait for one hour" (morning to noon) each still added 1. So the tick counts turns, not time: `day` and `time-of-day` change on their own, and a sleep or travel turn does not add extra ticks.
 
-The same test showed when each phase sees the clock. A planning-phase script logged the day and time from before the turn's time change, and a state-phase script logged them after it. On the sleep turn the planning line read day 1 and the state line day 2. See [Trigger phases](../engine/trigger-phases.md).
+The same test showed when each phase sees the clock. A planning-phase script logged the day and time from before the turn's time change, and a state-phase script logged them after it. On the sleep turn the planning line read day 1 and the state line day 2. See [Trigger phases](trigger-phases.md).
 
 ## Time effects
 
 | Type | Operators | Value | Example |
 | --- | --- | --- | --- |
-| [`day`](../effects.html#e-day) | `add`, `subtract`, `set` | number | `{"type": "day", "operator": "add", "value": 1}` |
-| [`time-of-day`](../effects.html#e-time-of-day) | `set` only | one of the seven values | `{"type": "time-of-day", "operator": "set", "value": "evening"}` |
+| [`day`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-day) | `add`, `subtract`, `set` | number | `{"type": "day", "operator": "add", "value": 1}` |
+| [`time-of-day`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-time-of-day) | `set` only | one of the seven values | `{"type": "time-of-day", "operator": "set", "value": "evening"}` |
 
 The validator's shape line for `day` also lists a function as a value (`value: (number | <function1>)`), as it does for `item-add` quantities and the `player-level`, `player-experience`, `player-skill` and `player-attribute` values. JSON has no function type, so a world file can only send a number there. We have not tested whether a script can push a function value, or what it would do.
 
 ## Example triggers
 
-These three triggers use the [starter world's](../guides/save-a-world.md) ids. Together with the starter world, they passed `POST /validate` at the draft and publish stages on prod, beta and alpha. Validation shows that the records are well formed. It does not show how they behave in play.
+These three triggers use the [starter world's](save-a-world.md) ids. Together with the starter world, they passed `POST /validate` at the draft and publish stages on prod, beta and alpha. Validation shows that the records are well formed. It does not show how they behave in play.
 
 ```json
 {
@@ -91,37 +91,37 @@ These three triggers use the [starter world's](../guides/save-a-world.md) ids. T
 }
 ```
 
-A night image does not switch back by itself. The `location-image` effect has only the `set` operator on all three branches, so there is no reset effect. In a December 2026 prod test, a place with only a night trigger kept its night image the next morning, and still showed it when the party came back later that day. A second place with a paired morning trigger got its day image back the next morning. So pair every night trigger with a daytime trigger that sets the day image again. A trigger with only a `time-of-day` condition fires on every turn that matches, wherever the party is, and it changes the named place even when the party is somewhere else; add a `party-location` condition if you want it to run only there. In the same test the area image (`location-image` with `area`) switched to night as well. On the morning turn the area trigger fired, but the player's screen was still fading between the night and day art when the tester looked, so we have not confirmed that the area art returns cleanly. The `location-image` errors are in [Places](../guides/places.md#changing-a-place-s-image), and the same `time-of-day` condition can swap an NPC's portrait for the evening ([Portrait swaps](../engine/portrait-swaps.md#when-to-swap)). Area art shows only when the player turns it on in their settings. See [Region maps](../guides/region-maps.md#location-and-area-art-in-play).
+A night image does not switch back by itself. The `location-image` effect has only the `set` operator on all three branches, so there is no reset effect. In a December 2026 prod test, a place with only a night trigger kept its night image the next morning, and still showed it when the party came back later that day. A second place with a paired morning trigger got its day image back the next morning. So pair every night trigger with a daytime trigger that sets the day image again. A trigger with only a `time-of-day` condition fires on every turn that matches, wherever the party is, and it changes the named place even when the party is somewhere else; add a `party-location` condition if you want it to run only there. In the same test the area image (`location-image` with `area`) switched to night as well. On the morning turn the area trigger fired, but the player's screen was still fading between the night and day art when the tester looked, so we have not confirmed that the area art returns cleanly. The `location-image` errors are in [Places](places.md#changing-a-place-s-image), and the same `time-of-day` condition can swap an NPC's portrait for the evening ([Portrait swaps](portrait-swaps.md#when-to-swap)). Area art shows only when the player turns it on in their settings. See [Region maps](region-maps.md#location-and-area-art-in-play).
 
 ## How time passes in play
 
 - **Time does not follow distance.** In one test world, the clock held at Day 1 Morning across about 800 km of flight (September 2026).
 - **It follows the narration only sometimes.** "Hours pass ... toward late afternoon" moved the clock from Noon to Afternoon. A 1,147 km travel leg moved it only from Morning to Noon.
-- **Notes and sleep turns.** A trigger's note for the day is picked before a sleep turn moves the clock, so a note written for the eve of an event should give only the date. See [Trigger recipes](../guides/trigger-recipes.md#6-keep-the-date-from-drifting).
-- **Wake time.** [An alpha note from October 16](../alpha/changelog.html#r-1560843112602017953) says sleep narration better respects the wake time the player asks for. We found no matching line in the beta or prod notes.
+- **Notes and sleep turns.** A trigger's note for the day is picked before a sleep turn moves the clock, so a note written for the eve of an event should give only the date. See [Trigger recipes](trigger-recipes.md#6-keep-the-date-from-drifting).
+- **Wake time.** [An alpha note from October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560843112602017953) says sleep narration better respects the wake time the player asks for. We found no matching line in the beta or prod notes.
 
 ## Pitfalls
 
 **The clock lags the story.** If an event is gated on a time value, it can miss its turn. In one test world, the party reached an event site "after lunch" while its clock still read late morning. The event never started, and the narrator improvised it without the event's cast or costumes. That world's fix was to move the clock forward when the party reaches an event-only site.
 
-**Killed clock scripts.** A clock script killed mid-turn once left the clock about 20 days behind the story for the rest of the game. Moving every-turn clock data into storage made the clock freeze. Give any clock a catch-up path. See [Script kills and the object budget](../engine/script-kills.md), [recipe 6](../guides/trigger-recipes.md#6-keep-the-date-from-drifting) and [Troubleshooting](../guides/troubleshooting.md).
+**Killed clock scripts.** A clock script killed mid-turn once left the clock about 20 days behind the story for the rest of the game. Moving every-turn clock data into storage made the clock freeze. Give any clock a catch-up path. See [Script kills and the object budget](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/script-kills.html), [recipe 6](trigger-recipes.md#6-keep-the-date-from-drifting) and [Troubleshooting](troubleshooting.md).
 
 **Reading time from the narration.** Several test worlds run a script clock that reads the story text. What we learned:
 
 - `story-text` arrives as lines such as `Narrator: <focus:X> ...` and `Name: [tone] ...`. Until one script read only the narrator's lines, spoken lines moved or blocked its clock.
 - `story-text` spans recent turns, so a date line the clock has already passed can be read again.
-- A planning-phase script could not read the story text. Put narration readers in the state phase. See [Trigger phases and same-turn order](../engine/trigger-phases.md).
+- A planning-phase script could not read the story text. Put narration readers in the state phase. See [Trigger phases and same-turn order](trigger-phases.md).
 - One test world added a guard against date slips and parsing for 24-hour and non-English times. Retests passed 3 of 3 (December 2026).
 
 **Time skips.** An AI `action` check judged "Twenty-one days later." not to be a skip. Gate skip commands with a typed `action-text` regex instead. The narrator also repeated the player's own number ("42 days pass.") over a note's capped number, unless the note stated the cap outright.
 
-**Same-turn flags.** A typed `write-boolean` set by a clock trigger is not seen by other triggers' conditions in the same turn. See [recipe 4](../guides/trigger-recipes.md#4-chain-triggers-within-one-turn).
+**Same-turn flags.** A typed `write-boolean` set by a clock trigger is not seen by other triggers' conditions in the same turn. See [recipe 4](trigger-recipes.md#4-chain-triggers-within-one-turn).
 
-**Dates in prose.** The narrator cannot reliably count days on its own. Keep dates in a lore entry and a "days left" table. See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md#tracking-dates-and-countdowns).
+**Dates in prose.** The narrator cannot reliably count days on its own. Keep dates in a lore entry and a "days left" table. See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html#tracking-dates-and-countdowns).
 
 **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Check your start triggers on turn 1.
 
-**Date markup lines.** If your narrator writes markup-only lines such as `[DATE: …]`, voice narration skips them. The [alpha note](../alpha/changelog.html#r-1557817612145262774) says the lines stay visible on screen. The [prod](../prod/changelog.html#r-1559238294921945218) and [beta](../beta/changelog.html#r-1558243594559557632) notes say narration no longer stalls on them.
+**Date markup lines.** If your narrator writes markup-only lines such as `[DATE: …]`, voice narration skips them. The [alpha note](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1557817612145262774) says the lines stay visible on screen. The [prod](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1559238294921945218) and [beta](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1558243594559557632) notes say narration no longer stalls on them.
 
 ## Branch differences
 
@@ -134,4 +134,4 @@ The time conditions and effects, their operators and their values are the same o
 - Give every clock a catch-up path, read narration only in the state phase, and gate skips with `action-text`.
 - Keep dates in lore for the narrator, and check start triggers on turn 1.
 
-**Read more:** [Trigger recipes](../guides/trigger-recipes.md#6-keep-the-date-from-drifting), [Getting reliable behavior from the narrator](../engine/narrator-reliability.md), [Places: hidden, discovered and moving](../guides/places.md), [Portrait swaps](../engine/portrait-swaps.md), [Trigger phases and same-turn order](../engine/trigger-phases.md).
+**Read more:** [Trigger recipes](trigger-recipes.md#6-keep-the-date-from-drifting), [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html), [Places: hidden, discovered and moving](places.md), [Portrait swaps](portrait-swaps.md), [Trigger phases and same-turn order](trigger-phases.md).

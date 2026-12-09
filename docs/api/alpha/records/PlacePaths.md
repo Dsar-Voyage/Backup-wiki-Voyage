@@ -10,8 +10,8 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<areaId>.components.PlacePaths`, on Area entities (not on locations). [official]
 - Survey: 1,976 records, one per area (prod has 1,977 `paths` lists; the counts are close, not identical). [survey]
-- The starter world's two areas point at each other. [official]
-- In play the Party entity carries a `nearbyPaths` list built from the current area's paths (see How it works in play). [tested]
+- The starter world's two areas point at each other. [validator 2026-12-08]
+- In play the Party entity carries a `nearbyPaths` list built from the current area's paths (see How it works in play). [tested alpha v39 2026-12-09]
 
 ## Shape
 
@@ -27,17 +27,17 @@ A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [va
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
 
-- Walking along a path inside one location ("I take the path from the square to Millrace Walk.") took one turn; header, narration and the `party-area` condition agreed. [tested]
+- Walking along a path inside one location ("I take the path from the square to Millrace Walk.") took one turn; header, narration and the `party-area` condition agreed. [tested alpha v39 2026-12-09]
 - A path to an area of another location: from Millrace Walk, "I walk back through Glassmarket Square and follow the road to the Ferry Landing." reached Heron Ferry's Ferry Landing in one turn, passing through the square ("passes through Glassmarket Square ... and follows the cobbled road out of Brightwater"), with a Travel Update card "The party has arrived at Heron Ferry. Traveled East". Scripts in the planning phase already read the new location and area that turn. The landing was also Heron Ferry's entry area, so this does not show whether a path to a non-entry area takes the party past the entry area (alpha Dec 7 note). [tested alpha]
-- At Ferry Landing (paths: the square and the Toll Booth) the Party's `nearbyPaths` was the Toll Booth, an unknown 8-character id and the square. The extra id was not an authored place; the engine had added it. [tested]
-- Travel that no path covers still worked: a trip to a cave whose area has `placeIds` `[]` took one turn, and a walk from Ferry Landing to a well two steps away (via the Toll Booth) took one turn. On the cave trip, scripts and state-phase conditions read the party place as "Wilderness" that turn; the next turn read the cave. On the path trip they read the destination at once. [tested]
+- At Ferry Landing (paths: the square and the Toll Booth) the Party's `nearbyPaths` was the Toll Booth, an unknown 8-character id and the square. The extra id was not an authored place; the engine had added it. [tested alpha v39 2026-12-09]
+- Travel that no path covers still worked: a trip to a cave whose area has `placeIds` `[]` took one turn, and a walk from Ferry Landing to a well two steps away (via the Toll Booth) took one turn. On the cave trip, scripts and state-phase conditions read the party place as "Wilderness" that turn; the next turn read the cave. On the path trip they read the destination at once. [tested alpha v39 2026-12-09]
 
 Not tested yet: a path to a non-entry area of another location; whether the party ever refuses a trip because no path exists; starting elevation of the start Area (alpha Dec 7 note; no authorable `z` on revision 3). [not yet tested]
 
 ## Pitfalls
 
 - A wrong id is an error on alpha. On prod a bad area id in `paths` is not covered by the stored probes. [validator 2026-12-08]
-- Paths are not walls: the narrator traveled to places no path listed. Use `location-hidden` or story rules to block a place. [tested]
+- Paths are not walls: the narrator traveled to places no path listed. Use `location-hidden` or story rules to block a place. [tested alpha v39 2026-12-09]
 - Same-name areas: on alpha v39 "I walk to The Old Well." went to the well inside the party's current location (2 of 2). An older v37 note saw a trip land in another location's same-name area; keep area names distinct when they could be confused from elsewhere. [tested alpha v39]
 
 ## Branch notes

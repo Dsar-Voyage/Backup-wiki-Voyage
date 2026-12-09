@@ -50,8 +50,8 @@ Same shape on prod, beta and alpha.
 ## Related
 
 - [`quest-plan`](quest-plan.md), [`quest-accept`](quest-accept.md)
-- [`../components/quest.md`](../components/quest.md), [`../components/story-start.md`](../components/story-start.md)
-- [`../systems/quests-and-arcs.md`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
+- [``Quest` record`](../components/quest.md), [``StoryStart` record`](../components/story-start.md)
+- [`Quests and story arcs`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
 
 ## Evidence
 

@@ -82,7 +82,7 @@
       "page": null,
       "item": "day",
       "section": "Where it lives",
-      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the day effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
       "evidence": "validator",
       "date": "2026-12-08",
       "branch": "beta",
@@ -162,7 +162,7 @@
       "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -205,9 +205,9 @@
       "section": "How it works in play",
       "text": "- A state-phase script cannot see last turn's day once the planning phase changed it; keep your own copy of last turn's value.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -219,7 +219,7 @@
       "evidence": "untested",
       "date": null,
       "branch": null,
-      "engine": "v38",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -228,9 +228,9 @@
       "section": "Pitfalls",
       "text": "- The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -240,9 +240,9 @@
       "section": "Pitfalls",
       "text": "- A script killed mid-turn once left the clock about 20 days behind the story. Fix: give the clock a catch-up path.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
       "item_last_tested": "2026-12-09 prod v38"
     },
@@ -253,7 +253,7 @@
       "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
       "evidence": "validator",
       "date": "2026-12-08",
-      "branch": "prod",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -264,7 +264,7 @@
       "text": "- Patch notes: alpha Oct 21-22, beta Oct 23, prod Oct 26, 2026 (triggers can check and set time of day and the day counter).",
       "evidence": "patch",
       "date": "2026-10-26",
-      "branch": "prod",
+      "branch": null,
       "engine": null,
       "retest_due": false
     }

@@ -36,8 +36,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Not enough on its own** to keep an NPC in the scene (see above). [tested]
-- **Large casts:** party NPCs level with the party, which may not suit them. [tested]
+- **Not enough on its own** to keep an NPC in the scene (see above). [tested prod v38 2026-12-09]
+- **Large casts:** party NPCs level with the party, which may not suit them. [tested prod v38 2026-12-09]
 - **Removal leaves the NPC nearby** (prod note Sep 28), so `set` false does not send them away; use `npc-placement` `moveAway` for that. [tested prod]
 
 ### Branch notes

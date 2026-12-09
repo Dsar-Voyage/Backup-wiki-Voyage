@@ -17,7 +17,7 @@ Compares an NPC's relationship score toward the player (range -100 to 100). Use 
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -50,7 +50,7 @@ Still needs a live test: typed condition behavior; same-turn visibility after an
 
 ## Pitfalls
 
-- Reading stage names with this condition; use [npc-relationship-stage](npc-relationship-stage.md) for names.
+- Reading stage names with this condition; use [`npc-relationship-stage` condition](npc-relationship-stage.md) for names.
 - The old `relationship` field fails as `runtime-only-field`; use `initialRelationship` for the start and this condition to read.
 
 ## Branch notes
@@ -60,10 +60,10 @@ Still needs a live test: typed condition behavior; same-turn visibility after an
 
 ## Related
 
-- [npc](../components/npc.md)
+- [`NPC` record](../components/npc.md)
 - [npc-health effect](../effects/npc-health.md)
-- [npc-in-party](npc-in-party.md)
-- [npc-in-scene](npc-in-scene.md)
+- [`npc-in-party` condition](npc-in-party.md)
+- [`npc-in-scene` condition](npc-in-scene.md)
 - [endings-and-death](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
 - [npc-relationship effect](../effects/npc-relationship.md)
 - [factions-and-lore](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)

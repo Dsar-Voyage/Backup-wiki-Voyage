@@ -17,7 +17,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.htm
 
 ## Where it lives
 
-`initialGameState.skillSettings`, a top-level world setting. Skills themselves are `Skill` entities; skill checks use the world's [success tiers](success-level-settings.md). Skill level-ups also feed character XP (see [progression-settings.md](progression-settings.md)).
+`initialGameState.skillSettings`, a top-level world setting. Skills themselves are `Skill` entities; skill checks use the world's [success tiers](success-level-settings.md). Skill level-ups also feed character XP (see [`progressionSettings` setting](progression-settings.md)).
 
 ## Shape
 
@@ -72,7 +72,7 @@ Not tested yet: `maxSkillLevel`, `skillXPRewards` sizes, `trainingCooldown`, `sk
 - **Wrong types** (string numbers) are errors; keep numbers numeric.
 - **Typos** in key names are only warnings (`unknown-field`) and do nothing.
 - **Do not expect trigger-raised skills to give character XP**; only natural level-ups did in tests.
-- **Skill `attribute`** must be in `attributeSettings.attributeNames` exactly (see [attribute-settings.md](attribute-settings.md)).
+- **Skill `attribute`** must be in `attributeSettings.attributeNames` exactly (see [`attributeSettings` setting](attribute-settings.md)).
 
 ## Branch notes
 
@@ -80,10 +80,10 @@ Same defaults, types and validator answers on prod, beta and alpha (2026-12-08, 
 
 ## Related
 
-- [../systems/skill-checks.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
-- [../systems/progression.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
-- [success-level-settings.md](success-level-settings.md), [attribute-settings.md](attribute-settings.md), [progression-settings.md](progression-settings.md)
-- [../components/skill.md](../components/skill.md), [../effects/player-skill.md](../effects/player-skill.md), [../conditions/skill-value.md](../conditions/skill-value.md)
+- [Skill checks, success tiers and skills](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html)
+- [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+- [`successLevelSettings` setting](success-level-settings.md), [`attributeSettings` setting](attribute-settings.md), [`progressionSettings` setting](progression-settings.md)
+- [`Skill` record](../components/skill.md), [`player-skill` effect](../effects/player-skill.md), [`skill-value` condition](../conditions/skill-value.md)
 
 ## Evidence
 

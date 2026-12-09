@@ -40,7 +40,7 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026. The fa
 - Asked who runs the market and the town, a stallholder answered "Officially? The mayor wears the chain of office and the guild stamps the glass." and tied the guild to the town's trade. The narrator had already named the guild in a line it wrote for the player.
 - Gossip in the town linked the guild to the town's own secret (the guild "has been buying up every scrap of green leather cord").
 - The journal's Factions list showed exactly this faction, with "A faction in the world" and "Type: Local" (its `factionType` is `minor`).
-- The faction's own `Secrets` did not come up in that question (see [secrets](secrets.md)).
+- The faction's own `Secrets` did not come up in that question (see [`Secrets` record](secrets.md)).
 
 Not tested yet: a faction linked only through `FactionPresence` (no NPC link), an undiscovered faction in `FactionPresence`, and `FactionPresence` on an area. Earlier prod v38 play (Dec 2026): an undiscovered faction named by the player was discovered with a "Faction Update" card.
 
@@ -56,7 +56,7 @@ Not tested yet: a faction linked only through `FactionPresence` (no NPC link), a
 
 ## Related
 
-[faction](faction.md), [region](region.md), [location](location.md), [place](place.md), [secrets](secrets.md), [../systems/factions-and-lore.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)
+[`Faction` record](faction.md), [`Region` record](region.md), [`Location` record](location.md), [`Place` record](place.md), [`Secrets` record](secrets.md), [Factions, NPC types, lore and relationships](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html)
 
 ## Evidence
 

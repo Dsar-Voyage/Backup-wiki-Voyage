@@ -17,7 +17,7 @@ Compares the game tick, the engine's turn counter. Use it to start loaders after
 
 ## Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [trigger-definition](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see [`TriggerDefinition` record](../components/trigger-definition.md)). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)).
 
 ## Shape
 
@@ -56,9 +56,9 @@ Still needs a live test: why equals 0 failed: whether it fires at all on the ope
 
 ## Related
 
-- [day](day.md)
-- [time-of-day](time-of-day.md)
-- [story-start](story-start.md)
+- [`day` condition](day.md)
+- [`time-of-day` condition](time-of-day.md)
+- [`story-start` condition](story-start.md)
 - [time and clock](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/time-and-clock.html)
 
 ## Evidence
