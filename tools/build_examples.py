@@ -114,29 +114,35 @@ def starter_v38():
 
 
 def starter_v39():
+    """Alpha place model, compatibility revision 3 (Dec 9, 2026): every place has Place; parents and the region's map
+    cell live on the role component (Region.parentRealm/gridPosition, Location.parentRegion, Area.parentLocation);
+    Transform is server-managed. A full document that adds a Location with Transform.position fails POST /validate
+    with game-state.invariant.spatial-edit, so new Locations leave Transform out and the server places them."""
     ents = {}
     entry = {}
     for pid, (role, parent, name, desc, secret, xy) in PLACES.items():
         if role == "Area":
             entry.setdefault(parent, pid)
     for pid, (role, parent, name, desc, secret, xy) in PLACES.items():
-        comps = {role: {}, "Place": {}, "Name": {"name": name}, "Description": {"text": desc},
-                 "Transform": transform(parent, xy)}
+        comps = {role: {}, "Place": {}, "Name": {"name": name}, "Description": {"text": desc}}
         if role != "Area":
             comps["Discovery"] = {"initialKnown": True}
         if secret:
             comps["Secrets"] = {"text": secret}
+        if role == "Region":
+            comps[role] = {"parentRealm": parent, "gridPosition": {"x": xy[0], "y": xy[1]}}
         if role == "Location":
-            comps[role] = {"entryAreaId": entry[pid]}
+            comps[role] = {"parentRegion": parent, "entryAreaId": entry[pid]}
             comps["DetailGeneration"] = {"complexityType": "simple", "detailType": "basic"}
             comps["CircleCollider2D"] = {"radius": 1}
+            comps["FactionPresence"] = {"factionIds": [FACTION[0]]}
         if role == "Area":
+            comps[role] = {"parentLocation": parent}
             comps["PlacePaths"] = {"placeIds": AREA_PATHS.get(pid, [])}
         ents[pid] = {"id": pid, "components": comps}
     fid, fname, fdesc, ftype = FACTION
     ents[fid] = {"id": fid, "components": {"Faction": {"factionType": ftype}, "Name": {"name": fname},
-                                           "Description": {"text": fdesc}, "Discovery": {"initialKnown": True},
-                                           "Transform": transform("loc00001", (0, 0))}}
+                                           "Description": {"text": fdesc}, "Discovery": {"initialKnown": True}}}
     add_records(ents)
     return ents
 
@@ -154,7 +160,10 @@ def validate(base, key, world, ents, stage):
     igs.setdefault("entities", {}).update(ents)
     res = json.loads(call(base + "/validate", key, {"stage": stage, "world": {"initialGameState": igs}}))
     data = res.get("data", res)
-    return {"valid": data.get("valid"), "errors": data.get("errors", res.get("error")) or [],
+    errors = data.get("errors", res.get("error")) or []
+    if isinstance(errors, dict):  # a request-level rejection (invalid_game_state) instead of a validation report
+        errors = [errors]
+    return {"valid": data.get("valid"), "errors": errors,
             "warnings": data.get("warnings", []) or []}
 
 
