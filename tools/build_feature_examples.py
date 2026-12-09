@@ -134,7 +134,10 @@ def features(branch):
 def validate(base, key, igs, stage):
     res = json.loads(call(base + "/validate", key, {"stage": stage, "world": {"initialGameState": igs}}))
     data = res.get("data", res)
-    return {"valid": data.get("valid"), "errors": data.get("errors", res.get("error")) or [],
+    errors = data.get("errors", res.get("error")) or []
+    if isinstance(errors, dict):  # a request-level rejection (invalid_game_state) instead of a validation report
+        errors = [errors]
+    return {"valid": data.get("valid"), "errors": errors,
             "warnings": data.get("warnings", []) or []}
 
 

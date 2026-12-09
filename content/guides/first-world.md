@@ -183,39 +183,40 @@ The map has four levels, and each level points at the one above by id:
 **Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod and beta with [`game-state.invariant.area-location-required`](../messages.html#game-state-invariant-area-location-required): "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning [`game-state.invariant.invalid-map`](../messages.html#game-state-invariant-invalid-map) ("outside the local region bounds"); the world still validated.
 
 :::details On alpha: the same four places in the v39 layout
-Alpha stores every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name`, `Description` and `Transform`. A place names its parent in `Transform.parentId`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. See [Region maps: on alpha](../guides/region-maps.md#on-alpha-v39).
+Alpha stores every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See [Region maps: on alpha](../guides/region-maps.md#on-alpha-v39).
 
 ```json
 "fwRealm1": { "id": "fwRealm1", "components": {
   "Realm": {}, "Place": {},
   "Name": { "name": "The Northern Strait" },
   "Description": { "text": "A cold strait dotted with small islands." },
-  "Transform": { "position": { "x": 0, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 } },
   "Discovery": { "initialKnown": true } } },
 "fwRegn01": { "id": "fwRegn01", "components": {
-  "Region": {}, "Place": {},
+  "Region": { "parentRealm": "fwRealm1", "gridPosition": { "x": 0, "y": 0 } }, "Place": {},
   "Name": { "name": "Gray Isle" },
   "Description": { "text": "A rocky island of cliffs, sheep fields and one small harbor." },
-  "Transform": { "position": { "x": 0, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "fwRealm1" },
   "Discovery": { "initialKnown": true } } },
 "fwLoc001": { "id": "fwLoc001", "components": {
-  "Location": { "entryAreaId": "fwArea01" }, "Place": {},
+  "Location": { "parentRegion": "fwRegn01", "entryAreaId": "fwArea01" }, "Place": {},
   "Name": { "name": "Gray Point Lighthouse" },
   "Description": { "text": "A whitewashed lighthouse on the island's northern cliff." },
   "Secrets": { "text": "The great lens is cracked. One more bad storm could shatter it." },
-  "Transform": { "position": { "x": 10, "y": 10, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "fwRegn01" },
   "Discovery": { "initialKnown": true } } },
 "fwArea01": { "id": "fwArea01", "components": {
-  "Area": {}, "Place": {},
+  "Area": { "parentLocation": "fwLoc001" }, "Place": {},
   "Name": { "name": "The Lamp Room" },
   "Description": { "text": "A round glass room at the top of the tower that smells of lamp oil and salt." },
-  "Transform": { "position": { "x": 0, "y": 0, "z": 0 }, "rotation": { "x": 0, "y": 0, "z": 0 }, "scale": { "x": 1, "y": 1, "z": 1 }, "parentId": "fwLoc001" },
   "PlacePaths": { "placeIds": [] } } }
 ```
 
-With these places, every later step of this walkthrough validated on alpha unchanged, at draft and publish, with 0 errors and 0 warnings (December 9, 2026). The document was alpha's blank world from our snapshot, version 39, compatibility revision 2. The production records above failed on alpha with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm").
+With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3).
 
-Alpha's layout is still moving. Our December 9 alpha test world was on compatibility revision 3, where an area names its location in `Area.parentLocation`, and the server converted revision 2 uploads. Before you build on alpha, download a world through the alpha host and copy its shape. Saving through alpha can upgrade a world beyond production ([Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts)).
+**Mistakes alpha rejected on December 9, 2026 (revision 3):**
+- A place without `Place`: "Realm requires Place." (`game-state.entity.invariant`).
+- A new location with `Transform.position`: `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). Any other `Transform` shape on a location, or a `Transform` on another place, was refused before validation ("can only supply components.Transform.position.x and y on a Location").
+- Earlier, on revision 2, the production records above failed with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm").
+
+Alpha's layout is still moving. Before you build on alpha, download a world through the alpha host and copy its shape. Saving through alpha can upgrade a world beyond production ([Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts)).
 :::
 
 ## Step 4. Add an NPC
