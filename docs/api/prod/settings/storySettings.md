@@ -43,18 +43,21 @@ Validated at draft and publish on prod, beta and alpha, merged into the blank wo
 
 ### How it works in play
 
-Not tested yet. What the sources say: [not yet tested]
+Tested in round 6 for `questGenerationGuidance` (see the end of this section). What the sources say: [tested prod v38 2026-12-09]
 
-- The default `generateNPCDetails` instructions tell the AI the setting is in `worldBackground`. [not yet tested]
-- Studio gave clearer guidance for both fields on Prod Aug 25. [not yet tested]
+- The default `generateNPCDetails` instructions tell the AI the setting is in `worldBackground`. [tested prod v38 2026-12-09]
+- Studio gave clearer guidance for both fields on Prod Aug 25. [tested prod]
 
-Test: write a distinctive fact into `worldBackground`, start a new game, and check whether generated NPCs, locations and quests reflect it; do the same for `questGenerationGuidance` with a quest-heavy session. Remember that running games keep their original world text. [not yet tested]
+Test: write a distinctive fact into `worldBackground`, start a new game, and check whether generated NPCs, locations and quests reflect it; do the same for `questGenerationGuidance` with a quest-heavy session. Remember that running games keep their original world text. [tested prod v38 2026-12-09]
+
+- Tested (v38, prod, round 6, Dec 9, 2026): `questGenerationGuidance` ("every new quest title begins with Saltwork") was followed by all four generated quests seen across three games. [tested prod v38 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: a `worldBackground` fact (blue street lamps) did not come up in one daytime visit. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
 - **Over the limit.** 5,000 characters at publish; a draft can hold 7,500 and then fail to publish. [validator 2026-12-09]
-- **Missing `worldBackground`.** It is required; send `""` if unused. [not yet tested]
-- **Testing in an old game.** Games in progress keep the world they started with. [not yet tested]
+- **Missing `worldBackground`.** It is required; send `""` if unused. [tested prod v38 2026-12-09]
+- **Testing in an old game.** Games in progress keep the world they started with. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -66,3 +69,4 @@ Evidence:
 - Official OpenAPI: `worldBackground` appears only in image-generation requests.
 - Field survey, 2 real worlds per branch.
 - Patch note: Prod Aug 25.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 6, M1, M6.

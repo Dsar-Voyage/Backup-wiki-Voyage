@@ -45,7 +45,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
   - `set` with `region` (an undiscovered region), `x` 10, `y` 10 wrote position (10, 10, 0) and changed `Location.parentRegion` to that region. `entryAreaId` stayed.
   - The party was not carried in either case, but this does not test the patch note: the action text ("The barge drifts a little way downstream while I watch the banks.") made the engine travel the party itself ("Traveled South"; header "Wilderness") before the trigger ran. The party ended in the region's wilderness (Party `Transform.parentId` = the region id) with the Party's `ridingVehicle` flag still true.
   - With the party not aboard, moving the barge into the undiscovered region did not discover it (known condition stayed false, no map entry), and the map panel of the old region still listed the barge after the move.
-- Not tested yet: NPCs not in the party inside the moved location; on alpha, a move with the party truly aboard (use an action text that does not travel, such as "I wait on deck").
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` x 7, y -3 moved a ship from 40, 40 to 47, 37 (region unchanged); a non-party NPC assigned to the ship stayed assigned to its location and area.
+- Not tested yet: on alpha, a move with the party truly aboard (use an action text that does not travel, such as "I wait on deck").
 
 ## Pitfalls
 
@@ -63,7 +64,7 @@ Same shape on prod, beta and alpha. Announced alpha Nov 7, beta Nov 9, prod Nov 
 
 ## Related
 
-- [`party-location`](party-location.md) and `party-region` (these move the party, not a place)
+- [`party-location`](party-location.md) and [`party-region`](party-region.md) (these move the party, not a place)
 - [`Location` component](../components/location.md)
 - [`Transform` component](../components/transform.md)
 - [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
@@ -76,3 +77,4 @@ Same shape on prod, beta and alpha. Announced alpha Nov 7, beta Nov 9, prod Nov 
 - Patch notes: alpha Nov 7 (shape and example), beta Nov 9, prod Nov 13, 2026.
 - Live test: private production test world, engine v38, Dec 8-9, 2026: ship moved with party aboard, region change.
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `add` x 5 and `set` region + x/y read back in the State Editor (`Transform.position`, `Location.parentRegion`); the party was moved off by the engine's own travel; the new region stayed undiscovered.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 7.

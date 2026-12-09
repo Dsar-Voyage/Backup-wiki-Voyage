@@ -30,6 +30,8 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (random
 
 Not tested yet: NPCs from random encounters; whether generated levels spread over the range or sit at `min` (both cases landed on `min`); a location range shown anywhere on the map; a region range outside the party's level band. [not yet tested]
 
+- Tested (v38, prod, round 6, Dec 9, 2026): a region with `npcLevelRange` 40-45: the first NPC generated there (a shepherd) was level 40, tier weak, 273 health. Again the minimum. [tested prod v38 2026-12-09]
+
 ## Pitfalls
 
 - It is not an NPC field. NPC `level` lives in the NPC record, and authored NPCs keep their own `level`. [tested alpha v39 2026-12-09]
@@ -43,3 +45,4 @@ Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: map title "(Lvl 7-9)"; story-introduced NPCs at level 7 (region range) and level 40 (location range), read in the State Editor.
 - Wiki region-maps: alpha region with `NPCLevelRange`, validated at draft and publish, Dec 8, 2026.
 - Field survey via alpha (443 records) vs prod (`npcLevelRange`, 191); prod notes Sep 3, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 5: region range 40-45 gave a level 40 NPC.

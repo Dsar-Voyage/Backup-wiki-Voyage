@@ -46,7 +46,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (field notes, v37): typed `read-boolean` gates cost no script budget; use them to keep every-turn scripts quiet.
 - Draft and publish validation: a trigger with 5 `read-boolean` conditions passed; 6 failed at publish only (`game-state.limit.trigger-condition-count`).
 
-Still needs a live test: same-turn visibility on v38 for typed writes (re-check).
+- Tested (v38, prod, round 6, Dec 9, 2026): a typed `write-boolean` (and a `toggle`) was not seen by same-turn readers; the next turn saw it. Confirmed again on v38.
 
 ## Pitfalls
 
@@ -62,7 +62,7 @@ Still needs a live test: same-turn visibility on v38 for typed writes (re-check)
 
 - [`write-boolean` effect](../effects/write-boolean.md)
 - [`read-number` condition](read-number.md)
-- `read-string` condition
+- [`read-string` condition](read-string.md)
 - [trigger recipes](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
 - [trigger scripts](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-scripts.html)
 
@@ -72,3 +72,4 @@ Still needs a live test: same-turn visibility on v38 for typed writes (re-check)
 - Live play, private production test world (engine v38), round 4, Dec 9, 2026: never-written flag reads false (the “Trigger recipes” article).
 - 25-tester rounds on one event chain, Nov 2026: same-turn visibility of typed writes.
 - `POST /validate`, starter world, draft and publish, prod, beta, alpha, Dec 8, 2026: 5 vs 6 conditions.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 steps 2-4.

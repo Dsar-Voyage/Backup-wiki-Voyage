@@ -35,8 +35,7 @@ Tested (Nov-Dec 2026, prod and beta worlds, engine v37 and v38): [tested beta v3
 - Pairing a portrait swap with a `story` note naming the NPC makes the narrator show the change once; after the story has shown it, it carries forward. [tested prod v38 2026-12-09]
 - Story notes from triggers do not steer NPC intents; a running narrative event's beats do (v37, 2026-10-26). [tested v37 2026-10-26] [retest due]
 - A planning-phase script reads `story-text` as empty; the narration is visible only in the state phase. [tested prod v38 2026-12-09]
-
-Not tested yet: how strictly the narrator obeys notes near the 1,000-character limit. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): a note of about 960 characters was obeyed down to its last sentence (a requested detail appeared). [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
@@ -53,3 +52,4 @@ Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026; limit probe (1,000 / 1,001), Dec 8, 2026.
 - Wiki "Trigger phases", "Trigger recipes", "Portrait swaps": test rounds Nov-Dec 2026 (phases, 10-effect cap, story-text empty in planning).
 - Field notes: effect cap (v36, v37), story notes do not steer intents (v37, Oct 26, 2026), 1,058-character failure.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 13.

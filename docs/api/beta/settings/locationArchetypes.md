@@ -64,6 +64,8 @@ Shortened sample of the blank-world shape; not validated as written. The full bl
 
 Not tested yet. The notes tie these sections to generating location details (Beta May 7). Test: add one archetype with a strong visual motif, travel to a generated location in a new game, and read its description. [not yet tested]
 
+- Round 6 (Dec 9, 2026) did not settle it: one generated NPC (a faction member) showed no archetype field and no brass hand-lamp; new places were not checked for the archetype motif. [tested 2026-12-09]
+
 ### Pitfalls
 
 - **Wrong value type** is an error; use strings. [validator 2026-12-09]

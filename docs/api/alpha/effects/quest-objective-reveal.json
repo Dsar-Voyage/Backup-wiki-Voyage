@@ -1,0 +1,167 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "quest-objective-reveal",
+  "fields": [
+    {
+      "name": "questId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "objectiveId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "objectiveId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-objective-reveal",
+        "questId": "ques0001",
+        "objectiveId": "obj1"
+      },
+      "valid": true,
+      "notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\"."
+        }
+      ]
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"quest-objective-reveal\", questId: string, objectiveId: string }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/quest-objective-reveal.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "What it is",
+      "text": "A trigger effect that reveals a hidden objective of a quest (objective statuses are `hidden`, `active` and `completed`). A creator uses it to unfold a quest step by step.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `QuestTrigger` (surveyed worlds: 48 uses there) or a `TriggerDefinition`. `questId` is a `Quest` id, `objectiveId` an `Objective` id from that quest's `objectives`.",
+      "evidence": "survey",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "Fields",
+      "text": "The alpha validator accepts quest-objective-reveal with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "Shape",
+      "text": "Validated at the draft stage on prod, beta and alpha (2026-12-08). The probe example with a made-up `obj1` drew the warning `game-state.invariant.invalid-reference`: `triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\".` Real ids validated clean in the same family of checks (see `quest-objective-complete`); this effect itself was not part of the wiki's full chain.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): a card \"Quest Update: New objective ...\" appeared; the journal then listed only the revealed objective (hidden ones are not listed), and the Next Step line switched to it.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "Pitfalls",
+      "text": "- The objective must be listed in the quest's `objectives` map as `{ \"<objectiveId>\": true }`.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "Pitfalls",
+      "text": "- A missing id is only a warning (`game-state.invariant.invalid-reference`).",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-reveal",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/quest-objective-reveal.html",
+    "overview": "../../../effects.html#e-quest-objective-reveal"
+  }
+}

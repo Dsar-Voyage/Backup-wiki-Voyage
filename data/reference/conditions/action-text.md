@@ -4,7 +4,7 @@ kind: condition
 title: "action-text"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-10-19 prod v37
+tested: 2026-12-09 prod v38; 2026-10-19 prod v37
 updated: 2026-12-09
 published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html
@@ -45,7 +45,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - A pattern reads words, not intent: "killing time" matched a violence pattern, and "I will not take a job that kills civilians" counted as a crime. Add negative lookaheads for idioms you find.
 - Heavy every-turn scripts can stand down on a skip turn with a typed `action-text` `notContains` `"kip"` condition.
 
-Still needs a live test: behavior on v38; multiplayer per-character action reads.
+- Tested (v38, prod, round 6, Dec 9, 2026): case-sensitive. `equals` with the exact text, an anchored regex and `notContains` matched; lowercase `equals`/`contains` and an uppercase keyword did not. The story log showed the action unchanged.
+
+Still needs a live test: multiplayer per-character action reads.
 
 ## Pitfalls
 
@@ -69,3 +71,4 @@ Still needs a live test: behavior on v38; multiplayer per-character action reads
 - Live play, v37 (field notes, Oct 19, 2026): operators, no regex flags, `Name: action` format, always-true regex.
 - Wiki the “Trigger scripts: how they run and how they fail” article: multiplayer `perCharacter` (alpha, Nov 18, 2026).
 - Not re-tested on v38.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 step 8: case-sensitive matching.

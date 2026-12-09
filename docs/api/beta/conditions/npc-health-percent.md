@@ -34,12 +34,11 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Not tested yet. Test: damage an NPC to a known fraction and check `lessThan 50` fires, and whether 0.5 or 50 is the right scale. [not yet tested]
-
-Still needs a live test: value scale (0-100 vs 0-1); all play behavior. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): the scale is 0-100: `equals` 100 at full health, `<= 50` at half, `> 1` in both; `<= 0.5` and `equals 1` never matched. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- A percent versus fraction mistake would make the condition never or always match. Fix: test the scale before relying on it. [not yet tested]
+- A percent versus fraction mistake would make the condition never or always match. Fix: test the scale before relying on it. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -48,3 +47,4 @@ Still needs a live test: value scale (0-100 vs 0-1); all play behavior. [not yet
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-health-percent` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 steps 2-3: 0-100 scale.

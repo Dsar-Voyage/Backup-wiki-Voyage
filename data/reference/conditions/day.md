@@ -46,6 +46,8 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 Still needs a live test: typed condition (not script `check`) in planning vs state phase on v38.
 
+- Round 6 (Dec 9, 2026) did not settle it: readers for `<= 0`, `< 0`, `= 0` and `>= 3` correctly never matched (the day never went below 1), so the phase question had no positive case.
+
 ## Pitfalls
 
 - The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it.

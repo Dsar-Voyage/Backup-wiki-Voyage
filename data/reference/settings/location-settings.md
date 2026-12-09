@@ -4,7 +4,7 @@ kind: setting
 title: "locationSettings"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-09-24 beta v36 (field notes; no later live test)
+tested: 2026-12-09 prod v38; 2026-09-24 beta v36 (field notes; no later live test)
 updated: 2026-12-09
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html
@@ -60,7 +60,9 @@ From field notes live tests (Heroes engine v36 beta, Sept 2026; v37 later) and a
 
 Conflict on feathering: see Branch notes.
 
-Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`, and `encountersEnabled: true` with the new v38 engine.
+- Tested (v38, prod, round 6, Dec 9, 2026): `encountersEnabled` true on v38: travel encounters happened (a named traveler, and bandits on another road).
+
+Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`.
 
 ## Pitfalls
 
@@ -86,3 +88,4 @@ Same defaults, types and probes on prod, beta and alpha (wiki field diff, 2026-1
 - `POST /validate` probes Dec 8, 2026: `regionSize` 0 and -1 (wiki ai-instructions).
 - Field survey, 2 real worlds per branch.
 - Live play, Sept 2026 test world (wiki ai-instructions: travel and encounter tests); field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 and M8 step 4.

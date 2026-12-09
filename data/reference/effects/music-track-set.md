@@ -3,10 +3,10 @@ id: effect/music-track-set
 kind: effect
 title: "music-track-set"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html
 ---
 # music-track-set
@@ -34,7 +34,10 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ## How it works in play
 
-Not tested yet in play. The patch notes say it persistently selects a family; one field notes note says it overrides contextual music until `music-track-clear` runs and another says a grief-theme trigger validated but was not yet seen playing (2026-10-27). Test: set a family, check it plays through a combat cue, save and reload, and clear it. Also untested: what an empty `trackId` does, and how `matchTags` and `cues` interact with a set family.
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) `trackId` "Calm" set Party Music Track Calm and a Music Track Override Calm; both survived a reload.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `trackId` "" is valid; an unknown family or wrong case ("calm") fails with `gameplay-music.trigger-track-missing`.
+
+Not tested yet: playback (audio was muted), a combat cue against a set family, an empty `trackId` in play, how `matchTags` and `cues` interact with a set family.
 
 ## Pitfalls
 
@@ -59,3 +62,4 @@ Same on prod, beta and alpha. Announced alpha July 29 and beta August 3, 2026.
 - Validator probes: stock family, wrong case, missing family, replaced catalog (the “Music and audio” article, Dec 8, 2026).
 - Patch notes: alpha July 29, beta August 3, 2026.
 - Field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 8, probe P10.

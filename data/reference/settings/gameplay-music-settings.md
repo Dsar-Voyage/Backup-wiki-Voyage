@@ -3,10 +3,10 @@ id: setting/gameplayMusicSettings
 kind: setting
 title: "gameplayMusicSettings"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html
 ---
 # gameplayMusicSettings
@@ -63,6 +63,8 @@ Mostly not tested.
 
 Not tested yet: how `matchTags` and `cues` pick music, how a pinned family interacts with them, whether files on other hosts or formats play, how `characterCreationMusic` relates to `characterCreationTrackId`, and whether a pinned track survives a save reload.
 
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) a `music-track-set` family persisted across a reload; `music-track-clear` removed the override and left the party track.
+
 ## Pitfalls
 
 - **Replacing the catalog** deletes the stock families; keep any you reference.
@@ -90,3 +92,4 @@ Same blank-world catalog and validator answers on prod, beta and alpha (2026-12-
 - Field survey, 2 real worlds per branch (40 families, 125 variant URLs).
 - Patch notes: Alpha Jul 29, Beta Aug 3, Prod Sep 28, Oct 12, Oct 27, Nov 19, Dec 2.
 - Field notes, Music (v37).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 8.

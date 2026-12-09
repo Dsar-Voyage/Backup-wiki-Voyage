@@ -34,7 +34,8 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08; the prob
 
 Tested (Oct-Dec 2026, about 50 test games of a multi-round event, plus date-tracking runs): a step counter advanced by one end-of-step trigger per step (`write-number set` to the next step) with a note trigger per step gated on `read-number equals`. A missing storage key reads as 0. Typed writes are not visible to same-turn conditions (see `write-boolean`). A script that must decide should write storage and also push the same `write-number` as an effect object; effect objects apply after all scripts. [tested prod v38 2026-12]
 
-Not tested yet: `multiply` and `divide` (division by zero), and negative or fractional values. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `multiply` 2.5 took 10 to 25; `divide` 4 gave 6.25; `divide` by 0 left the key `null` with no error line, and readers stopped matching; `set` -3.5 then `add` 0.25 gave -3.25. [tested prod v38 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `divide` by 0 validates. [validator 2026-12-09]
 
 ### Pitfalls
 
@@ -50,3 +51,4 @@ Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.
 - Wiki "Trigger recipes" (step-counter recipe, about 50 test games, Nov 2026; date tracking Oct-Nov 2026).
 - Field notes: "A missing storage key reads as 0 or false" (v37, Nov 17, 2026); effect objects vs storage writes (v36, v37); field notes counter patterns.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 steps 4-7, probe P21.

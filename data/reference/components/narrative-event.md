@@ -56,7 +56,12 @@ Live play on a private production test world (v38, Dec 8-9, 2026): a recurring t
 
 Large test worlds, Oct-Nov 2026: one event ended `stopped` (the engine judged the player had turned away) and did not run `onCompleteEffects`; events completed close to `targetTurns` once the story showed the end (12 of 12 in one series); a "complete on any day after" beat did not work, rewording the end as a story moment did; when the engine resumed events it re-ran only triggers with a typed `narrative-event-start`, not starts pushed from a script; long structured events (tournaments, exams) needed a step counter and a story note per step.
 
-Not tested yet: `nextStep` display from an event; `onCompleteEffects` starting the next event.
+- Tested (v38, prod, round 6, Dec 9, 2026): an event's `onCompleteEffects` started the next event on the same turn it completed; its storage writes landed.
+- Tested (v38, prod, round 6, Dec 9, 2026): `party-next-step-set` with `source: "narrative-event"` showed above the action box as "Objective: ..." with an "Open active quest" button and stayed after the event ended.
+- Tested (v38, prod, round 6, Dec 9, 2026): events completed early: one at 2 of `targetTurns` 2, one after 1 turn, two on the turn they started.
+- Tested (v38, prod, round 6, Dec 9, 2026): a trigger with two `narrative-event-start` effects, fired while another event was running and completing, started neither (turnsActive 0, no card).
+
+Not tested yet: stop and resume on v38; starting an event that is already running; `Quest.nextStep` with `source: narrative-event`.
 
 ## Pitfalls
 
@@ -80,3 +85,4 @@ Not tested yet: `nextStep` display from an event; `onCompleteEffects` starting t
 - Validator: empty NarrativeEvent with and without `Template`, Dec 8, 2026, all branches; survey 299 events.
 - Live play: private production test world, engine v38, Dec 8-9, 2026; large test worlds Oct-Nov 2026.
 - Patch notes: Beta Jul 7, Jul 10, Aug 25, Sep 15; Alpha Jul 1, Jul 8, Sep 10, Oct 16; Prod Aug 25, Sep 21.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 steps 3-7, M1 step 10: chain, Next Step from an event, early completion, two starts.

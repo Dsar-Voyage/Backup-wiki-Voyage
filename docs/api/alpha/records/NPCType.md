@@ -71,6 +71,8 @@ Only partial live evidence: NPCs inherit their type's damage arrays at runtime (
 
 Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` values on a hit; `successBonus` default vs NPC override in a skill check. [not yet tested]
 
+- Round 6 (Dec 9, 2026) did not settle it: no fire or club hit landed on the golems, so vulnerability, resistance and `successBonus` were not seen. The NPC details panel shows no resistances or vulnerabilities. [tested 2026-12-09]
+
 ### Pitfalls
 
 - `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id. [validator 2026-12-09]
@@ -86,5 +88,6 @@ Evidence:
 - Validator probe of empty NPCType (all branches) and starter world cases, Dec 8, 2026; survey 99 records.
 - Live play: Sep 2026 play; Dec 8-9, 2026 prod v38 `npc-type` condition test (trigger-phases article).
 - Patch notes: Prod Aug 24, Sep 28, Oct 19, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 steps 1, 5, 6 (not settled).
 
 Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

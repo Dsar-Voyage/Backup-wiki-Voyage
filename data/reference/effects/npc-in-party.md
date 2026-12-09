@@ -40,7 +40,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - Party NPCs level with the party, and a party NPC below elite is promoted to elite when it levels (v37 note).
 - A clear party-only removal leaves the NPC nearby (Prod Sep 28 note); that does not put them on the strip.
 - v37 note: party members cannot damage each other; a sparring partner must leave the party (`set` false) for their hits to land.
-- Not tested yet: `toggle`, and a story-driven removal.
+- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` took a party member from true to false; a same-turn reader still saw true; next turn false. The NPC was then left out of an `allPartyNPCs` `moveHere`.
+- Not tested yet: a story-driven removal.
 
 ## Pitfalls
 
@@ -65,3 +66,4 @@ Same on prod, beta and alpha. Announced alpha Sep 14, 2026; the prod note of Sep
 - Patch notes: alpha Sep 14, prod Sep 21 and Sep 28, 2026 (the “When a party member or companion is missing from the scene” article).
 - Live test: private production test world, engine v38, Dec 8-9, 2026.
 - Field notes note: field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 10, 12.

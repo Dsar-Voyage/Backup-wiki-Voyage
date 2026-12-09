@@ -30,7 +30,9 @@ Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08). A
 
 ### How it works in play
 
-Not tested yet. Test: add an ability by trigger, open the Abilities panel, and check that the ability shows, that its requirements and cooldown still apply, and that `remove` takes it off again. Also test `satisfyingPlayers` against `allPlayers`, but only if multiplayer testing is ever allowed. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` showed the ability unlocked with a Use button even with a `characterLevel` 10 requirement at level 1; no tier label. Use applied the ability's own bonus and showed its cooldown. `remove` took it off. [tested prod v38 2026-12-09]
+
+Not tested yet: `satisfyingPlayers` against `allPlayers` (multiplayer). [not yet tested]
 
 ### Pitfalls
 
@@ -46,4 +48,4 @@ Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026: shape, operators `add`/`remove`, optional `target`.
 - Wiki article "Levels, XP, abilities and resources": starter-world records and triggers validated, draft and publish, all branches, Dec 8, 2026.
 - Patch notes: prod Oct 27, 2026, alpha Oct 28, 2026 (see links above).
-- Live play: none.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 5.

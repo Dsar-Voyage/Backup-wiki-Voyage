@@ -3,10 +3,10 @@ id: setting/randomNames
 kind: setting
 title: "randomNames"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official]
+published_because: [tested, official]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html
 ---
 # randomNames
@@ -38,7 +38,9 @@ Shortened blank-world shape; not validated as written. The full blank-world valu
 
 ## How it works in play
 
-Not tested yet. No source describes when the engine draws from these lists. Test: replace both lists with a few unmistakable names, use the creator's random-name button and generate NPCs in a new game, and see which names appear.
+- Tested (v38, prod, round 6, Dec 9, 2026): the character creator's random-name button gave three names (Persimmon, Quillon, Wilhelmina), all from the world's lists. One generated NPC (Beryl Stone) was not from the lists.
+
+Not tested yet: whether generated NPCs draw from the lists (one sample did not).
 
 ## Pitfalls
 
@@ -61,3 +63,4 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 - Blank-world `randomNames`, three branches, fetched Dec 8, 2026 (wiki `docs/api/prod/settings/randomNames.json`).
 - `POST /validate` probes Dec 8, 2026: empty lists, 5,000 names, third list (wiki ai-instructions).
 - Field survey, 2 real worlds per branch.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 steps 0, 5.

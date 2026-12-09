@@ -118,7 +118,18 @@
       "page": null,
       "item": "party-next-step-set",
       "section": "How it works in play",
-      "text": "Not tested yet in this wiki's sources. Test plan: set it from a trigger, read the Next Step line in play, set a second one and confirm it replaces the first, then clear it, and compare `source: objective` with `source: narrative-event`. The wiki's quest guide and its narrative-event guide list the effect with `source: \"objective\"` and `source: \"narrative-event\"`.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): the line above the action box reads \"Objective: ...\"; only one line shows, and the party step replaced the quest's step. With `source: \"narrative-event\"` it showed an \"Open active quest\" button, was stored under Party > Next Step > Text, and stayed after the event ended. `quest-next-step-clear` also removed it.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "How it works in play",
+      "text": "Not tested yet: length limits in play.",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -152,11 +163,12 @@
       "item": "party-next-step-set",
       "section": "Pitfalls",
       "text": "- No quest link. It does not tie to a quest; a quest's own next step needs `quest-next-step-set` with a `questId`.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,

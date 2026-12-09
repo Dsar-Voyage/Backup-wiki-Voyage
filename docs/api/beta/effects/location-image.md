@@ -33,7 +33,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - v37 production play (about 70 tester games, 2026-10-27): area and location images set by a trigger show in the place card and switch the same turn. [tested prod v37 2026-10-27] [retest due]
 - The full-screen backdrop and the card thumbnail are different images: testers saw the card change with the area while the backdrop kept the location's main image. [tested prod v38 2026-12-09]
 - Area art shows only when the player turns that display option on. [tested prod v38 2026-12-09]
-- Not tested yet: whether a short `uploads/...` link displays; whether a night image switches back by itself (the effect has only `set`); v38 behavior. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): a short `uploads/<uid>/<file>` value was stored as the full `https://images.aidungeon.com/user_content/<uid>/images/uploads/<file>` link and shown as the location card and background. [tested prod v38 2026-12-09]
+- Not tested yet: an area image with `area` and a short link. [not yet tested]
 
 ### Pitfalls
 
@@ -54,3 +55,4 @@ Evidence:
 - Patch notes: alpha Oct 21 and prod Oct 26, 2026.
 - Live test: production v37, Oct 27, 2026 (field notes, 2.52.1 section; card versus backdrop).
 - Earlier pattern: field notes, per-place time-of-day image dispatchers.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 14.

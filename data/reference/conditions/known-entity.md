@@ -4,7 +4,7 @@ kind: condition
 title: "known-entity"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-12-09 alpha v39 (rev 3)
+tested: 2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-09
 published_because: [tested]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
@@ -49,6 +49,8 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
   - A region with `initialKnown` false read false for the whole run, also after a location was moved into it with `location-move` (party not aboard).
 - Not tested yet: a read after a story mention discovers a place; `notEquals`; NPC and faction ids; a read in the state phase on the turn of a reveal.
 
+- Tested (v38, prod, round 6, Dec 9, 2026): after `known-entity` set true on a faction and an NPC, and `toggle` on an unknown location, next-turn readers matched; a same-turn reader did not see the change.
+
 ## Pitfalls
 
 - An area id is invalid. Fix: use the location, region or realm id.
@@ -73,3 +75,4 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - `POST /validate` on each branch's starter world, draft and publish, Dec 8, 2026 (the “Places: hidden, discovered and moving” article): the condition shape and ids.
 - Live play, private production test world (engine v38), Dec 8-9, 2026: effect and discovery behavior.
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: true/false logger pairs for three locations and one region every turn in two runs; starting values, a reveal seen one turn later, hidden places still known, an undiscovered region still unknown after a location moved into it.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 15.

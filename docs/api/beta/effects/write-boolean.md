@@ -34,8 +34,7 @@ Tested (Nov-Dec 2026): [tested prod v38 2026-12]
 - A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it. [tested prod v38 2026-12]
 - A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it. [tested prod v38 2026-12-09]
 - Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth. [tested prod v38 2026-12-09]
-
-Not tested yet: `toggle`. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` on a never-written key gave true; a second toggle gave false. Same-turn readers did not see either. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
@@ -52,3 +51,4 @@ Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026; trigger-builder and event examples validated at draft and publish.
 - Wiki "Trigger phases" and "Trigger recipes": same-turn visibility, unwritten key tests (Nov-Dec 2026, prod and beta).
 - Field notes and field notes: effect objects apply after scripts; 10-effect cap lost flags (v36, v37).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 steps 2, 4.

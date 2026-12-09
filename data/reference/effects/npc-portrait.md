@@ -3,10 +3,10 @@ id: effect/npc-portrait
 kind: effect
 title: "npc-portrait"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/portrait-swaps.html
 ---
 # npc-portrait
@@ -36,7 +36,9 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ## How it works in play
 
-Not tested yet by this wiki: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `Portrait swaps: changing an NPC's picture during play`; they are not repeated here.
+- Tested (v38, prod, round 6, Dec 9, 2026): (private technique) a key "night" swapped the scene-strip image; a full official link swapped it; key "day" swapped back from the link to the default portrait.
+
+Not tested yet: the visual novel view after a swap.
 
 ## Pitfalls
 
@@ -61,3 +63,4 @@ Same on prod, beta and alpha. Announced with the NPC trigger effects on alpha Se
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
 - Validator probes of link forms, operators and key values, draft and publish, prod, beta, alpha, Oct 2026 and Dec 8, 2026 (the “Portrait swaps: changing an NPC's picture during play” article, the “Limits” article).
 - Patch notes: alpha Sep 14 and Sep 15, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 step 10 (private technique, keep out of the wiki).

@@ -133,11 +133,11 @@
       "section": "How it works in play",
       "text": "- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2.",
       "evidence": "tested",
-      "date": "2026-10-27",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-27 prod v37 (clock push)"
     },
     {
       "page": null,
@@ -154,13 +154,34 @@
       "page": null,
       "item": "day",
       "section": "How it works in play",
-      "text": "- Tested only as a clock push on v37 and read on v38. Not tested yet: the `day` effect itself on v38, `subtract`, and `set` to 0 or a negative number.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): `subtract` 1 took Day 2 to Day 1; `subtract` 5 on Day 1 left Day 1 (no 0, no negative). A script that pushed a `day` effect with a function `value` changed nothing and logged no error.",
       "evidence": "tested",
-      "date": "2026-10-27",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "How it works in play",
+      "text": "- Probe (POST /validate, prod, round 6, Dec 9, 2026): `set` 0 and `subtract` 5 are valid; `set` -2, `add` -1, `add` 1.5 and `multiply` are schema errors. Values are non-negative whole numbers; operators add, subtract, set.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `set` 0 in play.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": null,
@@ -168,11 +189,11 @@
       "section": "Pitfalls",
       "text": "- The narration moves the clock too. Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed).",
       "evidence": "tested",
-      "date": "2026-10-27",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-27 prod v37 (clock push)"
     },
     {
       "page": null,
@@ -180,11 +201,11 @@
       "section": "Pitfalls",
       "text": "- Timing. A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only.",
       "evidence": "tested",
-      "date": "2026-10-27",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-27 prod v37 (clock push)"
     },
     {
       "page": null,
@@ -192,22 +213,23 @@
       "section": "Pitfalls",
       "text": "- Startup. A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1.",
       "evidence": "tested",
-      "date": "2026-10-27",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-27 prod v37 (clock push)"
     },
     {
       "page": null,
       "item": "day",
       "section": "Pitfalls",
-      "text": "- Function values. The validator lists a function as a value; a world file cannot send one. Untested whether a script can push one.",
-      "evidence": "validator",
+      "text": "- Function values. The validator lists a function as a value; a world file cannot send one. A script that pushed one (round 6) changed nothing, with no error.",
+      "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "beta",
-      "engine": null,
-      "retest_due": false
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-27 prod v37 (clock push)"
     },
     {
       "page": null,

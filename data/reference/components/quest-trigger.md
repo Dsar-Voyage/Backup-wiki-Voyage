@@ -3,10 +3,10 @@ id: component/QuestTrigger
 kind: component
 title: "QuestTrigger"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official]
+published_because: [tested, official]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html
 ---
 # QuestTrigger
@@ -56,7 +56,9 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ## How it works in play
 
-Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see [`Quest` record](quest.md). Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it.
+Tested as a record once (round 6, below). The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see [`Quest` record](quest.md). Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it.
+
+- Tested (v38, prod, round 6, Dec 9, 2026): a `QuestTrigger` whose only condition was an action keyword fired `lose-game` and ended the game the same turn ("You Lost" banner, the `lose` text's closing sentence as the last line); the State Editor named the quest trigger under the party's End Game State. A second quest trigger (QT-FIRE, gated on `quest-status` accepted) did not fire because its quest was already completed, which settles nothing.
 
 ## Pitfalls
 
@@ -71,9 +73,10 @@ Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `q
 
 ## Related
 
-[`Quest` record](quest.md), `Objective` record, [`TriggerDefinition` record](trigger-definition.md), `quest-progress` effect, `quest-status` condition, [Quests and story arcs](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html), [Saving and publishing safely through the API](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/safe-saves.html)
+[`Quest` record](quest.md), [`Objective` record](objective.md), [`TriggerDefinition` record](trigger-definition.md), [`quest-progress` effect](../effects/quest-progress.md), [`quest-status` condition](../conditions/quest-status.md), [Quests and story arcs](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html), [Saving and publishing safely through the API](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/safe-saves.html)
 
 ## Evidence
 
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.
 - Wiki quests-and-arcs; field notes (server rewrites).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 14: lose-game from a QuestTrigger.

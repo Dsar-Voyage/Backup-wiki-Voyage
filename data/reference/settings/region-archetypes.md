@@ -46,6 +46,8 @@ Shortened sample of the blank-world shape; not validated as written. The full bl
 
 Not tested yet. The notes tie these sections to generating region details (Beta May 7). Test: add a distinctive archetype, enable new region generation, travel into a new region and read the generated region text.
 
+- Round 6 (Dec 9, 2026) did not settle it: one generated NPC (a faction member) showed no archetype field and no brass hand-lamp; new places were not checked for the archetype motif.
+
 ## Pitfalls
 
 - **Wrong value type** is an error; use strings.

@@ -44,7 +44,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (v38): the planning phase sees the band from before the turn's change, the state phase after it.
 - Tested (field notes, v36-v37): the band follows the prose; the opening names it (Morning if it names none); distance does not move it.
 
-Still needs a live test: regex over bands; midnight vs night boundary.
+- Tested (v38, prod, round 6, Dec 9, 2026): after `time-of-day` set midnight, next-turn readers `equals` midnight, regex `^(night|midnight)$` and `contains` "night" matched; `equals` night did not. Night and midnight are separate bands. A same-turn reader did not see the change.
 
 ## Pitfalls
 
@@ -71,3 +71,4 @@ Still needs a live test: regex over bands; midnight vs night boundary.
 - Live play, private production test world (engine v38), Dec 8-9, 2026 (the “Time and the clock” article).
 - Field notes, v36-v37, Oct 26, 2026: band follows prose.
 - Three example triggers validated draft and publish on prod, beta, alpha, Dec 8, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 12.

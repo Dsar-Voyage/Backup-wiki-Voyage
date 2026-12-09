@@ -140,7 +140,18 @@
       "page": null,
       "item": "item-remove",
       "section": "How it works in play",
-      "text": "- Not tested yet: what happens when the player holds fewer than `quantity` (does it clamp or do nothing), `target` with several players, and v38.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): `quantity` 5 with 3 held removed all 3 (card \"-3\", row gone), no error; the narration kept mentioning the items.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `target` with several players.",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -164,11 +175,11 @@
       "section": "Pitfalls",
       "text": "- Double charge in shops: let the trigger own the whole purchase or pull it.",
       "evidence": "tested",
-      "date": "2026-10-24",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-24 prod v37 (cleanup use); v38 not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (cleanup use)"
     },
     {
       "page": null,
@@ -176,11 +187,11 @@
       "section": "Pitfalls",
       "text": "- A status that arrives with an item (a license): remove the previous version in the same trigger that grants the new one.",
       "evidence": "tested",
-      "date": "2026-10-24",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-24 prod v37 (cleanup use); v38 not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (cleanup use)"
     },
     {
       "page": null,

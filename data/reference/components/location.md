@@ -84,7 +84,11 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (alpha 
 - `CircleCollider2D` radius 1 and 3 drew the same dot; the location's `NPCLevelRange` set the level of NPCs created there; its `Description` reached the narrator and its `Secrets` surfaced as clues.
 - The server added `Order` and an empty `MemoryEmbedding` component to each location in the save.
 
-Not tested yet: `location-image` in play, `Location.radius` on prod, what `complexityType` and `detailType` change (one indirect alpha observation in [`DetailGeneration` record](detail-generation.md)), `factions` effect, travel into a non-entry area of another location.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `radius` 2.5 is valid; 0 and -1 are valid with warning `game-state.invariant.invalid-map` ("radius must be a positive finite number"); "5" and null are errors. `complexityType` is one of `simple`, `complex`, `wilderness`; `detailType` one of `basic`, `detailed`; `entryAreaId` on prod draws `schema.unknown-field` (alpha only).
+- Tested (v38, prod, round 6, Dec 9, 2026): `Location.factions` discovered its faction when the party arrived (card "Faction Update: You've discovered the faction").
+- Tested (v38, prod, round 6, Dec 9, 2026): `location-image` with a short `uploads/<uid>/<file>` value showed as the location's card and background (stored as the full link).
+
+Not tested yet: `Location.radius` in play, what `complexityType` and `detailType` change (one indirect alpha observation in [`DetailGeneration` record](detail-generation.md)), travel into a non-entry area of another location.
 
 ## Pitfalls
 
@@ -112,3 +116,4 @@ Not tested yet: `location-image` in play, `Location.radius` on prod, what `compl
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: discovery, hide, reveal, `location-move`, arrival in the entry area, State Editor reads of location components.
 - Test-world build notes, alpha, Dec 9, 2026: `parentRegion`, `spatial-edit` on positions.
 - Patch notes, see Branch notes. Field notes, "Names and records".
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 3 and 14, probes P01/P02.

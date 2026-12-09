@@ -11,9 +11,9 @@
     },
     "pendingVersionUpgrade": null,
     "apiVersion": "1.5.0-preview",
-    "last_checked": "2026-12-09T18:34:30Z"
+    "last_checked": "2026-12-09T23:00:03Z"
   },
-  "last_checked": "2026-12-09T18:34:30Z",
+  "last_checked": "2026-12-09T23:00:03Z",
   "last_built_utc": "2026-12-09",
   "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation_note": "validation is the official validator’s verdict on this branch’s blank world (skeleton.json), not on the starter world or the examples.",
@@ -55,6 +55,7 @@
     "TriggerDefinition": "records/TriggerDefinition.json",
     "NarrativeEvent": "records/NarrativeEvent.json",
     "WorldVoice": "records/WorldVoice.json",
+    "Objective": "records/Objective.json",
     "Order": "records/Order.json",
     "Template": "records/Template.json"
   },
@@ -105,23 +106,9 @@
     "first-world": "examples/first-world-world.json"
   },
   "untested_trigger_types": {
-    "conditions": [
-      "party-realm",
-      "quest-status",
-      "quests-completed",
-      "read-array",
-      "read-string"
-    ],
+    "conditions": [],
     "effects": [
-      "party-next-step-clear",
-      "party-region",
-      "player-resource",
-      "quest-next-step-clear",
-      "quest-objective-complete",
-      "quest-objective-reveal",
-      "quest-progress",
-      "write-array",
-      "write-string"
+      "party-next-step-clear"
     ],
     "note": "These types are in the validator’s answer for this branch (schema.json carries their shape), but nobody has tested them in play and they have no page or per-item file."
   },
@@ -165,13 +152,18 @@
     "npc-type": "conditions/npc-type.json",
     "party-area": "conditions/party-area.json",
     "party-location": "conditions/party-location.json",
+    "party-realm": "conditions/party-realm.json",
     "party-region": "conditions/party-region.json",
     "player-item": "conditions/player-item.json",
     "player-level": "conditions/player-level.json",
     "player-resource": "conditions/player-resource.json",
     "player-traits": "conditions/player-traits.json",
+    "quest-status": "conditions/quest-status.json",
+    "quests-completed": "conditions/quests-completed.json",
+    "read-array": "conditions/read-array.json",
     "read-boolean": "conditions/read-boolean.json",
     "read-number": "conditions/read-number.json",
+    "read-string": "conditions/read-string.json",
     "skill-value": "conditions/skill-value.json",
     "story": "conditions/story.json",
     "story-start": "conditions/story-start.json",
@@ -200,22 +192,30 @@
     "party-location": "effects/party-location.json",
     "party-next-step-set": "effects/party-next-step-set.json",
     "party-realm": "effects/party-realm.json",
+    "party-region": "effects/party-region.json",
     "player-abilities": "effects/player-abilities.json",
     "player-attribute": "effects/player-attribute.json",
     "player-experience": "effects/player-experience.json",
     "player-level": "effects/player-level.json",
+    "player-resource": "effects/player-resource.json",
     "player-skill": "effects/player-skill.json",
     "player-traits": "effects/player-traits.json",
     "quest-accept": "effects/quest-accept.json",
     "quest-complete": "effects/quest-complete.json",
     "quest-init": "effects/quest-init.json",
+    "quest-next-step-clear": "effects/quest-next-step-clear.json",
     "quest-next-step-set": "effects/quest-next-step-set.json",
+    "quest-objective-complete": "effects/quest-objective-complete.json",
+    "quest-objective-reveal": "effects/quest-objective-reveal.json",
     "quest-plan": "effects/quest-plan.json",
+    "quest-progress": "effects/quest-progress.json",
     "story": "effects/story.json",
     "time-of-day": "effects/time-of-day.json",
     "win-game": "effects/win-game.json",
+    "write-array": "effects/write-array.json",
     "write-boolean": "effects/write-boolean.json",
-    "write-number": "effects/write-number.json"
+    "write-number": "effects/write-number.json",
+    "write-string": "effects/write-string.json"
   },
   "markdown_per_item": "records/<Component>.md, settings/<key>.md, conditions/<type>.md, effects/<type>.md, articles/<slug>.md (and .json)",
   "articles": {

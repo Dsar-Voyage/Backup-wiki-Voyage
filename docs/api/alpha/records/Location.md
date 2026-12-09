@@ -119,8 +119,11 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (alpha 
 - `location-move` wrote the location's `Transform.position` and `Location.parentRegion` in the save. [tested prod v38 2026-12-09]
 - `CircleCollider2D` radius 1 and 3 drew the same dot; the location's `NPCLevelRange` set the level of NPCs created there; its `Description` reached the narrator and its `Secrets` surfaced as clues. [tested prod v38 2026-12-09]
 - The server added `Order` and an empty `MemoryEmbedding` component to each location in the save. [tested prod v38 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `radius` 2.5 is valid; 0 and -1 are valid with warning `game-state.invariant.invalid-map` ("radius must be a positive finite number"); "5" and null are errors. `complexityType` is one of `simple`, `complex`, `wilderness`; `detailType` one of `basic`, `detailed`; `entryAreaId` on prod draws `schema.unknown-field` (alpha only). [validator 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `Location.factions` discovered its faction when the party arrived (card "Faction Update: You've discovered the faction"). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `location-image` with a short `uploads/<uid>/<file>` value showed as the location's card and background (stored as the full link). [tested prod v38 2026-12-09]
 
-Not tested yet: `location-image` in play, `Location.radius` on prod, what `complexityType` and `detailType` change (one indirect alpha observation in `DetailGeneration` record), `factions` effect, travel into a non-entry area of another location. [not yet tested]
+Not tested yet: `Location.radius` in play, what `complexityType` and `detailType` change (one indirect alpha observation in `DetailGeneration` record), travel into a non-entry area of another location. [not yet tested]
 
 ### Pitfalls
 
@@ -143,3 +146,4 @@ Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: discovery, hide, reveal, `location-move`, arrival in the entry area, State Editor reads of location components.
 - Test-world build notes, alpha, Dec 9, 2026: `parentRegion`, `spatial-edit` on positions.
 - Patch notes, see Branch notes. Field notes, "Names and records".
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 3 and 14, probes P01/P02.

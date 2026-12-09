@@ -41,23 +41,23 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
   - On the arrival turn of a trip to a place no path listed, planning-phase scripts and state-phase conditions both read "Wilderness" while the header showed the destination; the next turn read the destination. A trip along a path read the destination on the same turn.
   - When a trigger moved the party and the narration kept it in place, state-phase conditions read the trigger's place for that turn while the header and the saved position did not.
   - On a turn whose narration left an area and came back to a different one without a travel card, the header showed the new area while the state-phase `party-area` condition read the old one. [tested alpha v39 2026-12-09]
-
-Still needs a live test: typed condition with a name on v38. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): the location id matched; the name never did, across four places. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested prod v38 2026-12]
-- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested prod v38 2026-12]
-- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested prod v38 2026-12]
-- A script that expects an id gets `"Wilderness"` outside locations, and on the arrival turn of some trips. Handle that value. [tested prod v38 2026-12]
+- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested prod v38 2026-12-09]
+- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested prod v38 2026-12-09]
+- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested prod v38 2026-12-09]
+- A script that expects an id gets `"Wilderness"` outside locations, and on the arrival turn of some trips. Handle that value. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
 - Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Ids confirmed in live play on alpha v39 (Dec 9, 2026). [tested alpha v39 2026-12-09]
-- Source conflict: field notes (v37) say `party-location` takes names only; the v38 live test shows ids. [tested prod v38 2026-12]
+- Source conflict: field notes (v37) say `party-location` takes names only; the v38 live test shows ids. [tested prod v38 2026-12-09]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `party-location` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Wiki the “Trigger phases and same-turn order” article: movement runs before triggers (Nov 2026 logs).
 - Wiki the “When a party member or companion is missing from the scene” article, the “Working with the v38 entity format” article: ids on v38 (live beta test, Dec 2026).
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: typed `party-location`/`party-area`/`party-region` loggers and `check()` reads every turn; `"Wilderness"` values; arrival-turn and narration-denied mismatches.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 2-6.

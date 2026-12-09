@@ -35,13 +35,12 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 - Tested (about 50 test games, Nov 2026): a step counter read with `read-number` `equals` N drove each round of a tournament. The fixed setup passed 3 of 3 runs. Every remaining failure was a same-turn announcement made under the old note, so the next step waits a turn. [tested prod v37 2026-11] [retest due]
 - Not tested: what an unwritten number key reads as (boolean keys read false; see `read-boolean` condition). Test: gate a trigger on `read-number` `equals 0` with nothing written. [not yet tested]
-
-Still needs a live test: unwritten key default; same-turn visibility on v38. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): an unwritten key matched `equals` 0 (not `lessThan` 0). Same-turn readers did not see that turn's write. After a divide by 0 the key held `null` and no reader matched. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- The narrator cannot keep a tally over many turns. Fix: keep the count in storage and gate notes with `read-number`. [tested prod v37 2026-11] [retest due]
-- Same-turn writes by typed effects are not seen by other triggers (see `read-boolean` condition). [tested prod v37 2026-11] [retest due]
+- The narrator cannot keep a tally over many turns. Fix: keep the count in storage and gate notes with `read-number`. [tested prod v38 2026-12-09]
+- Same-turn writes by typed effects are not seen by other triggers (see `read-boolean` condition). [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -51,3 +50,4 @@ Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `read-number` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - About 50 test games of a multi-round tournament event, Nov 2026 (the “Trigger recipes” article recipe 5); validated draft and publish on prod, beta, alpha.
 - Not tested on v38.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 steps 2-7.

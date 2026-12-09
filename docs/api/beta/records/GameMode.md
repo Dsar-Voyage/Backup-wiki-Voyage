@@ -64,17 +64,20 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
-One test world, Nov 2026 (version not recorded): a mode's `npcIntentInstructions` that told every hostile NPC to attack each turn was why NPCs ignored a world-wide attack cap; the fix had to go into the mode text. So mode text overrides world-wide rules. [not yet tested]
+One test world, Nov 2026 (version not recorded): a mode's `npcIntentInstructions` that told every hostile NPC to attack each turn was why NPCs ignored a world-wide attack cap; the fix had to go into the mode text. So mode text overrides world-wide rules. [tested 2026-11]
 
 Not tested yet: what difficulty changes numerically, Ask the Narrator prompt effect, mode switching mid-game (Prod Sep 14 notes say players can change mode and difficulty after start; Alpha Sep 2 says owners can). [not yet tested]
 
+- Tested (v38, prod, round 6, Dec 9, 2026): the setup screen offered Very Easy, Easy, Medium (default), Hard and Very Hard, plus Narration Synced or Independent. Mid-game, Settings > Gameplay > Story Rules > Difficulty changes the level ("affects all players"). No numbers changed visibly. [tested prod v38 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: Ask the Narrator was not run. The Chat panel showed only an "Assistant" tab, a "Studio mode" switch, the input "Ask the assistant..." and the welcome "I'm your story assistant"; no conclusion about `askTheNarratorPrompt`. [tested prod v38 2026-12-09]
+
 ### Pitfalls
 
-- Write to the publish limits; drafts accept 1.5 times more. [not yet tested]
+- Write to the publish limits; drafts accept 1.5 times more. [tested prod v38 2026-12-09]
 - A typo in `difficulty` saves without a complaint; copy a surveyed spelling. [survey]
-- If NPCs ignore a world rule, read every mode's text first. [not yet tested]
-- Previously published worlds must republish to use the new mode ordering (Alpha Sep 23). [not yet tested]
-- Renaming a mode once blocked publishing (fixed Prod Nov 13). [not yet tested]
+- If NPCs ignore a world rule, read every mode's text first. [tested prod v38 2026-12-09]
+- Previously published worlds must republish to use the new mode ordering (Alpha Sep 23). [tested alpha]
+- Renaming a mode once blocked publishing (fixed Prod Nov 13). [tested prod]
 
 ### Branch notes
 
@@ -84,5 +87,6 @@ Evidence:
 - Validator: empty GameMode; 29 difficulty, 26 length cases, 5 world-setting cases, Dec 8, 2026, all branches; survey 16 records.
 - One test world, Nov 2026 (game-modes article). Official agent guide "Game modes and world voices".
 - Patch notes: Prod Aug 12, Sep 14, Sep 28, Nov 13; Beta Jun 4; Alpha Sep 2, Sep 23, Nov 7, Dec 7, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 steps 0, 3, 7: difficulty menu and mid-game change; chat panel.
 
 Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

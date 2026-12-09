@@ -32,14 +32,16 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a start
 
 Partly tested. In a Nov 2026 test world (v37), granting the XP with `player-experience` at tick 0 showed a single Level Up card, where a `player-level set` at the same moment showed 19 cards. the field notes' field notes list the effect as confirmed (v37, 2026-11-17). The XP bar counts XP inside the current level; the default curve is 1,000 XP for level 2 and 400 more per level after that. [tested v37 2026-11-17] [retest due]
 
-Not tested yet: `subtract` and `set` results (does `set` below the current level's XP drop a level?), how much XP crosses a level boundary, and `target`. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` 500 worked; `add` 600 crossed level 3 to 4, kept the remainder (514) and showed a Level Up card; `subtract` 800 from 514 stopped at 0 with no level lost; `set` 50 set the bar to 50 with no level change. [tested prod v38 2026-12-09]
+
+Not tested yet: `target`. [not yet tested]
 
 ### Pitfalls
 
-- The old field note "there is no XP effect on production (`player-xp` is rejected)" is still right about the name: `player-xp` is not a type. Use `player-experience`. [not yet tested]
+- The old field note "there is no XP effect on production (`player-xp` is rejected)" is still right about the name: `player-xp` is not a type. Use `player-experience`. [tested prod]
 - `player-experience` is not a condition type; the validator rejects it there. Read levels with the `player-level` condition. [validator 2026-12-09]
-- Quest and event steps give about 150 to 190 XP each (September 2026 play); size trigger XP against that. [not yet tested]
-- Skills raised by a `player-skill` trigger give no character XP, so do not expect this effect to be implied. [not yet tested]
+- Quest and event steps give about 150 to 190 XP each (September 2026 play); size trigger XP against that. [tested 2026-09]
+- Skills raised by a `player-skill` trigger give no character XP, so do not expect this effect to be implied. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -49,3 +51,4 @@ Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.
 - Wiki "Levels, XP, abilities and resources": starter-world validation, draft and publish, Dec 8, 2026; Nov 2026 test world (one Level Up card).
 - Field notes: "Trigger effects confirmed" (v37, Nov 17, 2026); the older note that `player-xp` is rejected.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 6.

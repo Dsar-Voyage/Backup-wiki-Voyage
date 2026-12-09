@@ -168,6 +168,17 @@
     {
       "page": null,
       "item": "lose-game",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): from a `QuestTrigger` with only an action keyword condition: \"You Lost / You lost this round. Click to play again!\", Play Again; the last line was the `lose` text's closing sentence; the State Editor named the quest trigger under End Game State.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
       "section": "Pitfalls",
       "text": "- A health check: no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource.",
       "evidence": "tested",

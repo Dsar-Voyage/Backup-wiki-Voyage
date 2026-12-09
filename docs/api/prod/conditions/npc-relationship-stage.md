@@ -35,8 +35,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 - Not tested yet. Test: set a score by effect into a stage range and read the stage condition the next turn. [not yet tested]
 - There is no stage effect (the validator rejects it); to move an NPC into a stage, `set` the score inside that stage's range. [validator 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): stage names matched ("Confidant" at 50, "Warm" at 13), and a regex over stage names matched. The details panel showed "Relationship: Warm" with a -100 to 100 meter. [tested prod v38 2026-12-09]
 
-Still needs a live test: all play behavior; case sensitivity of stage names. [not yet tested]
+Still needs a live test: case sensitivity of stage names (the stage never was "Friendly" when the lowercase reader ran). [not yet tested]
 
 ### Pitfalls
 
@@ -51,3 +52,4 @@ Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-relationship-stage` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - `POST /validate`, starter world, draft and publish, prod, beta, alpha, Dec 8, 2026: `"Friendly"` valid; unknown name warns (the “Portrait swaps: changing an NPC's picture during play” article, the “Factions, NPC types, lore and relationships” article).
 - Patch note: alpha, Jul 13, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 step 11.

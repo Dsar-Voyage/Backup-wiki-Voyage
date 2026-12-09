@@ -35,8 +35,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It 
 
 - Tested (v38, prod, Dec 8-9, 2026): `player-resource` on `health` `lessThanOrEqual 0` matched on the turn health reached 0; the story only said the character's legs gave way. [tested prod v38 2026-12-09]
 - No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): a custom resource matched by its id and also by its name ("Grit"), despite the validator warning on names. `health` `<= 40` matched in planning before a heal. [tested prod v38 2026-12-09]
 
-Still needs a live test: custom resource keys in play; multiplayer target. [not yet tested]
+Still needs a live test: multiplayer target. [not yet tested]
 
 ### Pitfalls
 
@@ -51,3 +52,4 @@ Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `player-resource` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`). The probe example drew the warning above.
 - Live play, private production test world (engine v38), Dec 8-9, 2026: health <= 0 matched (the “Endings, death and permadeath” article).
 - Wiki the “Levels, XP, abilities and resources” article: case-sensitive ids.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 7-8.

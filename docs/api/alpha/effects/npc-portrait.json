@@ -129,7 +129,18 @@
       "page": null,
       "item": "npc-portrait",
       "section": "How it works in play",
-      "text": "Not tested yet by this wiki: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `Portrait swaps: changing an NPC's picture during play`; they are not repeated here.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): (private technique) a key \"night\" swapped the scene-strip image; a full official link swapped it; key \"day\" swapped back from the link to the default portrait.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-portrait",
+      "section": "How it works in play",
+      "text": "Not tested yet: the visual novel view after a swap.",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -174,11 +185,12 @@
       "item": "npc-portrait",
       "section": "Pitfalls",
       "text": "- Record versus trigger link forms: record image fields store short links; the effect needs the full form.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,

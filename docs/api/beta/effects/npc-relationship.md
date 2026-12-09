@@ -31,7 +31,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - Live prod v38 test, Dec 8-9, 2026: `set` 150 stored 100 and `set` -150 stored -100, so the score clamps to the range. After the player renamed an NPC, a trigger that targeted it by id still applied `+5`. [tested prod v38 2026-12-09]
 - Sep 2026 play: the trigger effect and the engine's own update can both land on the same turn; the turn summary listed a relationship line only when the engine's update moved the score, though the log recorded `effect applied: npc-relationship`. [tested 2026-09]
 - v37 notes: a finished quest gives a fixed +15 relationship with the "Major Event" card, and only a trigger that subtracts afterward changes it. The relationship check needs a named NPC, so one trigger per person. [tested v37] [retest due]
-- Not tested yet: `multiply` and `divide` results, and rounding of decimals. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): scores are whole numbers, halves round up: `multiply` 1.5 on 33 stored 50 (49.5), `divide` 4 on 50 stored 13 (12.5). After `set` 33, a same-turn reader did not see it. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
@@ -48,3 +48,4 @@ Evidence:
 - Patch notes: alpha Jul 13 (2.21.0), Sep 27, prod Oct 5, 2026.
 - Live test: private production test world, engine v38, Dec 8-9, 2026 (clamping at 100 and -100; rename).
 - Live play, Sep 2026, and v37 notes in field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 step 11.

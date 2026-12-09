@@ -31,15 +31,16 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### How it works in play
 
 - v37 production play, Oct 2026: a trigger-run item delivery worked when it checked `player-item` before `item-add`. The effect was used with `target: "satisfyingPlayers"`. [tested prod v37 2026-10] [retest due]
-- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold. [tested prod v37 2026-10-24] [retest due]
+- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold. [tested prod v38 2026-12-09]
 - Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested. [tested 2026-12-05]
-- Not tested yet: `target` with more than one player (this wiki does not test multiplayer) and `item-add` on v38. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `item-add` worked on v38 (Tide Charm, Lead Sinker x3); a shop trigger that removed 2 coins and added a rope charged once (10 to 8), no double charge. [tested prod v38 2026-12-09]
+- Not tested yet: `target` with more than one player (this wiki does not test multiplayer). [not yet tested]
 
 ### Pitfalls
 
 - **Missing item id** (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items "zzZZ9999"`. Read your warnings. [validator 2026-12-09]
-- **Double handing.** Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase. [tested prod v37 2026-10-24] [retest due]
-- **A script-created item record.** In v38 a script cannot name a record created by the same push; set a flag and let a typed trigger add the item by its id (wiki trigger recipe 10). [tested v38]
+- **Double handing.** Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase. [tested prod v38 2026-12-09]
+- **A script-created item record.** In v38 a script cannot name a record created by the same push; set a flag and let a typed trigger add the item by its id (wiki trigger recipe 10). [tested prod v38 2026-12-09]
 - There is no `item-tier` effect (it failed validation). [validator 2026-12-09]
 
 ### Branch notes
@@ -51,3 +52,4 @@ Evidence:
 - Validator probes: quantity values, `target`, missing item, `QuestTrigger` and `onCompleteEffects` (the “Items: definitions, settings, shops and rewards” article, Dec 8, 2026).
 - Patch notes: alpha Oct 16 and prod Oct 23, 2026.
 - Live test: production v37, Oct 23-24, 2026: double charge on shops, delivery trigger, cleanup trigger (field notes, items section).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 2, 4.

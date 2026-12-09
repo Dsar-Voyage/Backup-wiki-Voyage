@@ -38,6 +38,7 @@ Related facts from the wiki and field notes: [tested alpha v39 2026-12-09]
 - The engine applies the player's own movement before triggers run. Key one-shot moves on the `party-location` condition, not on the old area. [tested alpha v39 2026-12-09]
 - In v38, location values are ids: a script's `check({ type: "party-location" })` returned the location id, not its name. (A v37 field notes note says the condition took names only, and a `regex` value was treated as a name and drew a validator warning; compare ids on v38 and re-test.) [tested alpha v39 2026-12-09]
 - Test plan: set the effect from a typed trigger whose action text does not travel ("I wait"), confirm the location, the area and the scene strip afterward, and whether NPCs outside the party stay behind. [tested alpha v39 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `party-area`, the header switched to the target at once, even during a travel encounter while the story stayed on the road. A party member followed; a non-party NPC stayed behind. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
@@ -56,3 +57,4 @@ Evidence:
 - Wiki the “When a party member or companion is missing from the scene” article and the “Working with the v38 entity format” article: `party-location` returns an id on v38 (live beta test, Dec 2026).
 - Field notes note: field notes.
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: a set to a place the narration denied did not stick (header, narration, saved Party `Transform` stayed); state-phase loggers read the new place that turn; Party `ridingVehicle` true after a set at a barge.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 7, 11.

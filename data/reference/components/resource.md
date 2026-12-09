@@ -3,10 +3,10 @@ id: component/Resource
 kind: component
 title: "Resource"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html
 ---
 # Resource
@@ -55,9 +55,11 @@ Example (a second resource, validated at draft and publish on prod, beta and alp
 
 ## How it works in play
 
-Not tested as a record in live play. Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see [Trigger phases and same-turn order](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar.
+Tested as a record in round 6 (below). Facts from tests that touched it: a "health keeps draining" report traced to the health resource's `usageInstructions` (test world, 2026); narrator-applied resource changes land after state-phase triggers (see [Trigger phases and same-turn order](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)); level-up grants `+10` max health per level in the Dec 8-9, 2026 prod v38 test, matching `gainPerLevel` 10. Test next: `rechargeRate`, `restRechargeMultiplier` on rest, a second resource bar.
 
 Patch notes (not tested): description shows on an info icon (Prod Nov 9); a world update no longer changes resources in running games (Prod Dec 5); rest respects resources set not to recover (Beta Jun 4, field not named).
+
+- Tested (v38, prod, round 6, Dec 9, 2026): a custom resource (Grit, max 20, `rechargeRate` 3, `restRechargeMultiplier` 0) showed as a second bar. Its starting value varied (5-11 by turn 0/1) and it rose by 3 each turn up to 20. `player-resource` `subtract` 5 took it 20 to 15. The rest multiplier was not settled: the narrator refused to let the character sleep.
 
 ## Pitfalls
 
@@ -72,10 +74,11 @@ Patch notes (not tested): description shows on an info icon (Prod Nov 9); a worl
 
 ## Related
 
-[`Trait` record](trait.md), [`Ability` record](ability.md), [`ItemDefinition` record](item-definition.md), [`Template` record](template.md), `player-resource` effect, [`player-resource` condition](../conditions/player-resource.md), [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
+[`Trait` record](trait.md), [`Ability` record](ability.md), [`ItemDefinition` record](item-definition.md), [`Template` record](template.md), [`player-resource` effect](../effects/player-resource.md), [`player-resource` condition](../conditions/player-resource.md), [Levels, XP, abilities and resources](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 
 ## Evidence
 
 - Validator probe of empty Resource, example validated, Dec 8, 2026; blank-world snapshot (`health`); survey 7 records.
 - Wiki progression article ("Resources"); live level-up test Dec 8-9, 2026 (prod v38).
 - Patch notes: Prod Nov 9, Nov 17, Dec 5; Alpha Nov 7, Nov 13, Dec 1; Beta Jun 4.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 1 and 8: second bar, rechargeRate.

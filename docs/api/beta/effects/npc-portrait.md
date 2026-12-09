@@ -28,14 +28,16 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-Not tested yet by this wiki: how the swap displays in play on v38. The wiki's portrait-swaps article records validation only. For techniques and timing, read that article and `Portrait swaps: changing an NPC's picture during play`; they are not repeated here. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): (private technique) a key "night" swapped the scene-strip image; a full official link swapped it; key "day" swapped back from the link to the default portrait. [tested prod v38 2026-12-09]
+
+Not tested yet: the visual novel view after a swap. [not yet tested]
 
 ### Pitfalls
 
 - **Short link:** a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Use the full link. [validator 2026-12-09]
 - **Key mismatch:** a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-09]
 - **Link over 510 characters** fails at publish only; a draft accepts it. [validator 2026-12-09]
-- **Record versus trigger link forms:** record image fields store short links; the effect needs the full form. [not yet tested]
+- **Record versus trigger link forms:** record image fields store short links; the effect needs the full form. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -45,3 +47,4 @@ Evidence:
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
 - Validator probes of link forms, operators and key values, draft and publish, prod, beta, alpha, Oct 2026 and Dec 8, 2026 (the “Portrait swaps: changing an NPC's picture during play” article, the “Limits” article).
 - Patch notes: alpha Sep 14 and Sep 15, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 step 10 (private technique, keep out of the wiki).

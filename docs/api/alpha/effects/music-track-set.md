@@ -26,14 +26,17 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-Not tested yet in play. The patch notes say it persistently selects a family; one field notes note says it overrides contextual music until `music-track-clear` runs and another says a grief-theme trigger validated but was not yet seen playing (2026-10-27). Test: set a family, check it plays through a combat cue, save and reload, and clear it. Also untested: what an empty `trackId` does, and how `matchTags` and `cues` interact with a set family. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) `trackId` "Calm" set Party Music Track Calm and a Music Track Override Calm; both survived a reload. [tested prod v38 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `trackId` "" is valid; an unknown family or wrong case ("calm") fails with `gameplay-music.trigger-track-missing`. [validator 2026-12-09]
+
+Not tested yet: playback (audio was muted), a combat cue against a set family, an empty `trackId` in play, how `matchTags` and `cues` interact with a set family. [not yet tested]
 
 ### Pitfalls
 
 - **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-09]
-- **Case matters:** `"calm"` failed, `"Calm"` passed. [not yet tested]
+- **Case matters:** `"calm"` failed, `"Calm"` passed. [tested prod v38 2026-12-09]
 - **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-09]
-- Note the stock spelling "Travelling" (field notes note). [not yet tested]
+- Note the stock spelling "Travelling" (field notes note). [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -44,3 +47,4 @@ Evidence:
 - Validator probes: stock family, wrong case, missing family, replaced catalog (the “Music and audio” article, Dec 8, 2026).
 - Patch notes: alpha July 29, beta August 3, 2026.
 - Field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 8, probe P10.

@@ -75,20 +75,23 @@ This is the blank-world value; it validated at draft and publish on prod, beta a
 
 ### How it works in play
 
-Little is tested. [not yet tested]
+Little is tested. [tested prod v38 2026-12-09]
 
-- In a Dec 2026 prod v38 test, a skill check record listed modifiers such as "strength -5" for an attribute of 8 and "athletics 6" for a trained skill. The wiki does not connect "-5" to `attributeBonusModifier` (2.5) by a formula; no test isolated it. [not yet tested]
+- In a Dec 2026 prod v38 test, a skill check record listed modifiers such as "strength -5" for an attribute of 8 and "athletics 6" for a trained skill. The wiki does not connect "-5" to `attributeBonusModifier` (2.5) by a formula; no test isolated it. [tested prod v38 2026-12]
 - An untrained skill check includes the linked attribute modifier (Prod Sep 28 patch note). [patch note, untested]
 - The `maxStartingAttribute` cap on premades is enforced by the validator (not a play behavior). [validator 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): strength raised to 11 showed `strength +2` on checks (was -5 at 8): (attr - 10) x `attributeBonusModifier` 2.5, rounded down (2.5 shows +2). [tested prod v38 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: `startingAttributePoints` 11: the creator had no attribute-spend step; Review showed all eight attributes as number fields. [tested prod v38 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `lowAttributeTraits` is `{ "<attribute>": "<trait id>" }`; `attributeStatModifiers` `{ "<attribute>": [{ variable, amount }] }`; `attributeDamageModifiers` and `attributeDamageReductionModifiers` `{ "<attribute>": number }`. [validator 2026-12-09]
 
-Not tested yet: how `attributeBonusModifier` turns an attribute into a check modifier, the shape and effect of `attributeStatModifiers`, `attributeDamageModifiers`, `attributeDamageReductionModifiers` and `lowAttributeTraits`, `lowAttributeThreshold`, and what `startingAttributePoints` allows in the creator. Test by changing one value at a time on a test world. [not yet tested]
+Not tested yet: the effect of the modifier maps and `lowAttributeTraits` in play, `lowAttributeThreshold`, and what `startingAttributePoints` allows in the creator. [not yet tested]
 
 ### Pitfalls
 
 - **Renaming attributes** without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-09]
 - **Premade attributes above `maxStartingAttribute`** are a publish-blocking error. [validator 2026-12-09]
-- **Confusing the two caps.** `maxStartingAttribute` limits creation and premades; `progressionSettings.maxAttributeValue` limits the attribute in play. [not yet tested]
-- **Unknown inner shapes.** Do not invent keys inside the modifier maps; none is documented. [not yet tested]
+- **Confusing the two caps.** `maxStartingAttribute` limits creation and premades; `progressionSettings.maxAttributeValue` limits the attribute in play. [tested prod v38 2026-12-09]
+- **Unknown inner shapes.** Do not invent keys inside the modifier maps; none is documented. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -100,3 +103,4 @@ Evidence:
 - Field survey, 2 real worlds per branch.
 - Patch notes: Prod Sep 28, Prod Dec 5.
 - Live play, private production test world, v38, Dec 8, 2026/09: check record modifiers.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 8, M8 step 0, probe P16.

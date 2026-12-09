@@ -83,6 +83,7 @@ Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rou
 - A trigger that pushed 11 effects applied 10. [tested prod v38 2026-12-09]
 - `npc-region`, `npc-realm`, `npc-type` conditions matched ids only; `skill-value` >= 0 matched an untrained skill. [tested prod v38 2026-12-09]
 - On travel turns, planning conditions were checked before the engine traveled and planning scripts ran after it (Nov 2026). [tested 2026-11]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `scope` accepts only `player` and `party` at draft (`game`, `everyone` and 5 error "Expecting one of: party, player"). What `party` changes needs more than one player. [validator 2026-12-09]
 
 ### Pitfalls
 

@@ -38,7 +38,10 @@ Both validated on prod, beta and alpha (draft and publish, 2026-12-08). The alph
 - Test builds on a private copy: 20 NPCs placed in the party's area, only 9 to 14 shown; `moveHere` put 10 of 11 missing NPCs on the strip; a script pushed 11 moves and 10 applied. [tested prod v38 2026-12-09]
 - A state-phase trigger's moves show on the next turn. [tested prod v38 2026-12-09]
 - v37 notes: only party members travel with the player, everyone else moves through this effect; `moveAway` was ignored on the tick the NPC reached 0 health. [tested v37] [retest due]
-- Not tested yet: `allSceneNPCs` and `allPartyNPCs`, and `moveAway` on v38. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `moveAway` on a named NPC was logged as applied but did nothing: the NPC stayed on the strip and at the party's location next turn. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `allSceneNPCs` `moveAway` removed a party member from the strip but not a generated NPC. `allPartyNPCs` `moveHere` brought absent party members back; an NPC toggled out of the party did not come. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `moveTo` with a location and area put the NPC in the party's scene; `npc-area` for the target area did not match. [tested prod v38 2026-12-09]
+- Not tested yet: why `moveAway` does nothing on a named NPC; `moveAway` on a generated NPC by id. [not yet tested]
 
 ### Pitfalls
 
@@ -59,3 +62,4 @@ Evidence:
 - Live test: private production test world, engine v38, Dec 8-9, 2026 (`moveHere` same turn in planning phase; `moveTo`).
 - Test builds on a private copy, Dec 2026: 20 NPCs placed, 9-14 shown; 10-effect cap.
 - Field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 8, 9, 12.

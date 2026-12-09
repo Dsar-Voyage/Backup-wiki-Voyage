@@ -4,7 +4,7 @@ kind: component
 title: "NPCLevelRange"
 branches: [alpha]
 status: tested
-tested: 2026-12-09 alpha v39 (rev 3)
+tested: 2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-09
 published_because: [tested, official]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
@@ -44,6 +44,8 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (random
 
 Not tested yet: NPCs from random encounters; whether generated levels spread over the range or sit at `min` (both cases landed on `min`); a location range shown anywhere on the map; a region range outside the party's level band.
 
+- Tested (v38, prod, round 6, Dec 9, 2026): a region with `npcLevelRange` 40-45: the first NPC generated there (a shepherd) was level 40, tier weak, 273 health. Again the minimum.
+
 ## Pitfalls
 
 - It is not an NPC field. NPC `level` lives in the NPC record, and authored NPCs keep their own `level`.
@@ -62,3 +64,4 @@ Not tested yet: NPCs from random encounters; whether generated levels spread ove
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: map title "(Lvl 7-9)"; story-introduced NPCs at level 7 (region range) and level 40 (location range), read in the State Editor.
 - Wiki region-maps: alpha region with `NPCLevelRange`, validated at draft and publish, Dec 8, 2026.
 - Field survey via alpha (443 records) vs prod (`npcLevelRange`, 191); prod notes Sep 3, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 5: region range 40-45 gave a level 40 NPC.

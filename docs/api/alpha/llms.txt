@@ -2,7 +2,7 @@
 
 Community-run, not affiliated with Latitude. Everything for building on the alpha branch is in this folder, except Latitude’s official agent guide (linked at its official URL) and the human HTML pages (marked ../../). Paths are relative to this file.
 
-Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Document version V39, compatibility revision 3. Sources last fetched: 2026-12-09 18:34:34 UTC.
+Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Document version V39, compatibility revision 3. Sources last fetched: 2026-12-09 23:00:08 UTC.
 
 ## The agent loop (every change, no shortcuts)
 0. No world yet (no shortId)? Read the files of step 1, then do the "New world" steps: prove the key with GET /worlds, build and validate offline from skeleton.json (POST /validate needs no shortId), and get a shortId from the creator or, only with their explicit go, from POST /worlds. Then continue at step 2.
@@ -24,11 +24,11 @@ Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Doc
 Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible-lite.md, index.json, records/, settings/, conditions/, effects/, articles/). Do not crawl the HTML pages; they hold the same facts with navigation around them.
 
 ## Start here (read in this order)
-- First: voyage-bible-lite.md (59,652 bytes, 60 KB), the rules, shapes, validated starter records and the most common pitfalls; then the per-item files (records/<Type>.md, conditions/<type>.md, effects/<type>.md) for the types you touch.
-- Search only, do not load whole: voyage-bible.md (1,520,229 bytes, 1,520 KB), the whole branch in one file, every fact tagged with its evidence.
+- First: voyage-bible-lite.md (59,661 bytes, 60 KB), the rules, shapes, validated starter records and the most common pitfalls; then the per-item files (records/<Type>.md, conditions/<type>.md, effects/<type>.md) for the types you touch.
+- Search only, do not load whole: voyage-bible.md (1,598,223 bytes, 1,598 KB), the whole branch in one file, every fact tagged with its evidence.
 - One JSON Schema for the whole world file (OpenAPI + blank world + validator probes + field survey): schema.json (163,948 bytes, 164 KB)
 - Voice tags seen in real worlds, each marked heard in play or survey only: voices.json
-- Index of every file for this branch: index.json (13,220 bytes, 13 KB)
+- Index of every file for this branch: index.json (13,660 bytes, 14 KB)
 - Quickstart (steps, starter world, links, trigger effects), human page: ../../alpha/build.html
 - Starter world the validator accepts at draft and publish: examples/starter-world.json (125,867 bytes, 126 KB) (the exact document validated) and examples/starter.json (8,041 bytes, 8 KB) (the added records and the verdicts)
 - How this branch differs from the others: diff.json

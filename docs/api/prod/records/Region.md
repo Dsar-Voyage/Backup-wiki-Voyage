@@ -82,6 +82,8 @@ Region art upload: target `REGION_MAP_IMAGE`, at least 600 x 600, 1000 x 1000 re
 
 Not tested yet: Studio region reveal, region discovery by mention on alpha, region art through alpha `SceneImages`, `gridPosition` conflicts. [not yet tested]
 
+- Tested (v38, prod, round 6, Dec 9, 2026): `npcLevelRange` 40-45 gave a generated NPC at level 40. `party-region` set to the region landed the party with location and area both "Wilderness" ("Traveled North"). [tested prod v38 2026-12-09]
+
 ### Pitfalls
 
 - A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-09]
@@ -104,3 +106,4 @@ Evidence:
 - Test-world build notes, alpha, Dec 9, 2026: revision-3 `parentRealm`, `gridPosition`, import error for region `Transform`, conversion to `gridPosition` (1, 0).
 - Patch notes, see Branch notes. OpenAPI: `POST /uploads` target `REGION_MAP_IMAGE` and `POST /worlds/{shortId}/images/region-map`.
 - Field notes, "Locations and maps".
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 4-5: party-region and npcLevelRange.

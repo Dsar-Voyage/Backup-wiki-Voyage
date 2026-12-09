@@ -195,11 +195,11 @@
       "page": null,
       "item": "player-traits",
       "section": "How it works in play",
-      "text": "Still needs a live test: name vs id in the typed condition on v38.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): `contains` a trait id matched; the trait's name never did.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -208,11 +208,11 @@
       "section": "Pitfalls",
       "text": "- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38"
     },
     {
       "page": null,

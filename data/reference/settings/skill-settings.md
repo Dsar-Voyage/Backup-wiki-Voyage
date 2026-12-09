@@ -65,7 +65,9 @@ Tested on a private production test world, engine v38, 2026-12-08/09.
 - **Check modifiers.** A skill check record lists the skill, difficulty, tier and modifiers such as "athletics 6"; no roll or score is shown.
 - Patch notes: `maxSkillSuccessLevel`, when set, caps the total bonus across skills, attributes, abilities, random-roll bonuses and context modifiers (Beta Apr 24). `newSkillGenerationEnabled: false` stops the AI inventing skills (Beta Jun 5). Equipment skill bonuses no longer raise the XP needed to train (Prod Oct 27).
 
-Not tested yet: `maxSkillLevel`, `skillXPRewards` sizes, `trainingCooldown`, `skillBonusModifier`, `skillTypeDifficultyBonus`, `baseChanceToLearnNewSkill`, `skillLearningBonusModifier`, and `newSkillGenerationEnabled: false` in play.
+- Tested (v38, prod, round 6, Dec 9, 2026): `maxSkillLevel` 25: `player-skill` set 40 gave 25. `baseXPFromSkillUpgrade` 77: level-ups 6 to 7 and 7 to 8 gave the character 3,577 and 4,077 XP (500 x new level + 77), so the old "+125" is this setting's default. With `newSkillGenerationEnabled` false, only authored skills were offered (a light check).
+
+Not tested yet: `skillXPRewards` sizes, `trainingCooldown`, `skillBonusModifier`, `skillTypeDifficultyBonus` (one magic check showed no visible +30), `baseChanceToLearnNewSkill`, `skillLearningBonusModifier`.
 
 ## Pitfalls
 
@@ -92,3 +94,4 @@ Same defaults, types and validator answers on prod, beta and alpha (2026-12-08, 
 - Field survey, 2 real worlds per branch.
 - Patch notes: Beta Apr 24, Beta Jun 5, Prod Oct 27, Alpha Oct 26.
 - Live play, private production test world, v38, Dec 8, 2026/09 (rounds 1, 2, 4): skill level-up XP formula, learn card, 200 XP, 100 to 140 skill XP.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 5, 9, 10.

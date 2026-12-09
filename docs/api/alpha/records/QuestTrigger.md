@@ -48,14 +48,16 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
-Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see `Quest` record. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [not yet tested]
+Tested as a record once (round 6, below). The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see `Quest` record. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [tested prod v38 2026-12-09]
+
+- Tested (v38, prod, round 6, Dec 9, 2026): a `QuestTrigger` whose only condition was an action keyword fired `lose-game` and ended the game the same turn ("You Lost" banner, the `lose` text's closing sentence as the last line); the State Editor named the quest trigger under the party's End Game State. A second quest trigger (QT-FIRE, gated on `quest-status` accepted) did not fire because its quest was already completed, which settles nothing. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
 - Missing `Template` fails as an unowned entity. [validator 2026-12-09]
 - A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-09]
-- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [not yet tested]
-- Saving from an older layout once stored quest triggers empty. [not yet tested]
+- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested prod v38 2026-12-09]
+- Saving from an older layout once stored quest triggers empty. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -64,5 +66,6 @@ Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `q
 Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.
 - Wiki quests-and-arcs; field notes (server rewrites).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 14: lose-game from a QuestTrigger.
 
 Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

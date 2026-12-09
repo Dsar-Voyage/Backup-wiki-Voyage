@@ -3,10 +3,10 @@ id: effect/music-track-clear
 kind: effect
 title: "music-track-clear"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html
 ---
 # music-track-clear
@@ -33,7 +33,9 @@ Validated bare on prod, beta and alpha (probe 2026-12-08, draft and publish for 
 
 ## How it works in play
 
-Not tested yet. The patch notes say it restores contextual (mood-matched) music. The field notes advise one release per pinned track: `music-track-set` overrides contextual music until a clear runs, so use a flag so the clear fires once, because a stray later clear would release another event's pinned track. Test: set a track, play two turns, clear, and confirm the contextual cue returns; also reload the save between.
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) the clear removed the Music Track Override row; the party track still read Calm next turn.
+
+Not tested yet: whether contextual music returns (audio not heard). The field notes advice stands: one release per pinned track, behind a flag.
 
 ## Pitfalls
 
@@ -54,3 +56,4 @@ Same on prod, beta and alpha. Announced with world music settings on alpha July 
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
 - Patch notes: alpha July 29, beta August 3, 2026 (restores contextual music).
 - Field notes note: field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 8.

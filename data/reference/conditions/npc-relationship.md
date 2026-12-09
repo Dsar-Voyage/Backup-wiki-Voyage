@@ -3,10 +3,10 @@ id: condition/npc-relationship
 kind: condition
 title: "npc-relationship"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html
 ---
 # npc-relationship
@@ -46,7 +46,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - A trigger that targeted an NPC by id still worked after the player renamed the NPC (`npc-relationship` +5 applied).
 - Not tested: the typed condition itself. Test: set a score by effect and read the condition on the same and the next turn.
 
-Still needs a live test: typed condition behavior; same-turn visibility after an effect.
+- Tested (v38, prod, round 6, Dec 9, 2026): after `npc-relationship` `set` 33, a same-turn reader did not see 33; next-turn readers matched the stored values (50, 13).
 
 ## Pitfalls
 
@@ -73,3 +73,4 @@ Still needs a live test: typed condition behavior; same-turn visibility after an
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-relationship` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Live play, private production test world (engine v38), Dec 8-9, 2026 (the “Factions, NPC types, lore and relationships” article): clamp at +-100.
 - Patch note: alpha, Jul 13, 2026 (relationship-based triggers).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 step 11.

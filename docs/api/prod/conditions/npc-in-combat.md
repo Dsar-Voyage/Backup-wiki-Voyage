@@ -34,14 +34,13 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Tested (large-world combat tests, about 55 games, v37, 2026-11-14): `npc-in-combat` on `anySceneNPC` is true only on turns with an exchange of blows. Heal and lull turns inside a fight read false; after a narrated bout ends it can stay true for several quiet turns. [tested prod v37 2026-11-14] [retest due]
-- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it. [tested prod v37 2026-11-14] [retest due]
+- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it. [tested prod v38 2026-12-09]
 - A trigger with this condition and a `music-track-set` `Fighting` effect validated on prod, beta and alpha (stock catalog in place). Alpha notes give boss music as a use. [validator 2026-12-09]
-
-Still needs a live test: behavior on v38; per-NPC selector `anySceneNPC` vs a named id. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): both `anySceneNPC` and a named id matched on the fight turn and not before. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window. [tested prod v37 2026-11-14] [retest due]
+- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window. [tested prod v38 2026-12-09]
 - `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-09]
 
 ### Branch notes
@@ -53,3 +52,4 @@ Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-in-combat` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Live play, v37, large-world combat tests, Nov 14, 2026 (field notes).
 - `POST /validate` of the music-track trigger, prod, beta, alpha, Dec 8, 2026 (the “Music and audio” article).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 step 5.

@@ -218,14 +218,25 @@
     {
       "page": null,
       "item": "known-entity",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): after `known-entity` set true on a faction and an NPC, and `toggle` on an unknown location, next-turn readers matched; a same-turn reader did not see the change.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
       "section": "Pitfalls",
       "text": "- An area id is invalid. Fix: use the location, region or realm id.",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "alpha",
-      "engine": "v39",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -234,10 +245,10 @@
       "text": "- To take a location away use `location-hidden`; `known-entity` set false does not.",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "alpha",
-      "engine": "v39",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -246,10 +257,10 @@
       "text": "- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for \"hidden\".",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "alpha",
-      "engine": "v39",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -258,10 +269,10 @@
       "text": "- A reveal in the planning phase shows up in this condition one turn later.",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "alpha",
-      "engine": "v39",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,

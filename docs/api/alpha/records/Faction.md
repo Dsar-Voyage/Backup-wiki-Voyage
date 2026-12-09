@@ -73,7 +73,10 @@ Live play on a private production test world (v38, Dec 8-9, 2026): a faction wit
 
 Patch notes (not tested): quests no longer mention undiscovered factions (Prod Oct 27); NPC faction affiliation comes only from your list (Prod Nov 13). [patch note, untested]
 
-Not tested yet: how faction text steers the narrator, `Region.factions` and `Location.factions` effects. There are no faction conditions or effects: `npc-faction` and `faction-known` were rejected on every branch. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): arriving at a location whose `Location.factions` listed an undiscovered faction showed "Faction Update: You've discovered the faction: Saltwork Sisters"; a member NPC (alias "Saltwork Sister") appeared and the story pointed the player to the Sisters. A visual detail from the faction text (saffron sashes) did not come up. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `known-entity` `set` true on a faction made it known (read next turn). [tested prod v38 2026-12-09]
+
+Not tested yet: how faction text steers the narrator (one visit did not show the faction's visual detail), `Region.factions`. There are no faction conditions or effects: `npc-faction` and `faction-known` were rejected on every branch. [not yet tested]
 
 ### Pitfalls
 
@@ -90,3 +93,4 @@ Evidence:
 - Field survey: 134 factions.
 - Live play, private production test world, engine v38, Dec 8-9, 2026; Sep 2026 play (factions-and-lore article).
 - Patch notes: Beta Aug 3, Jun 4, Jun 12; Alpha Sep 21; Prod Aug 12, Sep 28, Oct 27, Nov 13, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 3 and 15, M8 step 4: Location.factions discovered on arrival; known-entity on a faction.

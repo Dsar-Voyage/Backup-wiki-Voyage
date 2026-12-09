@@ -63,21 +63,23 @@ Blank-world value; validated at draft and publish on prod, beta and alpha (2026-
 
 From field notes live tests (Heroes engine v36 beta, Sept 2026; v37 later) and a Sept 2026 test world: [tested beta v36 2026-09] [retest due]
 
-- Distance is the straight-line pin distance in km; `regionSize` is the region's width in km, and the figure reaches the narration. `avgTravelDistance` is not the leg length: a higher value made a turn of map travel cover more ground but did not cap one turn. A journey leg ran until the engine interrupted it or the party arrived. [tested beta v36 2026-09-24] [retest due]
-- With `regionSize` 500, nearby places were far enough apart that short errands became journeys with travel encounters. [tested beta v36 2026-09-24] [retest due]
-- `encountersEnabled` was the only setting that reliably stopped travel encounters; the engine decided when travel was interrupted and world text only shaped what happened. [tested beta v36 2026-09-24] [retest due]
-- The engine moves the party only on an exact location name (field notes). [tested beta v36 2026-09-24] [retest due]
+- Distance is the straight-line pin distance in km; `regionSize` is the region's width in km, and the figure reaches the narration. `avgTravelDistance` is not the leg length: a higher value made a turn of map travel cover more ground but did not cap one turn. A journey leg ran until the engine interrupted it or the party arrived. [tested prod v38 2026-12-09]
+- With `regionSize` 500, nearby places were far enough apart that short errands became journeys with travel encounters. [tested prod v38 2026-12-09]
+- `encountersEnabled` was the only setting that reliably stopped travel encounters; the engine decided when travel was interrupted and world text only shaped what happened. [tested prod v38 2026-12-09]
+- The engine moves the party only on an exact location name (field notes). [tested prod v38 2026-12-09]
 
-Conflict on feathering: see Branch notes. [tested beta v36 2026-09-24] [retest due]
+Conflict on feathering: see Branch notes. [tested prod v38 2026-12-09]
 
-Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`, and `encountersEnabled: true` with the new v38 engine. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `encountersEnabled` true on v38: travel encounters happened (a named traveler, and bandits on another road). [tested prod v38 2026-12-09]
+
+Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`. [not yet tested]
 
 ### Pitfalls
 
-- **Feathering on in old worlds.** `regionMapBorderFeatheringEnabled: true` fades each region image's edges, so neighboring maps do not join. Set it `false` when region art is painted to line up (house setting). [tested beta v36 2026-09-24] [retest due]
+- **Feathering on in old worlds.** `regionMapBorderFeatheringEnabled: true` fades each region image's edges, so neighboring maps do not join. Set it `false` when region art is painted to line up (house setting). [tested prod v38 2026-12-09]
 - **Locations outside the region.** A `regionSize` smaller than your coordinates gives `game-state.invariant.invalid-map`. [validator 2026-12-09]
 - **Expecting `avgTravelDistance` to set a leg length or a per-turn cap.** It did not. [validator 2026-12-09]
-- **`encountersEnabled`** is the switch; changing encounter text alone does not stop interruptions. [tested beta v36 2026-09-24] [retest due]
+- **`encountersEnabled`** is the switch; changing encounter text alone does not stop interruptions. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -88,3 +90,4 @@ Evidence:
 - `POST /validate` probes Dec 8, 2026: `regionSize` 0 and -1 (wiki ai-instructions).
 - Field survey, 2 real worlds per branch.
 - Live play, Sept 2026 test world (wiki ai-instructions: travel and encounter tests); field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 and M8 step 4.

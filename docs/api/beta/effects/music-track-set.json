@@ -99,9 +99,31 @@
       "page": null,
       "item": "music-track-set",
       "section": "How it works in play",
-      "text": "Not tested yet in play. The patch notes say it persistently selects a family; one field notes note says it overrides contextual music until `music-track-clear` runs and another says a grief-theme trigger validated but was not yet seen playing (2026-10-27). Test: set a family, check it plays through a combat cue, save and reload, and clear it. Also untested: what an empty `trackId` does, and how `matchTags` and `cues` interact with a set family.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) `trackId` \"Calm\" set Party Music Track Calm and a Music Track Override Calm; both survived a reload.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-set",
+      "section": "How it works in play",
+      "text": "- Probe (POST /validate, prod, round 6, Dec 9, 2026): `trackId` \"\" is valid; an unknown family or wrong case (\"calm\") fails with `gameplay-music.trigger-track-missing`.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-set",
+      "section": "How it works in play",
+      "text": "Not tested yet: playback (audio was muted), a combat cue against a set family, an empty `trackId` in play, how `matchTags` and `cues` interact with a set family.",
       "evidence": "untested",
-      "date": "2026-10-27",
+      "date": null,
       "branch": null,
       "engine": null,
       "retest_due": false
@@ -122,11 +144,12 @@
       "item": "music-track-set",
       "section": "Pitfalls",
       "text": "- Case matters: `\"calm\"` failed, `\"Calm\"` passed.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,
@@ -144,11 +167,12 @@
       "item": "music-track-set",
       "section": "Pitfalls",
       "text": "- Note the stock spelling \"Travelling\" (field notes note).",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,

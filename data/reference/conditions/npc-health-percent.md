@@ -3,10 +3,10 @@ id: condition/npc-health-percent
 kind: condition
 title: "npc-health-percent"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html
 ---
 # npc-health-percent
@@ -43,7 +43,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 - Not tested yet. Test: damage an NPC to a known fraction and check `lessThan 50` fires, and whether 0.5 or 50 is the right scale.
 
-Still needs a live test: value scale (0-100 vs 0-1); all play behavior.
+- Tested (v38, prod, round 6, Dec 9, 2026): the scale is 0-100: `equals` 100 at full health, `<= 50` at half, `> 1` in both; `<= 0.5` and `equals 1` never matched.
 
 ## Pitfalls
 
@@ -65,3 +65,4 @@ Still needs a live test: value scale (0-100 vs 0-1); all play behavior.
 ## Evidence
 
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-health-percent` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 steps 2-3: 0-100 scale.

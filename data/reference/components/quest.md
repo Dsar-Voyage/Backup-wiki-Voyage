@@ -61,7 +61,11 @@ Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2
 - `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing.
 - An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active.
 
-Not tested yet: `onCompleteEffects` chains, `nextStep` display above the action box, `completionCondition` of type `narrative-event-completed` in play.
+- Tested (v38, prod, round 6, Dec 9, 2026): the authored `nextStep` showed above the action box as "Objective: ..." once the quest was accepted. `quest-accept` on a `hidden` quest put it straight under In Progress with no offer card; the journal added an automatic "Travel to ..." step.
+- Tested (v38, prod, round 6, Dec 9, 2026): `onCompleteEffects` `quest-init` offered the next quest; a quest with `completionCondition` `narrative-event-completed` completed with its event; `win-game` in `onCompleteEffects` ended the game.
+- Tested (v38, prod, round 6, Dec 9, 2026): one `quest-progress` completed the whole quest ("Quest Completed"), though the story said the task was not done.
+
+Not tested yet: the Alpha Dec 7 timing change for story-based checks.
 
 ## Pitfalls
 
@@ -78,10 +82,11 @@ Not tested yet: `onCompleteEffects` chains, `nextStep` display above the action 
 
 ## Related
 
-`Objective` record, [`QuestTrigger` record](quest-trigger.md), [`NarrativeEvent` record](narrative-event.md), [`StoryStart` record](story-start.md), [`NPC` record](npc.md), [`Location` record](location.md), [`Template` record](template.md), [`quest-accept` effect](../effects/quest-accept.md), [`quest-init` effect](../effects/quest-init.md), [`quest-plan` effect](../effects/quest-plan.md), [`quest-complete` effect](../effects/quest-complete.md), `quest-status` condition, [Quests and story arcs](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
+[`Objective` record](objective.md), [`QuestTrigger` record](quest-trigger.md), [`NarrativeEvent` record](narrative-event.md), [`StoryStart` record](story-start.md), [`NPC` record](npc.md), [`Location` record](location.md), [`Template` record](template.md), [`quest-accept` effect](../effects/quest-accept.md), [`quest-init` effect](../effects/quest-init.md), [`quest-plan` effect](../effects/quest-plan.md), [`quest-complete` effect](../effects/quest-complete.md), [`quest-status` condition](../conditions/quest-status.md), [Quests and story arcs](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
 
 ## Evidence
 
 - Validator: empty Quest (all branches), optional-field and starting-status probes, Dec 8, 2026; survey 421 quests.
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article).
 - Patch notes: Prod Aug 25, Sep 21, Oct 5; Beta Jun 29, Jul 7; Alpha Sep 10, Dec 7.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 steps 2, 7, 9, 10, 11: nextStep display, onCompleteEffects chain, event completion, win-game.

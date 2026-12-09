@@ -4,7 +4,7 @@ kind: condition
 title: "player-traits"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-12 prod v38
+tested: 2026-12-09 prod v38; 2026-12 prod v38
 updated: 2026-12-09
 published_because: [tested]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html
@@ -43,7 +43,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Field notes (v37, 2026-10-29): a `player`-scope trigger on `player-traits contains <trait>` adds a setup item or flag on turn 0; per-Path typed flags are set once by typed triggers on `player-traits contains`.
 - Patch notes: trigger trait changes no longer leave bonuses behind (prod Oct 26, 2026); trait names ignore capitalization and repeated adds do not duplicate (alpha Oct 22, 2026).
 
-Still needs a live test: name vs id in the typed condition on v38.
+- Tested (v38, prod, round 6, Dec 9, 2026): `contains` a trait id matched; the trait's name never did.
 
 ## Pitfalls
 
@@ -67,3 +67,4 @@ Still needs a live test: name vs id in the typed condition on v38.
 - Wiki the “Working with the v38 entity format” article: script `check` shows the id; PUT-added traits get per-world ids.
 - Field notes (v37, Oct 29, 2026).
 - Live play, private production test world (engine v38), Dec 8-9, 2026: trait named like a lore entry reached the character (the “Factions, NPC types, lore and relationships” article).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 6.

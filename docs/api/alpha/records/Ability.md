@@ -70,7 +70,9 @@ Live play, Sep 2026 and Nov 2026 test worlds: every requirement is enforced toge
 
 Live play on a private production test world (v38, Dec 8-9, 2026, round 3): with `abilityLearningInterval` 3, seven ordinary turns gave no learn chance ("Learn Abilities" stayed at 0 ready, 0 ability points); the "Learn Ability" button appears only with an ability point to spend (Prod Dec 5 notes). [tested prod v38 2026-12-09]
 
-Not tested yet: tier assignment of AI-learned abilities, `player-abilities` through `satisfyingPlayers`, cooldown display text. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): abilities added by `player-abilities` showed unlocked with a Use button and no tier label. Use applied the ability's own `bonus` (Brace +2), not its tier's bonus (4) or the flat `abilityBonus` (10); right after use the card read "2 turns remaining". A `characterLevel` 10 requirement did not lock an ability added at level 1. `remove` took it off. [tested prod v38 2026-12-09]
+
+Not tested yet: tier assignment of AI-learned abilities, `player-abilities` through `satisfyingPlayers`, whether requirements apply to abilities learned in play. [not yet tested]
 
 ### Pitfalls
 
@@ -87,5 +89,6 @@ Evidence:
 - Validator: empty Ability, starter world; survey 2,278 records (`docs/api/prod/records/Ability.json`), Dec 8, 2026.
 - Live play: Sep 2026 and Nov 2026 test worlds; private production test world, engine v38, Dec 8-9, 2026 (round 3).
 - Patch notes: Prod Aug 20, Oct 27, Nov 13, Dec 5; Alpha Oct 28, Nov 11, 2026. Field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 5: own bonus and cooldown used, requirement not enforced on a trigger-added ability.
 
 Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

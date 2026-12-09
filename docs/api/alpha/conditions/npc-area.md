@@ -34,9 +34,10 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Not tested as a typed condition. Test: move an NPC into an area and check `equals` the area id. [not yet tested]
-- The NPC's `currentArea` is visible in the State Editor. [not yet tested]
+- The NPC's `currentArea` is visible in the State Editor. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): ids match. After `npc-placement` `moveTo` with an area, the NPC was in the party's scene and `npc-location` matched, but `npc-area` for the target area did not; a name value never matched. [tested prod v38 2026-12-09]
 
-Still needs a live test: typed condition behavior. [not yet tested]
+Still needs a live test: why `moveTo` with an area did not make `npc-area` match that area. [not yet tested]
 
 ### Pitfalls
 
@@ -49,3 +50,4 @@ Still needs a live test: typed condition behavior. [not yet tested]
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-area` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Wiki the “When a party member or companion is missing from the scene” article: validator probes per branch, Dec 8, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 7-9.

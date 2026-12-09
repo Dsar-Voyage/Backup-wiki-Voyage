@@ -59,6 +59,8 @@ Only partial live evidence: NPCs inherit their type's damage arrays at runtime (
 
 Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` values on a hit; `successBonus` default vs NPC override in a skill check.
 
+- Round 6 (Dec 9, 2026) did not settle it: no fire or club hit landed on the golems, so vulnerability, resistance and `successBonus` were not seen. The NPC details panel shows no resistances or vulnerabilities.
+
 ## Pitfalls
 
 - `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id.
@@ -79,3 +81,4 @@ Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` va
 - Validator probe of empty NPCType (all branches) and starter world cases, Dec 8, 2026; survey 99 records.
 - Live play: Sep 2026 play; Dec 8-9, 2026 prod v38 `npc-type` condition test (trigger-phases article).
 - Patch notes: Prod Aug 24, Sep 28, Oct 19, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 steps 1, 5, 6 (not settled).

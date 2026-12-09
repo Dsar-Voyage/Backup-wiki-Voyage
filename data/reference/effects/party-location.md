@@ -4,7 +4,7 @@ kind: effect
 title: "party-location"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-12-09 alpha v39 (rev 3), not isolated from engine travel
+tested: 2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3), not isolated from engine travel
 updated: 2026-12-09
 published_because: [tested]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
@@ -45,6 +45,8 @@ Related facts from the wiki and field notes:
 - In v38, location values are ids: a script's `check({ type: "party-location" })` returned the location id, not its name. (A v37 field notes note says the condition took names only, and a `regex` value was treated as a name and drew a validator warning; compare ids on v38 and re-test.)
 - Test plan: set the effect from a typed trigger whose action text does not travel ("I wait"), confirm the location, the area and the scene strip afterward, and whether NPCs outside the party stay behind.
 
+- Tested (v38, prod, round 6, Dec 9, 2026): with `party-area`, the header switched to the target at once, even during a travel encounter while the story stayed on the road. A party member followed; a non-party NPC stayed behind.
+
 ## Pitfalls
 
 - **Names versus ids.** v38 values are ids. A script that compares to a name never matches.
@@ -60,7 +62,7 @@ Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announceme
 ## Related
 
 - [`party-location` condition](../conditions/party-location.md)
-- [`party-area`](party-area.md), `party-region`, [`party-realm`](party-realm.md)
+- [`party-area`](party-area.md), [`party-region`](party-region.md), [`party-realm`](party-realm.md)
 - [`npc-placement`](npc-placement.md)
 - [`location-move`](location-move.md) (moves a place)
 - [When a party member is missing](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/party-member-missing.html)
@@ -72,3 +74,4 @@ Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announceme
 - Wiki the “When a party member or companion is missing from the scene” article and the “Working with the v38 entity format” article: `party-location` returns an id on v38 (live beta test, Dec 2026).
 - Field notes note: field notes.
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: a set to a place the narration denied did not stick (header, narration, saved Party `Transform` stayed); state-phase loggers read the new place that turn; Party `ridingVehicle` true after a set at a barge.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 7, 11.

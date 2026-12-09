@@ -204,21 +204,22 @@
       "item": "npc-location",
       "section": "How it works in play",
       "text": "- Live fact: an NPC can be in the party's place yet not on the strip; party membership, stored place and scene strip are three separate facts (the “When a party member or companion is missing from the scene” article).",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,
       "item": "npc-location",
       "section": "How it works in play",
-      "text": "Still needs a live test: typed condition behavior; relation to the NPC's `currentLocation` after moves.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): ids match. After `moveTo`, the next turn's reader matched the new location; a same-turn reader did not see the move.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -226,11 +227,12 @@
       "item": "npc-location",
       "section": "Pitfalls",
       "text": "- On v38 location values are ids; comparing to a location name never matches.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,

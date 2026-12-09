@@ -3,10 +3,10 @@ id: effect/quest-next-step-set
 kind: effect
 title: "quest-next-step-set"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html
 ---
 # quest-next-step-set
@@ -36,7 +36,9 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). In the 
 
 ## How it works in play
 
-Not tested yet. Test: fire the effect on an accepted quest and check the Next Step line; check that a later `quest-objective-complete` or `quest-next-step-clear` replaces it; compare the two `source` values.
+- Tested (v38, prod, round 6, Dec 9, 2026): on an accepted quest, the line above the action box ("Objective: ...") changed to the new text with no card; a later `party-next-step-set` replaced it.
+
+Not tested yet: `source: "narrative-event"` on a quest, and the effect without `source`.
 
 ## Pitfalls
 
@@ -50,7 +52,7 @@ Same shape on prod, beta and alpha.
 
 ## Related
 
-- `quest-next-step-clear`, [`party-next-step-set`](party-next-step-set.md), `quest-objective-complete`
+- [`quest-next-step-clear`](quest-next-step-clear.md), [`party-next-step-set`](party-next-step-set.md), [`quest-objective-complete`](quest-objective-complete.md)
 - [`narrative-event-start`](narrative-event-start.md)
 - [``Quest` record`](../components/quest.md), [``NarrativeEvent` record`](../components/narrative-event.md)
 - [`Quests and story arcs`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html), [`Narrative events`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrative-events.html)
@@ -60,4 +62,4 @@ Same shape on prod, beta and alpha.
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (required fields and enum).
 - Wiki "Quests and story arcs" and "Narrative events": chains validated, draft and publish, all branches, Dec 8, 2026.
 - Patch note beta Jun 29, 2026 ("Next Step").
-- Live play: none.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 4.

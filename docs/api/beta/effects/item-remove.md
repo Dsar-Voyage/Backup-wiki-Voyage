@@ -29,13 +29,14 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### How it works in play
 
 - v37 production play, Oct 2026: used as a cleanup (a "one of each" trigger: `player-item` of at least 2, then `item-remove` 1) because the narrator also hands out items, and in shops together with `item-add` (the shop charged twice when the engine's own item update read the same purchase). [tested prod v37 2026-10] [retest due]
-- Not tested yet: what happens when the player holds fewer than `quantity` (does it clamp or do nothing), `target` with several players, and v38. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `quantity` 5 with 3 held removed all 3 (card "-3", row gone), no error; the narration kept mentioning the items. [tested prod v38 2026-12-09]
+- Not tested yet: `target` with several players. [not yet tested]
 
 ### Pitfalls
 
 - **Missing item id or an item name:** warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-09]
-- **Double charge** in shops: let the trigger own the whole purchase or pull it. [tested prod v37 2026-10-24] [retest due]
-- **A status that arrives with an item** (a license): remove the previous version in the same trigger that grants the new one. [tested prod v37 2026-10-24] [retest due]
+- **Double charge** in shops: let the trigger own the whole purchase or pull it. [tested prod v38 2026-12-09]
+- **A status that arrives with an item** (a license): remove the previous version in the same trigger that grants the new one. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -46,3 +47,4 @@ Evidence:
 - Validator probes (the “Items: definitions, settings, shops and rewards” article, Dec 8, 2026): quantity, target, missing item.
 - Patch notes: alpha Oct 16 and prod Oct 23, 2026.
 - Live test: production v37, Oct 23-24, 2026 (field notes, items section; field notes, one-of-each cleanup).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 3.

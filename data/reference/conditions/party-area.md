@@ -4,7 +4,7 @@ kind: condition
 title: "party-area"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-12-09 alpha v39 (rev 3)
+tested: 2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-09
 published_because: [tested]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
@@ -50,7 +50,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Triggers read the state from before the turn; an event gated on the party's place starts the turn after arrival (field notes, v37).
 - The engine's own travel can label an in-transit scene with an unrelated place for a turn; triggers reading the place see the wrong one that turn (v37, 2026-10-27).
 
-Still needs a live test: id vs name on prod v38; an "I leave" action on alpha.
+- Tested (v38, prod, round 6, Dec 9, 2026): the area id matched; the area name never did (it also warns `invalid-reference` at validation).
+
+Still needs a live test: an "I leave" action on alpha.
 
 ## Pitfalls
 
@@ -70,7 +72,7 @@ Still needs a live test: id vs name on prod v38; an "I leave" action on alpha.
 - [`party-location` condition](party-location.md)
 - [`party-area` condition](party-area.md)
 - [`party-region` condition](party-region.md)
-- `party-realm` condition
+- [`party-realm` condition](party-realm.md)
 - [places](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
 - [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)
 
@@ -80,3 +82,4 @@ Still needs a live test: id vs name on prod v38; an "I leave" action on alpha.
 - Wiki the “Trigger phases and same-turn order” article: movement runs before triggers (Nov 2026 logs).
 - Wiki the “When a party member or companion is missing from the scene” article, the “Working with the v38 entity format” article: ids on v38 (live beta test, Dec 2026).
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: typed `party-area` loggers for nine areas (two same-name) and `check()` reads every turn; `"Wilderness"` values; arrival-turn and narration mismatches.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 2-6.

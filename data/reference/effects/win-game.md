@@ -37,7 +37,9 @@ The bare effect validated at the draft stage on prod, beta and alpha. It also va
 
 Tested on a private production test world, engine v38 (Dec 8-9, 2026): `win-game` used the `win` end text; the text asked for a closing sentence, and that sentence was the last line of the final story. The game then showed a "You Won" banner ("Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. The notes say that when an ending fires, the turn finishes, the final text appears and input locks; Play Again starts a fresh room.
 
-Not tested yet: `endScope` and `othersOutcome` (they matter only in multiplayer, which we do not test), and `win-game` from a quest's `onCompleteEffects` in play (validated only).
+- Tested (v38, prod, round 6, Dec 9, 2026): `win-game` in a quest's `onCompleteEffects` ended the game when the quest completed ("You Won - You won! Click to play again.", Play Again, greyed-out action box), but the last line was a generic "The adventure reaches its victorious end.", not the `win` text's required sentence.
+
+Not tested yet: `endScope` and `othersOutcome` (they matter only in multiplayer, which we do not test).
 
 ## Pitfalls
 
@@ -52,7 +54,7 @@ Same shape on prod, beta and alpha. Studio's "End of Game Rules" introduced the 
 ## Related
 
 - [`lose-game`](lose-game.md), [`end-game`](end-game.md), [`quest-complete`](quest-complete.md)
-- ``quests-completed` condition`, ``quest-status` condition`
+- [``quests-completed` condition`](../conditions/quests-completed.md), [``quest-status` condition`](../conditions/quest-status.md)
 - `../settings/endGame.md`, [``death` setting`](../settings/death.md)
 - [`Endings, death and permadeath`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
 
@@ -61,3 +63,4 @@ Same shape on prod, beta and alpha. Studio's "End of Game Rules" introduced the 
 - Validator probe, prod/beta/alpha, Dec 8, 2026; POST /validate probes of four ending triggers, a QuestTrigger and an `onCompleteEffects` ending, draft and publish.
 - Live play, private production test world, engine v38, Dec 8-9, 2026: `win-game`, `lose-game` and `end-game` each used their own end instruction; banner and Play Again.
 - Patch notes beta Jul 20, 2026, alpha Jul 15, 2026 (End of Game Rules).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 11.

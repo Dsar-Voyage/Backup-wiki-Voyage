@@ -37,6 +37,8 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 Still needs a live test: regex over ids; NPC in a moving location. [not yet tested]
 
+- Tested (v38, prod, round 6, Dec 9, 2026): ids match. An NPC aboard a moved ship kept the ship's region (the move stayed in the region). [tested prod v38 2026-12-09]
+
 ### Pitfalls
 
 - A name value never matches and draws `invalid-reference`. Fix: use the id. [validator 2026-12-09]
@@ -48,3 +50,4 @@ Still needs a live test: regex over ids; NPC in a moving location. [not yet test
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-region` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Live play, private production test world (engine v38), Dec 8-9, 2026 (the “Trigger phases and same-turn order” article).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 7.

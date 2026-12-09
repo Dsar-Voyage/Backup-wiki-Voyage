@@ -1,0 +1,159 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "quest-next-step-clear",
+  "fields": [
+    {
+      "name": "questId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-next-step-clear",
+        "questId": "ques0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"quest-next-step-clear\", questId: string }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/quest-next-step-clear.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "What it is",
+      "text": "A trigger effect that clears a quest's current Next Step, the line players see above the action box. A creator uses it when a step is done and nothing replaces it yet.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition` or `QuestTrigger`. `questId` is a `Quest` id. A quest also stores its step in `nextStep`.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "Fields",
+      "text": "The beta validator accepts quest-next-step-clear with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): after a clear, the line fell back to the open objective's text, and a party step shown at the time disappeared too.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "How it works in play",
+      "text": "Not tested yet: clearing a step set by a narrative event.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "Pitfalls",
+      "text": "- For a Next Step not tied to any quest, use `party-next-step-clear`, which needs no quest id.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "Pitfalls",
+      "text": "- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-clear",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. Players see the current objective above the action box as \"Next Step\" since beta 2026-06-29.",
+      "evidence": "validator",
+      "date": "2026-06-29",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/quest-next-step-clear.html",
+    "overview": "../../../effects.html#e-quest-next-step-clear"
+  }
+}

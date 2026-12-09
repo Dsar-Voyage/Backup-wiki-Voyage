@@ -66,7 +66,10 @@ Tested on a private production test world, engine v38, 2026-12-08/09.
 - A coin item in category `Currency` showed in a Currencies section; a purchase narrated in the story took 2 of them. No separate money counter appeared: the item is the money.
 - Earlier shop tests (Oct 2026, trigger-run shops) used the same pattern.
 
-Not tested yet: `currencyName` in play, custom `itemSlots` and `itemCategories`, `valueRange` and `generationAllowed` on AI-made items, `bonusPolicy.initialMaximumPicks`, and world-level `startingItems` in the creator.
+- Tested (v38, prod, round 6, Dec 9, 2026): the inventory's Currencies section showed the currency item's name ("Gull Mark x10"), not `currencyName` "mark". A custom `neck` slot for a custom Trinket category showed in a "Trinkets" group.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `generationAllowed: false` on a tier is valid.
+
+Not tested yet: where `currencyName` shows (not in the inventory), `valueRange` and `generationAllowed` on AI-made items, `bonusPolicy.initialMaximumPicks`, and world-level `startingItems` in the creator.
 
 ## Pitfalls
 
@@ -95,3 +98,4 @@ Same defaults, required fields and validator answers on prod, beta and alpha (20
 - Field survey, 2 real worlds per branch.
 - Patch notes: Prod Nov 13, Prod Dec 2, Beta Nov 30, Alpha Nov 13, Nov 20, Nov 30.
 - Live play, private production test world, v38, Dec 8, 2026/09 rounds 1-2: equipped starting items, image and tier generation off, Currency item spent.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 1-2, probe P11.

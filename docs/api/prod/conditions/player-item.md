@@ -34,16 +34,18 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Tested (Oct 2026 test worlds): a shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. Watch for double-settled purchases. [tested prod v37 2026-10] [retest due]
-- Tested (field notes, v37): one typed trigger per item, gated on the event's done flag and `player-item < 1`, gives each item once; a trigger's `player-item < 1` guard held. [tested prod v37 2026-10] [retest due]
+- Tested (field notes, v37): one typed trigger per item, gated on the event's done flag and `player-item < 1`, gives each item once; a trigger's `player-item < 1` guard held. [tested v37] [retest due]
 - Tested (v38, prod, Dec 2026): a Currency-category item counts as money; a purchase in the story took 2 coins (effect side). [tested prod v38 2026-12]
-- In a script, `check({type:'player-item', item})` can return a map per character instead of a number. Turn it into a number before comparing, or an "enough coins?" test silently passes. [tested prod v37 2026-10] [retest due]
+- In a script, `check({type:'player-item', item})` can return a map per character instead of a number. Turn it into a number before comparing, or an "enough coins?" test silently passes. [tested prod v38 2026-12-09]
 
 Still needs a live test: v38 typed condition with a per-character map in multiplayer. [not yet tested]
 
+- Tested (v38, prod, round 6, Dec 9, 2026): by id on v38: `equals` 0, `greaterThanOrEqual` 1 and `equals` 10 (coins) matched; after a shop trigger, `equals` 8 matched. A name variant correctly stayed silent (it warns at validation). [tested prod v38 2026-12-09]
+
 ### Pitfalls
 
-- Comparing a per-character map as if it were a number. Fix: sum or pick the character. [tested prod v37 2026-10] [retest due]
-- Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). Use ids on v38. [tested prod v37 2026-10] [retest due]
+- Comparing a per-character map as if it were a number. Fix: sum or pick the character. [tested prod v38 2026-12-09]
+- Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). Use ids on v38. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -55,3 +57,4 @@ Evidence:
 - Live tests of trigger-run shops on test worlds, Oct 2026 (the “Items: definitions, settings, shops and rewards” article).
 - Field notes (v37): field notes items section.
 - Patch note: alpha, Oct 17, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 3-4.

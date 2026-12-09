@@ -27,13 +27,15 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-Not tested yet as an effect. Test plan: set the effect from a typed trigger, then check the party's region, location and area afterward, and how realm discovery (`known-entity`) interacts when the realm was unknown. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): set to another realm, the realm changed but the region did not: the party stayed in a region of the old realm, at one of its locations, area shown by server id. The map did not move to the new realm's region. [tested prod v38 2026-12-09]
+
+Not tested yet: the effect with an unknown realm (discovery). Set region, location and area as well. [not yet tested]
 
 ### Pitfalls
 
-- **Resulting region, location and area** are undocumented; test it and pair it with a more specific party effect. [not yet tested]
+- **Resulting region, location and area** are undocumented; test it and pair it with a more specific party effect. [tested prod v38 2026-12-09]
 - **Unknown id:** not probed for the effect. [validator 2026-12-09]
-- **Undiscovered realms** stay hidden until discovered (prod Oct 26 note), which may matter if the effect moves the party into one. [not yet tested]
+- **Undiscovered realms** stay hidden until discovered (prod Oct 26 note), which may matter if the effect moves the party into one. [tested prod]
 
 ### Branch notes
 
@@ -43,3 +45,4 @@ Evidence:
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
 - Wiki the “Places: hidden, discovered and moving” article (lists `party-realm` among the party-location effects).
 - Patch note: undiscovered realms stay hidden, prod Oct 26, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 6.

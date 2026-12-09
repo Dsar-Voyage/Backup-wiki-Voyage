@@ -49,6 +49,8 @@ Not validated as written (shortened tip list, display switched on). The blank-wo
 
 Not tested yet. Patch notes only: tips stay off unless enabled (Prod Oct 19); turn tips follow these settings for whether they show, when they appear and how often they repeat, and skipped turns do not use up a tip (Alpha Oct 14); players who turn off Show New Player Tips also hide tips during turn loading (Prod Sep 28). No source defines what `tipMinimumTurns` and `tipMaximumTurns` bound exactly. Test: enable tips with a unique tip, interval 2, and watch loading screens across 10 turns in a new game; then vary the minimum and maximum.
 
+- Round 6 (Dec 9, 2026) did not settle it: tips never showed, though the game state's Remaining Tips rotated (ONE,TWO,THREE to TWO,THREE,ONE). The a test account had New Player Tips off in Settings > User Interface, which may hide them.
+
 ## Pitfalls
 
 - **Tips never show**: `tipDisplayEnabled` is `false` by default, and a player may also have tips off.

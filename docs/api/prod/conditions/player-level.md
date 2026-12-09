@@ -32,13 +32,14 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Not tested as a condition. Test: raise the level with the effect and read `greaterThanOrEqual` the next turn. [not yet tested]
-- Related live facts about the effect: v38, prod, Dec 8-9, 2026: `player-level` add 4 and set 25 each showed one Level Up card; lowering the level by trigger kept attributes and spent points (v37, 2026-11-12). [not yet tested]
+- Related live facts about the effect: v38, prod, Dec 8-9, 2026: `player-level` add 4 and set 25 each showed one Level Up card; lowering the level by trigger kept attributes and spent points (v37, 2026-11-12). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `greaterThanOrEqual` 2 matched at level 3; `equals` 30 and `>= 2` at level 30. [tested prod v38 2026-12-09]
 
-Still needs a live test: condition behavior; multiplayer target. [not yet tested]
+Still needs a live test: multiplayer target. [not yet tested]
 
 ### Pitfalls
 
-- In multiplayer, which character's level is read is not tested. [not yet tested]
+- In multiplayer, which character's level is read is not tested. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -48,3 +49,4 @@ Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `player-level` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Wiki the “Levels, XP, abilities and resources” article: conditions `player-level`, `skill-value`, `player-resource`.
 - Not tested as a condition in live play.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 7, 11.

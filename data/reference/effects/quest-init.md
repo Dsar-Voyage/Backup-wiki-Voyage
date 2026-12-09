@@ -37,6 +37,8 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08).
 
 Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidden quest: a "New Quest" card with Reject and Accept appeared, and the quest sat under Available in the journal. A quest the story start listed in `startingQuests` was also offered at the opening, even though its own `status` was `hidden`; the story start wins.
 
+- Tested (v38, prod, round 6, Dec 9, 2026): in a quest's `onCompleteEffects`, `quest-init` offered the next quest when the first completed.
+
 ## Pitfalls
 
 - A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).
@@ -58,3 +60,4 @@ Same shape on prod, beta and alpha.
 - Validator probe, prod/beta/alpha, Dec 8, 2026.
 - Wiki "Quests and story arcs": survey of 2 real worlds per branch (62 uses in quest triggers); status table.
 - Live play, private production test world, engine v38, Dec 8-9 and Dec 9, 2026 (rounds 1-2).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 9.

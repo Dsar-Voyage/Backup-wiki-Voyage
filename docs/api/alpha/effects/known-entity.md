@@ -32,7 +32,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP. [tested alpha v39 2026-12-09]
 - Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known. [tested alpha v39 2026-12-09]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `set` true on an unknown location from a typed (planning-phase) trigger. A planning-phase `known-entity` condition read false on that same turn and true on the next turn and every later turn. After the turn the map named the location (one "Unknown" pin took its name). No discovery card or notice appeared. The save's `Discovery.initialKnown` stayed false. [tested alpha v39 2026-12-09]
-- Not tested yet: `toggle`, `set` true on a faction or NPC from a trigger, and `set` true on a region on alpha. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `set` true on a faction and an NPC worked (next-turn readers); `toggle` on an unknown location made it known; `toggle` on a known, visited location left it known. A same-turn reader did not see it. The runtime known flag is not shown in the State Editor. [tested prod v38 2026-12-09]
+- Not tested yet: `set` true on a region on alpha. [not yet tested]
 
 ### Pitfalls
 
@@ -52,3 +53,4 @@ Evidence:
 - Live test: private production test world, engine v38, Dec 8-9, 2026: `set` false on a known location changed nothing; story mentions discovered places; moved location made a region known.
 - Live test noted in the “Levels, XP, abilities and resources” article: no XP from revealing a location with this effect.
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `set` true on an unknown location; condition false same turn, true next turn; map named it; no card; `Discovery.initialKnown` unchanged in the save.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 15.

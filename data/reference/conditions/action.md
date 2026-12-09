@@ -4,7 +4,7 @@ kind: condition
 title: "action"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-10-19 prod v37
+tested: 2026-12-09 prod v38; 2026-10-19 prod v37
 updated: 2026-12-09
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html
@@ -42,7 +42,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Keep a test list of lines that must not trigger the command.
 - Not tested on v38.
 
-Still needs a live test: judge accuracy on v38; interaction with multiplayer (`perCharacter`, alpha only).
+- Tested (v38, prod, round 6, Dec 9, 2026): the judge matched "greets someone" on a greeting action; the control "attacks someone" did not match.
+
+Still needs a live test: interaction with multiplayer (`perCharacter`, alpha only).
 
 ## Pitfalls
 
@@ -64,3 +66,4 @@ Still needs a live test: judge accuracy on v38; interaction with multiplayer (`p
 - Live play, v37 (field notes, Oct 19, 2026): "Twenty-one days later." judged not a skip.
 - Wiki the “Trigger phases and same-turn order” article: `action` puts a trigger in the planning phase; the “Time and the clock” article repeats the skip failure.
 - Not tested on v38.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 9: action judge.

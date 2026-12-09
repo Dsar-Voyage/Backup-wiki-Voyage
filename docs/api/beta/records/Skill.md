@@ -52,8 +52,11 @@ Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1-4): [
 - A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); Learn gave 200 XP and started it at 0 of 100 skill XP; level 7 then needed 140. When the card appears is not settled (10 turns at level 1 never brought it; at level 25 it came on the second athletics turn). [tested prod v38 2026-12-09]
 - `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not. [tested prod v38 2026-12-09]
 - An equipped item's skill bonus counted toward the skill level. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): a skill raised by a trigger counted as trained (Trained Skills, "0/100 XP", "+5 from Climbing Gloves"). Skill XP to the next level read 100 at level 1 and 180 at level 3. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `newSkillGenerationEnabled` false, only authored skills were offered in "New skill unlocked" cards across games (a light check). [tested prod v38 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: a Tide Magic check (type magic, `skillTypeDifficultyBonus.magic` 30) showed wisdom -5 and tide magic 3, Mixed Results; no +30 and no score were visible. [tested prod v38 2026-12-09]
 
-Not tested yet: `newSkillGenerationEnabled` false, `type` effect on difficulty bonuses. [not yet tested]
+Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled` false over longer play. [not yet tested]
 
 ### Pitfalls
 
@@ -69,5 +72,6 @@ Evidence:
 - Validator: empty Skill and 107 skill-check cases, Dec 8, 2026, all branches; blank-world skeleton; survey 250 records.
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (progression, skill-checks, trigger-phases articles).
 - Patch notes: Beta Jun 5, Jun 12; Prod Sep 28, Nov 17; Alpha Nov 13, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 4, 10: trigger-raised skill is trained; only authored skills offered.
 
 Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

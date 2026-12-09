@@ -46,6 +46,8 @@ Shortened sample of the blank-world shape; not validated as written. The full bl
 
 Not tested yet. No source shows how an entry is chosen or whether it reaches the narrator. Test: replace the map with one entry whose lines force a visible habit (a catchphrase), generate several NPCs in a new game, and check for the habit. The patch notes tie seed and archetype sections to generating NPC, location and region details (Beta May 7).
 
+- Round 6 (Dec 9, 2026) did not settle it: one generated NPC had no bird-name nickname; the left-hand detail was not seen.
+
 ## Pitfalls
 
 - **Assuming a seed is picked by name.** No source says so. Treat the whole map as optional flavor.

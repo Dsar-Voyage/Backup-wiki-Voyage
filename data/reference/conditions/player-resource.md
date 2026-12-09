@@ -44,7 +44,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It 
 - Tested (v38, prod, Dec 8-9, 2026): `player-resource` on `health` `lessThanOrEqual 0` matched on the turn health reached 0; the story only said the character's legs gave way.
 - No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected.
 
-Still needs a live test: custom resource keys in play; multiplayer target.
+- Tested (v38, prod, round 6, Dec 9, 2026): a custom resource matched by its id and also by its name ("Grit"), despite the validator warning on names. `health` `<= 40` matched in planning before a heal.
+
+Still needs a live test: multiplayer target.
 
 ## Pitfalls
 
@@ -57,7 +59,7 @@ Still needs a live test: custom resource keys in play; multiplayer target.
 
 ## Related
 
-- player-resource effect
+- [player-resource effect](../effects/player-resource.md)
 - [`Resource` record](../components/resource.md)
 - [endings-and-death](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
 - [progression](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
@@ -67,3 +69,4 @@ Still needs a live test: custom resource keys in play; multiplayer target.
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `player-resource` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`). The probe example drew the warning above.
 - Live play, private production test world (engine v38), Dec 8-9, 2026: health <= 0 matched (the “Endings, death and permadeath” article).
 - Wiki the “Levels, XP, abilities and resources” article: case-sensitive ids.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 7-8.

@@ -62,6 +62,9 @@ Patch notes (not tested by us): a category with no available options is skipped 
 
 Not tested yet: `maxSelections` enforcement for subcategories, skip of empty categories. [not yet tested]
 
+- Round 6 (Dec 9, 2026) did not settle it: a category with `maxSelections` 2 and subcategories Sea and Shore showed "Selected 2/2" with each subcategory "1 selected" (pre-selected); the tool's clicks were ignored, so a third pick was not tried. [tested 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `subcategories[].maxSelections` draws `schema.unknown-field` (no per-subcategory cap); empty `traits` and `subcategories` are valid. [validator 2026-12-09]
+
 ### Pitfalls
 
 - Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-09]

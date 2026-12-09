@@ -44,7 +44,7 @@ Tested (Nov-Dec 2026, prod and beta worlds, engine v37 and v38):
 - Story notes from triggers do not steer NPC intents; a running narrative event's beats do (v37, 2026-10-26).
 - A planning-phase script reads `story-text` as empty; the narration is visible only in the state phase.
 
-Not tested yet: how strictly the narrator obeys notes near the 1,000-character limit.
+- Tested (v38, prod, round 6, Dec 9, 2026): a note of about 960 characters was obeyed down to its last sentence (a requested detail appeared).
 
 ## Pitfalls
 
@@ -68,3 +68,4 @@ Same shape and limit on prod, beta and alpha.
 - Validator probe, prod/beta/alpha, Dec 8, 2026; limit probe (1,000 / 1,001), Dec 8, 2026.
 - Wiki "Trigger phases", "Trigger recipes", "Portrait swaps": test rounds Nov-Dec 2026 (phases, 10-effect cap, story-text empty in planning).
 - Field notes: effect cap (v36, v37), story notes do not steer intents (v37, Oct 26, 2026), 1,058-character failure.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 13.

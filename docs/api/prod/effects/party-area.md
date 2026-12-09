@@ -28,16 +28,17 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### How it works in play
 
 - v37 production play, 2026-11-17: a typed `party-area` effect lost to the narrator's own `<arrival>` into another area on the same turn. [tested prod v37 2026-11-17] [retest due]
-- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead. [tested prod v37 2026-11-17] [retest due]
+- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead. [tested prod v38 2026-12-09]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: from the wilderness, a planning-phase trigger set `party-area` alone to an area of another location (the Toll Booth of Heron Ferry), with the action text "I wander off toward the toll booth." The party ended at Heron Ferry, Toll Booth (header, `party-location` and `party-area` all agreed, Travel Update "The party has arrived at Heron Ferry."). But a planning-phase script that ran before this trigger already read Heron Ferry and the Toll Booth, so the engine's own travel did the trip; the effect alone was not isolated. [tested alpha v39 2026-12-09]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see `party-location` effect). [tested alpha v39 2026-12-09]
-- Not tested yet: the effect alone with no competing travel or arrival (action text "I wait"), on v38, and alone to an area of a different location. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): set to an area of another location, the party traveled there (travel card), a party member came along, the scene cast changed, and the location's faction was discovered. [tested prod v38 2026-12-09]
+- Not tested yet: the effect alone with no competing travel or arrival (action text "I wait"). [not yet tested]
 
 ### Pitfalls
 
 - **The narrator can override it** by writing its own arrival into another area on the same turn, or by keeping the party where it was (alpha v39). [tested alpha v39]
 - **Value is an id.** An area id from another location was not probed; check it in a test before relying on it. [validator 2026-12-09]
-- **Do not key one-shot moves on the old area;** use `party-location`. [tested prod v37 2026-11-17] [retest due]
+- **Do not key one-shot moves on the old area;** use `party-location`. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -48,3 +49,4 @@ Evidence:
 - Wiki the “Trigger phases and same-turn order” article: player movement runs before triggers (live play and validator, Sep-Dec 2026).
 - Live test: production v37, Nov 17, 2026 (field notes: typed `party-area` loses to the narrator's `<arrival>`).
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: area of another location set alone after the engine had already traveled there; a set the narration denied did not stick.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 3.

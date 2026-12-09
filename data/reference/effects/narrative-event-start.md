@@ -37,7 +37,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - Live prod v38 test, Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not. An event with a story completion check started and completed on the same turn (`turnsActive` 1 of 2).
 - Large test worlds (Oct-Nov 2026): when the engine resumed events it re-ran only triggers whose typed effects held `narrative-event-start`; starts pushed by a trigger script were invisible to it. Give every scripted start a typed resume twin.
 - A stopped event skipped its `onCompleteEffects`.
-- Not tested yet: two starts in one turn, and starting an event that is already running.
+- Tested (v38, prod, round 6, Dec 9, 2026): two `narrative-event-start` effects in one trigger, fired while another event was running and completing, started neither (turnsActive 0, no card).
+- Not tested yet: starting an event that is already running (the test event had completed on its start turn).
 
 ## Pitfalls
 
@@ -64,3 +65,4 @@ Same on prod, beta and alpha. Quest completion can launch follow-up quests or ev
 - Patch notes: beta Sep 15, prod Sep 21, 2026 (quests launch follow-ups).
 - Live test: private production test world, engine v38, Dec 8-9, 2026 (recurring versus one-time restart; same-turn completion).
 - Live test: large test worlds, Oct-Nov 2026; field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 steps 4-5.

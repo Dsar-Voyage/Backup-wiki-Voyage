@@ -53,9 +53,9 @@ Same shape on prod, beta and alpha. Completion rewards: the quest's `onCompleteE
 
 ## Related
 
-- [`quest-accept`](quest-accept.md), `quest-progress`, [`win-game`](win-game.md)
+- [`quest-accept`](quest-accept.md), [`quest-progress`](quest-progress.md), [`win-game`](win-game.md)
 - [``Quest` record`](../components/quest.md)
-- ``quest-status` condition`, ``quests-completed` condition`
+- [``quest-status` condition`](../conditions/quest-status.md), [``quests-completed` condition`](../conditions/quests-completed.md)
 - [`Quests and story arcs`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
 
 ## Evidence

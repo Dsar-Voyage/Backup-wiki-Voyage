@@ -3,10 +3,10 @@ id: setting/storySettings
 kind: setting
 title: "storySettings"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html
 ---
 # storySettings
@@ -41,11 +41,14 @@ Validated at draft and publish on prod, beta and alpha, merged into the blank wo
 
 ## How it works in play
 
-Not tested yet. What the sources say:
+Tested in round 6 for `questGenerationGuidance` (see the end of this section). What the sources say:
 - The default `generateNPCDetails` instructions tell the AI the setting is in `worldBackground`.
 - Studio gave clearer guidance for both fields on Prod Aug 25.
 
 Test: write a distinctive fact into `worldBackground`, start a new game, and check whether generated NPCs, locations and quests reflect it; do the same for `questGenerationGuidance` with a quest-heavy session. Remember that running games keep their original world text.
+
+- Tested (v38, prod, round 6, Dec 9, 2026): `questGenerationGuidance` ("every new quest title begins with Saltwork") was followed by all four generated quests seen across three games.
+- Round 6 (Dec 9, 2026) did not settle it: a `worldBackground` fact (blue street lamps) did not come up in one daytime visit.
 
 ## Pitfalls
 
@@ -71,3 +74,4 @@ Same defaults, limits and validator answers on prod, beta and alpha (2026-12-08,
 - Official OpenAPI: `worldBackground` appears only in image-generation requests.
 - Field survey, 2 real worlds per branch.
 - Patch note: Prod Aug 25.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 6, M1, M6.

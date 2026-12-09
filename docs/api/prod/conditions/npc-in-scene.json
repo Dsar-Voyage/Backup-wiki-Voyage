@@ -199,11 +199,11 @@
       "section": "How it works in play",
       "text": "- Tested: the engine's placements of NPCs the story names land after state-phase triggers. A state-phase check right after the story saw none of the stray NPCs testers saw on screen (0 in 4 turns); only the next turn's planning-phase triggers could react.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38"
     },
     {
       "page": null,
@@ -231,11 +231,11 @@
       "page": null,
       "item": "npc-in-scene",
       "section": "How it works in play",
-      "text": "Still needs a live test: typed condition on a named NPC across several turns.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): a named NPC read false while away, true after `moveTo` brought him to the party, and still true after `moveAway` (which did nothing).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -244,11 +244,11 @@
       "section": "Pitfalls",
       "text": "- Checking an NPC by name in a script on v38: keys are ids. Fix: use the id.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38"
     },
     {
       "page": null,
@@ -256,11 +256,11 @@
       "section": "Pitfalls",
       "text": "- A state-phase check after the story misses newly placed NPCs. Fix: react in the next turn's planning phase.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38"
     },
     {
       "page": null,

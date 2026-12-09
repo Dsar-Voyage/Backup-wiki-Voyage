@@ -60,7 +60,10 @@ Live play on a private production test world (v38, Dec 8-9, 2026): playing a pre
 
 Patch notes (not tested): with `premadeCustomizationEnabled` false, a custom character cannot reuse a premade's name (Prod Oct 26); customizing a premade lost its traits until Prod Dec 2; changing a premade's traits blocked start until Prod Dec 5.
 
-Not tested yet: attribute cap behavior at publish in play, voices on premades.
+- Tested (v38, prod, round 6, Dec 9, 2026): with `premadeCustomizationEnabled` false, the premade's details offered only "Choose", with no Customize or Edit.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): premade attributes are capped at `maxStartingAttribute` (16): 17, 20 and 21 fail with `premade-attribute-cap` at draft and publish (not `maxAttributeValue` 20). So no premade can start above the cap.
+
+Not tested yet: voices on premades.
 
 ## Pitfalls
 
@@ -82,3 +85,4 @@ Not tested yet: attribute cap behavior at publish in play, voices on premades.
 - Validator: empty PremadeCharacter, `replacesNpc` and attribute-cap probes, Dec 8, 2026; survey 103 records.
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct 2026 creator test; Dec 2026 full-document save of a premade.
 - Patch notes: Prod Oct 26, Dec 2, Dec 5, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 0 and probe P22.

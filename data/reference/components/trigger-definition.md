@@ -63,6 +63,8 @@ Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rou
 - `npc-region`, `npc-realm`, `npc-type` conditions matched ids only; `skill-value` >= 0 matched an untrained skill.
 - On travel turns, planning conditions were checked before the engine traveled and planning scripts ran after it (Nov 2026).
 
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `scope` accepts only `player` and `party` at draft (`game`, `everyone` and 5 error "Expecting one of: party, player"). What `party` changes needs more than one player.
+
 ## Pitfalls
 
 - `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`.

@@ -223,11 +223,11 @@
       "page": null,
       "item": "party-location",
       "section": "How it works in play",
-      "text": "Still needs a live test: typed condition with a name on v38.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): the location id matched; the name never did, across four places.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -236,11 +236,11 @@
       "section": "Pitfalls",
       "text": "- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -248,11 +248,11 @@
       "section": "Pitfalls",
       "text": "- When the player says \"I leave\", Voyage's travel intent may pick a different neighboring area than expected.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -260,11 +260,11 @@
       "section": "Pitfalls",
       "text": "- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -272,11 +272,11 @@
       "section": "Pitfalls",
       "text": "- A script that expects an id gets `\"Wilderness\"` outside locations, and on the arrival turn of some trips. Handle that value.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -295,11 +295,11 @@
       "section": "Branch notes",
       "text": "- Source conflict: field notes (v37) say `party-location` takes names only; the v38 live test shows ids.",
       "evidence": "tested",
-      "date": "2026-12",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)"
     }
   ],
   "links": {

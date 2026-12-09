@@ -34,13 +34,12 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Not tested as a typed condition. Test: place an NPC with `npc-placement` `moveTo`, then check `npc-location equals <id>` the same and next turn. [not yet tested]
-- Live fact: an NPC can be in the party's place yet not on the strip; party membership, stored place and scene strip are three separate facts (the “When a party member or companion is missing from the scene” article). [not yet tested]
-
-Still needs a live test: typed condition behavior; relation to the NPC's `currentLocation` after moves. [not yet tested]
+- Live fact: an NPC can be in the party's place yet not on the strip; party membership, stored place and scene strip are three separate facts (the “When a party member or companion is missing from the scene” article). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): ids match. After `moveTo`, the next turn's reader matched the new location; a same-turn reader did not see the move. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- On v38 location values are ids; comparing to a location name never matches. [not yet tested]
+- On v38 location values are ids; comparing to a location name never matches. [tested prod v38 2026-12-09]
 - `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-09]
 
 ### Branch notes
@@ -50,3 +49,4 @@ Still needs a live test: typed condition behavior; relation to the NPC's `curren
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-location` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Wiki the “When a party member or companion is missing from the scene” article: validator probes per branch, Dec 8, 2026; location values are ids on v38.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 7-9.

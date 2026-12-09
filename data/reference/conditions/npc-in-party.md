@@ -3,10 +3,10 @@ id: condition/npc-in-party
 kind: condition
 title: "npc-in-party"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/party-member-missing.html
 ---
 # npc-in-party
@@ -45,7 +45,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Field notes (v37, 2026-11-14): party members cannot damage each other (`friendly_fire_intent_stripped`); a sparring partner must leave the party for hits to land.
 - Not tested: the typed condition on its own. Test: add an NPC with the effect and read the condition on the next turn.
 
-Still needs a live test: typed condition behavior.
+- Tested (v38, prod, round 6, Dec 9, 2026): after an `npc-in-party` `toggle` (true to false), a same-turn reader still saw true; the next turn read false.
 
 ## Pitfalls
 
@@ -69,3 +69,4 @@ Still needs a live test: typed condition behavior.
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-in-party` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Wiki the “When a party member or companion is missing from the scene” article: live play on a private production test world (engine v38), Dec 8-9, 2026 (effect side).
 - Field notes (v37, Nov 14, 2026).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 10.

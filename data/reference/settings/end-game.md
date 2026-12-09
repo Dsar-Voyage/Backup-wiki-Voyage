@@ -55,12 +55,15 @@ Not validated as written; it follows the shape that validated. The blank-world d
 
 Tested on a private production test world, engine v38, 2026-12-08 to 2026-12-09.
 
-- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and that sentence was the last line of the final story text.
+- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and in that round the sentence was the last line of the final story text. Round 6 broke this once (below), so the closing line is likely, not guaranteed.
 - Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending.
 - With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines.
 - A permadeath death (see [`death` setting](death.md)) ended with a "You Lost" banner and a final line taken from the `lose` instructions.
 
-Not tested yet: `endScope: "players"` and `othersOutcome` (multiplayer, not tested by policy), endings from a `QuestTrigger` or `onCompleteEffects` in play (validated only), how long `instructions` may be.
+- Tested (v38, prod, round 6, Dec 9, 2026): a `win-game` in a quest's `onCompleteEffects` ended the game but closed on a generic line ("The adventure reaches its victorious end."), not the `win` text's required sentence. A `lose-game` from a `QuestTrigger` ended on the `lose` sentence.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `win.instructions` of 1,000 to 20,001 characters all validate at draft and publish: no limit found.
+
+Not tested yet: `endScope: "players"` and `othersOutcome` (multiplayer, not tested by policy).
 
 ## Pitfalls
 
@@ -87,3 +90,4 @@ Same defaults, shape and validator answers on prod, beta and alpha (wiki field d
 - Field survey, 2 real worlds per branch: all three blocks present.
 - Patch notes: Beta July 20, Alpha July 15 (End of Game Rules).
 - Live play, private production test world, v38, Dec 8, 2026/09, rounds 1 and 2: each ending effect used its own instruction; empty `end` text still produced a closer; send button disabled after an ending.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 11, M2 step 14, probe P06.

@@ -40,13 +40,14 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
   - It reads "known", not "visible": a known location with `hidden` true read true while it was off the map, and stayed true after `location-hidden` hid another known location.
   - A region with `initialKnown` false read false for the whole run, also after a location was moved into it with `location-move` (party not aboard). [tested alpha v39 2026-12-09]
 - Not tested yet: a read after a story mention discovers a place; `notEquals`; NPC and faction ids; a read in the state phase on the turn of a reveal. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): after `known-entity` set true on a faction and an NPC, and `toggle` on an unknown location, next-turn readers matched; a same-turn reader did not see the change. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- An area id is invalid. Fix: use the location, region or realm id. [tested alpha v39 2026-12-09]
-- To take a location away use `location-hidden`; `known-entity` set false does not. [tested alpha v39 2026-12-09]
-- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested alpha v39 2026-12-09]
-- A reveal in the planning phase shows up in this condition one turn later. [tested alpha v39 2026-12-09]
+- An area id is invalid. Fix: use the location, region or realm id. [tested prod v38 2026-12-09]
+- To take a location away use `location-hidden`; `known-entity` set false does not. [tested prod v38 2026-12-09]
+- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested prod v38 2026-12-09]
+- A reveal in the planning phase shows up in this condition one turn later. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -58,3 +59,4 @@ Evidence:
 - `POST /validate` on each branch's starter world, draft and publish, Dec 8, 2026 (the “Places: hidden, discovered and moving” article): the condition shape and ids.
 - Live play, private production test world (engine v38), Dec 8-9, 2026: effect and discovery behavior.
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: true/false logger pairs for three locations and one region every turn in two runs; starting values, a reveal seen one turn later, hidden places still known, an undiscovered region still unknown after a location moved into it.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 15.

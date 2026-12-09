@@ -41,6 +41,8 @@ Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from 
 - Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc.
 - Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this wiki).
 
+- Tested (v38, prod, round 6, Dec 9, 2026): from a `QuestTrigger` with only an action keyword condition: "You Lost / You lost this round. Click to play again!", Play Again; the last line was the `lose` text's closing sentence; the State Editor named the quest trigger under End Game State.
+
 ## Pitfalls
 
 - **A health check:** no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource.
@@ -62,3 +64,4 @@ Same on prod, beta and alpha. Announced with End of Game Rules on alpha July 15 
 - Validator probe of a lose-at-zero-health trigger, starter world, draft and publish, prod, beta, alpha, Dec 8, 2026 (the “Endings, death and permadeath” article).
 - Patch notes: alpha July 15 and beta July 20, 2026.
 - Live test: private production test world, engine v38, Dec 8-9, 2026 (banner "You Lost", `lose` text, disabled send button).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 14.

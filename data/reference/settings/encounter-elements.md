@@ -48,6 +48,8 @@ From Sept 2026 tests: the engine decides when travel is interrupted and the worl
 
 Not tested yet: whether a custom entry shows up in encounters; test by setting `encountersEnabled` true, replacing the map with one distinctive entry, and traveling several legs in a new game.
 
+- Round 6 (Dec 9, 2026) did not settle it: with `encountersEnabled` true, two travel encounters happened, but neither used the single custom entry.
+
 ## Pitfalls
 
 - **There is no `encounters` key.** The keys are `encounterElements`, the `generateEncounters` task and `locationSettings.encountersEnabled`.

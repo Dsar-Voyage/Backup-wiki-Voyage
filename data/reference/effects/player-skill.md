@@ -45,7 +45,9 @@ Tested:
 - On prod v38 (Dec 2026) a skill raised by `player-skill` gave no character XP and showed no "New skill unlocked" card. A level-up earned in play does give character XP (`charXPPerSkillLevel` x new level + 125 in four tests); the trigger path does not.
 - the field notes' patterns file uses `player-skill +1` every third counted day on the same skill (v37 worlds).
 
-Not tested yet: `subtract` and `set`, and `target`.
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` 1 on an untrained skill made it trained (Trained Skills); `set` 40 gave 25 (`maxSkillLevel`); `subtract` 3 gave 22. Level-ups after a trigger raise gave character XP (500 x new level + `baseXPFromSkillUpgrade`).
+
+Not tested yet: `target`.
 
 ## Pitfalls
 
@@ -70,3 +72,4 @@ Same shape on prod, beta and alpha. Notes: progression triggers can change exist
 - Live play, private production test world, engine v38, Dec 8-9, 2026 (rounds 1-4): skill XP rule; trigger-raised skills gave no XP and no card.
 - Field notes: "Trigger effects confirmed" (v37, Nov 17, 2026); field notes skill-day pattern.
 - Patch notes prod Sep 14, 2026 and Nov 17, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 4-5, 9.

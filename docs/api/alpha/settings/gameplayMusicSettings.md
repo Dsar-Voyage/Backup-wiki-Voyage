@@ -50,7 +50,7 @@ Validated at draft and publish on prod, beta and alpha on the starter world, wit
 
 ### How it works in play
 
-Mostly not tested. [not yet tested]
+Mostly not tested. [tested prod v38 2026-12-09]
 
 - Field notes: the 0 HP flow plays the cues `near-death`, `dying`, `dead` and `recovery`; `music-track-set` overrides contextual music until `music-track-clear`; one pinned track per release is wise, with a flag so the release fires once (v37). [tested v37] [retest due]
 - A `music-track-set` for a grief theme validated on production (field notes). [tested prod]
@@ -58,13 +58,15 @@ Mostly not tested. [not yet tested]
 
 Not tested yet: how `matchTags` and `cues` pick music, how a pinned family interacts with them, whether files on other hosts or formats play, how `characterCreationMusic` relates to `characterCreationTrackId`, and whether a pinned track survives a save reload. [not yet tested]
 
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) a `music-track-set` family persisted across a reload; `music-track-clear` removed the override and left the party track. [tested prod v38 2026-12-09]
+
 ### Pitfalls
 
-- **Replacing the catalog** deletes the stock families; keep any you reference. [not yet tested]
-- **Case matters** in family ids (`"calm"` failed where `"Calm"` passed). [not yet tested]
+- **Replacing the catalog** deletes the stock families; keep any you reference. [tested prod v38 2026-12-09]
+- **Case matters** in family ids (`"calm"` failed where `"Calm"` passed). [tested prod v38 2026-12-09]
 - **A family needs one variant with a link**; an empty variant fails. [validator 2026-12-09]
 - **Leaving `characterCreationTrackId` pointing at a removed family** is an error. [validator 2026-12-09]
-- **Music links are not rehosted automatically.** Upload through the API and use the returned `musicUrl` within 24 hours. [not yet tested]
+- **Music links are not rehosted automatically.** Upload through the API and use the returned `musicUrl` within 24 hours. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -77,3 +79,4 @@ Evidence:
 - Field survey, 2 real worlds per branch (40 families, 125 variant URLs).
 - Patch notes: Alpha Jul 29, Beta Aug 3, Prod Sep 28, Oct 12, Oct 27, Nov 19, Dec 2.
 - Field notes, Music (v37).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 8.

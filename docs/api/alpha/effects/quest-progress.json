@@ -1,0 +1,159 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "quest-progress",
+  "fields": [
+    {
+      "name": "questId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-progress",
+        "questId": "ques0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"quest-progress\", questId: string }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/quest-progress.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "What it is",
+      "text": "A trigger effect that advances a quest, named only by its quest id. It is the most common effect in surveyed quest triggers. What exactly it advances (objective, step, or status) is not written down in any source we have.",
+      "evidence": "survey",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `QuestTrigger` (418 uses in the surveyed worlds) or a `TriggerDefinition`. `questId` is a `Quest` id. The server may regenerate quest-progress triggers itself.",
+      "evidence": "survey",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "Fields",
+      "text": "The alpha validator accepts quest-progress with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): one `quest-progress` on an accepted quest completed its main objective and the whole quest (\"Quest Completed\"), though the story said the task was not done. A second call showed the objective card again, plus a Major Event (154 XP) and relationship +15. `onCompleteEffects` then ran.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "How it works in play",
+      "text": "Not tested yet: a quest with two required objectives (does one call finish only one?).",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "Pitfalls",
+      "text": "- The server may regenerate quest-progress triggers on save. When you check a save, compare the triggers you authored, not every quest trigger in the world.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "Pitfalls",
+      "text": "- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-progress",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/quest-progress.html",
+    "overview": "../../../effects.html#e-quest-progress"
+  }
+}

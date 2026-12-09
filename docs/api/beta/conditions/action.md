@@ -31,14 +31,15 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Tested (field notes, v37, 2026-10-19): the judge is unreliable for player commands. "Twenty-one days later." was judged not to be a time skip. Gate commands with a typed `action-text` regex and parse them strictly in the script. [tested prod v37 2026-10-19] [retest due]
-- Keep a test list of lines that must not trigger the command. [tested prod v37 2026-10-19] [retest due]
+- Keep a test list of lines that must not trigger the command. [tested prod v38 2026-12-09]
 - Not tested on v38. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): the judge matched "greets someone" on a greeting action; the control "attacks someone" did not match. [tested prod v38 2026-12-09]
 
-Still needs a live test: judge accuracy on v38; interaction with multiplayer (`perCharacter`, alpha only). [not yet tested]
+Still needs a live test: interaction with multiplayer (`perCharacter`, alpha only). [not yet tested]
 
 ### Pitfalls
 
-- Using `action` to catch exact commands misses variants. Fix: use `action-text` condition with a regex, and keep `action` for fuzzy intent. [tested prod v37 2026-10-19] [retest due]
+- Using `action` to catch exact commands misses variants. Fix: use `action-text` condition with a regex, and keep `action` for fuzzy intent. [tested prod v38 2026-12-09]
 - A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`). [validator 2026-12-09]
 
 ### Branch notes
@@ -49,3 +50,4 @@ Evidence:
 - Live play, v37 (field notes, Oct 19, 2026): "Twenty-one days later." judged not a skip.
 - Wiki the “Trigger phases and same-turn order” article: `action` puts a trigger in the planning phase; the “Time and the clock” article repeats the skip failure.
 - Not tested on v38.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 9: action judge.

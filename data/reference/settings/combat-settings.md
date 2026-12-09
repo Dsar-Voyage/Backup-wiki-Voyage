@@ -3,10 +3,10 @@ id: setting/combatSettings
 kind: setting
 title: "combatSettings"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html
 ---
 # combatSettings
@@ -74,7 +74,10 @@ Live evidence is thin.
 - `tierXPRewards`: the notes say it sets XP for defeating an NPC of each tier (Prod Nov 19 patch note). Every NPC `tier` seen in the field survey is one of its keys. No live test of the amounts is recorded.
 - The "Learn Ability" button appears only when the player has an ability point to spend (Prod Dec 5 note).
 
-Not tested yet: XP actually granted per tier, whether `abilityBonus`/`abilityCooldown` or the tier values apply to AI-created abilities once tiers exist (Alpha Aug 18 note says the flat values; the tier notes came later), what `npcDailyHealingAmount` does, how `damageTypePresentation` entries must look, and what `abilityLearningInterval` counts.
+- Tested (v38, prod, round 6, Dec 9, 2026): with `abilityTiers` (minor bonus 4 / cooldown 2, major 12 / 8) and flat `abilityBonus` 10 / `abilityCooldown` 20, trigger-added abilities used their own values (+2, 3 turns): neither tiers nor flat values applied to authored abilities.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `damageTypePresentation` is `{ "<damageType>": { "emoji": string } }`; a plain string, number, array or unknown type key errors; extra fields (`icon`, `color`) are unknown-field warnings.
+
+Not tested yet: XP actually granted per tier (no defeat XP seen in round 6), what applies to AI-learned abilities once tiers exist, what `npcDailyHealingAmount` does, and what `abilityLearningInterval` counts.
 
 ## Pitfalls
 
@@ -105,3 +108,4 @@ Blank-world defaults and validator answers are the same on prod, beta and alpha 
 - Patch notes: Prod Nov 19 (`tierXPRewards`), Alpha Aug 18, Alpha Nov 11, Prod Nov 13 (ability tiers), Alpha Nov 18, Prod Dec 5.
 - Live play, private production test world, v38, Dec 9, 2026 round 3: `abilityLearningInterval` 3 gave no learn chance.
 - Field notes: `damageTypePresentation` emoji on Combat Result chips (v37).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 5, probe P07.

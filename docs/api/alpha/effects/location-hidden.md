@@ -33,7 +33,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026:
   - `set` false on a known, hidden location (it was off the map while its `known-entity` condition read true): the map named it after the turn, with no card or notice, and the party traveled there by name in one turn. The save then showed `Discovery.hidden` false.
   - `set` true on a known location while the party stood in it: the header did not change, the map still listed it after that turn and in the middle of the next one, and it was gone from the map after the party had traveled away. Its `known-entity` condition stayed true. The save never showed `Discovery.hidden` true for it, before or after the party left. [tested alpha v39 2026-12-09]
-- Not tested yet: `toggle` in play; whether the party can travel back by name to a place hidden behind it on alpha; the journal entry of a place hidden after a visit. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` on the location the party stood in was skipped, log line "location-hidden: skipped hiding the party's current location"; the party stayed. Whether it applies after the party leaves was not checked on prod. [tested prod v38 2026-12-09]
+- Not tested yet: `toggle` on a place the party is not in; whether the party can travel back by name to a place hidden behind it on alpha; the journal entry of a place hidden after a visit. [not yet tested]
 
 ### Pitfalls
 
@@ -55,3 +56,4 @@ Evidence:
 - Live test: private production test world, engine v38, Dec 8-9, 2026: hidden wins over known.
 - Live test: production v37, Oct 19, 2026: hidden place unreachable by name (field notes, Locations and maps).
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `set` false revealed a known hidden location on the map (reached by name next turn); `set` true while the party was inside took effect on the map only after the party left; known stayed true; `Discovery` in the save showed the unhide but not the hide.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 13.

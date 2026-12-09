@@ -220,7 +220,18 @@
       "page": null,
       "item": "narrative-event-status",
       "section": "How it works in play",
-      "text": "Still needs a live test: the typed condition read on v38.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): `active`, `inactive` and `completed` matched as expected. A reader sees the state from before that turn's event changes (on a start turn it still read `inactive`).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "narrative-event-status",
+      "section": "How it works in play",
+      "text": "Still needs a live test: the `stopped` value.",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -244,11 +255,11 @@
       "section": "Pitfalls",
       "text": "- Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`.",
       "evidence": "tested",
-      "date": "2026-10",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10 prod v37"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10 prod v37"
     },
     {
       "page": null,

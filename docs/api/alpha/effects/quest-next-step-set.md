@@ -28,13 +28,15 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). In the 
 
 ### How it works in play
 
-Not tested yet. Test: fire the effect on an accepted quest and check the Next Step line; check that a later `quest-objective-complete` or `quest-next-step-clear` replaces it; compare the two `source` values. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): on an accepted quest, the line above the action box ("Objective: ...") changed to the new text with no card; a later `party-next-step-set` replaced it. [tested prod v38 2026-12-09]
+
+Not tested yet: `source: "narrative-event"` on a quest, and the effect without `source`. [not yet tested]
 
 ### Pitfalls
 
-- The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event. [not yet tested]
+- The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event. [tested prod v38 2026-12-09]
 - A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-09]
-- Without a quest, use `party-next-step-set`. [not yet tested]
+- Without a quest, use `party-next-step-set`. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -44,4 +46,4 @@ Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (required fields and enum).
 - Wiki "Quests and story arcs" and "Narrative events": chains validated, draft and publish, all branches, Dec 8, 2026.
 - Patch note beta Jun 29, 2026 ("Next Step").
-- Live play: none.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 4.

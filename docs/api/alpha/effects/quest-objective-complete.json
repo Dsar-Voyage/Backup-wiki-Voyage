@@ -1,0 +1,189 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "quest-objective-complete",
+  "fields": [
+    {
+      "name": "questId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "objectiveId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "objectiveId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-objective-complete",
+        "questId": "ques0001",
+        "objectiveId": "obj1"
+      },
+      "valid": true,
+      "notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\"."
+        }
+      ]
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"quest-objective-complete\", questId: string, objectiveId: string }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/quest-objective-complete.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "What it is",
+      "text": "A trigger effect that marks one objective of a quest as `completed`. A creator uses it in a quest trigger when the story shows a step was done.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `QuestTrigger` (surveyed worlds: 25 uses there) or a `TriggerDefinition`. `questId` is a `Quest` id, `objectiveId` an `Objective` id listed in that quest's `objectives`.",
+      "evidence": "survey",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Fields",
+      "text": "The alpha validator accepts quest-objective-complete with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Shape",
+      "text": "Validated at the draft stage on prod, beta and alpha. The probe example with a made-up `obj1` drew the warning `game-state.invariant.invalid-reference`: `triggerDefinitions.trig0001 references missing objectives in the selected quest \"obj1\".` With real ids, in the wiki's quest chain, it validated with no errors or warnings at draft and publish on all three (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): on an already-completed quest, a card listed both objectives as completed, including one never revealed.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "How it works in play",
+      "text": "Not tested yet: whether completing every objective completes an open quest by itself.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Pitfalls",
+      "text": "- The objective must be listed in the quest's `objectives` map as `{ \"<objectiveId>\": true }`; an array fails validation.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Pitfalls",
+      "text": "- A missing quest or objective id is only a warning (`game-state.invariant.invalid-reference`); the validator does not check the link otherwise.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Pitfalls",
+      "text": "- Objectives have no create operation in the API; a new one goes under any unused key in a full-document upload, and the server returns the real id in `data.entityIds`.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-objective-complete",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/quest-objective-complete.html",
+    "overview": "../../../effects.html#e-quest-objective-complete"
+  }
+}

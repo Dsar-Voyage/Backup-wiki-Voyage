@@ -4,7 +4,7 @@ kind: effect
 title: "item-remove"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-10-24 prod v37 (cleanup use); v38 not tested
+tested: 2026-12-09 prod v38; 2026-10-24 prod v37 (cleanup use)
 updated: 2026-12-09
 published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html
@@ -37,7 +37,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ## How it works in play
 
 - v37 production play, Oct 2026: used as a cleanup (a "one of each" trigger: `player-item` of at least 2, then `item-remove` 1) because the narrator also hands out items, and in shops together with `item-add` (the shop charged twice when the engine's own item update read the same purchase).
-- Not tested yet: what happens when the player holds fewer than `quantity` (does it clamp or do nothing), `target` with several players, and v38.
+- Tested (v38, prod, round 6, Dec 9, 2026): `quantity` 5 with 3 held removed all 3 (card "-3", row gone), no error; the narration kept mentioning the items.
+- Not tested yet: `target` with several players.
 
 ## Pitfalls
 
@@ -61,3 +62,4 @@ Same on prod, beta and alpha; announced together with `item-add` (alpha Oct 16, 
 - Validator probes (the “Items: definitions, settings, shops and rewards” article, Dec 8, 2026): quantity, target, missing item.
 - Patch notes: alpha Oct 16 and prod Oct 23, 2026.
 - Live test: production v37, Oct 23-24, 2026 (field notes, items section; field notes, one-of-each cleanup).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 3.

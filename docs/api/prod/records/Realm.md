@@ -59,7 +59,9 @@ Live play on a private production test world (v38, Dec 8-9, 2026): one story men
 
 Patch notes (not tested by us): undiscovered realms and their maps stay hidden until players find them (Prod Oct 26, Beta Oct 23, Alpha Oct 21, 2026); a realm is discovered when the narrator mentions it in the latest story message even if its region was already known (Alpha Oct 28). [patch note, untested]
 
-Not tested yet: `party-realm` movement between realms, realm-level travel, realm art. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `party-realm` set to another realm changed the party's realm but not its region: the party stayed in a region of the old realm, at a location of that region ("Sea-gate" area). The `party-realm` condition matched the new realm's id, never its name. [tested prod v38 2026-12-09]
+
+Not tested yet: realm-level travel points, realm art, moving into an unknown realm. [not yet tested]
 
 ### Pitfalls
 
@@ -77,3 +79,4 @@ Evidence:
 - Field survey: 35 realms on each branch (`initialKnown` 35, `basicInfo` 35).
 - Live play, private production test world, engine v38, Dec 8-9, 2026 (places and region-maps articles).
 - Patch notes: Prod Oct 26, Beta Oct 23, Alpha Oct 21 and Oct 28, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 6: party-realm alone does not move the region.

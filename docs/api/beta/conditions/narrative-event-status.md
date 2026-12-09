@@ -35,13 +35,14 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It 
 
 - Tested (v37 and v38): an event can end `stopped` instead of `completed` when the engine judges the player turned away; a stopped event skips `onCompleteEffects`, so flags they write are never set. Handle `stopped` with a settle trigger (field notes, v37, 2026-10-24). [tested prod v37 2026-10-24] [retest due]
 - Tested (v38, prod, Dec 8-9, 2026): a recurring trigger restarted a completed event; a one-time trigger did not (it logged applied, status stayed completed). An event whose completion check reads the story can finish on the turn it starts. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `active`, `inactive` and `completed` matched as expected. A reader sees the state from before that turn's event changes (on a start turn it still read `inactive`). [tested prod v38 2026-12-09]
 
-Still needs a live test: the typed condition read on v38. [not yet tested]
+Still needs a live test: the `stopped` value. [not yet tested]
 
 ### Pitfalls
 
 - A typo in `value` never matches and gives no warning. Fix: use only the four statuses. [validator 2026-12-09]
-- Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`. [tested prod v37 2026-10] [retest due]
+- Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -51,3 +52,4 @@ Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `narrative-event-status` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`). The probe example drew the missing-reference warning above.
 - Live play in large test worlds, Oct-Nov 2026 (the “Narrative events” article).
 - Live play, private production test world (engine v38), Dec 8-9, 2026: restart and same-turn completion.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 steps 3-6: typed readers.

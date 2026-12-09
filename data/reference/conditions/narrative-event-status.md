@@ -4,7 +4,7 @@ kind: condition
 title: "narrative-event-status"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-10 prod v37
+tested: 2026-12-09 prod v38; 2026-10 prod v37
 updated: 2026-12-09
 published_because: [tested]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrative-events.html
@@ -44,7 +44,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It 
 - Tested (v37 and v38): an event can end `stopped` instead of `completed` when the engine judges the player turned away; a stopped event skips `onCompleteEffects`, so flags they write are never set. Handle `stopped` with a settle trigger (field notes, v37, 2026-10-24).
 - Tested (v38, prod, Dec 8-9, 2026): a recurring trigger restarted a completed event; a one-time trigger did not (it logged applied, status stayed completed). An event whose completion check reads the story can finish on the turn it starts.
 
-Still needs a live test: the typed condition read on v38.
+- Tested (v38, prod, round 6, Dec 9, 2026): `active`, `inactive` and `completed` matched as expected. A reader sees the state from before that turn's event changes (on a start turn it still read `inactive`).
+
+Still needs a live test: the `stopped` value.
 
 ## Pitfalls
 
@@ -66,3 +68,4 @@ Still needs a live test: the typed condition read on v38.
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `narrative-event-status` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`). The probe example drew the missing-reference warning above.
 - Live play in large test worlds, Oct-Nov 2026 (the “Narrative events” article).
 - Live play, private production test world (engine v38), Dec 8-9, 2026: restart and same-turn completion.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 steps 3-6: typed readers.

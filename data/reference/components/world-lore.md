@@ -3,10 +3,10 @@ id: component/WorldLore
 kind: component
 title: "WorldLore"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html
 ---
 # WorldLore
@@ -45,13 +45,15 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ## How it works in play
 
-Not tested as a record. Live tests touched lore only sideways:
+Tested once as a record in round 6 (last bullet below). Earlier live tests touched lore only sideways:
 - Oct 2026 (before v38): a `player-traits` add of a trait never reached the character while a lore entry had the same name; renaming the lore entry fixed it. A December 2026 prod v38 run of the same setup worked: the trait reached the character. On older worlds, keep trait names and lore names different (field notes note, v37).
 - A lore entry named after an event, with its date written out, kept the narrator's dates from drifting (see [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html)).
 
 Patch notes (not tested): World Lore can hold 1,000,000 characters (Beta Jul 22); during play lore can grow to 1.5 times the authored limit (Prod Sep 9); books and letters use the world's lore (Prod Oct 26).
 
-Test next: a distinctive lore fact and ask the narrator about it; check that it is not repeated against a contradicting note.
+Test next: a lore fact against a contradicting story note.
+
+- Tested (v38, prod, round 6, Dec 9, 2026): asked about an object described only in a lore entry (The Glass Bell), the narrator gave both lore-only details (green glass, note D).
 
 ## Pitfalls
 
@@ -72,3 +74,4 @@ Test next: a distinctive lore fact and ask the narrator about it; check that it 
 - Validator probes on the starter world (prod, beta, alpha), Dec 8, 2026; field survey 555 entries.
 - Live play: Oct 2026 and Dec 8-9, 2026 (prod v38) trait/lore name tests (factions-and-lore article); field notes.
 - Patch notes Beta Jul 22, Prod Sep 9 and Oct 26, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 2: narrator used lore-only details.

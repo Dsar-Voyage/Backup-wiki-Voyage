@@ -115,6 +115,8 @@ Tested on private test worlds (Sept 2026 and prod v38 Dec 2026). [tested prod v3
 
 Not tested yet: what the engine does when a default section is removed; each task's custom section in play except those above; `summarization`, `ItemGenerationAndUsage`, `generateLocationDetails` and `generateRegionDetails` effects. [not yet tested]
 
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): removing `generateStory.items`, emptying it, removing the whole `summarization` or `generateStory` task, and adding a custom `summarization` section all validate with no diagnostic. [validator 2026-12-09]
+
 ### Pitfalls
 
 - **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested prod v38 2026-12-09]

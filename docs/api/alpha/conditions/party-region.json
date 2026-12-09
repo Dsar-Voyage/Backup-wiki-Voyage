@@ -192,11 +192,10 @@
       "section": "How it works in play",
       "text": "- Triggers read the state from before the turn; an event gated on the party's place starts the turn after arrival (field notes, v37).",
       "evidence": "tested",
-      "date": "2026-10-19",
-      "branch": "prod",
+      "date": null,
+      "branch": null,
       "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-19 prod v37"
+      "retest_due": true
     },
     {
       "page": null,
@@ -213,7 +212,18 @@
       "page": null,
       "item": "party-region",
       "section": "How it works in play",
-      "text": "Still needs a live test: id vs name on v38; regex on region ids.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): the region id matched (including the region `party-region` set); the name never did.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "How it works in play",
+      "text": "Still needs a live test: regex on region ids.",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -226,11 +236,11 @@
       "section": "Pitfalls",
       "text": "- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`.",
       "evidence": "tested",
-      "date": "2026-10-19",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-19 prod v37"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-19 prod v37"
     },
     {
       "page": null,
@@ -238,11 +248,11 @@
       "section": "Pitfalls",
       "text": "- When the player says \"I leave\", Voyage's travel intent may pick a different neighboring area than expected.",
       "evidence": "tested",
-      "date": "2026-10-19",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-19 prod v37"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-19 prod v37"
     },
     {
       "page": null,
@@ -250,10 +260,11 @@
       "section": "Pitfalls",
       "text": "- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-12-09",
+      "branch": "prod",
       "engine": "v38",
-      "retest_due": false
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-19 prod v37"
     },
     {
       "page": null,

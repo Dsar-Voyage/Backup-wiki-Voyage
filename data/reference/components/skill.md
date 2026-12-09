@@ -60,7 +60,11 @@ Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1-4):
 - `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not.
 - An equipped item's skill bonus counted toward the skill level.
 
-Not tested yet: `newSkillGenerationEnabled` false, `type` effect on difficulty bonuses.
+- Tested (v38, prod, round 6, Dec 9, 2026): a skill raised by a trigger counted as trained (Trained Skills, "0/100 XP", "+5 from Climbing Gloves"). Skill XP to the next level read 100 at level 1 and 180 at level 3.
+- Tested (v38, prod, round 6, Dec 9, 2026): with `newSkillGenerationEnabled` false, only authored skills were offered in "New skill unlocked" cards across games (a light check).
+- Round 6 (Dec 9, 2026) did not settle it: a Tide Magic check (type magic, `skillTypeDifficultyBonus.magic` 30) showed wisdom -5 and tide magic 3, Mixed Results; no +30 and no score were visible.
+
+Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled` false over longer play.
 
 ## Pitfalls
 
@@ -81,3 +85,4 @@ Not tested yet: `newSkillGenerationEnabled` false, `type` effect on difficulty b
 - Validator: empty Skill and 107 skill-check cases, Dec 8, 2026, all branches; blank-world skeleton; survey 250 records.
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (progression, skill-checks, trigger-phases articles).
 - Patch notes: Beta Jun 5, Jun 12; Prod Sep 28, Nov 17; Alpha Nov 13, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 4, 10: trigger-raised skill is trained; only authored skills offered.

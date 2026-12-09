@@ -37,6 +37,8 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 Still needs a live test: story check timing on v38; how the judge treats a query that names an NPC by name vs id. [not yet tested]
 
+- Round 6 (Dec 9, 2026) did not settle it: the NPC the query named was absent and did not speak, so the reader correctly stayed silent; the flag-gated later variant never fired either. [tested 2026-12-09]
+
 ### Pitfalls
 
 - A `story` condition on the same trigger as `action-success-level` is an error: `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). Fix: split into two triggers. [validator 2026-12-09]

@@ -40,6 +40,8 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 - On the same turn, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. The player's action that turn was "I offer to help Oswin with his oar" and the other quest's offer card was on screen; this repeated in a second test. A later `quest-accept` on an action that only asked a question ("I ask Bram about the lost buoy") left another open offer alone. So the player's words can accept an open offer on their own.
 - `quest-plan` on a quest that was already accepted changed nothing (see [`quest-plan`](quest-plan.md)).
 
+- Tested (v38, prod, round 6, Dec 9, 2026): on a `hidden` quest, the quest went straight to In Progress with no offer card; the authored `nextStep` showed above the action box.
+
 ## Pitfalls
 
 - A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself.
@@ -54,7 +56,7 @@ Same shape on prod, beta and alpha. The patch notes pair `quest-accept` with que
 
 - [`quest-plan`](quest-plan.md), [`quest-init`](quest-init.md), [`quest-complete`](quest-complete.md)
 - [``Quest` record`](../components/quest.md), [``QuestTrigger` record`](../components/quest-trigger.md)
-- ``quest-status` condition`
+- [``quest-status` condition`](../conditions/quest-status.md)
 - [`Quests and story arcs`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
 
 ## Evidence
@@ -63,3 +65,4 @@ Same shape on prod, beta and alpha. The patch notes pair `quest-accept` with que
 - Wiki "Quests and story arcs": chain with `quest-accept` in `onCompleteEffects` validated, draft and publish, all branches, Dec 8, 2026.
 - Live play, private production test world, engine v38, Dec 8-9, 2026 (rounds 1-2): status result and same-turn offer acceptance.
 - Patch notes alpha Sep 10, 2026, prod Sep 21, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 2.

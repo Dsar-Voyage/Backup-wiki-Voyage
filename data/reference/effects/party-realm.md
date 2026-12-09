@@ -3,10 +3,10 @@ id: effect/party-realm
 kind: effect
 title: "party-realm"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
 ---
 # party-realm
@@ -35,7 +35,9 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ## How it works in play
 
-Not tested yet as an effect. Test plan: set the effect from a typed trigger, then check the party's region, location and area afterward, and how realm discovery (`known-entity`) interacts when the realm was unknown.
+- Tested (v38, prod, round 6, Dec 9, 2026): set to another realm, the realm changed but the region did not: the party stayed in a region of the old realm, at one of its locations, area shown by server id. The map did not move to the new realm's region.
+
+Not tested yet: the effect with an unknown realm (discovery). Set region, location and area as well.
 
 ## Pitfalls
 
@@ -49,8 +51,8 @@ Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announceme
 
 ## Related
 
-- `party-realm` condition
-- `party-region`, [`party-location`](party-location.md)
+- [`party-realm` condition](../conditions/party-realm.md)
+- [`party-region`](party-region.md), [`party-location`](party-location.md)
 - [`known-entity`](known-entity.md)
 - [Places](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
 
@@ -59,3 +61,4 @@ Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announceme
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
 - Wiki the “Places: hidden, discovered and moving” article (lists `party-realm` among the party-location effects).
 - Patch note: undiscovered realms stay hidden, prod Oct 26, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 step 6.

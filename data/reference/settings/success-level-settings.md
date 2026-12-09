@@ -60,6 +60,9 @@ Tested on a private production test world, engine v38, 2026-12-08/09.
 
 Not tested yet: a custom tier count in play (2 or 20 tiers), custom prompts and per-tier `imageUrl` in the result card, and the actual score computation.
 
+- Round 6 (Dec 9, 2026) did not settle it: no Success-tier result came up, so the tier's `imageUrl` and prompt were not seen; Basic Success (`isSuccess` false) showed no image, which fits.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): 2 and 20 tiers are valid; 1 and 21 fail `success-level-settings` "Use between 2 and 20 tiers."
+
 ## Pitfalls
 
 - **Renaming a tier** leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`.

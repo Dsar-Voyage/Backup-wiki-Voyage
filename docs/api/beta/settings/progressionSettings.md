@@ -107,8 +107,9 @@ Tested on prod test worlds. [tested prod]
 - **`locationDiscoveryXP` 37**: a new character started with 37 XP (the starting location). Revealing a location with the `known-entity` effect gave none; the first visit came with a story event worth 164 XP. [tested prod v38 2026-12-09]
 - `player-level` add 4 and set 25 mid-game each showed one Level Up card listing all levels gained. A `player-level` set below the current level kept attributes and points already spent; the XP bar restarted at 0 of the set level (field notes, v37, 2026-11-12). [tested v37 2026-11-12] [retest due]
 - XP pace seen in one world (Sept 2026): quest steps and Major Events gave about 150-190 XP; level 5 took 21-25 turns. [tested 2026-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `maxCharacterLevel` 30: `player-level` set 99 gave 30, title Expert. One Level Up card listed levels 6-30: +10 health and +2 of the custom resource each level, an ability point each level, attribute points at 10, 15, 20, 25, 30. Trait picks came at 10 and 20 but not 30. "4 Milestone Titles Available" (Initiate, Adept, Veteran, Expert), each selectable. `levelUpTraitPool` traits were offered under "Unlockable Traits". [tested prod v38 2026-12-09]
 
-Not tested yet: `levelUpTraitPool` in play, `traitPickEveryLevels` and `attributePointEveryLevels` grants with non-default values, `maxCharacterLevel` as a cap, and what `milestoneTitles` do beyond display. [not yet tested]
+Not tested yet: why no trait pick came at level 30 (the cap), and non-default `attributePointEveryLevels`. [not yet tested]
 
 ### Pitfalls
 
@@ -128,3 +129,4 @@ Evidence:
 - Patch notes: Beta July 10 (Level Progression editor), Prod Sep 28 (Level Up card).
 - Live play: Sept 2026 test world (curve); prod v38 test world Dec 8, 2026/09 (`maxAttributeValue`, `locationDiscoveryXP`, `player-level` cards, level 25 = 10,600 XP).
 - Field notes: lowering a level by trigger (v37, Nov 12, 2026); XP pacing.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 11.

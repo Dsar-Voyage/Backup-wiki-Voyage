@@ -3,10 +3,10 @@ id: effect/player-experience
 kind: effect
 title: "player-experience"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html
 ---
 # player-experience
@@ -40,7 +40,9 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a start
 
 Partly tested. In a Nov 2026 test world (v37), granting the XP with `player-experience` at tick 0 showed a single Level Up card, where a `player-level set` at the same moment showed 19 cards. the field notes' field notes list the effect as confirmed (v37, 2026-11-17). The XP bar counts XP inside the current level; the default curve is 1,000 XP for level 2 and 400 more per level after that.
 
-Not tested yet: `subtract` and `set` results (does `set` below the current level's XP drop a level?), how much XP crosses a level boundary, and `target`.
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` 500 worked; `add` 600 crossed level 3 to 4, kept the remainder (514) and showed a Level Up card; `subtract` 800 from 514 stopped at 0 with no level lost; `set` 50 set the bar to 50 with no level change.
+
+Not tested yet: `target`.
 
 ## Pitfalls
 
@@ -65,3 +67,4 @@ Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12)
 - Validator probe, prod/beta/alpha, Dec 8, 2026.
 - Wiki "Levels, XP, abilities and resources": starter-world validation, draft and publish, Dec 8, 2026; Nov 2026 test world (one Level Up card).
 - Field notes: "Trigger effects confirmed" (v37, Nov 17, 2026); the older note that `player-xp` is rejected.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 6.

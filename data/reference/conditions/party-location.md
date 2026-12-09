@@ -4,7 +4,7 @@ kind: condition
 title: "party-location"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)
+tested: 2026-12-09 prod v38; 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-09
 published_because: [tested]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
@@ -51,7 +51,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
   - When a trigger moved the party and the narration kept it in place, state-phase conditions read the trigger's place for that turn while the header and the saved position did not.
   - On a turn whose narration left an area and came back to a different one without a travel card, the header showed the new area while the state-phase `party-area` condition read the old one.
 
-Still needs a live test: typed condition with a name on v38.
+- Tested (v38, prod, round 6, Dec 9, 2026): the location id matched; the name never did, across four places.
 
 ## Pitfalls
 
@@ -71,7 +71,7 @@ Still needs a live test: typed condition with a name on v38.
 - [`party-location` condition](party-location.md)
 - [`party-area` condition](party-area.md)
 - [`party-region` condition](party-region.md)
-- `party-realm` condition
+- [`party-realm` condition](party-realm.md)
 - [places](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
 - [trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)
 
@@ -81,3 +81,4 @@ Still needs a live test: typed condition with a name on v38.
 - Wiki the “Trigger phases and same-turn order” article: movement runs before triggers (Nov 2026 logs).
 - Wiki the “When a party member or companion is missing from the scene” article, the “Working with the v38 entity format” article: ids on v38 (live beta test, Dec 2026).
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: typed `party-location`/`party-area`/`party-region` loggers and `check()` reads every turn; `"Wilderness"` values; arrival-turn and narration-denied mismatches.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 2-6.

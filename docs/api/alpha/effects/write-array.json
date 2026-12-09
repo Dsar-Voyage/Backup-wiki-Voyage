@@ -1,0 +1,195 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "write-array",
+  "fields": [
+    {
+      "name": "key",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set",
+        "add",
+        "remove"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "any",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "add",
+            "remove"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "any",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "write-array",
+        "key": "festivalOpened",
+        "operator": "add",
+        "value": "harbor"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"set\" | \"add\" | \"remove\"), value: (string | number | boolean | Array<(string | number | boolean)>) } & { type: \"write-array\", key: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/write-array.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "What it is",
+      "text": "A trigger effect that stores or changes a list value under a key of your choosing. A creator uses it for lists of flags, names or ids that other triggers read with a `read-array` condition.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`; scripts can push it with `effects.push(...)`. The matching condition is `read-array`. The sibling storage effects are `write-boolean`, `write-number` and `write-string`.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Fields",
+      "text": "The alpha validator accepts write-array with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): `add` \"Salt\" and 7 kept separate entries; `remove` \"salt\" removed only the lowercase entry; `set` [\"rope\",\"tar\"] replaced the list. Reads are case-sensitive and type-sensitive (7 is not \"7\"). Same-turn readers did not see the write.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Pitfalls",
+      "text": "- A typed `write-boolean` is not visible to other triggers' conditions in the same turn; this has not been tested for arrays, so assume the same until a test says otherwise.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Pitfalls",
+      "text": "- Script `storage` arrays count toward the script isolate's object budget; many small arrays raised script kills (0.94 per turn at about 470 KB as small arrays vs 0.24 at about 600 KB as long strings). Pack storage into few objects.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Pitfalls",
+      "text": "- A script's direct `storage` write can be lost when a later script in the same phase is killed; a typed effect is not.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-array",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/write-array.html",
+    "overview": "../../../effects.html#e-write-array"
+  }
+}

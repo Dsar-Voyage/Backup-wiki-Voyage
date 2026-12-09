@@ -44,7 +44,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (v38, prod, Dec 8-9, 2026): `skill-value` on `athletics` `greaterThanOrEqual 0` matched although the player had not trained athletics; `greaterThanOrEqual 99` did not. A missing skill reads as level 0 (alpha patch note, Nov 13-14, 2026; prod and beta notes silent).
 - Item skill bonuses show in the skill level (v38 test, items article); whether `skill-value` includes them is not tested.
 
-Still needs a live test: whether item bonuses count in the value; multiplayer target.
+- Tested (v38, prod, round 6, Dec 9, 2026): an untrained skill read 0 even with +5 gloves equipped; after a trigger raised it to 1 it read 6 (item bonus counted once trained). `player-skill` `set` 40 read 25 (`maxSkillLevel`).
+
+Still needs a live test: multiplayer target.
 
 ## Pitfalls
 
@@ -69,3 +71,4 @@ Still needs a live test: whether item bonuses count in the value; multiplayer ta
 - `POST /validate`, starter world with a Skill record, draft and publish, prod, beta, alpha, Dec 8, 2026.
 - Live play, private production test world (engine v38), Dec 8-9, 2026: >= 0 matched untrained, >= 99 did not (the “Trigger phases and same-turn order” article).
 - Patch notes: alpha Sep 5, prod Sep 14, alpha Nov 13-14, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 2-4, 9.

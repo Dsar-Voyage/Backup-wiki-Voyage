@@ -46,6 +46,8 @@ Shortened sample of the blank-world shape; not validated as written. The full bl
 
 Not tested yet. The patch notes link archetype sections to generating NPC details (Beta May 7); none of the sources shows the player's character creator reading them. Test: add an archetype with unmistakable traits, generate NPCs in a new game and read their personality text.
 
+- Round 6 (Dec 9, 2026) did not settle it: one generated NPC (a faction member) showed no archetype field and no brass hand-lamp; new places were not checked for the archetype motif.
+
 ## Pitfalls
 
 - **Using the name `archetypes`.** There is no such key; the three keys are `characterArchetypes`, `locationArchetypes`, `regionArchetypes`.

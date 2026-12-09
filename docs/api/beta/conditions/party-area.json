@@ -223,7 +223,18 @@
       "page": null,
       "item": "party-area",
       "section": "How it works in play",
-      "text": "Still needs a live test: id vs name on prod v38; an \"I leave\" action on alpha.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): the area id matched; the area name never did (it also warns `invalid-reference` at validation).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "How it works in play",
+      "text": "Still needs a live test: an \"I leave\" action on alpha.",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -237,10 +248,10 @@
       "text": "- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`.",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "alpha",
-      "engine": "v39",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -249,10 +260,10 @@
       "text": "- When the player says \"I leave\", Voyage's travel intent may pick a different neighboring area than expected.",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "alpha",
-      "engine": "v39",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -260,10 +271,11 @@
       "section": "Pitfalls",
       "text": "- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids.",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-12-09",
+      "branch": "prod",
       "engine": "v38",
-      "retest_due": false
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,
@@ -283,10 +295,10 @@
       "text": "- `check({type:'party-area'})` returns `\"Wilderness\"` outside locations and on the arrival turn of some trips.",
       "evidence": "tested",
       "date": "2026-12-09",
-      "branch": "alpha",
-      "engine": "v39",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false,
-      "item_last_tested": "2026-12-09 alpha v39 (rev 3)"
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
     },
     {
       "page": null,

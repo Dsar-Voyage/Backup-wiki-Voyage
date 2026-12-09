@@ -1,0 +1,189 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "write-string",
+  "fields": [
+    {
+      "name": "key",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "write-string",
+        "key": "festivalOpened",
+        "operator": "set",
+        "value": "harbor"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: \"set\", value: string } & { type: \"write-string\", key: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/write-string.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "What it is",
+      "text": "A trigger effect that stores a text value under a key of your choosing. A creator uses it to remember a name, a path or a state word that other triggers read with a `read-string` condition.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`, or pushed by a script. The matching condition is `read-string`.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Fields",
+      "text": "The beta validator accepts write-string with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Shape",
+      "text": "Limit: the `value` is counted as a JSON string with its quotes, so 100 characters, or 98 characters of text. 98 passed and 99 failed with `game-state.limit.trigger-item-value`; 200 passed in a draft. The check runs only at publish.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): a written string read back next turn; reads are case-sensitive (exact, `contains` \"Bell\" and an anchored regex matched; lowercase did not). An unwritten key reads as \"\". Same-turn readers did not see the write.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Pitfalls",
+      "text": "- A value over 98 characters passes a draft validation and fails at publish. Keep it short; store long text in script `storage` or use a `story` effect for prose.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Pitfalls",
+      "text": "- An unwritten key reads as false (boolean) or 0 (number) in tests; what a `read-string` condition sees for an unwritten key was not tested.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-string",
+      "section": "Branch notes",
+      "text": "Same shape and limit on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/write-string.html",
+    "overview": "../../../effects.html#e-write-string"
+  }
+}

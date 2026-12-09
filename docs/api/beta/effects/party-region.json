@@ -1,0 +1,188 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "party-region",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-region",
+        "operator": "set",
+        "value": "regn0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: \"set\", value: string } & { type: \"party-region\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/party-region.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "What it is",
+      "text": "Moves the party to a region from a trigger.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It moves the party's current region in game state. The matching condition is `party-region`.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Fields",
+      "text": "The beta validator accepts party-region with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): the party landed in the region with location and area both the string \"Wilderness\" and a \"Traveled North\" card.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "How it works in play",
+      "text": "Not tested yet: which NPCs stay in scene, and the map view after the move.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Pitfalls",
+      "text": "- What location and area result is not documented; test it, and pair it with `party-location` if you need a definite place.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Pitfalls",
+      "text": "- Unknown id: not probed for the effect.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Pitfalls",
+      "text": "- Do not confuse with `location-move`, which moves a place into a region.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "party-region",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announcement note for this effect.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/party-region.html",
+    "overview": "../../../effects.html#e-party-region"
+  }
+}

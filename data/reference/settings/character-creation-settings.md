@@ -3,10 +3,10 @@ id: setting/characterCreationSettings
 kind: setting
 title: "characterCreationSettings"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html
 ---
 # characterCreationSettings
@@ -37,11 +37,13 @@ Blank-world value; validated at draft and publish on prod, beta and alpha (2026-
 
 ## How it works in play
 
-Not tested yet. Patch notes only:
+Tested in round 6 for `premadeCustomizationEnabled` only (see the end of this section). Patch notes:
 - `customizationEnabled: false` turns off custom characters, so players can only pick your premades (Beta Jul 22).
 - `premadeCustomizationEnabled: false` stops players from changing premades. In those worlds a custom character cannot reuse a premade's name (Prod Oct 26).
 
 Test: set each to `false` on a test world and open the creator; check that custom creation is hidden, that premade fields are locked, and that a custom character cannot take a premade's name. With `customizationEnabled: false`, confirm at least one premade exists or players cannot start.
+
+- Tested (v38, prod, round 6, Dec 9, 2026): with `premadeCustomizationEnabled` false, the premade's details offered only "Choose", with no Customize or Edit.
 
 ## Pitfalls
 
@@ -65,3 +67,4 @@ Same default and shape on prod, beta and alpha (2026-12-08, no differences). Pat
 - Field survey, 2 real worlds per branch (boolean types).
 - Patch notes: Beta Jul 22, Prod Oct 26 (wiki character-creation).
 - Field notes, Production release 2.52.1: `premadeCustomizationEnabled` appeared with value `true`.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 0.

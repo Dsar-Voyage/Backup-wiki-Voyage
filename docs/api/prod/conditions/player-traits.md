@@ -34,12 +34,11 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (v38, Dec 2026): `check({type:'player-traits'})` in a script shows the trait id; a script that pushed a trait by its name did nothing. Traits added by PUT to two copies of a world got different ids in each. [tested prod v38 2026-12]
 - Field notes (v37, 2026-10-29): a `player`-scope trigger on `player-traits contains <trait>` adds a setup item or flag on turn 0; per-Path typed flags are set once by typed triggers on `player-traits contains`. [tested v37 2026-10-29] [retest due]
 - Patch notes: trigger trait changes no longer leave bonuses behind (prod Oct 26, 2026); trait names ignore capitalization and repeated adds do not duplicate (alpha Oct 22, 2026). [patch note, untested]
-
-Still needs a live test: name vs id in the typed condition on v38. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `contains` a trait id matched; the trait's name never did. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers. [tested prod v38 2026-12]
+- Naming a trait by name in a script on v38 does nothing. Fix: use the id, or add records through typed triggers. [tested prod v38 2026-12-09]
 - A trait named like a lore entry failed on older worlds (Oct 2026) and worked on v38 prod (Dec 2026). [tested prod v38 2026-12]
 
 ### Branch notes
@@ -51,3 +50,4 @@ Evidence:
 - Wiki the “Working with the v38 entity format” article: script `check` shows the id; PUT-added traits get per-world ids.
 - Field notes (v37, Oct 29, 2026).
 - Live play, private production test world (engine v38), Dec 8-9, 2026: trait named like a lore entry reached the character (the “Factions, NPC types, lore and relationships” article).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 6.

@@ -1220,6 +1220,11 @@
     "kind": "Trigger condition"
   },
   {
+    "title": "party-realm",
+    "url": "../../alpha/conditions/party-realm.html",
+    "kind": "Trigger condition"
+  },
+  {
     "title": "party-region",
     "url": "../../alpha/conditions/party-region.html",
     "kind": "Trigger condition"
@@ -1245,6 +1250,21 @@
     "kind": "Trigger condition"
   },
   {
+    "title": "quest-status",
+    "url": "../../alpha/conditions/quest-status.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "quests-completed",
+    "url": "../../alpha/conditions/quests-completed.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "read-array",
+    "url": "../../alpha/conditions/read-array.html",
+    "kind": "Trigger condition"
+  },
+  {
     "title": "read-boolean",
     "url": "../../alpha/conditions/read-boolean.html",
     "kind": "Trigger condition"
@@ -1252,6 +1272,11 @@
   {
     "title": "read-number",
     "url": "../../alpha/conditions/read-number.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "read-string",
+    "url": "../../alpha/conditions/read-string.html",
     "kind": "Trigger condition"
   },
   {
@@ -1385,6 +1410,11 @@
     "kind": "Trigger effect"
   },
   {
+    "title": "party-region",
+    "url": "../../alpha/effects/party-region.html",
+    "kind": "Trigger effect"
+  },
+  {
     "title": "player-abilities",
     "url": "../../alpha/effects/player-abilities.html",
     "kind": "Trigger effect"
@@ -1402,6 +1432,11 @@
   {
     "title": "player-level",
     "url": "../../alpha/effects/player-level.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "player-resource",
+    "url": "../../alpha/effects/player-resource.html",
     "kind": "Trigger effect"
   },
   {
@@ -1430,13 +1465,33 @@
     "kind": "Trigger effect"
   },
   {
+    "title": "quest-next-step-clear",
+    "url": "../../alpha/effects/quest-next-step-clear.html",
+    "kind": "Trigger effect"
+  },
+  {
     "title": "quest-next-step-set",
     "url": "../../alpha/effects/quest-next-step-set.html",
     "kind": "Trigger effect"
   },
   {
+    "title": "quest-objective-complete",
+    "url": "../../alpha/effects/quest-objective-complete.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "quest-objective-reveal",
+    "url": "../../alpha/effects/quest-objective-reveal.html",
+    "kind": "Trigger effect"
+  },
+  {
     "title": "quest-plan",
     "url": "../../alpha/effects/quest-plan.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "quest-progress",
+    "url": "../../alpha/effects/quest-progress.html",
     "kind": "Trigger effect"
   },
   {
@@ -1455,6 +1510,11 @@
     "kind": "Trigger effect"
   },
   {
+    "title": "write-array",
+    "url": "../../alpha/effects/write-array.html",
+    "kind": "Trigger effect"
+  },
+  {
     "title": "write-boolean",
     "url": "../../alpha/effects/write-boolean.html",
     "kind": "Trigger effect"
@@ -1462,6 +1522,11 @@
   {
     "title": "write-number",
     "url": "../../alpha/effects/write-number.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "write-string",
+    "url": "../../alpha/effects/write-string.html",
     "kind": "Trigger effect"
   },
   {
@@ -1497,6 +1562,11 @@
   {
     "title": "NPCLevelRange",
     "url": "../../alpha/records/NPCLevelRange.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Objective",
+    "url": "../../alpha/records/Objective.html",
     "kind": "Companion component"
   },
   {

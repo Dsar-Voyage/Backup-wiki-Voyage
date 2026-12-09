@@ -3,10 +3,10 @@ id: setting/attributeSettings
 kind: setting
 title: "attributeSettings"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html
 ---
 # attributeSettings
@@ -63,7 +63,11 @@ Little is tested.
 - An untrained skill check includes the linked attribute modifier (Prod Sep 28 patch note).
 - The `maxStartingAttribute` cap on premades is enforced by the validator (not a play behavior).
 
-Not tested yet: how `attributeBonusModifier` turns an attribute into a check modifier, the shape and effect of `attributeStatModifiers`, `attributeDamageModifiers`, `attributeDamageReductionModifiers` and `lowAttributeTraits`, `lowAttributeThreshold`, and what `startingAttributePoints` allows in the creator. Test by changing one value at a time on a test world.
+- Tested (v38, prod, round 6, Dec 9, 2026): strength raised to 11 showed `strength +2` on checks (was -5 at 8): (attr - 10) x `attributeBonusModifier` 2.5, rounded down (2.5 shows +2).
+- Round 6 (Dec 9, 2026) did not settle it: `startingAttributePoints` 11: the creator had no attribute-spend step; Review showed all eight attributes as number fields.
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `lowAttributeTraits` is `{ "<attribute>": "<trait id>" }`; `attributeStatModifiers` `{ "<attribute>": [{ variable, amount }] }`; `attributeDamageModifiers` and `attributeDamageReductionModifiers` `{ "<attribute>": number }`.
+
+Not tested yet: the effect of the modifier maps and `lowAttributeTraits` in play, `lowAttributeThreshold`, and what `startingAttributePoints` allows in the creator.
 
 ## Pitfalls
 
@@ -91,3 +95,4 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 - Field survey, 2 real worlds per branch.
 - Patch notes: Prod Sep 28, Prod Dec 5.
 - Live play, private production test world, v38, Dec 8, 2026/09: check record modifiers.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 8, M8 step 0, probe P16.

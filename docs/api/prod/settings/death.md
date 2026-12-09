@@ -70,8 +70,10 @@ Other live facts: [tested prod v38 2026-12-09]
 - The game setup offered no permadeath choice in either game (Customize Settings had only Difficulty, Narration and Narration Speed). The world setting alone decides. [tested prod v38 2026-12-09]
 - A `player-resource` condition on `health` with `lessThanOrEqual 0` matched on the turn health reached 0. [tested prod v38 2026-12-09]
 - Field notes (v37, 2026-10) saw the same three steps in an earlier world: "unable to act" with Continue, "You Are Dying ... Select Recover", then Recover wakes the character at about 35% health. [tested v37 2026-10] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): a companion set to 0 with no revive trigger: strip badge "Near Death", then "Dying" next turn; she kept talking and stayed behind when the party moved on (party panel not readable). An off-scene NPC set to 0 got no card or story. [tested prod v38 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `instructions`: 4,000 characters pass publish, 5,001 fail (`game-state.limit.death-instructions`); the draft limit is 6,000. [validator 2026-12-09]
 
-Not tested yet: a party member or companion reaching 0 (field notes say companions stay out of the death flow but never saw it happen), the length limit of `instructions`, ordinary non-lethal injury scenes (the patch notes say `instructions` guides revivals and the permadeath ending, not ordinary injuries), and what happens when the health resource's `usageInstructions` are rewritten. Multiplayer is not tested by policy. [not yet tested]
+Not tested yet: a companion knocked out in a real fight, ordinary non-lethal injury scenes, and rewritten health `usageInstructions`. Multiplayer is not tested by policy. [not yet tested]
 
 ### Pitfalls
 
@@ -92,3 +94,4 @@ Evidence:
 - Patch notes (wiki changelog): Prod Aug 25, Sep 28; Beta May 7, May 21, Sep 25; Alpha Aug 19, Sep 23, Oct 16.
 - Live play, private production test world, v38, Dec 8, 2026/09: 0 health with `permadeath` false and true, as described above (wiki engine/endings-and-death evidence lines).
 - Field notes, "0 HP flow" (v37).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 steps 7-9, probe P05.

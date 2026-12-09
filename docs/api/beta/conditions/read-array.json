@@ -1,0 +1,247 @@
+{
+  "branch": "beta",
+  "kind": "condition",
+  "type": "read-array",
+  "fields": [
+    {
+      "name": "key",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "contains",
+        "notContains"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "any",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "contains",
+            "notContains"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "any",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "read-array",
+        "key": "festivalOpened",
+        "operator": "contains",
+        "value": "harbor"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"contains\" | \"notContains\"), value: (string | number | boolean) } & { type: \"read-array\", key: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/conditions/read-array.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "What it is",
+      "text": "Checks whether an array in world storage contains a value. Use it for sets such as visited places or collected clues written with `write-array`.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-array` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Fields",
+      "text": "The beta validator accepts read-array with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Shape",
+      "text": "- `type`: `\"read-array\"`.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Shape",
+      "text": "- `key`: string, required.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Shape",
+      "text": "- `operator`: `contains`, `notContains`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Shape",
+      "text": "- `value`: any, required (the validator lists type `any`).",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "How it works in play",
+      "text": "- Not tested yet. Test: add a value with `write-array`, then check `contains` and `notContains` the same turn and the next; try a number, a string and an id as the value; check an unwritten key.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "How it works in play",
+      "text": "- Objects (storage rows and array elements) cost isolate memory; many arrays raise the script-kill risk (see script-kills).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): `contains` is case-sensitive (\"salt\" and \"Salt\" are separate entries; \"SALT\" no match). A number 7 matched a number value but not the string \"7\". A never-written key matched `notContains`. Same-turn readers did not see that turn's write.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Pitfalls",
+      "text": "- Large storage arrays make scripts die mid-turn in big worlds. Fix: pack data into strings (wiki trigger recipe 9).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "read-array",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/conditions/read-array.html",
+    "overview": "../../../conditions.html#c-read-array"
+  }
+}

@@ -45,6 +45,8 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 Still needs a live test: greaterThan ordering on custom tier sets; multiplayer: per-player targeting.
 
+- Round 6 (Dec 9, 2026) did not settle it: custom tier sets were not played. The stock ordering held: `lessThan` success matched Basic Success, `greaterThanOrEqual` success matched Success.
+
 ## Pitfalls
 
 - Value is the tier name, not the id. `"great-success"` (the id) validated with warning `inactive-success-level-condition`; `"Great Success"` and `"great success"` both matched cleanly. Fix: use the name.

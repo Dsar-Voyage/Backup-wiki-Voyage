@@ -154,11 +154,11 @@
       "section": "How it works in play",
       "text": "- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's \"has none\" guard hold.",
       "evidence": "tested",
-      "date": "2026-10-24",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)"
     },
     {
       "page": null,
@@ -175,7 +175,18 @@
       "page": null,
       "item": "item-add",
       "section": "How it works in play",
-      "text": "- Not tested yet: `target` with more than one player (this wiki does not test multiplayer) and `item-add` on v38.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): `item-add` worked on v38 (Tide Charm, Lead Sinker x3); a shop trigger that removed 2 coins and added a rope charged once (10 to 8), no double charge.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `target` with more than one player (this wiki does not test multiplayer).",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -199,11 +210,11 @@
       "section": "Pitfalls",
       "text": "- Double handing. Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase.",
       "evidence": "tested",
-      "date": "2026-10-24",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)"
     },
     {
       "page": null,
@@ -211,10 +222,11 @@
       "section": "Pitfalls",
       "text": "- A script-created item record. In v38 a script cannot name a record created by the same push; set a flag and let a typed trigger add the item by its id (wiki trigger recipe 10).",
       "evidence": "tested",
-      "date": null,
-      "branch": null,
+      "date": "2026-12-09",
+      "branch": "prod",
       "engine": "v38",
-      "retest_due": false
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)"
     },
     {
       "page": null,

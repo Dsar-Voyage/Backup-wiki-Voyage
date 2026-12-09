@@ -37,6 +37,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 Still needs a live test: typed story-text condition inside a planning-phase trigger; regex flags. [not yet tested]
 
+- Round 6 (Dec 9, 2026) did not settle it: no reader logged a line. Those readers were gated on an action-text keyword, so they ran in the planning phase, where story-text reads empty. Retest without an action-text gate. [tested prod v38 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): regex values `/oswin/i`, `(?i)oswin`, `[unclosed` and a named group all validate (patterns are not compiled at validation). [validator 2026-12-09]
+
 ### Pitfalls
 
 - `story-text` together with `action-success-level` on one trigger is an error: `game-state.invariant.trigger-action-success-level-story`. Fix: separate triggers. [validator 2026-12-09]

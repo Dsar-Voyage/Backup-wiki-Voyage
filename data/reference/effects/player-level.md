@@ -44,7 +44,9 @@ Tested on prod, engine v38 (Dec 8-9, 2026):
 - `set` with `target: "satisfyingPlayers"` set a stage-skip character to level 6 with matching HP and points (v37).
 - Lowering the level (`set` below the current one) kept the attributes and points already spent; the XP bar restarted at 0, so XP earned above a cap is lost (v37, 2026-11-12). Level caps by period use this.
 
-Not tested yet: `subtract`, and `target` with more than one player.
+- Tested (v38, prod, round 6, Dec 9, 2026): `subtract` 1 (4 to 3) kept the XP in the bar; maximum health and the custom resource maximum were not reduced; Level Up choices did not change. `set` 99 with `maxCharacterLevel` 30 gave 30 and one card for levels 6-30.
+
+Not tested yet: `target` with more than one player.
 
 ## Pitfalls
 
@@ -70,3 +72,4 @@ Same shape on prod, beta and alpha. `player-level` is also a condition type ([``
 - Live play, private production test world, engine v38, Dec 8-9, 2026: `add` 4 and `set` 25 mid-game (Level Up card, 0 / 10,600 bar).
 - Field notes: "`player-level` works in play" (v37), "Lowering a level by trigger keeps the character whole" (v37, Nov 12, 2026), object-keyed check (v37, Nov 24, 2026).
 - Wiki Nov 2026 test world: 19 cards at tick 0.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 7, 11.

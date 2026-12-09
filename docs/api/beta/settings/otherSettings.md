@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UT
 
 ### Where it lives
 
-`initialGameState.otherSettings`, a top-level world setting. NPC health feeds every NPC (a per-NPC `healthMultiplier` beside it, see field notes). `alwaysRunNPCIntents` relates to the `generateNPCIntents` task. [tested v37 2026-11-13] [retest due]
+`initialGameState.otherSettings`, a top-level world setting. NPC health feeds every NPC (a per-NPC `healthMultiplier` beside it, see field notes). `alwaysRunNPCIntents` relates to the `generateNPCIntents` task. [tested prod v38 2026-12-09]
 
 ### Fields
 
@@ -53,14 +53,16 @@ Blank-world value; validated at draft and publish on prod, beta and alpha (2026-
 - **NPC health** (field notes, v37, 2026-11-13): `(npcHealthPerLevel x level + npcMinHealth) x tier multiplier`, filled in at the start of the game for every record. Tier multipliers seen: weak 0.5, trivial 0.15, elite 1.5, boss 1.7, mythic 1.85. With 8 per level + 66, a level-1/2 player ended most fights in one or two hits; with 20 + 180 a level-3 thug took five hits and fights ended by capture, a referee or surrender rather than at zero. Per-NPC `healthMultiplier` (0.1 to 100) sits beside these settings (v37, 2026-11-23). [tested v37 2026-11-23] [retest due]
 - **`visualNovelModeByDefault`**: patch notes only. New worlds open in Visual Novel Mode (Prod Sep 28); since Dec 5 a player's own choice carries over to every game they start, so the world default applies only until they choose. [patch note, untested]
 - **`alwaysRunNPCIntents`**: patch notes only. Off in new worlds and remixes, on in existing worlds (Alpha Nov 16); cannot be changed during a live game (Prod Nov 19). Since late 2026 intents handle combat, so empty intents after a fight are expected. [patch note, untested]
+- Tested (v38, prod, round 6, Dec 9, 2026): the health formula holds: weak level 3 = (12 x 3 + 66) x 0.5 = 51; trivial level 3 = 102 x 0.15 = 15.3, shown 15; weak level 40 = 546 x 0.5 = 273; average level 1 = 78; other average NPCs 90. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `alwaysRunNPCIntents` true, the NPC intent model result held `Intents []` on every non-fight turn read. [tested prod v38 2026-12-09]
 
-Not tested yet: `visualNovelModeByDefault` false in a new game, `alwaysRunNPCIntents` true vs false effect on non-combat turns, and the health formula on prod v38 (the formula comes from v37 notes). [not yet tested]
+Not tested yet: `visualNovelModeByDefault` false in a new game (an account setting), `alwaysRunNPCIntents` true vs false on the same world. [not yet tested]
 
 ### Pitfalls
 
-- **Raising NPC health for one boss** by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested v37 2026-11-13] [retest due]
-- **Old worlds** may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested v37 2026-11-13] [retest due]
-- **Looking for difficulty or player-count switches here.** They do not exist. [tested v37 2026-11-13] [retest due]
+- **Raising NPC health for one boss** by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested prod v38 2026-12-09]
+- **Old worlds** may have `alwaysRunNPCIntents` on; check before blaming the narrator. [tested prod v38 2026-12-09]
+- **Looking for difficulty or player-count switches here.** They do not exist. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -72,3 +74,4 @@ Evidence:
 - Field survey, 2 real worlds per branch.
 - Patch notes: Beta May 21, Alpha Nov 16, Prod Nov 17, Beta Nov 18, Prod Nov 19, Prod Sep 28, Prod Dec 5.
 - Field notes: NPC health formula (v37, Nov 13, 2026), `healthMultiplier` (Nov 23, 2026).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 step 1, M4 step 5, M8 step 10.

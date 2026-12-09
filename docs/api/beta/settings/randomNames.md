@@ -168,13 +168,15 @@ Shortened blank-world shape; not validated as written. The full blank-world valu
 
 ### How it works in play
 
-Not tested yet. No source describes when the engine draws from these lists. Test: replace both lists with a few unmistakable names, use the creator's random-name button and generate NPCs in a new game, and see which names appear. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): the character creator's random-name button gave three names (Persimmon, Quillon, Wilhelmina), all from the world's lists. One generated NPC (Beryl Stone) was not from the lists. [tested prod v38 2026-12-09]
+
+Not tested yet: whether generated NPCs draw from the lists (one sample did not). [not yet tested]
 
 ### Pitfalls
 
-- **Adding a `neutral` or other list** only warns and has no known effect. [not yet tested]
+- **Adding a `neutral` or other list** only warns and has no known effect. [tested prod v38 2026-12-09]
 - **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-09]
-- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see `nameFilterSettings` setting. [not yet tested]
+- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see `nameFilterSettings` setting. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -184,3 +186,4 @@ Evidence:
 - Blank-world `randomNames`, three branches, fetched Dec 8, 2026 (wiki `docs/api/prod/settings/randomNames.json`).
 - `POST /validate` probes Dec 8, 2026: empty lists, 5,000 names, third list (wiki ai-instructions).
 - Field survey, 2 real worlds per branch.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 steps 0, 5.

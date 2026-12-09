@@ -32,6 +32,7 @@ Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from 
 - Tested on a private production test world (engine v38), Dec 8-9, 2026: `lose-game` used the `lose` instruction text, whose requested closing sentence became the last line of the final story. The game then showed a "You Lost" banner with "Click to play again" and a Play Again button; the Abilities, Skills and Items buttons disappeared. After any ending the send button was disabled. [tested prod v38 2026-12-09]
 - Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc. [tested prod v38 2026-12-09]
 - Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this wiki). [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): from a `QuestTrigger` with only an action keyword condition: "You Lost / You lost this round. Click to play again!", Play Again; the last line was the `lose` text's closing sentence; the State Editor named the quest trigger under End Game State. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
@@ -47,3 +48,4 @@ Evidence:
 - Validator probe of a lose-at-zero-health trigger, starter world, draft and publish, prod, beta, alpha, Dec 8, 2026 (the “Endings, death and permadeath” article).
 - Patch notes: alpha July 15 and beta July 20, 2026.
 - Live test: private production test world, engine v38, Dec 8-9, 2026 (banner "You Lost", `lose` text, disabled send button).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 14.

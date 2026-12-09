@@ -195,10 +195,10 @@
       "item": "npc-relationship",
       "section": "How it works in play",
       "text": "- Live facts about the score (v38, prod, Dec 8-9, 2026, effect side): `npc-relationship` set 150 stored 100 and set -150 stored -100.",
-      "evidence": "untested",
+      "evidence": "tested",
       "date": "2026-12-09",
-      "branch": null,
-      "engine": null,
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -206,7 +206,7 @@
       "item": "npc-relationship",
       "section": "How it works in play",
       "text": "- Sep 2026 play: a trigger's `npc-relationship` effect and the engine's own update can land on the same turn; the turn summary lists a relationship line only when the engine moves the score.",
-      "evidence": "untested",
+      "evidence": "tested",
       "date": "2026-09",
       "branch": null,
       "engine": null,
@@ -217,11 +217,12 @@
       "item": "npc-relationship",
       "section": "How it works in play",
       "text": "- A trigger that targeted an NPC by id still worked after the player renamed the NPC (`npc-relationship` +5 applied).",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,
@@ -238,11 +239,11 @@
       "page": null,
       "item": "npc-relationship",
       "section": "How it works in play",
-      "text": "Still needs a live test: typed condition behavior; same-turn visibility after an effect.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): after `npc-relationship` `set` 33, a same-turn reader did not see 33; next-turn readers matched the stored values (50, 13).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -250,11 +251,12 @@
       "item": "npc-relationship",
       "section": "Pitfalls",
       "text": "- Reading stage names with this condition; use `npc-relationship-stage` condition for names.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
-      "retest_due": false
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
     },
     {
       "page": null,

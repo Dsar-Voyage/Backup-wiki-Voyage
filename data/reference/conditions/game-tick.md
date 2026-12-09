@@ -43,11 +43,11 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`.
 - Field notes (v37): roll a few ticks in (3 or later) before a random pick to avoid identical starts.
 
-Still needs a live test: why equals 0 failed: whether it fires at all on the opening tick.
+- Tested (v38, prod, round 6, Dec 9, 2026): a state-phase trigger on `equals` 0 fired at the opening (tick 0) in three new games; its planning-phase twin never logged a line, so planning triggers do not run on the opening.
 
 ## Pitfalls
 
-- `equals 0` may miss the opening. Fix: use `greaterThanOrEqual 1`.
+- `equals 0` fires at the opening only in the state phase; a planning-phase trigger (action, action-text or action-success-level condition, or `phase: planning`) misses it. Fix: keep opening triggers in the state phase, or use `greaterThanOrEqual 1`.
 - Do not use the tick for in-game time; it ignores skips.
 
 ## Branch notes
@@ -66,3 +66,4 @@ Still needs a live test: why equals 0 failed: whether it fires at all on the ope
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `game-tick` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Live play, private production test world (engine v38), Dec 8-9, 2026: +1 per turn over 15 turns (the “Time and the clock” article).
 - A trigger gated on `game-tick` = 0 failed once in a fresh game, 2026 (same article).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 1, M2, M8 step 1: equals 0 fires at the opening in the state phase only.

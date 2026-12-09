@@ -39,7 +39,9 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026): a `time-o
 
 Also seen: a world that pushes `day` and `time-of-day` every turn kept the header equal to its own calendar (field notes, v37). In Sep 2026 play the clock held at Day 1 Morning across about 800 km of flight.
 
-Not tested yet: whether the effect moves the band the same turn the narration changes it, how it interacts with narrated time passing, and whether a night image switches back by itself (there is no reset effect for `location-image`).
+- Tested (v38, prod, round 6, Dec 9, 2026): `set` midnight showed in the header ("Day 1 - Midnight") at the end of the turn, and that turn's narration already described midnight. A same-turn reader did not see it; next turn it read midnight.
+
+Not tested yet: how it interacts with narrated time passing later.
 
 ## Pitfalls
 
@@ -63,3 +65,4 @@ Same shape on prod, beta and alpha. Conflict between sources: the field notes' v
 - Validator probe and starter-world example triggers, prod/beta/alpha, Dec 8, 2026 (draft and publish).
 - Live play, private production test world, engine v38, Dec 8-9, 2026: tick +1 per turn on 15 turns; `time-of-day` set to `night` held on the next turn; planning vs state phase clock.
 - Field notes: time-of-day word follows the prose (v36, v37); header equals calendar when pushed every turn.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 12.

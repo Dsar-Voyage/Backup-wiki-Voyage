@@ -34,9 +34,9 @@ Tested: [tested prod v38 2026-12-09]
 
 - On v38 prod (Dec 2026) an `add` reached the character even when a lore entry shared the trait's name; before v38 it did not (Oct 2026, fixed by renaming the lore entry). [tested prod v38 2026-12]
 - A trait added by trigger grants no starting items; put that trait's items on the trait the player picked (v37, seen again 2026-10-29). A non-recurring player-scope trigger on `player-traits contains <trait>` adds the implied trait at turn 0. [tested v37 2026-10-29] [retest due]
-- Typed triggers pair with a `write-boolean` flag: the script sets the flag, a typed trigger gated on it adds the trait on the next turn (recipe 10). [tested prod v38 2026-12-09]
-
-Not tested yet: `set` (replaces all traits?) and `remove`, and an array `value`. [not yet tested]
+- Typed triggers pair with a `write-boolean` flag: the script sets the flag, a typed trigger gated on it adds the trait; in round 6 it did so the same turn (recipe 10). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `set` with a list replaced every trait; `remove` by id took one off; `add` with a list added each. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): recipe 10: the typed trigger saw a flag the script pushed the same turn and added the trait that turn (not the next), once. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
@@ -52,3 +52,4 @@ Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (shape, three operators, array value).
 - Wiki "v38 entities" and "Trigger recipes" (recipe 10), Dec 2026 test on prod v38; wiki "Factions and lore" trait-name test (Oct 2026 v37 vs Dec 2026 v38).
 - Field notes: traits added by a trigger grant no starting items (v37, Oct 29, 2026).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 6, M3 step 10.

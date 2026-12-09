@@ -199,11 +199,11 @@
       "section": "How it works in play",
       "text": "- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it.",
       "evidence": "tested",
-      "date": "2026-11-14",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-11-14 prod v37"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-11-14 prod v37"
     },
     {
       "page": null,
@@ -220,11 +220,11 @@
       "page": null,
       "item": "npc-in-combat",
       "section": "How it works in play",
-      "text": "Still needs a live test: behavior on v38; per-NPC selector `anySceneNPC` vs a named id.",
-      "evidence": "untested",
-      "date": null,
-      "branch": null,
-      "engine": null,
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): both `anySceneNPC` and a named id matched on the fight turn and not before.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
       "retest_due": false
     },
     {
@@ -233,11 +233,11 @@
       "section": "Pitfalls",
       "text": "- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window.",
       "evidence": "tested",
-      "date": "2026-11-14",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-11-14 prod v37"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-11-14 prod v37"
     },
     {
       "page": null,

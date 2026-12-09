@@ -36,8 +36,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (v38, prod, round 4, 2026-12-09): the revive-companion recipe (`npc-health` on `anyPartyNPC` `lessThanOrEqual 0`, then `npc-health` `set 10` on `satisfyingNPCs`) fired in the same turn a trigger set the companion's health to 0 and then to 10. [tested prod v38 2026-12-09]
 - Field notes (v37): NPC health is `(npcHealthPerLevel x level + npcMinHealth) x tier`, filled in at game start. Narrated wounds are often not in engine health, and the engine's heal can already refill the patient. [tested v37] [retest due]
 - A typed planning guard `npc-health anySceneNPC <= 0` then `set` works (field notes). Prod Oct 19, 2026 fixed companions shown as Near Death after a trigger healed them the same turn. [tested prod v37 2026-10-19] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `value` is hit points: a weak level 3 golem had 51, a trivial one 15 (tier multipliers 0.5 and 0.15). Fractions are kept (multiply 0.5 gave 25.5). [tested prod v38 2026-12-09]
 
-Still needs a live test: `value` semantic for tiered NPCs; multiple NPCs matching at once. [not yet tested]
+Still needs a live test: multiple NPCs matching at once. [not yet tested]
 
 ### Pitfalls
 
@@ -53,3 +54,4 @@ Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `npc-health` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).
 - Live play, private production test world (engine v38), round 4, Dec 9, 2026: revive recipe (the “Trigger recipes” article recipe 11).
 - Field notes (v37) health formula.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 steps 1-4.

@@ -4,7 +4,7 @@ kind: effect
 title: "item-add"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-10-24 prod v37 (trigger use); v38 not tested
+tested: 2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)
 updated: 2026-12-09
 published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html
@@ -41,7 +41,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - v37 production play, Oct 2026: a trigger-run item delivery worked when it checked `player-item` before `item-add`. The effect was used with `target: "satisfyingPlayers"`.
 - The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's "has none" guard hold.
 - Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested.
-- Not tested yet: `target` with more than one player (this wiki does not test multiplayer) and `item-add` on v38.
+- Tested (v38, prod, round 6, Dec 9, 2026): `item-add` worked on v38 (Tide Charm, Lead Sinker x3); a shop trigger that removed 2 coins and added a rope charged once (10 to 8), no double charge.
+- Not tested yet: `target` with more than one player (this wiki does not test multiplayer).
 
 ## Pitfalls
 
@@ -68,3 +69,4 @@ Same shape on prod, beta and alpha now. Alpha announced it October 16, prod Octo
 - Validator probes: quantity values, `target`, missing item, `QuestTrigger` and `onCompleteEffects` (the “Items: definitions, settings, shops and rewards” article, Dec 8, 2026).
 - Patch notes: alpha Oct 16 and prod Oct 23, 2026.
 - Live test: production v37, Oct 23-24, 2026: double charge on shops, delivery trigger, cleanup trigger (field notes, items section).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 2, 4.

@@ -4,7 +4,7 @@ kind: condition
 title: "player-item"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-10 prod v37
+tested: 2026-12-09 prod v38; 2026-10 prod v37
 updated: 2026-12-09
 published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/items.html
@@ -48,6 +48,8 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 Still needs a live test: v38 typed condition with a per-character map in multiplayer.
 
+- Tested (v38, prod, round 6, Dec 9, 2026): by id on v38: `equals` 0, `greaterThanOrEqual` 1 and `equals` 10 (coins) matched; after a shop trigger, `equals` 8 matched. A name variant correctly stayed silent (it warns at validation).
+
 ## Pitfalls
 
 - Comparing a per-character map as if it were a number. Fix: sum or pick the character.
@@ -71,3 +73,4 @@ Still needs a live test: v38 typed condition with a per-character map in multipl
 - Live tests of trigger-run shops on test worlds, Oct 2026 (the “Items: definitions, settings, shops and rewards” article).
 - Field notes (v37): field notes items section.
 - Patch note: alpha, Oct 17, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 3-4.

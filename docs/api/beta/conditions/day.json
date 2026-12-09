@@ -225,6 +225,17 @@
     {
       "page": null,
       "item": "day",
+      "section": "How it works in play",
+      "text": "- Round 6 (Dec 9, 2026) did not settle it: readers for `<= 0`, `< 0`, `= 0` and `>= 3` correctly never matched (the day never went below 1), so the phase question had no positive case.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
       "section": "Pitfalls",
       "text": "- The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it.",
       "evidence": "tested",

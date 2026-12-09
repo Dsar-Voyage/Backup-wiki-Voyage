@@ -64,7 +64,9 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 Live evidence is one large-world anecdote (Oct 2026): a human character on the "male goblin chaotic" voice sounded too raspy; moving to "male young charismatic" with pitch +2 fixed it. Field notes (v37): world voices are Inworld TTS 1.5; players who choose another TTS (Gemini) in their own settings are not affected by World Voice settings. [tested v37 2026-10] [retest due]
 
-Not tested yet: `tags` matching of generated characters, `exact:` voice tags, `speed` range, effect ranges, `exposeInCharacterCreation` picker. [not yet tested]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `speed` accepts any number at draft and publish (0, 0.25, 0.5, 2, 4, 50, -1); a string is an error. No range is enforced. [validator 2026-12-09]
+
+Not tested yet: `tags` matching of generated characters, `exact:` voice tags, the `speed` range players hear, effect ranges, `exposeInCharacterCreation` picker. [not yet tested]
 
 ### Pitfalls
 

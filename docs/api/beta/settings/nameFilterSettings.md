@@ -175,6 +175,8 @@ Validated at draft and publish on prod, beta and alpha, merged into the blank wo
 
 Not tested yet. Patch note only: banned names in NPC-generated structured data are cleaned before they can get past the world's name filter (Alpha Jul 8). Test: add a common generated name (one you see often in a test world) with an obvious replacement, generate NPCs in a new game and check that the original never appears. [not yet tested]
 
+- Round 6 (Dec 9, 2026) did not settle it: the filtered name never came up in the creator or in generation. [tested 2026-12-09]
+
 ### Pitfalls
 
 - **A string where an object belongs** (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-09]

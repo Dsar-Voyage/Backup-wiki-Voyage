@@ -65,7 +65,11 @@ Live play on a private production test world (v38, Dec 8-9, 2026): a quest whose
 
 Patch notes (not tested): authored openings are read as written and the whole party sees the same one (Prod Nov 19); `Write Your Own` shows only when the world defines it (Alpha Aug 19).
 
-Not tested yet: `authoredOpening` rendering, `isDefault`, `questGenerationGuidance`.
+- Tested (v38, prod, round 6, Dec 9, 2026): a start with an `authoredOpening.text` and a `locationOpenings` entry for its location showed only the location opening; the default text did not appear, though it was in the game state. `startingPartyNPCs` (Lio) and `startingItems` (Healing Draught x3) arrived.
+- Tested (v38, prod, round 6, Dec 9, 2026): the `story-start` condition by id fired at tick 0; by name never.
+- Round 6 (Dec 9, 2026) did not settle it: `isDefault`: the default start was listed second, after another start; preselection could not be read.
+
+Not tested yet: `isDefault` on the setup screen; `authoredOpening.text` without `locationOpenings`; a start's own `questGenerationGuidance`.
 
 ## Pitfalls
 
@@ -87,3 +91,4 @@ Not tested yet: `authoredOpening` rendering, `isDefault`, `questGenerationGuidan
 - Validator: empty StoryStart, `authoredOpening` example, limits, Dec 8, 2026; blank-world `Random` start; survey 112 records.
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article); Oct and Nov 2026 test worlds.
 - Patch notes: Beta Jun 18; Prod Aug 24, Aug 25, Nov 19; Alpha Aug 18, Aug 19, Nov 16, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 steps 0-1, M1 step 1: location opening shown, default text not; story-start by id at tick 0.

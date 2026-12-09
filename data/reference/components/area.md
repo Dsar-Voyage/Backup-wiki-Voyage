@@ -3,10 +3,10 @@ id: component/Area
 kind: component
 title: "Area"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ---
 # Area
@@ -63,7 +63,10 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026:
 - A walk along a path inside one location took one turn; a path to another location's area also took one turn (that area was the other location's entry area). Trips no path listed worked too.
 - The engine created an area during play under a location with `complexityType` `complex`: random 8-character id, a name borrowed from a nearby place, parent that location.
 
-Not tested yet: a path to a non-entry area of another location (alpha notes, Dec 7), `npc-placement moveTo` with and without `area`, area art on alpha.
+- Tested (v38, prod, round 6, Dec 9, 2026): a walk from the Hall Foyer to the Hall Gallery (listed in its paths) worked; a walk to the Hall Vault (no path from any area) left the party in the Gallery and the story said the door was locked.
+- Tested (v38, prod, round 6, Dec 9, 2026): `npc-placement` `moveTo` with a location and an `area` put the NPC in the party's scene (the party was in another area of that location); `npc-location` matched the location but `npc-area` for the target area did not.
+
+Not tested yet: a path to a non-entry area of another location (alpha notes, Dec 7), an area image set by `location-image` with `area`, area art on alpha.
 
 ## Pitfalls
 
@@ -88,3 +91,4 @@ Not tested yet: a path to a non-entry area of another location (alpha notes, Dec
 - Test-world build notes, alpha, Dec 9, 2026: `parentLocation`, area `Transform` rejected at import.
 - Tester runs, Nov 2026 (region-maps article). Field notes.
 - Patch notes via the region-maps and places articles.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 8 and 11: paths gate walks inside a location; moveTo with area.

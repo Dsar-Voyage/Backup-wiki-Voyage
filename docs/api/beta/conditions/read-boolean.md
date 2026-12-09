@@ -37,8 +37,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (25-tester rounds, Nov 2026): a flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn. A flag set by a script-based dispatcher did chain within the turn. Gate follow-ups on the starter's own conditions, or let them act next turn. [tested 2026-11]
 - Tested (field notes, v37): typed `read-boolean` gates cost no script budget; use them to keep every-turn scripts quiet. [tested v37] [retest due]
 - Draft and publish validation: a trigger with 5 `read-boolean` conditions passed; 6 failed at publish only (`game-state.limit.trigger-condition-count`). [validator 2026-12-09]
-
-Still needs a live test: same-turn visibility on v38 for typed writes (re-check). [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): a typed `write-boolean` (and a `toggle`) was not seen by same-turn readers; the next turn saw it. Confirmed again on v38. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
@@ -55,3 +54,4 @@ Evidence:
 - Live play, private production test world (engine v38), round 4, Dec 9, 2026: never-written flag reads false (the “Trigger recipes” article).
 - 25-tester rounds on one event chain, Nov 2026: same-turn visibility of typed writes.
 - `POST /validate`, starter world, draft and publish, prod, beta, alpha, Dec 8, 2026: 5 vs 6 conditions.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 steps 2-4.

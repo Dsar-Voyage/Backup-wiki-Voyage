@@ -3,10 +3,10 @@ id: component/GameMode
 kind: component
 title: "GameMode"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [official, patch-note]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/game-modes.html
 ---
 # GameMode
@@ -59,6 +59,9 @@ One test world, Nov 2026 (version not recorded): a mode's `npcIntentInstructions
 
 Not tested yet: what difficulty changes numerically, Ask the Narrator prompt effect, mode switching mid-game (Prod Sep 14 notes say players can change mode and difficulty after start; Alpha Sep 2 says owners can).
 
+- Tested (v38, prod, round 6, Dec 9, 2026): the setup screen offered Very Easy, Easy, Medium (default), Hard and Very Hard, plus Narration Synced or Independent. Mid-game, Settings > Gameplay > Story Rules > Difficulty changes the level ("affects all players"). No numbers changed visibly.
+- Round 6 (Dec 9, 2026) did not settle it: Ask the Narrator was not run. The Chat panel showed only an "Assistant" tab, a "Studio mode" switch, the input "Ask the assistant..." and the welcome "I'm your story assistant"; no conclusion about `askTheNarratorPrompt`.
+
 ## Pitfalls
 
 - Write to the publish limits; drafts accept 1.5 times more.
@@ -80,3 +83,4 @@ Not tested yet: what difficulty changes numerically, Ask the Narrator prompt eff
 - Validator: empty GameMode; 29 difficulty, 26 length cases, 5 world-setting cases, Dec 8, 2026, all branches; survey 16 records.
 - One test world, Nov 2026 (game-modes article). Official agent guide "Game modes and world voices".
 - Patch notes: Prod Aug 12, Sep 14, Sep 28, Nov 13; Beta Jun 4; Alpha Sep 2, Sep 23, Nov 7, Dec 7, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 steps 0, 3, 7: difficulty menu and mid-game change; chat panel.

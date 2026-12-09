@@ -1,0 +1,267 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "player-resource",
+  "fields": [
+    {
+      "name": "resource",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "target",
+      "kind": "enum",
+      "options": [
+        "allPlayers",
+        "satisfyingPlayers"
+      ],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "resource",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-resource",
+        "resource": "stamina",
+        "operator": "add",
+        "value": 5
+      },
+      "valid": true,
+      "notes": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "message": "triggerDefinitions.trig0001 references missing resources \"stamina\"."
+        }
+      ]
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-resource\", resource: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-09",
+  "notes_markdown": "data/reference/effects/player-resource.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "What it is",
+      "text": "A trigger effect that changes the player's current value of a resource such as health, stamina or mana. A creator uses it for healing, costs and refills that the narrator does not handle.",
+      "evidence": "official",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `resource` is the id of a `Resource` record; the blank world has one, `health`.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Fields",
+      "text": "The alpha validator accepts player-resource with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Shape",
+      "text": "The probe example with `\"resource\": \"stamina\"` validated at draft on prod, beta and alpha but with the warning `game-state.invariant.invalid-reference`: `triggerDefinitions.trig0001 references missing resources \"stamina\".` The `health` form (id of the blank world's resource) validated clean in the wiki's starter-world check at draft and publish on all three (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): health `set` 40; `add` 100 stopped at the max (80); `multiply` 0.5 gave 40; `divide` 4 gave 10. A custom resource `subtract` 5 took 20 to 15. Health regenerated +1 per turn.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "How it works in play",
+      "text": "- Probe (POST /validate, prod, round 6, Dec 9, 2026): health `set` 500 validates (no cap check).",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "How it works in play",
+      "text": "Not tested yet: multiplayer `target`.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "How it works in play",
+      "text": "Related live facts: narrator-applied resource changes land after state-phase triggers, so a clamp belongs in the planning phase of the next turn (wiki, [Same-turn order and resource clamps]). A `player-resource` check from a script can return an object keyed by player instead of a number (v37, 2026-11-24). A resource's `gainPerLevel` also raises its current value on level-up.",
+      "evidence": "tested",
+      "date": "2026-11-24",
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Pitfalls",
+      "text": "- Resource ids are case-sensitive in references: `\"Health\"` validates but warns `invalid-reference` (\"references missing resources\"); `\"health\"` is clean.",
+      "evidence": "validator",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Pitfalls",
+      "text": "- A \"health keeps draining\" report was traced in one world to the health resource's `usageInstructions`, not to a trigger; read that text first when a resource moves unexpectedly.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Pitfalls",
+      "text": "- `value` is a number only; `multiply` and `divide` exist for this effect but not for `player-level`.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Pitfalls",
+      "text": "- A world update does not change resources in games already running, so test in a new game.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-resource",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. Alpha-only fixes announced in notes: health-bar styling follows `isHealth`, and ids that differ only in capitalization no longer mix up bonuses or recharging (alpha 2026-11-13); neither is in the stored prod or beta notes.",
+      "evidence": "patch",
+      "date": "2026-11-13",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/player-resource.html",
+    "overview": "../../../effects.html#e-player-resource"
+  }
+}

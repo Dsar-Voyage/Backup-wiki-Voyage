@@ -156,11 +156,11 @@
       "section": "How it works in play",
       "text": "- Keep a test list of lines that must not trigger the command.",
       "evidence": "tested",
-      "date": "2026-10-19",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-19 prod v37"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-19 prod v37"
     },
     {
       "page": null,
@@ -177,7 +177,18 @@
       "page": null,
       "item": "action",
       "section": "How it works in play",
-      "text": "Still needs a live test: judge accuracy on v38; interaction with multiplayer (`perCharacter`, alpha only).",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): the judge matched \"greets someone\" on a greeting action; the control \"attacks someone\" did not match.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "How it works in play",
+      "text": "Still needs a live test: interaction with multiplayer (`perCharacter`, alpha only).",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -190,11 +201,11 @@
       "section": "Pitfalls",
       "text": "- Using `action` to catch exact commands misses variants. Fix: use `action-text` condition with a regex, and keep `action` for fuzzy intent.",
       "evidence": "tested",
-      "date": "2026-10-19",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-10-19 prod v37"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-10-19 prod v37"
     },
     {
       "page": null,

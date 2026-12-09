@@ -129,11 +129,11 @@
       "section": "How it works in play",
       "text": "- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead.",
       "evidence": "tested",
-      "date": "2026-11-17",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
     },
     {
       "page": null,
@@ -161,7 +161,18 @@
       "page": null,
       "item": "party-area",
       "section": "How it works in play",
-      "text": "- Not tested yet: the effect alone with no competing travel or arrival (action text \"I wait\"), on v38, and alone to an area of a different location.",
+      "text": "- Tested (v38, prod, round 6, Dec 9, 2026): set to an area of another location, the party traveled there (travel card), a party member came along, the scene cast changed, and the location's faction was discovered.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "How it works in play",
+      "text": "- Not tested yet: the effect alone with no competing travel or arrival (action text \"I wait\").",
       "evidence": "untested",
       "date": null,
       "branch": null,
@@ -196,11 +207,11 @@
       "section": "Pitfalls",
       "text": "- Do not key one-shot moves on the old area; use `party-location`.",
       "evidence": "tested",
-      "date": "2026-11-17",
+      "date": "2026-12-09",
       "branch": "prod",
-      "engine": "v37",
-      "retest_due": true,
-      "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
     },
     {
       "page": null,

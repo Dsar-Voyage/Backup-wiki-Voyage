@@ -41,8 +41,9 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - The engine applies the player's own movement before triggers run. On travel turns, planning-phase conditions were checked before the engine traveled and planning-phase scripts after it (Nov 2026; field notes v36-v37). [tested v37 2026-11] [retest due]
 - Triggers read the state from before the turn; an event gated on the party's place starts the turn after arrival (field notes, v37). [tested v37] [retest due]
 - The engine's own travel can label an in-transit scene with an unrelated place for a turn; triggers reading the place see the wrong one that turn (v37, 2026-10-27). [tested v37 2026-10-27] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): the area id matched; the area name never did (it also warns `invalid-reference` at validation). [tested prod v38 2026-12-09]
 
-Still needs a live test: id vs name on prod v38; an "I leave" action on alpha. [not yet tested]
+Still needs a live test: an "I leave" action on alpha. [not yet tested]
 
 ### Pitfalls
 
@@ -61,3 +62,4 @@ Evidence:
 - Wiki the “Trigger phases and same-turn order” article: movement runs before triggers (Nov 2026 logs).
 - Wiki the “When a party member or companion is missing from the scene” article, the “Working with the v38 entity format” article: ids on v38 (live beta test, Dec 2026).
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: typed `party-area` loggers for nine areas (two same-name) and `check()` reads every turn; `"Wilderness"` values; arrival-turn and narration mismatches.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 2-6.

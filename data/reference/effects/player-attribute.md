@@ -41,7 +41,9 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a start
 
 Tested on prod, engine v38 (Dec 8-9, 2026): with `progressionSettings.maxAttributeValue` set to 20, a `set` of 40 gave 20. So the setting caps the value. (`maxAttributeValue` is separate from `attributeSettings.maxStartingAttribute`, which caps premade characters' starting attributes.)
 
-Not tested yet: `add` and `subtract` results on the character sheet, interaction with attribute points the player already spent, and `target`.
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` 3 took strength 8 to 11 and `subtract` 2 took dexterity 8 to 6 on the sheet at once; the strength check modifier went from -5 to +2.
+
+Not tested yet: interaction with attribute points the player already spent, and `target`.
 
 ## Pitfalls
 
@@ -55,7 +57,7 @@ Same shape on prod, beta and alpha. The patch notes say progression triggers can
 
 ## Related
 
-- [`player-skill`](player-skill.md), [`player-level`](player-level.md), `player-resource`
+- [`player-skill`](player-skill.md), [`player-level`](player-level.md), [`player-resource`](player-resource.md)
 - [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
 - `../settings/progressionSettings.md`
 
@@ -65,3 +67,4 @@ Same shape on prod, beta and alpha. The patch notes say progression triggers can
 - Wiki "Levels, XP, abilities and resources": starter-world validation (draft and publish, Dec 8, 2026).
 - Live play, private production test world, engine v38, Dec 8-9, 2026: `maxAttributeValue` 20 capped a `set` of 40.
 - Patch note prod Sep 14, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 8.

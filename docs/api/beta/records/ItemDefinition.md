@@ -77,7 +77,11 @@ Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2
 
 Oct 2026 live tests of trigger-run shops; field notes (v37): the narrator can hand items over itself and shops charged twice when a shop trigger and the engine's item update both read the same purchase; guard items and traits separately. [tested v37 2026-10] [retest due]
 
-Not tested yet: `pickCount`, tier `bonusPolicy` limits (not enforced by the validator), `mediaContent` display, `target: allPlayers` effects. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): a Tide Charm with `bonuses` persuasion +2 (`pickCount` 3) and charisma +1 showed "persuasion +2" and "Charisma +1" on its card, rarity "Special", slot "Trinket · Neck"; no x3 was visible. Equipping it raised charisma 8 to 9. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `mediaContent` did not show on the item card; it was only in the game state. [tested prod v38 2026-12-09]
+- Probe (POST /validate, prod, round 6, Dec 9, 2026): `pickCount` must be a positive whole number: 0, -1 and 1.5 are `item-tier` errors ("Bonus pick counts must be positive safe whole numbers."), "2" a schema error. [validator 2026-12-09]
+
+Not tested yet: what `pickCount` changes (nothing visible in round 6), tier `bonusPolicy` limits (not enforced by the validator), `target: allPlayers` effects. [not yet tested]
 
 ### Pitfalls
 
@@ -96,5 +100,6 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct 2026 shop tests.
 - Field notes.
 - Patch notes via the items article.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 2: pickCount not visible, mediaContent not displayed, Trinket/Neck slot.
 
 Key rule: `category` must match an item category id exactly. In the blank world those are `Armor`, `Consumable`, `Currency`, `Tool` and `Weapon`; lower-case `"weapon"` drew a validator warning. [validator]

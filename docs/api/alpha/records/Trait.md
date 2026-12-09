@@ -91,11 +91,14 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 Live play (Oct 2026 test world; Dec 8-9, 2026 private production test world, v38): [tested prod v38 2026-12-09]
 
 - The creator enforced `unlockedBy`: picking one trait hid every trait whose `unlockedBy` did not include it (Oct 2026). Field notes (v37): a gated step appears and disappears live; categories whose traits are all locked show as steps only once something unlocks them. [tested v37 2026-10] [retest due]
-- Narrator reads limit: the Voyage team reported only the first 1,000 characters of `traitNarrativeEffects` are read. A Dec 2026 test placed a rule after character 1,040 of a 1,110-character text; it was still followed on 2 of 6 turns, so the cut may be looser. Put the rules first. [tested prod v38 2026-12]
+- Narrator reads limit: the Voyage team reported only the first 1,000 characters of `traitNarrativeEffects` are read. A Dec 2026 test placed a rule after character 1,040 of a 1,110-character text; it was still followed on 2 of 6 turns, so the cut may be looser. Round 6 saw a rule after character 1,500 followed (see below). Put the rules first anyway. [tested prod v38 2026-12]
 - A `player-traits` add of a trait never reached the character while a lore entry had the same name (Oct 2026, pre-v38); in the Dec 2026 v38 test it worked. [tested prod v38 2026-12]
 - Field notes (v37): traits added by a trigger grant no starting items; put the items on the trait the player picked. [tested v37] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): traits in `levelUpTraitPool` were offered under "Unlockable Traits" at level-up picks (picks came at levels 10 and 20, not 30). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): a rule after character 1,500 of one trait's narrative effects was followed on 4 of 8 turns, always together with a rule at character 480 of another trait; neither appeared after the traits were removed. This contradicts the reported 1,000-character read. [tested prod v38 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: a trait with a `characterLevel` 5 requirement (Veteran Pilot) ignored clicks in the creator, but every card ignored the test tool's clicks. [tested prod v38 2026-12-09]
 
-Not tested yet: `levelUpTraitPool` picks, `requirements` on traits in the creator, `resistances` and `vulnerabilities` effects. [not yet tested]
+Not tested yet: `requirements` on traits in the creator, `resistances` and `vulnerabilities` effects. [not yet tested]
 
 ### Pitfalls
 
@@ -114,5 +117,6 @@ Evidence:
 - Live play: Oct 2026 creator test; private production test world, engine v38, Dec 8-9, 2026.
 - Field notes and "Names and records". Platform guidance on the 1,000-character read via the wiki.
 - Patch notes: Prod Sep 14, Sep 21; Alpha Jul 8, 2026.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 11, M6 step 9, M8 step 0.
 
 Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

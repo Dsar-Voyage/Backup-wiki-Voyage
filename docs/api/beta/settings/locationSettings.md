@@ -70,7 +70,9 @@ From field notes live tests (Heroes engine v36 beta, Sept 2026; v37 later) and a
 
 Conflict on feathering: see Branch notes. [tested beta v36 2026-09-24] [retest due]
 
-Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`, and `encountersEnabled: true` with the new v38 engine. [not yet tested]
+- Tested (v38, prod, round 6, Dec 9, 2026): `encountersEnabled` true on v38: travel encounters happened (a named traveler, and bandits on another road). [tested prod v38 2026-12-09]
+
+Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance`, `newRegionGenerationEnabled`. [not yet tested]
 
 ### Pitfalls
 
@@ -88,3 +90,4 @@ Evidence:
 - `POST /validate` probes Dec 8, 2026: `regionSize` 0 and -1 (wiki ai-instructions).
 - Field survey, 2 real worlds per branch.
 - Live play, Sept 2026 test world (wiki ai-instructions: travel and encounter tests); field notes.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 and M8 step 4.

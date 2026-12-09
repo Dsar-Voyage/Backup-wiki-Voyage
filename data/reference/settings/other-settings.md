@@ -4,7 +4,7 @@ kind: setting
 title: "otherSettings"
 branches: [prod, beta, alpha]
 status: tested
-tested: 2026-11-13 v37 (field notes; branch not recorded)
+tested: 2026-12-09 prod v38; 2026-11-13 v37 (field notes; branch not recorded)
 updated: 2026-12-09
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/ai-instructions.html
@@ -50,7 +50,10 @@ Blank-world value; validated at draft and publish on prod, beta and alpha (2026-
 - **`visualNovelModeByDefault`**: patch notes only. New worlds open in Visual Novel Mode (Prod Sep 28); since Dec 5 a player's own choice carries over to every game they start, so the world default applies only until they choose.
 - **`alwaysRunNPCIntents`**: patch notes only. Off in new worlds and remixes, on in existing worlds (Alpha Nov 16); cannot be changed during a live game (Prod Nov 19). Since late 2026 intents handle combat, so empty intents after a fight are expected.
 
-Not tested yet: `visualNovelModeByDefault` false in a new game, `alwaysRunNPCIntents` true vs false effect on non-combat turns, and the health formula on prod v38 (the formula comes from v37 notes).
+- Tested (v38, prod, round 6, Dec 9, 2026): the health formula holds: weak level 3 = (12 x 3 + 66) x 0.5 = 51; trivial level 3 = 102 x 0.15 = 15.3, shown 15; weak level 40 = 546 x 0.5 = 273; average level 1 = 78; other average NPCs 90.
+- Tested (v38, prod, round 6, Dec 9, 2026): with `alwaysRunNPCIntents` true, the NPC intent model result held `Intents []` on every non-fight turn read.
+
+Not tested yet: `visualNovelModeByDefault` false in a new game (an account setting), `alwaysRunNPCIntents` true vs false on the same world.
 
 ## Pitfalls
 
@@ -78,3 +81,4 @@ Same defaults and validator answers on prod, beta and alpha (2026-12-08, no diff
 - Field survey, 2 real worlds per branch.
 - Patch notes: Beta May 21, Alpha Nov 16, Prod Nov 17, Beta Nov 18, Prod Nov 19, Prod Sep 28, Prod Dec 5.
 - Field notes: NPC health formula (v37, Nov 13, 2026), `healthMultiplier` (Nov 23, 2026).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M7 step 1, M4 step 5, M8 step 10.

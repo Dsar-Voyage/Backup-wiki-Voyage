@@ -3,10 +3,10 @@ id: effect/party-next-step-set
 kind: effect
 title: "party-next-step-set"
 branches: [prod, beta, alpha]
-status: documented
-tested: none
+status: tested
+tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [patch-note]
+published_because: [tested, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html
 ---
 # party-next-step-set
@@ -35,7 +35,9 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ## How it works in play
 
-Not tested yet in this wiki's sources. Test plan: set it from a trigger, read the Next Step line in play, set a second one and confirm it replaces the first, then clear it, and compare `source: objective` with `source: narrative-event`. The wiki's quest guide and its narrative-event guide list the effect with `source: "objective"` and `source: "narrative-event"`.
+- Tested (v38, prod, round 6, Dec 9, 2026): the line above the action box reads "Objective: ..."; only one line shows, and the party step replaced the quest's step. With `source: "narrative-event"` it showed an "Open active quest" button, was stored under Party > Next Step > Text, and stayed after the event ended. `quest-next-step-clear` also removed it.
+
+Not tested yet: length limits in play.
 
 ## Pitfalls
 
@@ -58,3 +60,4 @@ Same on prod, beta and alpha. The Next Step display was announced on beta Jun 29
 
 - Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
 - Patch note: beta Jun 29, 2026 (Next Step display; the “Quests and story arcs” article).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 step 5, M2 step 7.

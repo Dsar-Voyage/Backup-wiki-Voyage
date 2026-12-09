@@ -32,18 +32,19 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 ### How it works in play
 
 - Tested (field notes, v37, 2026-10-19): regex values take no flags; spell case as `[Ss]kip`. [tested prod v37 2026-10-19] [retest due]
-- In a script, `check({type:'action-text'})` returns entries shaped `'Name: action'`, so never anchor a pattern with `^`. [tested prod v37 2026-10-19] [retest due]
-- An always-true `action-text` regex runs on every turn (travel turns too) and moves the trigger into the planning phase. [tested prod v37 2026-10-19] [retest due]
-- A pattern reads words, not intent: "killing time" matched a violence pattern, and "I will not take a job that kills civilians" counted as a crime. Add negative lookaheads for idioms you find. [tested prod v37 2026-10-19] [retest due]
-- Heavy every-turn scripts can stand down on a skip turn with a typed `action-text` `notContains` `"kip"` condition. [tested prod v37 2026-10-19] [retest due]
+- In a script, `check({type:'action-text'})` returns entries shaped `'Name: action'`, so never anchor a pattern with `^`. [tested prod v38 2026-12-09]
+- An always-true `action-text` regex runs on every turn (travel turns too) and moves the trigger into the planning phase. [tested prod v38 2026-12-09]
+- A pattern reads words, not intent: "killing time" matched a violence pattern, and "I will not take a job that kills civilians" counted as a crime. Add negative lookaheads for idioms you find. [tested prod v38 2026-12-09]
+- Heavy every-turn scripts can stand down on a skip turn with a typed `action-text` `notContains` `"kip"` condition. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): case-sensitive. `equals` with the exact text, an anchored regex and `notContains` matched; lowercase `equals`/`contains` and an uppercase keyword did not. The story log showed the action unchanged. [tested prod v38 2026-12-09]
 
-Still needs a live test: behavior on v38; multiplayer per-character action reads. [not yet tested]
+Still needs a live test: multiplayer per-character action reads. [not yet tested]
 
 ### Pitfalls
 
 - Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). One oversized value made the engine discard every trigger mutation of that phase ("Trigger mutations discarded ... exceeds the 100 character limit"), and the draft validator once missed it (field notes, v37, 2026-10-19). Fix: keep `len(json.dumps(value)) - 2 <= 100`. [tested prod v37 2026-10-19] [retest due]
-- Case-insensitive flags such as `(?i)` are not supported. Fix: `[Ss]kip`. [tested prod v37 2026-10-19] [retest due]
-- Anchored patterns never match in a script's `check` because of the `Name:` prefix. [tested prod v37 2026-10-19] [retest due]
+- Case-insensitive flags such as `(?i)` are not supported. Fix: `[Ss]kip`. [tested prod v38 2026-12-09]
+- Anchored patterns never match in a script's `check` because of the `Name:` prefix. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
@@ -54,3 +55,4 @@ Evidence:
 - Live play, v37 (field notes, Oct 19, 2026): operators, no regex flags, `Name: action` format, always-true regex.
 - Wiki the “Trigger scripts: how they run and how they fail” article: multiplayer `perCharacter` (alpha, Nov 18, 2026).
 - Not re-tested on v38.
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 step 8: case-sensitive matching.

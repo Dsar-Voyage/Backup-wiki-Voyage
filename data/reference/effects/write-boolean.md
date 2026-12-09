@@ -43,7 +43,7 @@ Tested (Nov-Dec 2026):
 - A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it.
 - Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth.
 
-Not tested yet: `toggle`.
+- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` on a never-written key gave true; a second toggle gave false. Same-turn readers did not see either.
 
 ## Pitfalls
 
@@ -58,7 +58,7 @@ Same shape on prod, beta and alpha.
 
 ## Related
 
-- [`write-number`](write-number.md), `write-string`, `write-array`
+- [`write-number`](write-number.md), [`write-string`](write-string.md), [`write-array`](write-array.md)
 - [``read-boolean` condition`](../conditions/read-boolean.md)
 - [``NarrativeEvent` record`](../components/narrative-event.md)
 - [`Trigger phases and same-turn order`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html), [`Trigger recipes`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-recipes.html)
@@ -68,3 +68,4 @@ Same shape on prod, beta and alpha.
 - Validator probe, prod/beta/alpha, Dec 8, 2026; trigger-builder and event examples validated at draft and publish.
 - Wiki "Trigger phases" and "Trigger recipes": same-turn visibility, unwritten key tests (Nov-Dec 2026, prod and beta).
 - Field notes and field notes: effect objects apply after scripts; 10-effect cap lost flags (v36, v37).
+- Live play, private production test world (engine v38), round 6, Dec 9, 2026: M3 steps 2, 4.

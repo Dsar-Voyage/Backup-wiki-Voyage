@@ -31,10 +31,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -151,10 +152,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -242,7 +244,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-12-09 alpha v39 (rev 3)",
+   "tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -284,6 +286,23 @@
     "tested",
     "official",
     "patch-note"
+   ]
+  },
+  {
+   "kind": "component",
+   "folder": "components",
+   "slug": "objective",
+   "title": "Objective",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
    ]
   },
   {
@@ -366,10 +385,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official"
    ]
   },
@@ -440,10 +460,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -632,10 +653,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -687,10 +709,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -741,10 +764,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -759,10 +783,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -833,10 +858,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -889,7 +915,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-09-24 beta v36 (field notes; no later live test)",
+   "tested": "2026-12-09 prod v38; 2026-09-24 beta v36 (field notes; no later live test)",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -926,7 +952,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-11-13 v37 (field notes; branch not recorded)",
+   "tested": "2026-12-09 prod v38; 2026-11-13 v37 (field notes; branch not recorded)",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -963,10 +989,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official"
    ]
   },
@@ -1017,10 +1044,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "official",
     "patch-note"
    ]
@@ -1091,7 +1119,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-10-19 prod v37",
+   "tested": "2026-12-09 prod v38; 2026-10-19 prod v37",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1109,7 +1137,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-10-19 prod v37",
+   "tested": "2026-12-09 prod v38; 2026-10-19 prod v37",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1164,7 +1192,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-12-09 alpha v39 (rev 3)",
+   "tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1181,7 +1209,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-10 prod v37",
+   "tested": "2026-12-09 prod v38; 2026-10 prod v37",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1197,10 +1225,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1214,10 +1243,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1250,7 +1280,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-11-14 prod v37",
+   "tested": "2026-12-09 prod v38; 2026-11-14 prod v37",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1267,10 +1297,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1285,7 +1316,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-12 prod v38",
+   "tested": "2026-12-09 prod v38; 2026-12 prod v38",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1302,10 +1333,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1355,10 +1387,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1372,10 +1405,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1408,7 +1442,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-12-09 alpha v39 (rev 3)",
+   "tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1425,7 +1459,24 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)",
+   "tested": "2026-12-09 prod v38; 2026-12 prod v38; 2026-12-09 alpha v39 (rev 3)",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "condition",
+   "folder": "conditions",
+   "slug": "party-realm",
+   "title": "party-realm",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1441,8 +1492,8 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "2026-10-19 prod v37",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38; 2026-10-19 prod v37",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1459,7 +1510,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-10 prod v37",
+   "tested": "2026-12-09 prod v38; 2026-10 prod v37",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1476,10 +1527,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1511,7 +1563,58 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-12 prod v38",
+   "tested": "2026-12-09 prod v38; 2026-12 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "condition",
+   "folder": "conditions",
+   "slug": "quest-status",
+   "title": "quest-status",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "condition",
+   "folder": "conditions",
+   "slug": "quests-completed",
+   "title": "quests-completed",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "condition",
+   "folder": "conditions",
+   "slug": "read-array",
+   "title": "read-array",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1545,7 +1648,24 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-11 prod v37",
+   "tested": "2026-12-09 prod v38; 2026-11 prod v37",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "condition",
+   "folder": "conditions",
+   "slug": "read-string",
+   "title": "read-string",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1579,10 +1699,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1650,7 +1771,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-10-27 prod v37 (clock push); v38 effect itself not tested",
+   "tested": "2026-12-09 prod v38; 2026-10-27 prod v37 (clock push)",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1687,7 +1808,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-10-24 prod v37 (trigger use); v38 not tested",
+   "tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1705,7 +1826,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-10-24 prod v37 (cleanup use); v38 not tested",
+   "tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (cleanup use)",
    "updated": "2026-12-09",
    "published_because": [
     "tested",
@@ -1811,10 +1932,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1828,10 +1950,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1917,10 +2040,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -1953,7 +2077,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated",
+   "tested": "2026-12-09 prod v38; 2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1970,7 +2094,7 @@
     "alpha"
    ],
    "status": "tested",
-   "tested": "2026-12-09 alpha v39 (rev 3), not isolated from engine travel",
+   "tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3), not isolated from engine travel",
    "updated": "2026-12-09",
    "published_because": [
     "tested"
@@ -1986,10 +2110,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -2003,11 +2128,29 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
+   "slug": "party-region",
+   "title": "party-region",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
    ]
   },
   {
@@ -2020,10 +2163,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -2055,10 +2199,11 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
    ]
   },
@@ -2078,6 +2223,23 @@
    "published_because": [
     "tested",
     "patch-note"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
+   "slug": "player-resource",
+   "title": "player-resource",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
    ]
   },
   {
@@ -2170,6 +2332,23 @@
   {
    "kind": "effect",
    "folder": "effects",
+   "slug": "quest-next-step-clear",
+   "title": "quest-next-step-clear",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
    "slug": "quest-next-step-set",
    "title": "quest-next-step-set",
    "branches": [
@@ -2177,11 +2356,46 @@
     "beta",
     "alpha"
    ],
-   "status": "documented",
-   "tested": "none",
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
    "updated": "2026-12-09",
    "published_because": [
+    "tested",
     "patch-note"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
+   "slug": "quest-objective-complete",
+   "title": "quest-objective-complete",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
+   "slug": "quest-objective-reveal",
+   "title": "quest-objective-reveal",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
    ]
   },
   {
@@ -2200,6 +2414,23 @@
    "published_because": [
     "tested",
     "patch-note"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
+   "slug": "quest-progress",
+   "title": "quest-progress",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
    ]
   },
   {
@@ -2259,6 +2490,23 @@
   {
    "kind": "effect",
    "folder": "effects",
+   "slug": "write-array",
+   "title": "write-array",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
    "slug": "write-boolean",
    "title": "write-boolean",
    "branches": [
@@ -2278,6 +2526,23 @@
    "folder": "effects",
    "slug": "write-number",
    "title": "write-number",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "status": "tested",
+   "tested": "2026-12-09 prod v38",
+   "updated": "2026-12-09",
+   "published_because": [
+    "tested"
+   ]
+  },
+  {
+   "kind": "effect",
+   "folder": "effects",
+   "slug": "write-string",
+   "title": "write-string",
    "branches": [
     "prod",
     "beta",
