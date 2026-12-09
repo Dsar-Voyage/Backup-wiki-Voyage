@@ -32,9 +32,9 @@ Official default [official]:
 
 ### Shape
 
-- Leaving out `instructions` fails with `Expecting string at 0.death.instructions`. Leaving out the whole setting fails too. [validator 2026-12-08]
-- An extra field (the wiki tried `resurrectionInstructions`) only draws the warning `game-state.schema.unknown-field` ("may have no effect"). [validator 2026-12-08]
-- No length limit for `instructions` appears in any source. [validator 2026-12-08]
+- Leaving out `instructions` fails with `Expecting string at 0.death.instructions`. Leaving out the whole setting fails too. [validator 2026-12-09]
+- An extra field (the wiki tried `resurrectionInstructions`) only draws the warning `game-state.schema.unknown-field` ("may have no effect"). [validator 2026-12-09]
+- No length limit for `instructions` appears in any source. [validator 2026-12-09]
 - Survey of 2 real worlds per branch: both carry both fields. [survey]
 
 ```json
@@ -75,9 +75,9 @@ Not tested yet: a party member or companion reaching 0 (field notes say companio
 
 ### Pitfalls
 
-- **Expecting a player-facing permadeath toggle.** There is none; set `permadeath` in the world. [validator 2026-12-08]
+- **Expecting a player-facing permadeath toggle.** There is none; set `permadeath` in the world. [validator 2026-12-09]
 - **Rewriting the health Resource and losing the death rules.** The blank health resource's `usageInstructions` say healing clears Near Death/Dying, that in non-permadeath games explicit healing can revive a Dead character but rest cannot, that in permadeath games a Dead character cannot be revived, and that Recover/Revive restore 35% of max health. Keep what your world needs when you edit it. [tested prod v38 2026-12-09]
-- **Missing `instructions`.** Validator error `Expecting string at 0.death.instructions`. Send an empty string if you want none. [validator 2026-12-08]
+- **Missing `instructions`.** Validator error `Expecting string at 0.death.instructions`. Send an empty string if you want none. [validator 2026-12-09]
 - **Old worlds.** The knock-out text became the default for new worlds in October; existing worlds keep what they saved. [tested prod v38 2026-12-09]
 - **Health losses follow the health resource's `usageInstructions`**, not the action-resolution instructions (`generateActionInfo`); a narrated injury counted as a deduction in tests. [tested prod v38 2026-12-09]
 

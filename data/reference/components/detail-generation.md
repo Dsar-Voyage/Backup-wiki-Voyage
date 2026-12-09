@@ -6,7 +6,7 @@ branches: [alpha]
 status: documented
 tested: 2026-12-09 alpha v39 (rev 3), indirect only
 updated: 2026-12-09
-published_because: [tested]
+published_because: [tested, official]
 ---
 # DetailGeneration
 

@@ -30,11 +30,6 @@
     "kind": "World record"
   },
   {
-    "title": "Transform",
-    "url": "../../alpha/records/Transform.html",
-    "kind": "World record"
-  },
-  {
     "title": "Area",
     "url": "../../alpha/records/Area.html",
     "kind": "World record"
@@ -1520,6 +1515,11 @@
     "kind": "Companion component"
   },
   {
+    "title": "SceneImages",
+    "url": "../../alpha/records/SceneImages.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "Secrets",
     "url": "../../alpha/records/Secrets.html",
     "kind": "Companion component"
@@ -1527,6 +1527,11 @@
   {
     "title": "Template",
     "url": "../../alpha/records/Template.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Transform",
+    "url": "../../alpha/records/Transform.html",
     "kind": "Companion component"
   },
   {

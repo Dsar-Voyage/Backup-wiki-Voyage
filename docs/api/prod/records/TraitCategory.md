@@ -64,13 +64,13 @@ Not tested yet: `maxSelections` enforcement for subcategories, skip of empty cat
 
 ### Pitfalls
 
-- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-08]
+- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-09]
 - A category with all traits locked by `unlockedBy` appears only once something unlocks it. [not yet tested]
 - Keep `traits` ids exact; broken ids are warnings only. [not yet tested]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-08]
+- Same on all branches. [validator 2026-12-09]
 
 Evidence:
 - Validator: empty TraitCategory, starter world cases, Dec 8, 2026; survey 32 categories (10 with `subcategories`).

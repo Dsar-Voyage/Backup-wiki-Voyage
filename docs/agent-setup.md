@@ -10,7 +10,7 @@ Ask the creator which environment the world lives on. Most worlds are on product
 | --- | --- | --- | --- |
 | prod | `https://api.aidungeon.com/creator/v1` | V38 rev 7 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/prod/ |
 | beta | `https://api-beta.aidungeon.com/creator/v1` | V38 rev 7 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/beta/ |
-| alpha | `https://api-alpha.aidungeon.com/creator/v1` | V39 rev 2 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/ |
+| alpha | `https://api-alpha.aidungeon.com/creator/v1` | V39 rev 3 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/ |
 
 Also ask for the world’s shortId (the code in its Voyage link). If there is no world yet, say so in the instruction file (step 4) and follow the "New world" steps below; never create a world without the creator’s explicit go.
 

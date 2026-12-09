@@ -54,14 +54,14 @@ Patch notes (not tested): description shows on an info icon (Prod Nov 9); a worl
 
 ### Pitfalls
 
-- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-08]
+- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-09]
 - Keep one `isHealth` resource and avoid ids that differ only in case (alpha fixed this Nov 13; prod/beta notes silent). [not yet tested]
 - Test changes in a new game: running games keep their old resources. [not yet tested]
 - A clamp on a narrator-changed resource belongs in the planning phase of the next turn. [not yet tested]
 
 ### Branch notes
 
-- Same on all branches. Alpha-only notes: health-bar styling follows the health flag (Nov 13), fewer broken bars on renames (Dec 1). [validator 2026-12-08]
+- Same on all branches. Alpha-only notes: health-bar styling follows the health flag (Nov 13), fewer broken bars on renames (Dec 1). [validator 2026-12-09]
 
 Evidence:
 - Validator probe of empty Resource, example validated, Dec 8, 2026; blank-world snapshot (`health`); survey 7 records.

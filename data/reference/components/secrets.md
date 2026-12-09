@@ -6,7 +6,7 @@ branches: [alpha]
 status: tested
 tested: 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-09
-published_because: [tested]
+published_because: [tested, official]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ---
 # Secrets

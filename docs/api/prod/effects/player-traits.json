@@ -76,7 +76,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/player-traits.md",
   "claims": [
     {
@@ -85,7 +85,7 @@
       "section": "What it is",
       "text": "A trigger effect that adds a trait to the player, removes one, or replaces the whole set. A creator uses it to grant a path or drawback at a story beat, or to imply a trait from a choice.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -96,7 +96,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `value` is a `Trait` id on v38.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -107,7 +107,7 @@
       "section": "Fields",
       "text": "The prod validator accepts player-traits with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -118,7 +118,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -129,7 +129,7 @@
       "section": "Shape",
       "text": "No source says which players an effect reaches when `target` is left out.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -244,7 +244,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha. `player-traits` is also a condition type (``player-traits` condition`).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "prod",
       "engine": null,
       "retest_due": false

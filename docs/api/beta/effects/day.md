@@ -37,7 +37,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 - **The narration moves the clock too.** Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed). [tested prod v37 2026-10-27] [retest due]
 - **Timing.** A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only. [tested prod v37 2026-10-27] [retest due]
 - **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1. [tested prod v37 2026-10-27] [retest due]
-- **Function values.** The validator lists a function as a value; a world file cannot send one. Untested whether a script can push one. [validator 2026-12-08]
+- **Function values.** The validator lists a function as a value; a world file cannot send one. Untested whether a script can push one. [validator 2026-12-09]
 
 ### Branch notes
 

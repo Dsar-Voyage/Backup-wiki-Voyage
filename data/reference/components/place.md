@@ -78,7 +78,7 @@ Not tested yet: the journal's World lists (Regions, Locations) for places; the s
 
 ## Related
 
-[`Realm` record](realm.md), [`Region` record](region.md), [`Location` record](location.md), [`Area` record](area.md), [`Name` record](name.md), [`Description` record](description.md), [`Transform` record](transform.md), [`Discovery` record](discovery.md), [`PlacePaths` record](place-paths.md), `SceneImages` record, [`Secrets` record](secrets.md), [`DetailGeneration` record](detail-generation.md), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
+[`Realm` record](realm.md), [`Region` record](region.md), [`Location` record](location.md), [`Area` record](area.md), [`Name` record](name.md), [`Description` record](description.md), [`Transform` record](transform.md), [`Discovery` record](discovery.md), [`PlacePaths` record](place-paths.md), [`SceneImages` record](scene-images.md), [`Secrets` record](secrets.md), [`DetailGeneration` record](detail-generation.md), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html)
 
 ## Evidence
 

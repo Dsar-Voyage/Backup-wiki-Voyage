@@ -8,13 +8,19 @@
     "visualNovelModeByDefault": true,
     "alwaysRunNPCIntents": false
   },
-  "last_checked": "2026-12-08T15:22:00Z",
+  "last_checked": "2026-12-09T18:34:34Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
+      "alwaysRunNPCIntents": {
+        "count": 1,
+        "types": {
+          "boolean": 1
+        }
+      },
       "npcHealthPerLevel": {
         "count": 2,
         "types": {

@@ -10,7 +10,7 @@ A faction is a group (a guild, a house, a gang) that NPCs belong to and regions 
 
 ### Where it lives
 
-- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-08]
+- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-09]
 - Alpha: `Faction` holds only `factionType`; text lives in `Name` record, `Description` record, `Secrets` record, `Discovery` record, optional `Transform` record on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with `FactionPresence` record. A faction entity has no `Place`. [validator 2026-12-09]
 - Not a world definition: no `Template`. Creator-editable. [official]
 ### Fields
@@ -40,24 +40,6 @@ Starter example (validated with the starter world) [validator]:
    },
    "Discovery": {
     "initialKnown": true
-   },
-   "Transform": {
-    "position": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "rotation": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "scale": {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    },
-    "parentId": "loc00001"
    }
   }
  }
@@ -95,8 +77,8 @@ Not tested yet: how faction text steers the narrator, `Region.factions` and `Loc
 
 ### Pitfalls
 
-- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-08]
-- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-08]
+- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-09]
+- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-09]
 - `known-entity` accepts a faction id. A faction never named in the story stays undiscovered. [tested prod v38 2026-12-09]
 
 ### Branch notes

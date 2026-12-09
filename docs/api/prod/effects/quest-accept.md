@@ -34,7 +34,7 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 
 ### Pitfalls
 
-- A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself. [validator 2026-12-08]
+- A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself. [validator 2026-12-09]
 - Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested prod v38 2026-12-09]
 - Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested prod v38 2026-12-09]
 

@@ -15,6 +15,7 @@ A region is one cell of Voyage's world map: it has a position, usually one squar
 - Triggers: `known-entity`, `party-region` (effect and condition), `npc-region` (matches by id), `location-move` (a location can move into a region). [official]
 ### Fields
 
+- <a id="f-record-Region-parentRealm"></a>`parentRealm` (string; optional; seen in 765 surveyed records [survey])
 - <a id="f-record-Region-name"></a>`name` (string; optional)
 - <a id="f-record-Region-basicInfo"></a>`basicInfo` (string; optional): 4,000 characters at publish, 6,000 in a draft.
 - <a id="f-record-Region-x"></a>`x` (number; optional): Finite numbers (`game-state.invariant.invalid-map-number`: "x must be a finite number.").
@@ -33,31 +34,19 @@ Starter example (validated with the starter world) [validator]:
  "regn0001": {
   "id": "regn0001",
   "components": {
-   "Region": {},
+   "Region": {
+    "parentRealm": "realm001",
+    "gridPosition": {
+     "x": 0,
+     "y": 0
+    }
+   },
    "Place": {},
    "Name": {
     "name": "Saltmarsh Coast"
    },
    "Description": {
     "text": "A windy coast of marsh and fishing villages."
-   },
-   "Transform": {
-    "position": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "rotation": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "scale": {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    },
-    "parentId": "realm001"
    },
    "Discovery": {
     "initialKnown": true
@@ -89,7 +78,7 @@ Starter example (validated with the starter world) [validator]:
 
 The alpha shape of the same region, revision 2 (validated on alpha, 0 errors, 0 warnings, 2026-12-08), is in the wiki region-maps article: `Region`, `Place`, `Name`, `Description`, `Transform` with `parentId` of the realm, `Discovery`, optional `SceneImages.map`, `Secrets`, `NPCLevelRange`, `FactionPresence`. Revision 3 (alpha, 2026-12-09): `Region: {"parentRealm": "realm001"}` and no `Transform` (a `Transform` on a region fails at import: "can only supply components.Transform.position.x and y on a Location"); placement is `Region.gridPosition` with whole-number `x` and `y`, one region per cell per realm (alpha agent guide). A revision-2 region at `Transform.position.x` 100 was converted to `gridPosition` (1, 0). [validator 2026-12-09]
 
-Region art upload: target `REGION_MAP_IMAGE`, at least 600 x 600, 1000 x 1000 recommended, at most 5 MiB (PNG, JPEG, WebP). [validator 2026-12-08]
+Region art upload: target `REGION_MAP_IMAGE`, at least 600 x 600, 1000 x 1000 recommended, at most 5 MiB (PNG, JPEG, WebP). [validator 2026-12-09]
 
 ### How it works in play
 
@@ -103,15 +92,15 @@ Not tested yet: Studio region reveal, region discovery by mention on alpha, regi
 
 ### Pitfalls
 
-- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-08]
-- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-08]
+- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-09]
+- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-09]
 - Feathering on makes regions look blurred at the edges; check older worlds. [tested prod v38 2026-12-09]
 - On alpha there are no `x` and `y`. Revision 2 used `Transform.position`; revision 3 uses `Region.gridPosition` (whole numbers) and the parent in `Region.parentRealm`. [tested alpha]
 - Players see no hidden region art at first; plan the opening view. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- prod and beta (v38): fields above. [validator 2026-12-08]
+- prod and beta (v38): fields above. [validator 2026-12-09]
 - alpha (v39): split into components; notes in Where it lives. Compatibility revision 3 (seen 2026-12-09): `parentRealm` and `gridPosition` in `Region`, server-managed `Transform`. A `factions` list inside `Region` fails ("Expecting EmptyPlaceRole"). [validator 2026-12-09]
 - Patch notes by branch: region discovery Alpha Oct 28, Beta Oct 29, Prod Nov 2; Studio region reveal Alpha Nov 20, Beta Nov 30, Prod Dec 2, 2026. [patch note, untested]
 

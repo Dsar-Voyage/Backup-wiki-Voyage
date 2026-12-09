@@ -44,7 +44,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`tier`, `level`, `faction`, `initialRelationship`, `basicInfo`, `hiddenInfo`, `gender`, `visualDescription`, `personality`, `damageModifier`, `damageReductionModifier` on `NPCType` all drew `game-state.schema.unknown-field` on every branch. [validator 2026-12-08]
+`tier`, `level`, `faction`, `initialRelationship`, `basicInfo`, `hiddenInfo`, `gender`, `visualDescription`, `personality`, `damageModifier`, `damageReductionModifier` on `NPCType` all drew `game-state.schema.unknown-field` on every branch. [validator 2026-12-09]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -73,7 +73,7 @@ Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` va
 
 ### Pitfalls
 
-- `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id. [validator 2026-12-08]
+- `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id. [validator 2026-12-09]
 - `npc-type` condition with a name warns `references missing npc-types`; use the id. [not yet tested]
 - No effect changes an NPC's type. [not yet tested]
 - On converted v38 worlds an NPC and an NPC type with the same name got generated ids; link by id. [not yet tested]

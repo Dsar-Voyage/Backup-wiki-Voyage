@@ -6,7 +6,7 @@
     "permadeath": false,
     "instructions": "Narrate the character getting knocked out rather than dying. The next day, they wake healed in a nearby city with their party, memories intact and every item still in their possession. The knockout should feel like a hard stop and a clean rescue, and then let them continue their adventure from the city."
   },
-  "last_checked": "2026-12-08T15:21:57Z",
+  "last_checked": "2026-12-09T18:34:30Z",
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,

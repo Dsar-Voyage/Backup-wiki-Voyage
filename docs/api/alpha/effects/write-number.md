@@ -44,7 +44,7 @@ Not tested yet: `multiply` and `divide` (division by zero), and negative or frac
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-08]
+Same shape on prod, beta and alpha. [validator 2026-12-09]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

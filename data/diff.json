@@ -1,30 +1,30 @@
 {
   "format_version": 1,
   "source_sha256": {
-    "data/fields/alpha.json": "f1fd6a8617caa6b0059b0c1e7f14cb56e0844ff82ec1f3b83b001fab02a40ab3",
-    "data/fields/beta.json": "deb45b5abbbf50781aec62af8d5c11572d293e14747f89976f4258cdd2f6456d",
-    "data/fields/prod.json": "2f3fc9a8b33963ea44a8a9043738f782d33f0bbf7f6c66f249eef06ca641da7b",
-    "skeleton/alpha/version.json": "7a65a9474831e36f9d0400accd90c0833e0073437149ed7384145de8757e425a",
-    "skeleton/alpha/world.json": "b8c95bf0a0b9954baf174ff21b79d299a82b0f04234721b8ce2ed0ff227069a3",
+    "data/fields/alpha.json": "d88ec525ee9e535ebf5fca34a744b28dd72ba58c1a176a1b7da5661d651043d9",
+    "data/fields/beta.json": "94ff28f55391df25ec8cef13611d8bc8b78047132175089e7672b30a802e688c",
+    "data/fields/prod.json": "d656def207e8f0fb5f511ca03e84e32653efdb2072f41d8aec4b5be99d405a0c",
+    "skeleton/alpha/version.json": "d17016eb666c833707996224c0f861f3f8cfd75e734cc636cd689efb0159b16c",
+    "skeleton/alpha/world.json": "50ae1d54c671a51ff671ff8aa88bfb6d2028168196c31ce3fdebaf2d303ed29e",
     "skeleton/beta/version.json": "ac45490638733bc2b8a49073fb347e12857c7b087db1b7ac46fe861184fbe1cb",
     "skeleton/beta/world.json": "335b6ae635b94212785f3f37734a7d2459ef87ceeb67ffc198152cbc9db6b055",
     "skeleton/prod/version.json": "44e23ff32d085c0cfd0e2485a06ea41e477147322d0a8516e72965e49263a490",
     "skeleton/prod/world.json": "335b6ae635b94212785f3f37734a7d2459ef87ceeb67ffc198152cbc9db6b055",
-    "sources/alpha/agent-guide.md": "426684a3f6d06443373102bafce566c21cb270845ae548f0c00f125b15e25048",
+    "sources/alpha/agent-guide.md": "9c5a23c82bbe6ddaaa6ff2bea314e3f8b63d6de806c97f3850a8e2bce8490ab0",
     "sources/alpha/examples/conditions.json": "0cc617f4ce02ab61e199541334a9ef44f7b4582f17f5865fc41c974357c4bde3",
     "sources/alpha/examples/effects.json": "1661bcd2fcaeddafc4141e1c5de33aaa667d564c9bbe8331ed2149c0ec5388b6",
-    "sources/alpha/examples/features.json": "1709f02214fec423f5b469596fe1ba0688a9bf09195b8a908537e6b8ac6256a4",
-    "sources/alpha/examples/links.json": "7dfb94f2e1fe24996a17e4508ae631c006562c8c8062651f6228eade737f11e9",
-    "sources/alpha/examples/starter.json": "392451be02c4a9ac22ae0c4c227eac660ea8546f4991f4dc826ab3898854616f",
+    "sources/alpha/examples/features.json": "5f61e31c1463d03a479e55a77a6278aa90fd374c066a4feff07a036e08d0fc56",
+    "sources/alpha/examples/links.json": "7d42edf2d97c03b51c2c918900f414845d935a331fcef84ac2fe6d599201939f",
+    "sources/alpha/examples/starter.json": "acee052eab0b22e2a1bab5707c8c2d820ab82179b0822fa32adf859872f48c02",
     "sources/alpha/examples/vocab.json": "a246793471755dc5b087e24d0b93d4e53e86b73eff6833bf5ebd415a8bb9b385",
-    "sources/alpha/openapi.json": "e297648673bd26dbe2948896e63eae2714e01362242852ec7420b9eeb4c0e33e",
+    "sources/alpha/openapi.json": "a655523e64d5cbec7739ae1eea67013dc07bc71e748fdb988f4bdc0827b88c80",
     "sources/alpha/probes/Ability.json": "e0ec23a53e0d9e763b86917913d988d1564e85a239fb0520caeaedcb26ca46d0",
     "sources/alpha/probes/Arc.json": "e85b54d51e06882a83a440f17d8a9902bb606813075dceab13205a287544979a",
     "sources/alpha/probes/Area.json": "91756908da72092cf9e7f656c054f181618bf5be1570cde693918358aff61029",
     "sources/alpha/probes/Faction.json": "0617ffb7b1dbfc887599c3a0460405c9f05b5e5f67dbe6b2d66e0b02cc9fb086",
     "sources/alpha/probes/GameMode.json": "8a5ad298916537747d8c7bdabd132a679230b3a997325482c4906870eba2e485",
     "sources/alpha/probes/ItemDefinition.json": "cb9a0cb1828e10599a2f1d101c4a8886072f8d26ddb71891caed230851e16e6f",
-    "sources/alpha/probes/Location.json": "47b62ee8839c14ce6d6ad47419eca447c913af22671a03d91eb99310a1ff1ceb",
+    "sources/alpha/probes/Location.json": "c5ece7bff6f00e9d3a4cc36b5fb4affffeea5bd87f710a23ee50b060148bd77b",
     "sources/alpha/probes/NarrativeEvent.json": "5fe6e081c57ea550ba926eea70265427604d9828f867b33286da05365b476759",
     "sources/alpha/probes/NPC.json": "2105663c3100afdf3b9cd3302be5376e15503fe2fa2bbca035362e0d6a3775a4",
     "sources/alpha/probes/NPCType.json": "b21050ffb7efb2b51e047816bb86e45d9f2f504e0511271db4fedcb34043920d",
@@ -126,7 +126,7 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-08T15:21:57Z"
+          "last_checked": "2026-12-09T18:34:30Z"
         },
         "beta": {
           "document": {
@@ -148,7 +148,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-08T15:21:58Z"
+          "last_checked": "2026-12-09T18:34:32Z"
         }
       },
       "openapi": {
@@ -196,12 +196,12 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-08T15:21:57Z"
+          "last_checked": "2026-12-09T18:34:30Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 2
+            "compatibilityRevision": 3
           },
           "savedVersion": {
             "compatibilityRevision": 0,
@@ -213,12 +213,12 @@
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 2,
+              "compatibilityRevision": 3,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-08T15:22:00Z"
+          "last_checked": "2026-12-09T18:34:34Z"
         }
       },
       "openapi": {
@@ -380,7 +380,6 @@
                     "Realm",
                     "Region",
                     "Location",
-                    "Transform",
                     "Faction",
                     "NPC",
                     "WorldLore",
@@ -445,70 +444,140 @@
               "name": "POST /worlds/{shortId}/entities",
               "changes": [
                 {
-                  "path": "$.requestBody.content.application/json.schema.properties.component.enum",
+                  "path": "$.description",
+                  "parts": [
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Create one record from its authored fields. Display names may repeat within or across types. The server builds the entity, links an Area to its Location, and returns a unique data.id for references. Use the returned ETag for the next create.",
+                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.oneOf",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "oneOf"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    {
+                      "properties": {
+                        "component": {
+                          "const": "Area"
+                        }
+                      },
+                      "required": [
+                        "locationId"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "component": {
+                          "not": {
+                            "const": "Area"
+                          }
+                        },
+                        "locationId": false
+                      }
+                    }
+                  ],
+                  "after": [
+                    {
+                      "properties": {
+                        "component": {
+                          "const": "Area"
+                        }
+                      },
+                      "anyOf": [
+                        {
+                          "required": [
+                            "locationId"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "data": {
+                              "required": [
+                                "parentLocation"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "component": {
+                          "not": {
+                            "const": "Area"
+                          }
+                        },
+                        "locationId": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.components",
                   "parts": [
                     "requestBody",
                     "content",
                     "application/json",
                     "schema",
                     "properties",
-                    "component",
-                    "enum"
+                    "components"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "object",
+                    "description": "The type’s other components, keyed by component name, each holding that component’s fields without id. The type component itself goes in data.",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "id": false
+                      }
+                    }
+                  }
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.locationId.description",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "locationId",
+                    "description"
                   ],
                   "kind": "changed",
                   "before_exists": true,
                   "after_exists": true,
-                  "before": [
-                    "Realm",
-                    "Region",
-                    "Location",
-                    "Area",
-                    "Faction",
-                    "NPC",
-                    "WorldLore",
-                    "ItemDefinition",
-                    "NPCType",
-                    "Resource",
-                    "Skill",
-                    "Ability",
-                    "StoryStart",
-                    "GameMode",
-                    "Trait",
-                    "TraitCategory",
-                    "PremadeCharacter",
-                    "Quest",
-                    "Arc",
-                    "QuestTrigger",
-                    "TriggerDefinition",
-                    "NarrativeEvent",
-                    "WorldVoice"
+                  "before": "For Area, the entity ID of its owning Location.",
+                  "after": "For Area, an alternative to data.parentLocation."
+                },
+                {
+                  "path": "$.responses.400.description",
+                  "parts": [
+                    "responses",
+                    "400",
+                    "description"
                   ],
-                  "after": [
-                    "Realm",
-                    "Region",
-                    "Location",
-                    "Transform",
-                    "Area",
-                    "Faction",
-                    "NPC",
-                    "WorldLore",
-                    "ItemDefinition",
-                    "NPCType",
-                    "Resource",
-                    "Skill",
-                    "Ability",
-                    "StoryStart",
-                    "GameMode",
-                    "Trait",
-                    "TraitCategory",
-                    "PremadeCharacter",
-                    "Quest",
-                    "Arc",
-                    "QuestTrigger",
-                    "TriggerDefinition",
-                    "NarrativeEvent",
-                    "WorldVoice"
-                  ]
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "invalid_request: unknown component (the message lists valid names), an entity-shaped body, an id in data, an unexpected field, or a missing or unknown Area locationId. invalid_game_state: the record fails the schema check; the message names the failing paths. invalid_revision: If-Match is not a quoted revision.",
+                  "after": "invalid_request: unknown component (the message lists valid names), an id in the body or data, a components entry that is the type component or not a component a creator can add, an unexpected field, or a missing or unknown Area locationId. invalid_game_state: the record fails the schema check; the message names the failing paths. invalid_revision: If-Match is not a quoted revision."
                 }
               ]
             }
@@ -532,7 +601,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             },
@@ -550,7 +619,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             },
@@ -685,7 +754,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             }
@@ -712,11 +781,18 @@
       },
       "guide": [
         {
+          "section": "Safe world edit loop",
+          "id": "safe-world-edit-loop",
+          "kind": "changed",
+          "hunk": "--- prod\n+++ alpha\n@@ -1,9 +1,16 @@\n 1. List owned worlds with `GET /worlds`.\n 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.\n-3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the component's authored fields. For an Area, also send the owning Location's `locationId`.\n+3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component  …\n+   - `Realm`: required `Name`, `Description`; optional `Discovery`\n+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`\n+   - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`\n+   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`\n+   - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`\n \n-   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{\"name\":\"Lighthouse\",\"description\":\"A tall tower.\",\"paths\":[]}}`\n+   For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.\n \n-   The server builds the entity, links an Area to its Location, and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request …\n+   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{},\"components\":{\"Name\":{\"name\":\"Lighthouse\"},\"Description\":{\"text\":\"A tall tower.\"}}}`\n+\n+   The server creates the entity and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and hea …\n 4. For full-document edits, start from a fresh download. Preserve `shortId`, the complete `initialGameState`, and existing IDs, including legacy name-like keys. To add an entity here, such as an owned child without a create operation (a quest objective), put  …\n 5. Read the world again to verify the finished changes. Publish only when the creator explicitly asks.",
+          "truncated": true
+        },
+        {
           "section": "World content shape (preview 1.5, V38 revision 4)",
           "id": "world-content-shape-preview-1-5-v38-revision-4",
           "kind": "changed",
-          "hunk": "--- prod\n+++ alpha\n@@ -10,5 +10,5 @@\n - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.\n - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.\n-- Areas belong to locations. A Location lists its areas as `\"areas\": {\"<areaId>\": true}`, and every Area must be listed by a location; a save that leaves one unlisted is rejected.\n+- Areas belong to locations. Set the Area’s `Transform.parentId` to the Location’s entity ID.\n - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.\n \n@@ -20,4 +20,5 @@\n | `Region` | `regions` | no | yes |\n | `Location` | `locations` | no | yes |\n+| `Transform` | `sceneObjects` | no | yes |\n | `Area` | `unassignedAreas` | no | yes |\n | `Faction` | `factions` | no | yes |",
-          "truncated": false
+          "hunk": "--- prod\n+++ alpha\n@@ -7,8 +7,9 @@\n ```\n \n-- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. Its record fields belong inside `components.<Type>`.\n+- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. The type's own fields belong inside `components.<Type>`; each other component, such as `Name` or `Description`, is its own entry in `components`.\n - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.\n - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.\n-- Areas belong to locations. A Location lists its areas as `\"areas\": {\"<areaId>\": true}`, and every Area must be listed by a location; a save that leaves one unlisted is rejected.\n+- Areas belong to locations. Set the Area’s `Area.parentLocation` to the Location’s entity ID.\n+- Regions, Locations and Areas reference their parents with `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. Regions use whole-number `Region.gridPosition.x` and `Region.gridPosition.y`, with one region per cell per realm. Locations ex …\n - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.\n \n@@ -20,5 +21,6 @@\n | `Region` | `regions` | no | yes |\n | `Location` | `locations` | no | yes |\n-| `Area` | `unassignedAreas` | no | yes |\n+| `Transform` | `sceneObjects` | no | no, server-managed |\n+| `Area` | `areas` | no | yes |\n | `Faction` | `factions` | no | yes |\n | `NPC` | `npcs` | no | yes |",
+          "truncated": true
         },
         {
           "section": "JSON key order",
@@ -883,7 +959,7 @@
               {
                 "code": "game-state.invariant.invalid-reference",
                 "message": "Location \"PrObE001\" needs a containing Region.",
-                "path": "$.entities.PrObE001.components.Transform.parentId"
+                "path": "$.entities.PrObE001.components.Location.parentRegion"
               }
             ]
           }
@@ -1006,19 +1082,26 @@
         }
       ],
       "component_catalog": {
-        "added": [
-          {
-            "name": "Transform",
-            "after": {
-              "name": "Transform",
-              "old_list": "sceneObjects",
-              "world_definition": false,
-              "creator_editable": true
-            }
-          }
-        ],
+        "added": [],
         "removed": [],
-        "changed": []
+        "changed": [
+          {
+            "name": "Area",
+            "changes": [
+              {
+                "path": "$.old_list",
+                "parts": [
+                  "old_list"
+                ],
+                "kind": "changed",
+                "before_exists": true,
+                "after_exists": true,
+                "before": "unassignedAreas",
+                "after": "areas"
+              }
+            ]
+          }
+        ]
       },
       "skeleton": [
         {
@@ -1031,7 +1114,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 7,
-          "after": 2
+          "after": 3
         },
         {
           "path": "$.initialGameState.heroesVersion",
@@ -1074,12 +1157,12 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-08T15:21:58Z"
+          "last_checked": "2026-12-09T18:34:32Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 2
+            "compatibilityRevision": 3
           },
           "savedVersion": {
             "compatibilityRevision": 0,
@@ -1091,12 +1174,12 @@
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 2,
+              "compatibilityRevision": 3,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-08T15:22:00Z"
+          "last_checked": "2026-12-09T18:34:34Z"
         }
       },
       "openapi": {
@@ -1258,7 +1341,6 @@
                     "Realm",
                     "Region",
                     "Location",
-                    "Transform",
                     "Faction",
                     "NPC",
                     "WorldLore",
@@ -1323,70 +1405,140 @@
               "name": "POST /worlds/{shortId}/entities",
               "changes": [
                 {
-                  "path": "$.requestBody.content.application/json.schema.properties.component.enum",
+                  "path": "$.description",
+                  "parts": [
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Create one record from its authored fields. Display names may repeat within or across types. The server builds the entity, links an Area to its Location, and returns a unique data.id for references. Use the returned ETag for the next create.",
+                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.oneOf",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "oneOf"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    {
+                      "properties": {
+                        "component": {
+                          "const": "Area"
+                        }
+                      },
+                      "required": [
+                        "locationId"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "component": {
+                          "not": {
+                            "const": "Area"
+                          }
+                        },
+                        "locationId": false
+                      }
+                    }
+                  ],
+                  "after": [
+                    {
+                      "properties": {
+                        "component": {
+                          "const": "Area"
+                        }
+                      },
+                      "anyOf": [
+                        {
+                          "required": [
+                            "locationId"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "data": {
+                              "required": [
+                                "parentLocation"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "component": {
+                          "not": {
+                            "const": "Area"
+                          }
+                        },
+                        "locationId": false
+                      }
+                    }
+                  ]
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.components",
                   "parts": [
                     "requestBody",
                     "content",
                     "application/json",
                     "schema",
                     "properties",
-                    "component",
-                    "enum"
+                    "components"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "type": "object",
+                    "description": "The type’s other components, keyed by component name, each holding that component’s fields without id. The type component itself goes in data.",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "id": false
+                      }
+                    }
+                  }
+                },
+                {
+                  "path": "$.requestBody.content.application/json.schema.properties.locationId.description",
+                  "parts": [
+                    "requestBody",
+                    "content",
+                    "application/json",
+                    "schema",
+                    "properties",
+                    "locationId",
+                    "description"
                   ],
                   "kind": "changed",
                   "before_exists": true,
                   "after_exists": true,
-                  "before": [
-                    "Realm",
-                    "Region",
-                    "Location",
-                    "Area",
-                    "Faction",
-                    "NPC",
-                    "WorldLore",
-                    "ItemDefinition",
-                    "NPCType",
-                    "Resource",
-                    "Skill",
-                    "Ability",
-                    "StoryStart",
-                    "GameMode",
-                    "Trait",
-                    "TraitCategory",
-                    "PremadeCharacter",
-                    "Quest",
-                    "Arc",
-                    "QuestTrigger",
-                    "TriggerDefinition",
-                    "NarrativeEvent",
-                    "WorldVoice"
+                  "before": "For Area, the entity ID of its owning Location.",
+                  "after": "For Area, an alternative to data.parentLocation."
+                },
+                {
+                  "path": "$.responses.400.description",
+                  "parts": [
+                    "responses",
+                    "400",
+                    "description"
                   ],
-                  "after": [
-                    "Realm",
-                    "Region",
-                    "Location",
-                    "Transform",
-                    "Area",
-                    "Faction",
-                    "NPC",
-                    "WorldLore",
-                    "ItemDefinition",
-                    "NPCType",
-                    "Resource",
-                    "Skill",
-                    "Ability",
-                    "StoryStart",
-                    "GameMode",
-                    "Trait",
-                    "TraitCategory",
-                    "PremadeCharacter",
-                    "Quest",
-                    "Arc",
-                    "QuestTrigger",
-                    "TriggerDefinition",
-                    "NarrativeEvent",
-                    "WorldVoice"
-                  ]
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "invalid_request: unknown component (the message lists valid names), an entity-shaped body, an id in data, an unexpected field, or a missing or unknown Area locationId. invalid_game_state: the record fails the schema check; the message names the failing paths. invalid_revision: If-Match is not a quoted revision.",
+                  "after": "invalid_request: unknown component (the message lists valid names), an id in the body or data, a components entry that is the type component or not a component a creator can add, an unexpected field, or a missing or unknown Area locationId. invalid_game_state: the record fails the schema check; the message names the failing paths. invalid_revision: If-Match is not a quoted revision."
                 }
               ]
             }
@@ -1410,7 +1562,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             },
@@ -1428,7 +1580,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             },
@@ -1563,7 +1715,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             }
@@ -1590,11 +1742,18 @@
       },
       "guide": [
         {
+          "section": "Safe world edit loop",
+          "id": "safe-world-edit-loop",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -1,9 +1,16 @@\n 1. List owned worlds with `GET /worlds`.\n 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.\n-3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the component's authored fields. For an Area, also send the owning Location's `locationId`.\n+3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component  …\n+   - `Realm`: required `Name`, `Description`; optional `Discovery`\n+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`\n+   - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`\n+   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`\n+   - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`\n \n-   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{\"name\":\"Lighthouse\",\"description\":\"A tall tower.\",\"paths\":[]}}`\n+   For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.\n \n-   The server builds the entity, links an Area to its Location, and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request …\n+   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{},\"components\":{\"Name\":{\"name\":\"Lighthouse\"},\"Description\":{\"text\":\"A tall tower.\"}}}`\n+\n+   The server creates the entity and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and hea …\n 4. For full-document edits, start from a fresh download. Preserve `shortId`, the complete `initialGameState`, and existing IDs, including legacy name-like keys. To add an entity here, such as an owned child without a create operation (a quest objective), put  …\n 5. Read the world again to verify the finished changes. Publish only when the creator explicitly asks.",
+          "truncated": true
+        },
+        {
           "section": "World content shape (preview 1.5, V38 revision 4)",
           "id": "world-content-shape-preview-1-5-v38-revision-4",
           "kind": "changed",
-          "hunk": "--- beta\n+++ alpha\n@@ -10,5 +10,5 @@\n - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.\n - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.\n-- Areas belong to locations. A Location lists its areas as `\"areas\": {\"<areaId>\": true}`, and every Area must be listed by a location; a save that leaves one unlisted is rejected.\n+- Areas belong to locations. Set the Area’s `Transform.parentId` to the Location’s entity ID.\n - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.\n \n@@ -20,4 +20,5 @@\n | `Region` | `regions` | no | yes |\n | `Location` | `locations` | no | yes |\n+| `Transform` | `sceneObjects` | no | yes |\n | `Area` | `unassignedAreas` | no | yes |\n | `Faction` | `factions` | no | yes |",
-          "truncated": false
+          "hunk": "--- beta\n+++ alpha\n@@ -7,8 +7,9 @@\n ```\n \n-- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. Its record fields belong inside `components.<Type>`.\n+- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. The type's own fields belong inside `components.<Type>`; each other component, such as `Name` or `Description`, is its own entry in `components`.\n - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.\n - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.\n-- Areas belong to locations. A Location lists its areas as `\"areas\": {\"<areaId>\": true}`, and every Area must be listed by a location; a save that leaves one unlisted is rejected.\n+- Areas belong to locations. Set the Area’s `Area.parentLocation` to the Location’s entity ID.\n+- Regions, Locations and Areas reference their parents with `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. Regions use whole-number `Region.gridPosition.x` and `Region.gridPosition.y`, with one region per cell per realm. Locations ex …\n - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.\n \n@@ -20,5 +21,6 @@\n | `Region` | `regions` | no | yes |\n | `Location` | `locations` | no | yes |\n-| `Area` | `unassignedAreas` | no | yes |\n+| `Transform` | `sceneObjects` | no | no, server-managed |\n+| `Area` | `areas` | no | yes |\n | `Faction` | `factions` | no | yes |\n | `NPC` | `npcs` | no | yes |",
+          "truncated": true
         },
         {
           "section": "JSON key order",
@@ -1761,7 +1920,7 @@
               {
                 "code": "game-state.invariant.invalid-reference",
                 "message": "Location \"PrObE001\" needs a containing Region.",
-                "path": "$.entities.PrObE001.components.Transform.parentId"
+                "path": "$.entities.PrObE001.components.Location.parentRegion"
               }
             ]
           }
@@ -1884,19 +2043,26 @@
         }
       ],
       "component_catalog": {
-        "added": [
-          {
-            "name": "Transform",
-            "after": {
-              "name": "Transform",
-              "old_list": "sceneObjects",
-              "world_definition": false,
-              "creator_editable": true
-            }
-          }
-        ],
+        "added": [],
         "removed": [],
-        "changed": []
+        "changed": [
+          {
+            "name": "Area",
+            "changes": [
+              {
+                "path": "$.old_list",
+                "parts": [
+                  "old_list"
+                ],
+                "kind": "changed",
+                "before_exists": true,
+                "after_exists": true,
+                "before": "unassignedAreas",
+                "after": "areas"
+              }
+            ]
+          }
+        ]
       },
       "skeleton": [
         {
@@ -1909,7 +2075,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 7,
-          "after": 2
+          "after": 3
         },
         {
           "path": "$.initialGameState.heroesVersion",

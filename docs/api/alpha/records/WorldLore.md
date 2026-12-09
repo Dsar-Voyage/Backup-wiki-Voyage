@@ -35,7 +35,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Any other field, such as `hiddenInfo`, draws `game-state.schema.unknown-field`. An empty `WorldLore` validated. [validator 2026-12-08]
+Any other field, such as `hiddenInfo`, draws `game-state.schema.unknown-field`. An empty `WorldLore` validated. [validator 2026-12-09]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -64,13 +64,13 @@ Test next: a distinctive lore fact and ask the narrator about it; check that it 
 
 ### Pitfalls
 
-- Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-08]
+- Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-09]
 - Do not give a trait the exact name of a lore entry on pre-v38 worlds. [not yet tested]
 - There is no trigger access to lore; use trigger story notes to steer the narrator mid-game. [not yet tested]
 
 ### Branch notes
 
-- Same shape on prod, beta and alpha (alpha starter world validated the same record). [validator 2026-12-08]
+- Same shape on prod, beta and alpha (alpha starter world validated the same record). [validator 2026-12-09]
 
 Evidence:
 - Validator probes on the starter world (prod, beta, alpha), Dec 8, 2026; field survey 555 entries.

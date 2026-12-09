@@ -19,13 +19,13 @@ Compares the time-of-day band. Use it for night-only scenes, shop hours and swap
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `time-of-day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `time-of-day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
 
 ### Shape
 
-- `type`: `"time-of-day"`. [validator 2026-12-08]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
-- `value`: string, required. The seven bands are `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight`. [validator 2026-12-08]
+- `type`: `"time-of-day"`. [validator 2026-12-09]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-09]
+- `value`: string, required. The seven bands are `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight`. [validator 2026-12-09]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -40,7 +40,7 @@ Still needs a live test: regex over bands; midnight vs night boundary. [not yet 
 
 ### Pitfalls
 
-- The validator has no `season` or `weather` condition type. Fix: track them with `read-string`. [validator 2026-12-08]
+- The validator has no `season` or `weather` condition type. Fix: track them with `read-string`. [validator 2026-12-09]
 - Field notes written in Oct 2026 (v36-v37) say no effect sets the band. That was before trigger time controls reached prod on Oct 26, 2026; on v38 the `time-of-day` effect works (see Branch notes). [tested prod v37 2026-10-26] [retest due]
 
 ### Branch notes

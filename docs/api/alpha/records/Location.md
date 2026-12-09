@@ -15,7 +15,8 @@ A location is a named place on a region's map, such as a town, a ship or a dunge
 - Referenced by `NPC.currentLocation`, `StoryStart.locations`, `Quest.questLocation`; effects `location-hidden`, `location-move`, `location-image`, `known-entity`, `party-location`; conditions `party-location`, `known-entity`. [official]
 ### Fields
 
-- <a id="f-record-Location-entryAreaId"></a>`entryAreaId` (string; optional; seen in 316 surveyed records [survey])
+- <a id="f-record-Location-entryAreaId"></a>`entryAreaId` (string; optional; seen in 324 surveyed records [survey])
+- <a id="f-record-Location-parentRegion"></a>`parentRegion` (string; optional; seen in 340 surveyed records [survey])
 - <a id="f-record-Location-name"></a>`name` (string; optional)
 - <a id="f-record-Location-basicInfo"></a>`basicInfo` (string; optional): 4,000 at publish, 6,000 in a draft.
 - <a id="f-record-Location-x"></a>`x` (number; optional): Finite numbers; local to the region.
@@ -39,6 +40,7 @@ Starter example (validated with the starter world) [validator]:
   "id": "loc00001",
   "components": {
    "Location": {
+    "parentRegion": "regn0001",
     "entryAreaId": "area0001"
    },
    "Place": {},
@@ -47,24 +49,6 @@ Starter example (validated with the starter world) [validator]:
    },
    "Description": {
     "text": "A small fishing town on stilts."
-   },
-   "Transform": {
-    "position": {
-     "x": 10,
-     "y": 10,
-     "z": 0
-    },
-    "rotation": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "scale": {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    },
-    "parentId": "regn0001"
    },
    "Discovery": {
     "initialKnown": true
@@ -78,6 +62,11 @@ Starter example (validated with the starter world) [validator]:
    },
    "CircleCollider2D": {
     "radius": 1
+   },
+   "FactionPresence": {
+    "factionIds": [
+     "fact0001"
+    ]
    }
   }
  }
@@ -86,7 +75,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Alpha: `entryAreaId` (string, area id; survey 316 of 340). A wrong id is an error: `game-state.invariant.location-entry-area` "Entry area ... must be a direct Area child of ...". [validator 2026-12-08]
+Alpha: `entryAreaId` (string, area id; survey 316 of 340). A wrong id is an error: `game-state.invariant.location-entry-area` "Entry area ... must be a direct Area child of ...". [validator 2026-12-09]
 
 Example (the starter location, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -135,12 +124,12 @@ Not tested yet: `location-image` in play, `Location.radius` on prod, what `compl
 
 ### Pitfalls
 
-- If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."): the start becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-08]
-- `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. Use the id, not the name. `z` is unknown. [validator 2026-12-08]
-- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-08]
+- If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."): the start becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-09]
+- `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. Use the id, not the name. `z` is unknown. [validator 2026-12-09]
+- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-09]
 - Area names must be unique across the world (field notes v37). [tested v37] [retest due]
-- Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-08]
-- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See `Transform` record. [validator 2026-12-08]
+- Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-09]
+- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See `Transform` record. [validator 2026-12-09]
 
 ### Branch notes
 

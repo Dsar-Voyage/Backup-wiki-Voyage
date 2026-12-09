@@ -31,7 +31,7 @@ Not tested yet. The patch notes say it restores contextual (mood-matched) music.
 ### Pitfalls
 
 - **Stray clears** release other events' pinned tracks. Guard each clear with its own flag. [not yet tested]
-- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-08]
+- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-09]
 
 ### Branch notes
 

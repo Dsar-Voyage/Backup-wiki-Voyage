@@ -74,7 +74,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/player-abilities.md",
   "claims": [
     {
@@ -83,7 +83,7 @@
       "section": "What it is",
       "text": "A trigger effect that gives the player an ability or takes one away. A creator uses it to unlock a power at a story beat or a level, or to remove one after a curse or a loss.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -94,7 +94,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -105,7 +105,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts player-abilities with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -116,7 +116,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -127,7 +127,7 @@
       "section": "Shape",
       "text": "No source says which players an effect reaches when `target` is left out. It only matters with more than one player.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -160,7 +160,7 @@
       "section": "Pitfalls",
       "text": "- A `value` that is not an Ability id is not an error. The validator warns `game-state.invariant.invalid-reference`; check the id yourself.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -171,7 +171,7 @@
       "section": "Pitfalls",
       "text": "- `player-abilities` is not a condition type. The validator rejects it there (conditions for the player side are `player-level`, `skill-value`, `player-resource`, `player-traits`).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -182,7 +182,7 @@
       "section": "Pitfalls",
       "text": "- JSON has no function type, so the `<function1>` value the validator lists for other `player-*` effects does not apply here (`value` is a plain string).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

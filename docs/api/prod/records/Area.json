@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-08T15:21:57Z",
+  "last_checked": "2026-12-09T18:34:30Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -307,9 +307,9 @@
     "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "description": {
-        "count": 1977,
+        "count": 1985,
         "types": {
-          "string": 1977
+          "string": 1985
         }
       },
       "images": {
@@ -361,20 +361,20 @@
         }
       },
       "name": {
-        "count": 1977,
+        "count": 1985,
         "types": {
-          "string": 1977
+          "string": 1985
         }
       },
       "paths": {
-        "count": 1977,
+        "count": 1985,
         "types": {
-          "array": 1977
+          "array": 1985
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 1977
+    "record_count": 1985
   },
   "differences": {
     "prod->beta": {
@@ -439,7 +439,24 @@
       "catalog": {
         "added": [],
         "removed": [],
-        "changed": []
+        "changed": [
+          {
+            "name": "Area",
+            "changes": [
+              {
+                "path": "$.old_list",
+                "parts": [
+                  "old_list"
+                ],
+                "kind": "changed",
+                "before_exists": true,
+                "after_exists": true,
+                "before": "unassignedAreas",
+                "after": "areas"
+              }
+            ]
+          }
+        ]
       }
     }
   },

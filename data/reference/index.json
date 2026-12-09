@@ -51,7 +51,8 @@
    "tested": "2026-12-09 alpha v39 (rev 3)",
    "updated": "2026-12-09",
    "published_because": [
-    "tested"
+    "tested",
+    "official"
    ]
   },
   {
@@ -83,7 +84,8 @@
    "tested": "2026-12-09 alpha v39 (rev 3), indirect only",
    "updated": "2026-12-09",
    "published_because": [
-    "tested"
+    "tested",
+    "official"
    ]
   },
   {
@@ -99,6 +101,7 @@
    "updated": "2026-12-09",
    "published_because": [
     "tested",
+    "official",
     "patch-note"
    ]
   },
@@ -114,7 +117,9 @@
    "tested": "2026-12-09 alpha v39 (rev 3), not isolated",
    "updated": "2026-12-09",
    "published_because": [
-    "tested"
+    "tested",
+    "official",
+    "patch-note"
    ]
   },
   {
@@ -240,7 +245,8 @@
    "tested": "2026-12-09 alpha v39 (rev 3)",
    "updated": "2026-12-09",
    "published_because": [
-    "tested"
+    "tested",
+    "official"
    ]
   },
   {
@@ -310,7 +316,9 @@
    "tested": "2026-12-09 alpha v39 (rev 3)",
    "updated": "2026-12-09",
    "published_because": [
-    "tested"
+    "tested",
+    "official",
+    "patch-note"
    ]
   },
   {
@@ -443,6 +451,21 @@
   {
    "kind": "component",
    "folder": "components",
+   "slug": "scene-images",
+   "title": "SceneImages",
+   "branches": [
+    "alpha"
+   ],
+   "status": "documented",
+   "tested": "none",
+   "updated": "2026-12-09",
+   "published_because": [
+    "official"
+   ]
+  },
+  {
+   "kind": "component",
+   "folder": "components",
    "slug": "secrets",
    "title": "Secrets",
    "branches": [
@@ -452,7 +475,8 @@
    "tested": "2026-12-09 alpha v39 (rev 3)",
    "updated": "2026-12-09",
    "published_because": [
-    "tested"
+    "tested",
+    "official"
    ]
   },
   {
@@ -594,7 +618,8 @@
    "tested": "2026-12-09 alpha v39 (rev 3), one run",
    "updated": "2026-12-09",
    "published_because": [
-    "tested"
+    "tested",
+    "official"
    ]
   },
   {

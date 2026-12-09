@@ -49,7 +49,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-08]
+`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-09]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -80,12 +80,12 @@ Not tested yet: attribute cap behavior at publish in play, voices on premades. [
 
 - Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case. [tested prod v38 2026-12-09]
 - `traits` and `replacesNpc` links are unchecked; verify by hand. [tested prod v38 2026-12-09]
-- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-08]
+- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-09]
 - Give a premade its skills through its traits. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-08]
+- Same on all branches. [validator 2026-12-09]
 
 Evidence:
 - Validator: empty PremadeCharacter, `replacesNpc` and attribute-cap probes, Dec 8, 2026; survey 103 records.

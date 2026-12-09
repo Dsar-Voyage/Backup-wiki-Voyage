@@ -42,7 +42,7 @@ Both validated on prod, beta and alpha (draft and publish, 2026-12-08). The alph
 
 ### Pitfalls
 
-- **`moveTo` without a valid area:** error `game-state.invariant.trigger-npc-placement`: `destination is unusable: Area "" not found in location "loc00001"`. An area the location does not have fails the same way. [validator 2026-12-08]
+- **`moveTo` without a valid area:** error `game-state.invariant.trigger-npc-placement`: `destination is unusable: Area "" not found in location "loc00001"`. An area the location does not have fails the same way. [validator 2026-12-09]
 - **Placing is not showing:** setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`. [tested prod v38 2026-12-09]
 - **Over 10 effects:** split big group moves across follower triggers; put the story note first. [tested prod v38 2026-12-09]
 - **State-phase timing:** the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable. [tested prod v38 2026-12-09]

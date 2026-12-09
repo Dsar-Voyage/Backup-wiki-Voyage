@@ -18,7 +18,7 @@ A location is a named place on a region's map, such as a town, a ship or a dunge
 ## Where it lives
 
 - Prod and beta: entity with a `Location` component; `Location.region` (region id) links up, `Location.areas` (`{areaId: true}`) links down.
-- Alpha: `Location` holds only `entryAreaId` and sits on a place entity (see [`Place` record](place.md)); the rest is in [`Name` record](name.md), [`Description` record](description.md), `Location.parentRegion` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), [`Transform` record](transform.md) (revision 3: only `position.x`/`y` may be sent), [`Discovery` record](discovery.md), [`Secrets` record](secrets.md), `SceneImages` record, [`DetailGeneration` record](detail-generation.md), [`CircleCollider2D` record](circle-collider2d.md), [`FactionPresence` record](faction-presence.md).
+- Alpha: `Location` holds only `entryAreaId` and sits on a place entity (see [`Place` record](place.md)); the rest is in [`Name` record](name.md), [`Description` record](description.md), `Location.parentRegion` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), [`Transform` record](transform.md) (revision 3: only `position.x`/`y` may be sent), [`Discovery` record](discovery.md), [`Secrets` record](secrets.md), [`SceneImages` record](scene-images.md), [`DetailGeneration` record](detail-generation.md), [`CircleCollider2D` record](circle-collider2d.md), [`FactionPresence` record](faction-presence.md).
 - Referenced by `NPC.currentLocation`, `StoryStart.locations`, `Quest.questLocation`; effects `location-hidden`, `location-move`, `location-image`, `known-entity`, `party-location`; conditions `party-location`, `known-entity`.
 
 ## Shape

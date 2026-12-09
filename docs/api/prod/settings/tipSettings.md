@@ -94,8 +94,8 @@ Official default [official]:
 
 ### Shape
 
-- The validator checks types only. An empty list, 500 tips, a single 60,000-character tip, an interval of 0 or -1, and a minimum above the maximum all validated. [validator 2026-12-08]
-- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-08]
+- The validator checks types only. An empty list, 500 tips, a single 60,000-character tip, an interval of 0 or -1, and a minimum above the maximum all validated. [validator 2026-12-09]
+- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-09]
 - Survey: both worlds per branch carry every field. [survey]
 
 ```json
@@ -117,8 +117,8 @@ Not tested yet. Patch notes only: tips stay off unless enabled (Prod Oct 19); tu
 ### Pitfalls
 
 - **Tips never show**: `tipDisplayEnabled` is `false` by default, and a player may also have tips off. [not yet tested]
-- **Impossible values** (minimum above maximum, interval 0) validate; the engine's reaction is unknown. [validator 2026-12-08]
-- **Removing a field** is an error; send all five. [validator 2026-12-08]
+- **Impossible values** (minimum above maximum, interval 0) validate; the engine's reaction is unknown. [validator 2026-12-09]
+- **Removing a field** is an error; send all five. [validator 2026-12-09]
 
 ### Branch notes
 

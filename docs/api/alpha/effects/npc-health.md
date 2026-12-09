@@ -36,7 +36,7 @@ NPC selectors (alpha patch note, Sep 14 and Oct 16, 2026): effects can address `
 
 ### Pitfalls
 
-- **`satisfyingNPCs` without a selecting condition:** error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.` [validator 2026-12-08]
+- **`satisfyingNPCs` without a selecting condition:** error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.` [validator 2026-12-09]
 - **Narrated wounds** are often not in engine health; the engine's own heal can refill the patient. [tested prod v38 2026-12-09]
 - **Off-scene harm** from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger. [tested prod v38 2026-12-09]
 

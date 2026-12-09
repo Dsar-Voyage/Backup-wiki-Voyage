@@ -63,12 +63,12 @@ Official default [official]:
 
 Rules from validator probes (prod, beta, alpha, draft and publish, 2026-12-08): [validator 2026-12-08]
 
-- `tierXPRewards` needs all seven keys; `{ "boss": 600 }` alone fails with an `invalid-value` error per missing tier. Copy the whole object when you change one value. [validator 2026-12-08]
-- `abilityTiers` holds 1 to 10 tiers (code `ability-tier-settings`). Each `name` is unique, nonblank, at most 120 characters. `defaultTierId` must name an existing tier. [validator 2026-12-08]
-- `abilityBonus` and `abilityCooldown` stay required even when tiers exist. [validator 2026-12-08]
-- `abilityLearningInterval` `5` and `0` validated; `-1` and `1.5` fail with `ability-tier-settings`: "Use a non-negative whole-turn learning interval." Of 54 other guessed names in `combatSettings`, all drew `game-state.schema.unknown-field`. [validator 2026-12-08]
+- `tierXPRewards` needs all seven keys; `{ "boss": 600 }` alone fails with an `invalid-value` error per missing tier. Copy the whole object when you change one value. [validator 2026-12-09]
+- `abilityTiers` holds 1 to 10 tiers (code `ability-tier-settings`). Each `name` is unique, nonblank, at most 120 characters. `defaultTierId` must name an existing tier. [validator 2026-12-09]
+- `abilityBonus` and `abilityCooldown` stay required even when tiers exist. [validator 2026-12-09]
+- `abilityLearningInterval` `5` and `0` validated; `-1` and `1.5` fail with `ability-tier-settings`: "Use a non-negative whole-turn learning interval." Of 54 other guessed names in `combatSettings`, all drew `game-state.schema.unknown-field`. [validator 2026-12-09]
 - `damageTypePresentation`: field notes say it takes one emoji per damage type, shown on Combat Result chips (v37, 2026-10). Its exact value shape was not probed by the wiki; the blank value is `{}`. [tested v37 2026-10] [retest due]
-- NPC damage-type arrays with `"Fire"` (capitalized) drew a warning that lists the allowed lowercase values. [validator 2026-12-08]
+- NPC damage-type arrays with `"Fire"` (capitalized) drew a warning that lists the allowed lowercase values. [validator 2026-12-09]
 
 The `catalog.py` stub lists only the first ten fields; `abilityTiers`, `defaultTierId` and `abilityLearningInterval` come from the wiki progression article and are not in the blank world. [official]
 
@@ -104,9 +104,9 @@ Not tested yet: XP actually granted per tier, whether `abilityBonus`/`abilityCoo
 ### Pitfalls
 
 - **Changing one tier reward only.** Missing tier keys are errors. Send all seven. [not yet tested]
-- **Tiers without `defaultTierId`** (or with an unknown id) fail validation (`ability-tier-settings`). [validator 2026-12-08]
+- **Tiers without `defaultTierId`** (or with an unknown id) fail validation (`ability-tier-settings`). [validator 2026-12-09]
 - **Capitalized damage types** in NPC arrays only warn, but they will not match. Use the lowercase list values. [not yet tested]
-- **The Ability record has no tier field.** `tier` and `tierId` on an Ability draw `unknown-field`. [validator 2026-12-08]
+- **The Ability record has no tier field.** `tier` and `tierId` on an Ability draw `unknown-field`. [validator 2026-12-09]
 - On alpha, combat XP no longer uses the New Game+ multiplier and every party member gets the amount shown (Alpha Nov 18 note; not in prod or beta notes yet). [not yet tested]
 
 ### Branch notes

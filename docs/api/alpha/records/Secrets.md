@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<id>.components.Secrets`, one field, `text`. [official]
 - Surveyed on locations (all 340), most regions (282 of the set listing) and factions (all 134): 761 records in total, which equals prod's `hiddenInfo` counts (287 regions + 340 locations + 134 factions). [survey]
-- Optional. A region and a location validated without it. [validator 2026-12-08]
+- Optional. A region and a location validated without it. [validator 2026-12-09]
 
 ## Shape
 
@@ -39,7 +39,7 @@ Not tested yet: a faction secret over several questions; realm and area `Secrets
 
 ## Branch notes
 
-- alpha: `Secrets.text` on places and factions (revisions 2 and 3). [validator 2026-12-08]
+- alpha: `Secrets.text` on places and factions (revisions 2 and 3). [validator 2026-12-09]
 - prod and beta: `hiddenInfo` string on Region, Location and Faction (Realm and Area have none). Patch notes say hidden region information shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore (Prod Oct 26, Alpha Oct 19, 2026). [patch note, untested]
 
 Evidence:

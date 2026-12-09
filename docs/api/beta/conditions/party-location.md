@@ -19,13 +19,13 @@ Compares the location the party is in, as a string. Use it to start events on ar
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-location effect that moves the party. [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-location effect that moves the party. [validator 2026-12-09]
 
 ### Shape
 
-- `type`: `"party-location"`. [validator 2026-12-08]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
-- `value`: string, required. A location id on v38 (probed example `loc00001`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-08]
+- `type`: `"party-location"`. [validator 2026-12-09]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-09]
+- `value`: string, required. A location id on v38 (probed example `loc00001`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-09]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 

@@ -35,23 +35,6 @@ Starter example (validated with the starter world) [validator]:
    "Description": {
     "text": "The only realm in this starter world."
    },
-   "Transform": {
-    "position": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "rotation": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "scale": {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    }
-   },
    "Discovery": {
     "initialKnown": true
    }
@@ -94,7 +77,7 @@ Not tested yet: `party-realm` movement between realms, realm-level travel, realm
 
 ### Branch notes
 
-- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-08]
+- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-09]
 - alpha (v39): place entity, see Shape. Same trigger shapes and results. Live play on alpha (Dec 9, 2026) showed the realm name in the map's realm selector ("Choose realm, currently viewing ..."). [tested alpha v39 2026-12-09]
 
 Evidence:

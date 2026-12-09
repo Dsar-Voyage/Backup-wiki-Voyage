@@ -89,7 +89,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/player-skill.md",
   "claims": [
     {
@@ -98,7 +98,7 @@
       "section": "What it is",
       "text": "A trigger effect that raises, lowers or sets one of the player's skills, and adds the skill if the player lacks it. A creator uses it for training montages and fixed skill levels.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -109,7 +109,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `skill` names a `Skill` of the world.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -120,7 +120,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts player-skill with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -131,7 +131,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -142,7 +142,7 @@
       "section": "Shape",
       "text": "The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -244,7 +244,7 @@
       "section": "Pitfalls",
       "text": "- A string or object `value` fails with `game-state.schema.invalid-value`.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

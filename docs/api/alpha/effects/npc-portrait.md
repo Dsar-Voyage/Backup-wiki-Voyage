@@ -32,9 +32,9 @@ Not tested yet by this wiki: how the swap displays in play on v38. The wiki's po
 
 ### Pitfalls
 
-- **Short link:** a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Use the full link. [validator 2026-12-08]
-- **Key mismatch:** a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-08]
-- **Link over 510 characters** fails at publish only; a draft accepts it. [validator 2026-12-08]
+- **Short link:** a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Use the full link. [validator 2026-12-09]
+- **Key mismatch:** a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-09]
+- **Link over 510 characters** fails at publish only; a draft accepts it. [validator 2026-12-09]
 - **Record versus trigger link forms:** record image fields store short links; the effect needs the full form. [not yet tested]
 
 ### Branch notes

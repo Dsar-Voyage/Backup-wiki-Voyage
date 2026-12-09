@@ -32,7 +32,7 @@
     {
       "code": "game-state.invariant.invalid-reference",
       "message": "Location \"PrObE001\" needs a containing Region.",
-      "path": "$.entities.PrObE001.components.Transform.parentId"
+      "path": "$.entities.PrObE001.components.Location.parentRegion"
     }
   ]
 }

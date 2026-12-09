@@ -66,7 +66,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-08]
+The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-09]
 
 Example (starter NPC with a starting relationship, validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -110,12 +110,12 @@ Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov
 - Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09]
 - A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested prod v38 2026-12-09]
 - Records sharing a near-identical name were once matched wrong by description (Oct 2026, pre-v38); keep same-name records clearly different. [tested v38 2026-10]
-- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-08]
+- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-09]
 - Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- Record shape identical on prod, beta and alpha. Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-08]
+- Record shape identical on prod, beta and alpha. Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-09]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two story-introduced NPCs read in the State Editor (level from place range, HP, tier, `needsDetailGeneration`).

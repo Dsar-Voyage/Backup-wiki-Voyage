@@ -12,7 +12,7 @@ A game mode is a preset a player picks when a game starts. It can set the diffic
 
 - Entity with a `GameMode` component plus `Template` (world definition). 16 surveyed. The blank world has none. [survey]
 - Order in player setup comes from the `Order` component. [official]
-- No world setting for a default difficulty, player limits, timers or New Game+ was found (`otherSettings.maxPlayers`, `newGamePlus`, `defaultDifficulty` validate but draw unknown-field warnings). [validator 2026-12-08]
+- No world setting for a default difficulty, player limits, timers or New Game+ was found (`otherSettings.maxPlayers`, `newGamePlus`, `defaultDifficulty` validate but draw unknown-field warnings). [validator 2026-12-09]
 ### Fields
 
 - <a id="f-record-GameMode-description"></a>`description` (string; required [validator]; seen in 16 surveyed records [survey]): Draft Limit: 750; Publish Limit: 500
@@ -42,7 +42,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`difficulty` is not checked: `easy`, `Easy`, `very-easy`, `nightmare`, and the empty string validated; a number or `null` fails. Surveyed worlds store `very easy`, `easy`, `medium`, `hard`, `very hard` (lowercase, spaced). The total counts more than your text: ten modes with 5,000 + 5,000 characters failed at publish (`game-state.limit.game-modes`); nine passed. [validator 2026-12-08]
+`difficulty` is not checked: `easy`, `Easy`, `very-easy`, `nightmare`, and the empty string validated; a number or `null` fails. Surveyed worlds store `very easy`, `easy`, `medium`, `hard`, `very hard` (lowercase, spaced). The total counts more than your text: ten modes with 5,000 + 5,000 characters failed at publish (`game-state.limit.game-modes`); nine passed. [validator 2026-12-09]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -78,7 +78,7 @@ Not tested yet: what difficulty changes numerically, Ask the Narrator prompt eff
 
 ### Branch notes
 
-- Same on all branches. Alpha's Studio offers five difficulty levels and "Use default (Medium)" (Dec 7). [validator 2026-12-08]
+- Same on all branches. Alpha's Studio offers five difficulty levels and "Use default (Medium)" (Dec 7). [validator 2026-12-09]
 
 Evidence:
 - Validator: empty GameMode; 29 difficulty, 26 length cases, 5 world-setting cases, Dec 8, 2026, all branches; survey 16 records.

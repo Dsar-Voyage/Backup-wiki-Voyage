@@ -6,7 +6,7 @@ branches: [alpha]
 status: tested
 tested: 2026-12-09 alpha v39 (rev 3), one run
 updated: 2026-12-09
-published_because: [tested]
+published_because: [tested, official]
 ---
 # VisualTags
 

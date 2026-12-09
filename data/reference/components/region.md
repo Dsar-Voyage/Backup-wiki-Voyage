@@ -18,7 +18,7 @@ A region is one cell of Voyage's world map: it has a position, usually one squar
 ## Where it lives
 
 - Prod and beta: entity with a `Region` component. `Region.realm` links up to a realm; each `Location.region` links down. Map-wide behavior is in `initialGameState.locationSettings` (`regionSize`, `regionMapBorderFeatheringEnabled`, ...).
-- Alpha: `Region` is an empty role on a place entity (see [`Place` record](place.md)); fields moved to [`Name` record](name.md), [`Description` record](description.md), `Region.parentRealm` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Region.gridPosition` (whole-number `x`, `y`, one region per cell per realm), [`Discovery` record](discovery.md), `SceneImages` record, [`Secrets` record](secrets.md), [`NPCLevelRange` record](npc-level-range.md), [`FactionPresence` record](faction-presence.md).
+- Alpha: `Region` is an empty role on a place entity (see [`Place` record](place.md)); fields moved to [`Name` record](name.md), [`Description` record](description.md), `Region.parentRealm` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Region.gridPosition` (whole-number `x`, `y`, one region per cell per realm), [`Discovery` record](discovery.md), [`SceneImages` record](scene-images.md), [`Secrets` record](secrets.md), [`NPCLevelRange` record](npc-level-range.md), [`FactionPresence` record](faction-presence.md).
 - Triggers: `known-entity`, `party-region` (effect and condition), `npc-region` (matches by id), `location-move` (a location can move into a region).
 
 ## Shape
@@ -87,7 +87,7 @@ Not tested yet: Studio region reveal, region discovery by mention on alpha, regi
 
 ## Related
 
-[`Realm` record](realm.md), [`Location` record](location.md), [`Area` record](area.md), [`Faction` record](faction.md), [`Discovery` record](discovery.md), [`Place` record](place.md), `SceneImages` record, [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [`locationSettings` setting](../settings/location-settings.md), `party-region` effect, [`npc-region` condition](../conditions/npc-region.md)
+[`Realm` record](realm.md), [`Location` record](location.md), [`Area` record](area.md), [`Faction` record](faction.md), [`Discovery` record](discovery.md), [`Place` record](place.md), [`SceneImages` record](scene-images.md), [Region maps and world maps](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [`locationSettings` setting](../settings/location-settings.md), `party-region` effect, [`npc-region` condition](../conditions/npc-region.md)
 
 ## Evidence
 

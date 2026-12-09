@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-08T15:21:58Z",
+  "last_checked": "2026-12-09T18:34:32Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -328,9 +328,9 @@
         }
       },
       "areas.{id}": {
-        "count": 1938,
+        "count": 1946,
         "types": {
-          "boolean": 1938
+          "boolean": 1946
         }
       },
       "basicInfo": {
@@ -540,7 +540,7 @@
               {
                 "code": "game-state.invariant.invalid-reference",
                 "message": "Location \"PrObE001\" needs a containing Region.",
-                "path": "$.entities.PrObE001.components.Transform.parentId"
+                "path": "$.entities.PrObE001.components.Location.parentRegion"
               }
             ]
           }

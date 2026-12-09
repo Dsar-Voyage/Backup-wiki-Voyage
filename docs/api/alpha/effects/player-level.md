@@ -20,7 +20,7 @@ A trigger effect that adds to, subtracts from or sets the player's character lev
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. Rewards per level come from `progressionSettings`. [validator 2026-12-08]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. Rewards per level come from `progressionSettings`. [validator 2026-12-09]
 
 ### Shape
 

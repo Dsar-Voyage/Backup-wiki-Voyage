@@ -75,7 +75,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/write-number.md",
   "claims": [
     {
@@ -84,7 +84,7 @@
       "section": "What it is",
       "text": "A trigger effect that stores or changes a number under a key of your choosing. A creator uses it for counters (rounds, days, steps) that other triggers read with a `read-number` condition.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -95,7 +95,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`, or pushed by a script. The matching condition is `read-number`.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -106,7 +106,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts write-number with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -117,7 +117,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -197,7 +197,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

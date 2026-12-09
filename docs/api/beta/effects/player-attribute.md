@@ -21,11 +21,11 @@ A trigger effect that raises, lowers or sets one of the player's attributes (str
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `attribute` names an attribute of the world. [validator 2026-12-08]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `attribute` names an attribute of the world. [validator 2026-12-09]
 
 ### Shape
 
-The validator's type also lists a function (`<function1>`) as `value`. JSON has no function type, so a world file can only use a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-08]
+The validator's type also lists a function (`<function1>`) as `value`. JSON has no function type, so a world file can only use a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-09]
 
 Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a starter-world trigger with the same effect validated at draft and publish on all three. [validator 2026-12-08]
 
@@ -37,8 +37,8 @@ Not tested yet: `add` and `subtract` results on the character sheet, interaction
 
 ### Pitfalls
 
-- `player-attribute` is not a condition type; the validator rejects it there. [validator 2026-12-08]
-- A string or object `value` fails with `game-state.schema.invalid-value` (seen for `player-level`; the validator lists the same value type here). [validator 2026-12-08]
+- `player-attribute` is not a condition type; the validator rejects it there. [validator 2026-12-09]
+- A string or object `value` fails with `game-state.schema.invalid-value` (seen for `player-level`; the validator lists the same value type here). [validator 2026-12-09]
 - Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999). [tested prod v38 2026-12-09]
 
 ### Branch notes

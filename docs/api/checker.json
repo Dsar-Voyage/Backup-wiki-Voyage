@@ -1286,13 +1286,12 @@
     },
     "alpha": {
       "heroesVersion": 39,
-      "revision": 2,
+      "revision": 3,
       "layout": "v39-split-places",
       "components": [
         "Realm",
         "Region",
         "Location",
-        "Transform",
         "Area",
         "Faction",
         "NPC",
@@ -1319,6 +1318,7 @@
         "Description",
         "DetailGeneration",
         "Discovery",
+        "FactionPresence",
         "Name",
         "Order",
         "Place",
@@ -1328,13 +1328,28 @@
       ],
       "links": [
         {
-          "component": "Transform",
-          "field": "parentId",
+          "component": "Region",
+          "field": "parentRealm",
+          "severity": "error"
+        },
+        {
+          "component": "Location",
+          "field": "parentRegion",
           "severity": "error"
         },
         {
           "component": "Location",
           "field": "entryAreaId",
+          "severity": "error"
+        },
+        {
+          "component": "FactionPresence",
+          "field": "factionIds",
+          "severity": "error"
+        },
+        {
+          "component": "Area",
+          "field": "parentLocation",
           "severity": "error"
         },
         {
@@ -1855,12 +1870,7 @@
           "evidence": "POST /validate, draft and publish, alpha, 2026-12-09"
         }
       ],
-      "mapBounds": {
-        "code": "game-state.invariant.invalid-map",
-        "quote": "x 51 is outside the containing region's bounds.",
-        "evidence": "POST /validate, draft and publish, alpha, 2026-12-09",
-        "defaultRegionSize": 100
-      }
+      "mapBounds": null
     }
   },
   "rules": {

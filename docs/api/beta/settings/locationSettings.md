@@ -42,9 +42,9 @@ Official default [official]:
 
 ### Shape
 
-- The validator checks types, not ranges: zero and negative values validate, and so does `minTravelDistance` above `avgTravelDistance`. [validator 2026-12-08]
-- With `regionSize` 0, the starter location at x 10 drew the warning `game-state.invariant.invalid-map` (outside the local region bounds); with -1 the message gave -0.5 as the bound (half of `regionSize`). On alpha the warning points at `Transform.position` and says "outside the containing region's bounds". [validator 2026-12-08]
-- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-08]
+- The validator checks types, not ranges: zero and negative values validate, and so does `minTravelDistance` above `avgTravelDistance`. [validator 2026-12-09]
+- With `regionSize` 0, the starter location at x 10 drew the warning `game-state.invariant.invalid-map` (outside the local region bounds); with -1 the message gave -0.5 as the bound (half of `regionSize`). On alpha the warning points at `Transform.position` and says "outside the containing region's bounds". [validator 2026-12-09]
+- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-09]
 - Survey: both worlds per branch have every field. No source describes `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTravelDistance` or `newRegionGenerationEnabled` beyond their names. [survey]
 
 ```json
@@ -75,8 +75,8 @@ Not tested yet: `simpleRadius`, `complexRadius`, `regionLocationCount`, `minTrav
 ### Pitfalls
 
 - **Feathering on in old worlds.** `regionMapBorderFeatheringEnabled: true` fades each region image's edges, so neighboring maps do not join. Set it `false` when region art is painted to line up (house setting). [tested beta v36 2026-09-24] [retest due]
-- **Locations outside the region.** A `regionSize` smaller than your coordinates gives `game-state.invariant.invalid-map`. [validator 2026-12-08]
-- **Expecting `avgTravelDistance` to set a leg length or a per-turn cap.** It did not. [validator 2026-12-08]
+- **Locations outside the region.** A `regionSize` smaller than your coordinates gives `game-state.invariant.invalid-map`. [validator 2026-12-09]
+- **Expecting `avgTravelDistance` to set a leg length or a per-turn cap.** It did not. [validator 2026-12-09]
 - **`encountersEnabled`** is the switch; changing encounter text alone does not stop interruptions. [tested beta v36 2026-09-24] [retest due]
 
 ### Branch notes

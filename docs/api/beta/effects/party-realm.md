@@ -32,7 +32,7 @@ Not tested yet as an effect. Test plan: set the effect from a typed trigger, the
 ### Pitfalls
 
 - **Resulting region, location and area** are undocumented; test it and pair it with a more specific party effect. [not yet tested]
-- **Unknown id:** not probed for the effect. [validator 2026-12-08]
+- **Unknown id:** not probed for the effect. [validator 2026-12-09]
 - **Undiscovered realms** stay hidden until discovered (prod Oct 26 note), which may matter if the effect moves the party into one. [not yet tested]
 
 ### Branch notes

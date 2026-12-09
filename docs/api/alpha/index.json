@@ -3,7 +3,7 @@
   "version": {
     "document": {
       "heroesVersion": 39,
-      "compatibilityRevision": 2
+      "compatibilityRevision": 3
     },
     "savedVersion": {
       "compatibilityRevision": 0,
@@ -15,14 +15,14 @@
         "heroesVersion": 39
       },
       "targetVersion": {
-        "compatibilityRevision": 2,
+        "compatibilityRevision": 3,
         "heroesVersion": 39
       }
     },
     "apiVersion": "1.5.0-preview",
-    "last_checked": "2026-12-08T15:22:00Z"
+    "last_checked": "2026-12-09T18:34:34Z"
   },
-  "last_checked": "2026-12-08T15:22:00Z",
+  "last_checked": "2026-12-09T18:34:34Z",
   "last_built_utc": "2026-12-09",
   "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation_note": "validation is the official validator’s verdict on this branch’s blank world (skeleton.json), not on the starter world or the examples.",
@@ -44,7 +44,6 @@
     "Realm": "records/Realm.json",
     "Region": "records/Region.json",
     "Location": "records/Location.json",
-    "Transform": "records/Transform.json",
     "Area": "records/Area.json",
     "Faction": "records/Faction.json",
     "NPC": "records/NPC.json",
@@ -75,8 +74,10 @@
     "Order": "records/Order.json",
     "Place": "records/Place.json",
     "PlacePaths": "records/PlacePaths.json",
+    "SceneImages": "records/SceneImages.json",
     "Secrets": "records/Secrets.json",
     "Template": "records/Template.json",
+    "Transform": "records/Transform.json",
     "VisualTags": "records/VisualTags.json"
   },
   "settings": {
@@ -302,7 +303,7 @@
     "html": "../../alpha/index.html"
   },
   "counts": {
-    "records": 24,
+    "records": 23,
     "settings": 28,
     "operations": 60,
     "blank_world_entities": 18,

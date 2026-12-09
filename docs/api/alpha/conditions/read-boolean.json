@@ -69,7 +69,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/conditions/read-boolean.md",
   "claims": [
     {
@@ -78,7 +78,7 @@
       "section": "What it is",
       "text": "Reads a boolean flag from world storage by key. Use it as a done flag, a switch set by another trigger, or the gate on a one-shot that must retry.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -89,7 +89,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the `write-boolean` effect effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -100,7 +100,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts read-boolean with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -111,7 +111,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -122,7 +122,7 @@
       "section": "Shape",
       "text": "- `type`: `\"read-boolean\"`.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -133,7 +133,7 @@
       "section": "Shape",
       "text": "- `key`: string, required. The storage key.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -144,7 +144,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`. Required.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -155,7 +155,7 @@
       "section": "Shape",
       "text": "- `value`: boolean, required.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -166,7 +166,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -221,7 +221,7 @@
       "section": "How it works in play",
       "text": "- Draft and publish validation: a trigger with 5 `read-boolean` conditions passed; 6 failed at publish only (`game-state.limit.trigger-condition-count`).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

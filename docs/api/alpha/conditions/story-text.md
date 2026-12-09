@@ -19,13 +19,13 @@ Compares the stored story text against a string with `equals`, `contains` or `re
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-08]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
 
 ### Shape
 
-- `type`: `"story-text"`. [validator 2026-12-08]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-08]
-- `value`: string, required. Capped at 100 characters (JSON-escaped). [validator 2026-12-08]
+- `type`: `"story-text"`. [validator 2026-12-09]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-09]
+- `value`: string, required. Capped at 100 characters (JSON-escaped). [validator 2026-12-09]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -39,8 +39,8 @@ Still needs a live test: typed story-text condition inside a planning-phase trig
 
 ### Pitfalls
 
-- `story-text` together with `action-success-level` on one trigger is an error: `game-state.invariant.trigger-action-success-level-story`. Fix: separate triggers. [validator 2026-12-08]
-- Anchoring a regex with `^` fails because of the `Narrator:` label and tags. Fix: do not anchor. [validator 2026-12-08]
+- `story-text` together with `action-success-level` on one trigger is an error: `game-state.invariant.trigger-action-success-level-story`. Fix: separate triggers. [validator 2026-12-09]
+- Anchoring a regex with `^` fails because of the `Narrator:` label and tags. Fix: do not anchor. [validator 2026-12-09]
 - Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). One oversized value made the engine discard every trigger mutation of that phase ("Trigger mutations discarded ... exceeds the 100 character limit"), and the draft validator once missed it (field notes, v37, 2026-10-19). Fix: keep `len(json.dumps(value)) - 2 <= 100`. [tested v37 2026-10-19] [retest due]
 
 ### Branch notes

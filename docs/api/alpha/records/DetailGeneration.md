@@ -21,7 +21,7 @@ Example (starter location component, validated on alpha at draft and publish, 20
 ```
 
 - Optional: three of the test world's five locations had no `DetailGeneration` and the world validated with 0 warnings (2026-12-09). [validator 2026-12-09]
-- Default seen on revision 3: a converted prod world read through the alpha host showed `complexityType` `complex` and `detailType` `detailed` on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-08]
+- Default seen on revision 3: a converted prod world read through the alpha host showed `complexityType` `complex` and `detailType` `detailed` on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-09]
 
 ## How it works in play
 
@@ -38,13 +38,13 @@ Not tested yet: a controlled test (two identical locations, one `simple` and one
 
 ## Pitfalls
 
-- Do not copy the old `detailType` onto a faction: the alpha notes call it obsolete (Alpha, Sep 21) and on alpha it is an error on `Faction`; on prod and beta it is an unknown-field warning. [validator 2026-12-08]
+- Do not copy the old `detailType` onto a faction: the alpha notes call it obsolete (Alpha, Sep 21) and on alpha it is an error on `Faction`; on prod and beta it is an unknown-field warning. [validator 2026-12-09]
 - `Quest.detailType` is a different field (`basic` or `detailed`, required on every quest). Do not mix the two value sets. [tested alpha v39 2026-12-09]
 - A `complex` location may grow areas you did not write, with names borrowed from nearby places. If a location must keep only its authored areas, try `simple` and check the area list after a few turns. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 
-- alpha: separate component (revisions 2 and 3). prod and beta: `complexityType` and `detailType` directly on `Location`. [validator 2026-12-08]
+- alpha: separate component (revisions 2 and 3). prod and beta: `complexityType` and `detailType` directly on `Location`. [validator 2026-12-09]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: State Editor area list (one engine-made area under the `complex` location, none under the `simple` one); Party `nearbyPaths`; NPC `needsDetailGeneration` values.

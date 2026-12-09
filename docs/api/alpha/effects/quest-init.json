@@ -54,7 +54,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/quest-init.md",
   "claims": [
     {
@@ -63,7 +63,7 @@
       "section": "What it is",
       "text": "A trigger effect that makes a quest `available`: the player gets a \"New Quest\" card with Reject and Accept. A creator uses it to offer a quest at a story moment.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -85,7 +85,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts quest-init with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -96,7 +96,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -129,7 +129,7 @@
       "section": "Pitfalls",
       "text": "- A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -152,7 +152,7 @@
       "section": "Pitfalls",
       "text": "- A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting `status` fails with `game-state.invariant.invalid-quest-starting-status`.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -163,7 +163,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

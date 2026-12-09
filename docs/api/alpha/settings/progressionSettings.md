@@ -75,7 +75,7 @@ Official default [official]:
 
 ### Shape
 
-- A missing trait id in `levelUpTraitPool` is an error at draft and publish: `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") plus an `invalid-reference` warning that lists allowed ids. [validator 2026-12-08]
+- A missing trait id in `levelUpTraitPool` is an error at draft and publish: `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") plus an `invalid-reference` warning that lists allowed ids. [validator 2026-12-09]
 - No range checks were found for the numbers. Survey: both worlds per branch carry every field (29 milestone titles between them). [survey]
 
 ```json
@@ -112,7 +112,7 @@ Not tested yet: `levelUpTraitPool` in play, `traitPickEveryLevels` and `attribut
 
 ### Pitfalls
 
-- **Pool with unknown trait ids** is an error (code above). Create the trait first. [validator 2026-12-08]
+- **Pool with unknown trait ids** is an error (code above). Create the trait first. [validator 2026-12-09]
 - **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in `attributeSettings` setting. [tested prod v38 2026-12-09]
 - **XP lost above a cap.** A level set by trigger restarts the bar at 0, so XP above a cap is lost (field notes). [tested prod v38 2026-12-09]
 - **Existing games** keep the world they started with; test curve changes in a new game. [tested prod v38 2026-12-09]

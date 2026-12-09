@@ -21,7 +21,7 @@ A quest trigger is a rule that moves a quest forward: conditions on one side, ef
 
 ### Shape
 
-The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-08]
+The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-09]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -52,14 +52,14 @@ Not tested as a record. The effects it carries (`quest-accept`, `quest-init`, `q
 
 ### Pitfalls
 
-- Missing `Template` fails as an unowned entity. [validator 2026-12-08]
-- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-08]
+- Missing `Template` fails as an unowned entity. [validator 2026-12-09]
+- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-09]
 - Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [not yet tested]
 - Saving from an older layout once stored quest triggers empty. [not yet tested]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-08]
+- Same on all branches. [validator 2026-12-09]
 
 Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.

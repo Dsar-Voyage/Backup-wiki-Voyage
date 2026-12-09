@@ -54,7 +54,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/quest-accept.md",
   "claims": [
     {
@@ -63,7 +63,7 @@
       "section": "What it is",
       "text": "A trigger effect that puts a quest straight into the `accepted` status, so the player is already on it. A creator uses it when the story hands the player a job without an offer card, or to start a follow-up quest when one ends.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -74,7 +74,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`, of a `QuestTrigger`, or in a `Quest`'s `onCompleteEffects` (the follow-up pattern). `value` is a Quest id.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -85,7 +85,7 @@
       "section": "Fields",
       "text": "The beta validator accepts quest-accept with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -96,7 +96,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -153,7 +153,7 @@
       "section": "Pitfalls",
       "text": "- A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false

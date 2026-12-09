@@ -37,9 +37,9 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Off-site link or empty value:** error `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL." Use the full official link. [validator 2026-12-08]
-- **An `area` outside the location:** error `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). Use an area id of that location. [validator 2026-12-08]
-- **A region id as `location`:** warning "references missing locations". [validator 2026-12-08]
+- **Off-site link or empty value:** error `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL." Use the full official link. [validator 2026-12-09]
+- **An `area` outside the location:** error `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). Use an area id of that location. [validator 2026-12-09]
+- **A region id as `location`:** warning "references missing locations". [validator 2026-12-09]
 - **Reset:** pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested prod v38 2026-12-09]
 - Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested prod v38 2026-12-09]
 

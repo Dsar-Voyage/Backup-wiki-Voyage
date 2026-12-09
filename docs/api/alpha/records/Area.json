@@ -2,11 +2,11 @@
   "branch": "alpha",
   "component": {
     "name": "Area",
-    "old_list": "unassignedAreas",
+    "old_list": "areas",
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-08T15:22:00Z",
+  "last_checked": "2026-12-09T18:34:34Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -87,31 +87,15 @@
     "area0001": {
       "id": "area0001",
       "components": {
-        "Area": {},
+        "Area": {
+          "parentLocation": "loc00001"
+        },
         "Place": {},
         "Name": {
           "name": "The Docks"
         },
         "Description": {
           "text": "Creaking piers and drying nets."
-        },
-        "Transform": {
-          "position": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "rotation": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "scale": {
-            "x": 1,
-            "y": 1,
-            "z": 1
-          },
-          "parentId": "loc00001"
         },
         "PlacePaths": {
           "placeIds": [
@@ -123,31 +107,15 @@
     "area0002": {
       "id": "area0002",
       "components": {
-        "Area": {},
+        "Area": {
+          "parentLocation": "loc00001"
+        },
         "Place": {},
         "Name": {
           "name": "The Lantern Inn"
         },
         "Description": {
           "text": "A warm inn above the harbor."
-        },
-        "Transform": {
-          "position": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "rotation": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "scale": {
-            "x": 1,
-            "y": 1,
-            "z": 1
-          },
-          "parentId": "loc00001"
         },
         "PlacePaths": {
           "placeIds": [
@@ -164,8 +132,8 @@
   "links_out": [
     {
       "record": "Area",
-      "component": "Transform",
-      "field": "parentId",
+      "component": "Area",
+      "field": "parentLocation",
       "shape": "string",
       "example_value_ids": [
         "loc00001"
@@ -177,8 +145,8 @@
         {
           "severity": "error",
           "code": "game-state.entity.invariant",
-          "path": "$.entities.area0001.components.Transform.parentId",
-          "message": "Expected zzZZ9999 to reference an entity with Transform."
+          "path": "$.entities.area0001.components.Area.parentLocation",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Location or remove this reference."
         }
       ],
       "verdict": {
@@ -218,7 +186,7 @@
           "severity": "error",
           "code": "game-state.entity.invariant",
           "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
-          "message": "Expected zzZZ9999 to reference an entity with Place."
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference."
         }
       ],
       "verdict": {
@@ -260,7 +228,7 @@
           "severity": "error",
           "code": "game-state.entity.invariant",
           "path": "$.entities.loc00001.components.Location.entryAreaId",
-          "message": "Expected zzZZ9999 to reference an entity with Area."
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Area or remove this reference."
         },
         {
           "severity": "error",
@@ -310,7 +278,7 @@
           "severity": "error",
           "code": "game-state.entity.invariant",
           "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
-          "message": "Expected zzZZ9999 to reference an entity with Place."
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference."
         }
       ],
       "verdict": {
@@ -426,9 +394,16 @@
     "available_for_this_branch": true,
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
-    "fields": {},
+    "fields": {
+      "parentLocation": {
+        "count": 1985,
+        "types": {
+          "string": 1985
+        }
+      }
+    },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 1977
+    "record_count": 1985
   },
   "differences": {
     "prod->alpha": {
@@ -485,7 +460,24 @@
       "catalog": {
         "added": [],
         "removed": [],
-        "changed": []
+        "changed": [
+          {
+            "name": "Area",
+            "changes": [
+              {
+                "path": "$.old_list",
+                "parts": [
+                  "old_list"
+                ],
+                "kind": "changed",
+                "before_exists": true,
+                "after_exists": true,
+                "before": "unassignedAreas",
+                "after": "areas"
+              }
+            ]
+          }
+        ]
       }
     },
     "beta->alpha": {
@@ -542,7 +534,24 @@
       "catalog": {
         "added": [],
         "removed": [],
-        "changed": []
+        "changed": [
+          {
+            "name": "Area",
+            "changes": [
+              {
+                "path": "$.old_list",
+                "parts": [
+                  "old_list"
+                ],
+                "kind": "changed",
+                "before_exists": true,
+                "after_exists": true,
+                "before": "unassignedAreas",
+                "after": "areas"
+              }
+            ]
+          }
+        ]
       }
     }
   },

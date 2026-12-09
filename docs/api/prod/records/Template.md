@@ -16,7 +16,7 @@ Add `"Template": {}` to every world-definition record you create. The validator 
 
 ## Shape
 
-- No fields. Always `{}`. [validator 2026-12-08]
+- No fields. Always `{}`. [validator 2026-12-09]
 - Example: every world definition in the wiki's starter worlds, e.g. `"Template": {}` in the ability record (validated, all branches, 2026-12-08). [validator 2026-12-08]
 
 ## How it works in play
@@ -25,12 +25,12 @@ Not tested as a behavior. The validator behavior is documented: records of a def
 
 ## Pitfalls
 
-- Dropping `Template` on a quest, quest trigger, trait or event: unowned-entity error. [validator 2026-12-08]
+- Dropping `Template` on a quest, quest trigger, trait or event: unowned-entity error. [validator 2026-12-09]
 - Do not add `Template` to `NPC`, `Location` and the like; they are not definitions. [not yet tested]
 
 ## Branch notes
 
-- Same on all branches. [validator 2026-12-08]
+- Same on all branches. [validator 2026-12-09]
 
 Evidence:
 - Official agent guide (component table, "Template for world definitions"), all branches, fetched Dec 8, 2026.

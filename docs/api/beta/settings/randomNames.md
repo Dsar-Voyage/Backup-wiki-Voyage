@@ -156,8 +156,8 @@ Official default [official]:
 
 ### Shape
 
-- Empty lists validate; a list of 5,000 names validated. [validator 2026-12-08]
-- A third list (for example `neutral`) draws the warning `game-state.schema.unknown-field` ("may have no effect"). [validator 2026-12-08]
+- Empty lists validate; a list of 5,000 names validated. [validator 2026-12-09]
+- A third list (for example `neutral`) draws the warning `game-state.schema.unknown-field` ("may have no effect"). [validator 2026-12-09]
 - Survey: both worlds per branch carry both lists. [survey]
 
 ```json
@@ -173,7 +173,7 @@ Not tested yet. No source describes when the engine draws from these lists. Test
 ### Pitfalls
 
 - **Adding a `neutral` or other list** only warns and has no known effect. [not yet tested]
-- **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-08]
+- **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-09]
 - **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see `nameFilterSettings` setting. [not yet tested]
 
 ### Branch notes

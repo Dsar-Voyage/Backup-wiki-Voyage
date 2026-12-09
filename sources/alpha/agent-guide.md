@@ -24,11 +24,18 @@ For a world that already requires a newer environment, explain the incompatibili
 
 1. List owned worlds with `GET /worlds`.
 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.
-3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the component's authored fields. For an Area, also send the owning Location's `locationId`.
+3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component name as in `entities[id].components`: `"components":{"<Component>":{...}}`. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses:
+   - `Realm`: required `Name`, `Description`; optional `Discovery`
+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`
+   - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`
+   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`
+   - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`
 
-   `{"component":"Area","locationId":"V9gMc4Qr","data":{"name":"Lighthouse","description":"A tall tower.","paths":[]}}`
+   For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.
 
-   The server builds the entity, links an Area to its Location, and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and headers.
+   `{"component":"Area","locationId":"V9gMc4Qr","data":{},"components":{"Name":{"name":"Lighthouse"},"Description":{"text":"A tall tower."}}}`
+
+   The server creates the entity and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and headers.
 4. For full-document edits, start from a fresh download. Preserve `shortId`, the complete `initialGameState`, and existing IDs, including legacy name-like keys. To add an entity here, such as an owned child without a create operation (a quest objective), put it under any unused key and reference it by that key in the same document. You never need to choose an ID: unless the key is already a valid one (eight ASCII letters, digits, underscores, or hyphens), the server saves the entity under a generated ID, updates those references, and returns `data.entityIds`, which maps your key to that ID. Check with `POST /validate`, then save with `PUT /worlds/{shortId}` and `If-Match`.
 5. Read the world again to verify the finished changes. Publish only when the creator explicitly asks.
 
@@ -53,10 +60,11 @@ A stale `If-Match` fails with `412 revision_conflict`; re-read, reconcile, and r
 }
 ```
 
-- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. Its record fields belong inside `components.<Type>`.
+- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. The type's own fields belong inside `components.<Type>`; each other component, such as `Name` or `Description`, is its own entry in `components`.
 - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.
 - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.
-- Areas belong to locations. Set the Area’s `Transform.parentId` to the Location’s entity ID.
+- Areas belong to locations. Set the Area’s `Area.parentLocation` to the Location’s entity ID.
+- Regions, Locations and Areas reference their parents with `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. Regions use whole-number `Region.gridPosition.x` and `Region.gridPosition.y`, with one region per cell per realm. Locations expose `Transform.position.x` and `Transform.position.y`. NPC placement uses `NPC.currentLocation` and `NPC.currentArea`. Faction presence uses `FactionPresence.factionIds` on the Region or Location. Location radius uses `CircleCollider2D.radius`, and Area paths use `PlacePaths.placeIds`. Reorder a Location’s Areas to change its first Area in `Location.entryAreaId`.
 - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.
 
 | Component | Replaces the old list | World definition (server adds `Template`) | Creator-editable |
@@ -66,8 +74,8 @@ A stale `If-Match` fails with `412 revision_conflict`; re-read, reconcile, and r
 | `Realm` | `realms` | no | yes |
 | `Region` | `regions` | no | yes |
 | `Location` | `locations` | no | yes |
-| `Transform` | `sceneObjects` | no | yes |
-| `Area` | `unassignedAreas` | no | yes |
+| `Transform` | `sceneObjects` | no | no, server-managed |
+| `Area` | `areas` | no | yes |
 | `Faction` | `factions` | no | yes |
 | `NPC` | `npcs` | no | yes |
 | `WorldLore` | `worldLore` | no | yes |

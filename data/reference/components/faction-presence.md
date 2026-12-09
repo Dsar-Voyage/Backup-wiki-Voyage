@@ -6,7 +6,7 @@ branches: [alpha]
 status: documented
 tested: 2026-12-09 alpha v39 (rev 3), not isolated
 updated: 2026-12-09
-published_because: [tested]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html
 ---
 # FactionPresence

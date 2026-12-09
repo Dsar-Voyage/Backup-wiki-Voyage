@@ -14,7 +14,7 @@ On prod and beta there is no `Place` component. Those branches keep four separat
 - Companions it needs: exactly one of `Realm`, `Region`, `Location`, `Area`; plus `Name` and `Description`. See `Name` record, `Description` record. On compatibility revision 2 a `Transform` was required too; on revision 3 the server manages `Transform` (see `Transform` record). [official]
 - The parent link, compatibility revision 3 (alpha since 2026-12-09): it sits in the role component: `Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`. On revision 2 it was `Transform.parentId`. [official]
 - Other entities point at a place by its entity id: the role's parent field, `Location.entryAreaId`, `PlacePaths.placeIds`, `NPC.currentLocation`, `StoryStart.locations`. [official]
-- The agent guide does not list `Place` in its component table. The field survey and the validator both show it. [validator 2026-12-08]
+- The agent guide does not list `Place` in its component table. The field survey and the validator both show it. [validator 2026-12-09]
 
 ## Shape
 
@@ -22,7 +22,7 @@ On prod and beta there is no `Place` component. Those branches keep four separat
 - Validator messages for an empty place role (probe on a blank alpha world, revision 2, 2026-12-08): `game-state.entity.invariant` "Location requires Place." (also for Name, Description, Transform) and `game-state.invariant.place-role`: "Entity ... needs Place, exactly one place role, and Transform." The revision-3 wording of this message was not probed again. [validator 2026-12-08]
 - Survey of 2 real worlds read through alpha: `Place` on 3,117 entities. That equals 35 realms + 765 regions + 340 locations + 1,977 areas. [survey]
 
-Minimal example, native revision 3 (the test world's realm, region and location in the form the build script writes for revision 3; the parents are in the role components and no place carries `Transform`): [validator 2026-12-08]
+Minimal example, native revision 3 (the test world's realm, region and location in the form the build script writes for revision 3; the parents are in the role components and no place carries `Transform`): [validator 2026-12-09]
 
 ```json
 "zqrlm001": { "id": "zqrlm001", "components": {
@@ -55,16 +55,16 @@ Not tested yet: the journal's World lists (Regions, Locations) for places; the s
 
 ## Pitfalls
 
-- Sending a role component with no `Place`, or two role components on one entity, fails with `game-state.invariant.place-role`. Fix: one `Place` plus one role. [validator 2026-12-08]
-- Factions are not places. A faction entity carries `Name`, `Description`, `Discovery`, `Secrets` (and on revision 2 an optional `Transform`) but no `Place` (starter world; 133 of 134 surveyed factions). [validator 2026-12-08]
-- Using the prod record shape (`Location: { name, basicInfo, x, y, region }`) on alpha fails. Alpha says "Expecting LocationRole" for the old `initialKnown` inside `Location`; move it to `Discovery`. [validator 2026-12-08]
-- Revision 3: do not send `Transform` on a realm, region, area or faction. It fails at import: "can only supply components.Transform.position.x and y on a Location". Put the parent in the role component. [validator 2026-12-08]
+- Sending a role component with no `Place`, or two role components on one entity, fails with `game-state.invariant.place-role`. Fix: one `Place` plus one role. [validator 2026-12-09]
+- Factions are not places. A faction entity carries `Name`, `Description`, `Discovery`, `Secrets` (and on revision 2 an optional `Transform`) but no `Place` (starter world; 133 of 134 surveyed factions). [validator 2026-12-09]
+- Using the prod record shape (`Location: { name, basicInfo, x, y, region }`) on alpha fails. Alpha says "Expecting LocationRole" for the old `initialKnown` inside `Location`; move it to `Discovery`. [validator 2026-12-09]
+- Revision 3: do not send `Transform` on a realm, region, area or faction. It fails at import: "can only supply components.Transform.position.x and y on a Location". Put the parent in the role component. [validator 2026-12-09]
 
 ## Branch notes
 
 - alpha, compatibility revision 3 (seen 2026-12-09): parents in the role components (`Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`); `Transform` is server-managed. A revision-2 upload is converted by the server. [validator 2026-12-09]
 - alpha, compatibility revision 2 (2026-12-08): place entities with `Transform.parentId` as the parent link. [validator 2026-12-08]
-- prod and beta (document v38): separate `Realm`, `Region`, `Location` and `Area` records with their own fields. See `Realm` record, `Region` record, `Location` record, `Area` record. [validator 2026-12-08]
+- prod and beta (document v38): separate `Realm`, `Region`, `Location` and `Area` records with their own fields. See `Realm` record, `Region` record, `Location` record, `Area` record. [validator 2026-12-09]
 - A save through the alpha host can upgrade a world beyond what production accepts (agent guide, "Environment compatibility"). Keep one branch per world. [official]
 
 Evidence:

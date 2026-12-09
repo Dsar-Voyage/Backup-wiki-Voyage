@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<placeId>.components.VisualTags`, on a Location or an Area (agent guide). [official]
 - Survey (2 worlds via alpha): 244 records, all on locations that also carry `NPCLevelRange`, `Secrets`, `DetailGeneration` and `CircleCollider2D` (128 + 116). [survey]
-- The same two worlds read through prod show no `visualTags` on `Location`, and the alpha starter world has none. [validator 2026-12-08]
+- The same two worlds read through prod show no `visualTags` on `Location`, and the alpha starter world has none. [validator 2026-12-09]
 
 ## Shape
 
@@ -36,7 +36,7 @@ Not tested yet: whether the tags feed image generation (establishing shots), Stu
 
 ## Branch notes
 
-- alpha only (seen on revisions 2 and 3). Not seen on prod or beta. [validator 2026-12-08]
+- alpha only (seen on revisions 2 and 3). Not seen on prod or beta. [validator 2026-12-09]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: tags "violet fog" and "paper lanterns" absent from the arrival narration and a later turn at the tagged location.

@@ -28,7 +28,7 @@
     "additionalXPRequiredPerSkillLevel": 40,
     "newSkillGenerationEnabled": true
   },
-  "last_checked": "2026-12-08T15:21:57Z",
+  "last_checked": "2026-12-09T18:34:30Z",
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,

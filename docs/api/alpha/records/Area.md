@@ -10,11 +10,12 @@ An area is a spot inside a location, such as a dock, an inn or a cellar. Areas c
 
 ### Where it lives
 
-- Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error. [validator 2026-12-08]
+- Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error. [validator 2026-12-09]
 - Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); `PlacePaths` record lists connections; text in `Name` record and `Description` record; art in `SceneImages` record. [official]
 - Referenced by `NPC.currentArea`, `StoryStart.locationAreas`, `Location.entryAreaId` (alpha), `location-image` (`area`), `party-area`, `npc-placement` `moveTo`. [official]
 ### Fields
 
+- <a id="f-record-Area-parentLocation"></a>`parentLocation` (string; optional; seen in 1,985 surveyed records [survey])
 - <a id="f-record-Area-name"></a>`name` (string; optional)
 - <a id="f-record-Area-description"></a>`description` (string; optional): 4,000 at publish, 6,000 in a draft.
 - <a id="f-record-Area-paths"></a>`paths` (array of area ids; optional): Set on all surveyed.
@@ -27,31 +28,15 @@ Starter example (validated with the starter world) [validator]:
  "area0001": {
   "id": "area0001",
   "components": {
-   "Area": {},
+   "Area": {
+    "parentLocation": "loc00001"
+   },
    "Place": {},
    "Name": {
     "name": "The Docks"
    },
    "Description": {
     "text": "Creaking piers and drying nets."
-   },
-   "Transform": {
-    "position": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "rotation": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "scale": {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    },
-    "parentId": "loc00001"
    },
    "PlacePaths": {
     "placeIds": [
@@ -63,31 +48,15 @@ Starter example (validated with the starter world) [validator]:
  "area0002": {
   "id": "area0002",
   "components": {
-   "Area": {},
+   "Area": {
+    "parentLocation": "loc00001"
+   },
    "Place": {},
    "Name": {
     "name": "The Lantern Inn"
    },
    "Description": {
     "text": "A warm inn above the harbor."
-   },
-   "Transform": {
-    "position": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "rotation": {
-     "x": 0,
-     "y": 0,
-     "z": 0
-    },
-    "scale": {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    },
-    "parentId": "loc00001"
    },
    "PlacePaths": {
     "placeIds": [
@@ -101,7 +70,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`initialKnown`, `hidden` and `factions` on an Area draw unknown-field warnings on prod and beta. An Area with no Location fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-08]
+`initialKnown`, `hidden` and `factions` on an Area draw unknown-field warnings on prod and beta. An Area with no Location fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-09]
 
 Example (the starter areas, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -138,7 +107,7 @@ Not tested yet: a path to a non-entry area of another location (alpha notes, Dec
 ### Pitfalls
 
 - Do not put anything a player must see only in area art. [not yet tested]
-- A `location-image` `area` that is not in that location fails with `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). [validator 2026-12-08]
+- A `location-image` `area` that is not in that location fails with `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). [validator 2026-12-09]
 - the field notes' v37 same-name trap did not show on alpha v39 (the current location's area won), but keep area names distinct when a player could name one from another location. [tested alpha v39]
 - Alpha reorders areas per location with `{"component": "Area", "locationId": ..., "keys": [...]}`; prod and beta use the `Location.areas` path form (agent guide; not called by us). [official]
 

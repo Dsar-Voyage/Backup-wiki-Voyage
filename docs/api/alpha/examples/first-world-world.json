@@ -387,23 +387,6 @@
           "Description": {
             "text": "A cold strait dotted with small islands."
           },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            }
-          },
           "Discovery": {
             "initialKnown": true
           }
@@ -412,31 +395,19 @@
       "fwRegn01": {
         "id": "fwRegn01",
         "components": {
-          "Region": {},
+          "Region": {
+            "parentRealm": "fwRealm1",
+            "gridPosition": {
+              "x": 0,
+              "y": 0
+            }
+          },
           "Place": {},
           "Name": {
             "name": "Gray Isle"
           },
           "Description": {
             "text": "A rocky island of cliffs, sheep fields and one small harbor."
-          },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "fwRealm1"
           },
           "Discovery": {
             "initialKnown": true
@@ -447,6 +418,7 @@
         "id": "fwLoc001",
         "components": {
           "Location": {
+            "parentRegion": "fwRegn01",
             "entryAreaId": "fwArea01"
           },
           "Place": {},
@@ -459,24 +431,6 @@
           "Secrets": {
             "text": "The great lens is cracked. One more bad storm could shatter it."
           },
-          "Transform": {
-            "position": {
-              "x": 10,
-              "y": 10,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "fwRegn01"
-          },
           "Discovery": {
             "initialKnown": true
           }
@@ -485,31 +439,15 @@
       "fwArea01": {
         "id": "fwArea01",
         "components": {
-          "Area": {},
+          "Area": {
+            "parentLocation": "fwLoc001"
+          },
           "Place": {},
           "Name": {
             "name": "The Lamp Room"
           },
           "Description": {
             "text": "A round glass room at the top of the tower that smells of lamp oil and salt."
-          },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "fwLoc001"
           },
           "PlacePaths": {
             "placeIds": []
@@ -1951,6 +1889,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 2
+    "compatibilityRevision": 3
   }
 }

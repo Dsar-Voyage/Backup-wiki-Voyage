@@ -4,7 +4,9 @@
   "kind": "companion component",
   "html": "../../../alpha/records/FactionPresence.html",
   "published_because": [
-    "tested"
+    "tested",
+    "official",
+    "patch-note"
   ],
   "tested": "2026-12-09 alpha v39 (rev 3), not isolated",
   "updated": "2026-12-09",

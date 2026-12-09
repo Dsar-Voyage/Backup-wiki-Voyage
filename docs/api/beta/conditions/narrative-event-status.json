@@ -81,7 +81,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/conditions/narrative-event-status.md",
   "claims": [
     {
@@ -90,7 +90,7 @@
       "section": "What it is",
       "text": "Compares the status of a narrative event. Use it to chain events, close stopped events, or run follow-ups after an event ends.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -101,7 +101,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `NarrativeEvent` entities (see `NarrativeEvent` record).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -112,7 +112,7 @@
       "section": "Fields",
       "text": "The beta validator accepts narrative-event-status with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -123,7 +123,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -134,7 +134,7 @@
       "section": "Shape",
       "text": "- `type`: `\"narrative-event-status\"`.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -145,7 +145,7 @@
       "section": "Shape",
       "text": "- `eventId`: string, required. A narrative event id (probed example `evnt0001`). A missing event is a reference warning (the probe example warned `references missing narrative-events \"evnt0001\"`).",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -156,7 +156,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -167,7 +167,7 @@
       "section": "Shape",
       "text": "- `value`: string, required. One of `inactive`, `active`, `stopped`, `completed`. The validator does not check the value: `\"finished\"` validated and never matches.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -178,7 +178,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -233,7 +233,7 @@
       "section": "Pitfalls",
       "text": "- A typo in `value` never matches and gives no warning. Fix: use only the four statuses.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false

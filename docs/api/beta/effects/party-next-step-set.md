@@ -31,8 +31,8 @@ Not tested yet in this wiki's sources. Test plan: set it from a trigger, read th
 
 ### Pitfalls
 
-- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-08]
-- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-08]
+- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-09]
+- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-09]
 - **No quest link.** It does not tie to a quest; a quest's own next step needs `quest-next-step-set` with a `questId`. [not yet tested]
 
 ### Branch notes

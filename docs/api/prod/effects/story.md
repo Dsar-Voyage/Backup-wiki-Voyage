@@ -42,12 +42,12 @@ Not tested yet: how strictly the narrator obeys notes near the 1,000-character l
 
 - A note over 1,000 characters passes a draft validation and fails at publish. The field notes saw a 1,058-character note fail. [tested prod v38 2026-12-09]
 - Do not put an example value or a number in a story note that you do not want repeated; example values get copied into the story. [tested prod v38 2026-12-09]
-- `story-text` and `story` are condition types; `story-text` is not an effect (the validator lists it as not an effect type). [validator 2026-12-08]
+- `story-text` and `story` are condition types; `story-text` is not an effect (the validator lists it as not an effect type). [validator 2026-12-09]
 - Put the most important effect first so the 10-effect cap cuts something else. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-Same shape and limit on prod, beta and alpha. [validator 2026-12-08]
+Same shape and limit on prod, beta and alpha. [validator 2026-12-09]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026; limit probe (1,000 / 1,001), Dec 8, 2026.

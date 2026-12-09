@@ -87,7 +87,7 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; whether a
 
 ## Related
 
-[`Place` record](place.md), [`CircleCollider2D` record](circle-collider2d.md), `SceneImages` record, [`Location` record](location.md), [`Region` record](region.md), [`Area` record](area.md), [Scene objects and the story header](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [`location-move` effect](../effects/location-move.md)
+[`Place` record](place.md), [`CircleCollider2D` record](circle-collider2d.md), [`SceneImages` record](scene-images.md), [`Location` record](location.md), [`Region` record](region.md), [`Area` record](area.md), [Scene objects and the story header](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html), [Places: hidden, discovered and moving](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html), [`location-move` effect](../effects/location-move.md)
 
 ## Evidence
 

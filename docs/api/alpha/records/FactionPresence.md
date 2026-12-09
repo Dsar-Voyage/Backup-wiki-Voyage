@@ -9,7 +9,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 ## Where it lives
 
 - `initialGameState.entities.<placeId>.components.FactionPresence`. [official]
-- Validated on a region, a location and an area. Survey: 385 records (prod shows 273 region lists + 316 location lists; the alpha count is lower, and why is not documented). [validator 2026-12-08]
+- Validated on a region, a location and an area. Survey: 385 records (prod shows 273 region lists + 316 location lists; the alpha count is lower, and why is not documented). [validator 2026-12-09]
 - Points at `Faction` entities by id. [official]
 
 ## Shape
@@ -33,13 +33,13 @@ Not tested yet: a faction linked only through `FactionPresence` (no NPC link), a
 
 ## Pitfalls
 
-- A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component. [validator 2026-12-08]
-- Bad faction ids are an error here but only a warning on prod and beta, so a prod-built list with a typo fails on alpha. [validator 2026-12-08]
+- A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component. [validator 2026-12-09]
+- Bad faction ids are an error here but only a warning on prod and beta, so a prod-built list with a typo fails on alpha. [validator 2026-12-09]
 - Use ids, not names. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 
-- alpha: component (revisions 2 and 3). prod and beta: `Region.factions` and `Location.factions` (bad id = `invalid-reference` warning). [validator 2026-12-08]
+- alpha: component (revisions 2 and 3). prod and beta: `Region.factions` and `Location.factions` (bad id = `invalid-reference` warning). [validator 2026-12-09]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: stallholder named the guild as a power in town; journal Factions list ("Type: Local"); faction secret not mentioned. Not isolated from the mayor's `NPC.faction` link.

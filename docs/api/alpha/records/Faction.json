@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-08T15:22:00Z",
+  "last_checked": "2026-12-09T18:34:34Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -73,24 +73,6 @@
         },
         "Discovery": {
           "initialKnown": true
-        },
-        "Transform": {
-          "position": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "rotation": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "scale": {
-            "x": 1,
-            "y": 1,
-            "z": 1
-          },
-          "parentId": "loc00001"
         }
       }
     }
@@ -99,35 +81,36 @@
     "draft": true,
     "publish": true
   },
-  "links_out": [
+  "links_out": [],
+  "links_in": [
     {
-      "record": "Faction",
-      "component": "Transform",
-      "field": "parentId",
-      "shape": "string",
+      "record": "Location",
+      "component": "FactionPresence",
+      "field": "factionIds",
+      "shape": "list",
       "example_value_ids": [
-        "loc00001"
+        "fact0001"
       ],
       "example_targets": [
-        "Location"
+        "Faction"
       ],
       "validator": [
         {
           "severity": "error",
           "code": "game-state.entity.invariant",
-          "path": "$.entities.fact0001.components.Transform.parentId",
-          "message": "Expected zzZZ9999 to reference an entity with Transform."
+          "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
         }
       ],
       "verdict": {
         "draft": {
           "valid": false,
-          "errors": 2,
+          "errors": 1,
           "warnings": 0
         },
         "publish": {
           "valid": false,
-          "errors": 2,
+          "errors": 1,
           "warnings": 0,
           "mentions_bad_id": [
             {
@@ -139,9 +122,7 @@
       },
       "allowed_ids_named": [],
       "checked": true
-    }
-  ],
-  "links_in": [
+    },
     {
       "record": "NPC",
       "component": "NPC",

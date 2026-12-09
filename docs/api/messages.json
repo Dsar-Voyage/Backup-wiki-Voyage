@@ -46,6 +46,42 @@
       "article": null,
       "messages": [
         {
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Area or remove this reference.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Location or remove this reference.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Realm or remove this reference.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Region or remove this reference.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
           "message": "Area requires Description.",
           "branches": [
             "alpha"
@@ -65,24 +101,6 @@
         },
         {
           "message": "Area requires Transform.",
-          "branches": [
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expected zzZZ9999 to reference an entity with Area.",
-          "branches": [
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expected zzZZ9999 to reference an entity with Place.",
-          "branches": [
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expected zzZZ9999 to reference an entity with Transform.",
           "branches": [
             "alpha"
           ]

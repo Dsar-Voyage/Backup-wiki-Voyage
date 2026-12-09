@@ -387,23 +387,6 @@
           "Description": {
             "text": "The only realm in this starter world."
           },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            }
-          },
           "Discovery": {
             "initialKnown": true
           }
@@ -412,31 +395,19 @@
       "regn0001": {
         "id": "regn0001",
         "components": {
-          "Region": {},
+          "Region": {
+            "parentRealm": "realm001",
+            "gridPosition": {
+              "x": 0,
+              "y": 0
+            }
+          },
           "Place": {},
           "Name": {
             "name": "Saltmarsh Coast"
           },
           "Description": {
             "text": "A windy coast of marsh and fishing villages."
-          },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "realm001"
           },
           "Discovery": {
             "initialKnown": true
@@ -447,6 +418,7 @@
         "id": "loc00001",
         "components": {
           "Location": {
+            "parentRegion": "regn0001",
             "entryAreaId": "area0001"
           },
           "Place": {},
@@ -455,24 +427,6 @@
           },
           "Description": {
             "text": "A small fishing town on stilts."
-          },
-          "Transform": {
-            "position": {
-              "x": 10,
-              "y": 10,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "regn0001"
           },
           "Discovery": {
             "initialKnown": true
@@ -486,37 +440,26 @@
           },
           "CircleCollider2D": {
             "radius": 1
+          },
+          "FactionPresence": {
+            "factionIds": [
+              "fact0001"
+            ]
           }
         }
       },
       "area0001": {
         "id": "area0001",
         "components": {
-          "Area": {},
+          "Area": {
+            "parentLocation": "loc00001"
+          },
           "Place": {},
           "Name": {
             "name": "The Docks"
           },
           "Description": {
             "text": "Creaking piers and drying nets."
-          },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "loc00001"
           },
           "PlacePaths": {
             "placeIds": [
@@ -528,31 +471,15 @@
       "area0002": {
         "id": "area0002",
         "components": {
-          "Area": {},
+          "Area": {
+            "parentLocation": "loc00001"
+          },
           "Place": {},
           "Name": {
             "name": "The Lantern Inn"
           },
           "Description": {
             "text": "A warm inn above the harbor."
-          },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "loc00001"
           },
           "PlacePaths": {
             "placeIds": [
@@ -575,24 +502,6 @@
           },
           "Discovery": {
             "initialKnown": true
-          },
-          "Transform": {
-            "position": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parentId": "loc00001"
           }
         }
       },
@@ -2189,6 +2098,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 2
+    "compatibilityRevision": 3
   }
 }

@@ -116,10 +116,10 @@ Not tested yet: a custom tier count in play (2 or 20 tiers), custom prompts and 
 
 ### Pitfalls
 
-- **Renaming a tier** leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-08]
+- **Renaming a tier** leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-09]
 - **Using the id in a condition** also warns (`"great-success"` instead of `"Great Success"`). [tested prod v38 2026-12-09]
 - **Gaps and overlaps** in score bands are errors; each band starts one above the previous maximum. [tested prod v38 2026-12-09]
-- **Story checks on the same trigger** as `action-success-level` are an error (`game-state.invariant.trigger-action-success-level-story`): use a separate trigger. [validator 2026-12-08]
+- **Story checks on the same trigger** as `action-success-level` are an error (`game-state.invariant.trigger-action-success-level-story`): use a separate trigger. [validator 2026-12-09]
 - **Image host.** Only official Latitude image-hosting HTTPS URLs pass. [official]
 
 ### Branch notes

@@ -32,8 +32,8 @@ Official default [official]:
 
 ### Shape
 
-- Any number passed: 0, -5, 1.5 for `npcHealthPerLevel`; 0 and 1,000,000 for `npcMinHealth`. [validator 2026-12-08]
-- An unknown field in `otherSettings` is a `game-state.schema.unknown-field` warning. `maxPlayers`, `newGamePlus` and `defaultDifficulty` were tried and drew that warning: no such settings exist. [validator 2026-12-08]
+- Any number passed: 0, -5, 1.5 for `npcHealthPerLevel`; 0 and 1,000,000 for `npcMinHealth`. [validator 2026-12-09]
+- An unknown field in `otherSettings` is a `game-state.schema.unknown-field` warning. `maxPlayers`, `newGamePlus` and `defaultDifficulty` were tried and drew that warning: no such settings exist. [validator 2026-12-09]
 - Survey: both worlds carry the two numbers; one stores `visualNovelModeByDefault`; neither stores `alwaysRunNPCIntents`. [survey]
 - The `catalog.py` stub lists only the first three fields; `alwaysRunNPCIntents` is in the blank world and the wiki. [official]
 

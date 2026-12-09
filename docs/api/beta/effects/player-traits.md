@@ -20,11 +20,11 @@ A trigger effect that adds a trait to the player, removes one, or replaces the w
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `value` is a `Trait` id on v38. [validator 2026-12-08]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `value` is a `Trait` id on v38. [validator 2026-12-09]
 
 ### Shape
 
-No source says which players an effect reaches when `target` is left out. [validator 2026-12-08]
+No source says which players an effect reaches when `target` is left out. [validator 2026-12-09]
 
 Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08); the wiki's recipe 10 trigger with this effect validated at draft and publish on all three. [validator 2026-12-08]
 
@@ -46,7 +46,7 @@ Not tested yet: `set` (replaces all traits?) and `remove`, and an array `value`.
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. `player-traits` is also a condition type (``player-traits` condition`). [validator 2026-12-08]
+Same shape on prod, beta and alpha. `player-traits` is also a condition type (``player-traits` condition`). [validator 2026-12-09]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (shape, three operators, array value).

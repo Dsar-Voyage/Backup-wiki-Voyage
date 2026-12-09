@@ -43,7 +43,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/narrative-event-start.md",
   "claims": [
     {
@@ -52,7 +52,7 @@
       "section": "What it is",
       "text": "Starts a narrative event, a multi-turn scripted scene with beats for the narrator. Use it to launch the next event from a trigger, a quest or another event.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -63,7 +63,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects, and in `onCompleteEffects` of a `Quest` or `NarrativeEvent`. `eventId` is a `NarrativeEvent` record id. Read progress with the `narrative-event-status` condition. No effect stops or completes an event.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -74,7 +74,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts narrative-event-start with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -85,7 +85,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -152,7 +152,7 @@
       "section": "Pitfalls",
       "text": "- Missing event id: warning `game-state.invariant.invalid-reference`, `references missing narrative-events \"evnt0001\"`. Check ids yourself.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

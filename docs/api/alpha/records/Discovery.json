@@ -5,6 +5,7 @@
   "html": "../../../alpha/records/Discovery.html",
   "published_because": [
     "tested",
+    "official",
     "patch-note"
   ],
   "tested": "2026-12-09 alpha v39 (rev 3)",

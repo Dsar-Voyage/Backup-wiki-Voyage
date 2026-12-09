@@ -58,7 +58,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-08",
+  "probe_date": "2026-12-09",
   "notes_markdown": "data/reference/effects/day.md",
   "claims": [
     {
@@ -67,7 +67,7 @@
       "section": "What it is",
       "text": "Moves the world's day counter (\"Day N\" in the header). A creator uses it to keep the engine's clock in step with a calendar the world tracks itself, or to skip days after a time jump.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -78,7 +78,7 @@
       "section": "Where it lives",
       "text": "A trigger effect: in `TriggerDefinition.effects`, `QuestTrigger` effects, and in effect lists a trigger script pushes. It pairs with the `day` condition and the `time-of-day` effect. No world setting holds a clock; the day lives in game state.",
       "evidence": "official",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -89,7 +89,7 @@
       "section": "Fields",
       "text": "The beta validator accepts day with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -100,7 +100,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -204,7 +204,7 @@
       "section": "Pitfalls",
       "text": "- Function values. The validator lists a function as a value; a world file cannot send one. Untested whether a script can push one.",
       "evidence": "validator",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "branch": "beta",
       "engine": null,
       "retest_due": false
