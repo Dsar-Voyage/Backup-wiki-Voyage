@@ -302,4 +302,4 @@ Both blocks together, added to the starter world, validated with no errors or wa
 - Effects: `player-level`, `player-experience`, `player-skill`, `player-attribute`, `player-abilities` and `player-resource`. Conditions: `player-level`, `skill-value` and `player-resource`.
 - A world update does not change resources in running games, so test resource changes in a new game.
 
-**Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Character creation](../guides/character-creation.md), [Effects reference](../effects.html), [Limits](../reference/limits.md).
+**Read more:** [How damage and healing are calculated](../engine/combat-damage.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Character creation](../guides/character-creation.md), [Effects reference](../effects.html), [Limits](../reference/limits.md), [Engine formulas](../reference/engine-formulas.md).

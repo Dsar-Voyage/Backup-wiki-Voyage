@@ -1,0 +1,53 @@
+# Trigger condition `action` (beta)
+
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+
+## action
+
+- <a id="f-conditions-action-query"></a>`query`: string, required [validator]
+
+Example (valid when validated on its own) [validator]:
+
+```json
+{"type": "action", "query": "The player asks about the festival."}
+```
+
+### What it is
+
+Asks the AI judge a yes/no question about what the player's action means (for example "The player asks about the festival."). Use it for intent that has no fixed wording. It runs before the narrator writes, so effects land the same turn. [official]
+
+### Where it lives
+
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). [validator 2026-12-08]
+
+### Shape
+
+- `type`: `"action"`. [validator 2026-12-08]
+- `query`: string, required. The question about the player's action. Same 1,000-character publish limit as `story`. [validator 2026-12-08]
+- There is no `operator` and no `value`. [validator 2026-12-08]
+
+Minimal example (probed condition): [validator 2026-12-08]
+
+Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
+
+### How it works in play
+
+- Tested (field notes, v37, 2026-10-19): the judge is unreliable for player commands. "Twenty-one days later." was judged not to be a time skip. Gate commands with a typed `action-text` regex and parse them strictly in the script. [tested v37 2026-10-19] [retest due]
+- Keep a test list of lines that must not trigger the command. [tested]
+- Not tested on v38. [not yet tested]
+
+Still needs a live test: judge accuracy on v38; interaction with multiplayer (`perCharacter`, alpha only). [not yet tested]
+
+### Pitfalls
+
+- Using `action` to catch exact commands misses variants. Fix: use action-text with a regex, and keep `action` for fuzzy intent. [tested]
+- A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`). [validator 2026-12-08]
+
+### Branch notes
+
+- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). [validator 2026-12-08]
+
+Evidence:
+- Live play, v37 (field notes, Oct 19, 2026): "Twenty-one days later." judged not a skip.
+- Wiki the “Trigger phases and same-turn order” article: `action` puts a trigger in the planning phase; the “Time and the clock” article repeats the skip failure.
+- Not tested on v38.

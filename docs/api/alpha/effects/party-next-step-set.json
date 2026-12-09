@@ -1,0 +1,177 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "party-next-step-set",
+  "fields": [
+    {
+      "name": "text",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "source",
+      "kind": "enum",
+      "options": [
+        "objective",
+        "narrative-event"
+      ],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "text",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "source",
+          "kind": "enum",
+          "options": [
+            "objective",
+            "narrative-event"
+          ],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-next-step-set",
+        "text": "Find the harbor master.",
+        "source": "objective"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"party-next-step-set\", text: string, source: (\"objective\" | \"narrative-event\") }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/party-next-step-set.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "What it is",
+      "text": "Sets the party's \"Next Step\" line, the current objective players see above the action box. It works without a quest id.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. The same text and `source` fields appear on a quest's `nextStep` and in `quest-next-step-set`. Players see it as \"Next Step\" (Beta Jun 29, 2026 note).",
+      "evidence": "official",
+      "date": "2026-06-29",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Fields",
+      "text": "The alpha validator accepts party-next-step-set with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "How it works in play",
+      "text": "Not tested yet in this library's sources. Test plan: set it from a trigger, read the Next Step line in play, set a second one and confirm it replaces the first, then clear it, and compare `source: objective` with `source: narrative-event`. The wiki's quest guide and its narrative-event guide list the effect with `source: \"objective\"` and `source: \"narrative-event\"`.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Pitfalls",
+      "text": "- Both fields are required; leaving out `source` or `text` fails the shape.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Pitfalls",
+      "text": "- No text length limit was probed for this field; keep the line short and test long text before relying on it.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Pitfalls",
+      "text": "- No quest link. It does not tie to a quest; a quest's own next step needs `quest-next-step-set` with a `questId`.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-next-step-set",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha. The Next Step display was announced on beta Jun 29, 2026.",
+      "evidence": "patch",
+      "date": "2026-06-29",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/party-next-step-set.html",
+    "overview": "../../../effects.html#e-party-next-step-set"
+  }
+}

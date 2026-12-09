@@ -1,0 +1,232 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "npc-health",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-health",
+        "npc": "npc00001",
+        "operator": "subtract",
+        "value": 10
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-health\", npc: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/npc-health.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "What it is",
+      "text": "Changes an NPC's current health from a trigger. Use it to heal or damage an NPC, revive a downed companion or make an enemy retreat.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc` is an `NPC` record id. The conditions `npc-health` and `npc-health-percent` read it.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Fields",
+      "text": "The alpha validator accepts npc-health with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Shape",
+      "text": "NPC selectors (alpha patch note, Sep 14 and Oct 16, 2026): effects can address `allSceneNPCs` or `allPartyNPCs`, and `satisfyingNPCs` targets only the NPCs that met all the trigger's NPC conditions (needs an `anySceneNPC` or `anyPartyNPC` condition). The validator probe used a plain NPC id; of the selectors, `satisfyingNPCs` validated in the wiki's recipes. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "patch",
+      "date": "2026-10-16",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "How it works in play",
+      "text": "- Live prod v38 test, Dec 2026: a trigger set a party companion's health to 0; in the same turn the wiki's revive recipe (`npc-health` condition on `anyPartyNPC` at or below 0, effect `satisfyingNPCs` set 10) fired. The player saw one card, \"loses 90 health\" then \"recovers 10 health\". The companion never showed a downed label. The recipe did not fire again on later turns. The `story` line in the same effect list was not played out that turn; she got up in the next reply.",
+      "evidence": "tested",
+      "date": "2026-12",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "How it works in play",
+      "text": "- v37 notes: a downed party member cannot be moved the same turn (`npc-placement` `moveAway` was ignored on the tick the NPC reached 0). A companion held at 1 health still acted when ordered. Companion health is not shown to players or in the state editor, so it is hard to observe.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38 (one test)"
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "How it works in play",
+      "text": "- Not tested yet: a companion knocked out in a real fight, `multiply` and `divide`, and effects on a satisfying group of more than one NPC.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Pitfalls",
+      "text": "- `satisfyingNPCs` without a selecting condition: error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect \"npc-health\" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.`",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Pitfalls",
+      "text": "- Narrated wounds are often not in engine health; the engine's own heal can refill the patient.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38 (one test)"
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Pitfalls",
+      "text": "- Off-scene harm from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38 (one test)"
+    },
+    {
+      "page": null,
+      "item": "npc-health",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. The NPC trigger controls were announced on alpha Sep 14, 2026; the `satisfyingNPCs` targeting on alpha Oct 16 and prod Oct 23, 2026.",
+      "evidence": "patch",
+      "date": "2026-10-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/npc-health.html",
+    "overview": "../../../effects.html#e-npc-health"
+  }
+}

@@ -1,0 +1,3276 @@
+{
+  "branch": "prod",
+  "probed": "2026-12-09",
+  "validate_requests": 2479,
+  "note": "Each limit was measured with POST /validate on this branch's blank world plus the starter records, growing one thing at a time, at the draft and the publish stage. draft and publish hold the limit the validator states (or the measured threshold when it states none); 'no limit found up to N' means the validator accepted the largest size we sent. Nothing was saved.",
+  "limits": [
+    {
+      "key": "Ability.description",
+      "what": "Characters in Ability.description",
+      "draft": 3000,
+      "publish": 2000,
+      "error_code": "game-state.limit.ability-description",
+      "message": "Ability \"Steady Hands\" description exceeds the 2,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Ability.description",
+      "group": "text",
+      "draft_message": "Ability \"Steady Hands\" description exceeds the 3,000 character limit by 1 character",
+      "measured": {
+        "draft": 3000,
+        "publish": 2000
+      }
+    },
+    {
+      "key": "Ability.name",
+      "what": "Characters in Ability.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Ability.name",
+      "group": "text"
+    },
+    {
+      "key": "Area.description",
+      "what": "Characters in Area.description",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.area-description",
+      "message": "Area \"The Docks\" description exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Area.description",
+      "group": "text",
+      "draft_message": "Area \"The Docks\" description exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "Area.name",
+      "what": "Characters in Area.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Area.name",
+      "group": "text"
+    },
+    {
+      "key": "Area.paths[]",
+      "what": "Characters in Area.paths[]",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Area.paths[]",
+      "group": "text"
+    },
+    {
+      "key": "Faction.basicInfo",
+      "what": "Characters in Faction.basicInfo",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.faction-basic-info",
+      "message": "Faction \"Net Menders' Guild\" basicInfo exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Faction.basicInfo",
+      "group": "text",
+      "draft_message": "Faction \"Net Menders' Guild\" basicInfo exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "GameMode.description",
+      "what": "Characters in GameMode.description",
+      "draft": 750,
+      "publish": 500,
+      "error_code": "game-state.limit.game-mode-description",
+      "message": "Game mode \"Standard\" description exceeds the 500 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "GameMode.description",
+      "group": "text",
+      "draft_message": "Game mode \"Standard\" description exceeds the 750 character limit by 1 character",
+      "measured": {
+        "draft": 750,
+        "publish": 500
+      }
+    },
+    {
+      "key": "GameMode.instructions",
+      "what": "Characters in GameMode.instructions",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.game-mode-instructions",
+      "message": "Game mode \"Standard\" instructions exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "GameMode.instructions",
+      "group": "text",
+      "draft_message": "Game mode \"Standard\" instructions exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7500,
+        "publish": 5000
+      }
+    },
+    {
+      "key": "GameMode.name",
+      "what": "Characters in GameMode.name",
+      "draft": 180,
+      "publish": 120,
+      "error_code": "game-state.limit.game-mode-name",
+      "message": "Game mode \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" name exceeds the 120 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "GameMode.name",
+      "group": "text",
+      "draft_message": "Game mode \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" name exceeds the 180 character limit by 1 character",
+      "measured": {
+        "draft": 180,
+        "publish": 120
+      }
+    },
+    {
+      "key": "ItemDefinition.category",
+      "what": "Characters in ItemDefinition.category",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "ItemDefinition.category",
+      "group": "text"
+    },
+    {
+      "key": "ItemDefinition.description",
+      "what": "Characters in ItemDefinition.description",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.item-description",
+      "message": "Item \"Gutting Knife\" description exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "ItemDefinition.description",
+      "group": "text",
+      "draft_message": "Item \"Gutting Knife\" description exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "ItemDefinition.name",
+      "what": "Characters in ItemDefinition.name",
+      "draft": 180,
+      "publish": 120,
+      "error_code": "game-state.limit.item-name",
+      "message": "Item \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" name exceeds the 120 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "ItemDefinition.name",
+      "group": "text",
+      "draft_message": "Item \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" name exceeds the 180 character limit by 1 character",
+      "measured": {
+        "draft": 180,
+        "publish": 120
+      }
+    },
+    {
+      "key": "Location.basicInfo",
+      "what": "Characters in Location.basicInfo",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.location-basic-info",
+      "message": "Location \"Gullhaven\" basicInfo exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Location.basicInfo",
+      "group": "text",
+      "draft_message": "Location \"Gullhaven\" basicInfo exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "Location.hiddenInfo",
+      "what": "Characters in Location.hiddenInfo",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.location-hidden-info",
+      "message": "Location \"Gullhaven\" hiddenInfo exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Location.hiddenInfo",
+      "group": "text",
+      "draft_message": "Location \"Gullhaven\" hiddenInfo exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "Location.name",
+      "what": "Characters in Location.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Location.name",
+      "group": "text"
+    },
+    {
+      "key": "Location.region",
+      "what": "Characters in Location.region",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Location.region",
+      "group": "text"
+    },
+    {
+      "key": "NPC",
+      "what": "Characters in one NPC record, counted as JSON",
+      "draft": 12000,
+      "publish": 8000,
+      "error_code": "game-state.limit.npc",
+      "message": "NPC \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" exceeds the 8,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "NPC \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" exceeds the 12,000 character limit by 1 character",
+      "probes": [
+        "NPC.basicInfo",
+        "NPC.currentArea",
+        "NPC.currentLocation",
+        "NPC.faction",
+        "NPC.name",
+        "NPC.type",
+        "NPC.worldVoiceId"
+      ]
+    },
+    {
+      "key": "NPCType.description",
+      "what": "Characters in NPCType.description",
+      "draft": 12000,
+      "publish": 8000,
+      "error_code": "game-state.limit.npc-type-description",
+      "message": "NPC type \"Townsfolk\" description exceeds the 8,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "NPCType.description",
+      "group": "text",
+      "draft_message": "NPC type \"Townsfolk\" description exceeds the 12,000 character limit by 1 character",
+      "measured": {
+        "draft": 12000,
+        "publish": 8000
+      }
+    },
+    {
+      "key": "NPCType.name",
+      "what": "Characters in NPCType.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "NPCType.name",
+      "group": "text"
+    },
+    {
+      "key": "PremadeCharacter",
+      "what": "Characters in Premade character (counted as JSON)",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.premade-character",
+      "message": "Premade character \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "Premade character \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" exceeds the 30,000 character limit by 1 character",
+      "probes": [
+        "PremadeCharacter.description",
+        "PremadeCharacter.gender",
+        "PremadeCharacter.name",
+        "PremadeCharacter.traits[]"
+      ]
+    },
+    {
+      "key": "Quest.mainObjective",
+      "what": "Characters in Quest.mainObjective",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Quest.mainObjective",
+      "group": "text"
+    },
+    {
+      "key": "Quest.name",
+      "what": "Characters in Quest.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Quest.name",
+      "group": "text"
+    },
+    {
+      "key": "Quest.questLocation",
+      "what": "Characters in Quest.questLocation",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Quest.questLocation",
+      "group": "text"
+    },
+    {
+      "key": "Quest.questSource",
+      "what": "Characters in Quest.questSource",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Quest.questSource",
+      "group": "text"
+    },
+    {
+      "key": "Region.basicInfo",
+      "what": "Characters in Region.basicInfo",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.region-basic-info",
+      "message": "Region \"Saltmarsh Coast\" basicInfo exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Region.basicInfo",
+      "group": "text",
+      "draft_message": "Region \"Saltmarsh Coast\" basicInfo exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "Region.factions[]",
+      "what": "Characters in Region.factions[]",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Region.factions[]",
+      "group": "text"
+    },
+    {
+      "key": "Region.name",
+      "what": "Characters in Region.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Region.name",
+      "group": "text"
+    },
+    {
+      "key": "Region.realm",
+      "what": "Characters in Region.realm",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Region.realm",
+      "group": "text"
+    },
+    {
+      "key": "Resource.color",
+      "what": "Characters in Resource.color",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Resource.color",
+      "group": "text"
+    },
+    {
+      "key": "Resource.name",
+      "what": "Characters in Resource.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Resource.name",
+      "group": "text"
+    },
+    {
+      "key": "Resource.usageInstructions",
+      "what": "Characters in Resource.usageInstructions",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Resource.usageInstructions",
+      "group": "text"
+    },
+    {
+      "key": "Skill.attribute",
+      "what": "Characters in Skill.attribute",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Skill.attribute",
+      "group": "text"
+    },
+    {
+      "key": "Skill.description",
+      "what": "Characters in Skill.description",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Skill.description",
+      "group": "text"
+    },
+    {
+      "key": "Skill.name",
+      "what": "Characters in Skill.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Skill.name",
+      "group": "text"
+    },
+    {
+      "key": "Skill.type",
+      "what": "Characters in Skill.type",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Skill.type",
+      "group": "text"
+    },
+    {
+      "key": "StoryStart",
+      "what": "Characters in one story start record, counted as JSON",
+      "draft": 12000,
+      "publish": 8000,
+      "error_code": "game-state.limit.story-start",
+      "message": "Story start \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" exceeds the 8,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "Story start \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…\" exceeds the 12,000 character limit by 1 character",
+      "probes": [
+        "StoryStart.description",
+        "StoryStart.locationAreas[]",
+        "StoryStart.locations",
+        "StoryStart.locations[]",
+        "StoryStart.name",
+        "StoryStart.startingItems",
+        "StoryStart.startingItems[].item",
+        "StoryStart.startingPartyNPCs",
+        "StoryStart.startingPartyNPCs[]",
+        "StoryStart.startingQuests",
+        "StoryStart.startingQuests[]",
+        "StoryStart.storyStart"
+      ]
+    },
+    {
+      "key": "Trait",
+      "what": "Characters in a trait's description and narrative effects together",
+      "draft": 9000,
+      "publish": 6000,
+      "error_code": "game-state.limit.trait-text-total",
+      "message": "Trait \"Sea-Born\" combined description and traitNarrativeEffects exceeds the 6,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "Trait \"Sea-Born\" combined description and traitNarrativeEffects exceeds the 9,000 character limit by 1 character",
+      "probes": [
+        "Trait.description",
+        "Trait.traitNarrativeEffects"
+      ]
+    },
+    {
+      "key": "Trait.abilities[]",
+      "what": "Characters in Trait.abilities[]",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Trait.abilities[]",
+      "group": "text"
+    },
+    {
+      "key": "Trait.name",
+      "what": "Characters in Trait.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Trait.name",
+      "group": "text"
+    },
+    {
+      "key": "Trait.startingItems[].item",
+      "what": "Characters in Trait.startingItems[].item",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Trait.startingItems[].item",
+      "group": "text"
+    },
+    {
+      "key": "TriggerDefinition",
+      "what": "Characters in one trigger record, counted as JSON",
+      "draft": "no limit found up to 200,000",
+      "publish": 10000,
+      "error_code": "game-state.limit.trigger-size",
+      "message": "Trigger \"trig0001\" exceeds the 10,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "probes": [
+        "TriggerDefinition.conditions[].type",
+        "TriggerDefinition.effects[].type",
+        "TriggerDefinition.name"
+      ]
+    },
+    {
+      "key": "TriggerDefinition.conditions[].text",
+      "what": "Characters in Trigger condition 0 text (counted as JSON)",
+      "draft": "no limit found up to 200,000",
+      "publish": 1000,
+      "error_code": "game-state.limit.trigger-item-text",
+      "message": "Trigger \"trig0001\" condition 0 text exceeds the 1,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "TriggerDefinition.conditions[].query",
+      "group": "text",
+      "measured": {
+        "publish": 1000
+      }
+    },
+    {
+      "key": "TriggerDefinition.effects[].text",
+      "what": "Characters in Trigger effect 0 text (counted as JSON)",
+      "draft": "no limit found up to 200,000",
+      "publish": 1000,
+      "error_code": "game-state.limit.trigger-item-text",
+      "message": "Trigger \"trig0001\" effect 0 text exceeds the 1,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "TriggerDefinition.effects[].instruction",
+      "group": "text",
+      "measured": {
+        "publish": 1000
+      }
+    },
+    {
+      "key": "WorldLore.name",
+      "what": "Characters in WorldLore.name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "WorldLore.name",
+      "group": "text"
+    },
+    {
+      "key": "WorldLore.text",
+      "what": "Characters in WorldLore.text",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.world-lore-text",
+      "message": "World lore \"The Grey Tide\" text exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "WorldLore.text",
+      "group": "text",
+      "draft_message": "World lore \"The Grey Tide\" text exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "WorldVoice.label",
+      "what": "Characters in WorldVoice.label",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "WorldVoice.label",
+      "group": "text"
+    },
+    {
+      "key": "WorldVoice.voiceTag",
+      "what": "Characters in WorldVoice.voiceTag",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "WorldVoice.voiceTag",
+      "group": "text"
+    },
+    {
+      "key": "aiInstructions.ItemGenerationAndUsage.*",
+      "what": "Characters in aiInstructions.ItemGenerationAndUsage.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"custom\" for ItemGenerationAndUsage exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.ItemGenerationAndUsage.*",
+      "group": "text",
+      "draft_message": "AI instruction \"custom\" for ItemGenerationAndUsage exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateActionInfo.*",
+      "what": "Characters in aiInstructions.generateActionInfo.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"impact\" for generateActionInfo exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateActionInfo.*",
+      "group": "text",
+      "draft_message": "AI instruction \"impact\" for generateActionInfo exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateCharacterBackground.*",
+      "what": "Characters in aiInstructions.generateCharacterBackground.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"prompt\" for generateCharacterBackground exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateCharacterBackground.*",
+      "group": "text",
+      "draft_message": "AI instruction \"prompt\" for generateCharacterBackground exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateConversationStarters.*",
+      "what": "Characters in aiInstructions.generateConversationStarters.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"Conversation Starter Guidance\" for generateConversationStarters exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateConversationStarters.*",
+      "group": "text",
+      "draft_message": "AI instruction \"Conversation Starter Guidance\" for generateConversationStarters exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateDialogue.*",
+      "what": "Characters in aiInstructions.generateDialogue.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"Style, Tone, and Length\" for generateDialogue exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateDialogue.*",
+      "group": "text",
+      "draft_message": "AI instruction \"Style, Tone, and Length\" for generateDialogue exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateEncounters.*",
+      "what": "Characters in aiInstructions.generateEncounters.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"custom\" for generateEncounters exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateEncounters.*",
+      "group": "text",
+      "draft_message": "AI instruction \"custom\" for generateEncounters exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateInitialStart.*",
+      "what": "Characters in aiInstructions.generateInitialStart.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"Opening Structure\" for generateInitialStart exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateInitialStart.*",
+      "group": "text",
+      "draft_message": "AI instruction \"Opening Structure\" for generateInitialStart exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateLearnedAbilities.*",
+      "what": "Characters in aiInstructions.generateLearnedAbilities.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"ability_tier\" for generateLearnedAbilities exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateLearnedAbilities.*",
+      "group": "text",
+      "draft_message": "AI instruction \"ability_tier\" for generateLearnedAbilities exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateLocationDetails.*",
+      "what": "Characters in aiInstructions.generateLocationDetails.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"custom\" for generateLocationDetails exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateLocationDetails.*",
+      "group": "text",
+      "draft_message": "AI instruction \"custom\" for generateLocationDetails exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateNPCDetails.*",
+      "what": "Characters in aiInstructions.generateNPCDetails.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"character_creator_instructions\" for generateNPCDetails exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNPCDetails.*",
+      "group": "text",
+      "draft_message": "AI instruction \"character_creator_instructions\" for generateNPCDetails exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateNPCIntents.*",
+      "what": "Characters in aiInstructions.generateNPCIntents.*",
+      "draft": 12000,
+      "publish": 8000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"core_principles\" for generateNPCIntents exceeds the 8,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNPCIntents.*",
+      "group": "text",
+      "draft_message": "AI instruction \"core_principles\" for generateNPCIntents exceeds the 12,000 character limit by 1 character",
+      "measured": {
+        "draft": 11998,
+        "publish": 7998
+      }
+    },
+    {
+      "key": "aiInstructions.generateNPCUpdates.*",
+      "what": "Characters in aiInstructions.generateNPCUpdates.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"relationship_initialization\" for generateNPCUpdates exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNPCUpdates.*",
+      "group": "text",
+      "draft_message": "AI instruction \"relationship_initialization\" for generateNPCUpdates exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateNewNPC.*",
+      "what": "Characters in aiInstructions.generateNewNPC.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"custom\" for generateNewNPC exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNewNPC.*",
+      "group": "text",
+      "draft_message": "AI instruction \"custom\" for generateNewNPC exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateNpcChatSummary.*",
+      "what": "Characters in aiInstructions.generateNpcChatSummary.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"Summary Guidance\" for generateNpcChatSummary exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNpcChatSummary.*",
+      "group": "text",
+      "draft_message": "AI instruction \"Summary Guidance\" for generateNpcChatSummary exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateRegionDetails.*",
+      "what": "Characters in aiInstructions.generateRegionDetails.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"custom\" for generateRegionDetails exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateRegionDetails.*",
+      "group": "text",
+      "draft_message": "AI instruction \"custom\" for generateRegionDetails exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.generateStory.*",
+      "what": "Characters in aiInstructions.generateStory.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"items\" for generateStory exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateStory.*",
+      "group": "text",
+      "draft_message": "AI instruction \"items\" for generateStory exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "aiInstructions.summarization.*",
+      "what": "Characters in aiInstructions.summarization.*",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.ai-instruction",
+      "message": "AI instruction \"custom\" for summarization exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.summarization.*",
+      "group": "text",
+      "draft_message": "AI instruction \"custom\" for summarization exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7498,
+        "publish": 4998
+      }
+    },
+    {
+      "key": "attributeSettings.attributeNames[]",
+      "what": "Characters in attributeSettings.attributeNames[]",
+      "draft": 96,
+      "publish": 64,
+      "error_code": "game-state.limit.attribute-name",
+      "message": "Attribute name 1 exceeds the 64 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "attributeSettings.attributeNames[]",
+      "group": "text",
+      "draft_message": "Attribute name 1 exceeds the 96 character limit by 1 character",
+      "measured": {
+        "draft": 96,
+        "publish": 64
+      }
+    },
+    {
+      "key": "authorSeeds.*",
+      "what": "Characters in authorSeeds.*",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "authorSeeds.*",
+      "group": "text"
+    },
+    {
+      "key": "characterArchetypes.*",
+      "what": "Characters in characterArchetypes.*",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "characterArchetypes.*",
+      "group": "text"
+    },
+    {
+      "key": "combatSettings.damageTypes[]",
+      "what": "Characters in combatSettings.damageTypes[]",
+      "draft": 90,
+      "publish": 60,
+      "error_code": "game-state.limit.damage-type",
+      "message": "Damage type 1 exceeds the 60 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "combatSettings.damageTypes[]",
+      "group": "text",
+      "draft_message": "Damage type 1 exceeds the 90 character limit by 1 character",
+      "measured": {
+        "draft": 90,
+        "publish": 60
+      }
+    },
+    {
+      "key": "death.instructions",
+      "what": "Characters in death.instructions",
+      "draft": 6000,
+      "publish": 4000,
+      "error_code": "game-state.limit.death-instructions",
+      "message": "Death Rules instructions exceeds the 4,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "death.instructions",
+      "group": "text",
+      "draft_message": "Death Rules instructions exceeds the 6,000 character limit by 1 character",
+      "measured": {
+        "draft": 6000,
+        "publish": 4000
+      }
+    },
+    {
+      "key": "encounterElements.*",
+      "what": "Characters in encounterElements.*",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "encounterElements.*",
+      "group": "text"
+    },
+    {
+      "key": "endGame.*.instructions",
+      "what": "Characters in endGame.*.instructions",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "endGame.*.instructions",
+      "group": "text"
+    },
+    {
+      "key": "factions",
+      "what": "Characters in Factions (counted as JSON)",
+      "draft": 150000,
+      "publish": 100000,
+      "error_code": "game-state.limit.factions",
+      "message": "Factions exceeds the 100,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "Factions exceeds the 150,000 character limit by 1 character",
+      "probes": [
+        "Faction records",
+        "Faction records, total characters",
+        "Faction.factionType",
+        "Faction.name",
+        "Region.factions"
+      ]
+    },
+    {
+      "key": "gameplayMusicSettings.characterCreationTrackId",
+      "what": "Characters in gameplayMusicSettings.characterCreationTrackId",
+      "draft": 128,
+      "publish": 128,
+      "error_code": "gameplay-music.character-creation-track-too-long",
+      "message": "The character creation track id cannot exceed 128 characters.",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "gameplayMusicSettings.characterCreationTrackId",
+      "group": "text",
+      "measured": {
+        "draft": 128,
+        "publish": 128
+      }
+    },
+    {
+      "key": "itemSettings.currencyName",
+      "what": "Characters in itemSettings.currencyName",
+      "draft": 96,
+      "publish": 64,
+      "error_code": "game-state.limit.currency-name",
+      "message": "Currency name exceeds the 64 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "itemSettings.currencyName",
+      "group": "text",
+      "draft_message": "Currency name exceeds the 96 character limit by 1 character",
+      "measured": {
+        "draft": 96,
+        "publish": 64
+      }
+    },
+    {
+      "key": "itemSettings.itemCategories[]",
+      "what": "Characters in itemSettings.itemCategories[]",
+      "draft": 90,
+      "publish": 60,
+      "error_code": "game-state.limit.item-category",
+      "message": "Item category 1 exceeds the 60 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "itemSettings.itemCategories[]",
+      "group": "text",
+      "draft_message": "Item category 1 exceeds the 90 character limit by 1 character",
+      "measured": {
+        "draft": 90,
+        "publish": 60
+      }
+    },
+    {
+      "key": "itemSettings.itemSlots[].category",
+      "what": "Characters in itemSettings.itemSlots[].category",
+      "draft": 90,
+      "publish": 60,
+      "error_code": "game-state.limit.item-slot-category",
+      "message": "Item slot 1 category exceeds the 60 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "itemSettings.itemSlots[].category",
+      "group": "text",
+      "draft_message": "Item slot 1 category exceeds the 90 character limit by 1 character",
+      "measured": {
+        "draft": 90,
+        "publish": 60
+      }
+    },
+    {
+      "key": "itemSettings.itemSlots[].slot",
+      "what": "Characters in itemSettings.itemSlots[].slot",
+      "draft": 96,
+      "publish": 64,
+      "error_code": "game-state.limit.item-slot-name",
+      "message": "Item slot 1 name exceeds the 64 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "itemSettings.itemSlots[].slot",
+      "group": "text",
+      "draft_message": "Item slot 1 name exceeds the 96 character limit by 1 character",
+      "measured": {
+        "draft": 96,
+        "publish": 64
+      }
+    },
+    {
+      "key": "itemSettings.tiers",
+      "what": "Characters in Item tiers (counted as JSON)",
+      "draft": 300000,
+      "publish": 200000,
+      "error_code": "game-state.limit.item-tiers",
+      "message": "Item tiers exceeds the 200,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "itemSettings.tiers.*.color",
+      "group": "text",
+      "draft_message": "Item tiers exceeds the 300,000 character limit by 1 character",
+      "measured": {
+        "draft": 297497,
+        "publish": 197497
+      }
+    },
+    {
+      "key": "itemSettings.tiers.*.description",
+      "what": "Characters in Tier description and rarity guidance combined (counted as JSON)",
+      "draft": 3000,
+      "publish": 2000,
+      "error_code": "game-state.limit.item-tier-instructions",
+      "message": "Tier \"Mundane\" description and rarity guidance combined exceeds the 2,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "Tier \"Mundane\" description and rarity guidance combined exceeds the 3,000 character limit by 1 character",
+      "probes": [
+        "itemSettings.tiers.*.description",
+        "itemSettings.tiers.*.rarityGuidance"
+      ]
+    },
+    {
+      "key": "itemSettings.tiers.*.displayName",
+      "what": "Characters in itemSettings.tiers.*.displayName",
+      "draft": 48,
+      "publish": 48,
+      "error_code": "item-tier",
+      "message": "Enter text between 0 and 48 characters.",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "itemSettings.tiers.*.displayName",
+      "group": "text",
+      "measured": {
+        "draft": 48,
+        "publish": 48
+      }
+    },
+    {
+      "key": "locationArchetypes.*",
+      "what": "Characters in locationArchetypes.*",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "locationArchetypes.*",
+      "group": "text"
+    },
+    {
+      "key": "nameFilterSettings.*.replacements[]",
+      "what": "Characters in nameFilterSettings.*.replacements[]",
+      "draft": 96,
+      "publish": 64,
+      "error_code": "game-state.limit.name-filter-replacement",
+      "message": "Name filter \"Marcus\" replacement 1 exceeds the 64 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "nameFilterSettings.*.replacements[]",
+      "group": "text",
+      "draft_message": "Name filter \"Marcus\" replacement 1 exceeds the 96 character limit by 1 character",
+      "measured": {
+        "draft": 96,
+        "publish": 64
+      }
+    },
+    {
+      "key": "narratorStyle",
+      "what": "Characters in narratorStyle",
+      "draft": 3000,
+      "publish": 2000,
+      "error_code": "game-state.limit.narrator-style",
+      "message": "Narrator Style exceeds the 2,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "narratorStyle",
+      "group": "text",
+      "draft_message": "Narrator Style exceeds the 3,000 character limit by 1 character",
+      "measured": {
+        "draft": 3000,
+        "publish": 2000
+      }
+    },
+    {
+      "key": "progressionSettings.milestoneTitles[].title",
+      "what": "Characters in progressionSettings.milestoneTitles[].title",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "progressionSettings.milestoneTitles[].title",
+      "group": "text"
+    },
+    {
+      "key": "randomNames.female[]",
+      "what": "Characters in randomNames.female[]",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "randomNames.female[]",
+      "group": "text"
+    },
+    {
+      "key": "randomNames.male[]",
+      "what": "Characters in randomNames.male[]",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "randomNames.male[]",
+      "group": "text"
+    },
+    {
+      "key": "realms",
+      "what": "Characters in Realms (counted as JSON)",
+      "draft": 150000,
+      "publish": 100000,
+      "error_code": "game-state.limit.realms",
+      "message": "Realms exceeds the 100,000 character limit by 2 characters",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "Realms exceeds the 150,000 character limit by 2 characters",
+      "probes": [
+        "Realm records",
+        "Realm records, total characters",
+        "Realm.basicInfo",
+        "Realm.name"
+      ]
+    },
+    {
+      "key": "regionArchetypes.*",
+      "what": "Characters in regionArchetypes.*",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "regionArchetypes.*",
+      "group": "text"
+    },
+    {
+      "key": "relationshipStages[].name",
+      "what": "Characters in relationshipStages[].name",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "relationshipStages[].name",
+      "group": "text"
+    },
+    {
+      "key": "storySettings.questGenerationGuidance",
+      "what": "Characters in storySettings.questGenerationGuidance",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.story-quest-generation-guidance",
+      "message": "Story questGenerationGuidance exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "storySettings.questGenerationGuidance",
+      "group": "text",
+      "draft_message": "Story questGenerationGuidance exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7500,
+        "publish": 5000
+      }
+    },
+    {
+      "key": "storySettings.worldBackground",
+      "what": "Characters in storySettings.worldBackground",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.story-world-background",
+      "message": "Story worldBackground exceeds the 5,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "storySettings.worldBackground",
+      "group": "text",
+      "draft_message": "Story worldBackground exceeds the 7,500 character limit by 1 character",
+      "measured": {
+        "draft": 7500,
+        "publish": 5000
+      }
+    },
+    {
+      "key": "successLevelSettings.tiers[].id",
+      "what": "Characters in successLevelSettings.tiers[].id",
+      "draft": 128,
+      "publish": 128,
+      "error_code": "success-level-settings",
+      "message": "Use at most 128 characters.",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "successLevelSettings.tiers[].id",
+      "group": "text",
+      "measured": {
+        "draft": 128,
+        "publish": 128
+      }
+    },
+    {
+      "key": "successLevelSettings.tiers[].imageUrl",
+      "what": "Characters in successLevelSettings.tiers[].imageUrl",
+      "draft": 2048,
+      "publish": 2048,
+      "error_code": "success-level-settings",
+      "message": "Use at most 2048 characters.",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "successLevelSettings.tiers[].imageUrl",
+      "group": "text",
+      "measured": {
+        "draft": 2048,
+        "publish": 2048
+      }
+    },
+    {
+      "key": "successLevelSettings.tiers[].name",
+      "what": "Characters in successLevelSettings.tiers[].name",
+      "draft": 120,
+      "publish": 120,
+      "error_code": "success-level-settings",
+      "message": "Use at most 120 characters.",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "successLevelSettings.tiers[].name",
+      "group": "text",
+      "measured": {
+        "draft": 120,
+        "publish": 120
+      }
+    },
+    {
+      "key": "successLevelSettings.tiers[].prompt",
+      "what": "Characters in successLevelSettings.tiers[].prompt",
+      "draft": 5000,
+      "publish": 5000,
+      "error_code": "success-level-settings",
+      "message": "Use at most 5000 characters.",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "successLevelSettings.tiers[].prompt",
+      "group": "text",
+      "measured": {
+        "draft": 5000,
+        "publish": 5000
+      }
+    },
+    {
+      "key": "tipSettings.tips[]",
+      "what": "Characters in tipSettings.tips[]",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "tipSettings.tips[]",
+      "group": "text"
+    },
+    {
+      "key": "traitCategories",
+      "what": "Characters in Trait categories (counted as JSON)",
+      "draft": 150000,
+      "publish": 100000,
+      "error_code": "game-state.limit.trait-categories",
+      "message": "Trait categories exceeds the 100,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "text",
+      "draft_message": "Trait categories exceeds the 150,000 character limit by 1 character",
+      "probes": [
+        "TraitCategory.name",
+        "TraitCategory.traits[]"
+      ]
+    },
+    {
+      "key": "world.advancedDescription",
+      "what": "Characters in the world's advancedDescription",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "world.advancedDescription",
+      "group": "world"
+    },
+    {
+      "key": "world.creationNotes",
+      "what": "Characters in the world's creationNotes",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "world.creationNotes",
+      "group": "world"
+    },
+    {
+      "key": "world.description",
+      "what": "Characters in the world's description",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "world.description",
+      "group": "world"
+    },
+    {
+      "key": "world.tags",
+      "what": "Number of world tags",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "tags",
+      "probe": "world.tags",
+      "group": "world"
+    },
+    {
+      "key": "world.tags[]",
+      "what": "Characters in one world tag",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "world.tags[]",
+      "group": "world"
+    },
+    {
+      "key": "world.title",
+      "what": "Characters in the world's title",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "world.title",
+      "group": "world"
+    },
+    {
+      "key": "world.worldNotes",
+      "what": "Characters in the world's worldNotes",
+      "draft": "no limit found up to 200,000",
+      "publish": "no limit found up to 200,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "world.worldNotes",
+      "group": "world"
+    },
+    {
+      "key": "Area records",
+      "what": "Number of Area records in a world",
+      "draft": "no limit found up to 5,002",
+      "publish": "no limit found up to 5,002",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "Area records",
+      "group": "records"
+    },
+    {
+      "key": "Location records",
+      "what": "Number of Location records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "Location records",
+      "group": "records"
+    },
+    {
+      "key": "NPC records",
+      "what": "Number of NPC records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "NPC records",
+      "group": "records"
+    },
+    {
+      "key": "NPCType records",
+      "what": "Number of NPCType records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "NPCType records",
+      "group": "records"
+    },
+    {
+      "key": "Quest records",
+      "what": "Number of Quest records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "Quest records",
+      "group": "records"
+    },
+    {
+      "key": "Resource records",
+      "what": "Number of Resource records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "Resource records",
+      "group": "records"
+    },
+    {
+      "key": "Trait records",
+      "what": "Number of Trait records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "Trait records",
+      "group": "records"
+    },
+    {
+      "key": "TriggerDefinition (mechanical) records",
+      "what": "Number of TriggerDefinition (mechanical) records in a world",
+      "draft": "no limit found up to 5,000",
+      "publish": 4000,
+      "error_code": "game-state.limit.mechanical-trigger-count",
+      "message": "Mechanical trigger count exceeds the limit of 4,000 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "TriggerDefinition (mechanical) records",
+      "group": "records",
+      "measured": {
+        "publish": 4000
+      }
+    },
+    {
+      "key": "TriggerDefinition (semantic) records",
+      "what": "Number of TriggerDefinition (semantic) records in a world",
+      "draft": "no limit found up to 5,010",
+      "publish": 500,
+      "error_code": "game-state.limit.semantic-trigger-count",
+      "message": "Semantic trigger count exceeds the limit of 500 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "TriggerDefinition (semantic) records",
+      "group": "records",
+      "measured": {
+        "publish": 500
+      }
+    },
+    {
+      "key": "WorldLore records",
+      "what": "Number of WorldLore records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "WorldLore records",
+      "group": "records"
+    },
+    {
+      "key": "WorldVoice records",
+      "what": "Number of WorldVoice records in a world",
+      "draft": "no limit found up to 5,001",
+      "publish": "no limit found up to 5,001",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "WorldVoice records",
+      "group": "records"
+    },
+    {
+      "key": "abilities",
+      "what": "Number of abilities",
+      "draft": 2250,
+      "publish": 1500,
+      "error_code": "game-state.limit.ability-count",
+      "message": "Abilities exceeds the limit of 1,500 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "group": "records",
+      "draft_message": "Abilities exceeds the limit of 2,250 by 1",
+      "probes": [
+        "Ability records",
+        "Ability records, total characters"
+      ]
+    },
+    {
+      "key": "gameModes",
+      "what": "Characters in all game modes together",
+      "draft": 150000,
+      "publish": 100000,
+      "error_code": "game-state.limit.game-modes",
+      "message": "Game modes config exceeds the 100,000 character limit by 57 characters",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "group": "records",
+      "draft_message": "Game modes config exceeds the 150,000 character limit by 16 characters",
+      "probes": [
+        "GameMode records",
+        "GameMode records, total characters"
+      ]
+    },
+    {
+      "key": "itemTypes",
+      "what": "Characters in Items (counted as JSON)",
+      "draft": 525000,
+      "publish": 350000,
+      "error_code": "game-state.limit.items",
+      "message": "Items exceeds the 350,000 character limit by 71 characters",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "group": "records",
+      "draft_message": "Items exceeds the 525,000 character limit by 51 characters",
+      "probes": [
+        "ItemDefinition records",
+        "ItemDefinition records, total characters"
+      ]
+    },
+    {
+      "key": "premadeCharacters",
+      "what": "Number of premade characters",
+      "draft": 150,
+      "publish": 100,
+      "error_code": "game-state.limit.premade-character-count",
+      "message": "Premade characters exceeds the limit of 100 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "group": "records",
+      "draft_message": "Premade characters exceeds the limit of 150 by 1",
+      "probes": [
+        "PremadeCharacter records",
+        "PremadeCharacter records, total characters"
+      ]
+    },
+    {
+      "key": "regions",
+      "what": "Characters in Regions (counted as JSON)",
+      "draft": 750000,
+      "publish": 500000,
+      "error_code": "game-state.limit.regions",
+      "message": "Regions exceeds the 500,000 character limit by 39 characters",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "group": "records",
+      "draft_message": "Regions exceeds the 750,000 character limit by 159 characters",
+      "probes": [
+        "Region records",
+        "Region records, total characters"
+      ]
+    },
+    {
+      "key": "skills",
+      "what": "Number of skills",
+      "draft": 375,
+      "publish": 250,
+      "error_code": "game-state.limit.skill-count",
+      "message": "Skills exceeds the limit of 250 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "Skill records",
+      "group": "records",
+      "draft_message": "Skills exceeds the limit of 375 by 1",
+      "measured": {
+        "draft": 375,
+        "publish": 250
+      }
+    },
+    {
+      "key": "storyStarts",
+      "what": "Number of story starts",
+      "draft": 152,
+      "publish": 101,
+      "error_code": "game-state.limit.story-start-count",
+      "message": "Story starts exceeds the limit of 101 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "probe": "StoryStart records",
+      "group": "records",
+      "draft_message": "Story starts exceeds the limit of 152 by 1",
+      "measured": {
+        "draft": 152,
+        "publish": 101
+      }
+    },
+    {
+      "key": "traitCategories (maxSelections of all categories together)",
+      "what": "Sum of maxSelections over all trait categories",
+      "draft": 60,
+      "publish": 40,
+      "error_code": "game-state.limit.trait-category-selections",
+      "message": "Trait category selections exceeds the limit of 40 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "records",
+      "group": "records",
+      "draft_message": "Trait category selections exceeds the limit of 60 by 1",
+      "probes": [
+        "TraitCategory records",
+        "TraitCategory records, total characters",
+        "TraitCategory.maxSelections"
+      ]
+    },
+    {
+      "key": "(whole world)",
+      "what": "Characters in the whole world configuration, grown through mechanical triggers",
+      "draft": 18750000,
+      "publish": 12500000,
+      "error_code": "game-state.limit.total-size",
+      "message": "Total authored GameState size exceeds the 12,500,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "(whole world)",
+      "group": "sections",
+      "draft_message": "Total authored GameState size exceeds the 18,750,000 character limit by 1 character",
+      "measured": {
+        "draft": 18396938,
+        "publish": 12219818
+      }
+    },
+    {
+      "key": "Quest records, total characters",
+      "what": "Characters in all Quest records together, grown through Quest.mainObjective",
+      "draft": "no limit found up to 4,000,000",
+      "publish": "no limit found up to 4,000,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Quest records, total characters",
+      "group": "sections"
+    },
+    {
+      "key": "Resource records, total characters",
+      "what": "Characters in all Resource records together, grown through Resource.usageInstructions",
+      "draft": "no limit found up to 4,000,000",
+      "publish": "no limit found up to 4,000,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Resource records, total characters",
+      "group": "sections"
+    },
+    {
+      "key": "TriggerDefinition (mechanical) records, total characters",
+      "what": "Characters in all TriggerDefinition (mechanical) records together, grown through TriggerDefinition.name",
+      "draft": "no limit found up to 4,000,000",
+      "publish": "no limit found up to 4,000,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "TriggerDefinition (mechanical) records, total characters",
+      "group": "sections"
+    },
+    {
+      "key": "WorldVoice records, total characters",
+      "what": "Characters in all WorldVoice records together, grown through WorldVoice.voiceTag",
+      "draft": "no limit found up to 4,000,000",
+      "publish": "no limit found up to 4,000,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "WorldVoice records, total characters",
+      "group": "sections"
+    },
+    {
+      "key": "aiInstructions.ItemGenerationAndUsage (all sections)",
+      "what": "Characters in all instruction sections of the ItemGenerationAndUsage task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"ItemGenerationAndUsage\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.ItemGenerationAndUsage (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"ItemGenerationAndUsage\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateActionInfo (all sections)",
+      "what": "Characters in all instruction sections of the generateActionInfo task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateActionInfo\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateActionInfo (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateActionInfo\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateCharacterBackground (all sections)",
+      "what": "Characters in all instruction sections of the generateCharacterBackground task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateCharacterBackground\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateCharacterBackground (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateCharacterBackground\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateConversationStarters (all sections)",
+      "what": "Characters in all instruction sections of the generateConversationStarters task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateConversationStarters\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateConversationStarters (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateConversationStarters\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateDialogue (all sections)",
+      "what": "Characters in all instruction sections of the generateDialogue task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateDialogue\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateDialogue (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateDialogue\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateEncounters (all sections)",
+      "what": "Characters in all instruction sections of the generateEncounters task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateEncounters\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateEncounters (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateEncounters\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateInitialStart (all sections)",
+      "what": "Characters in all instruction sections of the generateInitialStart task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateInitialStart\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateInitialStart (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateInitialStart\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateLearnedAbilities (all sections)",
+      "what": "Characters in all instruction sections of the generateLearnedAbilities task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateLearnedAbilities\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateLearnedAbilities (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateLearnedAbilities\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 28391,
+        "publish": 18391
+      }
+    },
+    {
+      "key": "aiInstructions.generateLocationDetails (all sections)",
+      "what": "Characters in all instruction sections of the generateLocationDetails task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateLocationDetails\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateLocationDetails (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateLocationDetails\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateNPCDetails (all sections)",
+      "what": "Characters in all instruction sections of the generateNPCDetails task together",
+      "draft": 39000,
+      "publish": 26000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateNPCDetails\" instructions exceeds the 26,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNPCDetails (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateNPCDetails\" instructions exceeds the 39,000 character limit by 1 character",
+      "measured": {
+        "draft": 39958,
+        "publish": 26958
+      }
+    },
+    {
+      "key": "aiInstructions.generateNPCIntents (all sections)",
+      "what": "Characters in all instruction sections of the generateNPCIntents task together",
+      "draft": 60000,
+      "publish": 40000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateNPCIntents\" instructions exceeds the 40,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNPCIntents (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateNPCIntents\" instructions exceeds the 60,000 character limit by 1 character",
+      "measured": {
+        "draft": 57999,
+        "publish": 37999
+      }
+    },
+    {
+      "key": "aiInstructions.generateNPCUpdates (all sections)",
+      "what": "Characters in all instruction sections of the generateNPCUpdates task together",
+      "draft": 36000,
+      "publish": 24000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateNPCUpdates\" instructions exceeds the 24,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNPCUpdates (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateNPCUpdates\" instructions exceeds the 36,000 character limit by 1 character",
+      "measured": {
+        "draft": 33999,
+        "publish": 21999
+      }
+    },
+    {
+      "key": "aiInstructions.generateNewNPC (all sections)",
+      "what": "Characters in all instruction sections of the generateNewNPC task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateNewNPC\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNewNPC (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateNewNPC\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateNpcChatSummary (all sections)",
+      "what": "Characters in all instruction sections of the generateNpcChatSummary task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateNpcChatSummary\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateNpcChatSummary (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateNpcChatSummary\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateRegionDetails (all sections)",
+      "what": "Characters in all instruction sections of the generateRegionDetails task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateRegionDetails\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateRegionDetails (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateRegionDetails\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "aiInstructions.generateStory (all sections)",
+      "what": "Characters in all instruction sections of the generateStory task together",
+      "draft": 45000,
+      "publish": 30000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"generateStory\" instructions exceeds the 30,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.generateStory (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"generateStory\" instructions exceeds the 45,000 character limit by 1 character",
+      "measured": {
+        "draft": 42999,
+        "publish": 27999
+      }
+    },
+    {
+      "key": "aiInstructions.summarization (all sections)",
+      "what": "Characters in all instruction sections of the summarization task together",
+      "draft": 30000,
+      "publish": 20000,
+      "error_code": "game-state.limit.ai-task-instructions",
+      "message": "AI task \"summarization\" instructions exceeds the 20,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "aiInstructions.summarization (all sections)",
+      "group": "sections",
+      "draft_message": "AI task \"summarization\" instructions exceeds the 30,000 character limit by 1 character",
+      "measured": {
+        "draft": 27999,
+        "publish": 17999
+      }
+    },
+    {
+      "key": "locations",
+      "what": "Characters in Locations (counted as JSON)",
+      "draft": 3000000,
+      "publish": 2000000,
+      "error_code": "game-state.limit.locations",
+      "message": "Locations exceeds the 2,000,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "group": "sections",
+      "draft_message": "Locations exceeds the 3,000,000 character limit by 1 character",
+      "probes": [
+        "Area records, total characters",
+        "Location records, total characters"
+      ]
+    },
+    {
+      "key": "npcTypes",
+      "what": "Characters in NPC types (counted as JSON)",
+      "draft": 750000,
+      "publish": 500000,
+      "error_code": "game-state.limit.npc-types",
+      "message": "NPC types exceeds the 500,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "NPCType records, total characters",
+      "group": "sections",
+      "draft_message": "NPC types exceeds the 750,000 character limit by 1 character",
+      "measured": {
+        "draft": 672100,
+        "publish": 422100
+      }
+    },
+    {
+      "key": "npcs",
+      "what": "Characters in NPCs (counted as JSON)",
+      "draft": 3000000,
+      "publish": 2000000,
+      "error_code": "game-state.limit.npcs",
+      "message": "NPCs exceeds the 2,000,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "NPC records, total characters",
+      "group": "sections",
+      "draft_message": "NPCs exceeds the 3,000,000 character limit by 1 character",
+      "measured": {
+        "draft": 2743206,
+        "publish": 1743206
+      }
+    },
+    {
+      "key": "traits",
+      "what": "Characters in Traits (counted as JSON)",
+      "draft": 2625000,
+      "publish": 1750000,
+      "error_code": "game-state.limit.traits",
+      "message": "Traits exceeds the 1,750,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "Trait records, total characters",
+      "group": "sections",
+      "draft_message": "Traits exceeds the 2,625,000 character limit by 1 character",
+      "measured": {
+        "draft": 2242949,
+        "publish": 1367949
+      }
+    },
+    {
+      "key": "worldLore",
+      "what": "Characters in World lore (counted as JSON)",
+      "draft": 1500000,
+      "publish": 1000000,
+      "error_code": "game-state.limit.world-lore",
+      "message": "World lore exceeds the 1,000,000 character limit by 1 character",
+      "source": "validator probe 2026-12-09",
+      "unit": "characters",
+      "probe": "WorldLore records, total characters",
+      "group": "sections",
+      "draft_message": "World lore exceeds the 1,500,000 character limit by 1 character",
+      "measured": {
+        "draft": 1456997,
+        "publish": 956997
+      }
+    },
+    {
+      "key": "Area.paths",
+      "what": "Paths from one area",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "paths",
+      "probe": "Area.paths",
+      "group": "lists"
+    },
+    {
+      "key": "Location.areas",
+      "what": "Areas in one location",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "areas",
+      "probe": "Location.areas",
+      "group": "lists"
+    },
+    {
+      "key": "NPC.portraits",
+      "what": "Number of named portraits on one NPC",
+      "draft": 8,
+      "publish": 8,
+      "error_code": "game-state.schema.invalid-value",
+      "message": "Expecting NPCPortraits (at most 8 named portraits) at entities.npc00001.components.NPC.0.0.0.0.1.portraits but instead got: {\"Look 0\":\"https://images.aidungeon.com/user_content/look0.png\",\"Look 1\":\"https://images.aidungeon.com/user_content/look1.png\",\"Look 2\":\"https://images.aidungeon.com/user_content/look2.png\",\"Look 3\":\"https://images.aidungeon.com/user_content/look3.png\",\"Look 4\":\"https://images.aidungeon.com/user_content/look4.png\",\"Look 5\":\"https://images.aidungeon.com/user_content/look5.png\",\"Look 6\":\"https://images.aidungeon.com/user_content/look6.png\",\"Look 7\":\"https://images.aidungeon.com/user_content/look7.png\",\"Look 8\":\"https://images.aidungeon.com/user_content/look8.png\"}",
+      "source": "validator probe 2026-12-09",
+      "unit": "portraits",
+      "probe": "NPC.portraits",
+      "group": "lists",
+      "measured": {
+        "draft": 8,
+        "publish": 8
+      }
+    },
+    {
+      "key": "PremadeCharacter.traits",
+      "what": "Traits on one premade character",
+      "draft": 60,
+      "publish": 40,
+      "error_code": "game-state.limit.premade-character-traits",
+      "message": "Premade character \"Tobin Reed\" traits exceeds the limit of 40 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "traits",
+      "probe": "PremadeCharacter.traits",
+      "group": "lists",
+      "draft_message": "Premade character \"Tobin Reed\" traits exceeds the limit of 60 by 1",
+      "measured": {
+        "draft": 60,
+        "publish": 40
+      }
+    },
+    {
+      "key": "Trait.abilities",
+      "what": "Abilities granted by one trait",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "abilities",
+      "probe": "Trait.abilities",
+      "group": "lists"
+    },
+    {
+      "key": "Trait.startingItems",
+      "what": "Starting items on one trait",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "items",
+      "probe": "Trait.startingItems",
+      "group": "lists"
+    },
+    {
+      "key": "TraitCategory.traits",
+      "what": "Traits in one trait category",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "traits",
+      "probe": "TraitCategory.traits",
+      "group": "lists"
+    },
+    {
+      "key": "TriggerDefinition.conditions",
+      "what": "Conditions in one trigger",
+      "draft": "no limit found up to 1,000",
+      "publish": 5,
+      "error_code": "game-state.limit.trigger-condition-count",
+      "message": "Trigger \"trig0001\" condition count exceeds the limit of 5 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "conditions",
+      "probe": "TriggerDefinition.conditions",
+      "group": "lists",
+      "measured": {
+        "publish": 5
+      }
+    },
+    {
+      "key": "TriggerDefinition.effects",
+      "what": "Effects in one trigger",
+      "draft": "no limit found up to 1,000",
+      "publish": 10,
+      "error_code": "game-state.limit.trigger-effect-count",
+      "message": "Trigger \"trig0001\" effect count exceeds the limit of 10 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "effects",
+      "probe": "TriggerDefinition.effects",
+      "group": "lists",
+      "measured": {
+        "publish": 10
+      }
+    },
+    {
+      "key": "attributeSettings.attributeNames",
+      "what": "Number of attribute names",
+      "draft": 45,
+      "publish": 30,
+      "error_code": "game-state.limit.attribute-name-count",
+      "message": "Attribute names exceeds the limit of 30 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "names",
+      "probe": "attributeSettings.attributeNames",
+      "group": "lists",
+      "draft_message": "Attribute names exceeds the limit of 45 by 1",
+      "measured": {
+        "draft": 45,
+        "publish": 30
+      }
+    },
+    {
+      "key": "authorSeeds",
+      "what": "Number of entries in authorSeeds",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "entries",
+      "probe": "authorSeeds",
+      "group": "lists"
+    },
+    {
+      "key": "characterArchetypes",
+      "what": "Number of entries in characterArchetypes",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "entries",
+      "probe": "characterArchetypes",
+      "group": "lists"
+    },
+    {
+      "key": "combatSettings.abilityTiers",
+      "what": "Number of ability tiers",
+      "draft": 10,
+      "publish": 10,
+      "error_code": "ability-tier-settings",
+      "message": "Define between 1 and 10 ability tiers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tiers",
+      "probe": "combatSettings.abilityTiers",
+      "group": "lists",
+      "measured": {
+        "draft": 10,
+        "publish": 10
+      }
+    },
+    {
+      "key": "combatSettings.abilityTiers (minimum)",
+      "what": "Number of ability tiers (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "ability-tier-settings",
+      "message": "Define between 1 and 10 ability tiers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tiers",
+      "probe": "combatSettings.abilityTiers",
+      "group": "lists",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "combatSettings.damageTypes",
+      "what": "Number of damage types",
+      "draft": 60,
+      "publish": 40,
+      "error_code": "game-state.limit.damage-type-count",
+      "message": "Damage types exceeds the limit of 40 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "types",
+      "probe": "combatSettings.damageTypes",
+      "group": "lists",
+      "draft_message": "Damage types exceeds the limit of 60 by 1",
+      "measured": {
+        "draft": 60,
+        "publish": 40
+      }
+    },
+    {
+      "key": "encounterElements",
+      "what": "Number of entries in encounterElements",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "entries",
+      "probe": "encounterElements",
+      "group": "lists"
+    },
+    {
+      "key": "gameplayMusicSettings.tracks",
+      "what": "Number of music tracks",
+      "draft": 48,
+      "publish": 48,
+      "error_code": "gameplay-music.too-many-families",
+      "message": "Gameplay music tracks cannot contain more than 48 families.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tracks",
+      "probe": "gameplayMusicSettings.tracks",
+      "group": "lists",
+      "measured": {
+        "draft": 48,
+        "publish": 48
+      }
+    },
+    {
+      "key": "gameplayMusicSettings.tracks (minimum)",
+      "what": "Number of music tracks (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "gameplay-music.empty-catalog",
+      "message": "Gameplay music tracks must contain at least one family.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tracks",
+      "probe": "gameplayMusicSettings.tracks",
+      "group": "lists",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "gameplayMusicSettings.tracks.*.matchTags",
+      "what": "Number of match tags on one music track",
+      "draft": 24,
+      "publish": 24,
+      "error_code": "gameplay-music.too-many-match-tags",
+      "message": "Gameplay music families cannot contain more than 24 match tags.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tags",
+      "probe": "gameplayMusicSettings.tracks.*.matchTags",
+      "group": "lists",
+      "measured": {
+        "draft": 24,
+        "publish": 24
+      }
+    },
+    {
+      "key": "gameplayMusicSettings.tracks.*.variants",
+      "what": "Number of variants in one music track",
+      "draft": 12,
+      "publish": 12,
+      "error_code": "gameplay-music.too-many-variants",
+      "message": "Gameplay music families cannot contain more than 12 variants.",
+      "source": "validator probe 2026-12-09",
+      "unit": "variants",
+      "probe": "gameplayMusicSettings.tracks.*.variants",
+      "group": "lists",
+      "measured": {
+        "draft": 12,
+        "publish": 12
+      }
+    },
+    {
+      "key": "gameplayMusicSettings.tracks.*.variants (minimum)",
+      "what": "Number of variants in one music track (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "gameplay-music.empty-variants",
+      "message": "Gameplay music family \"Investigatory\" must contain at least one playback variant.",
+      "source": "validator probe 2026-12-09",
+      "unit": "variants",
+      "probe": "gameplayMusicSettings.tracks.*.variants",
+      "group": "lists",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "itemSettings",
+      "what": "Characters in Item settings (counted as JSON)",
+      "draft": 7500,
+      "publish": 5000,
+      "error_code": "game-state.limit.item-settings",
+      "message": "Item settings exceeds the 5,000 character limit by 9 characters",
+      "source": "validator probe 2026-12-09",
+      "unit": "items",
+      "probe": "itemSettings.startingItems",
+      "group": "lists",
+      "draft_message": "Item settings exceeds the 7,500 character limit by 17 characters",
+      "measured": {
+        "draft": 214,
+        "publish": 138
+      }
+    },
+    {
+      "key": "itemSettings.itemCategories",
+      "what": "Number of item categories",
+      "draft": 60,
+      "publish": 40,
+      "error_code": "game-state.limit.item-category-count",
+      "message": "Item categories exceeds the limit of 40 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "categories",
+      "probe": "itemSettings.itemCategories",
+      "group": "lists",
+      "draft_message": "Item categories exceeds the limit of 60 by 1",
+      "measured": {
+        "draft": 60,
+        "publish": 40
+      }
+    },
+    {
+      "key": "itemSettings.itemSlots",
+      "what": "Number of item slots",
+      "draft": 90,
+      "publish": 60,
+      "error_code": "game-state.limit.item-slot-count",
+      "message": "Item slots exceeds the limit of 60 by 1",
+      "source": "validator probe 2026-12-09",
+      "unit": "slots",
+      "probe": "itemSettings.itemSlots",
+      "group": "lists",
+      "draft_message": "Item slots exceeds the limit of 90 by 1",
+      "measured": {
+        "draft": 90,
+        "publish": 60
+      }
+    },
+    {
+      "key": "itemSettings.tiers",
+      "what": "Number of item tiers",
+      "draft": 10,
+      "publish": 10,
+      "error_code": "item-tier",
+      "message": "Configure between 1 and 10 item tiers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tiers",
+      "probe": "itemSettings.tiers",
+      "group": "lists",
+      "measured": {
+        "draft": 10,
+        "publish": 10
+      }
+    },
+    {
+      "key": "itemSettings.tiers (minimum)",
+      "what": "Number of item tiers (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "item-tier",
+      "message": "Configure between 1 and 10 item tiers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tiers",
+      "probe": "itemSettings.tiers",
+      "group": "lists",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "locationArchetypes",
+      "what": "Number of entries in locationArchetypes",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "entries",
+      "probe": "locationArchetypes",
+      "group": "lists"
+    },
+    {
+      "key": "nameFilterSettings",
+      "what": "Number of filtered names",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "names",
+      "probe": "nameFilterSettings",
+      "group": "lists"
+    },
+    {
+      "key": "nameFilterSettings.*.replacements",
+      "what": "Number of replacements for one filtered name",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "names",
+      "probe": "nameFilterSettings.*.replacements",
+      "group": "lists"
+    },
+    {
+      "key": "progressionSettings.levelUpTraitPool",
+      "what": "Traits in the level-up trait pool",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "traits",
+      "probe": "progressionSettings.levelUpTraitPool",
+      "group": "lists"
+    },
+    {
+      "key": "progressionSettings.milestoneTitles",
+      "what": "Number of milestone titles",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "titles",
+      "probe": "progressionSettings.milestoneTitles",
+      "group": "lists"
+    },
+    {
+      "key": "randomNames.male",
+      "what": "Number of names in one random-name list",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "names",
+      "probe": "randomNames.male",
+      "group": "lists"
+    },
+    {
+      "key": "regionArchetypes",
+      "what": "Number of entries in regionArchetypes",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "entries",
+      "probe": "regionArchetypes",
+      "group": "lists"
+    },
+    {
+      "key": "relationshipStages",
+      "what": "Number of relationship stages",
+      "draft": "no limit found up to 201",
+      "publish": "no limit found up to 201",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "stages",
+      "probe": "relationshipStages",
+      "group": "lists"
+    },
+    {
+      "key": "successLevelSettings.tiers",
+      "what": "Number of success tiers",
+      "draft": 20,
+      "publish": 20,
+      "error_code": "success-level-settings",
+      "message": "Use between 2 and 20 tiers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tiers",
+      "probe": "successLevelSettings.tiers",
+      "group": "lists",
+      "measured": {
+        "draft": 20,
+        "publish": 20
+      }
+    },
+    {
+      "key": "successLevelSettings.tiers (minimum)",
+      "what": "Number of success tiers (lowest accepted)",
+      "draft": 2,
+      "publish": 2,
+      "error_code": "success-level-settings",
+      "message": "Use between 2 and 20 tiers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "tiers",
+      "probe": "successLevelSettings.tiers",
+      "group": "lists",
+      "measured": {
+        "draft": 2,
+        "publish": 2
+      }
+    },
+    {
+      "key": "tipSettings.tips",
+      "what": "Number of tips",
+      "draft": "no limit found up to 1,000",
+      "publish": "no limit found up to 1,000",
+      "error_code": null,
+      "message": null,
+      "source": "validator probe 2026-12-09",
+      "unit": "tips",
+      "probe": "tipSettings.tips",
+      "group": "lists"
+    },
+    {
+      "key": "itemSettings.tiers.*.bonusPolicy.initialMaximumPicks",
+      "what": "Value of itemSettings.tiers.*.bonusPolicy.initialMaximumPicks",
+      "draft": 9007199254740991,
+      "publish": 9007199254740991,
+      "error_code": "item-tier",
+      "message": "Use a nonnegative safe whole-number pick limit.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "itemSettings.tiers.*.bonusPolicy.initialMaximumPicks",
+      "group": "numbers",
+      "measured": {
+        "draft": 9007199254740991,
+        "publish": 9007199254740991
+      }
+    },
+    {
+      "key": "itemSettings.tiers.*.bonusPolicy.initialMaximumPicks (minimum)",
+      "what": "Value of itemSettings.tiers.*.bonusPolicy.initialMaximumPicks (lowest accepted)",
+      "draft": 0,
+      "publish": 0,
+      "error_code": "item-tier",
+      "message": "Use a nonnegative safe whole-number pick limit.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "itemSettings.tiers.*.bonusPolicy.initialMaximumPicks",
+      "group": "numbers",
+      "measured": {
+        "draft": 0,
+        "publish": 0
+      }
+    },
+    {
+      "key": "itemSettings.tiers.*.valueRange.max",
+      "what": "Value of itemSettings.tiers.*.valueRange.max",
+      "draft": 9007199254740991,
+      "publish": 9007199254740991,
+      "error_code": "item-tier",
+      "message": "Values must be nonnegative safe whole numbers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "itemSettings.tiers.*.valueRange.max",
+      "group": "numbers",
+      "measured": {
+        "draft": 9007199254740991,
+        "publish": 9007199254740991
+      }
+    },
+    {
+      "key": "itemSettings.tiers.*.valueRange.max (minimum)",
+      "what": "Value of itemSettings.tiers.*.valueRange.max (lowest accepted)",
+      "draft": 0,
+      "publish": 0,
+      "error_code": "item-tier",
+      "message": "Values must be nonnegative safe whole numbers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "itemSettings.tiers.*.valueRange.max",
+      "group": "numbers",
+      "measured": {
+        "draft": 0,
+        "publish": 0
+      }
+    },
+    {
+      "key": "itemSettings.tiers.*.valueRange.min",
+      "what": "Value of itemSettings.tiers.*.valueRange.min",
+      "draft": 9007199254740991,
+      "publish": 9007199254740991,
+      "error_code": "item-tier",
+      "message": "Values must be nonnegative safe whole numbers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "itemSettings.tiers.*.valueRange.min",
+      "group": "numbers",
+      "measured": {
+        "draft": 9007199254740991,
+        "publish": 9007199254740991
+      }
+    },
+    {
+      "key": "itemSettings.tiers.*.valueRange.min (minimum)",
+      "what": "Value of itemSettings.tiers.*.valueRange.min (lowest accepted)",
+      "draft": 0,
+      "publish": 0,
+      "error_code": "item-tier",
+      "message": "Values must be nonnegative safe whole numbers.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "itemSettings.tiers.*.valueRange.min",
+      "group": "numbers",
+      "measured": {
+        "draft": 0,
+        "publish": 0
+      }
+    },
+    {
+      "key": "progressionSettings.abilityPointEveryLevels (minimum)",
+      "what": "Value of progressionSettings.abilityPointEveryLevels (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-abilityPointEveryLevels",
+      "message": "Progression setting \"abilityPointEveryLevels\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.abilityPointEveryLevels",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.abilityPointsPerGrant (minimum)",
+      "what": "Value of progressionSettings.abilityPointsPerGrant (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-abilityPointsPerGrant",
+      "message": "Progression setting \"abilityPointsPerGrant\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.abilityPointsPerGrant",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.attributePointEveryLevels (minimum)",
+      "what": "Value of progressionSettings.attributePointEveryLevels (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-attributePointEveryLevels",
+      "message": "Progression setting \"attributePointEveryLevels\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.attributePointEveryLevels",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.attributePointsPerGrant (minimum)",
+      "what": "Value of progressionSettings.attributePointsPerGrant (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-attributePointsPerGrant",
+      "message": "Progression setting \"attributePointsPerGrant\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.attributePointsPerGrant",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.extraRequiredXPPerCharacterLevel (minimum)",
+      "what": "Value of progressionSettings.extraRequiredXPPerCharacterLevel (lowest accepted)",
+      "draft": 0,
+      "publish": 0,
+      "error_code": "game-state.invariant.progression-extra-xp",
+      "message": "Progression setting \"extraRequiredXPPerCharacterLevel\" must be a non-negative whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.extraRequiredXPPerCharacterLevel",
+      "group": "numbers",
+      "measured": {
+        "draft": 0,
+        "publish": 0
+      }
+    },
+    {
+      "key": "progressionSettings.locationDiscoveryXP (minimum)",
+      "what": "Value of progressionSettings.locationDiscoveryXP (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-locationDiscoveryXP",
+      "message": "Progression setting \"locationDiscoveryXP\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.locationDiscoveryXP",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.maxAttributeValue (minimum)",
+      "what": "Value of progressionSettings.maxAttributeValue (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-maxAttributeValue",
+      "message": "Progression setting \"maxAttributeValue\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.maxAttributeValue",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.maxCharacterLevel (minimum)",
+      "what": "Value of progressionSettings.maxCharacterLevel (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-maxCharacterLevel",
+      "message": "Progression setting \"maxCharacterLevel\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.maxCharacterLevel",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.milestoneTitles[].levelGranted (minimum)",
+      "what": "Value of progressionSettings.milestoneTitles[].levelGranted (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-milestone-title-level",
+      "message": "Milestone title levels must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.milestoneTitles[].levelGranted",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.startingCharacterLevelUpRequirement (minimum)",
+      "what": "Value of progressionSettings.startingCharacterLevelUpRequirement (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-startingCharacterLevelUpRequirement",
+      "message": "Progression setting \"startingCharacterLevelUpRequirement\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.startingCharacterLevelUpRequirement",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.traitPickEveryLevels (minimum)",
+      "what": "Value of progressionSettings.traitPickEveryLevels (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-traitPickEveryLevels",
+      "message": "Progression setting \"traitPickEveryLevels\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.traitPickEveryLevels",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "progressionSettings.traitPicksPerGrant (minimum)",
+      "what": "Value of progressionSettings.traitPicksPerGrant (lowest accepted)",
+      "draft": 1,
+      "publish": 1,
+      "error_code": "game-state.invariant.progression-traitPicksPerGrant",
+      "message": "Progression setting \"traitPicksPerGrant\" must be a positive whole number.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "progressionSettings.traitPicksPerGrant",
+      "group": "numbers",
+      "measured": {
+        "draft": 1,
+        "publish": 1
+      }
+    },
+    {
+      "key": "relationshipStages[].maxScore",
+      "what": "Value of relationshipStages[].maxScore",
+      "draft": 100,
+      "publish": 100,
+      "error_code": "game-state.invariant.relationship-stage-score-range",
+      "message": "Relationship stage \"Nemesis\" must stay within -100 to 100.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "relationshipStages[].maxScore",
+      "group": "numbers",
+      "measured": {
+        "draft": 100,
+        "publish": 100
+      }
+    },
+    {
+      "key": "relationshipStages[].minScore (minimum)",
+      "what": "Value of relationshipStages[].minScore (lowest accepted)",
+      "draft": -100,
+      "publish": -100,
+      "error_code": "game-state.invariant.relationship-stage-score-range",
+      "message": "Relationship stage \"Nemesis\" must stay within -100 to 100.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "relationshipStages[].minScore",
+      "group": "numbers",
+      "measured": {
+        "draft": -100,
+        "publish": -100
+      }
+    },
+    {
+      "key": "successLevelSettings.tiers[].maxScore",
+      "what": "Value of successLevelSettings.tiers[].maxScore",
+      "draft": 9007199254740991,
+      "publish": 9007199254740991,
+      "error_code": "success-level-settings",
+      "message": "Use a whole-number score or an unbounded endpoint.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "successLevelSettings.tiers[].maxScore",
+      "group": "numbers",
+      "measured": {
+        "draft": 9007199254740991,
+        "publish": 9007199254740991
+      }
+    },
+    {
+      "key": "successLevelSettings.tiers[].maxScore (minimum)",
+      "what": "Value of successLevelSettings.tiers[].maxScore (lowest accepted)",
+      "draft": -9007199254740991,
+      "publish": -9007199254740991,
+      "error_code": "success-level-settings",
+      "message": "Use a whole-number score or an unbounded endpoint.",
+      "source": "validator probe 2026-12-09",
+      "unit": "value",
+      "probe": "successLevelSettings.tiers[].maxScore",
+      "group": "numbers",
+      "measured": {
+        "draft": -9007199254740991,
+        "publish": -9007199254740991
+      }
+    }
+  ],
+  "numbers_without_bounds": [
+    "Ability.bonus",
+    "Ability.cooldown",
+    "Location.x",
+    "Location.y",
+    "Quest.creationTick",
+    "Region.x",
+    "Region.y",
+    "Resource.gainPerLevel",
+    "Resource.initialValue",
+    "Resource.maxValue",
+    "Resource.rechargeRate",
+    "Resource.restRechargeMultiplier",
+    "StoryStart.startingItems[].quantity",
+    "Trait.startingItems[].quantity",
+    "attributeSettings.attributeBonusModifier",
+    "attributeSettings.lowAttributeThreshold",
+    "attributeSettings.maxStartingAttribute",
+    "attributeSettings.startingAttributePoints",
+    "attributeSettings.startingAttributeValue",
+    "combatSettings.abilityBonus",
+    "combatSettings.abilityCooldown",
+    "combatSettings.npcDailyHealingAmount",
+    "combatSettings.tierXPRewards.*",
+    "itemSettings.itemSlots[].quantity",
+    "locationSettings.avgTravelDistance",
+    "locationSettings.complexRadius",
+    "locationSettings.minTravelDistance",
+    "locationSettings.regionLocationCount",
+    "locationSettings.regionSize",
+    "locationSettings.simpleRadius",
+    "otherSettings.npcHealthPerLevel",
+    "otherSettings.npcMinHealth",
+    "skillSettings.additionalXPRequiredPerSkillLevel",
+    "skillSettings.baseChanceToLearnNewSkill",
+    "skillSettings.baseXPFromSkillUpgrade",
+    "skillSettings.charXPPerSkillLevel",
+    "skillSettings.maxSkillLevel",
+    "skillSettings.maxSkillSuccessLevel",
+    "skillSettings.skillBonusModifier",
+    "skillSettings.skillLearningBonusModifier",
+    "skillSettings.skillTypeDifficultyBonus.*",
+    "skillSettings.skillXPRewards.*",
+    "skillSettings.startingXPToLevelUpSkill",
+    "skillSettings.trainingCooldown",
+    "skillSettings.xpFromNewSkill",
+    "tipSettings.tipMaximumTurns",
+    "tipSettings.tipMinimumTurns",
+    "tipSettings.tipTurnInterval"
+  ],
+  "numbers_fixed": [],
+  "not_free_text": [
+    {
+      "key": "Quest.detailType",
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.ques0001.components.Quest.0.0.detailType but instead got: \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "key": "Quest.status",
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.ques0001.components.Quest.0.0.status but instead got: \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "key": "successLevelSettings.firstSuccessfulTierId",
+      "code": "success-level-settings",
+      "message": "Choose an existing tier as the first successful tier."
+    },
+    {
+      "key": "endGame.*.endCondition",
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting \"win\" at 0.endGame.win.endCondition but instead got: \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "key": "characterCreationMusic",
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"fantasy\"\n    \"nonfantasy\"\nat 1.characterCreationMusic but instead got: \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "key": "gameplayMusicSettings.tracks.*.cues[]",
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"character-creation\"\n    \"combat\"\n    \"travel\"\n    \"near-death\"\n    \"dying\"\n    \"dead\"\n    \"recovery\"\nat 0.gameplayMusicSettings.tracks.CharacterCreationFantasy.1.cues.0 but instead got: \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "key": "gameplayMusicSettings.tracks.*.variants[].url",
+      "code": "gameplay-music.non-https-url",
+      "message": "Gameplay music family \"CharacterCreationFantasy\" variant 1 url must be an HTTPS URL."
+    }
+  ],
+  "orphan_area": {
+    "draft": {
+      "valid": false,
+      "errors": [
+        {
+          "code": "game-state.invariant.area-location-required",
+          "message": "Area \"orph0001\" has no Location. Assign it to a Location before saving or publishing.",
+          "path": "$.entities.orph0001.components.Area"
+        }
+      ],
+      "warnings": []
+    },
+    "publish": {
+      "valid": false,
+      "errors": [
+        {
+          "code": "game-state.invariant.area-location-required",
+          "message": "Area \"orph0001\" has no Location. Assign it to a Location before saving or publishing.",
+          "path": "$.entities.orph0001.components.Area"
+        }
+      ],
+      "warnings": []
+    },
+    "probe": "an Area that no Location lists in its areas",
+    "unassignedAreas_key_draft": {
+      "valid": false,
+      "errors": [
+        {
+          "code": "request.invalid_game_state",
+          "message": "Could not import initialGameState: Unsupported V38 layout: compatibility revision 7 contains top-level entity lists (unassignedAreas -> Area). In the current format each record belongs under entities[id].components.<Type>, using the component named for its list. An older-format document is converted only when it keeps its original heroesVersion and compatibilityRevision.",
+          "path": null
+        }
+      ],
+      "warnings": []
+    },
+    "unassignedAreas_key_publish": {
+      "valid": false,
+      "errors": [
+        {
+          "code": "request.invalid_game_state",
+          "message": "Could not import initialGameState: Unsupported V38 layout: compatibility revision 7 contains top-level entity lists (unassignedAreas -> Area). In the current format each record belongs under entities[id].components.<Type>, using the component named for its list. An older-format document is converted only when it keeps its original heroesVersion and compatibilityRevision.",
+          "path": null
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

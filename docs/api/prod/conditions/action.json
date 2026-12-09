@@ -1,0 +1,226 @@
+{
+  "branch": "prod",
+  "kind": "condition",
+  "type": "action",
+  "fields": [
+    {
+      "name": "query",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "query",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "action",
+        "query": "The player asks about the festival."
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"action\", query: string }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/action.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "action",
+      "section": "What it is",
+      "text": "Asks the AI judge a yes/no question about what the player's action means (for example \"The player asks about the festival.\"). Use it for intent that has no fixed wording. It runs before the narrator writes, so effects land the same turn.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Fields",
+      "text": "The prod validator accepts action with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Shape",
+      "text": "- `type`: `\"action\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Shape",
+      "text": "- `query`: string, required. The question about the player's action. Same 1,000-character publish limit as `story`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Shape",
+      "text": "- There is no `operator` and no `value`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "How it works in play",
+      "text": "- Tested (field notes, v37, 2026-10-19): the judge is unreliable for player commands. \"Twenty-one days later.\" was judged not to be a time skip. Gate commands with a typed `action-text` regex and parse them strictly in the script.",
+      "evidence": "tested",
+      "date": "2026-10-19",
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "How it works in play",
+      "text": "- Keep a test list of lines that must not trigger the command.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-10-19 prod v37"
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "How it works in play",
+      "text": "- Not tested on v38.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "How it works in play",
+      "text": "Still needs a live test: judge accuracy on v38; interaction with multiplayer (`perCharacter`, alpha only).",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Pitfalls",
+      "text": "- Using `action` to catch exact commands misses variants. Fix: use action-text with a regex, and keep `action` for fuzzy intent.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-10-19 prod v37"
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Pitfalls",
+      "text": "- A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "action",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/conditions/action.html",
+    "overview": "../../../conditions.html#c-action"
+  }
+}

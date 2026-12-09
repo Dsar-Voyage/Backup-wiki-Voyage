@@ -1,0 +1,241 @@
+{
+  "branch": "alpha",
+  "kind": "condition",
+  "type": "npc-region",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "equals",
+        "notEquals",
+        "contains",
+        "notContains",
+        "regex"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-region",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "regn0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-region\", npc: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/npc-region.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "What it is",
+      "text": "Compares the region an NPC is in. The NPC record has no region field; the engine works it out from the NPC's location.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Fields",
+      "text": "The alpha validator accepts npc-region with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Shape",
+      "text": "- `type`: `\"npc-region\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Shape",
+      "text": "- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Shape",
+      "text": "- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Shape",
+      "text": "- `value`: string, required. An id (probed example `regn0001`). A name draws the warning `invalid-reference`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, Dec 8-9, 2026) on an NPC in the starting location: `equals` with the region's id (`regn0001`) matched. The same with the region name (\"Saltmarsh Coast\") never matched, and a wrong-region control never matched.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "How it works in play",
+      "text": "Still needs a live test: regex over ids; NPC in a moving location.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Pitfalls",
+      "text": "- A name value never matches and draws `invalid-reference`. Fix: use the id.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-region",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/conditions/npc-region.html",
+    "overview": "../../../conditions.html#c-npc-region"
+  }
+}

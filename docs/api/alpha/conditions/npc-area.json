@@ -1,0 +1,251 @@
+{
+  "branch": "alpha",
+  "kind": "condition",
+  "type": "npc-area",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "equals",
+        "notEquals",
+        "contains",
+        "notContains",
+        "regex"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-area",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": "area0002"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"npc-area\", npc: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/npc-area.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "What it is",
+      "text": "Compares the area an NPC is stored in. Use it to find which sub-area of a location an NPC stands in.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Fields",
+      "text": "The alpha validator accepts npc-area with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Shape",
+      "text": "- `type`: `\"npc-area\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Shape",
+      "text": "- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Shape",
+      "text": "- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Shape",
+      "text": "- `value`: string, required. An id (probed example `area0002`). A name draws the warning `invalid-reference`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "How it works in play",
+      "text": "- Not tested as a typed condition. Test: move an NPC into an area and check `equals` the area id.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "How it works in play",
+      "text": "- The NPC's `currentArea` is visible in the State Editor.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "How it works in play",
+      "text": "Still needs a live test: typed condition behavior.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Pitfalls",
+      "text": "- A name value draws `invalid-reference`. Fix: use area ids.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-area",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/conditions/npc-area.html",
+    "overview": "../../../conditions.html#c-npc-area"
+  }
+}

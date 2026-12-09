@@ -1,0 +1,306 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "location-move",
+  "fields": [
+    {
+      "name": "location",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set",
+        "add"
+      ],
+      "optional": false
+    },
+    {
+      "name": "x",
+      "kind": "number",
+      "options": [],
+      "optional": true
+    },
+    {
+      "name": "y",
+      "kind": "number",
+      "options": [],
+      "optional": true
+    },
+    {
+      "name": "region",
+      "kind": "string",
+      "options": [],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "location",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "add"
+          ],
+          "optional": false
+        },
+        {
+          "name": "x",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        },
+        {
+          "name": "y",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        },
+        {
+          "name": "region",
+          "kind": "string",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "location-move",
+        "location": "loc00001",
+        "operator": "add",
+        "x": 1
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ type: \"location-move\", location: string, operator: (\"set\" | \"add\") } & Partial<{ x: number, y: number, region: string }> & ({ x: number } | { y: number } | { region: string }))"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/location-move.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "What it is",
+      "text": "Moves a location around the map or into another region, for example a traveling ship or a roaming settlement. Areas stay attached to the location.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It changes the location's coordinates and region. On alpha (compatibility revision 3) it writes the location's `Transform.position` and, for a region change, `Location.parentRegion` (live play, Dec 9, 2026).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Fields",
+      "text": "The prod validator accepts location-move with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "How it works in play",
+      "text": "- Live prod v38 test, Dec 8-9, 2026: `add` 5 to `x` moved a ship from x 40 to 45, and again to 50, with the party aboard; the party stayed aboard.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "How it works in play",
+      "text": "- A `set` with another `region` and new `x` and `y` moved the ship into that region with the party aboard, and the map showed the new region. Moving a location into an undiscovered region (party aboard) made the region known.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "How it works in play",
+      "text": "- The patch note says parties and NPCs inside move with it. Coordinates are local to the region.",
+      "evidence": "patch",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "How it works in play",
+      "text": "- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, a barge location: - `add` `x` 5 changed the barge's saved `Transform.position` from (20, 20, 0) to (25, 20, 0); its region did not change. - `set` with `region` (an undiscovered region), `x` 10, `y` 10 wrote position (10, 10, 0) and changed `Location.parentRegion` to that region. `entryAreaId` stayed. - The party was not carried in either case, but this does not test the patch note: the action text (\"The barge drifts a little way downstream while I watch the banks.\") made the engine travel the party itself (\"Traveled South\"; header \"Wilderness\") before the trigger ran. The party ended in the region's wilderness (Party `Transform.parentId` = the region id) with the Party's `ridingVehicle` flag still true. - With the party not aboard, moving the barge into the undiscovered region did not discover it (known condition stayed false, no map entry), and the map panel of the old region still listed the barge after the move.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": "v39",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "How it works in play",
+      "text": "- Not tested yet: NPCs not in the party inside the moved location; on alpha, a move with the party truly aboard (use an action text that does not travel, such as \"I wait on deck\").",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Pitfalls",
+      "text": "- Far from the region center: the validator warns `invalid-map` when a location is more than 50 units from the region's center.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Pitfalls",
+      "text": "- A name instead of an id (the alpha note's example uses a display name): warning \"references missing locations\". Use the id.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Pitfalls",
+      "text": "- Missing region id: warning \"references missing regions\".",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Pitfalls",
+      "text": "- There is no `region-move` or `area-move`; both fail as unknown types.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Pitfalls",
+      "text": "- A trigger that needs none of `x`, `y`, `region` is rejected by the shape.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Pitfalls",
+      "text": "- Action text that sounds like travel (\"drifts downstream\", \"sails on\") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Pitfalls",
+      "text": "- Moving a location alone does not discover its new region (alpha, party not aboard). Add a `known-entity` effect for the region if the player should see it.",
+      "evidence": "tested",
+      "date": null,
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "location-move",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. Announced alpha Nov 7, beta Nov 9, prod Nov 13, 2026. On alpha the write lands in `Transform.position` and `Location.parentRegion` (compatibility revision 3, Dec 9, 2026). The validator's own description of the effect was cut short in messages; the shape above is the full union from the probe.",
+      "evidence": "patch",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/location-move.html",
+    "overview": "../../../effects.html#e-location-move"
+  }
+}

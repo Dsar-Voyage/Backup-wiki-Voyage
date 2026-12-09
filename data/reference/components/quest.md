@@ -1,0 +1,87 @@
+---
+id: component/Quest
+kind: component
+title: "Quest"
+branches: [prod, beta, alpha]
+status: tested
+tested: 2026-12-09 prod v38
+updated: 2026-12-09
+published_because: [tested, official, patch-note]
+wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html
+---
+# Quest
+
+## What it is
+
+A quest is an authored job with a giver, a place, a starting status, optional objectives and a completion rule. The AI can also create quests; authored ones appear in the journal and can be started, advanced and completed by triggers.
+
+## Where it lives
+
+- Entity with a `Quest` component plus `Template` (world definition). Same on all branches. 421 surveyed.
+- Links: `questSource` (NPC id), `questLocation` (location id), `objectives` (`{objectiveId: true}`), `arcId` (an `Arc` entity, not in this library's catalog), `StoryStart.startingQuests`.
+- Trigger effects: `quest-plan`, `quest-init`, `quest-accept`, `quest-progress`, `quest-objective-reveal`, `quest-objective-complete`, `quest-next-step-set/clear`, `quest-complete`. Conditions: `quest-status`, `quests-completed`.
+
+## Shape
+
+Required (empty-record probe): `name` (string), `questSource` (string), `questLocation` (string; left out it still validated once other fields were filled in), `creationTick` (number; same), `detailType` (`basic` or `detailed`), `status`.
+
+`status` accepts `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. A world may start a quest only as `hidden`, `planned`, `available` or `accepted`; otherwise `game-state.invariant.invalid-quest-starting-status`. `initialStatus` is an unknown field now.
+
+Optional, known to the validator: `mainObjective`, `questStatement`, `questDesignBrief` (strings), `conclusive` (boolean), `completionCondition` (`{type: "story", query}` or `{type: "narrative-event-completed", eventId}`), `objectives`, `nextStep` (`{text, source}`; source `objective` or `narrative-event`), `onCompleteEffects` (effects, including `item-add` and `win-game`), `arcId`.
+
+Survey: every quest had `mainObjective`, `questStatement`, `completionCondition`, `conclusive`; 181 of 421 had `questDesignBrief`; all 421 were `status: hidden`.
+
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08):
+
+```json
+"ques0001": {
+  "id": "ques0001",
+  "components": {
+    "Quest": {
+      "name": "Fresh Nets",
+      "questSource": "npc00001",
+      "questLocation": "loc00001",
+      "creationTick": 0,
+      "detailType": "basic",
+      "status": "available",
+      "mainObjective": "Bring Mara new nets.",
+      "completionCondition": { "type": "story", "query": "The player gives Mara Venn the new nets." }
+    },
+    "Template": {}
+  }
+}
+```
+
+## How it works in play
+
+Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2):
+- `quest-plan` -> `planned`: not shown to the player. `quest-init` -> `available`: a "New Quest" card with Reject and Accept and a journal entry under Available. `quest-accept` -> `accepted`: under In Progress, active, objective in the story.
+- A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins.
+- The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open.
+- `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing.
+- An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active.
+
+Not tested yet: `onCompleteEffects` chains, `nextStep` display above the action box, `completionCondition` of type `narrative-event-completed` in play.
+
+## Pitfalls
+
+- Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`).
+- Starting as `completed`, `expired`, `abandoned` or `rejected` fails.
+- `objectives` as an array fails; use `{ "obj00001": true }`.
+- Missing ids in `questSource`, `questLocation`, `arcId` draw no diagnostic; ids in effects and `startingQuests` draw `invalid-reference` warnings. Check them.
+- No effect fails, abandons, expires or rejects a quest; there is no `failed` status.
+- Saving from an older-layout backup validated with warnings and stored quests empty; count quests before and after each save.
+
+## Branch notes
+
+- Same fields on prod, beta and alpha. Alpha's Dec 7 notes change when story-based quest checks run (untested). Studio gives new quests a default `completionCondition` (Prod Aug 25).
+
+## Related
+
+objective, [quest-trigger](quest-trigger.md), [narrative-event](narrative-event.md), [story-start](story-start.md), [npc](npc.md), [location](location.md), [template](template.md), [../effects/quest-accept.md](../effects/quest-accept.md), [../effects/quest-init.md](../effects/quest-init.md), [../effects/quest-plan.md](../effects/quest-plan.md), [../effects/quest-complete.md](../effects/quest-complete.md), ../conditions/quest-status.md, [../systems/quests-and-arcs.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html)
+
+## Evidence
+
+- Validator: empty Quest (all branches), optional-field and starting-status probes, Dec 8, 2026; survey 421 quests.
+- Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article).
+- Patch notes: Prod Aug 25, Sep 21, Oct 5; Beta Jun 29, Jul 7; Alpha Sep 10, Dec 7.

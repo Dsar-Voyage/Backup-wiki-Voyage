@@ -1,0 +1,280 @@
+{
+  "branch": "beta",
+  "kind": "condition",
+  "type": "npc-in-combat",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "equals",
+        "notEquals"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "boolean",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-in-combat",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": true
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-combat\", npc: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/npc-in-combat.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "What it is",
+      "text": "Checks whether an NPC is in combat. Use it for fight-only rules or to start boss music when combat begins.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Fields",
+      "text": "The beta validator accepts npc-in-combat with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Shape",
+      "text": "- `type`: `\"npc-in-combat\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Shape",
+      "text": "- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Shape",
+      "text": "- `operator`: `equals`, `notEquals`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Shape",
+      "text": "- `value`: boolean, required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "How it works in play",
+      "text": "- Tested (large-world combat tests, about 55 games, v37, 2026-11-14): `npc-in-combat` on `anySceneNPC` is true only on turns with an exchange of blows. Heal and lull turns inside a fight read false; after a narrated bout ends it can stay true for several quiet turns.",
+      "evidence": "tested",
+      "date": "2026-11-14",
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "How it works in play",
+      "text": "- A fight-only rule needs the flag plus evidence (health lost since the last tick, or fight words) and a short window after it.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-11-14 prod v37"
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "How it works in play",
+      "text": "- A trigger with this condition and a `music-track-set` `Fighting` effect validated on prod, beta and alpha (stock catalog in place). Alpha notes give boss music as a use.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "How it works in play",
+      "text": "Still needs a live test: behavior on v38; per-NPC selector `anySceneNPC` vs a named id.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Pitfalls",
+      "text": "- Treating the flag as a steady fight state; it flickers. Fix: add a health or text check and a window.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-11-14 prod v37"
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Pitfalls",
+      "text": "- `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-combat",
+      "section": "Branch notes",
+      "text": "- Patch notes: alpha Sep 17, beta Sep 21, prod Sep 28, 2026.",
+      "evidence": "patch",
+      "date": "2026-09-28",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/conditions/npc-in-combat.html",
+    "overview": "../../../conditions.html#c-npc-in-combat"
+  }
+}

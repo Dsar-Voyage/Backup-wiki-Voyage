@@ -1,0 +1,190 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "quest-next-step-set",
+  "fields": [
+    {
+      "name": "questId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "text",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "source",
+      "kind": "enum",
+      "options": [
+        "objective",
+        "narrative-event"
+      ],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "text",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "source",
+          "kind": "enum",
+          "options": [
+            "objective",
+            "narrative-event"
+          ],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-next-step-set",
+        "questId": "ques0001",
+        "text": "Find the harbor master.",
+        "source": "objective"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"quest-next-step-set\", questId: string, text: string, source: (\"objective\" | \"narrative-event\") }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/quest-next-step-set.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "What it is",
+      "text": "A trigger effect that sets a quest's Next Step, the line players see above the action box. A creator uses it to point the player at the next goal, for example after an objective or when a narrative event starts.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition` or `QuestTrigger`. `questId` is a `Quest` id. The quest's own `nextStep` field has the same `text` and `source`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Fields",
+      "text": "The alpha validator accepts quest-next-step-set with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08). In the wiki's quest chain (with `source: \"objective\"`) and narrative-event chain (with `source: \"narrative-event\"`) it validated with no errors or warnings at draft and publish on all three.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "How it works in play",
+      "text": "Not tested yet. Test: fire the effect on an accepted quest and check the Next Step line; check that a later `quest-objective-complete` or `quest-next-step-clear` replaces it; compare the two `source` values.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Pitfalls",
+      "text": "- The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Pitfalls",
+      "text": "- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Pitfalls",
+      "text": "- Without a quest, use `party-next-step-set`.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-next-step-set",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/quest-next-step-set.html",
+    "overview": "../../../effects.html#e-quest-next-step-set"
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "item-add",
+  "fields": [
+    {
+      "name": "item",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "target",
+      "kind": "enum",
+      "options": [
+        "allPlayers",
+        "satisfyingPlayers"
+      ],
+      "optional": true
+    },
+    {
+      "name": "quantity",
+      "kind": "number",
+      "options": [],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "item",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        },
+        {
+          "name": "quantity",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "item-add",
+        "item": "item0001",
+        "quantity": 1
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-add\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/item-add.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "What it is",
+      "text": "Gives the players an authored item from a trigger, quest or event reward. Use it for rewards, deliveries and shops that you control.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Where it lives",
+      "text": "A trigger effect: valid in `TriggerDefinition.effects`, `QuestTrigger` effects, and a `Quest` or `NarrativeEvent` `onCompleteEffects`. `item` is the id of an `ItemDefinition`. The matching condition is `player-item`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Fields",
+      "text": "The beta validator accepts item-add with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Shape",
+      "text": "`quantity` of `0`, `-3` and `1.5` failed with `game-state.schema.invalid-value`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. `item-add` inside an `onCompleteEffects` list validated on all three branches. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "How it works in play",
+      "text": "- v37 production play, Oct 2026: a trigger-run item delivery worked when it checked `player-item` before `item-add`. The effect was used with `target: \"satisfyingPlayers\"`.",
+      "evidence": "tested",
+      "date": "2026-10",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "How it works in play",
+      "text": "- The narrator also hands items over, and the engine's own item update settles purchases the story describes. A shop trigger that took a price and added the item was charged twice; a card handed over by the story a few turns early made the trigger's \"has none\" guard hold.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "How it works in play",
+      "text": "- Later notes say duplicates are rarer, including pickups a world trigger already handled (Alpha Dec 3, Prod Dec 5, 2026), but we have not retested.",
+      "evidence": "tested",
+      "date": "2026-12-05",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `target` with more than one player (this library does not test multiplayer) and `item-add` on v38.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Pitfalls",
+      "text": "- Missing item id (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items \"zzZZ9999\"`. Read your warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Pitfalls",
+      "text": "- Double handing. Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Pitfalls",
+      "text": "- A script-created item record. In v38 a script cannot name a record created by the same push; set a flag and let a typed trigger add the item by its id (wiki trigger recipe 10).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-10-24 prod v37 (trigger use); v38 not tested"
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Pitfalls",
+      "text": "- There is no `item-tier` effect (it failed validation).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-add",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha now. Alpha announced it October 16, prod October 23, 2026. On October 17 beta's validator still rejected the item types (field notes field note); the 2026-12-08 probe accepts them on beta.",
+      "evidence": "patch",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/item-add.html",
+    "overview": "../../../effects.html#e-item-add"
+  }
+}

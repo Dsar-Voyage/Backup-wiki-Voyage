@@ -291,4 +291,4 @@ The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and
 - There is no attribute condition. `player-attribute` is an effect only.
 - NPCs take `successBonus`, `damageModifier` and `damageReductionModifier`. NPC types take only `successBonus`. Any `successBonus`, even `0`, gives the narrator the NPC's rolled outcome.
 
-**Read more:** [Trigger phases and same-turn order](../engine/trigger-phases.md), [How damage and healing are calculated](../engine/combat-damage.md), [Character creation](../guides/character-creation.md), [Limits](../reference/limits.md), [Trigger recipes](../guides/trigger-recipes.md).
+**Read more:** [Trigger phases and same-turn order](../engine/trigger-phases.md), [How damage and healing are calculated](../engine/combat-damage.md), [Character creation](../guides/character-creation.md), [Limits](../reference/limits.md), [Trigger recipes](../guides/trigger-recipes.md), [Engine formulas](../reference/engine-formulas.md), [Generation settings](../reference/generation-settings.md).

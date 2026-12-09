@@ -1,0 +1,255 @@
+{
+  "branch": "beta",
+  "kind": "condition",
+  "type": "game-tick",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "equals",
+        "notEquals",
+        "greaterThan",
+        "lessThan",
+        "greaterThanOrEqual",
+        "lessThanOrEqual"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "game-tick",
+        "operator": "greaterThan",
+        "value": 10
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"game-tick\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/game-tick.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "What it is",
+      "text": "Compares the game tick, the engine's turn counter. Use it to start loaders after the opening, to pace systems, or to roll a few turns in before a random choice.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Fields",
+      "text": "The beta validator accepts game-tick with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Shape",
+      "text": "- `type`: `\"game-tick\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Shape",
+      "text": "- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Shape",
+      "text": "- `value`: number, required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, Dec 8-9, 2026): the tick rose by exactly 1 on each of 15 turns, the opening being tick 0. Travel to another location, \"I sleep until morning\" and \"I wait for one hour\" each still added 1. The tick counts turns, not time.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "How it works in play",
+      "text": "- Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "How it works in play",
+      "text": "- Field notes (v37): roll a few ticks in (3 or later) before a random pick to avoid identical starts.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "How it works in play",
+      "text": "Still needs a live test: why equals 0 failed: whether it fires at all on the opening tick.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Pitfalls",
+      "text": "- `equals 0` may miss the opening. Fix: use `greaterThanOrEqual 1`.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Pitfalls",
+      "text": "- Do not use the tick for in-game time; it ignores skips.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "game-tick",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/conditions/game-tick.html",
+    "overview": "../../../conditions.html#c-game-tick"
+  }
+}

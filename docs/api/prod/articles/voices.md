@@ -155,4 +155,4 @@ The validator already knows the field on all three branches. Its type for `World
 - On alpha since December 7, 2026, `exact: <description>` in a `voiceTag` gives every character who uses the voice the same base voice.
 - The validator checks the playback `effects` for types only; `reverb.space` must be `room`, `hall` or `cavern`.
 
-**Read more:** [Music and audio](../reference/music-and-audio.md), [Character creation](../guides/character-creation.md), [What players control](../guides/player-settings.md), [WorldVoice](../prod/records/WorldVoice.html).
+**Read more:** [Voice tag list](../reference/voice-tags.md), [Music and audio](../reference/music-and-audio.md), [Character creation](../guides/character-creation.md), [What players control](../guides/player-settings.md), [WorldVoice](../prod/records/WorldVoice.html).

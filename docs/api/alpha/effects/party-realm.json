@@ -1,0 +1,175 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "party-realm",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-realm",
+        "operator": "set",
+        "value": "realm001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: \"set\", value: string } & { type: \"party-realm\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/party-realm.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "What it is",
+      "text": "Moves the party to a realm from a trigger.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It moves the party's current realm in game state. The matching condition is `party-realm`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Fields",
+      "text": "The alpha validator accepts party-realm with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "How it works in play",
+      "text": "Not tested yet as an effect. Test plan: set the effect from a typed trigger, then check the party's region, location and area afterward, and how realm discovery (`known-entity`) interacts when the realm was unknown.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Pitfalls",
+      "text": "- Resulting region, location and area are undocumented; test it and pair it with a more specific party effect.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Pitfalls",
+      "text": "- Unknown id: not probed for the effect.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Pitfalls",
+      "text": "- Undiscovered realms stay hidden until discovered (prod Oct 26 note), which may matter if the effect moves the party into one.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-realm",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announcement note for this effect.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/party-realm.html",
+    "overview": "../../../effects.html#e-party-realm"
+  }
+}

@@ -161,6 +161,15 @@ document.addEventListener('DOMContentLoaded', () => {
     previous?.focus();
     if (!ok) throw new Error('Clipboard unavailable');
   }
+  // Field rows: the # link goes to the row (as a normal link) and also copies its address.
+  document.addEventListener('click', async event => {
+    const anchor = event.target.closest('a[data-copy-link]');
+    if (!anchor) return;
+    try {
+      await copy(new URL(anchor.getAttribute('href'), location.href).href);
+      announce('Link to this field copied');
+    } catch (_) { /* the link itself still updates the address bar */ }
+  });
   const treeData = new Map();
   document.addEventListener('click', async event => {
     const button = event.target.closest('.copy-node, .copy-code');

@@ -830,8 +830,28 @@
     "kind": "Guides"
   },
   {
+    "title": "Advanced narrator techniques",
+    "url": "../../articles/advanced-narrator-techniques.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Building a world with an AI agent",
+    "url": "../../articles/building-with-an-ai-agent.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Character creation",
     "url": "../../articles/character-creation.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Contributing a guide or correction",
+    "url": "../../articles/contributing.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Designing traits",
+    "url": "../../articles/designing-traits.html",
     "kind": "Guides"
   },
   {
@@ -852,6 +872,11 @@
   {
     "title": "Items: definitions, settings, shops and rewards",
     "url": "../../articles/items.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Making map art for regions and the world map",
+    "url": "../../articles/map-art.html",
     "kind": "Guides"
   },
   {
@@ -885,8 +910,18 @@
     "kind": "Guides"
   },
   {
+    "title": "Realms: parallel worlds and realm travel",
+    "url": "../../articles/realms.html",
+    "kind": "Guides"
+  },
+  {
     "title": "Region maps and world maps",
     "url": "../../articles/region-maps.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Story starts and openings",
+    "url": "../../articles/story-starts.html",
     "kind": "Guides"
   },
   {
@@ -912,6 +947,11 @@
   {
     "title": "When a party member or companion is missing from the scene",
     "url": "../../articles/party-member-missing.html",
+    "kind": "Guides"
+  },
+  {
+    "title": "Writing the AI task instructions",
+    "url": "../../articles/writing-ai-instructions.html",
     "kind": "Guides"
   },
   {
@@ -985,8 +1025,28 @@
     "kind": "Reference"
   },
   {
+    "title": "Areas without a location",
+    "url": "../../articles/orphan-areas.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Engine formulas: damage, checks, health and XP",
+    "url": "../../articles/engine-formulas.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Generation settings: attributes, seeds, archetypes, encounters and names",
+    "url": "../../articles/generation-settings.html",
+    "kind": "Reference"
+  },
+  {
     "title": "Glossary of Voyage terms",
     "url": "../../articles/glossary.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Image model and image prompt settings",
+    "url": "../../articles/image-settings.html",
     "kind": "Reference"
   },
   {
@@ -1012,6 +1072,11 @@
   {
     "title": "Scene objects and the story header",
     "url": "../../articles/scene-objects.html",
+    "kind": "Reference"
+  },
+  {
+    "title": "Voice tag list",
+    "url": "../../articles/voice-tags.html",
     "kind": "Reference"
   },
   {
@@ -1050,6 +1115,421 @@
     "kind": "Reference"
   },
   {
+    "title": "action",
+    "url": "../../alpha/conditions/action.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "action-success-level",
+    "url": "../../alpha/conditions/action-success-level.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "action-text",
+    "url": "../../alpha/conditions/action-text.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "day",
+    "url": "../../alpha/conditions/day.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "game-tick",
+    "url": "../../alpha/conditions/game-tick.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "known-entity",
+    "url": "../../alpha/conditions/known-entity.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "narrative-event-status",
+    "url": "../../alpha/conditions/narrative-event-status.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-area",
+    "url": "../../alpha/conditions/npc-area.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-health",
+    "url": "../../alpha/conditions/npc-health.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-health-percent",
+    "url": "../../alpha/conditions/npc-health-percent.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-in-combat",
+    "url": "../../alpha/conditions/npc-in-combat.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-in-party",
+    "url": "../../alpha/conditions/npc-in-party.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-in-scene",
+    "url": "../../alpha/conditions/npc-in-scene.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-location",
+    "url": "../../alpha/conditions/npc-location.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-realm",
+    "url": "../../alpha/conditions/npc-realm.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-region",
+    "url": "../../alpha/conditions/npc-region.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-relationship",
+    "url": "../../alpha/conditions/npc-relationship.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-relationship-stage",
+    "url": "../../alpha/conditions/npc-relationship-stage.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "npc-type",
+    "url": "../../alpha/conditions/npc-type.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "party-area",
+    "url": "../../alpha/conditions/party-area.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "party-location",
+    "url": "../../alpha/conditions/party-location.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "party-region",
+    "url": "../../alpha/conditions/party-region.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "player-item",
+    "url": "../../alpha/conditions/player-item.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "player-level",
+    "url": "../../alpha/conditions/player-level.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "player-resource",
+    "url": "../../alpha/conditions/player-resource.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "player-traits",
+    "url": "../../alpha/conditions/player-traits.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "read-boolean",
+    "url": "../../alpha/conditions/read-boolean.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "read-number",
+    "url": "../../alpha/conditions/read-number.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "skill-value",
+    "url": "../../alpha/conditions/skill-value.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "story",
+    "url": "../../alpha/conditions/story.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "story-start",
+    "url": "../../alpha/conditions/story-start.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "story-text",
+    "url": "../../alpha/conditions/story-text.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "time-of-day",
+    "url": "../../alpha/conditions/time-of-day.html",
+    "kind": "Trigger condition"
+  },
+  {
+    "title": "day",
+    "url": "../../alpha/effects/day.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "end-game",
+    "url": "../../alpha/effects/end-game.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "item-add",
+    "url": "../../alpha/effects/item-add.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "item-remove",
+    "url": "../../alpha/effects/item-remove.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "known-entity",
+    "url": "../../alpha/effects/known-entity.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "location-hidden",
+    "url": "../../alpha/effects/location-hidden.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "location-image",
+    "url": "../../alpha/effects/location-image.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "location-move",
+    "url": "../../alpha/effects/location-move.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "lose-game",
+    "url": "../../alpha/effects/lose-game.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "music-track-clear",
+    "url": "../../alpha/effects/music-track-clear.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "music-track-set",
+    "url": "../../alpha/effects/music-track-set.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "narrative-event-start",
+    "url": "../../alpha/effects/narrative-event-start.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "npc-health",
+    "url": "../../alpha/effects/npc-health.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "npc-in-party",
+    "url": "../../alpha/effects/npc-in-party.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "npc-placement",
+    "url": "../../alpha/effects/npc-placement.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "npc-portrait",
+    "url": "../../alpha/effects/npc-portrait.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "npc-relationship",
+    "url": "../../alpha/effects/npc-relationship.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "party-area",
+    "url": "../../alpha/effects/party-area.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "party-location",
+    "url": "../../alpha/effects/party-location.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "party-next-step-set",
+    "url": "../../alpha/effects/party-next-step-set.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "party-realm",
+    "url": "../../alpha/effects/party-realm.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "player-abilities",
+    "url": "../../alpha/effects/player-abilities.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "player-attribute",
+    "url": "../../alpha/effects/player-attribute.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "player-experience",
+    "url": "../../alpha/effects/player-experience.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "player-level",
+    "url": "../../alpha/effects/player-level.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "player-skill",
+    "url": "../../alpha/effects/player-skill.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "player-traits",
+    "url": "../../alpha/effects/player-traits.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "quest-accept",
+    "url": "../../alpha/effects/quest-accept.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "quest-complete",
+    "url": "../../alpha/effects/quest-complete.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "quest-init",
+    "url": "../../alpha/effects/quest-init.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "quest-next-step-set",
+    "url": "../../alpha/effects/quest-next-step-set.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "quest-plan",
+    "url": "../../alpha/effects/quest-plan.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "story",
+    "url": "../../alpha/effects/story.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "time-of-day",
+    "url": "../../alpha/effects/time-of-day.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "win-game",
+    "url": "../../alpha/effects/win-game.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "write-boolean",
+    "url": "../../alpha/effects/write-boolean.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "write-number",
+    "url": "../../alpha/effects/write-number.html",
+    "kind": "Trigger effect"
+  },
+  {
+    "title": "CircleCollider2D",
+    "url": "../../alpha/records/CircleCollider2D.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Description",
+    "url": "../../alpha/records/Description.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "DetailGeneration",
+    "url": "../../alpha/records/DetailGeneration.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Discovery",
+    "url": "../../alpha/records/Discovery.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "FactionPresence",
+    "url": "../../alpha/records/FactionPresence.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Name",
+    "url": "../../alpha/records/Name.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "NPCLevelRange",
+    "url": "../../alpha/records/NPCLevelRange.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Order",
+    "url": "../../alpha/records/Order.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Place",
+    "url": "../../alpha/records/Place.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "PlacePaths",
+    "url": "../../alpha/records/PlacePaths.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Secrets",
+    "url": "../../alpha/records/Secrets.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Template",
+    "url": "../../alpha/records/Template.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "VisualTags",
+    "url": "../../alpha/records/VisualTags.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "Image sizes",
     "url": "../../images.html",
     "kind": "Reference"
@@ -1073,6 +1553,11 @@
     "title": "Community articles",
     "url": "../../articles/index.html",
     "kind": "Article list"
+  },
+  {
+    "title": "How we verify",
+    "url": "../../evidence.html",
+    "kind": "Evidence policy"
   },
   {
     "title": "Search directory",

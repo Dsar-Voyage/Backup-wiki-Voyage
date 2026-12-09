@@ -1,0 +1,40 @@
+{
+  "slug": "script-kills",
+  "title": "Script kills and the object budget",
+  "section": "engine",
+  "branches": [
+    "prod",
+    "beta"
+  ],
+  "verified": "2026-12-08",
+  "summary": "In a very large world, your scripts can be killed mid-turn even when each one is fast.",
+  "evidence": [
+    {
+      "text": "Same 20-turn route replayed by automated testers on a large production world and a private copy, with 9 builds of different trigger/storage shapes, Oct 23-25, 2026",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-10-25"
+      ]
+    },
+    {
+      "text": "Kill counts with one tester alone versus 8 games at once on one account, Oct 2026",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-10"
+      ]
+    },
+    {
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 21), Beta (Oct 23), Production (Oct 26, 2026)",
+      "kind": "patch",
+      "label": "Patch note — not yet tested",
+      "dates": [
+        "2026-10-26"
+      ]
+    }
+  ],
+  "markdown": "script-kills.md",
+  "html": "../articles/script-kills.html",
+  "body": "In a very large world, your scripts can be killed mid-turn even when each one is fast. In testing, the kill rate followed the number of objects loaded into the script isolate, not the size in bytes. Managing that object count helps you keep mid-turn script kills low as your world grows.\n\n## Why object count matters more than byte size\n\nThe object count includes trigger records plus storage arrays and objects loaded into the script isolate. Storing data as many small objects can raise your kill rate far more than storing larger byte values in fewer objects.\n\nThe table below shows measured kill rates, in kills per turn, along the same route:\n\n| Build | Kill rate (kills per turn) |\n| --- | --- |\n| Published-size build (about 1.1 MB of triggers, ~4,500 trigger arrays/objects) | 0.1 |\n| Adding ~600 KB of storage as long strings | 0.24 |\n| Adding ~470 KB of storage as many small row arrays | 0.94 |\n| Full story with 1.55 MB of triggers | 0.92 |\n| Full story after the changes below | about 0.12 |\n\nCompare the two storage tests. Adding ~470 KB as many small row arrays pushed the kill rate to 0.94 kills per turn. Adding ~600 KB as long strings used more bytes, yet the kill rate stayed at 0.24.\n\nMeasure with one test game at a time. In our runs, 8 games at once on one account roughly tripled the kill counts.\n\n## Voyage's fix after these tests\n\nThese numbers were measured on production on October 23 to 25, 2026, just before production got Voyage's fix for trigger scripts sometimes stopping in large worlds ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); beta listed it on [October 23](../beta/changelog.html#r-1563307165496770641)). The alpha note for the same change says fast trigger scripts in large worlds are less likely to time out or cause later scripts to be skipped, because of less unnecessary data copying ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)). We have not remeasured kill rates since, so the table shows the size of the effect before the fix, not today's numbers. The habits below cost little either way.\n\n## What lowered the kill rate\n\nThree changes brought the full story back to about 0.12 kills per turn:\n\n- **Use gated dispatcher triggers.** Fold many per-event script triggers into a few dispatcher triggers that have typed gates, so they run only when they have work.\n- **Pack storage into JSON strings.** Store each storage value as one JSON string per key and parse it on demand.\n- **Keep follow-up triggers packed in storage.** Add each event's follow-up triggers only while the event is active, and remove them when it ends.\n\n> **Warning**: Small fixes can creep your object count back up over time. In testing, dozens of small typed triggers added later doubled the kill rate, so measure after each release.\n\n## What made it worse\n\nIn testing, several patterns made script kills worse:\n\n- **Folding script-less typed triggers into every-turn scripts.**\n- **Moving the data of every-turn critical scripts into storage.** Doing this for scripts such as a clock or event starts made things worse; in testing, the clock froze.\n- **Any collector or interpreter script that runs every turn.**\n\n## Summary\n\n- In testing on a very large world, mid-turn script kills followed the number of objects (trigger records plus storage arrays/objects) loaded into the script isolate, not the size in bytes.\n- Storage shape matters: adding ~470 KB as many small row arrays resulted in 0.94 kills per turn, compared to 0.24 for ~600 KB as long strings.\n- In the tested build, a full-story route went from 0.92 to about 0.12 kills per turn after switching to dispatcher triggers with typed gates, storing one JSON string per key parsed on demand, and loading follow-up triggers from storage only while an event is active.\n- Avoid every-turn collector or interpreter scripts, do not fold script-less typed triggers into every-turn scripts, and do not move the data of every-turn critical scripts (like a clock or event starts) into storage.\n- Measure after each release, because small additions such as dozens of small typed triggers can double the kill rate.\n- The numbers predate Voyage's October 26, 2026 fix for scripts stopping in large worlds and have not been remeasured; measure with one test game at a time.\n\n**Read more:** [Trigger scripts](../engine/trigger-scripts.md), [Trigger phases and same-turn order](../engine/trigger-phases.md), [Time and the clock](../engine/time-and-clock.md), [Limits](../reference/limits.md)."
+}

@@ -1,0 +1,165 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "quest-plan",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-plan",
+        "operator": "set",
+        "value": "ques0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: \"set\", value: string } & { type: \"quest-plan\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/quest-plan.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "What it is",
+      "text": "A trigger effect that sets a quest to `planned`: reserved, not shown to the player, not in the journal. A creator uses it to hold a quest back until a later trigger offers or accepts it.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`, of a `QuestTrigger`, or in a `Quest`'s `onCompleteEffects`. `value` is a Quest id.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "Fields",
+      "text": "The beta validator accepts quest-plan with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "How it works in play",
+      "text": "Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidden quest: the quest became `planned` and the player saw nothing; planned quests are not in the journal. `quest-plan` on a quest that was already accepted changed nothing.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "Pitfalls",
+      "text": "- A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "Pitfalls",
+      "text": "- Planned does not mean offered; use `quest-init` to put it on offer.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-plan",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. The patch notes pair `quest-plan` with reserved questlines (alpha 2026-09-10); the `planned` status is also a legal starting status.",
+      "evidence": "patch",
+      "date": "2026-09-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/quest-plan.html",
+    "overview": "../../../effects.html#e-quest-plan"
+  }
+}

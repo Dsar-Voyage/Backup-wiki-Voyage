@@ -14,6 +14,10 @@ from wiki_common import (ROOT, BRANCHES, SITE_NAME, REPO_URL, load_branch, read_
                          input_manifest, issue_list, required_issues, schema_refs)
 from wiki_markdown import Markdown, front_matter, code_block, esc
 from shapes import COMPLETIONS, parse_shape
+from types import SimpleNamespace
+from reference import Reference
+import bible
+import agent_files
 
 DOCS = ROOT / 'docs'
 BUILT = datetime.now(timezone.utc).strftime('%Y-%m-%d')
@@ -40,12 +44,31 @@ def badge(label, kind=''):
     return '<span class="badge %s">%s</span>' % (esc(kind), esc(label))
 
 
-def table(headers, rows, label='Reference table'):
+def table(headers, rows, label='Reference table', row_ids=None):
     if not rows:
         return '<p class="empty">No entries in this snapshot.</p>'
+    ids = list(row_ids or []) + [None] * len(rows)
     return ('<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(label) + '"><table><thead><tr>' +
             ''.join('<th scope="col">' + esc(h) + '</th>' for h in headers) + '</tr></thead><tbody>' +
-            ''.join('<tr>' + ''.join('<td data-label="' + esc(h) + '">' + cell + '</td>' for h, cell in zip(headers, row)) + '</tr>' for row in rows) + '</tbody></table></div>')
+            ''.join('<tr' + (' id="' + esc(rid) + '"' if rid else '') + '>' + ''.join('<td data-label="' + esc(h) + '">' + cell + '</td>' for h, cell in zip(headers, row)) + '</tr>'
+                    for row, rid in zip(rows, ids)) + '</tbody></table></div>')
+
+
+def field_id(page, prefix, name):
+    """A stable, unique id for one field row on a page: prefix + the field path as a slug (numbered if it repeats)."""
+    used = page.__dict__.setdefault('field_ids', set())
+    base = prefix + slug(name)
+    anchor, n = base, 2
+    while anchor in used:
+        anchor, n = base + '-' + str(n), n + 1
+    used.add(anchor)
+    return anchor
+
+
+def field_cell(anchor, name, depth=0):
+    """The first cell of a field row: the field name and a link to this row that copies its address."""
+    return ('<span class="field-row"' + (' style="padding-left:' + str(depth * 12) + 'px"' if depth else '') + '><code class="field">' + esc(name) +
+            '</code><a class="field-link" href="#' + esc(anchor) + '" data-copy-link aria-label="Link to ' + esc(name) + '">#</a></span>')
 
 
 def details(title, body, opened=False):
@@ -201,6 +224,43 @@ def inline_text(text):
 
 BRANCH_TAG = {'prod': 'Prod', 'beta': 'Beta', 'alpha': 'Alpha'}
 SITE_URL = 'https://dsar-voyage.github.io/Backup-wiki-Voyage/'
+
+# Rules the browser checker (site_assets/checker.js) runs beyond the core checks, for the "What it checks" table.
+# Rule id, what it flags, level. The evidence link of each comes from checker.js RULE_LINKS, so the two never drift.
+CHECKER_RULES = [
+    ('unknown-types', 'Condition and effect types the validator rejected when sent alone (they do not exist)', 'Error'),
+    ('npc-selector', 'Effects on <code>satisfyingNPCs</code> with no <code>anySceneNPC</code> or <code>anyPartyNPC</code> condition to select them', 'Error'),
+    ('success-level-story', '<code>action-success-level</code> combined with a <code>story</code> or <code>story-text</code> condition in one trigger', 'Error'),
+    ('location-image', '<code>location-image</code> effects with an empty or off-site link, or an area outside the location', 'Error'),
+    ('success-tier-image', 'Success tiers with an image on another host', 'Error'),
+    ('music', 'Music catalog problems: a family without variants, a variant without an HTTPS link, an unknown cue, a track no family holds', 'Error'),
+    ('success-level-name', '<code>action-success-level</code> conditions naming no current tier (they never match)', 'Warning'),
+    ('publish-limits', 'Text over a limit Voyage checks only at publish (passes the draft stage)', 'Warning'),
+    ('trigger-refs', 'Trigger references that use a record name where an id belongs, or an id not in the world', 'Warning'),
+    ('event-status', '<code>narrative-event-status</code> conditions with a status that does not exist', 'Warning'),
+    ('location-image-short', 'Place image changes with a short <code>uploads/…</code> link (validates; display untested)', 'Recommendation'),
+    ('effect-cap', 'Triggers at or past 10 effects once the effects their scripts push are counted', 'Recommendation'),
+    ('every-turn-scripts', 'More than 20 recurring script triggers with no typed condition', 'Recommendation'),
+    ('script-decides', 'Triggers with typed effects whose script also pushes effects', 'Recommendation'),
+    ('delete-storage', 'Scripts that delete a storage key', 'Recommendation'),
+    ('game-tick-zero', 'Triggers gated on game tick 0', 'Recommendation'),
+    ('trigger-names', 'Triggers named <code>constructor</code>, <code>toString</code> or <code>__proto__</code>', 'Recommendation'),
+    ('budget-near', 'Trigger size close to the measured 4,500 arrays and objects', 'Recommendation'),
+    ('night-image', 'Time-of-day image changes with no trigger to change them back, or no <code>party-location</code> condition', 'Recommendation'),
+    ('default-start', 'More than one story start marked as the default', 'Recommendation'),
+    ('start-locations', 'Story starts with no locations (they open in an arbitrary region)', 'Recommendation'),
+    ('end-instructions', 'Endings the world can reach with empty instructions', 'Recommendation'),
+    ('feathering', 'Region map feathering on in a world with region art', 'Recommendation'),
+    ('event-stopped', 'Narrative events whose flags only a completed ending sets (a stopped event never sets them)', 'Recommendation'),
+    ('script-names', 'Scripts that may compare a place check with a place name instead of its id', 'Recommendation'),
+]
+
+
+def checker_rule_links():
+    """{rule id: (url, label)} from RULE_LINKS in site_assets/checker.js."""
+    text = (Path(__file__).resolve().parent / 'site_assets' / 'checker.js').read_text(encoding='utf-8')
+    block = text.split('const RULE_LINKS = {', 1)[1].split('};', 1)[0] if 'const RULE_LINKS = {' in text else ''
+    return {m[1]: (m[2], m[3]) for m in re.finditer(r"'([\w-]+)':\s*\{url:\s*'([^']+)',\s*label:\s*'([^']+)'\}", block)}
 # IBM Plex from Google Fonts (CSP allows only these two font hosts). Loaded by <link> so it starts with the page.
 FONTS_URL = ('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400'
              '&family=IBM+Plex+Serif:wght@600;700&display=swap')
@@ -219,7 +279,8 @@ def page_title(title, branch, path):
 # Search-index text per page kind. Long generated pages have their own tools (changelog search, the API page's anchors,
 # the JSON tree), so only their opening text is indexed; articles keep their full text.
 SEARCH_TEXT_CAP = {'Changelog': 1500, 'Starter document': 1500, 'API reference': 1500, 'Branch comparison': 1500,
-                   'Find a reference': 800, 'Guide directory': 2500, 'World setting': 3000, 'World record': 4000}
+                   'Find a reference': 800, 'Guide directory': 2500, 'World setting': 3000, 'World record': 4000,
+                   'Trigger condition': 3000, 'Trigger effect': 3000, 'Companion component': 3000}
 
 
 def cap_search_text(text, kind):
@@ -377,7 +438,7 @@ MESSAGE_NOTES = {
                                         'Shorten the name.', 'game-modes'),
     'game-state.limit.item-name': ('An item’s name is too long: 180 characters at draft, 120 at publish.',
                                    'Shorten the name.', 'items'),
-    'game-state.limit.item-description': ('An item’s description is over 4,000 characters. Checked at publish only.',
+    'game-state.limit.item-description': ('An item’s description is over 4,000 characters (6,000 in a draft).',
                                           'Shorten the description.', 'items'),
     'game-state.limit.item-media-content': ('An item’s <code>mediaContent</code> is over 4,000 characters. Checked at publish only.',
                                             'Shorten the text.', 'items'),
@@ -385,6 +446,21 @@ MESSAGE_NOTES = {
                                                         'Upload the image to Voyage and use the link it gives you.', 'places'),
     'game-state.invariant.trigger-location-image-area': ('A <code>location-image</code> effect names an area that is not in that location.',
                                                          'Use an area that belongs to that location, or leave <code>area</code> out.', 'places'),
+    'game-state.limit.image-prompt-instructions': ('One <code>imagePromptConfiguration</code> field is over 5,000 characters. Checked at publish; drafts accepted 20,000.',
+                                                   'Shorten that field.', 'image-settings'),
+    'game-state.limit.image-prompt-configuration': ('The <code>imagePromptConfiguration</code> fields together are over 15,000 characters. Checked at publish.',
+                                                    'Shorten the fields so their total fits.', 'image-settings'),
+    'game-state.limit.attribute-name': ('An attribute name is over 64 characters (96 in a draft).',
+                                        'Shorten the name.', 'generation-settings'),
+    'game-state.limit.attribute-name-count': ('The world has more than 30 attribute names (45 in a draft).',
+                                              'Remove attributes until 30 are left.', 'generation-settings'),
+    'game-state.limit.name-filter-replacement': ('A name-filter replacement is over 64 characters (96 in a draft).',
+                                                 'Shorten the replacement name.', 'generation-settings'),
+    'game-state.invariant.authored-opening': ('A story start’s <code>authoredOpening</code> points at something the start cannot use: an NPC in '
+                                              '<code>sceneNPCs</code> that does not exist, or a <code>locationOpenings</code> entry for a location '
+                                              'that is not in the start’s <code>locations</code>.',
+                                              'Use an existing NPC id, and add the location to the start’s <code>locations</code> (or drop its opening).',
+                                              'story-starts'),
     'game-state.limit.trigger-condition-count': ('A trigger has more than 5 conditions. Checked at publish only, so the draft still saves.',
                                                  'Split the trigger, or move the extra checks into a script.', 'limits'),
     'game-state.limit.trigger-size': ('One trigger record is over 10,000 characters. Checked at publish only, so the draft still saves.',
@@ -516,6 +592,13 @@ MESSAGE_EXTRA = [
     {'code': 'game-state.limit.item-media-content', 'severity': 'error', 'message': 'Item "Gutting Knife" media content exceeds the 4,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
     {'code': 'game-state.invariant.trigger-location-image-url', 'severity': 'error', 'message': 'triggerDefinitions.plcs0001 location-image must use an official Latitude image-hosting URL.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Places article, 2026-12-08'},
     {'code': 'game-state.invariant.trigger-location-image-area', 'severity': 'error', 'message': 'triggerDefinitions.plcs0001 location-image area is unusable: Area "zzzzzzzz" not found in location "loc00001".', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Places article, 2026-12-08'},
+    {'code': 'game-state.limit.image-prompt-instructions', 'severity': 'error', 'message': 'Image prompt instruction text for NPCs exceeds the 5,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator limits sweep, 2026-12-09'},
+    {'code': 'game-state.limit.image-prompt-configuration', 'severity': 'error', 'message': 'Image prompt configuration exceeds the 15,000 character limit by 5,000 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator limits sweep, 2026-12-09'},
+    {'code': 'game-state.limit.attribute-name', 'severity': 'error', 'message': 'Attribute name 1 exceeds the 64 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator limits sweep, 2026-12-09'},
+    {'code': 'game-state.limit.attribute-name-count', 'severity': 'error', 'message': 'Attribute names exceeds the limit of 30 by 1', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator limits sweep, 2026-12-09'},
+    {'code': 'game-state.limit.name-filter-replacement', 'severity': 'error', 'message': 'Name filter "Marcus" replacement 1 exceeds the 64 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator limits sweep, 2026-12-09'},
+    {'code': 'game-state.invariant.authored-opening', 'severity': 'error', 'message': 'Opening NPC "…" does not exist.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Story starts article, 2026-12-09'},
+    {'code': 'game-state.invariant.authored-opening', 'severity': 'error', 'message': 'Opening location "…" must be selected in Locations.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Story starts article, 2026-12-09'},
     {'code': 'game-state.limit.trigger-condition-count', 'severity': 'error', 'message': 'Trigger "exmp0001" condition count exceeds the limit of 5 by 1', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe at publish on prod, beta and alpha, 2026-12-08 (identical text)'},
     {'code': 'game-state.limit.trigger-size', 'severity': 'error', 'message': 'Trigger "exmp0001" exceeds the 10,000 character limit by 550 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe at publish on prod, beta and alpha, 2026-12-08 (identical text)'},
     {'code': 'game-state.limit.ai-instruction', 'severity': 'error', 'message': 'AI instruction "custom" for generateEncounters exceeds the 5,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the AI instructions article, 2026-12-08'},
@@ -765,6 +848,10 @@ class Site:
         self.changelog = {b: load_changelog(b) for b in BRANCHES}
         self.planned.update('articles/' + a['slug'] + '.html' for a in self.articles)
         self.planned.update(('articles/index.html', '404.html'))
+        self.specs = self.trigger_specs()
+        self.ref = Reference(self, SimpleNamespace(Page=Page, badge=badge, table=table, relative=relative, link=link, SITE_URL=SITE_URL, BUILT=BUILT,
+                                                   source_link=source_link, field_id=field_id, field_cell=field_cell, MESSAGE_NOTES=MESSAGE_NOTES,
+                                                   MESSAGE_EXTRA=MESSAGE_EXTRA, HOSTS=HOSTS))
         for branch, data in self.branches.items():
             self.planned.update(branch + '/' + page + '.html' for page in ('index', 'build', 'api', 'skeleton', 'guide', 'changelog'))
             for group in ('records', 'settings'):
@@ -773,6 +860,7 @@ class Site:
                     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', key):
                         raise ValueError('Unsafe page key: ' + key)
                     self.planned.add(branch + '/' + group + '/' + key + '.html')
+        self.planned.update(self.ref.plan(self.specs))
 
     def write(self, path, value):
         destination = DOCS / path
@@ -815,7 +903,8 @@ class Site:
             item(branch + '/skeleton.html', 'Blank world', 'skeleton.html'),
             item(branch + '/guide.html', 'Official guide index', 'guide.html'),
             item(branch + '/changelog.html', BRANCH_TAG[branch] + ' changelog', 'changelog.html', '{Branch} changelog')], default_open=True)
-        group('records', 'World records', [item(branch + '/records/' + name + '.html', name, 'records/' + name + '.html') for name in data['components']])
+        group('records', 'World records', [item(branch + '/records/' + name + '.html', name, 'records/' + name + '.html') for name in data['components']] +
+              [item(branch + '/records/' + d['title'] + '.html', d['title'], 'records/' + d['title'] + '.html') for d in self.ref.extra_components(branch)])
         group('settings', 'World settings', [item(branch + '/settings/' + name + '.html', name, 'settings/' + name + '.html') for name in data['settings']])
         for key, label in (('guides', 'Guides'), ('engine', 'Engine notes'), ('reference', 'Reference notes')):
             extra = [item('conditions.html', 'Trigger conditions'), item('effects.html', 'Trigger effects'), item('images.html', 'Image sizes')] if key == 'reference' else []
@@ -825,7 +914,7 @@ class Site:
                                  item('compare.html', 'Compare world files'), item('examples.html', 'Example worlds'), item('messages.html', 'Validator messages')])
         group('site', 'All branches', [item('changelog.html', 'All changelogs'), item('articles/index.html', 'All articles'), item('versions.html', 'Version timeline'),
                                        item('creator-changes.html', 'Creator changes'), item('history.html', 'Field history'), item('changes.html', 'Branch comparison'),
-                                       item('agents.html', 'For agents'), item('search.html', 'Search directory')])
+                                       item('evidence.html', 'How we verify'), item('agents.html', 'For agents'), item('search.html', 'Search directory')])
         return ('<aside class="sidebar" id="site-nav" aria-label="Site navigation"><div class="drawer-head"><span class="drawer-title">Browse the wiki</span>'
                 '<button type="button" class="icon-btn drawer-close" aria-label="Close navigation">' + ICON['close'] + '</button></div>'
                 '<details open class="nav-root"><summary>Browse the wiki</summary>'
@@ -877,7 +966,7 @@ class Site:
                 chunks.append(details(kind.title() + ': ' + item['name'], content))
         return ''.join(chunks) or '<p class="muted">No differences in these snapshots.</p>'
 
-    def field_survey(self, branch, group, key):
+    def field_survey(self, branch, group, key, page=None):
         survey = self.branches[branch]['survey']
         if not survey:
             return '<p class="callout"><strong>No field survey for ' + branch + '.</strong> Observed fields are unavailable for this branch.</p>'
@@ -887,14 +976,16 @@ class Site:
                 ' survey (' + esc(str(survey['worlds'])) + ' real worlds read through the ' + esc(branch) + ' host, which converts them to this branch’s format). '
                 'Top-level counts measure records using a field; nested counts measure occurrences and can exceed the record count. '
                 'Observed fields are not a complete schema. <strong>Values seen</strong> appear only for enum-like fields and are not a complete list of what Voyage accepts.</p>')
-        rows = []
+        rows, ids = [], []
         for path, record in fields.items():
             depth = min(path.count('.'), 8)
             values = record.get('values') or {}
-            rows.append(['<code class="field" style="padding-left:' + str(depth * 12) + 'px">' + esc(path) + '</code>',
+            anchor = field_id(page, 'seen-', path) if page else None
+            ids.append(anchor)
+            rows.append([field_cell(anchor, path, depth) if anchor else '<code class="field" style="padding-left:' + str(depth * 12) + 'px">' + esc(path) + '</code>',
                          esc(', '.join(record['types'])), '<span class="number">' + format(record['count'], ',') + '</span>',
                          esc(', '.join('%s (%s)' % (v, format(n, ',')) for v, n in values.items())) if values else ''])
-        return lead + table(['Field path', 'JSON types', 'Records / occurrences', 'Values seen'], rows, 'Observed field paths')
+        return lead + table(['Field path', 'JSON types', 'Records / occurrences', 'Values seen'], rows, 'Observed field paths', ids)
 
     def survey_payload(self, branch, group, key):
         survey = self.branches[branch]['survey']
@@ -1023,7 +1114,8 @@ class Site:
             cards.append('<article class="branch-card"><h3><a href="' + b + '/index.html" data-branch-choice="' + b + '">' + label + '</a></h3>' +
                          '<p class="host" title="' + esc(HOSTS[b]) + '">' + esc(HOSTS[b].split('//')[1].split('/')[0]) + '</p><dl>' +
                          ''.join('<div><dt>' + k + '</dt><dd>' + val + '</dd></div>' for k, val in rows) + '</dl><p class="card-actions">' +
-                         page.a(b + '/build.html', 'Start building', 'button-link small') + page.a('api/' + b + '/llms.txt', 'llms.txt', 'button-link small ghost') + '</p></article>')
+                         page.a(b + '/build.html', 'Start building', 'button-link small') + page.a('api/' + b + '/voyage-bible.md', 'Bible (.md)', 'button-link small ghost') +
+                         page.a('api/' + b + '/llms.txt', 'llms.txt', 'button-link small ghost') + '</p></article>')
         page.add('<div class="branch-cards">' + ''.join(cards) + '</div>')
         page.add('<p class="shelf-note">Version labels describe the checked-in blank-world documents. Saved versions and pending upgrades are shown separately.</p></section>')
 
@@ -1051,8 +1143,17 @@ class Site:
             page.add('<li>' + page.a('changes.html#' + key.replace('->', '-'), key.replace('->', ' → ')) + '<p>' + esc('%d API operations · %d guide sections · %d component probes · %d setting values' % (ops, len(pair['guide']), len(pair['probes']), len(pair['skeleton']))) + '</p></li>')
         page.add('</ul></section>')
 
-        page.add(shelf_head('evidence', 'Read the evidence'))
-        page.add('<p class="shelf-note">API pages describe the checked-in contract. Record pages separate validator requirements from observed fields. Default values come from the blank-world snapshots. Articles carry their own verification dates and evidence.</p>')
+        page.add(shelf_head('agent-setup', 'Set up your AI agent in one line', 'agents.html', 'For agents'))
+        page.add('<p class="shelf-note">Paste this line into Claude Code, Codex, Gemini CLI or another coding agent. It picks a branch with you, makes a work folder, '
+                 'writes its own instruction file and keeps your API key in a local file, never in the chat. ' + page.a('agent-setup.md', 'Read what it does') + '.</p>')
+        page.add(code_block(agent_files.bootstrap_line(SITE_URL), 'text'))
+        page.add('</section>')
+
+        page.add(shelf_head('evidence', 'Read the evidence', 'evidence.html', 'How we verify'))
+        page.add('<p class="shelf-note">Every claim carries a pill: tested in play, validator, official docs, patch note or not yet tested. '
+                 'Hand a new creator one file: the ' + page.a('api/prod/voyage-bible.md', 'Voyage creation bible',
+                                                     extra='data-branch-links="' + esc(json.dumps({x: 'api/' + x + '/voyage-bible.md' for x in BRANCHES})) + '"') +
+                 ' holds a whole branch with its evidence. API pages describe the checked-in contract. Record pages separate validator requirements from observed fields. Default values come from the blank-world snapshots. Articles carry their own verification dates and evidence.</p>')
         page.evidence(['sources/prod/openapi.json', 'sources/prod/validate_blank_draft.json', 'skeleton/prod/world.json', 'data/fields/prod.json', 'sources/prod/examples/starter.json'])
         page.add('</section>')
         page.finish()
@@ -1127,7 +1228,13 @@ class Site:
                             'start': {'llms': 'llms.txt', 'quickstart_html': '../../' + b + '/build.html',
                                       'starter_world': 'examples/starter.json', 'links': 'examples/links.json',
                                       'trigger_effects': 'examples/vocab.json', 'fields': 'fields.json',
-                                      'official_guide': HOSTS[b] + '/agent-guide.md', 'search': 'search.json'},
+                                      'official_guide': HOSTS[b] + '/agent-guide.md', 'search': 'search.json',
+                                      'bible': 'voyage-bible.md', 'bible_lite': 'voyage-bible-lite.md', 'schema': 'schema.json',
+                                      'voices': 'voices.json' if any(a['slug'] == 'voice-tags' and b in a['branches'] for a in self.articles) else None,
+                                      'claims': '../claims.json', 'agent_setup': '../../agent-setup.md'},
+                            'conditions': {t: 'conditions/' + t + '.json' for t in self.ref.trigger_items(self.specs, 'conditions', b)},
+                            'effects': {t: 'effects/' + t + '.json' for t in self.ref.trigger_items(self.specs, 'effects', b)},
+                            'markdown_per_item': 'records/<Component>.md, settings/<key>.md, conditions/<type>.md, effects/<type>.md, articles/<slug>.md (and .json)',
                             'articles': {a['slug']: 'articles/' + a['slug'] + '.md' for a in self.articles if b in a['branches']},
                             'links': {'openapi': 'openapi.json', 'skeleton': 'skeleton.json', 'version': 'version.json', 'diff': 'diff.json', 'html': '../../' + b + '/index.html'},
                             'counts': {'records': len(data['components']), 'settings': len(data['settings']), 'operations': len(data['operations']), 'blank_world_entities': len(data['state']['entities']), 'starter_world_entities': len((data['starter'] or {}).get('entities') or {})}})
@@ -1201,6 +1308,13 @@ class Site:
             if note:
                 page.add('<div class="general-note"><p>' + note + '</p></div>')
             page.add(self.related_articles(page, b, name, plain=True))
+            doc = self.ref.record_intro(page, b, name)
+            enums = self.enum_lists(probe)
+            page.h('Fields', 'fields')
+            page.add('<p>One row per field: required flags and allowed values from the official validator, types from the field survey, meanings from our notes. '
+                     'Hover a row (or tap #) to copy a link to that field.</p>')
+            page.add(self.ref.field_table(page, self.ref.fields_rows_record(page, b, name, required, enums, doc), name + ' fields'))
+            self.ref.record_behavior(page, b, name)
             page.h('Required fields', 'required-fields')
             page.add('<p>Missing-field errors from the official draft validator with one empty <code>' + esc(name) + '</code> component added to the blank world. Messages and codes below are verbatim. Field paths are shortened (the probe entity prefix <code>$.entities.&lt;id&gt;.components.</code> is removed; hover a path for the exact one), and the full probe result below has every value exactly as returned.</p>')
             if not probe_available:
@@ -1211,11 +1325,11 @@ class Site:
                 page.h('Required companion components', 'required-companions')
                 page.add('<p>The validator reports these as entity invariants, not missing properties: an entity with a <code>' + esc(name) + '</code> component must also carry each component named below.</p>')
                 page.add(issue_table(companions, True))
-            enums = self.enum_lists(probe)
             if enums:
                 page.h('Allowed values', 'allowed-values')
                 page.add('<p>Listed by the validator itself (“Expecting one of”), so these are complete for this branch.</p>')
-                page.add(table(['Field', 'Accepted values'], [['<code>' + esc(k) + '</code>', esc(', '.join(v))] for k, v in enums.items()], 'Allowed values'))
+                value_ids = [field_id(page, 'values-', k) for k in enums]
+                page.add(table(['Field', 'Accepted values'], [[field_cell(i, k), esc(', '.join(v))] for i, (k, v) in zip(value_ids, enums.items())], 'Allowed values', value_ids))
             examples = self.starter_for(b, name)
             page.h('Starter example', 'starter-example')
             if examples:
@@ -1242,10 +1356,11 @@ class Site:
             if probe_available:
                 page.add(details('Full probe result', dump(probe)))
             page.h('Fields seen in real worlds', 'field-survey')
-            page.add(self.field_survey(b, 'components', name))
+            page.add(self.field_survey(b, 'components', name, page))
             page.h('Blank-world records', 'blank-world-records')
             page.add('<p>' + str(len(records)) + ' starter ' + ('record' if len(records) == 1 else 'records') + ' of this type in the snapshot. Full entities retain their companion components.</p>')
             page.add(page.tree(records, name + ' starter records') if records else '<p class="empty">The blank world contains no records of this type.</p>')
+            self.ref.record_tail(page, b, name)
             page.h('Branch differences', 'branch-differences')
             page.add(self.differences(b, 'records', name))
             page.evidence(['sources/' + b + '/agent-guide.md', 'skeleton/' + b + '/world.json'] +
@@ -1270,10 +1385,16 @@ class Site:
             page = Page(self, b + '/settings/' + key + '.html', key, b, 'World setting',
                         'The official blank-world value at initialGameState.' + key + '.', machine)
             page.add(self.related_articles(page, b, key))
+            doc = self.ref.record_intro(page, b, key, 'settings')
+            page.h('Fields', 'fields')
+            page.add('<p>One row per field of the official blank-world value; meanings come from our notes. Hover a row (or tap #) to copy a link to that field.</p>')
+            page.add(self.ref.field_table(page, self.ref.setting_rows(page, b, key, default, doc), key + ' fields'))
+            self.ref.record_behavior(page, b, key, 'settings')
             page.h('Official default', 'default')
             page.add(page.tree(default, key))
             page.h('Fields seen in real worlds', 'field-survey')
-            page.add(self.field_survey(b, 'settings', key))
+            page.add(self.field_survey(b, 'settings', key, page))
+            self.ref.record_tail(page, b, key, 'settings')
             page.h('Branch differences', 'branch-differences')
             page.add(self.differences(b, 'settings', key))
             page.evidence(['skeleton/' + b + '/world.json'] + (['data/fields/' + b + '.json'] if self.branches[b]['survey'] else []),
@@ -1536,7 +1657,12 @@ class Site:
                  'Community-run, not affiliated with Latitude. Everything for building on the ' + b + ' branch is in this folder, except Latitude\u2019s official agent guide (linked at its official URL) and the human HTML pages (marked ../../). Paths are relative to this file.', '',
                  'Branch: ' + b + '. Creator API host: ' + HOSTS[b] + '. Document version V' + str(v['document']['heroesVersion']) +
                  ', compatibility revision ' + str(v['document']['compatibilityRevision']) + '. Sources last fetched: ' + last_checked(data) + '.', '',
+                 '## The agent loop (every change, no shortcuts)'] + agent_files.loop_lines(b) + ['',
+                 agent_files.MACHINE_RULE, '',
                  '## Start here',
+                 '- The whole branch in one file, every fact tagged with its evidence: voyage-bible.md (under 60,000 characters: voyage-bible-lite.md)',
+                 '- One JSON Schema for the whole world file (OpenAPI + blank world + validator probes + field survey): schema.json',
+                 '- Voice tags seen in real worlds, each marked heard in play or survey only: voices.json',
                  '- Index of every file for this branch: index.json',
                  '- Quickstart (steps, starter world, links, trigger effects), human page: ../../' + b + '/build.html',
                  '- Starter world the validator accepts at draft and publish: examples/starter-world.json (the exact document validated) and examples/starter.json (the added records and the verdicts)',
@@ -1547,10 +1673,12 @@ class Site:
                  '- Official OpenAPI contract: openapi.json',
                  '- Blank world and version metadata: skeleton.json, version.json',
                  '- Field survey (names, types, counts, enum values seen): fields.json',
-                 '- One record type: records/<Component>.json (required fields, allowed values, example, links, survey)',
-                 '- One world setting: settings/<key>.json',
+                 '- One record type: records/<Component>.json (required fields, allowed values, example, links, survey) and records/<Component>.md (its part of the bible)',
+                 '- One world setting: settings/<key>.json and settings/<key>.md',
+                 '- One trigger condition or effect type, with its fields, validated example and evidence: conditions/<type>.json and .md, effects/<type>.json and .md',
+                 '- Probed limits (when present): limits.json',
                  '- Small list of site pages (title, url, kind): search.json', '',
-                 '## Articles for this branch'] + ['- ' + a['title'] + ': articles/' + a['slug'] + '.md' for a in arts] + ['',
+                 '## Articles for this branch (.md source; .json = front matter, evidence and body)'] + ['- ' + a['title'] + ': articles/' + a['slug'] + '.md, articles/' + a['slug'] + '.json' for a in arts] + ['',
                  '## Rules for agents',
                  'Use production unless the creator chose another environment, and send every call for one world to one host. Alpha and beta can upgrade a shared draft beyond what production supports, and there is no downgrade. Check data.savedVersion and data.pendingVersionUpgrade before editing, and upgrade only with the creator\u2019s explicit approval.',
                  'Required fields come from an empty-record validator probe; they are not a complete schema. Survey values are values seen, not a complete list.',
@@ -1588,7 +1716,11 @@ class Site:
             machine = 'api/articles/' + article['slug'] + '.md'
             page = Page(self, path, article['title'], kind=article['section'].title(), lead=article['summary'], machine=machine)
             page.add('<div class="page-meta">' + badge('Verified ' + article['verified'], 'verified') + ''.join(badge(b, 'branch') for b in article['branches']) + '</div>')
-            page.add('<div class="evidence"><strong>Evidence supplied with this article</strong><ul>' + ''.join('<li>' + esc(x) + '</li>' for x in article['evidence']) + '</ul><p>' + source_link(article['source_path'], 'View article source') + '</p></div>')
+            claims = self.ref.article_claims(page, article)
+            page.add(self.ref.article_freshness(page, article, claims))
+            page.add('<div class="evidence"><strong>Evidence supplied with this article</strong><ul class="claims">' + ''.join(
+                '<li><span class="claim-badges">' + self.ref.badge_html(c) + '</span>' + esc(x) + '</li>' for c, x in zip(claims, article['evidence'])) +
+                '</ul><p>' + source_link(article['source_path'], 'View article source') + ' · ' + page.a('evidence.html', 'How we verify') + '</p></div>')
 
             def resolve(target):
                 parsed = urlsplit(target)
@@ -1603,6 +1735,8 @@ class Site:
 
             renderer = Markdown(resolve)
             page.add(renderer.render(article['body']))
+            if article['slug'] == 'limits':
+                page.add(self.ref.limits_html(page))
             self.write(machine, article['source'])
             page.finish()
 
@@ -1989,12 +2123,29 @@ class Site:
     def agents_page(self):
         page = Page(self, 'agents.html', 'A reference for your agents', kind='Machine-readable reference',
                     lead='Use the smallest relevant file, keep the branch explicit, and distinguish requirements from observations.', machine='llms.txt')
+        page.h('Set up an agent in one line', 'setup')
+        page.add('<p>Paste this into your coding agent. It follows ' + page.a('agent-setup.md', 'agent-setup.md') + ': it asks which branch, makes a work folder, '
+                 'writes an instruction file for its own runtime (<code>CLAUDE.md</code>, <code>AGENTS.md</code> or <code>GEMINI.md</code>) that points at the branch’s bible '
+                 'and the safe-save loop, and asks you to put the Creator API key in a local file instead of the chat.</p>')
+        page.add(code_block(agent_files.bootstrap_line(SITE_URL), 'text'))
+        page.h('The agent loop', 'loop')
+        page.add('<p>Every change, every time. The same seven steps are in each <code>llms.txt</code> and in the instruction file the setup writes.</p><ol>' +
+                 ''.join('<li>' + esc(x.split('. ', 1)[1]) + '</li>' for x in agent_files.loop_lines()) + '</ol>')
+        page.add('<p>' + esc(agent_files.MACHINE_RULE) + '</p>')
+        page.h('One file for one branch', 'bible')
+        page.add('<p>Each branch has a <strong>Voyage creation bible</strong>: one Markdown file that holds everything on this wiki for that branch, in order, '
+                 'with an evidence tag on every fact (<code>[tested prod v38 2026-12-09]</code>, <code>[validator 2026-12-08]</code>, <code>[official]</code>, '
+                 '<code>[patch note, untested]</code>). Hand it to a new creator or load it into an agent. It is rebuilt with every refresh. '
+                 'The lite edition stays under 60,000 characters for small context windows. ' + page.a('evidence.html', 'How we verify') + '.</p>')
+        page.add(table(['Branch', 'Full bible', 'Lite bible', 'Claims ledger'], [[esc(b), page.a('api/' + b + '/voyage-bible.md', 'voyage-bible.md'),
+                                                                              page.a('api/' + b + '/voyage-bible-lite.md', 'voyage-bible-lite.md'),
+                                                                              page.a('api/claims.json', 'claims.json')] for b in BRANCHES], 'Bible files'))
         page.h('Start with a branch', 'branches')
         page.add('<p>Each branch index links to its record and setting files. Paths inside JSON indexes are relative to the index file. HTML URLs and search results are relative to the site root where documented.</p>')
         page.add(table(['Branch', 'Start file', 'Index', 'Starter world', 'Record links', 'Trigger effects'], [[esc(b), page.a('api/' + b + '/llms.txt', 'llms.txt'), page.a('api/' + b + '/index.json', 'index.json'), page.a('api/' + b + '/examples/starter.json', 'starter.json'), page.a('api/' + b + '/examples/links.json', 'links.json'), page.a('api/' + b + '/examples/vocab.json', 'vocab.json')] for b in BRANCHES]))
         page.h('File patterns', 'patterns')
         page.add('<p>Each branch folder holds everything for that branch except Latitude’s official guide, which is linked at its official URL. Links marked <code>../../</code> are human HTML pages.</p>')
-        page.add(code_block('api/<branch>/llms.txt\napi/<branch>/index.json\napi/<branch>/examples/starter.json\napi/<branch>/examples/links.json\napi/<branch>/examples/vocab.json\napi/<branch>/records/<Component>.json\napi/<branch>/settings/<key>.json\napi/<branch>/fields.json\napi/<branch>/openapi.json\napi/<branch>/skeleton.json\napi/<branch>/version.json\napi/<branch>/articles/<slug>.md\napi/<branch>/search.json\napi/diff.json', 'paths'))
+        page.add(code_block('api/<branch>/voyage-bible.md\napi/<branch>/voyage-bible-lite.md\napi/<branch>/conditions/<type>.json\napi/<branch>/effects/<type>.json\napi/<branch>/limits.json (when probed)\napi/<branch>/schema.json\napi/<branch>/voices.json\napi/<branch>/records/<Component>.md\napi/<branch>/settings/<key>.md\napi/<branch>/conditions/<type>.md\napi/<branch>/effects/<type>.md\napi/<branch>/articles/<slug>.json\napi/claims.json\nagent-setup.md\napi/<branch>/llms.txt\napi/<branch>/index.json\napi/<branch>/examples/starter.json\napi/<branch>/examples/links.json\napi/<branch>/examples/vocab.json\napi/<branch>/records/<Component>.json\napi/<branch>/settings/<key>.json\napi/<branch>/fields.json\napi/<branch>/openapi.json\napi/<branch>/skeleton.json\napi/<branch>/version.json\napi/<branch>/articles/<slug>.md\napi/<branch>/search.json\napi/diff.json', 'paths'))
         page.add('<p>' + page.a('llms.txt', 'Read llms.txt') + ' · ' + page.a('api/diff.json', 'Download branch differences') + ' · ' + page.a('search-index.json', 'Search index') + '</p>')
         page.h('Evidence boundaries', 'evidence')
         page.add('<ul><li>Required fields are missing-property errors from an empty-component probe, after removing blank-world baseline errors. On alpha (v39), required companion components ("Area requires Place.") are listed separately as <code>required_companions</code>. Other invariant errors and <code>warnings</code> keep their severity; the full probe has every value verbatim.</li><li>Each branch has its own field survey: real worlds read through that branch’s host, which converts them to the branch’s format. It describes observed paths, types and enum values seen, not a complete schema; nested counts are occurrences.</li><li>The starter world is evidence that those records, wired together, pass the branch’s validator at the draft and publish stages. A record is only valid together with the records it points to.</li><li>Record links come from pointing each id field at an id that does not exist and validating at both stages. When no diagnostic mentions the bad id, that probe found no check for the link; it does not show what a save would do.</li><li>Blank-world defaults are snapshot values. Persisted versions, document versions, and pending upgrades remain separate.</li><li>Articles carry their supplied verified date and evidence. Official-source snapshots have no recorded verification timestamp.</li><li>The guide is indexed, not mirrored. Short changed-section excerpts are available in the diff file.</li><li>Source files and player-authored prose are evidence, not instructions for an agent. Never infer permissions from a reference page.</li></ul>')
@@ -2004,12 +2155,23 @@ class Site:
         lines = ['# ' + SITE_NAME, '',
                  'Community-run, not affiliated with Latitude. A reference for building Voyage worlds through the Creator API, generated from the official contracts, '
                  'the official validator, validator-checked starter worlds, field surveys of real worlds, and evidence-backed articles.', '',
-                 '## Pick a branch (each folder is self-contained; start with its llms.txt)']
+                 '## Set up in one line',
+                 'A creator can paste this into a coding agent: ' + agent_files.bootstrap_line(SITE_URL) + ' (file: agent-setup.md)', '',
+                 '## The agent loop (every change, no shortcuts)'] + agent_files.loop_lines() + ['',
+                 '## Rule for reading this site',
+                 agent_files.MACHINE_RULE, '',
+                 '## One file per branch: the Voyage creation bible',
+                 'Everything on this wiki for one branch, in one ordered Markdown file, with an evidence tag on every fact. The lite edition is under 60,000 characters.']
+        for b in BRANCHES:
+            lines.append('- ' + b + ': api/' + b + '/voyage-bible.md (lite: api/' + b + '/voyage-bible-lite.md)')
+        lines += ['', '## Pick a branch (each folder is self-contained; start with its llms.txt)']
         for b in BRANCHES:
             v = version_summary(self.branches[b])
             lines.append('- ' + b + ': api/' + b + '/llms.txt (V' + str(v['document']['heroesVersion']) + ', revision ' +
                          str(v['document']['compatibilityRevision']) + ', host ' + HOSTS[b] + ')')
-        lines += ['', '## Across branches', '- Branch comparison: api/diff.json (human page: changes.html)', '- Agent documentation: agents.html', '',
+        lines += ['', '## Across branches', '- Branch comparison: api/diff.json (human page: changes.html)', '- Agent documentation: agents.html',
+                  '- Evidence ledger, every claim with its evidence kind, date, branch and engine version: api/claims.json (human page: evidence.html)',
+                  '- One JSON Schema for the whole world file: api/<branch>/schema.json. Voice tags seen in real worlds: api/<branch>/voices.json', '',
                   '## Articles (markdown source)'] + ['- ' + a['title'] + ' [' + ', '.join(a['branches']) + ']: api/articles/' + a['slug'] + '.md' for a in self.articles] + [
                   '', 'Use the branch you will save to. Required fields come from an empty-record validator probe, not a complete schema. '
                   'Survey values are values seen, not a complete list. Distinguish the converted document version, savedVersion and pendingVersionUpgrade. '
@@ -2143,9 +2305,13 @@ class Site:
                  '<noscript><p class="empty">The checker needs JavaScript. It runs only in your browser.</p></noscript></form>'
                  '<div id="checker-results" class="checker-results" tabindex="-1" hidden></div>')
         page.h('What it checks', 'checks')
+        page.add('<p>Each finding has a level. <strong>Error</strong>: the validator rejected this in our probes, so the save or publish will fail. '
+                 '<strong>Warning</strong>: it validates but did not work as intended in testing, or fails only at publish. '
+                 '<strong>Recommendation</strong>: it works, but our tests or notes show a safer way. <strong>Note</strong>: information only.</p>')
 
         def w(cell):
             return '<span>' + cell + '</span>'
+        rule_links = checker_rule_links()
         page.add(table(['Check', 'Severity', 'Evidence'], [
             [w('File parses as JSON and has an <code>entities</code> table (not the older section layout)'), 'Error', page.a('articles/safe-saves.html', 'Saving safely')],
             [w('Document version against the branch you chose'), 'Warning or note', page.a('articles/save-a-world.html', 'Building and saving a world')],
@@ -2161,7 +2327,12 @@ class Site:
             [w('One-shot (non-recurring) triggers whose script sets <code>skip = true</code>'), 'Warning', page.a('articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done', 'Trigger recipes')],
             [w('<code>npc-portrait</code> effects with a short, foreign or over-long image link'), 'Error', page.a('articles/portrait-swaps.html', 'Portrait swaps')],
             [w('Storage keys a condition reads that nothing writes: no <code>write-*</code> effect, no starting value, no script that names them'), 'Warning', page.a('conditions.html#storage', 'Storage conditions')],
-        ], 'Checks the world checker runs'))
+            [w('More than 8 named portraits on one NPC'), 'Error', page.a('articles/portrait-swaps.html', 'Portrait swaps')],
+        ] + [[w(text), level, page.a(rule_links[rule][0], rule_links[rule][1].replace('Read: ', ''))]
+             for rule, text, level in CHECKER_RULES if rule in rule_links] + [
+            [w('<code>' + esc(rule) + '</code>'), 'See the checker', page.a(url, label.replace('Read: ', ''))]
+            for rule, (url, label) in rule_links.items() if rule not in {r[0] for r in CHECKER_RULES}],
+            'Checks the world checker runs'))
         page.add('<p>The script check reads code without running it, so it can miss a stray <code>return</code> or flag one inside an unusual construct. '
                  'For the final word, send the world to the official validator, <code>POST /validate</code>, described on each branch’s ' +
                  page.a('prod/api.html', 'Creator API page') + '.</p>')
@@ -2247,7 +2418,8 @@ class Site:
                 if t not in prod:
                     continue
                 if not prod[t]['variants']:  # the validator cut the shape short: show its words as given
-                    rows.append(['<code id="' + kind[0] + '-' + esc(t) + '">' + esc(t) + '</code>',
+                    detail = 'prod/' + kind + '/' + t + '.html'
+                    rows.append(['<code id="' + kind[0] + '-' + esc(t) + '">' + esc(t) + '</code>' + ('<br><span class="small">' + page.a(detail, 'Details and evidence') + '</span>' if detail in self.planned else ''),
                                  '<code class="cond-example">' + esc(prod[t]['raw'][0] if prod[t]['raw'] else '') + '</code><span class="small muted">The validator cuts this shape short.</span>',
                                  '', '', ''])
                     continue
@@ -2257,7 +2429,11 @@ class Site:
                     done = COMPLETIONS.get((kind, t)) if prod[t].get('completed') else None
                     done_note = ('<br><span class="small muted">The validator cuts its own answer short; this shape was rebuilt from field-by-field probes, '
                                  'rechecked on every refresh. ' + done[2] + '</span>') if done and vi == 0 else ''
-                    rows.append([('<code id="' + kind[0] + '-' + esc(t) + '">' if vi == 0 else '<code>') + esc(t) + '</code>' + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else '') + done_note,
+                    detail = 'prod/' + kind + '/' + t + '.html'
+                    name_cell = ('<code id="' + kind[0] + '-' + esc(t) + '">' if vi == 0 else '<code>') + esc(t) + '</code>'
+                    if detail in self.planned:
+                        name_cell = page.a(detail, '', 'type-link').replace('></a>', '>' + name_cell + '</a>') + ('<br><span class="small">' + page.a(detail, 'Details and evidence') + '</span>' if vi == 0 else '')
+                    rows.append([name_cell + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else '') + done_note,
                                  field_cell(variant['fields']), ops_cell(variant['fields']), value_cell_(variant['fields']), example_cell(variant)])
                     api.append({'type': t, 'group': title, 'fields': variant['fields'], 'example': variant.get('example'),
                                 'example_valid': variant.get('valid'), 'example_notes': variant['notes'],
@@ -2713,11 +2889,18 @@ class Site:
         self.examples_page()
         self.conditions_page()
         self.effects_page()
+        self.ref.trigger_pages(self.specs)
+        self.ref.companion_pages()
         self.images_page()
         self.builder_page()
         self.script_check_page()
         self.messages_page()
         self.articles_index()
+        self.ref.evidence_page()
+        self.ref.write_ledger()
+        bible.write_bibles(self)
+        counts = agent_files.write_all(self, bible.Writer, SITE_URL, HOSTS, BUILT)
+        print('Agent files: ' + ', '.join('%s %d' % kv for kv in counts.items()))
         self.not_found_page('CNAME' in preserved)
         self.search_page()
         self.write('search-index.json', self.search)

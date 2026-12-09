@@ -118,4 +118,4 @@ The damage and heal log lines above were read on prod and beta. The default impa
 - Purely narrative damage bypasses this profile with no `damageCalculation` entry, and the UI never shows an NPC's level or max HP.
 - Death, permadeath and downed NPCs are covered in [Endings, death and permadeath](../engine/endings-and-death.md).
 
-**Read more:** [Skill checks](../engine/skill-checks.md), [Levels, XP, abilities and resources](../reference/progression.md), [Endings, death and permadeath](../engine/endings-and-death.md).
+**Read more:** [Skill checks](../engine/skill-checks.md), [Levels, XP, abilities and resources](../reference/progression.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Engine formulas](../reference/engine-formulas.md).

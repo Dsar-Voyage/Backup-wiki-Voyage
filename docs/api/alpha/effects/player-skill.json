@@ -1,0 +1,269 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "player-skill",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "add",
+        "subtract",
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "skill",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "target",
+      "kind": "enum",
+      "options": [
+        "allPlayers",
+        "satisfyingPlayers"
+      ],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "skill",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-skill",
+        "operator": "add",
+        "value": 1,
+        "skill": "athletics"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-skill\", skill: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/player-skill.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "What it is",
+      "text": "A trigger effect that raises, lowers or sets one of the player's skills, and adds the skill if the player lacks it. A creator uses it for training montages and fixed skill levels.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `skill` names a `Skill` of the world.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Fields",
+      "text": "The alpha validator accepts player-skill with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Shape",
+      "text": "The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha; a starter-world trigger with `\"skill\": \"survival\"` and `satisfyingPlayers` validated at draft and publish on all three (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "How it works in play",
+      "text": "Tested:",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "How it works in play",
+      "text": "- `add` raises the skill level and adds the skill if the player lacks it (v37, 2026-11-17; Prod 2026-11-17 note: a trigger can grant a skill the character did not have).",
+      "evidence": "tested",
+      "date": "2026-11-17",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "How it works in play",
+      "text": "- On prod v38 (Dec 2026) a skill raised by `player-skill` gave no character XP and showed no \"New skill unlocked\" card. A level-up earned in play does give character XP (`charXPPerSkillLevel` x new level + 125 in four tests); the trigger path does not.",
+      "evidence": "tested",
+      "date": "2026-12",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "How it works in play",
+      "text": "- the field notes' patterns file uses `player-skill +1` every third counted day on the same skill (v37 worlds).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "How it works in play",
+      "text": "Not tested yet: `subtract` and `set`, and `target`.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Pitfalls",
+      "text": "- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Pitfalls",
+      "text": "- A skill raised by trigger does not trigger the learning card, so the skill may not show as \"learned\" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Pitfalls",
+      "text": "- A string or object `value` fails with `game-state.schema.invalid-value`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-skill",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. Notes: progression triggers can change existing skills (prod 2026-09-14); a trigger can grant a skill the character didn't have (prod 2026-11-17).",
+      "evidence": "validator",
+      "date": "2026-11-17",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/player-skill.html",
+    "overview": "../../../effects.html#e-player-skill"
+  }
+}

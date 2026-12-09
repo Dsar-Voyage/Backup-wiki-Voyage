@@ -233,6 +233,40 @@
       ]
     },
     {
+      "code": "game-state.invariant.authored-opening",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A story start’s authoredOpening points at something the start cannot use: an NPC in sceneNPCs that does not exist, or a locationOpenings entry for a location that is not in the start’s locations.",
+      "fix": "Use an existing NPC id, and add the location to the start’s locations (or drop its opening).",
+      "article": "articles/story-starts.html",
+      "messages": [
+        {
+          "message": "Opening NPC \"…\" does not exist.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Opening location \"…\" must be selected in Locations.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Story starts article, 2026-12-09"
+      ]
+    },
+    {
       "code": "game-state.invariant.entity-reference",
       "severity": "error",
       "branches": [
@@ -956,6 +990,58 @@
       ]
     },
     {
+      "code": "game-state.limit.attribute-name",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "An attribute name is over 64 characters (96 in a draft).",
+      "fix": "Shorten the name.",
+      "article": "articles/generation-settings.html",
+      "messages": [
+        {
+          "message": "Attribute name 1 exceeds the 64 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator limits sweep, 2026-12-09"
+      ]
+    },
+    {
+      "code": "game-state.limit.attribute-name-count",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The world has more than 30 attribute names (45 in a draft).",
+      "fix": "Remove attributes until 30 are left.",
+      "article": "articles/generation-settings.html",
+      "messages": [
+        {
+          "message": "Attribute names exceeds the limit of 30 by 1",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator limits sweep, 2026-12-09"
+      ]
+    },
+    {
       "code": "game-state.limit.game-mode-name",
       "severity": "error",
       "branches": [
@@ -1024,6 +1110,58 @@
       ]
     },
     {
+      "code": "game-state.limit.image-prompt-configuration",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "The imagePromptConfiguration fields together are over 15,000 characters. Checked at publish.",
+      "fix": "Shorten the fields so their total fits.",
+      "article": "articles/image-settings.html",
+      "messages": [
+        {
+          "message": "Image prompt configuration exceeds the 15,000 character limit by 5,000 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator limits sweep, 2026-12-09"
+      ]
+    },
+    {
+      "code": "game-state.limit.image-prompt-instructions",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "One imagePromptConfiguration field is over 5,000 characters. Checked at publish; drafts accepted 20,000.",
+      "fix": "Shorten that field.",
+      "article": "articles/image-settings.html",
+      "messages": [
+        {
+          "message": "Image prompt instruction text for NPCs exceeds the 5,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator limits sweep, 2026-12-09"
+      ]
+    },
+    {
       "code": "game-state.limit.item-description",
       "severity": "error",
       "branches": [
@@ -1031,7 +1169,7 @@
         "beta",
         "alpha"
       ],
-      "meaning": "An item’s description is over 4,000 characters. Checked at publish only.",
+      "meaning": "An item’s description is over 4,000 characters (6,000 in a draft).",
       "fix": "Shorten the description.",
       "article": "articles/items.html",
       "messages": [
@@ -1185,6 +1323,32 @@
       "message_recorded": true,
       "sources": [
         "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
+      ]
+    },
+    {
+      "code": "game-state.limit.name-filter-replacement",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A name-filter replacement is over 64 characters (96 in a draft).",
+      "fix": "Shorten the replacement name.",
+      "article": "articles/generation-settings.html",
+      "messages": [
+        {
+          "message": "Name filter \"Marcus\" replacement 1 exceeds the 64 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator limits sweep, 2026-12-09"
       ]
     },
     {

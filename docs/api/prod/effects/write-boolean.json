@@ -1,0 +1,263 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "write-boolean",
+  "fields": [
+    {
+      "name": "key",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set",
+        "toggle"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "boolean",
+      "options": [],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "toggle"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "write-boolean",
+        "key": "festivalOpened",
+        "operator": "set",
+        "value": true
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"write-boolean\", key: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/write-boolean.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "What it is",
+      "text": "A trigger effect that stores a true or false flag under a key of your choosing. A creator uses it as a done flag or a switch that other triggers read with a `read-boolean` condition.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`, in a `NarrativeEvent`'s `onCompleteEffects` (the most common use there), or pushed by a script. The matching condition is `read-boolean`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Fields",
+      "text": "The prod validator accepts write-boolean with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha; the wiki's trigger-builder and event examples validated at draft and publish on all three (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "How it works in play",
+      "text": "Tested (Nov-Dec 2026):",
+      "evidence": "tested",
+      "date": "2026-12",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "How it works in play",
+      "text": "- A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn; a follow-up gated on it sees false (25-tester rounds on one event chain). A flag set by a script-based dispatcher did chain within the turn.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "How it works in play",
+      "text": "- A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it.",
+      "evidence": "tested",
+      "date": "2026-12",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "How it works in play",
+      "text": "- A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "How it works in play",
+      "text": "- Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "How it works in play",
+      "text": "Not tested yet: `toggle`.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Pitfalls",
+      "text": "- Do not gate a follow-up trigger on a flag written by its starter in the same turn. Gate it on the starter's conditions, or let it act next turn.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Pitfalls",
+      "text": "- Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Pitfalls",
+      "text": "- Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Pitfalls",
+      "text": "- Gate one-shot triggers with a `read-boolean ... equals false` condition and set the flag in the same run that does the work (recipe 7).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-boolean",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/write-boolean.html",
+    "overview": "../../../effects.html#e-write-boolean"
+  }
+}

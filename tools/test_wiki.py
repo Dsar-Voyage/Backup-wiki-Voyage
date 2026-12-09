@@ -567,3 +567,201 @@ class SiteQualityTests(unittest.TestCase):
             errors, _, _ = check(root)
             self.assertEqual(len(errors), 1, errors)
             self.assertIn('base', str(errors[0]).lower())
+
+
+class EvidenceTests(unittest.TestCase):
+    """The library export scrubber, the claim classifier, the ledger and the one-file bible."""
+
+    SAMPLE = '\n'.join([
+        '- Live play on the Wiki Test Lab world Zq9xK2mPa7Lb (engine v38), Dec 9, 2026: it worked.',
+        '- Save 1324892 on the TEST account showed the change; tester B wrote report_B.txt.',
+        '- Image at https://images.aidungeon.com/user_content/AbCdEf123456/night.png and uploads/QwErTy7890ab/day.png.',
+        '- Notes in E:/Voyage_Playtest/worlds/wiki/build/build_wiki_world.py and `C:\\Users\\someone\\notes.md`.',
+        '- Suite `RUNTIME_FIELD_NOTES.md` "Names and records"; Suite pattern: `SYSTEM_PATTERNS.md`.',
+        '- Mail private.person' + '@' + 'example-mail.net about the MHA 11.14 combat tests and Nexara.',  # split so the privacy scan does not flag the fixture
+        '- Outfit swaps by wardrobe triggers every turn.',
+        '- Keep `heroesVersion` and `REGION_MAP` and `npc00001` as they are.',
+    ])
+
+    def test_export_scrubber_removes_private_details(self):
+        from export_library import scrub
+        out = scrub(self.SAMPLE, terms=['SecretRepoName'])
+        for private in ('Zq9xK2mPa7Lb', 'Wiki Test Lab', '1324892', 'TEST account', 'tester B', 'report_B', 'AbCdEf123456', 'QwErTy7890ab',
+                        'E:/', 'C:\\', 'Voyage_Playtest', 'RUNTIME_FIELD_NOTES', 'SYSTEM_PATTERNS', 'Suite', 'private.person', '@',
+                        'MHA', 'Nexara', 'utfit', 'wardrobe'):
+            self.assertNotIn(private, out, private)
+        for kept in ('heroesVersion', 'REGION_MAP', 'npc00001', 'engine v38', 'Dec 9, 2026', 'user_content/<uid>/night.png', 'uploads/<uid>/day.png',
+                     'private test world', 'field notes'):
+            self.assertIn(kept, out, kept)
+        self.assertEqual(scrub(out), out)  # running it twice changes nothing
+
+    def test_export_gate_needs_a_test_an_official_source_or_a_patch_note(self):
+        from export_library import gate
+        raw = '---\ntitle: "zz-made-up-type"\ntested: none\n---\n# x\n\n## Evidence\n\n- Validator probe, 2026-12-08.\n'
+        official = {'prod': ('{"openapi": "3.1"}', '{}')}
+        self.assertEqual(gate('effects', 'zz-made-up-type', raw, official, 'Release notes about other things.'), [])
+        self.assertEqual(gate('effects', 'zz-made-up-type', raw.replace('tested: none', 'tested: 2026-12-09 prod v38'), official, ''), ['tested'])
+        self.assertEqual(gate('effects', 'zz-made-up-type', raw, official, 'Triggers gained zz-made-up-type today.'), ['patch-note'])
+        self.assertEqual(gate('effects', 'zz-made-up-type', raw, {'prod': ('"type": "zz-made-up-type"', '{}')}, ''), ['official'])
+
+    def test_claim_classifier_and_dates(self):
+        from reference import classify, dates_in, engine_in
+        self.assertEqual(classify('Live play on a private production test world (engine v38), Dec 8-9, 2026: kept.'), 'tested')
+        self.assertEqual(classify('Not tested yet: whether it resets.'), 'untested')
+        self.assertEqual(classify('Error `game-state.limit.npc` at publish.'), 'validator')
+        self.assertEqual(classify('Patch notes: alpha Oct 21, prod Oct 26, 2026.'), 'patch')
+        self.assertEqual(classify('The official agent guide lists it.'), 'official')
+        self.assertEqual(classify('Use your own ids.', 'tested'), 'tested')
+        self.assertIsNone(classify('Use your own ids.'))
+        self.assertEqual(max(dates_in('Dec 8-9, 2026 and 2026-10-27')), '2026-12-09')
+        self.assertEqual(engine_in('v37 then engine v38'), 'v38')
+
+    def test_ledger_freshness_and_bible(self):
+        import bible
+        from reference import EVIDENCE
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        site.ref.trigger_pages(site.specs)
+        site.ref.evidence_page()
+        site.ref.write_ledger()
+        ledger = outputs['api/claims.json']
+        self.assertTrue(ledger['claims'])
+        for c in ledger['claims']:
+            self.assertIn(c['evidence'], EVIDENCE)
+            self.assertTrue({'page', 'text', 'evidence', 'date', 'branch', 'engine', 'retest_due'} <= set(c))
+        old = site.ref.claim(None, 'x', 'test', 'Live play, prod, engine v30, 2026-01-02: fine.', 'tested', 'prod')
+        self.assertTrue(old['retest_due'])
+        pages = [p for p in outputs if re.fullmatch(r'(prod|beta|alpha)/(conditions|effects)/[a-z-]+\.html', p)]
+        self.assertTrue(pages)
+        sample = outputs[pages[0]]
+        self.assertIn('class="freshness"', sample)
+        self.assertIn('badge ev', sample)
+        self.assertIn('data-copy-link', sample)
+        self.assertIn('How we verify', outputs['evidence.html'])
+        bible.write_bibles(site)
+        for b in ('prod', 'beta', 'alpha'):
+            full, lite = outputs['api/' + b + '/voyage-bible.md'], outputs['api/' + b + '/voyage-bible-lite.md']
+            self.assertTrue(full.startswith('# Voyage creation bible: ' + b))
+            for part in ('## 1. Start here', '## 3. Records', '## 5. Trigger conditions', '## 6. Trigger effects', '## 8. Validator messages'):
+                self.assertIn(part, full)
+            self.assertRegex(full, r'\[validator 20\d\d-\d\d-\d\d\]')
+            self.assertIn('[official]', full)
+            self.assertLessEqual(len(lite), 60000)
+            self.assertNotRegex(full + lite, r'\]\((?:\.\./|https?://)')  # links reduced to labels: the file stands alone
+            self.assertIn('<a id="f-effects-location-image-value"></a>', full)  # one anchor per field
+
+
+def schema_errors(schema, value, root=None, path='$'):
+    """A small JSON Schema check (type, const, enum, required, properties, additionalProperties, items, anyOf, $ref): enough for our schema."""
+    root = root or schema
+    if '$ref' in schema:
+        node = root
+        for part in schema['$ref'][2:].split('/'):
+            node = node[part]
+        return schema_errors(node, value, root, path)
+    types = {'object': dict, 'array': list, 'string': str, 'boolean': bool, 'null': type(None)}
+    allowed = schema.get('type')
+    if allowed:
+        ok = any((isinstance(value, (int, float)) and not isinstance(value, bool)) if t in ('number', 'integer') else isinstance(value, types[t])
+                 for t in (allowed if isinstance(allowed, list) else [allowed]))
+        if not ok:
+            return [path + ': expected ' + str(allowed)]
+    if 'const' in schema and value != schema['const']:
+        return [path + ': not ' + str(schema['const'])]
+    if 'enum' in schema and value not in schema['enum']:
+        return [path + ': ' + repr(value) + ' not in enum']
+    if 'anyOf' in schema and not any(not schema_errors(s, value, root, path) for s in schema['anyOf']):
+        return [path + ': matches no anyOf branch']
+    errors = []
+    if isinstance(value, dict):
+        errors += [path + '.' + k + ': required' for k in schema.get('required', []) if k not in value]
+        for k, v in value.items():
+            sub = schema.get('properties', {}).get(k, schema.get('additionalProperties'))
+            if isinstance(sub, dict):
+                errors += schema_errors(sub, v, root, path + '.' + k)
+    if isinstance(value, list) and isinstance(schema.get('items'), dict):
+        for i, v in enumerate(value):
+            errors += schema_errors(schema['items'], v, root, path + '[%d]' % i)
+    return errors
+
+
+class CheckerTableTests(unittest.TestCase):
+    def test_every_checker_rule_is_in_the_table_with_its_level(self):
+        from build_site import checker_rule_links, CHECKER_RULES
+        links = checker_rule_links()
+        self.assertTrue(links)
+        self.assertEqual(set(links), {r[0] for r in CHECKER_RULES})  # a new rule in checker.js needs a row here
+        self.assertIn('Recommendation', {r[2] for r in CHECKER_RULES})
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        site.checker_page()
+        page = outputs['checker.html']
+        self.assertIn('<strong>Recommendation</strong>', page)
+        for url, _ in links.values():
+            self.assertIn('href="' + url.replace('&', '&amp;') + '"', page)
+
+
+class AgentFileTests(unittest.TestCase):
+    """The one-line setup, the agent loop, the per-branch schema and voices, per-item machine files."""
+
+    @classmethod
+    def setUpClass(cls):
+        import agent_files
+        import bible
+        from build_site import SITE_URL, HOSTS, BUILT
+        cls.site = Site()
+        cls.outputs = {}
+        cls.site.write = lambda path, value: cls.outputs.__setitem__(path, value)
+        cls.counts = agent_files.write_all(cls.site, bible.Writer, SITE_URL, HOSTS, BUILT)
+
+    def test_setup_file_keeps_the_key_out_of_chat(self):
+        text = self.outputs['agent-setup.md']
+        for needed in ('.voyage-key', 'CLAUDE.md', 'AGENTS.md', 'GEMINI.md', 'voyage-bible.md', 'If-Match', 'POST /validate', 'never in chat'):
+            self.assertIn(needed, text)
+        self.assertNotIn('sk-voyage', text.lower())
+
+    def test_loop_has_seven_steps_in_order(self):
+        import agent_files
+        lines = agent_files.loop_lines('prod')
+        self.assertEqual(len(lines), 7)
+        order = ['bible', 'GET /worlds', 'Edit', 'POST /validate', 'Fix every error', 'PUT /worlds', 'GET the world again']
+        for line, word in zip(lines, order):
+            self.assertIn(word, line)
+
+    def test_starter_world_passes_each_branch_schema(self):
+        for b in ('prod', 'beta', 'alpha'):
+            schema = self.outputs['api/' + b + '/schema.json']
+            self.assertIn('$defs', schema)
+            starter = (ROOT / 'docs/api' / b / 'examples/starter-world.json')
+            if not starter.exists():
+                continue
+            world = {'shortId': 'AbCd1234', 'title': 'Starter', 'initialGameState': json.loads(starter.read_text(encoding='utf-8'))['initialGameState']}
+            self.assertEqual(schema_errors(schema, world), [], b)
+
+    def test_schema_takes_types_and_enums_from_the_validator(self):
+        schema = self.outputs['api/prod/schema.json']
+        quest = schema['$defs']['components']['Quest']
+        self.assertIn('status', quest['required'])
+        self.assertIn('completed', quest['properties']['status']['enum'])
+        bad = {'shortId': 'x', 'title': 'x', 'initialGameState': {'entities': {'ques0001': {'id': 'ques0001', 'components': {'Quest': {'status': 'finished'}}}}}}
+        self.assertTrue(any('enum' in e for e in schema_errors(schema, bad)))
+        trigger = {'shortId': 'x', 'title': 'x', 'initialGameState': {'entities': {'trig0001': {'id': 'trig0001', 'components': {'TriggerDefinition': {
+            'name': 't', 'conditions': [{'type': 'day', 'operator': 'equals', 'value': 'three'}], 'effects': []}}}}}}
+        self.assertTrue(schema_errors(schema, trigger))
+
+    def test_voices_marked_heard_or_survey(self):
+        voices = self.outputs.get('api/prod/voices.json')
+        if voices is None:
+            self.skipTest('no voice tag article')
+        self.assertGreaterEqual(voices['count'], 50)
+        self.assertEqual({t['evidence'] for t in voices['tags']}, {'heard in play', 'survey only'})
+
+    def test_per_item_markdown_and_article_json(self):
+        md = [p for p in self.outputs if re.fullmatch(r'api/prod/(records|settings|conditions|effects)/[\w-]+\.md', p)]
+        self.assertGreater(len(md), 50)
+        self.assertTrue(self.outputs['api/prod/effects/location-image.md'].startswith('# Trigger effect `location-image` (prod)'))
+        art = next(p for p in self.outputs if re.fullmatch(r'api/prod/articles/[\w-]+\.json', p))
+        self.assertTrue({'title', 'verified', 'evidence', 'body'} <= set(self.outputs[art]))
+        self.assertTrue(all(e['kind'] for e in self.outputs[art]['evidence']))

@@ -1,0 +1,5658 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/schema.json",
+  "title": "Voyage world document, alpha (V39 rev 2)",
+  "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-alpha.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate.",
+  "x-evidence": {
+    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-08)",
+    "settings and their defaults": "The official blank world for this branch",
+    "record required fields and types in required": "Empty-record validator probes, 2026-12-08",
+    "enum": "Validator answers (allowed values), 2026-12-08",
+    "record field types, examples and x-seen-in": "Field survey of 2 real worlds read through this branch’s host; examples are values seen, not a complete list",
+    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-08",
+    "descriptions": "The wiki’s reference notes (see each page’s evidence)"
+  },
+  "type": "object",
+  "required": [
+    "shortId",
+    "title",
+    "initialGameState"
+  ],
+  "properties": {
+    "shortId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "advancedDescription": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "discordThreadUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "image": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Authored cover value, empty when the cover is upload-backed or unset. Send it back unchanged to keep the current cover."
+    },
+    "isLocked": {
+      "type": "boolean"
+    },
+    "isMod": {
+      "type": "boolean"
+    },
+    "isUnremixable": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "private",
+        "unlisted"
+      ]
+    },
+    "initialGameState": {
+      "type": "object",
+      "required": [
+        "entities"
+      ],
+      "description": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Transform.parentId. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+      "properties": {
+        "entities": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "narratorStyle": {
+          "$ref": "#/$defs/settings/narratorStyle"
+        },
+        "successLevelSettings": {
+          "$ref": "#/$defs/settings/successLevelSettings"
+        },
+        "death": {
+          "$ref": "#/$defs/settings/death"
+        },
+        "endGame": {
+          "$ref": "#/$defs/settings/endGame"
+        },
+        "relationshipStages": {
+          "$ref": "#/$defs/settings/relationshipStages"
+        },
+        "locationSettings": {
+          "$ref": "#/$defs/settings/locationSettings"
+        },
+        "itemSettings": {
+          "$ref": "#/$defs/settings/itemSettings"
+        },
+        "combatSettings": {
+          "$ref": "#/$defs/settings/combatSettings"
+        },
+        "otherSettings": {
+          "$ref": "#/$defs/settings/otherSettings"
+        },
+        "progressionSettings": {
+          "$ref": "#/$defs/settings/progressionSettings"
+        },
+        "skillSettings": {
+          "$ref": "#/$defs/settings/skillSettings"
+        },
+        "storySettings": {
+          "$ref": "#/$defs/settings/storySettings"
+        },
+        "characterCreationMusic": {
+          "$ref": "#/$defs/settings/characterCreationMusic"
+        },
+        "gameplayMusicSettings": {
+          "$ref": "#/$defs/settings/gameplayMusicSettings"
+        },
+        "attributeSettings": {
+          "$ref": "#/$defs/settings/attributeSettings"
+        },
+        "nameFilterSettings": {
+          "$ref": "#/$defs/settings/nameFilterSettings"
+        },
+        "tipSettings": {
+          "$ref": "#/$defs/settings/tipSettings"
+        },
+        "characterCreationSettings": {
+          "$ref": "#/$defs/settings/characterCreationSettings"
+        },
+        "authorSeeds": {
+          "$ref": "#/$defs/settings/authorSeeds"
+        },
+        "characterArchetypes": {
+          "$ref": "#/$defs/settings/characterArchetypes"
+        },
+        "locationArchetypes": {
+          "$ref": "#/$defs/settings/locationArchetypes"
+        },
+        "regionArchetypes": {
+          "$ref": "#/$defs/settings/regionArchetypes"
+        },
+        "encounterElements": {
+          "$ref": "#/$defs/settings/encounterElements"
+        },
+        "randomNames": {
+          "$ref": "#/$defs/settings/randomNames"
+        },
+        "mods": {
+          "$ref": "#/$defs/settings/mods"
+        },
+        "aiInstructions": {
+          "$ref": "#/$defs/settings/aiInstructions"
+        },
+        "heroesVersion": {
+          "$ref": "#/$defs/settings/heroesVersion"
+        },
+        "compatibilityRevision": {
+          "$ref": "#/$defs/settings/compatibilityRevision"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "components": {
+      "Realm": {
+        "type": "object",
+        "description": "A realm is the top level of the map: a large area that holds regions. A world needs at least one. Players discover realms, and a realm's map stays hidden until the party finds it.",
+        "x-required-companions": [
+          "Realm requires Place.",
+          "Realm requires Name.",
+          "Realm requires Description.",
+          "Realm requires Transform."
+        ],
+        "additionalProperties": true
+      },
+      "Region": {
+        "type": "object",
+        "description": "A region is one cell of Voyage's world map: it has a position, usually one square map image, and holds locations. A grid of regions is the world map, so region records and art decide whether players see one continuous map.",
+        "x-required-companions": [
+          "Region requires Place.",
+          "Region requires Name.",
+          "Region requires Description.",
+          "Region requires Transform."
+        ],
+        "additionalProperties": true
+      },
+      "Location": {
+        "type": "object",
+        "properties": {
+          "entryAreaId": {
+            "type": "string",
+            "x-seen-in": 316
+          }
+        },
+        "description": "A location is a named place on a region's map, such as a town, a ship or a dungeon. It holds areas (the rooms or sites inside it). Story starts, NPCs, quests and the party point at locations, and a location can start hidden, start unknown, or move.",
+        "x-required-companions": [
+          "Location requires Place.",
+          "Location requires Name.",
+          "Location requires Description.",
+          "Location requires Transform."
+        ],
+        "additionalProperties": true
+      },
+      "Transform": {
+        "type": "object",
+        "properties": {
+          "parentId": {
+            "type": "string",
+            "x-seen-in": 3215,
+            "description": "Who May Send It: nobody; Server-managed."
+          },
+          "position": {
+            "type": "object",
+            "x-seen-in": 3250,
+            "properties": {
+              "x": {
+                "type": "number",
+                "x-seen-in": 3250
+              },
+              "y": {
+                "type": "number",
+                "x-seen-in": 3250
+              },
+              "z": {
+                "type": "number",
+                "x-seen-in": 3250
+              }
+            },
+            "description": "`x` and `y` are the map coordinates that prod stores as `Location.x`, `Location.y`, `Region.x`, `Region.y`. All 3,250 surveyed records."
+          },
+          "rotation": {
+            "type": "object",
+            "x-seen-in": 3250,
+            "properties": {
+              "x": {
+                "type": "number",
+                "x-seen-in": 3250
+              },
+              "y": {
+                "type": "number",
+                "x-seen-in": 3250
+              },
+              "z": {
+                "type": "number",
+                "x-seen-in": 3250
+              }
+            },
+            "description": "Who May Send It: nobody; Server-managed."
+          },
+          "scale": {
+            "type": "object",
+            "x-seen-in": 3250,
+            "properties": {
+              "x": {
+                "type": "number",
+                "x-seen-in": 3250
+              },
+              "y": {
+                "type": "number",
+                "x-seen-in": 3250
+              },
+              "z": {
+                "type": "number",
+                "x-seen-in": 3250
+              }
+            },
+            "description": "Who May Send It: nobody; Server-managed."
+          }
+        },
+        "description": "`Transform` places an alpha entity in space: a position, a rotation, a scale and a `parentId`. It gives map coordinates in place of prod's `x` and `y`, and the party's own `Transform` records where the party is.",
+        "additionalProperties": true
+      },
+      "Area": {
+        "type": "object",
+        "description": "An area is a spot inside a location, such as a dock, an inn or a cellar. Areas connect to each other with paths, and the party and NPCs stand in a specific area. Areas have no map position of their own and no known or hidden flag.",
+        "x-required-companions": [
+          "Area requires Place.",
+          "Area requires Name.",
+          "Area requires Description.",
+          "Area requires Transform."
+        ],
+        "additionalProperties": true
+      },
+      "Faction": {
+        "type": "object",
+        "properties": {
+          "factionType": {
+            "type": "string",
+            "examples": [
+              "major",
+              "minor"
+            ],
+            "x-seen-in": 134,
+            "enum": [
+              "minor",
+              "major"
+            ],
+            "description": "Any other value: \"Expecting one of: \"minor\" \"major\"\". Survey: 99 major, 35 minor."
+          }
+        },
+        "required": [
+          "factionType"
+        ],
+        "description": "A faction is a group (a guild, a house, a gang) that NPCs belong to and regions and locations are tied to. Voyage uses the faction text as context for the narrator, and players discover factions during play. Voyage itself no longer creates factions; yours are the only ones.",
+        "x-required-companions": [
+          "Faction requires Name.",
+          "Faction requires Description."
+        ],
+        "additionalProperties": true
+      },
+      "NPC": {
+        "type": "object",
+        "properties": {
+          "abilities": {
+            "type": "array",
+            "x-seen-in": 1026,
+            "description": "[1,026]. Fixed in play."
+          },
+          "basicInfo": {
+            "type": "string",
+            "x-seen-in": 1030,
+            "description": "[1,030 / 1,026]. Fixed in play."
+          },
+          "currentArea": {
+            "type": "string",
+            "x-seen-in": 1030,
+            "description": "[1,030]. Bad id = `invalid-reference` warning with the allowed ids."
+          },
+          "currentLocation": {
+            "type": "string",
+            "x-seen-in": 1030,
+            "description": "[1,030]. Bad id = `invalid-reference` warning with the allowed ids."
+          },
+          "damageReductionModifier": {
+            "type": "number",
+            "x-seen-in": 384,
+            "description": "Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384]."
+          },
+          "detailType": {
+            "type": "string",
+            "x-seen-in": 1030,
+            "description": "Surveyed [1,030]; no source explains it."
+          },
+          "faction": {
+            "type": "string",
+            "x-seen-in": 874,
+            "description": "[874]. Bad id = warning."
+          },
+          "gender": {
+            "type": "string",
+            "x-seen-in": 1026,
+            "description": "[1,026]"
+          },
+          "hiddenInfo": {
+            "type": "string",
+            "x-seen-in": 1026,
+            "description": "[1,030 / 1,026]. Fixed in play."
+          },
+          "level": {
+            "type": "number",
+            "x-seen-in": 1030,
+            "description": "[1,030]. Omit to let stats scale at first appearance."
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 1030,
+            "description": "[1,030]. Two records may share a name since v38 (validated, no warning)."
+          },
+          "personality": {
+            "type": "array",
+            "x-seen-in": 1026,
+            "description": "[1,026]. A plain string is an error."
+          },
+          "portraitUrl": {
+            "type": "string",
+            "x-seen-in": 1026,
+            "description": "[1,026]. The NPC's own picture."
+          },
+          "properName": {
+            "type": "string",
+            "x-seen-in": 1030,
+            "description": "[1,030]. True name behind a title or alias."
+          },
+          "resistances": {
+            "type": "array",
+            "x-seen-in": 759,
+            "description": "[759]"
+          },
+          "successBonus": {
+            "type": "number",
+            "x-seen-in": 830,
+            "description": "Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384]."
+          },
+          "tier": {
+            "type": "string",
+            "examples": [
+              "strong",
+              "elite",
+              "boss",
+              "average",
+              "mythic",
+              "trivial"
+            ],
+            "x-seen-in": 1030,
+            "description": "`trivial`, `weak`, `average`, `strong`, `elite`, `boss`, `mythic` (other values are errors). Survey: strong 529, elite 296, boss 119, average 52, mythic 19, trivial 15."
+          },
+          "type": {
+            "type": "string",
+            "x-seen-in": 1030,
+            "description": "[1,030]. All but 4."
+          },
+          "voiceTag": {
+            "type": "string",
+            "x-seen-in": 1026,
+            "description": "[1,026 / 410]. `worldVoiceId` overrides `voiceTag`."
+          },
+          "worldVoiceId": {
+            "type": "string",
+            "x-seen-in": 410,
+            "description": "[1,026 / 410]. `worldVoiceId` overrides `voiceTag`."
+          }
+        },
+        "description": "An NPC record is an authored character: name, text the narrator reads, where they start, who they belong to, and how strong they are. The authored text stays fixed in play; what changes is relationship, health, party membership, portrait, placement and name.",
+        "additionalProperties": true
+      },
+      "WorldLore": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "x-seen-in": 555,
+            "description": "An entry with no name validated; so did two entries with the same name (Studio is stricter)."
+          },
+          "text": {
+            "type": "string",
+            "x-seen-in": 555,
+            "description": "4,000 characters per entry (limits article)."
+          }
+        },
+        "description": "A world lore entry is one named fact about the world: history, customs, an event. The narrator draws on lore when it writes. Each entry is its own record with a `name` and a `text`.",
+        "additionalProperties": true
+      },
+      "ItemDefinition": {
+        "type": "object",
+        "properties": {
+          "bonuses": {
+            "type": "array",
+            "x-seen-in": 406,
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "x-seen-in": 218
+                },
+                "value": {
+                  "type": "number",
+                  "x-seen-in": 218
+                },
+                "variable": {
+                  "type": "string",
+                  "x-seen-in": 218
+                }
+              }
+            }
+          },
+          "category": {
+            "type": "string",
+            "x-seen-in": 406
+          },
+          "description": {
+            "type": "string",
+            "x-seen-in": 406
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 406
+          },
+          "slot": {
+            "type": "string",
+            "x-seen-in": 355
+          },
+          "tier": {
+            "type": "string",
+            "x-seen-in": 404
+          }
+        },
+        "required": [
+          "bonuses",
+          "category",
+          "description",
+          "name"
+        ],
+        "description": "An item definition is an authored item type: a weapon, armor piece, tool, consumable or currency, with bonuses that apply when it is equipped. The AI can also invent items during play; authored ones are the ones you can hand out through traits, story starts, skills and triggers.",
+        "additionalProperties": true
+      },
+      "NPCType": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "x-seen-in": 99,
+            "description": "An empty string validated. 8,000 characters at publish (`game-state.limit.npc-type-description`)."
+          },
+          "immunities": {
+            "type": "array",
+            "x-seen-in": 99
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 99
+          },
+          "resistances": {
+            "type": "array",
+            "x-seen-in": 99
+          },
+          "vulnerabilities": {
+            "type": "array",
+            "x-seen-in": 99,
+            "description": "Damage types, lowercase (`\"Fire\"` drew a warning listing `arcane`, `bludgeoning`, `dark`, `fire` ...)."
+          }
+        },
+        "required": [
+          "description",
+          "immunities",
+          "name",
+          "resistances",
+          "vulnerabilities"
+        ],
+        "description": "An NPC type is a kind of character (Townsfolk, Sea Wraith). It gives every NPC of that kind a damage profile (vulnerabilities, resistances, immunities) and a default `successBonus`. Everything else about a character belongs on the NPC.",
+        "additionalProperties": true
+      },
+      "Resource": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string",
+            "x-seen-in": 7,
+            "description": "Hex, e.g. `#ef4444`."
+          },
+          "gainPerLevel": {
+            "type": "number",
+            "x-seen-in": 7
+          },
+          "initialValue": {
+            "type": "number",
+            "x-seen-in": 7
+          },
+          "isHealth": {
+            "type": "boolean",
+            "x-seen-in": 5,
+            "description": "Marks the health resource (5 of 7 surveyed)."
+          },
+          "maxValue": {
+            "type": "number",
+            "x-seen-in": 7
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 7
+          },
+          "rechargeRate": {
+            "type": "number",
+            "x-seen-in": 7,
+            "description": "`0.5` fails (\"Expecting Int\"); a negative value validated."
+          },
+          "restRechargeMultiplier": {
+            "type": "number",
+            "x-seen-in": 7,
+            "description": "`0` validated."
+          },
+          "usageInstructions": {
+            "type": "string",
+            "x-seen-in": 7,
+            "description": "AI guidance."
+          }
+        },
+        "required": [
+          "color",
+          "gainPerLevel",
+          "initialValue",
+          "maxValue",
+          "name",
+          "rechargeRate",
+          "restRechargeMultiplier"
+        ],
+        "description": "A resource is a bar the character spends and recovers: health, mana, stamina. The blank world has one, `health`. Its id is what traits, requirements and triggers reference. One resource carries `isHealth`.",
+        "additionalProperties": true
+      },
+      "Skill": {
+        "type": "object",
+        "properties": {
+          "attribute": {
+            "type": "string",
+            "x-seen-in": 250,
+            "description": "Must be one of `attributeSettings.attributeNames`, exact case; `\"Dexterity\"` or `\"luck\"` -> `game-state.invariant.invalid-choice`."
+          },
+          "description": {
+            "type": "string",
+            "x-seen-in": 250
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 250,
+            "description": "An empty string validated."
+          },
+          "startingItems": {
+            "type": "array",
+            "x-seen-in": 250,
+            "description": "Bad id = warning."
+          },
+          "type": {
+            "type": "string",
+            "x-seen-in": 250,
+            "description": "Any string validated. Blank world uses `utility`; `skillSettings.skillTypeDifficultyBonus` has keys `none`, `magic`, `combat`, `utility`."
+          }
+        },
+        "required": [
+          "attribute",
+          "description",
+          "name",
+          "startingItems",
+          "type"
+        ],
+        "description": "A skill is something a character can be trained in (athletics, persuasion). It is tied to one attribute, grows with use and training, and is what skill checks roll against. The blank world has seven utility skills.",
+        "additionalProperties": true
+      },
+      "Ability": {
+        "type": "object",
+        "properties": {
+          "bonus": {
+            "type": "number",
+            "x-seen-in": 2278,
+            "description": "Skill-check bonus."
+          },
+          "cooldown": {
+            "type": "number",
+            "x-seen-in": 2278
+          },
+          "description": {
+            "type": "string",
+            "x-seen-in": 2278,
+            "description": "2,000 characters at publish, 3,000 in a draft (`game-state.limit.ability-description`)."
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 2278
+          },
+          "requirements": {
+            "type": "array",
+            "x-seen-in": 2278,
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "x-seen-in": 5048
+                },
+                "type": {
+                  "type": "string",
+                  "examples": [
+                    "trait",
+                    "skill",
+                    "characterLevel"
+                  ],
+                  "x-seen-in": 5048
+                },
+                "variable": {
+                  "type": "string",
+                  "x-seen-in": 4407
+                }
+              }
+            },
+            "description": "`{ type: \"resource\" \\| \"attribute\" \\| \"skill\" \\| \"trait\", variable, amount }` or `{ type: \"characterLevel\", amount }`. Survey: 5,048 requirements: 2,630 trait, 1,777 skill, 641 characterLevel."
+          }
+        },
+        "required": [
+          "bonus",
+          "cooldown",
+          "description",
+          "name",
+          "requirements"
+        ],
+        "description": "An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI.",
+        "additionalProperties": true
+      },
+      "StoryStart": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "x-seen-in": 112
+          },
+          "isDefault": {
+            "type": "boolean",
+            "x-seen-in": 112
+          },
+          "locationAreas": {
+            "type": "array",
+            "x-seen-in": 112
+          },
+          "locations": {
+            "type": "array",
+            "x-seen-in": 112,
+            "description": "Empty = chance (the `Random` start opened in an arbitrary region)."
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 112
+          },
+          "questGenerationGuidance": {
+            "type": "string",
+            "x-seen-in": 111
+          },
+          "startingPartyNPCs": {
+            "type": "array",
+            "x-seen-in": 109
+          },
+          "startingQuests": {
+            "type": "array",
+            "x-seen-in": 110
+          },
+          "storyStart": {
+            "type": "string",
+            "x-seen-in": 112,
+            "description": "Guidance for the opening the AI writes."
+          }
+        },
+        "required": [
+          "description",
+          "locationAreas",
+          "locations",
+          "name",
+          "storyStart"
+        ],
+        "description": "A story start is an opening a player picks when a game begins. It names the starting locations and areas, the guidance for the opening scene, and can add starting quests, party NPCs and items. It can also carry a fixed written opening.",
+        "additionalProperties": true
+      },
+      "GameMode": {
+        "type": "object",
+        "properties": {
+          "askTheNarratorPrompt": {
+            "type": "string",
+            "x-seen-in": 16,
+            "description": "Draft Limit: 1,500; Publish Limit: 1,000"
+          },
+          "description": {
+            "type": "string",
+            "x-seen-in": 16,
+            "description": "Draft Limit: 750; Publish Limit: 500"
+          },
+          "difficulty": {
+            "type": "string",
+            "examples": [
+              "medium",
+              "hard",
+              "very easy",
+              "very hard",
+              "easy"
+            ],
+            "x-seen-in": 16,
+            "description": "Draft Limit: any string; Publish Limit: any string"
+          },
+          "instructions": {
+            "type": "string",
+            "x-seen-in": 16,
+            "description": "Draft Limit: 7,500; Publish Limit: 5,000"
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 16,
+            "description": "Draft Limit: 180; Publish Limit: 120"
+          },
+          "npcIntentInstructions": {
+            "type": "string",
+            "x-seen-in": 16,
+            "description": "Draft Limit: 7,500; Publish Limit: 5,000"
+          }
+        },
+        "required": [
+          "description",
+          "instructions",
+          "name"
+        ],
+        "description": "A game mode is a preset a player picks when a game starts. It can set the difficulty and add its own story, NPC-intent and Ask the Narrator instructions. A world with no modes skips the mode step.",
+        "additionalProperties": true
+      },
+      "Trait": {
+        "type": "object",
+        "properties": {
+          "abilities": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "description": "Shape: ability ids"
+          },
+          "attributes": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "items": {
+              "type": "object",
+              "properties": {
+                "attribute": {
+                  "type": "string",
+                  "x-seen-in": 807
+                },
+                "modifier": {
+                  "type": "number",
+                  "x-seen-in": 807
+                }
+              }
+            },
+            "description": "Shape: `[{ attribute, modifier }]`"
+          },
+          "description": {
+            "type": "string",
+            "x-seen-in": 2910,
+            "description": "Shape: strings"
+          },
+          "excludedBy": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "description": "Shape: trait ids or story start ids"
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 2910,
+            "description": "Shape: strings"
+          },
+          "requirements": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "description": "Shape: `{ type: \"resource\" \\| \"attribute\" \\| \"skill\" \\| \"trait\", variable, amount }` or `{ type: \"characterLevel\", amount }`"
+          },
+          "resistances": {
+            "type": "array",
+            "x-seen-in": 1760
+          },
+          "resources": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "items": {
+              "type": "object",
+              "properties": {
+                "modifier": {
+                  "type": "number",
+                  "x-seen-in": 536
+                },
+                "resource": {
+                  "type": "string",
+                  "x-seen-in": 536
+                }
+              }
+            },
+            "description": "Shape: `[{ resource, modifier }]`"
+          },
+          "skills": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "items": {
+              "type": "object",
+              "properties": {
+                "modifier": {
+                  "type": "number",
+                  "x-seen-in": 2000
+                },
+                "skill": {
+                  "type": "string",
+                  "x-seen-in": 2000
+                }
+              }
+            },
+            "description": "Shape: `[{ skill, modifier }]`"
+          },
+          "startingItems": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "x-seen-in": 313
+                },
+                "quantity": {
+                  "type": "number",
+                  "x-seen-in": 313
+                }
+              }
+            },
+            "description": "Shape: `[{ item, quantity }]`"
+          },
+          "traitNarrativeEffects": {
+            "type": "string",
+            "x-seen-in": 2910,
+            "description": "Shape: strings"
+          },
+          "unlockedBy": {
+            "type": "array",
+            "x-seen-in": 2910,
+            "description": "Shape: trait ids or story start ids"
+          },
+          "vulnerabilities": {
+            "type": "array",
+            "x-seen-in": 1725
+          }
+        },
+        "required": [
+          "abilities",
+          "attributes",
+          "description",
+          "excludedBy",
+          "name",
+          "requirements",
+          "resources",
+          "skills",
+          "startingItems",
+          "traitNarrativeEffects",
+          "unlockedBy"
+        ],
+        "description": "A trait is one choice in the character creator (a background, a power, a drawback). It can change skills, attributes, resources, starting items and abilities, and its narrative effects tell the narrator how the character behaves.",
+        "additionalProperties": true
+      },
+      "TraitCategory": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "x-seen-in": 32,
+            "description": "Shown above the choices (Beta Jul 27)."
+          },
+          "maxSelections": {
+            "type": "number",
+            "x-seen-in": 32
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 32,
+            "description": "No limit hit at 500 characters."
+          },
+          "subcategories": {
+            "type": "array",
+            "x-seen-in": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "x-seen-in": 76
+                },
+                "name": {
+                  "type": "string",
+                  "x-seen-in": 96
+                },
+                "traits": {
+                  "type": "array",
+                  "x-seen-in": 96
+                }
+              }
+            },
+            "description": "Validated without warnings."
+          },
+          "traits": {
+            "type": "array",
+            "x-seen-in": 32,
+            "description": "Missing id = `invalid-reference` warning."
+          }
+        },
+        "required": [
+          "maxSelections",
+          "name",
+          "traits"
+        ],
+        "description": "A trait category is one step of the custom character creator: a named group of traits with a maximum number of picks. Categories appear in the order you set; a category can have collapsible subgroups.",
+        "additionalProperties": true
+      },
+      "PremadeCharacter": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "x-seen-in": 103,
+            "description": "No limit hit at 10,000 characters."
+          },
+          "gender": {
+            "type": "string",
+            "x-seen-in": 103
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 103
+          },
+          "portraitUrl": {
+            "type": "string",
+            "x-seen-in": 103
+          },
+          "traits": {
+            "type": "array",
+            "x-seen-in": 103,
+            "description": "A broken id draws no diagnostic at all."
+          },
+          "voiceTag": {
+            "type": "string",
+            "x-seen-in": 98
+          }
+        },
+        "required": [
+          "description",
+          "gender",
+          "name"
+        ],
+        "description": "A premade character is a ready-made hero a player can pick instead of building a custom one. It has a name, gender, description, a list of traits and optionally attributes, a portrait and a voice. It can stand in for an NPC with the same identity.",
+        "additionalProperties": true
+      },
+      "Quest": {
+        "type": "object",
+        "properties": {
+          "completionCondition": {
+            "type": "object",
+            "x-seen-in": 421,
+            "properties": {
+              "query": {
+                "type": "string",
+                "x-seen-in": 410
+              },
+              "type": {
+                "type": "string",
+                "x-seen-in": 421
+              }
+            }
+          },
+          "conclusive": {
+            "type": "boolean",
+            "x-seen-in": 421
+          },
+          "detailType": {
+            "type": "string",
+            "x-seen-in": 421,
+            "enum": [
+              "basic",
+              "detailed"
+            ]
+          },
+          "mainObjective": {
+            "type": "string",
+            "x-seen-in": 421
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 421
+          },
+          "questDesignBrief": {
+            "type": "string",
+            "x-seen-in": 181
+          },
+          "questLocation": {
+            "type": "string",
+            "x-seen-in": 421
+          },
+          "questSource": {
+            "type": "string",
+            "x-seen-in": 421
+          },
+          "questStatement": {
+            "type": "string",
+            "x-seen-in": 421
+          },
+          "status": {
+            "type": "string",
+            "examples": [
+              "hidden"
+            ],
+            "x-seen-in": 421,
+            "enum": [
+              "hidden",
+              "planned",
+              "available",
+              "expired",
+              "accepted",
+              "completed",
+              "abandoned",
+              "rejected"
+            ]
+          },
+          "creationTick": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "creationTick",
+          "detailType",
+          "name",
+          "questLocation",
+          "questSource",
+          "status"
+        ],
+        "description": "A quest is an authored job with a giver, a place, a starting status, optional objectives and a completion rule. The AI can also create quests; authored ones appear in the journal and can be started, advanced and completed by triggers.",
+        "additionalProperties": true
+      },
+      "Arc": {
+        "type": "object",
+        "properties": {
+          "theme": {
+            "type": "string"
+          },
+          "surfacePremise": {
+            "type": "string"
+          },
+          "expectedConclusion": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "resolved",
+              "dormant"
+            ]
+          },
+          "escalationLevel": {
+            "type": "number"
+          },
+          "creationTick": {
+            "type": "number"
+          },
+          "minQuestsForConclusion": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "creationTick",
+          "escalationLevel",
+          "expectedConclusion",
+          "minQuestsForConclusion",
+          "status",
+          "surfacePremise",
+          "theme"
+        ],
+        "additionalProperties": true
+      },
+      "QuestTrigger": {
+        "type": "object",
+        "properties": {
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 505
+          },
+          "recurring": {
+            "type": "boolean",
+            "x-seen-in": 505
+          }
+        },
+        "required": [
+          "conditions",
+          "effects",
+          "name"
+        ],
+        "description": "A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. It has the same condition and effect lists as a trigger-definition but is meant for quest steps. The server may regenerate quest-progress triggers on its own.",
+        "additionalProperties": true
+      },
+      "TriggerDefinition": {
+        "type": "object",
+        "properties": {
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "name": {
+            "type": "string",
+            "x-seen-in": 2117
+          },
+          "phase": {
+            "type": "string",
+            "x-seen-in": 268,
+            "description": "Moves a mechanical trigger into planning (Alpha Sep 2 notes)."
+          },
+          "recurring": {
+            "type": "boolean",
+            "x-seen-in": 2117
+          },
+          "scope": {
+            "type": "string",
+            "examples": [
+              "player"
+            ],
+            "x-seen-in": 298,
+            "description": "No source explains the field."
+          },
+          "script": {
+            "type": "string",
+            "x-seen-in": 1184,
+            "description": "Runs top-level in a sandboxed JavaScript isolate."
+          }
+        },
+        "required": [
+          "conditions",
+          "effects",
+          "name"
+        ],
+        "description": "A trigger is a rule: when its conditions hold, its effects run. Triggers read the story, the action or the game state and push story notes to the narrator or change state (quests, items, NPCs, places, flags). Optional scripts can decide and push effects in code.",
+        "additionalProperties": true
+      },
+      "NarrativeEvent": {
+        "type": "object",
+        "properties": {
+          "beats": {
+            "type": "string",
+            "x-seen-in": 299,
+            "description": "One string, not a list; surveyed worlds number the beats on separate lines."
+          },
+          "onCompleteEffects": {
+            "type": "array",
+            "x-seen-in": 299,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "x-seen-in": 275
+                },
+                "operator": {
+                  "type": "string",
+                  "examples": [
+                    "set"
+                  ],
+                  "x-seen-in": 307
+                },
+                "type": {
+                  "type": "string",
+                  "x-seen-in": 444
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "boolean",
+                    "number"
+                  ],
+                  "x-seen-in": 307
+                }
+              }
+            },
+            "description": "Same shapes as trigger effects; unknown types fail. Survey: mostly storage writes (`operator: \"set\"`, a `key`, boolean/string/number `value`)."
+          },
+          "targetTurns": {
+            "type": "number",
+            "x-seen-in": 299,
+            "description": "A string such as `\"3\"` fails."
+          },
+          "title": {
+            "type": "string",
+            "x-seen-in": 299
+          },
+          "status": {
+            "enum": [
+              "inactive",
+              "active",
+              "stopped",
+              "completed"
+            ]
+          },
+          "turnsActive": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "beats",
+          "status",
+          "title",
+          "turnsActive"
+        ],
+        "description": "A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. A trigger starts it, the beats steer the narrator and NPC intents while it runs, and it ends completed or stopped. Quests can wait for an event to complete and start the next one.",
+        "additionalProperties": true
+      },
+      "WorldVoice": {
+        "type": "object",
+        "properties": {
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "exposeInCharacterCreation": {
+            "type": "boolean",
+            "x-seen-in": 293,
+            "description": "Optional (293)."
+          },
+          "instructions": {
+            "type": "string",
+            "x-seen-in": 294,
+            "description": "Optional (294). How Voyage uses it is undocumented; TTS 1.5 takes no free-text direction."
+          },
+          "label": {
+            "type": "string",
+            "x-seen-in": 294,
+            "description": "Display name (294)."
+          },
+          "speed": {
+            "type": "number",
+            "x-seen-in": 293,
+            "description": "Optional (293). The validator accepted 50; field notes says 0.5-2 in practice."
+          },
+          "voiceTag": {
+            "type": "string",
+            "x-seen-in": 294,
+            "description": "Describes a base voice by words (e.g. \"warm older woman, coastal accent\"). `exact: <description>` is announced on alpha (Dec 7); validates everywhere as a plain string."
+          }
+        },
+        "description": "A World Voice is a reusable voice for character dialogue. Its `voiceTag` names a base voice (Voyage's voices are Inworld TTS 1.5 voices), and optional speed and effects shape delivery. NPCs and premade characters use it through `worldVoiceId`.",
+        "additionalProperties": true
+      }
+    },
+    "settings": {
+      "narratorStyle": {
+        "type": "string",
+        "default": ""
+      },
+      "successLevelSettings": {
+        "type": "object",
+        "properties": {
+          "firstSuccessfulTierId": {
+            "type": "string",
+            "default": "mixed-results"
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "minScore": {
+                  "type": [
+                    "null",
+                    "number"
+                  ]
+                },
+                "maxScore": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "default": ""
+                },
+                "prompt": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "description": "`successLevelSettings` defines the result tiers of a skill check (for example Failure, Success, Critical Success) with score bands and a prompt per tier. The prompt is the note the narrator receives about how the action went. Creators can rename tiers, change their prompts and add art.",
+        "additionalProperties": true
+      },
+      "death": {
+        "type": "object",
+        "properties": {
+          "permadeath": {
+            "type": "boolean",
+            "default": false
+          },
+          "instructions": {
+            "type": "string"
+          }
+        },
+        "description": "The `death` setting controls what happens when the party reaches 0 health. `permadeath` chooses between a knock-out that the party recovers from and a real, final death. `instructions` is the text the narrator follows for the recovery scene (or, in a permadeath game, for the ending). Studio labels this field \"Resurrection instructions\".",
+        "additionalProperties": true
+      },
+      "endGame": {
+        "type": "object",
+        "properties": {
+          "win": {
+            "type": "object",
+            "properties": {
+              "endCondition": {
+                "type": "string",
+                "default": "win"
+              },
+              "instructions": {
+                "type": "string",
+                "default": "Narrate a satisfying victory ending that celebrates what the party accomplished and resolves the major stakes."
+              }
+            }
+          },
+          "lose": {
+            "type": "object",
+            "properties": {
+              "endCondition": {
+                "type": "string",
+                "default": "lose"
+              },
+              "instructions": {
+                "type": "string",
+                "default": "Narrate a meaningful failure ending that makes the consequences clear while giving the adventure a sense of closure."
+              }
+            }
+          },
+          "end": {
+            "type": "object",
+            "properties": {
+              "endCondition": {
+                "type": "string",
+                "default": "end"
+              },
+              "instructions": {
+                "type": "string",
+                "default": "Narrate a neutral ending that gracefully closes the adventure and gives the story a final sense of completion."
+              }
+            }
+          }
+        },
+        "description": "`endGame` holds the instructions the narrator follows for the last story text when a game ends. There is one block per outcome: `win`, `lose` and `end` (neutral). The trigger effects `win-game`, `lose-game` and `end-game` pick which block is used.",
+        "additionalProperties": true
+      },
+      "relationshipStages": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "minScore": {
+              "type": "number"
+            },
+            "maxScore": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "locationSettings": {
+        "type": "object",
+        "properties": {
+          "regionSize": {
+            "type": "number",
+            "default": 100
+          },
+          "simpleRadius": {
+            "type": "number",
+            "default": 2
+          },
+          "complexRadius": {
+            "type": "number",
+            "default": 5
+          },
+          "regionLocationCount": {
+            "type": "number",
+            "default": 8
+          },
+          "avgTravelDistance": {
+            "type": "number",
+            "default": 20
+          },
+          "minTravelDistance": {
+            "type": "number",
+            "default": 5
+          },
+          "newRegionGenerationEnabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "regionMapBorderFeatheringEnabled": {
+            "type": "boolean",
+            "default": false
+          },
+          "encountersEnabled": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "description": "`locationSettings` sets world-map and travel numbers: region size, how many locations a generated region holds, travel distances, whether the engine may generate new regions, whether travel can be interrupted by encounters, and whether region map images fade at their edges.",
+        "additionalProperties": true
+      },
+      "itemSettings": {
+        "type": "object",
+        "properties": {
+          "currencyName": {
+            "type": "string",
+            "default": "mark"
+          },
+          "tiers": {
+            "type": "object",
+            "properties": {
+              "mundane": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "default": "Mundane"
+                  },
+                  "color": {
+                    "type": "string",
+                    "default": "#bcbcbc"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "rarityGuidance": {
+                    "type": "string",
+                    "default": "Common everyday goods, broadly available in this world."
+                  },
+                  "generationAllowed": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "valueRange": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "number",
+                        "default": 1
+                      },
+                      "max": {
+                        "type": "number",
+                        "default": 100
+                      }
+                    }
+                  },
+                  "bonusPolicy": {
+                    "type": "object",
+                    "properties": {
+                      "initialMaximumPicks": {
+                        "type": "number",
+                        "default": 1
+                      }
+                    }
+                  }
+                }
+              },
+              "artisan": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "default": "Artisan"
+                  },
+                  "color": {
+                    "type": "string",
+                    "default": "#2fb6ff"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "rarityGuidance": {
+                    "type": "string",
+                    "default": "Uncommon goods made by skilled craftspeople or specialists."
+                  },
+                  "generationAllowed": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "valueRange": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "number",
+                        "default": 30
+                      },
+                      "max": {
+                        "type": "number",
+                        "default": 500
+                      }
+                    }
+                  },
+                  "bonusPolicy": {
+                    "type": "object",
+                    "properties": {
+                      "initialMaximumPicks": {
+                        "type": "number",
+                        "default": 2
+                      }
+                    }
+                  }
+                }
+              },
+              "special": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "default": "Special"
+                  },
+                  "color": {
+                    "type": "string",
+                    "default": "#ce85ff"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "rarityGuidance": {
+                    "type": "string",
+                    "default": "Rare extraordinary items found in exceptional places or circumstances."
+                  },
+                  "generationAllowed": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "valueRange": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "number",
+                        "default": 300
+                      },
+                      "max": {
+                        "type": "number",
+                        "default": 3000
+                      }
+                    }
+                  },
+                  "bonusPolicy": {
+                    "type": "object",
+                    "properties": {
+                      "initialMaximumPicks": {
+                        "type": "number",
+                        "default": 3
+                      }
+                    }
+                  }
+                }
+              },
+              "legendary": {
+                "type": "object",
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "default": "Legendary"
+                  },
+                  "color": {
+                    "type": "string",
+                    "default": "#ff7865"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "rarityGuidance": {
+                    "type": "string",
+                    "default": "Unique or exceedingly rare artifacts, placed deliberately by the creator."
+                  },
+                  "generationAllowed": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "valueRange": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "number",
+                        "default": 3000
+                      },
+                      "max": {
+                        "type": "number",
+                        "default": 10000
+                      }
+                    }
+                  },
+                  "bonusPolicy": {
+                    "type": "object",
+                    "properties": {
+                      "initialMaximumPicks": {
+                        "type": "number",
+                        "default": 4
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "tierGenerationEnabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "imageGenerationEnabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "itemSlots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "default": "Armor"
+                },
+                "quantity": {
+                  "type": "number",
+                  "default": 1
+                }
+              }
+            }
+          },
+          "itemCategories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "startingItems": {
+            "type": "array"
+          }
+        },
+        "description": "`itemSettings` is the world-wide item setup: the currency name, item categories and equipment slots, items every new character starts with, switches for AI-made item art and tiers, and the item tiers (rarity bands with value ranges). Since Voyage 2.54.7 the `tiers` object is required.",
+        "additionalProperties": true
+      },
+      "combatSettings": {
+        "type": "object",
+        "properties": {
+          "tierXPRewards": {
+            "type": "object",
+            "properties": {
+              "trivial": {
+                "type": "number",
+                "default": 10
+              },
+              "weak": {
+                "type": "number",
+                "default": 50
+              },
+              "average": {
+                "type": "number",
+                "default": 100
+              },
+              "strong": {
+                "type": "number",
+                "default": 150
+              },
+              "elite": {
+                "type": "number",
+                "default": 200
+              },
+              "boss": {
+                "type": "number",
+                "default": 400
+              },
+              "mythic": {
+                "type": "number",
+                "default": 1000
+              }
+            }
+          },
+          "abilityCooldown": {
+            "type": "number",
+            "default": 20
+          },
+          "abilityBonus": {
+            "type": "number",
+            "default": 10
+          },
+          "npcDailyHealingAmount": {
+            "type": "number",
+            "default": 999
+          },
+          "damageTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "damageTypePresentation": {
+            "type": "object"
+          }
+        },
+        "description": "`combatSettings` holds the world-wide combat numbers: XP for defeating an NPC of each tier, the flat bonus and cooldown for abilities, the list of damage types, daily NPC healing, and (optionally) ability tiers. A creator uses it to pace combat rewards and to define the damage vocabulary that NPC resistances refer to.",
+        "additionalProperties": true
+      },
+      "otherSettings": {
+        "type": "object",
+        "properties": {
+          "npcHealthPerLevel": {
+            "type": "number",
+            "default": 12
+          },
+          "npcMinHealth": {
+            "type": "number",
+            "default": 66
+          },
+          "visualNovelModeByDefault": {
+            "type": "boolean",
+            "default": true
+          },
+          "alwaysRunNPCIntents": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "description": "`otherSettings` holds a few world-wide switches and numbers that fit nowhere else: NPC health scaling, whether the game opens in Visual Novel Mode, and whether the NPC intents pass always runs.",
+        "additionalProperties": true
+      },
+      "progressionSettings": {
+        "type": "object",
+        "properties": {
+          "startingCharacterLevelUpRequirement": {
+            "type": "number",
+            "default": 1000
+          },
+          "extraRequiredXPPerCharacterLevel": {
+            "type": "number",
+            "default": 400
+          },
+          "maxCharacterLevel": {
+            "type": "number",
+            "default": 100
+          },
+          "abilityPointEveryLevels": {
+            "type": "number",
+            "default": 1
+          },
+          "abilityPointsPerGrant": {
+            "type": "number",
+            "default": 1
+          },
+          "attributePointEveryLevels": {
+            "type": "number",
+            "default": 5
+          },
+          "attributePointsPerGrant": {
+            "type": "number",
+            "default": 1
+          },
+          "maxAttributeValue": {
+            "type": "number",
+            "default": 999
+          },
+          "traitPickEveryLevels": {
+            "type": "number",
+            "default": 10
+          },
+          "traitPicksPerGrant": {
+            "type": "number",
+            "default": 1
+          },
+          "locationDiscoveryXP": {
+            "type": "number",
+            "default": 10
+          },
+          "levelUpTraitPool": {
+            "type": "array"
+          },
+          "milestoneTitles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "levelGranted": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "description": "`progressionSettings` sets the character level curve and what each level grants: ability points, attribute points, trait picks, titles and XP for discovering locations. A creator uses it to set pacing and level caps.",
+        "additionalProperties": true
+      },
+      "skillSettings": {
+        "type": "object",
+        "properties": {
+          "maxSkillLevel": {
+            "type": "number",
+            "default": 25
+          },
+          "maxSkillSuccessLevel": {
+            "type": "number",
+            "default": 25
+          },
+          "skillXPRewards": {
+            "type": "object",
+            "properties": {
+              "small": {
+                "type": "number",
+                "default": 40
+              },
+              "medium": {
+                "type": "number",
+                "default": 60
+              },
+              "large": {
+                "type": "number",
+                "default": 100
+              },
+              "huge": {
+                "type": "number",
+                "default": 150
+              }
+            }
+          },
+          "xpFromNewSkill": {
+            "type": "number",
+            "default": 200
+          },
+          "trainingCooldown": {
+            "type": "number",
+            "default": 10
+          },
+          "skillBonusModifier": {
+            "type": "number",
+            "default": 1
+          },
+          "charXPPerSkillLevel": {
+            "type": "number",
+            "default": 5
+          },
+          "baseXPFromSkillUpgrade": {
+            "type": "number",
+            "default": 125
+          },
+          "skillTypeDifficultyBonus": {
+            "type": "object",
+            "properties": {
+              "none": {
+                "type": "number",
+                "default": 0
+              },
+              "magic": {
+                "type": "number",
+                "default": 0
+              },
+              "combat": {
+                "type": "number",
+                "default": 0
+              },
+              "utility": {
+                "type": "number",
+                "default": 0
+              }
+            }
+          },
+          "startingXPToLevelUpSkill": {
+            "type": "number",
+            "default": 100
+          },
+          "baseChanceToLearnNewSkill": {
+            "type": "number",
+            "default": 0.1
+          },
+          "skillLearningBonusModifier": {
+            "type": "number",
+            "default": 0.01
+          },
+          "additionalXPRequiredPerSkillLevel": {
+            "type": "number",
+            "default": 40
+          },
+          "newSkillGenerationEnabled": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "description": "`skillSettings` holds the world-wide skill numbers: level caps, skill XP rewards, training, how fast skills level up, and whether the AI may invent new skills. A creator tunes it to change how quickly characters improve at skills.",
+        "additionalProperties": true
+      },
+      "storySettings": {
+        "type": "object",
+        "properties": {
+          "worldBackground": {
+            "type": "string",
+            "default": ""
+          },
+          "questGenerationGuidance": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "description": "`storySettings` holds two free-text fields that feed AI generation: `worldBackground` (the setting in a few paragraphs) and `questGenerationGuidance` (how quests should be built).",
+        "additionalProperties": true
+      },
+      "characterCreationMusic": {
+        "type": "string",
+        "default": "fantasy"
+      },
+      "gameplayMusicSettings": {
+        "type": "object",
+        "properties": {
+          "characterCreationTrackId": {
+            "type": "string",
+            "default": "CharacterCreationFantasy"
+          },
+          "tracks": {
+            "type": "object",
+            "properties": {
+              "CharacterCreationFantasy": {
+                "type": "object",
+                "properties": {
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "character-creation"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "CharacterCreationFuturistic": {
+                "type": "object",
+                "properties": {
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "character-creation"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Investigatory": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string"
+                        },
+                        "gameplayUrl": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Apprehensive": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Apprehensive_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Apprehensive_PLY_REENCODED.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Awestruck": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Awestruck_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Awestruck_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Calm": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Calm_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Calm_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Dead": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "dead"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string"
+                        },
+                        "gameplayUrl": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Distraught": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Distraught_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Distraught_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Eulogizing": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Eulogizing_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Eulogizing_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Exuberant": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Exuberant_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Exuberant_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Fighting": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "combat"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string"
+                        },
+                        "gameplayUrl": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Happy": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Happy_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Happy_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Morose": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Morose_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Morose_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Pursued": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Pursued_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Pursued_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Spooked": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string"
+                        },
+                        "gameplayUrl": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Triumphant": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Triumphant_NAR.ogg"
+                        },
+                        "gameplayUrl": {
+                          "type": "string",
+                          "default": "https://latitude-standard-pull-zone-1.b-cdn.net/site_assets/heroes/audio/music/Triumphant_PLY.ogg"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Unconscious": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string"
+                        },
+                        "gameplayUrl": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Travelling": {
+                "type": "object",
+                "properties": {
+                  "matchTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "travel"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "narrationUrl": {
+                          "type": "string"
+                        },
+                        "gameplayUrl": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Near_Dead": {
+                "type": "object",
+                "properties": {
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "near-death"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Dying": {
+                "type": "object",
+                "properties": {
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "dying"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Recover": {
+                "type": "object",
+                "properties": {
+                  "cues": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "default": "recovery"
+                    }
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "`gameplayMusicSettings` is the world's music catalog: families of interchangeable tracks, each tied to situations (cues) or mood tags, plus the family used during character creation. Triggers can pin a family with `music-track-set`.",
+        "additionalProperties": true
+      },
+      "attributeSettings": {
+        "type": "object",
+        "properties": {
+          "attributeNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lowAttributeTraits": {
+            "type": "object"
+          },
+          "maxStartingAttribute": {
+            "type": "number",
+            "default": 16
+          },
+          "lowAttributeThreshold": {
+            "type": "number",
+            "default": 2
+          },
+          "attributeBonusModifier": {
+            "type": "number",
+            "default": 2.5
+          },
+          "attributeStatModifiers": {
+            "type": "object"
+          },
+          "attributeDamageModifiers": {
+            "type": "object"
+          },
+          "attributeDamageReductionModifiers": {
+            "type": "object"
+          },
+          "startingAttributeValue": {
+            "type": "number",
+            "default": 8
+          },
+          "startingAttributePoints": {
+            "type": "number",
+            "default": 16
+          }
+        },
+        "description": "`attributeSettings` names the character attributes and sets their starting numbers, caps and modifier tables. A creator changes it to rename attributes (for example to a different stat system) or to change how many points players get at creation.",
+        "additionalProperties": true
+      },
+      "nameFilterSettings": {
+        "type": "object",
+        "properties": {
+          "Marcus": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Chen": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Wei": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Lin": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Mira": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Elara": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Pip": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Kira": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Malik": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "Serra": {
+            "type": "object",
+            "properties": {
+              "replacements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "description": "`nameFilterSettings` is a map of names the engine should avoid (overused generated names such as Marcus, Elara or Pip), each with a list of replacement names. The alpha notes call them banned names.",
+        "additionalProperties": true
+      },
+      "tipSettings": {
+        "type": "object",
+        "properties": {
+          "tips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tipDisplayEnabled": {
+            "type": "boolean",
+            "default": false
+          },
+          "tipTurnInterval": {
+            "type": "number",
+            "default": 5
+          },
+          "tipMinimumTurns": {
+            "type": "number",
+            "default": 1
+          },
+          "tipMaximumTurns": {
+            "type": "number",
+            "default": 50
+          }
+        },
+        "description": "`tipSettings` controls the short tips shown while a turn loads: the list of tips, whether they show at all, and how often. Tips are off by default.",
+        "additionalProperties": true
+      },
+      "characterCreationSettings": {
+        "type": "object",
+        "properties": {
+          "customizationEnabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "premadeCustomizationEnabled": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "description": "`characterCreationSettings` has two switches for the character creator: whether players may build a custom character, and whether they may edit your premade characters.",
+        "additionalProperties": true
+      },
+      "authorSeeds": {
+        "type": "object",
+        "properties": {
+          "George R.R. Martin": {
+            "type": "string"
+          },
+          "Joe Abercrombie": {
+            "type": "string"
+          },
+          "Brandon Sanderson": {
+            "type": "string"
+          },
+          "N.K. Jemisin": {
+            "type": "string"
+          },
+          "Mark Lawrence": {
+            "type": "string"
+          },
+          "Robin Hobb": {
+            "type": "string"
+          },
+          "Steven Erikson": {
+            "type": "string"
+          },
+          "Guy Gavriel Kay": {
+            "type": "string"
+          },
+          "Scott Lynch": {
+            "type": "string"
+          },
+          "Adrian Tchaikovsky": {
+            "type": "string"
+          },
+          "Terry Pratchett": {
+            "type": "string"
+          },
+          "Lois McMaster Bujold": {
+            "type": "string"
+          },
+          "China Miéville": {
+            "type": "string"
+          },
+          "Katherine Addison": {
+            "type": "string"
+          },
+          "Leigh Bardugo": {
+            "type": "string"
+          },
+          "Ada Palmer": {
+            "type": "string"
+          },
+          "Ursula K. Le Guin": {
+            "type": "string"
+          },
+          "Becky Chambers": {
+            "type": "string"
+          },
+          "Richard K. Morgan": {
+            "type": "string"
+          }
+        },
+        "description": "A map of author-style entries (for example a named fantasy author mapped to five lines about how that author shows characters). The text is meant to flavor generated NPC details.",
+        "additionalProperties": true
+      },
+      "characterArchetypes": {
+        "type": "object",
+        "properties": {
+          "Survivor": {
+            "type": "string"
+          },
+          "Boss": {
+            "type": "string"
+          },
+          "Believer": {
+            "type": "string"
+          },
+          "Thrill-Seeker": {
+            "type": "string"
+          },
+          "Watcher": {
+            "type": "string"
+          },
+          "Networker": {
+            "type": "string"
+          },
+          "Expert": {
+            "type": "string"
+          },
+          "Protector": {
+            "type": "string"
+          },
+          "Crooked Leader": {
+            "type": "string"
+          },
+          "Fanatic": {
+            "type": "string"
+          },
+          "Troublemaker": {
+            "type": "string"
+          },
+          "Artist": {
+            "type": "string"
+          },
+          "Worker": {
+            "type": "string"
+          },
+          "Joker": {
+            "type": "string"
+          },
+          "Healer": {
+            "type": "string"
+          },
+          "Wanderer": {
+            "type": "string"
+          },
+          "Beast": {
+            "type": "string"
+          },
+          "Comfort-Seeker": {
+            "type": "string"
+          },
+          "Avenger": {
+            "type": "string"
+          },
+          "Innocent": {
+            "type": "string"
+          },
+          "Slacker": {
+            "type": "string"
+          },
+          "Coward": {
+            "type": "string"
+          }
+        },
+        "description": "A map of NPC personality archetypes (Survivor, Boss, Believer, Thrill-Seeker, and so on). Each text lists drives, traits, morality and relationships, and feeds generation of NPC details.",
+        "additionalProperties": true
+      },
+      "locationArchetypes": {
+        "type": "object",
+        "properties": {
+          "Web of Corruption": {
+            "type": "string"
+          },
+          "Power Struggle": {
+            "type": "string"
+          },
+          "True Believers": {
+            "type": "string"
+          },
+          "Living History": {
+            "type": "string"
+          },
+          "Exchange Hub": {
+            "type": "string"
+          },
+          "Knowledge Cache": {
+            "type": "string"
+          },
+          "Sanctuary": {
+            "type": "string"
+          },
+          "Crossroads": {
+            "type": "string"
+          },
+          "Time Anchor": {
+            "type": "string"
+          },
+          "Gathering Thread": {
+            "type": "string"
+          },
+          "Quiet Craft": {
+            "type": "string"
+          }
+        },
+        "description": "A map of location moods (Web of Corruption, Power Struggle, Exchange Hub, Sanctuary, and so on). Each text lists atmosphere, tensions and patterns, and feeds generation of location details.",
+        "additionalProperties": true
+      },
+      "regionArchetypes": {
+        "type": "object",
+        "properties": {
+          "Disputed": {
+            "type": "string"
+          },
+          "Meeting": {
+            "type": "string"
+          },
+          "Secluded Haven": {
+            "type": "string"
+          },
+          "Healing Scars": {
+            "type": "string"
+          },
+          "Veiled Wonder": {
+            "type": "string"
+          },
+          "Seat of Power": {
+            "type": "string"
+          },
+          "Forgotten Realm": {
+            "type": "string"
+          },
+          "Heartland": {
+            "type": "string"
+          },
+          "Frontier": {
+            "type": "string"
+          },
+          "Sacred Territory": {
+            "type": "string"
+          },
+          "Borderlands": {
+            "type": "string"
+          },
+          "Exploited Land": {
+            "type": "string"
+          },
+          "Sanctuary": {
+            "type": "string"
+          },
+          "Contested Borders": {
+            "type": "string"
+          },
+          "Rising Center": {
+            "type": "string"
+          },
+          "Fading Glory": {
+            "type": "string"
+          },
+          "Forbidden Territory": {
+            "type": "string"
+          },
+          "Seasonal Grounds": {
+            "type": "string"
+          },
+          "Hidden Network": {
+            "type": "string"
+          },
+          "Divided Realm": {
+            "type": "string"
+          },
+          "Shaped Domain": {
+            "type": "string"
+          },
+          "Wanderer Paths": {
+            "type": "string"
+          },
+          "Threshold": {
+            "type": "string"
+          }
+        },
+        "description": "A map of region types (Disputed, Meeting, Secluded Haven, Frontier, Borderlands, and so on). Each text lists geography, dynamics and history, and feeds generation of region details.",
+        "additionalProperties": true
+      },
+      "encounterElements": {
+        "type": "object",
+        "properties": {
+          "Inhabited Places": {
+            "type": "string",
+            "default": "- camps and outposts\n- villages and hamlets\n- seasonal settlements\n- gathering spots"
+          },
+          "Military & Defense": {
+            "type": "string",
+            "default": "- forts and towers\n- guard stations\n- patrol posts\n- checkpoints"
+          },
+          "Criminal & Hidden": {
+            "type": "string",
+            "default": "- bandit hideouts\n- smuggler coves\n- secret caches\n- rebel bases\n- fugitive camps"
+          },
+          "Historical & Ancient": {
+            "type": "string",
+            "default": "- ruins and foundations\n- ancient battlefields\n- old shrines\n- burial grounds\n- monuments\n- abandoned mines"
+          },
+          "Commercial": {
+            "type": "string",
+            "default": "- crossroads\n- trading posts\n- caravan stops\n- storehouses\n- marketplaces"
+          },
+          "Religious & Mystical": {
+            "type": "string",
+            "default": "- temples\n- shrines\n- ritual sites\n- meditation spots\n- pilgrim camps"
+          },
+          "Natural Features": {
+            "type": "string",
+            "default": "- caves and grottos\n- sheltered valleys\n- springs\n- rock formations\n- natural shelters\n- old growth trees"
+          },
+          "Recent Activity": {
+            "type": "string",
+            "default": "- fresh graves\n- battle aftermath\n- festival grounds\n- expedition camps\n- temporary shelters\n- gathering spots"
+          },
+          "Merchants & Traders": {
+            "type": "string",
+            "default": "- caravan leaders\n- peddlers\n- traveling craftspeople"
+          },
+          "Travelers": {
+            "type": "string",
+            "default": "- pilgrims\n- messengers\n- performers\n- nomads\n- explorers"
+          },
+          "Military & Law": {
+            "type": "string",
+            "default": "- soldiers\n- guards\n- bounty hunters\n- tax collectors"
+          },
+          "Outlaws": {
+            "type": "string",
+            "default": "- bandits\n- smugglers\n- deserters\n- fugitives"
+          },
+          "Religious & Mystical Characters": {
+            "type": "string",
+            "default": "- priests\n- missionaries\n- fortune tellers\n- cultists\n- mystics"
+          },
+          "Specialists": {
+            "type": "string",
+            "default": "- healers\n- scholars\n- prospectors\n- guides\n- hunters"
+          },
+          "Displaced": {
+            "type": "string",
+            "default": "- refugees\n- lost travelers\n- exiles\n- wanderers"
+          },
+          "Hostile": {
+            "type": "string",
+            "default": "- kidnappers\n- slavers\n- raiders\n- fanatics"
+          },
+          "Combat & Danger": {
+            "type": "string",
+            "default": "- Ambushes and raids\n- Territorial creatures\n- Desperate outlaws\n- Military patrols\n- Monster attacks"
+          },
+          "Social & Diplomatic": {
+            "type": "string",
+            "default": "- Traveling merchants\n- Lost travelers\n- Religious pilgrims\n- Refugees\n- Local inhabitants"
+          },
+          "Mystery & Investigation": {
+            "type": "string",
+            "default": "- Strange phenomena\n- Recent battle sites\n- Abandoned camps\n- Mysterious tracks\n- Unusual structures"
+          },
+          "Aid & Rescue": {
+            "type": "string",
+            "default": "- Injured travelers\n- Stranded merchants\n- Lost children\n- Trapped animals\n- Desperate fugitives"
+          },
+          "Natural & Environmental": {
+            "type": "string",
+            "default": "- Dangerous weather\n- Difficult terrain\n- Natural barriers\n- Wildlife behavior\n- Resource discoveries"
+          }
+        },
+        "description": "A map of building blocks for travel encounters: places (Inhabited Places, Criminal & Hidden), people (Travelers, Outlaws) and kinds of encounter (Combat & Danger, Aid & Rescue). Each value is a short bullet list the encounter writer can draw on.",
+        "additionalProperties": true
+      },
+      "randomNames": {
+        "type": "object",
+        "properties": {
+          "male": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "female": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "`randomNames` holds two lists of names, `male` and `female`, that the engine can draw on for random names.",
+        "additionalProperties": true
+      },
+      "mods": {
+        "type": "array"
+      },
+      "aiInstructions": {
+        "type": "object",
+        "properties": {
+          "generateStory": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "string"
+              },
+              "How to Use the Narrator": {
+                "type": "string"
+              },
+              "Turn Structure": {
+                "type": "string"
+              },
+              "Turn Boundaries and Endings": {
+                "type": "string"
+              },
+              "Player Agency": {
+                "type": "string"
+              },
+              "Combat Narration": {
+                "type": "string"
+              },
+              "Victory and Downtime": {
+                "type": "string"
+              },
+              "Character Behavior": {
+                "type": "string"
+              },
+              "Style Principles": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateInitialStart": {
+            "type": "object",
+            "properties": {
+              "Opening Structure": {
+                "type": "string"
+              },
+              "Style Principles": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateActionInfo": {
+            "type": "object",
+            "properties": {
+              "impact": {
+                "type": "string",
+                "default": "## Impact\nRate impact: 50-90 (low), 100 (normal), 120-150 (high), 150-200 (extreme) based on weapon power and action intensity."
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateCharacterBackground": {
+            "type": "object",
+            "properties": {
+              "prompt": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateConversationStarters": {
+            "type": "object",
+            "properties": {
+              "Conversation Starter Guidance": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateDialogue": {
+            "type": "object",
+            "properties": {
+              "Style, Tone, and Length": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateNpcChatSummary": {
+            "type": "object",
+            "properties": {
+              "Summary Guidance": {
+                "type": "string",
+                "default": "Write 2-3 concise sentences in third person past tense, as if narrating what happened in a story. Focus on key information exchanged and any notable moments."
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateNPCIntents": {
+            "type": "object",
+            "properties": {
+              "core_principles": {
+                "type": "string"
+              },
+              "when_to_generate": {
+                "type": "string"
+              },
+              "what_is_not_action": {
+                "type": "string"
+              },
+              "description_economy": {
+                "type": "string"
+              },
+              "summary_established_beats": {
+                "type": "string"
+              },
+              "action_format": {
+                "type": "string"
+              },
+              "story_driver": {
+                "type": "string"
+              },
+              "combat_tactics": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateNewNPC": {
+            "type": "object",
+            "properties": {
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateNPCDetails": {
+            "type": "object",
+            "properties": {
+              "character_creator_instructions": {
+                "type": "string"
+              },
+              "personality_archetype_information": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              },
+              "cliche_avoidance": {
+                "type": "string",
+                "default": "\n## Cliche Avoidance\n* No retired mercenaries, former servants of the king, orphans or fallen nobles\n"
+              },
+              "hidden_info": {
+                "type": "string"
+              },
+              "personality": {
+                "type": "string"
+              },
+              "faction_affiliation": {
+                "type": "string",
+                "default": "\n## Faction Affiliation\n- Faction affiliation is optional; omit if not applicable\n- Use ONLY factions provided\n- Assign a faction if the character is stated or strongly implied to be a member of it\n"
+              },
+              "abilities": {
+                "type": "string"
+              },
+              "basic_info": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateNPCUpdates": {
+            "type": "object",
+            "properties": {
+              "relationship_initialization": {
+                "type": "string"
+              },
+              "relationship_change_updates": {
+                "type": "string"
+              },
+              "party_management": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateLocationDetails": {
+            "type": "object",
+            "properties": {
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateRegionDetails": {
+            "type": "object",
+            "properties": {
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateEncounters": {
+            "type": "object",
+            "properties": {
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "ItemGenerationAndUsage": {
+            "type": "object",
+            "properties": {
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "summarization": {
+            "type": "object",
+            "properties": {
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          },
+          "generateLearnedAbilities": {
+            "type": "object",
+            "properties": {
+              "ability_tier": {
+                "type": "string"
+              },
+              "custom": {
+                "type": "string",
+                "default": ""
+              }
+            }
+          }
+        },
+        "description": "`aiInstructions` is the text each of the engine's 17 AI tasks reads: story narration, opening scene, action rating, NPC chat, NPC intents, NPC details, relationship updates, item generation, summaries and more. Each task is a set of named text sections, and every task has an empty `custom` section for your own rules.",
+        "additionalProperties": true
+      },
+      "heroesVersion": {
+        "type": "number",
+        "default": 39,
+        "description": "Document version field. Never edit it by hand."
+      },
+      "compatibilityRevision": {
+        "type": "number",
+        "default": 2,
+        "description": "Document version field. Never edit it by hand."
+      }
+    },
+    "condition": {
+      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-08).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "query"
+          ],
+          "properties": {
+            "type": {
+              "const": "action"
+            },
+            "query": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator"
+          ],
+          "properties": {
+            "type": {
+              "const": "action-success-level"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "action-text"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "day"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "game-tick"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "entity",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "known-entity"
+            },
+            "entity": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "eventId",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "narrative-event-status"
+            },
+            "eventId": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-area"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-health"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-health-percent"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-in-combat"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-in-party"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-in-scene"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-location"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-realm"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-region"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-relationship"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-relationship-stage"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-type"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-area"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-location"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-realm"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-region"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "item",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-item"
+            },
+            "item": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-level"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "resource",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-resource"
+            },
+            "resource": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-traits"
+            },
+            "operator": {
+              "enum": [
+                "contains",
+                "notContains"
+              ]
+            },
+            "value": {}
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questId",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-status"
+            },
+            "questId": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "quests-completed"
+            },
+            "operator": {
+              "enum": [
+                "contains",
+                "notContains"
+              ]
+            },
+            "value": {}
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "read-array"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "contains",
+                "notContains"
+              ]
+            },
+            "value": {}
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "read-boolean"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "read-number"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "read-string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value",
+            "skill"
+          ],
+          "properties": {
+            "type": {
+              "const": "skill-value"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "greaterThan",
+                "lessThan",
+                "greaterThanOrEqual",
+                "lessThanOrEqual"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "skill": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "query"
+          ],
+          "properties": {
+            "type": {
+              "const": "story"
+            },
+            "query": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "story-start"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "story-text"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "time-of-day"
+            },
+            "operator": {
+              "enum": [
+                "equals",
+                "notEquals",
+                "contains",
+                "notContains",
+                "regex"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "effect": {
+      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-08).",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "day"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "end-game"
+            },
+            "endScope": {
+              "enum": [
+                "game",
+                "players"
+              ]
+            },
+            "othersOutcome": {
+              "enum": [
+                "won",
+                "lost",
+                "ended"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "item"
+          ],
+          "properties": {
+            "type": {
+              "const": "item-add"
+            },
+            "item": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            },
+            "quantity": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "item"
+          ],
+          "properties": {
+            "type": {
+              "const": "item-remove"
+            },
+            "item": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            },
+            "quantity": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "entity",
+            "operator"
+          ],
+          "properties": {
+            "type": {
+              "const": "known-entity"
+            },
+            "entity": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set",
+                "toggle"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "location",
+            "operator"
+          ],
+          "properties": {
+            "type": {
+              "const": "location-hidden"
+            },
+            "location": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set",
+                "toggle"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "location",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "location-image"
+            },
+            "location": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            },
+            "area": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "location",
+            "operator"
+          ],
+          "properties": {
+            "type": {
+              "const": "location-move"
+            },
+            "location": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set",
+                "add"
+              ]
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "region": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "lose-game"
+            },
+            "endScope": {
+              "enum": [
+                "game",
+                "players"
+              ]
+            },
+            "othersOutcome": {
+              "enum": [
+                "won",
+                "lost",
+                "ended"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "music-track-clear"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "trackId"
+          ],
+          "properties": {
+            "type": {
+              "const": "music-track-set"
+            },
+            "trackId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "eventId"
+          ],
+          "properties": {
+            "type": {
+              "const": "narrative-event-start"
+            },
+            "eventId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-health"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "divide",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-in-party"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set",
+                "toggle"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operation"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-placement"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operation": {
+              "enum": [
+                "moveHere",
+                "moveAway"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "location",
+            "operation",
+            "area"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-placement"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "operation": {
+              "enum": [
+                "moveTo"
+              ]
+            },
+            "area": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-portrait"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "npc",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "npc-relationship"
+            },
+            "npc": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "divide",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-area"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-location"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-next-step-clear"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "text",
+            "source"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-next-step-set"
+            },
+            "text": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "objective",
+                "narrative-event"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-realm"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "party-region"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-abilities"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "remove"
+              ]
+            },
+            "value": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value",
+            "attribute"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-attribute"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "attribute": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-experience"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-level"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "resource",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-resource"
+            },
+            "resource": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "divide",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value",
+            "skill"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-skill"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "skill": {
+              "type": "string"
+            },
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "player-traits"
+            },
+            "operator": {
+              "enum": [
+                "set",
+                "add",
+                "remove"
+              ]
+            },
+            "value": {},
+            "target": {
+              "enum": [
+                "allPlayers",
+                "satisfyingPlayers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-accept"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questId"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-complete"
+            },
+            "questId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-init"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questId"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-next-step-clear"
+            },
+            "questId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questId",
+            "text",
+            "source"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-next-step-set"
+            },
+            "questId": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "objective",
+                "narrative-event"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questId",
+            "objectiveId"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-objective-complete"
+            },
+            "questId": {
+              "type": "string"
+            },
+            "objectiveId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questId",
+            "objectiveId"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-objective-reveal"
+            },
+            "questId": {
+              "type": "string"
+            },
+            "objectiveId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-plan"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "questId"
+          ],
+          "properties": {
+            "type": {
+              "const": "quest-progress"
+            },
+            "questId": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "instruction"
+          ],
+          "properties": {
+            "type": {
+              "const": "story"
+            },
+            "instruction": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "time-of-day"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "enum": [
+                "dawn",
+                "morning",
+                "noon",
+                "afternoon",
+                "evening",
+                "night",
+                "midnight"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "win-game"
+            },
+            "endScope": {
+              "enum": [
+                "game",
+                "players"
+              ]
+            },
+            "othersOutcome": {
+              "enum": [
+                "won",
+                "lost",
+                "ended"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "write-array"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set",
+                "add",
+                "remove"
+              ]
+            },
+            "value": {}
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator"
+          ],
+          "properties": {
+            "type": {
+              "const": "write-boolean"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set",
+                "toggle"
+              ]
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "write-number"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "divide",
+                "set"
+              ]
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "key",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "write-string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "set"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "components"
+      ],
+      "description": "One record: entities[id] = {id, components: {<Type>: data}}. Keys of 8 letters, digits, _ or - are kept; the server replaces other keys and returns the mapping in data.entityIds.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8}$"
+        },
+        "components": {
+          "type": "object",
+          "properties": {
+            "Realm": {
+              "$ref": "#/$defs/components/Realm"
+            },
+            "Region": {
+              "$ref": "#/$defs/components/Region"
+            },
+            "Location": {
+              "$ref": "#/$defs/components/Location"
+            },
+            "Transform": {
+              "$ref": "#/$defs/components/Transform"
+            },
+            "Area": {
+              "$ref": "#/$defs/components/Area"
+            },
+            "Faction": {
+              "$ref": "#/$defs/components/Faction"
+            },
+            "NPC": {
+              "$ref": "#/$defs/components/NPC"
+            },
+            "WorldLore": {
+              "$ref": "#/$defs/components/WorldLore"
+            },
+            "ItemDefinition": {
+              "$ref": "#/$defs/components/ItemDefinition"
+            },
+            "NPCType": {
+              "$ref": "#/$defs/components/NPCType"
+            },
+            "Resource": {
+              "$ref": "#/$defs/components/Resource"
+            },
+            "Skill": {
+              "$ref": "#/$defs/components/Skill"
+            },
+            "Ability": {
+              "$ref": "#/$defs/components/Ability"
+            },
+            "StoryStart": {
+              "$ref": "#/$defs/components/StoryStart"
+            },
+            "GameMode": {
+              "$ref": "#/$defs/components/GameMode"
+            },
+            "Trait": {
+              "$ref": "#/$defs/components/Trait"
+            },
+            "TraitCategory": {
+              "$ref": "#/$defs/components/TraitCategory"
+            },
+            "PremadeCharacter": {
+              "$ref": "#/$defs/components/PremadeCharacter"
+            },
+            "Quest": {
+              "$ref": "#/$defs/components/Quest"
+            },
+            "Arc": {
+              "$ref": "#/$defs/components/Arc"
+            },
+            "QuestTrigger": {
+              "$ref": "#/$defs/components/QuestTrigger"
+            },
+            "TriggerDefinition": {
+              "$ref": "#/$defs/components/TriggerDefinition"
+            },
+            "NarrativeEvent": {
+              "$ref": "#/$defs/components/NarrativeEvent"
+            },
+            "WorldVoice": {
+              "$ref": "#/$defs/components/WorldVoice"
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

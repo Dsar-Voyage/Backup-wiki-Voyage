@@ -1,0 +1,90 @@
+{
+  "slug": "v38-entities",
+  "title": "Working with the v38 entity format",
+  "section": "guides",
+  "branches": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "verified": "2026-12-09",
+  "summary": "In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id.",
+  "branch": "alpha",
+  "evidence": [
+    {
+      "text": "Two copies of the same world compared after identical saves, Dec 2026",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-12"
+      ]
+    },
+    {
+      "text": "Live play logs of scripts checking traits on v38 worlds, Dec 2026",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-12"
+      ]
+    },
+    {
+      "text": "Production rollout of v38 observed on 2026-12-02",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-12-02"
+      ]
+    },
+    {
+      "text": "Official agent guide, full-document edits (valid keys are kept), fetched 2026-12-08",
+      "kind": "official",
+      "label": "Official docs",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Official agent guide for each branch, sections World content shape and JSON key order (Template, Archived, Order, PATCH /worlds/{shortId}/order), fetched 2026-12-08",
+      "kind": "official",
+      "label": "Official docs",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "OpenAPI contract diff, production to alpha: PATCH /worlds/{shortId}/order request body (Area ordering by locationId), 2026-12-08",
+      "kind": "official",
+      "label": "Official docs",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026)",
+      "kind": "patch",
+      "label": "Patch note — not yet tested",
+      "dates": [
+        "2026-12-02"
+      ]
+    },
+    {
+      "text": "POST /validate of an NPC whose type names the NPC type by name instead of id: warning invalid-reference, 2026-12-08, recorded in Factions, NPC types, lore and relationships",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Live play on a private production test world (engine v38), Dec 8-9, 2026: new records with 8-character keys kept them and 9-character keys got generated ids; the save renumbered Order and stored records in Order order",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-12-09"
+      ]
+    }
+  ],
+  "markdown": "v38-entities.md",
+  "html": "../../articles/v38-entities.html",
+  "body": "In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id. Ids the server generates are 8 characters; records converted from older worlds mostly kept their names as ids. Knowing how v38 structures entities and assigns ids matters when you edit worlds or write scripts, because generated ids differ per world and script text is not converted to match them.\n\n## Entity structure\n\nEvery record in `initialGameState.entities` is keyed by its id and holds this shape:\n\n```\n{id, components: {<Type>: {...}, Order: {order}, Template: {}}}\n```\n\nWorld-wide settings (`storySettings`, `itemSettings`, and so on) stay as top-level sections.\n\nThe server manages two marker components: `Template` on world definitions (quests, traits, triggers and the other definition types) and `Archived` on hidden entities. `Archived` is not the place flag that keeps a location off the map; for that, see [Places: hidden, discovered and moving](../guides/places.md#known-and-hidden-are-two-flags). A parent component holds the ids and order of its own children, as a Location's `areas` does on production and beta. The official agent guide (\"World content shape\") lists which component replaced which old list and which ones you can edit.\n\n## How record ids are assigned\n\nHow a record gets its id depends on whether it came from a converted older world or was added by a full-document save:\n\n| Record | Assigned id |\n| --- | --- |\n| Converted record with no name collision | Mostly kept its name as its id |\n| Converted record whose name collided with another type | Got a generated id |\n| Converted premade character | Got a generated id |\n| Record added by a full-document save under a key that is not a valid id | Server-generated 8-character id |\n\nWhen older worlds were converted, records mostly kept their names as ids. Records whose name collided with a record of another type got generated ids instead, such as:\n\n- A region and a location with the same name\n- A location and a faction\n- A trait and an item type\n- A skill and an ability\n- An NPC and an NPC type\n\nAll premade characters also got generated ids. Links between records use these ids, not names: `NPC.type` and the `npc-type` condition take the NPC type's id, for example ([Factions, NPC types, lore and relationships](../guides/factions-and-lore.md#linking-an-npc-to-its-type)).\n\nA record that a full-document save adds keeps its key if the key is already a valid id (eight ASCII letters, digits, underscores or hyphens); under any other key it gets a server-generated 8-character id. That id is different in each world, so a test copy and the main world get different ids for the same new record. The save response maps your key to the new id in `data.entityIds`. A December 2026 save on prod matched this: new records under 8-character keys kept them, and records under 9-character keys got generated ids.\n\nThe same save renumbered `Order`. Records sent with `Order` 1, 2 and 3 came first, in that order, and the rest followed; the stored list and the `Order` values then agreed.\n\n## Scripts and typed references\n\nTyped references, conditions, and effects handle generated ids differently from script text:\n\n- When older worlds were converted, typed references were converted to the new ids, while text inside scripts was not.\n- On save, typed conditions and effects that name a new record are converted to its id, while script strings are not.\n\nBecause script text is not converted, scripts see ids instead of names for these records:\n\n- For converted records with generated ids, `check({type: 'party-location'})` returns the location's id, not its display name.\n- A script that pushes `{type: 'player-traits', value: '<new trait name>'}` silently does nothing, and `check({type: 'player-traits'})` shows the id.\n\nFollow one rule when you work with new records whose ids the server generated: add, remove, and check them only through typed triggers. Let your script set a storage flag or write-boolean, and let a typed trigger read it and do the add or remove. Never hard-code a generated id, because it differs per world. If a script must name a new record, add it under your own valid 8-character key, which the official guide says is kept. [Trigger recipe 10](../guides/trigger-recipes.md#10-add-new-v38-records-through-typed-triggers) walks through the script-plus-typed-trigger pattern.\n\n## Ordering records\n\nWorld lists are sorted by the `Order` component (`{\"order\": number}`). The order of keys inside `entities` has no meaning. Entities with no `Order` come after the sorted ones, and leaving `Order` out of an existing record keeps its position (agent guide, \"JSON key order\").\n\nTo reorder a list without sending the whole world, call [`PATCH /worlds/{shortId}/order`](../prod/api.html#endpoint-patch-worlds-shortid-order) with `If-Match` and a body like this:\n\n```json\n{\"component\": \"NPC\", \"keys\": [\"npc00002\", \"npc00001\"]}\n```\n\nListed entities come first, and unlisted entities keep their relative order after them. Only entities that moved get a new `Order`. Send `component` or `path`, not both. A path that names a world list, such as `{\"path\": [\"npcs\"]}`, is rejected with 400. To reorder keys inside an object, send `path` and `keys`; the path starts inside `initialGameState`. Arrays are not reorder targets. A concurrent change returns 412, so download the latest draft before you retry.\n\nAreas are ordered by their location, and here the branches differ:\n\n| Branch | How to reorder the areas of one location |\n| --- | --- |\n| Production and beta | `{\"path\": [\"entities\", \"loc00001\", \"components\", \"Location\", \"areas\"], \"keys\": [\"area0002\", \"area0001\"]}` |\n| Alpha | `{\"component\": \"Area\", \"locationId\": \"loc00001\", \"keys\": [\"area0002\", \"area0001\"]}` |\n\nOn production and beta a Location lists its areas as `\"areas\": {\"<areaId>\": true}`. On alpha an Area points to its Location through `Transform.parentId`, so the order call names the location instead. We have not called this endpoint ourselves; the bodies above come from the agent guide and the OpenAPI contract.\n\n## Upgrades and safe saves\n\nProduction moved to v38 on 2026-12-02, and the December 2 patch notes announced it: every record gets its own stable id, renames no longer break references, two records can share a name, and Studio shows a copyable id next to each record's title ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)). Older worlds were upgraded when they were opened. For a short time, the production API returned v38 worlds with settings only and no records. Because of this, an old download-edit-save script could have saved a world with no records.\n\n> **Warning**\n> Always download first, check `heroesVersion`, and compare record counts after any save.\n\n## Summary\n\n- Every v38 record is an entity in `initialGameState.entities` holding `{id, components: {<Type>: {...}, Order: {order}, Template: {}}}`, while world-wide settings (`storySettings`, `itemSettings`, and so on) stay top-level.\n- Converted older worlds mostly kept record names as ids, except premade characters and records whose name collided with another type, which got generated ids.\n- A record added by a full-document save keeps a key that is already a valid id; any other key gets a server-generated 8-character id mapped in `data.entityIds`, and that id differs per world.\n- Add, remove, and check new records through typed triggers using a storage flag or write-boolean from your script, or give them your own valid 8-character keys; never hard-code generated ids.\n- Reorder lists with `PATCH /worlds/{shortId}/order` and `{\"component\", \"keys\"}`. Areas reorder per location: by the Location's `areas` path on production and beta, by `component: \"Area\"` with `locationId` on alpha.\n- Always download first, check `heroesVersion`, and compare record counts after any save.\n\n**Read more:** [Building and saving a world through the Creator API](../guides/save-a-world.md), [Saving and publishing safely through the API](../guides/safe-saves.md), [Trigger recipes](../guides/trigger-recipes.md), [Region maps and world maps](../guides/region-maps.md), [Places: hidden, discovered and moving](../guides/places.md), [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md)."
+}

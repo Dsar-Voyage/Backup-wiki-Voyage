@@ -1,0 +1,324 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "npc-placement",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operation",
+      "kind": "enum",
+      "options": [
+        "moveHere",
+        "moveAway"
+      ],
+      "optional": false
+    },
+    {
+      "name": "location",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "area",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operation",
+          "kind": "enum",
+          "options": [
+            "moveHere",
+            "moveAway"
+          ],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-placement",
+        "npc": "npc00001",
+        "operation": "moveHere"
+      },
+      "valid": true,
+      "notes": []
+    },
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "location",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operation",
+          "kind": "enum",
+          "options": [
+            "moveTo"
+          ],
+          "optional": false
+        },
+        {
+          "name": "area",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-placement",
+        "npc": "npc00001",
+        "location": "loc00001",
+        "operation": "moveTo",
+        "area": "area0002"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"npc-placement\", npc: string, operation: (\"moveHere\" | \"moveAway\") }",
+    "{ type: \"npc-placement\", npc: string, operation: \"moveTo\", location: string, area: string }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/npc-placement.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "What it is",
+      "text": "Puts an NPC on the scene strip, moves it away, or moves it to a given location and area. It is the only effect that places NPCs.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc` is an NPC id. The scene strip is `partyState.sceneNPCs` in a save. Related conditions: `npc-in-scene`, `npc-location`, `npc-area`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Fields",
+      "text": "The alpha validator accepts npc-placement with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Shape",
+      "text": "Two shapes (the validator prints both):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Shape",
+      "text": "Both validated on prod, beta and alpha (draft and publish, 2026-12-08). The alpha patch note adds group selectors `allSceneNPCs` and `allPartyNPCs` for effects; they were not probed here. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "patch",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "How it works in play",
+      "text": "- Live prod v38 test, Dec 8-9, 2026: a planning-phase one-shot `moveHere` put the NPC on the strip the same turn (it fired on the first player turn, not the opening). `moveTo` moved an NPC from another location to the inn where the party stood at once: its location, area and coordinates changed that turn and it appeared on the strip. `moveTo` brings someone to the party; it does not keep them there.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "How it works in play",
+      "text": "- Test builds on a private copy: 20 NPCs placed in the party's area, only 9 to 14 shown; `moveHere` put 10 of 11 missing NPCs on the strip; a script pushed 11 moves and 10 applied.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "How it works in play",
+      "text": "- A state-phase trigger's moves show on the next turn.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "How it works in play",
+      "text": "- v37 notes: only party members travel with the player, everyone else moves through this effect; `moveAway` was ignored on the tick the NPC reached 0 health.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `allSceneNPCs` and `allPartyNPCs`, and `moveAway` on v38.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Pitfalls",
+      "text": "- `moveTo` without a valid area: error `game-state.invariant.trigger-npc-placement`: `destination is unusable: Area \"\" not found in location \"loc00001\"`. An area the location does not have fails the same way.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Pitfalls",
+      "text": "- Placing is not showing: setting an NPC's location and area equal to the party's does not put them on the strip; use `moveHere`.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Pitfalls",
+      "text": "- Over 10 effects: split big group moves across follower triggers; put the story note first.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Pitfalls",
+      "text": "- State-phase timing: the arrival scene is written without the group; use a planning-phase trigger if one late turn is not acceptable.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Pitfalls",
+      "text": "- Compare ids, not names when a script checks `party-location` in v38.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-placement",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha. Source note: the wiki's `docs/api/effects.json` records only the `moveTo` example and enum, while `sources/<branch>/examples/effects.json` records both shapes (`moveHere` or `moveAway`, and `moveTo` with `location` and `area`); the latter matches the live probes. Announced alpha Sep 14, 2026 (`operation` accepts `moveHere`, `moveTo`, `moveAway`; `moveTo` requires `location` and `area`).",
+      "evidence": "patch",
+      "date": "2026-09-14",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/npc-placement.html",
+    "overview": "../../../effects.html#e-npc-placement"
+  }
+}

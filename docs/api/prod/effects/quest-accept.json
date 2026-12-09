@@ -1,0 +1,201 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "quest-accept",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-accept",
+        "operator": "set",
+        "value": "ques0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: \"set\", value: string } & { type: \"quest-accept\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/quest-accept.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "What it is",
+      "text": "A trigger effect that puts a quest straight into the `accepted` status, so the player is already on it. A creator uses it when the story hands the player a job without an offer card, or to start a follow-up quest when one ends.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`, of a `QuestTrigger`, or in a `Quest`'s `onCompleteEffects` (the follow-up pattern). `value` is a Quest id.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Fields",
+      "text": "The prod validator accepts quest-accept with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08). The same effect inside a quest's `onCompleteEffects` (wiki's arc/objective/follow-up chain) validated with no errors or warnings at draft and publish on all three.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "How it works in play",
+      "text": "Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidden quest: the quest appeared under In Progress, set active, with its objective in the story. No offer card.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "How it works in play",
+      "text": "- On the same turn, another authored quest that was on offer also became accepted, and an offer the narrator had made expired. The player's action that turn was \"I offer to help Oswin with his oar\" and the other quest's offer card was on screen; this repeated in a second test. A later `quest-accept` on an action that only asked a question (\"I ask Bram about the lost buoy\") left another open offer alone. So the player's words can accept an open offer on their own.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "How it works in play",
+      "text": "- `quest-plan` on a quest that was already accepted changed nothing (see `quest-plan`).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Pitfalls",
+      "text": "- A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Pitfalls",
+      "text": "- Keep the trigger's keywords away from phrases such as \"I'll help\" if other quests are on offer; the player's wording may accept them too.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Pitfalls",
+      "text": "- Use `quest-init` instead when the player should get a \"New Quest\" card and a choice.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-accept",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. The patch notes pair `quest-accept` with quests that start accepted (alpha 2026-09-10; prod 2026-09-21 gave creators control over when quests become available or accepted).",
+      "evidence": "patch",
+      "date": "2026-09-21",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/quest-accept.html",
+    "overview": "../../../effects.html#e-quest-accept"
+  }
+}

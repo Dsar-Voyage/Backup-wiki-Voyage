@@ -1,0 +1,107 @@
+{
+  "slug": "portrait-swaps",
+  "title": "Portrait swaps: changing an NPC's picture during play",
+  "section": "engine",
+  "branches": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "verified": "2026-12-08",
+  "summary": "How the npc-portrait trigger effect changes an NPC's picture in play, what link it needs, and how to pair a swap with the story.",
+  "evidence": [
+    {
+      "text": "Validator effect list for TriggerDefinition and QuestTrigger effects on each branch, 2026-12-08",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Starter world NPC and trigger records validated at the draft and publish stages, production, 2026-12-08",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Field survey of NPC and TriggerDefinition fields in 2 real worlds read through the production host, 2026-12-08",
+      "kind": "survey",
+      "label": "Field survey",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Official agent guide for each branch, direct image upload flow section, fetched 2026-12-08",
+      "kind": "official",
+      "label": "Official docs",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Jul 13, Sep 14, Sep 15 and Oct 21, 2026), Production (Sep 21 and Oct 26, 2026)",
+      "kind": "patch",
+      "label": "Patch note — not yet tested",
+      "dates": [
+        "2026-10-21",
+        "2026-10-26"
+      ]
+    },
+    {
+      "text": "Validator condition probe (conditions.json) on prod, beta and alpha, 2026-12-08, and POST /validate of a time-of-day swap and an npc-relationship-stage condition on the starter world, draft and publish, all three branches, 2026-12-08",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-12-08",
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Validator runs at the draft and publish stages on npc-portrait operators and link forms, Oct 2026",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-10"
+      ]
+    },
+    {
+      "text": "POST /validate of the NPC portraits field and npc-portrait effects that name a key, starter world, draft and publish, prod, beta and alpha, 2026-12-08: object of strings, at most 8, exact keys, 8 candidate starting-portrait field names unknown",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Voyage patch notes on named portraits: Production (Oct 26, Nov 2, Nov 17), Beta (Oct 23, Nov 16), Alpha (Oct 23, Nov 16, 2026)",
+      "kind": "patch",
+      "label": "Patch note — not yet tested",
+      "dates": [
+        "2026-11-16"
+      ]
+    },
+    {
+      "text": "Server rewrite of record image links to short uploads/ links seen on GET after compatibility revision 22, Nov 2026",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-11"
+      ]
+    },
+    {
+      "text": "Player reports of outfits that stopped changing, compared by branch, Nov 2026",
+      "kind": "tested",
+      "label": "Tested in play",
+      "dates": [
+        "2026-11"
+      ]
+    }
+  ],
+  "markdown": "portrait-swaps.md",
+  "html": "../articles/portrait-swaps.html",
+  "body": "An NPC's picture does not have to stay the same all game. A trigger can swap it when the story calls for it: a uniform at school, a bandaged arm after a fight, or a new look after a transformation. This article covers how the swap works and what tends to go wrong.\n\n## The npc-portrait effect\n\nThe validator's effect list has this shape for both `TriggerDefinition` and `QuestTrigger` effects:\n\n```text\n({ operator: \"set\", value: string } & { type: \"npc-portrait\", npc: string })\n```\n\nIn a world document, that looks like this:\n\n```json\n{\n  \"type\": \"npc-portrait\",\n  \"npc\": \"npc00001\",\n  \"operator\": \"set\",\n  \"value\": \"https://images.aidungeon.com/user_content/<your image>\"\n}\n```\n\n- `npc` is the NPC's entity id.\n- `operator` is always `\"set\"`. In our October 2026 validator runs, `\"clear\"` and `\"reset\"` were rejected.\n- `value` is the new picture's link, or the key of one of the NPC's named portraits (below).\n\nPatch notes added the effect on alpha on [September 14](../alpha/changelog.html#r-1549224253537263636) and on production on [September 21](../prod/changelog.html#r-1551680245076074636), 2026. Since [September 15](../alpha/changelog.html#r-1549575096572842184) (alpha), the link can be up to 512 characters.\n\nThere is no undo. To go back, set the original picture again with a second swap.\n\n## Named portraits\n\nStudio can hold up to eight named portraits per NPC, with a starting portrait, and triggers can switch between them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067); [Beta, October 23](../beta/changelog.html#r-1563307165496770641); [Alpha, October 23](../alpha/changelog.html#r-1563344169684967454)). In the world file they are the NPC's `portraits` field, an object that maps each portrait's name to its link. A trigger then switches by name:\n\n```json\n\"npc00001\": {\n  \"id\": \"npc00001\",\n  \"components\": {\n    \"NPC\": {\n      \"name\": \"Mara Venn\",\n      \"basicInfo\": \"The innkeeper of the Lantern Inn.\",\n      \"currentLocation\": \"loc00001\",\n      \"currentArea\": \"area0002\",\n      \"faction\": \"fact0001\",\n      \"worldVoiceId\": \"voic0001\",\n      \"type\": \"ntyp0001\",\n      \"portraits\": {\n        \"Evening\": \"https://images.aidungeon.com/user_content/<evening look>\"\n      }\n    }\n  }\n}\n```\n\n```json\n{ \"type\": \"npc-portrait\", \"npc\": \"npc00001\", \"operator\": \"set\", \"value\": \"Evening\" }\n```\n\nThis NPC and a trigger with that effect validated at draft and publish on prod, beta and alpha with no errors or warnings. What else the validator said, the same on all three branches:\n\n- **Shape.** `portraits` is an object of strings. An array or a number fails with ``Expecting NPCPortraits (at most 8 named portraits)``, and an object as a value fails with ``Expecting string``. An empty object validated.\n- **At most eight.** Eight entries validated; nine failed with the same \"at most 8\" error.\n- **Keys must match exactly.** A key the NPC does not have, the right key in other letter case (`\"evening\"`), or a key on an NPC with no `portraits` fails with the invariant `trigger-npc-portrait-url`: \"npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits.\" Keys may contain spaces. A full link still works on an NPC that has named portraits.\n- **The links inside are not checked.** A short `uploads/...` link, a link on another host and an empty string all validated as `portraits` values. Validation does not prove they display, so use uploaded, approved images as for any portrait.\n- **No starting-portrait field found.** Eight likely names, such as `startingPortrait`, `defaultPortrait` and `activePortrait`, each drew `game-state.schema.unknown-field`. We did not find how the file marks the starting portrait.\n- **NPCs only.** `portraits` on a `PremadeCharacter` drew `unknown-field`.\n\nPublishing prepares visual novel cutouts for named portraits ahead of time, so the first switch does not wait; existing worlds get this when they are republished ([Prod, November 17](../prod/changelog.html#r-1572338754666889256); [Beta, November 16](../beta/changelog.html#r-1572029541562716392); [Alpha, November 16](../alpha/changelog.html#r-1572046889065644044)). The Studio Agent can create and switch named portraits too ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). We have not tested a switch by key in play.\n\n## Use the full official link\n\nWhen `value` is a link rather than a named-portrait key, it must be a full Latitude-hosted image link that starts with `https://images.aidungeon.com/user_content/`. In October 2026, a short `uploads/...` link and links on any other host failed validation at both the draft and publish stages. The validator reported the invariant `trigger-npc-portrait-url`.\n\nThis matters when you swap back. An NPC's own picture lives in its record's `portraitUrl` field. Record image fields are stored as short links, but the effect needs the full link. Write the full form of the original picture into the swap-back effect, or store the everyday picture as a named portrait too and swap back by its key.\n\nThe image must also be uploaded and approved for this world first. Use the `NPC_PORTRAIT` upload target, which needs at least 600 x 600 pixels and recommends 750 x 1000. Approval is per world, and uploads have a daily cap. See [Images and uploads](../engine/images-uploads.md).\n\n## Pair every swap with a story note\n\nThe swap changes what players see. To make the narrator mention the new look, add a short `story` effect to the same trigger so the story shows the change once. After the story has shown a change, it carries forward.\n\nName the NPC in the note. A note that describes someone without a name can make Voyage create a stand-in NPC card. See [NPC records](../engine/npc-records.md).\n\nHere is a one-time swap that uses the starter world's ids:\n\n```json\n{\n  \"name\": \"Mara after the harbor fire\",\n  \"recurring\": false,\n  \"conditions\": [\n    { \"type\": \"story\", \"query\": \"Mara Venn is hurt in the harbor fire\" }\n  ],\n  \"effects\": [\n    {\n      \"type\": \"npc-portrait\",\n      \"npc\": \"npc00001\",\n      \"operator\": \"set\",\n      \"value\": \"https://images.aidungeon.com/user_content/<bandaged look>\"\n    },\n    {\n      \"type\": \"story\",\n      \"instruction\": \"Mara Venn's left arm is bandaged and her apron is scorched from the harbor fire.\"\n    }\n  ]\n}\n```\n\n## When to swap\n\nTypical uses:\n\n- **Outfits for situations.** A uniform in class, casual clothes off duty, armor on patrol.\n- **Aftermath.** An injury, torn clothes, or soot after a story event.\n- **Growth or transformation.** A new look after a time skip, a curse, or a power-up.\n\nPick a condition that matches the moment:\n\n- **Story conditions.** [`story`](../conditions.html#c-story) with a `query`, as in the starter world's trigger, or [`action`](../conditions.html#c-action).\n- **NPC state.** [`npc-health`](../conditions.html#c-npc-health), [`npc-in-party`](../conditions.html#c-npc-in-party), [`npc-in-scene`](../conditions.html#c-npc-in-scene), [`npc-location`](../conditions.html#c-npc-location) and [`npc-relationship`](../conditions.html#c-npc-relationship) are in the validator's condition list on all three branches.\n- **Relationship stage.** [`npc-relationship-stage`](../conditions.html#c-npc-relationship-stage) is in the validator's condition list on all three branches, and a direct check accepted it: `{\"type\": \"npc-relationship-stage\", \"npc\": \"npc00001\", \"operator\": \"equals\", \"value\": \"Friendly\"}` validated at draft and publish. The value must be a stage name from the world's `relationshipStages`; an unknown name drew the warning `game-state.invariant.invalid-reference`. Stage rules and renaming are in [Relationship stages](../guides/factions-and-lore.md#relationship-stages). The notes added it on alpha on [July 13](../alpha/changelog.html#r-1526332385954893985).\n- **Time of day.** [`time-of-day`](../conditions.html#c-time-of-day) is accepted on prod, beta and alpha. See [Time and the clock](../engine/time-and-clock.md).\n- **Quest progress and stored values.** [`quest-status`](../conditions.html#c-quest-status) takes a `questId`, and [`read-boolean`](../conditions.html#c-read-boolean) and the other `read-*` conditions take a `key` that other triggers stored.\n\nThis evening outfit swap validated at the draft and publish stages on prod, beta and alpha:\n\n```json\n{\n  \"name\": \"Mara evening dress\",\n  \"recurring\": false,\n  \"conditions\": [\n    { \"type\": \"time-of-day\", \"operator\": \"equals\", \"value\": \"evening\" }\n  ],\n  \"effects\": [\n    {\n      \"type\": \"npc-portrait\",\n      \"npc\": \"npc00001\",\n      \"operator\": \"set\",\n      \"value\": \"https://images.aidungeon.com/user_content/<evening look>\"\n    },\n    { \"type\": \"story\", \"instruction\": \"Mara Venn has changed into her evening dress.\" }\n  ]\n}\n```\n\nValidation shows the shape is right, not how it plays. A one-shot like this swaps once; to swap back in the morning, add a second trigger.\n\n## Bigger changes: stage records\n\nA swap changes only the picture. An NPC's authored text stays fixed during play, and triggers cannot change its level or tier. For real growth, author a separate stage record with its own text and picture, and swap it in with triggers. See [NPC records](../engine/npc-records.md) and [The scene strip and NPC placement (v38)](../engine/scene-strip.md).\n\n## Keep the checks cheap\n\nOutfit swaps tempt you to check every NPC every turn. Scripts in one phase share a time budget, and very large worlds can see scripts killed mid-turn. Keep every-turn checks few. Prefer typed conditions and one-shot triggers (`recurring: false`) for changes that happen once. See [Script kills and the object budget](../engine/script-kills.md) and [Trigger recipes](../guides/trigger-recipes.md).\n\n## If a swap seems stuck\n\nIn November 2026, players on beta and alpha reported outfits that stopped changing more often than players on production. If a player reports a stuck picture, ask which branch they play on before you change the world.\n\n## Summary\n\n- `{\"type\": \"npc-portrait\", \"npc\": \"<npc id>\", \"operator\": \"set\", \"value\": \"<image link>\"}` changes an NPC's picture. `\"set\"` is the only operator.\n- The link must be a full `https://images.aidungeon.com/user_content/...` link, up to 512 characters, uploaded and approved for this world. Short `uploads/...` links fail validation.\n- Named portraits are the NPC's `portraits` object (name to link, at most eight). An `npc-portrait` effect can set one by its exact key instead of a link.\n- To swap back, set the original picture again, using its full link or a named-portrait key.\n- Pair each swap with a `story` note that names the NPC, so the narrator shows the change once.\n- For text, level, or tier changes, swap in a stage record. Keep every-turn checks few, and ask which branch a player is on when a swap seems stuck.\n\n**Read more:** [Images and uploads](../engine/images-uploads.md), [NPC records](../engine/npc-records.md), [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md), [Time and the clock](../engine/time-and-clock.md), [Trigger recipes](../guides/trigger-recipes.md)."
+}

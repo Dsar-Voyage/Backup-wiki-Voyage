@@ -1,0 +1,207 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "lose-game",
+  "fields": [
+    {
+      "name": "endScope",
+      "kind": "enum",
+      "options": [
+        "game",
+        "players"
+      ],
+      "optional": true
+    },
+    {
+      "name": "othersOutcome",
+      "kind": "enum",
+      "options": [
+        "won",
+        "lost",
+        "ended"
+      ],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "endScope",
+          "kind": "enum",
+          "options": [
+            "game",
+            "players"
+          ],
+          "optional": true
+        },
+        {
+          "name": "othersOutcome",
+          "kind": "enum",
+          "options": [
+            "won",
+            "lost",
+            "ended"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "lose-game"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ type: \"lose-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/lose-game.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "What it is",
+      "text": "Ends the game from a trigger as a loss. Use it for a defeat condition such as the player's health reaching zero or a failed deadline.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Where it lives",
+      "text": "A trigger effect, valid in `TriggerDefinition.effects`, `QuestTrigger` effects and a quest's `onCompleteEffects`. The closing text comes from the `lose` instructions in `initialGameState.endGame`. Siblings: `win-game` and `end-game`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Fields",
+      "text": "The alpha validator accepts lose-game with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Shape",
+      "text": "Other values fail with `game-state.schema.invalid-value`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Shape",
+      "text": "Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from the wiki article: condition `player-resource` on `health` with `lessThanOrEqual` 0, effect `{ \"type\": \"lose-game\" }`; it validated at the draft and publish stages on all three branches. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "How it works in play",
+      "text": "- Tested on a private production test world (engine v38), Dec 8-9, 2026: `lose-game` used the `lose` instruction text, whose requested closing sentence became the last line of the final story. The game then showed a \"You Lost\" banner with \"Click to play again\" and a Play Again button; the Abilities, Skills and Items buttons disappeared. After any ending the send button was disabled.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "How it works in play",
+      "text": "- Permadeath is a separate route (a player at 0 health with `permadeath` true ends with the `lose` instructions too); see the endings system doc.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `endScope` and `othersOutcome` (multiplayer, not tested by this library).",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Pitfalls",
+      "text": "- A health check: no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Pitfalls",
+      "text": "- Wrong enum value: `game-state.schema.invalid-value`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "lose-game",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha. Announced with End of Game Rules on alpha July 15 and beta July 20, 2026.",
+      "evidence": "patch",
+      "date": "2026-07-20",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/lose-game.html",
+    "overview": "../../../effects.html#e-lose-game"
+  }
+}

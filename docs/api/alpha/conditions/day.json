@@ -1,0 +1,276 @@
+{
+  "branch": "alpha",
+  "kind": "condition",
+  "type": "day",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "equals",
+        "notEquals",
+        "greaterThan",
+        "lessThan",
+        "greaterThanOrEqual",
+        "lessThanOrEqual"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEqual",
+            "lessThanOrEqual"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "day",
+        "operator": "greaterThanOrEqual",
+        "value": 3
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"equals\" | \"notEquals\" | \"greaterThan\" | \"lessThan\" | \"greaterThanOrEqual\" | \"lessThanOrEqual\"), value: number } & { type: \"day\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/day.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "day",
+      "section": "What it is",
+      "text": "Compares the in-game day counter (\"Day N\"). Use it for calendar events, day windows that keep a script asleep, and deadlines.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the day effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Fields",
+      "text": "The alpha validator accepts day with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Shape",
+      "text": "- `type`: `\"day\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Shape",
+      "text": "- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Shape",
+      "text": "- `value`: number, required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, Dec 8-9, 2026): a planning-phase script saw the day from before the turn's time change, and a state-phase script saw it after. On a \"I sleep until morning\" turn the planning line read day 1 and the state line day 2.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "How it works in play",
+      "text": "- Tested (Sep 2026): the day counter held at Day 1 across about 800 km of flight; the narration of time passing is what moves it.",
+      "evidence": "tested",
+      "date": "2026-09",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "How it works in play",
+      "text": "- A typed day window on a dispatcher keeps it asleep outside its rows (field notes, v37, 2026-10).",
+      "evidence": "tested",
+      "date": "2026-10",
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "How it works in play",
+      "text": "- A state-phase script cannot see last turn's day once the planning phase changed it; keep your own copy of last turn's value.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "How it works in play",
+      "text": "Still needs a live test: typed condition (not script `check`) in planning vs state phase on v38.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Pitfalls",
+      "text": "- The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. Fix: set `day` from the world calendar after any trigger that moves it.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Pitfalls",
+      "text": "- A script killed mid-turn once left the clock about 20 days behind the story. Fix: give the clock a catch-up path.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "day",
+      "section": "Branch notes",
+      "text": "- Patch notes: alpha Oct 21-22, beta Oct 23, prod Oct 26, 2026 (triggers can check and set time of day and the day counter).",
+      "evidence": "patch",
+      "date": "2026-10-26",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/conditions/day.html",
+    "overview": "../../../conditions.html#c-day"
+  }
+}

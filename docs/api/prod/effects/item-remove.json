@@ -1,0 +1,201 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "item-remove",
+  "fields": [
+    {
+      "name": "item",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "target",
+      "kind": "enum",
+      "options": [
+        "allPlayers",
+        "satisfyingPlayers"
+      ],
+      "optional": true
+    },
+    {
+      "name": "quantity",
+      "kind": "number",
+      "options": [],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "item",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        },
+        {
+          "name": "quantity",
+          "kind": "number",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "item-remove",
+        "item": "item0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"item-remove\", item: string } & Partial<{ quantity: (number | <function1>) }>)"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/item-remove.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "What it is",
+      "text": "Takes an authored item from the players from a trigger, quest or event reward. Use it for shop prices, trade-ins and cleanup of duplicate items.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Where it lives",
+      "text": "A trigger effect, valid in `TriggerDefinition.effects`, `QuestTrigger` effects and `onCompleteEffects` of a `Quest` or `NarrativeEvent`. `item` is an `ItemDefinition` id.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Fields",
+      "text": "The prod validator accepts item-remove with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "How it works in play",
+      "text": "- v37 production play, Oct 2026: used as a cleanup (a \"one of each\" trigger: `player-item` of at least 2, then `item-remove` 1) because the narrator also hands out items, and in shops together with `item-add` (the shop charged twice when the engine's own item update read the same purchase).",
+      "evidence": "tested",
+      "date": "2026-10",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "How it works in play",
+      "text": "- Not tested yet: what happens when the player holds fewer than `quantity` (does it clamp or do nothing), `target` with several players, and v38.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Pitfalls",
+      "text": "- Missing item id or an item name: warning, `triggerDefinitions.<id> references missing items`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Pitfalls",
+      "text": "- Double charge in shops: let the trigger own the whole purchase or pull it.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-10-24 prod v37 (cleanup use); v38 not tested"
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Pitfalls",
+      "text": "- A status that arrives with an item (a license): remove the previous version in the same trigger that grants the new one.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-10-24 prod v37 (cleanup use); v38 not tested"
+    },
+    {
+      "page": null,
+      "item": "item-remove",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha; announced together with `item-add` (alpha Oct 16, prod Oct 23, 2026).",
+      "evidence": "patch",
+      "date": "2026-10-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/item-remove.html",
+    "overview": "../../../effects.html#e-item-remove"
+  }
+}

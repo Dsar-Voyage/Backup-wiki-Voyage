@@ -1,0 +1,207 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "quest-complete",
+  "fields": [
+    {
+      "name": "questId",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "questId",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "quest-complete",
+        "questId": "ques0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"quest-complete\", questId: string }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/quest-complete.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "What it is",
+      "text": "A trigger effect that completes a quest. A creator uses it to close a quest when an event or a flag shows its goal was reached, independent of the quest's own `completionCondition`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition` or `QuestTrigger`. `questId` is a `Quest` id. The quest's `onCompleteEffects` run when it completes (follow-up quests, events, rewards, an ending).",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Fields",
+      "text": "The beta validator accepts quest-complete with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "How it works in play",
+      "text": "Tested on a private production test world, engine v38 (Dec 8-9, 2026):",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "How it works in play",
+      "text": "- On an accepted quest, it completed the quest, gave XP (357 for one quest) and showed a \"Quest Completed\" card.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "How it works in play",
+      "text": "- On a quest that was only on offer (`available`), the trigger fired but the quest stayed `available` and its offer card came back. After the player accepted it, the same trigger completed it. So a quest must be accepted first.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "How it works in play",
+      "text": "- In the same test, completing both authored quests of an arc left the arc `active`; the effect does not end an arc.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "How it works in play",
+      "text": "- the field notes' patterns use one `quest-complete` per closer trigger for events with several endings.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Pitfalls",
+      "text": "- Completing an `available` quest does nothing, and the offer card reappears. Run `quest-accept` first, or let the player accept.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Pitfalls",
+      "text": "- No effect fails, abandons, expires or rejects a quest: `quest-fail`, `quest-abandon`, `quest-expire` and `quest-reject` are not in the validator's lists.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Pitfalls",
+      "text": "- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "quest-complete",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. Completion rewards: the quest's `onCompleteEffects` can hold a `win-game` effect to end the game (validated draft and publish, all branches, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/quest-complete.html",
+    "overview": "../../../effects.html#e-quest-complete"
+  }
+}

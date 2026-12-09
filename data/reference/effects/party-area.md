@@ -1,0 +1,67 @@
+---
+id: effect/party-area
+kind: effect
+title: "party-area"
+branches: [prod, beta, alpha]
+status: tested
+tested: 2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated
+updated: 2026-12-09
+published_because: [tested]
+wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
+---
+# party-area
+
+## What it is
+
+Moves the party to another area of its current location from a trigger. Use it for scripted scene changes inside a place.
+
+## Where it lives
+
+A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It moves the party's current area in game state. The matching condition is `party-area`.
+
+## Shape
+
+| Field | Type | Required | Values |
+| --- | --- | --- | --- |
+| `type` | string | yes | `"party-area"` |
+| `operator` | enum | yes | `set` only |
+| `value` | string | yes | An area id |
+
+```json
+{ "type": "party-area", "operator": "set", "value": "area0002" }
+```
+
+Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).
+
+## How it works in play
+
+- v37 production play, 2026-11-17: a typed `party-area` effect lost to the narrator's own `<arrival>` into another area on the same turn.
+- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead.
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: from the wilderness, a planning-phase trigger set `party-area` alone to an area of another location (the Toll Booth of Heron Ferry), with the action text "I wander off toward the toll booth." The party ended at Heron Ferry, Toll Booth (header, `party-location` and `party-area` all agreed, Travel Update "The party has arrived at Heron Ferry."). But a planning-phase script that ran before this trigger already read Heron Ferry and the Toll Booth, so the engine's own travel did the trip; the effect alone was not isolated.
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see [party-location](party-location.md)).
+- Not tested yet: the effect alone with no competing travel or arrival (action text "I wait"), on v38, and alone to an area of a different location.
+
+## Pitfalls
+
+- **The narrator can override it** by writing its own arrival into another area on the same turn, or by keeping the party where it was (alpha v39).
+- **Value is an id.** An area id from another location was not probed; check it in a test before relying on it.
+- **Do not key one-shot moves on the old area;** use `party-location`.
+
+## Branch notes
+
+Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announcement note for this effect.
+
+## Related
+
+- [`party-area` condition](../conditions/party-area.md)
+- [`party-location`](party-location.md)
+- [`npc-placement`](npc-placement.md) (moves NPCs, not the party)
+- [Trigger phases](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html)
+- [Places](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html)
+
+## Evidence
+
+- Validator probe: this example sent alone to `POST /validate` on the starter world's trigger, prod, beta and alpha, Dec 8, 2026 (wiki `docs/api/effects.json`, `sources/<branch>/examples/effects.json`).
+- Wiki the “Trigger phases and same-turn order” article: player movement runs before triggers (live play and validator, Sep-Dec 2026).
+- Live test: production v37, Nov 17, 2026 (field notes: typed `party-area` loses to the narrator's `<arrival>`).
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: area of another location set alone after the engine had already traveled there; a set the narration denied did not stick.

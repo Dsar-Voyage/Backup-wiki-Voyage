@@ -1,0 +1,210 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "write-number",
+  "fields": [
+    {
+      "name": "key",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "key",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "write-number",
+        "key": "festivalOpened",
+        "operator": "add",
+        "value": 1
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"write-number\", key: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/write-number.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "What it is",
+      "text": "A trigger effect that stores or changes a number under a key of your choosing. A creator uses it for counters (rounds, days, steps) that other triggers read with a `read-number` condition.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`, or pushed by a script. The matching condition is `read-number`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Fields",
+      "text": "The beta validator accepts write-number with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08; the probe example used `add` 1). The step-counter recipe in the wiki uses `set` with a `read-number equals` condition.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "How it works in play",
+      "text": "Tested (Oct-Dec 2026, about 50 test games of a multi-round event, plus date-tracking runs): a step counter advanced by one end-of-step trigger per step (`write-number set` to the next step) with a note trigger per step gated on `read-number equals`. A missing storage key reads as 0. Typed writes are not visible to same-turn conditions (see `write-boolean`). A script that must decide should write storage and also push the same `write-number` as an effect object; effect objects apply after all scripts.",
+      "evidence": "tested",
+      "date": "2026-12",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "How it works in play",
+      "text": "Not tested yet: `multiply` and `divide` (division by zero), and negative or fractional values.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Pitfalls",
+      "text": "- The counter moves on the next turn for other triggers' conditions, not the same turn.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Pitfalls",
+      "text": "- A script's direct storage write can be lost when a later script in the phase is killed; push the effect object too.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Pitfalls",
+      "text": "- Do not run narrator rules for multi-turn rosters; a counter plus per-step notes held where rules did not.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "write-number",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/write-number.html",
+    "overview": "../../../effects.html#e-write-number"
+  }
+}

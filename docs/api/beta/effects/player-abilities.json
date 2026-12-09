@@ -1,0 +1,206 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "player-abilities",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "add",
+        "remove"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "target",
+      "kind": "enum",
+      "options": [
+        "allPlayers",
+        "satisfyingPlayers"
+      ],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "remove"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-abilities",
+        "operator": "add",
+        "value": "abil0001"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "(Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-abilities\", operator: (\"add\" | \"remove\"), value: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/player-abilities.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "What it is",
+      "text": "A trigger effect that gives the player an ability or takes one away. A creator uses it to unlock a power at a story beat or a level, or to remove one after a curse or a loss.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (quest). `value` is the id of an `Ability` record.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Fields",
+      "text": "The beta validator accepts player-abilities with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Shape",
+      "text": "No source says which players an effect reaches when `target` is left out. It only matters with more than one player.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08). A starter-world trigger with `\"target\": \"satisfyingPlayers\"` and a `player-level` condition validated at draft and publish on all three branches (2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "How it works in play",
+      "text": "Not tested yet. Test: add an ability by trigger, open the Abilities panel, and check that the ability shows, that its requirements and cooldown still apply, and that `remove` takes it off again. Also test `satisfyingPlayers` against `allPlayers`, but only if multiplayer testing is ever allowed.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Pitfalls",
+      "text": "- A `value` that is not an Ability id is not an error. The validator warns `game-state.invariant.invalid-reference`; check the id yourself.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Pitfalls",
+      "text": "- `player-abilities` is not a condition type. The validator rejects it there (conditions for the player side are `player-level`, `skill-value`, `player-resource`, `player-traits`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Pitfalls",
+      "text": "- JSON has no function type, so the `<function1>` value the validator lists for other `player-*` effects does not apply here (`value` is a plain string).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-abilities",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. The patch notes say triggers can grant and remove abilities (prod 2026-10-27), for all players or only players who meet the trigger's conditions (alpha 2026-10-28).",
+      "evidence": "patch",
+      "date": "2026-10-28",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/player-abilities.html",
+    "overview": "../../../effects.html#e-player-abilities"
+  }
+}

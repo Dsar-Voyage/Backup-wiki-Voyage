@@ -1,0 +1,50 @@
+{
+  "slug": "item-tiers",
+  "title": "Item tiers are required",
+  "section": "reference",
+  "branches": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "verified": "2026-12-08",
+  "summary": "Since Voyage 2.54.7, your world must define item tiers under `itemSettings.tiers`.",
+  "branch": "prod",
+  "evidence": [
+    {
+      "text": "Validator errors and field probes, Nov 2026 (Voyage 2.54.7)",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-11"
+      ]
+    },
+    {
+      "text": "Blank-world itemSettings.tiers on prod, beta and alpha, fetched 2026-12-08",
+      "kind": "official",
+      "label": "Official docs",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "POST /validate of the starter world, draft and publish, prod, beta and alpha, 2026-12-08: an item with an unknown tier (valid, 1 warning item-tier), itemSettings without tiers and with empty tiers (errors item-tier), no itemSettings (schema errors)",
+      "kind": "validator",
+      "label": "Validator",
+      "dates": [
+        "2026-12-08"
+      ]
+    },
+    {
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Nov 2, Dec 2), Beta (Oct 29, Nov 30), Alpha (Oct 28, Nov 20, 2026)",
+      "kind": "patch",
+      "label": "Patch note — not yet tested",
+      "dates": [
+        "2026-11-20"
+      ]
+    }
+  ],
+  "markdown": "item-tiers.md",
+  "html": "../../articles/item-tiers.html",
+  "body": "Since Voyage 2.54.7, your world must define item tiers under `itemSettings.tiers`. Without them, the validator returns errors and your world fails validation. Existing worlds were migrated with 4 default tiers. If you rebuild a world from an older download, it lacks those tiers and fails until tiers are added.\n\nCreators can set their own tiers in Studio, with their own names, colors and estimated values, and players can filter their inventory by tier ([Prod, November 2](../prod/changelog.html#r-1566920885154349246); [Beta, October 29](../beta/changelog.html#r-1565491686082216067)). The alpha notes add value ranges and bonus limits to the Studio editor ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).\n\n## Validator errors\n\nWhen a world does not include `itemSettings.tiers`, the validator errors in order:\n\n- `\"Item tiers must be an object\"`\n- `\"Configure between 1 and 10 item tiers\"`\n\nYour world must configure between 1 and 10 item tiers under `itemSettings.tiers`. On 2026-12-08, this still held on prod, beta and alpha at the draft and publish stages:\n\n| What the world has | Result |\n| --- | --- |\n| `itemSettings` with no `tiers` | Invalid. Error code `item-tier`: \"Item tiers must be an object.\" |\n| `\"tiers\": {}` | Invalid. Error code `item-tier`: \"Configure between 1 and 10 item tiers.\" |\n| No `itemSettings` at all | Invalid. Two `game-state.schema.invalid-value` errors on `$.itemSettings`. |\n\n> **Warning**: A world rebuilt from an older download does not have the migrated default tiers. It fails validation until you add tiers.\n\n## Unknown tiers only warn\n\nAn item whose `tier` names a tier the world does not define no longer blocks anything. On 2026-12-08, an item with `\"tier\": \"mythril\"` validated at draft and publish on prod, beta and alpha with one warning:\n\n```text\nitem-tier: This tier is not configured. The item is treated as unclassified until the tier is restored.\n```\n\nThe notes match. Items with an unknown tier no longer block publishing or starting a game ([Prod, December 2](../prod/changelog.html#r-1577843894308306964)), and creators get a warning instead ([Beta, November 30](../beta/changelog.html#r-1577047371785703614)). On alpha, items keep their bonuses and value if their tier is missing ([Alpha, November 20](../alpha/changelog.html#r-1573447846185795615)).\n\nAn item with no `tier` field at all draws no warning. The starter world's item has none and validates clean.\n\n## Default migrated tiers\n\nExisting worlds were migrated with 4 default tiers, and the blank world on all three branches has the same 4. Each tier defines a key, display name, hex color, value range, generation setting and bonus policy:\n\n| Tier key | Display name | Color | Value range | Generation | `bonusPolicy.initialMaximumPicks` |\n| --- | --- | --- | --- | --- | --- |\n| `mundane` | Mundane | `#bcbcbc` | 1-100 | Allowed | 1 |\n| `artisan` | Artisan | `#2fb6ff` | 30-500 | Allowed | 2 |\n| `special` | Special | `#ce85ff` | 300-3000 | Allowed | 3 |\n| `legendary` | Legendary | `#ff7865` | 3000-10000 | Not allowed | 4 |\n\nIn this default set, `mundane`, `artisan`, and `special` have generation allowed. Only `legendary` has generation not allowed.\n\n## Tier fields and item assignment\n\nYou store each tier under its tier key inside `itemSettings.tiers`. You set an item's tier with its `tier` field, using that tier key. The rest of the item record is in [Items](../guides/items.md).\n\nThe following tier fields and limits are probed values:\n\n- `displayName`: 0-48 characters.\n- `color`: six-digit hex.\n- `description`: 1-2000 characters.\n- `rarityGuidance`: 1-2000 characters.\n- `generationAllowed`: boolean.\n- `valueRange`: `{min, max}` in world currency.\n- `bonusPolicy.initialMaximumPicks`: optional.\n\nHere is the structure of the `mundane` tier using its migrated default values and the probed fields:\n\n```json\n{\n  \"itemSettings\": {\n    \"tiers\": {\n      \"mundane\": {\n        \"displayName\": \"Mundane\",\n        \"color\": \"#bcbcbc\",\n        \"description\": \"<1-2000 characters>\",\n        \"rarityGuidance\": \"<1-2000 characters>\",\n        \"generationAllowed\": true,\n        \"valueRange\": {\n          \"min\": 1,\n          \"max\": 100\n        }\n      }\n    }\n  }\n}\n```\n\nFor item records, tier-based item art, how the AI picks a tier and value for new items, and reward caps, see [Items](../guides/items.md).\n\n## Unknown field warnings in Voyage 2.54.7\n\nIn the same release, three fields became `\"unknown field\"` warnings:\n\n- `itemSettings.itemValueVariation`\n- `lootValueMultiplier`\n- `lootValueVariability`\n\nIf your world still includes any of these fields, they produce `\"unknown field\"` warnings.\n\n## Summary\n\n- A world without `itemSettings.tiers` fails with the validator errors `\"Item tiers must be an object\"` and then `\"Configure between 1 and 10 item tiers\"`. This still held on all three branches on 2026-12-08.\n- An item whose `tier` is not configured is only a warning (`item-tier`) since the late-November notes; an item with no `tier` draws nothing.\n- Existing worlds were migrated with 4 default tiers (`mundane`, `artisan`, `special`, and `legendary`), the same as the blank world, while worlds rebuilt from older downloads lack them and fail until tiers are added.\n- Probed tier fields are `displayName` (0-48 characters), `color` (six-digit hex), `description` (1-2000 characters), `rarityGuidance` (1-2000 characters), `generationAllowed` (boolean), `valueRange` (`{min, max}` in world currency), and optional `bonusPolicy.initialMaximumPicks`.\n- You set an item's tier with its `tier` field using the tier key. Studio has a tier editor.\n- In Voyage 2.54.7, `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability` became `\"unknown field\"` warnings.\n\n**Read more:** [Items](../guides/items.md), [Limits](../reference/limits.md), [itemSettings](../prod/settings/itemSettings.html)."
+}

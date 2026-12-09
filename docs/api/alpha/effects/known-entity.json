@@ -1,0 +1,262 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "known-entity",
+  "fields": [
+    {
+      "name": "entity",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set",
+        "toggle"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "boolean",
+      "options": [],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "entity",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "toggle"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "known-entity",
+        "entity": "loc00001",
+        "operator": "set",
+        "value": true
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"known-entity\", entity: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/known-entity.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "What it is",
+      "text": "Marks a realm, region, location, faction or NPC as known or unknown to the party. Use it to reveal a place or character at a story beat.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It sets the live known flag whose starting value is `initialKnown` (on alpha, `Discovery.initialKnown`). The `known-entity` condition reads it. On alpha the effect does not rewrite `Discovery.initialKnown` in the save (live play, Dec 9, 2026).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Fields",
+      "text": "The alpha validator accepts known-entity with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. An area id draws a warning (below). One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "How it works in play",
+      "text": "- Live prod v38 test, Dec 2026: `set` false on a location the party had already seen changed nothing visible; it stayed in the journal. To take a location away use `location-hidden`.",
+      "evidence": "tested",
+      "date": "2026-12",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "How it works in play",
+      "text": "- Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "How it works in play",
+      "text": "- Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "How it works in play",
+      "text": "- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `set` true on an unknown location from a typed (planning-phase) trigger. A planning-phase `known-entity` condition read false on that same turn and true on the next turn and every later turn. After the turn the map named the location (one \"Unknown\" pin took its name). No discovery card or notice appeared. The save's `Discovery.initialKnown` stayed false.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": "v39",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `toggle`, `set` true on a faction or NPC from a trigger, and `set` true on a region on alpha.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Pitfalls",
+      "text": "- An area id draws the warning `game-state.invariant.invalid-reference`: \"references missing known NPCs, factions, realms, regions, or locations\". It is only a warning, so the world still validates and the effect points at nothing.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Pitfalls",
+      "text": "- Hidden wins over known. A known but hidden location stays off the map and journal; use `location-hidden`.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Pitfalls",
+      "text": "- Realms and regions have no hidden effect; `known-entity` is the only trigger control.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Pitfalls",
+      "text": "- Same-turn reads: a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Pitfalls",
+      "text": "- No notice: the reveal is silent (no card); have the story or a story note say what the party learned.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38; 2026-12-09 alpha v39 (rev 3)"
+    },
+    {
+      "page": null,
+      "item": "known-entity",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha. On alpha the starting flag moves into the `Discovery` component (`initialKnown`); the effect is unchanged, and live play on alpha v39 (Dec 9, 2026) matched prod. Related notes: region discovery by mention (alpha Oct 28, beta Oct 29, prod Nov 2, 2026).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v39",
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/known-entity.html",
+    "overview": "../../../effects.html#e-known-entity"
+  }
+}

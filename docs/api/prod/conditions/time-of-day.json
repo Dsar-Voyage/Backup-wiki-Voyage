@@ -1,0 +1,274 @@
+{
+  "branch": "prod",
+  "kind": "condition",
+  "type": "time-of-day",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "equals",
+        "notEquals",
+        "contains",
+        "notContains",
+        "regex"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "regex"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "time-of-day",
+        "operator": "equals",
+        "value": "evening"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"equals\" | \"notEquals\" | \"contains\" | \"notContains\" | \"regex\"), value: string } & { type: \"time-of-day\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/time-of-day.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "What it is",
+      "text": "Compares the time-of-day band. Use it for night-only scenes, shop hours and swapping images or portraits by time.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the time-of-day effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Fields",
+      "text": "The prod validator accepts time-of-day with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Shape",
+      "text": "- `type`: `\"time-of-day\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Shape",
+      "text": "- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Shape",
+      "text": "- `value`: string, required. The seven bands are `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "How it works in play",
+      "text": "- Round 5 (2026-12-09, prod v38): a night image does not switch back by itself. A place with only a night `location-image` trigger kept the night image the next morning and on return. A paired morning trigger restored the day image. A trigger with only a `time-of-day` condition fires every matching turn wherever the party is and still changes the named place; add `party-location` to limit it. The area image switched to night; its return to day was not confirmed on screen (crossfade still running).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "How it works in play",
+      "text": "- Tested (v38, prod, Dec 8-9, 2026): setting time-of-day to night held on the next turn. Narration of hours passing moved Noon to Afternoon; \"I wait for one hour\" moved morning to noon.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "How it works in play",
+      "text": "- Tested (v38): the planning phase sees the band from before the turn's change, the state phase after it.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "How it works in play",
+      "text": "- Tested (field notes, v36-v37): the band follows the prose; the opening names it (Morning if it names none); distance does not move it.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "How it works in play",
+      "text": "Still needs a live test: regex over bands; midnight vs night boundary.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Pitfalls",
+      "text": "- The validator has no `season` or `weather` condition type. Fix: track them with `read-string`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Pitfalls",
+      "text": "- Field notes written in Oct 2026 (v36-v37) say no effect sets the band. That was before trigger time controls reached prod on Oct 26, 2026; on v38 the `time-of-day` effect works (see Branch notes).",
+      "evidence": "tested",
+      "date": "2026-10-26",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "time-of-day",
+      "section": "Branch notes",
+      "text": "- Source conflict: field notes (v36-v37, before Oct 26) say no effect sets time of day; the patch notes (alpha Oct 22, prod Oct 26) and the v38 live test say it can be set. Live play on v38 supports the effect.",
+      "evidence": "tested",
+      "date": null,
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    }
+  ],
+  "links": {
+    "html": "../../../prod/conditions/time-of-day.html",
+    "overview": "../../../conditions.html#c-time-of-day"
+  }
+}

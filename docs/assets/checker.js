@@ -13,9 +13,64 @@
   const out = document.getElementById('checker-results');
   const root = document.body.dataset.root || './';
 
-  const SEVERITY = {error: 0, warning: 1, info: 2};
+  const SEVERITY = {error: 0, warning: 1, recommendation: 2, info: 3};
   const PORTRAIT_PREFIX = 'https://images.aidungeon.com/user_content/';
-  const LABEL = {error: 'Error', warning: 'Warning', info: 'Note'};
+  const OFFICIAL_IMAGE_HOST = /^https:\/\/images\.aidungeon\.com\//;
+  const LABEL = {error: 'Error', warning: 'Warning', recommendation: 'Recommendation', info: 'Note'};
+
+  // ---- rule data kept here (build_site.py does not supply it) -----------------------------------------
+  // Evidence links for rules that api/checker.json's `rules` map does not list. Each points at the article that
+  // holds the rule's evidence; DATA.rules wins when it has the rule.
+  const RULE_LINKS = {
+    'unknown-types': {url: 'conditions.html', label: 'Trigger conditions'},
+    'npc-selector': {url: 'articles/trigger-recipes.html#11-act-only-on-the-npcs-that-matched', label: 'Recipe: act only on the NPCs that matched'},
+    'success-level-story': {url: 'articles/trigger-phases.html#the-action-success-level-condition', label: 'Read: The action-success-level condition'},
+    'success-level-name': {url: 'articles/skill-checks.html#reacting-to-the-tier-action-success-level', label: 'Read: Reacting to the tier'},
+    'success-tier-image': {url: 'articles/skill-checks.html#tier-errors', label: 'Read: Success tier errors'},
+    'location-image': {url: 'articles/places.html#changing-a-place-s-image', label: 'Read: Changing a place’s image'},
+    'music': {url: 'articles/music-and-audio.html#what-the-validator-checks-on-links', label: 'Read: Music and audio'},
+    'publish-limits': {url: 'articles/limits.html#text-fields', label: 'Read: Limits'},
+    'trigger-refs': {url: 'articles/v38-entities.html#scripts-and-typed-references', label: 'Read: Working with the v38 entity format'},
+    'event-status': {url: 'articles/narrative-events.html#reading-an-event-s-status', label: 'Read: Reading an event’s status'},
+    'effect-cap': {url: 'articles/trigger-scripts.html#effect-cap-per-trigger', label: 'Read: Effect cap per trigger'},
+    'every-turn-scripts': {url: 'articles/trigger-recipes.html#8-keep-every-turn-scripts-few', label: 'Recipe: keep every-turn scripts few'},
+    'script-decides': {url: 'articles/trigger-recipes.html#2-let-the-script-decide-and-push-the-effects', label: 'Recipe: let the script decide, and push the effects'},
+    'delete-storage': {url: 'articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done', label: 'Recipe: a one-shot that retries until it is done'},
+    'game-tick-zero': {url: 'articles/time-and-clock.html#pitfalls', label: 'Read: Time and the clock, pitfalls'},
+    'trigger-names': {url: 'articles/trigger-scripts.html#trigger-names-and-fire-counts', label: 'Read: Trigger names and fire counts'},
+    'budget-near': {url: 'articles/script-kills.html#what-lowered-the-kill-rate', label: 'Read: What lowered the kill rate'},
+    'night-image': {url: 'articles/time-and-clock.html#example-triggers', label: 'Read: Time and the clock, example triggers'},
+    'location-image-short': {url: 'articles/region-maps.html#location-and-area-art-in-play', label: 'Read: Location and area art in play'},
+    'default-start': {url: 'articles/story-starts.html#the-default-start', label: 'Read: The default start'},
+    'start-locations': {url: 'articles/story-starts.html#opening-variety', label: 'Read: Opening variety'},
+    'end-instructions': {url: 'articles/endings-and-death.html#the-ending-effects', label: 'Read: The ending effects'},
+    'feathering': {url: 'articles/region-maps.html#making-regions-join-up', label: 'Read: Making regions join up'},
+    'event-stopped': {url: 'articles/narrative-events.html#what-we-saw-in-play', label: 'Read: Narrative events in play'},
+    'script-names': {url: 'articles/v38-entities.html#scripts-and-typed-references', label: 'Read: Scripts and typed references'},
+  };
+
+  // Condition and effect types the validator rejected when each was sent alone to POST /validate (draft) on prod,
+  // beta and alpha, 2026-12-08: the rows with "accepted": false in sources/<branch>/examples/conditions.json and
+  // effects.json (the same on all three branches). Only types known to fail are listed, so a new type is never flagged.
+  const REJECTED = {
+    condition: new Set(['arc-status', 'in-combat', 'location-hidden', 'npc-known', 'npc-level', 'npc-placement', 'npc-portrait', 'npc-tier',
+      'objective-status', 'party-size', 'player-abilities', 'player-ability', 'player-attribute', 'player-experience', 'player-gender',
+      'player-health', 'player-health-percent', 'player-skill', 'random', 'season', 'weather']),
+    effect: new Set(['area-hidden', 'combat-start', 'game-over', 'item-tier', 'narrative-event-complete', 'narrative-event-stop', 'npc-area',
+      'npc-health-percent', 'npc-in-combat', 'npc-level', 'npc-location', 'npc-relationship-stage', 'npc-tier', 'player-ability', 'player-item',
+      'player-xp', 'quest-abandon', 'quest-expire', 'quest-fail', 'quest-reject', 'realm-hidden', 'region-hidden', 'story-text']),
+  };
+  // Fields of typed conditions and effects that hold a record id (shapes from the same probes). On v38 these take ids,
+  // not names: npc-region, npc-realm and npc-type matched ids and never names in live play (Trigger phases, Dec 2026);
+  // a name drew invalid-reference in the probes (Places; Factions, NPC types, lore and relationships).
+  const ID_FIELDS = ['npc', 'item', 'entity', 'location', 'area', 'region', 'questId', 'eventId', 'objectiveId', 'skill'];
+  const ID_VALUE_TYPES = new Set(['npc-location', 'npc-area', 'npc-realm', 'npc-region', 'npc-type', 'party-location', 'party-area', 'party-realm',
+    'party-region', 'story-start', 'player-traits', 'quests-completed', 'quest-accept', 'quest-init', 'quest-plan', 'player-abilities']);
+  const NPC_SELECTORS = new Set(['anySceneNPC', 'anyPartyNPC', 'satisfyingNPCs']);
+  // Narrative event statuses (Narrative events: the validator accepts any value, and a misspelled one never matches).
+  const EVENT_STATUSES = ['inactive', 'active', 'stopped', 'completed'];
+  // Music cues the validator allows (Music and audio, probes 2026-12-08).
+  const MUSIC_CUES = new Set(['character-creation', 'combat', 'travel', 'near-death', 'dying', 'dead', 'recovery']);
 
   // ---- helpers -----------------------------------------------------------
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -65,11 +120,378 @@
   // Script helpers live in scriptlint.js (shared with the script checker and the trigger builder).
   const {codeOnly, strayReturns} = window.VoyageScriptLint;
 
+  // String literals in script source (quotes stripped). Reads the code; never runs it.
+  function literals(source) {
+    const out = [];
+    const re = /(["'])((?:\\.|(?!\1)[^\\\n])*)\1/g;
+    let m;
+    while ((m = re.exec(source))) out.push(m[2]);
+    return out;
+  }
+  const shorten = text => text.length > 70 ? text.slice(0, 70) + '…' : text;
+  const listOf = (list, n) => list.slice(0, n || 3).join(', ') + (list.length > (n || 3) ? ' and ' + (list.length - (n || 3)) + ' more' : '');
+
+  // Typed conditions and effects, settings, and recommendations. Each rule names its evidence in RULE_LINKS.
+  function checkTyped({state, entities, ids, byComponent, branchKey, label, nameOf, add, reads}) {
+    const comp = (id, name) => ((entities[id] || {}).components || {})[name];
+    const scriptOf = t => Object.entries(t).filter(([k, v]) => /script/i.test(k) && typeof v === 'string' && v.trim()).map(([, v]) => v).join('\n');
+
+    // Every list of typed conditions and effects: triggers, quest triggers, and onCompleteEffects of quests and events.
+    const lists = [];
+    for (const id of ids) {
+      for (const kind of ['TriggerDefinition', 'QuestTrigger']) {
+        const t = comp(id, kind);
+        if (!isObject(t)) continue;
+        lists.push({owner: id, kind, t, conditions: Array.isArray(t.conditions) ? t.conditions.filter(isObject) : [],
+          effects: Array.isArray(t.effects) ? t.effects.filter(isObject) : [], script: scriptOf(t)});
+      }
+      for (const kind of ['Quest', 'NarrativeEvent']) {
+        const t = comp(id, kind);
+        if (isObject(t) && Array.isArray(t.onCompleteEffects)) lists.push({owner: id, kind, t, conditions: [], effects: t.onCompleteEffects.filter(isObject), script: ''});
+      }
+    }
+    const allScripts = lists.map(l => l.script).filter(Boolean).join('\n');
+    const where = l => label(l.owner) + (l.kind === 'Quest' || l.kind === 'NarrativeEvent' ? ' (' + code('onCompleteEffects') + ')' : '');
+
+    // ---- errors the validator gives ----
+    const unknown = [];
+    const selectors = [];
+    const mixed = [];
+    for (const l of lists) {
+      for (const c of l.conditions) if (REJECTED.condition.has(c.type)) unknown.push(where(l) + ': condition ' + code(c.type));
+      for (const e of l.effects) if (REJECTED.effect.has(e.type)) unknown.push(where(l) + ': effect ' + code(e.type));
+      if (l.effects.some(e => e.npc === 'satisfyingNPCs') && !l.conditions.some(c => c.npc === 'anySceneNPC' || c.npc === 'anyPartyNPC')) selectors.push(where(l));
+      const types = new Set(l.conditions.map(c => c.type));
+      if (types.has('action-success-level') && (types.has('story') || types.has('story-text'))) mixed.push(where(l));
+    }
+    if (unknown.length) add('error', 'unknown-types', plural(unknown.length, 'condition or effect', 'conditions or effects') + ' of a type the validator rejects',
+      'Sent alone to the validator on prod, beta and alpha, these types failed: they do not exist. Season and weather have no condition, no effect fails or abandons a quest, and no effect stops an event. See also <a href="' + escapeHtml(root + 'effects.html') + '">Trigger effects</a>.',
+      unknown, 'Use a listed type. Track season or weather with ' + code('write-string') + ' and ' + code('read-string') + '; read party health with ' + code('player-resource') + ' on the health resource.');
+    if (selectors.length) add('error', 'npc-selector', plural(selectors.length, 'trigger') + ' targeting ' + code('satisfyingNPCs') + ' with nothing to select them',
+      'The validator refuses an effect on ' + code('satisfyingNPCs') + ' unless a condition selects NPCs with ' + code('anySceneNPC') + ' or ' + code('anyPartyNPC') + ' (' + code('game-state.invariant.trigger-npc-selector') + ').',
+      selectors, 'Add a condition such as ' + code('{"type": "npc-in-scene", "npc": "anySceneNPC", …}') + ', or name the NPC by id.');
+    if (mixed.length) add('error', 'success-level-story', plural(mixed.length, 'trigger') + ' combining ' + code('action-success-level') + ' with a story check',
+      'A trigger cannot combine ' + code('action-success-level') + ' with a ' + code('story') + ' or ' + code('story-text') + ' condition; the validator rejects it on every branch (' + code('game-state.invariant.trigger-action-success-level-story') + ').',
+      mixed, 'Put the story check on a separate trigger.');
+
+    // location-image links and areas (Places: an empty or off-site value and an area outside the location failed).
+    const badImages = [];
+    const shortImages = [];
+    for (const l of lists) for (const e of l.effects) {
+      if (e.type !== 'location-image') continue;
+      const v = e.value;
+      if (typeof v !== 'string' || !(OFFICIAL_IMAGE_HOST.test(v) || v.startsWith('uploads/'))) {
+        badImages.push(where(l) + ': ' + (typeof v === 'string' && v ? code(shorten(v)) : 'no link'));
+      } else if (v.startsWith('uploads/')) shortImages.push(where(l) + ': ' + code(shorten(v)));
+      const loc = comp(e.location, 'Location');
+      if (typeof e.area === 'string' && e.area && isObject(loc) && isObject(loc.areas) && !(e.area in loc.areas)) {
+        badImages.push(where(l) + ': area ' + code(e.area) + ' is not in ' + label(e.location));
+      }
+    }
+    if (badImages.length) add('error', 'location-image', plural(badImages.length, 'place image change', 'place image changes') + ' the validator rejects',
+      'A ' + code('location-image') + ' effect needs an official Latitude image link, and its ' + code('area') + ' must be one of that location’s areas. An empty or off-site link failed with ' + code('trigger-location-image-url') + ', an area elsewhere with ' + code('trigger-location-image-area') + '.',
+      badImages, 'Upload the image for this world and use the full ' + code(PORTRAIT_PREFIX + '…') + ' link; pick an area id listed in the location’s ' + code('areas') + '.');
+    if (shortImages.length) add('recommendation', 'location-image-short', plural(shortImages.length, 'place image change') + ' with a short link',
+      'A short ' + code('uploads/…') + ' link validated in a ' + code('location-image') + ' effect, but whether it displays in play is untested. Trigger values keep full links, and ' + code('npc-portrait') + ' rejects the short form.',
+      shortImages, 'Use the full link that starts with ' + code(PORTRAIT_PREFIX) + '.');
+
+    // Success tiers: imageUrl on another host is an error (Skill checks, tier errors).
+    const levels = isObject(state.successLevelSettings) && Array.isArray(state.successLevelSettings.tiers) ? state.successLevelSettings.tiers.filter(isObject) : null;
+    if (levels) {
+      const foreign = levels.filter(t => typeof t.imageUrl === 'string' && /^https?:\/\//.test(t.imageUrl) && !OFFICIAL_IMAGE_HOST.test(t.imageUrl))
+        .map(t => code(String(t.name || t.id)) + ': ' + code(shorten(t.imageUrl)));
+      if (foreign.length) add('error', 'success-tier-image', plural(foreign.length, 'success tier') + ' with an image on another host',
+        'A success tier’s ' + code('imageUrl') + ' may be empty, but a link on another host fails validation: “Use an official Latitude image-hosting HTTPS URL.”', foreign,
+        'Upload the image to Voyage, or leave ' + code('imageUrl') + ' as ' + code('""') + '.');
+      // action-success-level matches a tier by NAME, ignoring case; an id or unknown name only warns and never fires.
+      const names = new Set(levels.map(t => String(t.name || '').toLowerCase()));
+      const tierIds = new Map(levels.map(t => [String(t.id || ''), t.name]));
+      const inactive = [];
+      for (const l of lists) for (const c of l.conditions) {
+        if (c.type !== 'action-success-level') continue;
+        if (typeof c.value === 'string' && names.has(c.value.toLowerCase())) continue;
+        inactive.push(where(l) + ': ' + (typeof c.value === 'string' ? code(c.value) + (tierIds.has(c.value) ? ' is the id of ' + code(String(tierIds.get(c.value))) : ' matches no tier name') : 'no value'));
+      }
+      if (inactive.length) add('warning', 'success-level-name', plural(inactive.length, code('action-success-level') + ' condition') + ' that can never match',
+        'The condition matches a success tier by its name, ignoring case. An id, an old name or no value only draws the warning ' + code('inactive-success-level-condition') + ', and the condition never fires.',
+        inactive, 'Use the tier’s name, such as ' + code('"great success"') + ', and update triggers when you rename a tier.');
+    }
+
+    // Music (Music and audio: validator codes gameplay-music.*).
+    const music = state.gameplayMusicSettings;
+    if (isObject(music) && isObject(music.tracks)) {
+      const problems = [];
+      const tracks = music.tracks;
+      if (typeof music.characterCreationTrackId === 'string' && !(music.characterCreationTrackId in tracks)) {
+        problems.push(code('characterCreationTrackId') + ' ' + code(music.characterCreationTrackId) + ' is not a family in ' + code('tracks') + ' (' + code('gameplay-music.character-creation-track-missing') + ')');
+      }
+      for (const [family, f] of Object.entries(tracks)) {
+        if (!isObject(f)) continue;
+        if (!Array.isArray(f.variants) || !f.variants.length) problems.push(code(family) + ': no variants (' + code('gameplay-music.empty-variants') + ')');
+        (Array.isArray(f.variants) ? f.variants : []).forEach((v, i) => {
+          if (!isObject(v)) return;
+          const urls = ['url', 'narrationUrl', 'gameplayUrl'].filter(k => typeof v[k] === 'string' && v[k]);
+          if (!urls.length) problems.push(code(family) + ' variant ' + (i + 1) + ': no link (' + code('gameplay-music.variant-without-url') + ')');
+          for (const k of urls) if (!/^https:\/\//.test(v[k])) problems.push(code(family) + ' variant ' + (i + 1) + ' ' + code(k) + ': ' + code(shorten(v[k])) + ' is not an HTTPS link (' + code('gameplay-music.non-https-url') + ')');
+        });
+        const cues = Array.isArray(f.cues) ? f.cues.filter(c => !MUSIC_CUES.has(c)) : [];
+        if (cues.length) problems.push(code(family) + ': unknown cue ' + cues.map(c => code(String(c))).join(', '));
+      }
+      for (const l of lists) for (const e of l.effects) {
+        if (e.type === 'music-track-set' && typeof e.trackId === 'string' && !(e.trackId in tracks)) problems.push(where(l) + ': ' + code('music-track-set') + ' names ' + code(e.trackId) + ', which is not a family (' + code('gameplay-music.trigger-track-missing') + ')');
+      }
+      if (problems.length) add('error', 'music', plural(problems.length, 'music problem') + ' the validator rejects',
+        'The validator checks the music catalog: every family needs a variant, every variant an HTTPS link, cues come from a fixed list, and every track a trigger or character creation names must be a family in ' + code('tracks') + '.',
+        problems, 'Fix each item. Replacing the stock catalog removes the stock families, so a trigger that sets ' + code('"Fighting"') + ' then needs a family of that name.');
+    }
+
+    // Limits checked only at publish (Limits: our validator runs, 2026-12-08). A draft accepts more, so a world can
+    // save and play-test fine and then fail to publish.
+    const over = [];
+    const measure = (what, length, limit) => { if (length > limit) over.push(what + ': ' + length.toLocaleString('en-US') + ' of ' + limit.toLocaleString('en-US')); };
+    const textLen = v => typeof v === 'string' ? v.length : 0;
+    for (const l of lists) {
+      for (const e of l.effects) {
+        if (e.type === 'story') measure(where(l) + ' ' + code('story') + ' instruction', textLen(e.instruction), 1000);
+        if (e.type === 'write-string' && typeof e.value === 'string') measure(where(l) + ' ' + code('write-string') + ' value (as JSON, quotes included)', JSON.stringify(e.value).length, 100);
+      }
+      for (const c of l.conditions) if (c.type === 'story') measure(where(l) + ' ' + code('story') + ' query', textLen(c.query), 1000);
+    }
+    const fieldLimits = [
+      ['Location', ['basicInfo', 'hiddenInfo'], 4000], ['Region', ['basicInfo'], 4000], ['Faction', ['basicInfo'], 4000], ['Area', ['description'], 4000],
+      ['WorldLore', ['text'], 4000], ['Ability', ['description'], 2000], ['NPCType', ['description'], 8000], ['ItemDefinition', ['name'], 120],
+      ['ItemDefinition', ['description'], 4000], ['GameMode', ['name'], 120], ['GameMode', ['description'], 500], ['GameMode', ['instructions', 'npcIntentInstructions'], 5000],
+      ['GameMode', ['askTheNarratorPrompt'], 1000]];
+    for (const [name, fields, limit] of fieldLimits) {
+      for (const id of byComponent[name] || []) {
+        const r = comp(id, name);
+        if (isObject(r)) for (const f of fields) measure(label(id) + ' ' + code(f), textLen(r[f]), limit);
+      }
+    }
+    for (const [name, limit] of [['StoryStart', 8000], ['NPC', 8000]]) {
+      for (const id of byComponent[name] || []) if (isObject(comp(id, name))) measure(label(id) + ' whole ' + code(name) + ' record (as JSON)', JSON.stringify(comp(id, name)).length, limit);
+    }
+    measure(code('narratorStyle'), textLen(state.narratorStyle), 2000);
+    if (isObject(state.storySettings)) for (const f of ['worldBackground', 'questGenerationGuidance']) measure(code('storySettings.' + f), textLen(state.storySettings[f]), 5000);
+    if (over.length) add('warning', 'publish-limits', plural(over.length, 'text') + ' over a limit Voyage checks only at publish',
+      'These pass draft validation and fail at publish. Most text limits allow 1.5 times as much in a draft, so a world can save and play-test fine and then refuse to publish. Record totals count the record as JSON, so this check is close but not exact.',
+      over, 'Shorten each one to the limit shown, then validate with ' + code('{"stage": "publish"}') + '.');
+
+    // ---- ids where v38 expects ids ----
+    const byName = new Map();
+    for (const id of ids) {
+      const n = nameOf(id);
+      if (n === id) continue;
+      const key = n.trim().toLowerCase();
+      if (!byName.has(key)) byName.set(key, []);
+      byName.get(key).push(id);
+    }
+    const named = [];
+    const missing = [];
+    const checkRef = (l, what, value) => {
+      if (typeof value !== 'string' || !value || ids.has(value) || NPC_SELECTORS.has(value)) return;
+      const match = byName.get(value.trim().toLowerCase());
+      if (match) named.push(where(l) + ' ' + code(what) + ': ' + code(shorten(value)) + ' is the name of ' + match.slice(0, 2).map(label).join(', '));
+      else missing.push(where(l) + ' ' + code(what) + ': ' + code(shorten(value)));
+    };
+    for (const l of lists) {
+      for (const [kind, items] of [['condition', l.conditions], ['effect', l.effects]]) {
+        for (const x of items) {
+          if (typeof x.type !== 'string' || REJECTED[kind].has(x.type)) continue;
+          for (const f of ID_FIELDS) {
+            if (!(f in x) || (f === 'location' && x.type === 'npc-placement' && x.operation !== 'moveTo')) continue;
+            if (f === 'area' && x.type === 'location-image') continue;  // the location-image rule reports it as an error
+            checkRef(l, x.type + '.' + f, x[f]);
+          }
+          if (ID_VALUE_TYPES.has(x.type)) {
+            const list = x.type === 'player-traits' || x.type === 'quests-completed';
+            const op = x.operator;
+            const exact = kind === 'effect' || (list ? (op === 'contains' || op === 'notContains') : (op === 'equals' || op === 'notEquals'));
+            if (exact) (Array.isArray(x.value) ? x.value : [x.value]).forEach(v => checkRef(l, x.type + '.value', v));
+          }
+        }
+      }
+    }
+    if (named.length) add('warning', 'trigger-refs', plural(named.length, 'trigger reference') + ' using a record’s name where an id belongs',
+      'On v38, typed conditions and effects name records by id. In live play, ' + code('npc-region') + ', ' + code('npc-realm') + ' and ' + code('npc-type') + ' matched ids and never names, and the validator only warns (' + code('invalid-reference') + '), so the condition never matches or the effect does nothing.',
+      named, 'Replace each name with the record’s id. Studio shows a copyable id next to each record’s title.');
+    if (missing.length) add('warning', 'trigger-refs', plural(missing.length, 'trigger reference') + ' to an id that is not in the world',
+      'These point at no record in the entities table. The validator mostly only warns (' + code('invalid-reference') + '), and some fields it does not check at all, so the world saves and the condition or effect silently does nothing.',
+      missing, 'Fix the id, or add the missing record.');
+
+    // Narrative event status values (any string validates; a misspelled one never matches).
+    const badStatus = [];
+    for (const l of lists) for (const c of l.conditions) {
+      if (c.type === 'narrative-event-status' && (c.operator === 'equals' || c.operator === 'notEquals') && typeof c.value === 'string' && !EVENT_STATUSES.includes(c.value.toLowerCase())) {
+        badStatus.push(where(l) + ': ' + code(c.value));
+      }
+    }
+    if (badStatus.length) add('warning', 'event-status', plural(badStatus.length, code('narrative-event-status') + ' condition') + ' with an unknown status',
+      'The validator accepts any status value; “finished” validated on every branch and never matches.', badStatus,
+      'Use one of ' + EVENT_STATUSES.map(s => code(s)).join(', ') + '.');
+
+    // ---- recommendations ----
+    const triggerLists = lists.filter(l => l.kind === 'TriggerDefinition' || l.kind === 'QuestTrigger');
+
+    // Effect cap: 10 effects a turn, counting effects the script pushes; put the story note first.
+    const nearCap = [];
+    for (const l of triggerLists) {
+      const typed = l.effects.length;
+      if (typed > 10) continue;  // already a warning
+      const pushes = l.script ? (codeOnly(l.script).match(/\beffects\s*\.\s*push\s*\(/g) || []).length : 0;
+      const storyAt = l.effects.findIndex(e => e.type === 'story');
+      if (typed + pushes > 10) nearCap.push(where(l) + ': ' + typed + ' typed ' + (typed === 1 ? 'effect' : 'effects') + ' and ' + plural(pushes, code('effects.push') + ' call'));
+      else if (typed + pushes === 10 && storyAt > 0) nearCap.push(where(l) + ': at the cap, with the story note as effect ' + (storyAt + 1));
+    }
+    if (nearCap.length) add('recommendation', 'effect-cap', plural(nearCap.length, 'trigger') + ' at or past the 10-effect cap once script effects count',
+      'One trigger applies at most 10 effects in a turn, including effects its script pushes; the rest are dropped or slip to a later tick. This counts ' + code('effects.push') + ' calls in the code, so a push inside a loop can add more.',
+      nearCap, 'Put the most important effect, usually the story note, first, and hand the rest to follower triggers through ' + code('storage') + '.');
+
+    // Every-turn scripts: about 150 a turn came with script kills; that world now aims for about 20.
+    const everyTurn = triggerLists.filter(l => l.kind === 'TriggerDefinition' && l.script && l.t.recurring === true && !l.conditions.length);
+    if (everyTurn.length > 20) add('recommendation', 'every-turn-scripts', plural(everyTurn.length, 'recurring script trigger') + ' with no typed condition',
+      'A recurring trigger with no condition runs its script every turn, and all scripts in a phase share one budget (about 500 ms); scripts past it are skipped. One large world had script kills at about 150 scripts a turn and now aims for about 20.',
+      everyTurn.map(where), 'Give each a typed gate (a ' + code('read-boolean') + ' flag, a place or a time), or fold them into a few dispatcher scripts with typed gates.');
+
+    // A script that pushes effects while typed effects are also listed: a skipped script still applies the typed ones.
+    const halfWork = triggerLists.filter(l => l.script && l.effects.length && /\beffects\s*\.\s*push\s*\(/.test(codeOnly(l.script)));
+    if (halfWork.length) add('recommendation', 'script-decides', plural(halfWork.length, 'trigger') + ' with typed effects and a script that pushes more',
+      'When a script is skipped (the phase ran out of time) or throws, the trigger’s typed effects still apply and a one-time trigger can be used up. If the script decides whether this should happen, a skipped script leaves half the work done.',
+      halfWork.map(where), 'If the script decides, push every effect from the script and leave the typed ' + code('effects') + ' list empty.');
+
+    // delete storage[key] did not stick in testing; set "" instead.
+    const deletes = triggerLists.filter(l => l.script && /\bdelete\s+storage\b/.test(codeOnly(l.script))).map(where);
+    if (deletes.length) add('recommendation', 'delete-storage', plural(deletes.length, 'script') + ' deleting a storage key',
+      'Deleting a key with ' + code('delete storage[key]') + ' did not stick in testing.', deletes, 'Set the value to ' + code('""') + ' instead.');
+
+    // game-tick = 0 once failed to fire in a fresh game.
+    const tickZero = [];
+    for (const l of triggerLists) for (const c of l.conditions) {
+      if (c.type === 'game-tick' && ((c.operator === 'equals' && c.value === 0) || (c.operator === 'lessThan' && c.value === 1) || (c.operator === 'lessThanOrEqual' && c.value === 0))) tickZero.push(where(l));
+    }
+    if (tickZero.length) add('recommendation', 'game-tick-zero', plural(tickZero.length, 'trigger') + ' gated on game tick 0',
+      'The opening is tick 0, and a trigger gated on ' + code('game-tick') + ' = 0 once failed to fire in a fresh game. Heavy loaders on the opening turn were also killed.',
+      tickZero, 'Gate start triggers on ' + code('story-start') + ' or on ' + code('game-tick') + ' ' + code('greaterThanOrEqual') + ' 1 with a done flag, and check each start’s first turn in a new game.');
+
+    // Trigger names constructor, toString, __proto__: fixed on alpha only (Alpha, November 13).
+    if (branchKey !== 'alpha') {
+      const badNames = triggerLists.filter(l => ['constructor', 'toString', '__proto__'].includes(l.t.name)).map(where);
+      if (badNames.length) add('recommendation', 'trigger-names', plural(badNames.length, 'trigger') + ' with a reserved name',
+        'Triggers named ' + code('constructor') + ', ' + code('toString') + ' or ' + code('__proto__') + ' failed to fire correctly or affected the wrong players. Alpha fixed it on November 13; the prod and beta notes do not list the fix yet.',
+        badNames, 'Rename the trigger.');
+    }
+
+    // Night images: no reset effect, so a night image stays until another trigger sets the day image; a time-only
+    // trigger changes the place wherever the party is (Time and the clock, live play Dec 9, 2026).
+    const imageSetters = new Map();
+    for (const l of lists) for (const e of l.effects) {
+      if (e.type !== 'location-image' || typeof e.location !== 'string') continue;
+      const key = e.location + '|' + (typeof e.area === 'string' ? e.area : '');
+      if (!imageSetters.has(key)) imageSetters.set(key, new Set());
+      imageSetters.get(key).add(l.owner);
+    }
+    const unpaired = [];
+    const anywhere = [];
+    for (const l of triggerLists) {
+      if (!l.conditions.some(c => c.type === 'time-of-day')) continue;
+      const images = l.effects.filter(e => e.type === 'location-image' && typeof e.location === 'string');
+      if (!images.length) continue;
+      for (const e of images) {
+        const key = e.location + '|' + (typeof e.area === 'string' ? e.area : '');
+        const scripted = allScripts.includes('location-image') && allScripts.includes(e.location);
+        if (imageSetters.get(key).size < 2 && !scripted) unpaired.push(where(l) + ' → ' + label(e.location) + (e.area ? ' · ' + code(e.area) : ''));
+      }
+      if (!l.conditions.some(c => c.type === 'party-location')) anywhere.push(where(l));
+    }
+    if (unpaired.length) add('recommendation', 'night-image', plural(unpaired.length, 'time-of-day image change') + ' with no trigger to change it back',
+      'There is no reset effect: in a December 2026 test, a place with only a night image trigger kept the night image the next morning, and a place with a paired morning trigger got its day image back.',
+      unpaired, 'Pair each one with a trigger for the other time of day that sets the day image again.');
+    if (anywhere.length) add('recommendation', 'night-image', plural(anywhere.length, 'time-of-day image trigger') + ' with no ' + code('party-location') + ' condition',
+      'A trigger with only a ' + code('time-of-day') + ' condition fires on every matching turn wherever the party is, and changes the named place even when the party is somewhere else.',
+      anywhere, 'Add a ' + code('party-location') + ' condition if it should run only while the party is there.');
+
+    // Story starts.
+    const starts = byComponent.StoryStart || [];
+    const defaults = starts.filter(id => isObject(comp(id, 'StoryStart')) && comp(id, 'StoryStart').isDefault === true);
+    if (defaults.length > 1) add('recommendation', 'default-start', plural(defaults.length, 'story start') + ' marked as the default',
+      'The validator accepted two starts with ' + code('isDefault: true') + ' without a word on every branch; Studio keeps a single default. What the setup screen does with two is untested.',
+      defaults.map(label), 'Keep ' + code('isDefault: true') + ' on exactly one start.');
+    // The blank world's own `Random` start is meant to open anywhere, so it is left out.
+    const openStarts = starts.filter(id => isObject(comp(id, 'StoryStart')) && !(Array.isArray(comp(id, 'StoryStart').locations) && comp(id, 'StoryStart').locations.length) &&
+      String(comp(id, 'StoryStart').name || '').trim().toLowerCase() !== 'random');
+    if (openStarts.length) add('recommendation', 'start-locations', plural(openStarts.length, 'story start') + ' with no locations',
+      'In a test world, a start with an empty ' + code('locations') + ' list, like the blank world’s ' + code('Random') + ' start, opened in an arbitrary region.',
+      openStarts.map(label), 'If the start should open somewhere in particular, give it a curated ' + code('locations') + ' list.');
+
+    // Empty ending instructions for an ending the world can reach.
+    if (isObject(state.endGame)) {
+      const used = new Set();
+      for (const l of lists) for (const e of l.effects) used.add(e.type);
+      for (const t of ['win-game', 'lose-game', 'end-game']) if (allScripts.includes(t)) used.add(t);
+      const empty = [];
+      for (const k of ['win', 'lose', 'end']) {
+        const block = state.endGame[k];
+        const reachable = used.has(k + '-game') || (k === 'lose' && isObject(state.death) && state.death.permadeath === true);
+        if (isObject(block) && typeof block.instructions === 'string' && !block.instructions.trim() && reachable) empty.push(code('endGame.' + k + '.instructions'));
+      }
+      if (empty.length) add('recommendation', 'end-instructions', plural(empty.length, 'ending') + ' the world can reach with no instructions',
+        'Empty ending instructions pass the validator, and the game still ends, but the narrator then writes a short generic closing paragraph: you lose control of the last lines.',
+        empty, 'Write the instruction for each ending, including the closing line you want.');
+    }
+
+    // Region map feathering (Region maps: blurred edges in live play, Oct 2026; off joins neighboring maps).
+    const settings = state.locationSettings;
+    if (isObject(settings) && settings.regionMapBorderFeatheringEnabled === true) {
+      const withArt = (byComponent.Region || []).concat(byComponent.SceneImages || []).filter(id => {
+        const r = comp(id, 'Region') || comp(id, 'SceneImages');
+        return isObject(r) && isObject(r.images || r.map) && /"imageUrl":"[^"]/.test(JSON.stringify(r.images || r.map));
+      });
+      if (withArt.length) add('recommendation', 'feathering', 'Region map feathering is on',
+        'With ' + code('locationSettings.regionMapBorderFeatheringEnabled') + ' on, each region image fades at its edges. In live play, region art painted to join up looked blurred at the edges; with it off, neighboring maps read as one map. New worlds have it off; older worlds may still have it on.',
+        [], 'If your region art is painted to join up, set it to ' + code('false') + '.');
+    }
+
+    // Narrative events whose onCompleteEffects write flags other triggers read: a stopped event skips them.
+    const stoppedChecks = new Set();
+    for (const l of lists) for (const c of l.conditions) {
+      if (c.type === 'narrative-event-status' && typeof c.value === 'string' && /stopped/i.test(c.value)) stoppedChecks.add(c.eventId);
+    }
+    const stopRisk = [];
+    for (const id of byComponent.NarrativeEvent || []) {
+      const ev = comp(id, 'NarrativeEvent');
+      if (!isObject(ev) || !Array.isArray(ev.onCompleteEffects) || stoppedChecks.has(id)) continue;
+      const keys = ev.onCompleteEffects.filter(e => isObject(e) && typeof e.type === 'string' && e.type.startsWith('write-') && reads.has(e.key)).map(e => e.key);
+      if (keys.length) stopRisk.push(label(id) + ' sets ' + listOf(keys.map(k => code(k))));
+    }
+    if (stopRisk.length) add('recommendation', 'event-stopped', plural(stopRisk.length, 'narrative event') + ' whose flags only a completed ending sets',
+      'An event can end stopped instead of completed. In play, a stopped event did not run its ' + code('onCompleteEffects') + ', so the flags they wrote were never set, and triggers waiting on those flags never fired.',
+      stopRisk, 'Also handle the ' + code('stopped') + ' status, for example with a recurring trigger that reads ' + code('narrative-event-status') + '.');
+
+    // Scripts comparing a place check to a place NAME: check() returns the id on v38.
+    const placeNames = new Map();
+    for (const name of ['Location', 'Region', 'Realm', 'Area']) {
+      for (const id of byComponent[name] || []) {
+        const n = nameOf(id);
+        if (n !== id && !ids.has(n)) placeNames.set(n, id);
+      }
+    }
+    const nameCompares = [];
+    for (const l of triggerLists) {
+      if (!l.script || !/check\s*\(\s*\{[^}]*type\s*:\s*["'](party|npc)-(location|area|region|realm)["']/.test(l.script)) continue;
+      const hits = [...new Set(literals(l.script).filter(s => placeNames.has(s)))];
+      if (hits.length) nameCompares.push(where(l) + ': ' + listOf(hits.map(s => code(shorten(s)) + ' (id ' + code(placeNames.get(s)) + ')')));
+    }
+    if (nameCompares.length) add('recommendation', 'script-names', plural(nameCompares.length, 'script') + ' that may compare a place check with a place name',
+      'On v38, ' + code('check({type: \'party-location\'})') + ' returns the location’s id, not its name, and script text is not converted to ids on save, so a comparison with the name never matches. This check reads the code without running it, so confirm each hit.',
+      nameCompares, 'Compare with the id shown in brackets.');
+  }
+
   // ---- the checks ----------------------------------------------------------
   function check(raw, branchKey) {
     const branch = DATA.branches[branchKey];
     const findings = [];
-    const add = (severity, rule, title, detail, items) => findings.push({severity, rule, title, detail, items: items || []});
+    // detail says why it matters; fix (optional) says what to do. Both are HTML.
+    const add = (severity, rule, title, detail, items, fix) => findings.push({severity, rule, title, detail, items: items || [], fix: fix || ''});
     let doc;
     try {
       doc = JSON.parse(raw);
@@ -236,7 +658,11 @@
         if (!item || typeof item !== 'object') continue;
         if (!Array.isArray(item) && item.type === 'npc-portrait') {
           const value = item.value;
-          if (typeof value !== 'string' || !value.startsWith(PORTRAIT_PREFIX)) {
+          // A key of the named NPC's `portraits` (exact case) is valid too (Portrait swaps, named portraits).
+          const named = typeof item.npc === 'string' && isObject(((entities[item.npc] || {}).components || {}).NPC) ? entities[item.npc].components.NPC.portraits : null;
+          if (typeof value === 'string' && isObject(named) && Object.prototype.hasOwnProperty.call(named, value)) {
+            // a named-portrait switch
+          } else if (typeof value !== 'string' || !value.startsWith(PORTRAIT_PREFIX)) {
             portraitLinks.push(label(id) + ': ' + (typeof value === 'string' ? code(value.length > 70 ? value.slice(0, 70) + '…' : value) : 'no link'));
           } else if (value.length > 512) {
             portraitLinks.push(label(id) + ': link is ' + value.length + ' characters');
@@ -290,13 +716,24 @@
     if (selfSkips.length) add('warning', 'one-shot', plural(selfSkips.length, 'one-shot trigger') + ' whose script sets ' + code('skip = true'),
       'A non-recurring trigger whose script skipped itself was never counted as fired, so it ran every turn for the rest of the game. Make it recurring with a done flag set in the same run. This check reads the code without running it, so confirm each hit.', selfSkips);
     if (portraitLinks.length) add('error', 'portrait-url', plural(portraitLinks.length, 'portrait swap') + ' with a link the validator rejects',
-      'An ' + code('npc-portrait') + ' effect needs a full link that starts with ' + code(PORTRAIT_PREFIX) + ', up to 512 characters. Short ' + code('uploads/…') + ' links and other hosts failed validation at draft and publish (' + code('trigger-npc-portrait-url') + ').', portraitLinks);
+      'An ' + code('npc-portrait') + ' effect needs a full link that starts with ' + code(PORTRAIT_PREFIX) + ', up to 512 characters, or the exact name of one of that NPC’s named ' + code('portraits') + '. Short ' + code('uploads/…') + ' links, other hosts and unknown portrait names failed validation at draft and publish (' + code('trigger-npc-portrait-url') + ').', portraitLinks);
+    const manyPortraits = (byComponent.NPC || []).filter(id => isObject(entities[id].components.NPC) && isObject(entities[id].components.NPC.portraits) &&
+      Object.keys(entities[id].components.NPC.portraits).length > 8).map(id => label(id) + ': ' + Object.keys(entities[id].components.NPC.portraits).length);
+    if (manyPortraits.length) add('error', 'portrait-url', plural(manyPortraits.length, 'NPC') + ' with more than 8 named portraits',
+      'The validator allows at most eight named portraits per NPC; nine failed with “Expecting NPCPortraits (at most 8 named portraits)”.', manyPortraits,
+      'Keep eight or fewer entries in the NPC’s ' + code('portraits') + '.');
     if (triggers.length) {
       const storage = state.storage !== undefined ? countNodes(state.storage) : 0;
       const total = triggerNodes + storage;
       add(total > 4500 ? 'warning' : 'info', 'budget', 'Trigger size: about ' + total.toLocaleString('en-US') + ' arrays and objects',
         'Measured worlds kept script kills near 0.1 per turn at about 4,500 trigger arrays and objects; many small storage rows raised them sharply. ' +
         plural(triggers.length, 'trigger') + (storage ? ', plus ' + storage.toLocaleString('en-US') + ' in storage' : '') + '.');
+      if (total >= 4000 && total <= 4500) {
+        add('recommendation', 'budget-near', 'Trigger size is close to the measured 4,500 arrays and objects',
+          'A measured world kept script kills near 0.1 per turn at about 4,500 trigger arrays and objects. Dozens of small typed triggers added later doubled the kill rate in testing, so a world this close has little room.' +
+          (storage > total / 4 ? ' Storage holds ' + storage.toLocaleString('en-US') + ' of them; ~470 KB of storage as small row arrays raised kills to 0.94 per turn, while ~600 KB as long strings stayed at 0.24.' : ''),
+          [], 'Measure after each release. Pack storage values into one JSON string per key, and fold per-event scripts into a few dispatchers with typed gates.');
+      }
     }
 
     // Traits.
@@ -315,6 +752,8 @@
     if (longNarrative.length) add('warning', 'traits', plural(longNarrative.length, 'trait') + ' with narrative effects over 1,000 characters',
       'The narrator reads only the first 1,000 characters of a trait’s narrative effects. Put the rules it must follow first.', longNarrative);
 
+    checkTyped({state, entities, ids, byComponent, branchKey, label, nameOf, add, reads});
+
     const stats = {records: ids.size, components: Object.keys(byComponent).length, triggers: triggers.length,
       version: typeof version === 'number' ? 'V' + version + (state.compatibilityRevision !== undefined ? ' · rev ' + state.compatibilityRevision : '') : 'unknown'};
     return {findings, stats};
@@ -323,11 +762,13 @@
   // ---- rendering -----------------------------------------------------------
   function render(result, branchKey, source) {
     const findings = result.findings.sort((a, b) => SEVERITY[a.severity] - SEVERITY[b.severity]);
-    const counts = {error: 0, warning: 0, info: 0};
+    const counts = {error: 0, warning: 0, recommendation: 0, info: 0};
     findings.forEach(f => { counts[f.severity] += 1; });
+    const recs = counts.recommendation ? plural(counts.recommendation, 'recommendation') : '';
     let summary;
-    if (counts.error) summary = plural(counts.error, 'error') + (counts.warning ? ' and ' + plural(counts.warning, 'warning') : '') + '. Fix the errors before you save.';
-    else if (counts.warning) summary = 'No errors found. ' + plural(counts.warning, 'warning') + ' to review.';
+    if (counts.error) summary = plural(counts.error, 'error') + (counts.warning ? ' and ' + plural(counts.warning, 'warning') : '') + '. Fix the errors before you save' + (recs ? ', then review ' + recs + '.' : '.');
+    else if (counts.warning) summary = 'No errors found. ' + plural(counts.warning, 'warning') + (recs ? ' and ' + recs : '') + ' to review.';
+    else if (recs) summary = 'No errors or warnings found. ' + recs + ' to consider.';
     else summary = 'No problems found by these checks.';
     const tone = counts.error ? 'error' : counts.warning ? 'warning' : 'ok';
     const stats = result.stats
@@ -336,17 +777,20 @@
         escapeHtml(result.stats.version) + '</dd></div></dl>'
       : '';
     const items = findings.map(f => {
-      const why = DATA.rules[f.rule];
+      const why = DATA.rules[f.rule] || RULE_LINKS[f.rule];
       const list = f.items.length
         ? '<details class="checker-items"' + (f.items.length <= 6 ? ' open' : '') + '><summary>' + plural(f.items.length, 'item') + '</summary><ul>' +
           f.items.slice(0, 200).map(i => '<li>' + i + '</li>').join('') + (f.items.length > 200 ? '<li class="muted">and ' + (f.items.length - 200) + ' more</li>' : '') + '</ul></details>'
         : '';
-      return '<li class="finding finding-' + f.severity + '"><span class="finding-tag">' + LABEL[f.severity] + '</span><div class="finding-body"><h3>' + f.title + '</h3><p>' + f.detail +
-        (why ? ' <a href="' + escapeHtml(root + why.url) + '">' + escapeHtml(why.label) + '</a>' : '') + '</p>' + list + '</div></li>';
+      const link = why ? ' <a href="' + escapeHtml(root + why.url) + '">' + escapeHtml(why.label) + '</a>' : '';
+      // The rule (title), why it matters (detail), the fix when the detail does not already say it, and the evidence link.
+      const body = f.fix ? '<p>' + f.detail + '</p><p><strong>Fix:</strong> ' + f.fix + link + '</p>' : '<p>' + f.detail + link + '</p>';
+      return '<li class="finding finding-' + f.severity + '" data-rule="' + escapeHtml(f.rule) + '"><span class="finding-tag">' + LABEL[f.severity] + '</span><div class="finding-body"><h3>' + f.title + '</h3>' +
+        body + list + '</div></li>';
     }).join('');
     out.innerHTML = '<div class="checker-summary checker-' + tone + '" role="status"><p><strong>' + escapeHtml(summary) + '</strong> Checked ' + escapeHtml(source) + ' against ' +
       escapeHtml(branchKey) + '.</p>' + stats + '</div>' + (items ? '<ol class="findings">' + items + '</ol>' : '') +
-      '<p class="small muted">These checks cover only what the wiki has evidence for. The official validator ' + code('POST /validate') + ' has the final word.</p>';
+      '<p class="small muted">These checks cover only what the wiki has evidence for. Recommendations are not validator errors: the world saves either way, but each one flags a pattern that misbehaved in our tests or that Voyage’s notes warn about. The official validator ' + code('POST /validate') + ' has the final word.</p>';
     out.hidden = false;
     out.focus({preventScroll: true});
     out.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});

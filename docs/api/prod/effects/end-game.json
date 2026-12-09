@@ -1,0 +1,242 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "end-game",
+  "fields": [
+    {
+      "name": "endScope",
+      "kind": "enum",
+      "options": [
+        "game",
+        "players"
+      ],
+      "optional": true
+    },
+    {
+      "name": "othersOutcome",
+      "kind": "enum",
+      "options": [
+        "won",
+        "lost",
+        "ended"
+      ],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "endScope",
+          "kind": "enum",
+          "options": [
+            "game",
+            "players"
+          ],
+          "optional": true
+        },
+        {
+          "name": "othersOutcome",
+          "kind": "enum",
+          "options": [
+            "won",
+            "lost",
+            "ended"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "end-game"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ type: \"end-game\" } & Partial<{ endScope: (\"game\" | \"players\"), othersOutcome: (\"won\" | \"lost\" | \"ended\") }>)"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/end-game.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "What it is",
+      "text": "Ends the game from a trigger with a neutral ending. The narrator closes the story, a banner appears and play stops. Use it when the ending is neither a win nor a loss.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Where it lives",
+      "text": "A trigger effect, valid in `TriggerDefinition.effects`, in `QuestTrigger` effects and in a quest's or event's `onCompleteEffects`. The closing text comes from `initialGameState.endGame` instructions (the `end` text). Its siblings are `win-game` and `lose-game`; there is no `game-over` effect.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Fields",
+      "text": "The prod validator accepts end-game with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Shape",
+      "text": "Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Shape",
+      "text": "Bare `end-game` validates by itself on prod, beta and alpha (draft and publish for the ending triggers in the wiki article, 2026-12-08). Each value of both optional fields validated, including `endScope: players` with `othersOutcome: ended` and `endScope: game` with `ended`. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "How it works in play",
+      "text": "- Tested on a private production test world (engine v38), Dec 8-9, 2026: the turn finished, the story closed with the `end` instruction's closing sentence as its last line, a banner \"The Game Is Over\" with \"Click to play again\" and a Play Again button showed, and the Abilities, Skills and Items buttons disappeared.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "How it works in play",
+      "text": "- The text box still took typing, but the send button was disabled and Enter did nothing, so play is over in practice.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "How it works in play",
+      "text": "- With the `end` instructions empty (`\"\"`) the ending still came, closed by a short narrator paragraph. You get no say over the last lines that way.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "How it works in play",
+      "text": "- The patch note says the final story text appears, input is locked and Play Again starts a fresh room.",
+      "evidence": "patch",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `endScope` and `othersOutcome` in play (multiplayer; this library does not test multiplayer), what `endScope` defaults to, and which players `players` covers.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Pitfalls",
+      "text": "- Empty `end` text still ends the game but gives a generic closing paragraph. Write the instruction.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Pitfalls",
+      "text": "- Wrong enum value: `game-state.schema.invalid-value`. Use only the listed values.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Pitfalls",
+      "text": "- Not `game-over`. That type is unknown to the validator.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "end-game",
+      "section": "Branch notes",
+      "text": "Same shape and results on prod, beta and alpha. The effect was announced with Studio's End of Game Rules on alpha July 15 (2.22.1) and beta July 20 (2.22.5), 2026. The stored prod notes start in August, but prod's validator accepts it and live play on prod worked.",
+      "evidence": "tested",
+      "date": null,
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/end-game.html",
+    "overview": "../../../effects.html#e-end-game"
+  }
+}

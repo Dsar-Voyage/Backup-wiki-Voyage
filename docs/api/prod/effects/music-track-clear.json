@@ -1,0 +1,132 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "music-track-clear",
+  "fields": [],
+  "variants": [
+    {
+      "fields": [],
+      "example": {
+        "type": "music-track-clear"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "{ type: \"music-track-clear\" }"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/music-track-clear.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "What it is",
+      "text": "Returns the music to contextual selection after `music-track-set` pinned a family. Use it to release a pinned track.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects`. It undoes `music-track-set`. Music families live in `initialGameState.gameplayMusicSettings.tracks`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "Fields",
+      "text": "The prod validator accepts music-track-clear with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "Shape",
+      "text": "Validated bare on prod, beta and alpha (probe 2026-12-08, draft and publish for the wiki's music triggers). Adding a `trackId` to it only draws an unknown-field warning. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "How it works in play",
+      "text": "Not tested yet. The patch notes say it restores contextual (mood-matched) music. The field notes advise one release per pinned track: `music-track-set` overrides contextual music until a clear runs, so use a flag so the clear fires once, because a stray later clear would release another event's pinned track. Test: set a track, play two turns, clear, and confirm the contextual cue returns; also reload the save between.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "Pitfalls",
+      "text": "- Stray clears release other events' pinned tracks. Guard each clear with its own flag.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "Pitfalls",
+      "text": "- Extra `trackId` only produces an unknown-field warning and is ignored.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "music-track-clear",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha. Announced with world music settings on alpha July 29 and beta August 3, 2026.",
+      "evidence": "patch",
+      "date": "2026-08-03",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/music-track-clear.html",
+    "overview": "../../../effects.html#e-music-track-clear"
+  }
+}

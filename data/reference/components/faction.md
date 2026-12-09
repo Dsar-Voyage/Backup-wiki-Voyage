@@ -1,0 +1,82 @@
+---
+id: component/Faction
+kind: component
+title: "Faction"
+branches: [prod, beta, alpha]
+status: tested
+tested: 2026-12-09 prod v38
+updated: 2026-12-09
+published_because: [tested, official, patch-note]
+wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html
+---
+# Faction
+
+## What it is
+
+A faction is a group (a guild, a house, a gang) that NPCs belong to and regions and locations are tied to. Voyage uses the faction text as context for the narrator, and players discover factions during play. Voyage itself no longer creates factions; yours are the only ones.
+
+## Where it lives
+
+- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown.
+- Alpha: `Faction` holds only `factionType`; text lives in [name](name.md), [description](description.md), [secrets](secrets.md), [discovery](discovery.md), optional [transform](transform.md) on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with [faction-presence](faction-presence.md). A faction entity has no `Place`.
+- Not a world definition: no `Template`. Creator-editable.
+
+## Shape
+
+Prod and beta (survey of 134 factions; an empty `Faction` validated with no errors):
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `name` | string | no (set on all 134) | |
+| `basicInfo` | string | no (134) | Public text, 4,000 at publish, 6,000 in a draft. |
+| `hiddenInfo` | string | no (134) | Hidden text. |
+| `factionType` | `"major"` or `"minor"` | no on prod/beta; **required on alpha** | Any other value: "Expecting one of: "minor" "major"". Survey: 99 major, 35 minor. |
+| `initialKnown` | boolean | no (134) | Starts discovered or not. |
+
+Example (validated at draft and publish on prod and beta, 2026-12-08):
+
+```json
+"fact0001": {
+  "id": "fact0001",
+  "components": {
+    "Faction": {
+      "name": "Net Menders' Guild",
+      "basicInfo": "The fishers' guild that runs the town.",
+      "hiddenInfo": "The guild master owes the smugglers money.",
+      "factionType": "major",
+      "initialKnown": false
+    }
+  }
+}
+```
+
+Alpha form (validated on alpha, 0 errors, 0 warnings): `Faction: {"factionType": "minor"}`, `Name`, `Description`, `Secrets`, `Discovery: {"initialKnown": false}`, `Transform` with `parentId` = a location (optional; a `parentId` that points at nothing is an error). That was revision 2 (2026-12-08); on revision 3 (2026-12-09) leave `Transform` out: "can only supply components.Transform.position.x and y on a Location".
+
+## How it works in play
+
+Live play on a private production test world (v38, Dec 8-9, 2026): a faction with `initialKnown` false was not in the journal ("No factions discovered yet.") until the story named it; the first question that named it produced a "Faction Update: You've discovered the faction: ..." card and a journal entry. A member NPC who was never mentioned stayed out of the journal. Sep 2026 play: NPC popups showed the NPC's faction.
+
+Patch notes (not tested): quests no longer mention undiscovered factions (Prod Oct 27); NPC faction affiliation comes only from your list (Prod Nov 13).
+
+Not tested yet: how faction text steers the narrator, `Region.factions` and `Location.factions` effects. There are no faction conditions or effects: `npc-faction` and `faction-known` were rejected on every branch.
+
+## Pitfalls
+
+- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha.
+- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings.
+- `known-entity` accepts a faction id. A faction never named in the story stays undiscovered.
+
+## Branch notes
+
+- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see [faction-presence](faction-presence.md), [secrets](secrets.md)). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested).
+
+## Related
+
+[npc](npc.md), [region](region.md), [location](location.md), [faction-presence](faction-presence.md), [discovery](discovery.md), [secrets](secrets.md), [npc-type](npc-type.md), [world-lore](world-lore.md), [../systems/factions-and-lore.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html), [../effects/known-entity.md](../effects/known-entity.md)
+
+## Evidence
+
+- Validator probe of empty Faction (prod, beta, alpha) and 57 faction/NPC/lore cases (61 on alpha) on the starter world, Dec 8, 2026.
+- Field survey: 134 factions.
+- Live play, private production test world, engine v38, Dec 8-9, 2026; Sep 2026 play (factions-and-lore article).
+- Patch notes: Beta Aug 3, Jun 4, Jun 12; Alpha Sep 21; Prod Aug 12, Sep 28, Oct 27, Nov 13, 2026.

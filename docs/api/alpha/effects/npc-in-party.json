@@ -1,0 +1,240 @@
+{
+  "branch": "alpha",
+  "kind": "effect",
+  "type": "npc-in-party",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set",
+        "toggle"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "boolean",
+      "options": [],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set",
+            "toggle"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "npc-in-party",
+        "npc": "npc00001",
+        "operator": "set",
+        "value": true
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "(({ operator: (\"set\" | \"toggle\") } & Partial<{ value: boolean }>) & { type: \"npc-in-party\", npc: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/npc-in-party.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "What it is",
+      "text": "Adds an NPC to the party or removes it. Use it to recruit or dismiss companions from a trigger.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc` is an NPC record id. The `npc-in-party` condition reads membership. Party membership is separate from location and from the scene strip.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Fields",
+      "text": "The alpha validator accepts npc-in-party with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- Live prod v38 test, Dec 8-9, 2026: `set` true added three NPCs to the party's member list even though the story had them refuse. They followed to the next area and showed on the strip, but two turns later they were gone from it. After the party boarded a ship, one had no location or area at all while still listed as a member. So membership alone did not keep them in the scene; pair it with `npc-placement` `moveHere`.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- Party NPCs level with the party, and a party NPC below elite is promoted to elite when it levels (v37 note).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- A clear party-only removal leaves the NPC nearby (Prod Sep 28 note); that does not put them on the strip.",
+      "evidence": "tested",
+      "date": null,
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- v37 note: party members cannot damage each other; a sparring partner must leave the party (`set` false) for their hits to land.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `toggle`, and a story-driven removal.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Pitfalls",
+      "text": "- Not enough on its own to keep an NPC in the scene (see above).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Pitfalls",
+      "text": "- Large casts: party NPCs level with the party, which may not suit them.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Pitfalls",
+      "text": "- Removal leaves the NPC nearby (prod note Sep 28), so `set` false does not send them away; use `npc-placement` `moveAway` for that.",
+      "evidence": "tested",
+      "date": null,
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha. Announced alpha Sep 14, 2026; the prod note of Sep 21 says it adds the NPCs to the party.",
+      "evidence": "patch",
+      "date": "2026-09-14",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/effects/npc-in-party.html",
+    "overview": "../../../effects.html#e-npc-in-party"
+  }
+}

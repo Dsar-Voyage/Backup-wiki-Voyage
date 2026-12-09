@@ -1,0 +1,233 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "player-attribute",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "add",
+        "subtract",
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "attribute",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "target",
+      "kind": "enum",
+      "options": [
+        "allPlayers",
+        "satisfyingPlayers"
+      ],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "attribute",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "target",
+          "kind": "enum",
+          "options": [
+            "allPlayers",
+            "satisfyingPlayers"
+          ],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "player-attribute",
+        "operator": "add",
+        "value": 1,
+        "attribute": "strength"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"add\" | \"subtract\" | \"set\"), value: (number | <function1>) } & Partial<{ target: (\"allPlayers\" | \"satisfyingPlayers\") }> & { type: \"player-attribute\", attribute: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/player-attribute.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "What it is",
+      "text": "A trigger effect that raises, lowers or sets one of the player's attributes (strength and so on). A creator uses it for training rewards, curses or fixed builds.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Where it lives",
+      "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `attribute` names an attribute of the world.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Fields",
+      "text": "The prod validator accepts player-attribute with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Shape",
+      "text": "The validator's type also lists a function (`<function1>`) as `value`. JSON has no function type, so a world file can only use a number. No source says which players an effect reaches when `target` is left out.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Shape",
+      "text": "Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a starter-world trigger with the same effect validated at draft and publish on all three.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "How it works in play",
+      "text": "Tested on prod, engine v38 (Dec 8-9, 2026): with `progressionSettings.maxAttributeValue` set to 20, a `set` of 40 gave 20. So the setting caps the value. (`maxAttributeValue` is separate from `attributeSettings.maxStartingAttribute`, which caps premade characters' starting attributes.)",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "How it works in play",
+      "text": "Not tested yet: `add` and `subtract` results on the character sheet, interaction with attribute points the player already spent, and `target`.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Pitfalls",
+      "text": "- `player-attribute` is not a condition type; the validator rejects it there.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Pitfalls",
+      "text": "- A string or object `value` fails with `game-state.schema.invalid-value` (seen for `player-level`; the validator lists the same value type here).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Pitfalls",
+      "text": "- Do not rely on exceeding `maxAttributeValue`; the engine clamps (default 999).",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "player-attribute",
+      "section": "Branch notes",
+      "text": "Same shape on prod, beta and alpha. The patch notes say progression triggers can change level, XP, existing skills or attributes, \"including normal level-up rewards\" (prod 2026-09-14).",
+      "evidence": "patch",
+      "date": "2026-09-14",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/player-attribute.html",
+    "overview": "../../../effects.html#e-player-attribute"
+  }
+}

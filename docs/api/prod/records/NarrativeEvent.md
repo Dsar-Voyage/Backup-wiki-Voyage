@@ -1,0 +1,73 @@
+# Record `NarrativeEvent` (prod)
+
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+
+## NarrativeEvent
+
+### What it is
+
+A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. A trigger starts it, the beats steer the narrator and NPC intents while it runs, and it ends completed or stopped. Quests can wait for an event to complete and start the next one. [tested]
+
+### Where it lives
+
+- Entity with a `NarrativeEvent` component plus `Template` (world definition). 299 surveyed. Same on all branches. In Studio: World, Advanced, Narrative Events. [survey]
+- Started by the `narrative-event-start` effect (`eventId`); read by the `narrative-event-status` condition. Linked from `Quest.completionCondition` (`narrative-event-completed`), `Quest.nextStep` and `party-next-step-set` (`source: "narrative-event"`), and `Quest.onCompleteEffects`. [official]
+### Fields
+
+- <a id="f-record-NarrativeEvent-beats"></a>`beats` (string; required [validator]; seen in 299 surveyed records [survey]): One string, not a list; surveyed worlds number the beats on separate lines.
+- <a id="f-record-NarrativeEvent-status"></a>`status` (type not recorded; required [validator]; one of `inactive`, `active`, `stopped`, `completed` [validator])
+- <a id="f-record-NarrativeEvent-title"></a>`title` (string; required [validator]; seen in 299 surveyed records [survey])
+- <a id="f-record-NarrativeEvent-turnsActive"></a>`turnsActive` (type not recorded; required [validator])
+- <a id="f-record-NarrativeEvent-onCompleteEffects"></a>`onCompleteEffects` (array; optional; seen in 299 surveyed records [survey]): Same shapes as trigger effects; unknown types fail. Survey: mostly storage writes (`operator: "set"`, a `key`, boolean/string/number `value`).
+- <a id="f-record-NarrativeEvent-targetTurns"></a>`targetTurns` (number; optional; seen in 299 surveyed records [survey]): A string such as `"3"` fails.
+
+### Shape
+
+`status` (`inactive`, `active`, `stopped`, `completed`) and `turnsActive` are runtime fields. The empty-record probe asks for them only when `Template` is missing (and then still fails as unowned). With `Template` the validator ignores them. Do not write them. `completionCondition` on an event is an unknown field. An `Order` component is accepted. [validator 2026-12-08]
+
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
+
+```json
+"evnt0001": {
+  "id": "evnt0001",
+  "components": {
+    "NarrativeEvent": {
+      "title": "The Grey Tide",
+      "beats": "1. The sea around Gullhaven turns grey and the nets come up empty.\n2. Worried fishers crowd the Lantern Inn.\n3. On the last day the color drains from the water and the fish return.",
+      "targetTurns": 4,
+      "onCompleteEffects": [
+        { "type": "write-boolean", "key": "greyTideOver", "operator": "set", "value": true }
+      ]
+    },
+    "Template": {}
+  }
+}
+```
+
+### How it works in play
+
+Live play on a private production test world (v38, Dec 8-9, 2026): a recurring trigger restarted a completed event; a one-time trigger aimed at a completed event logged its effect but the event stayed completed. An event with a story completion check started and completed on the same turn (`turnsActive` 1 of `targetTurns` 2); a state-phase `narrative-event-status` trigger still saw `active` that turn and `completed` the next. [tested prod v38 2026-12-09]
+
+Large test worlds, Oct-Nov 2026: one event ended `stopped` (the engine judged the player had turned away) and did not run `onCompleteEffects`; events completed close to `targetTurns` once the story showed the end (12 of 12 in one series); a "complete on any day after" beat did not work, rewording the end as a story moment did; when the engine resumed events it re-ran only triggers with a typed `narrative-event-start`, not starts pushed from a script; long structured events (tournaments, exams) needed a step counter and a story note per step. [tested 2026-11]
+
+Not tested yet: `nextStep` display from an event; `onCompleteEffects` starting the next event. [not yet tested]
+
+### Pitfalls
+
+- Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-08]
+- No effect stops or completes an event: `narrative-event-stop` and `narrative-event-complete` are unknown. Only `narrative-event-start` exists. [validator 2026-12-08]
+- A misspelled status value in the condition (`"finished"`) validates and never matches. A missing `eventId` is a warning or nothing. [validator 2026-12-08]
+- If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested]
+- Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested]
+- A save from an older layout once stored events empty; count before and after. [tested]
+
+### Branch notes
+
+- Same on prod, beta, alpha. Production's stored notes start in August; introduction notes are in Beta Jul 7 and Alpha Jul 1, recurring behavior in Beta Jul 10 and Alpha Jul 8, 2026. [validator 2026-07-08]
+
+Evidence:
+- Validator: empty NarrativeEvent with and without `Template`, Dec 8, 2026, all branches; survey 299 events.
+- Live play: private production test world, engine v38, Dec 8-9, 2026; large test worlds Oct-Nov 2026.
+- Patch notes: Beta Jul 7, Jul 10, Aug 25, Sep 15; Alpha Jul 1, Jul 8, Sep 10, Oct 16; Prod Aug 25, Sep 21.
+
+Key rule: Keep `"Template": {}` on every NarrativeEvent. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]

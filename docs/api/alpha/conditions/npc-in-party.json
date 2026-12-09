@@ -1,0 +1,278 @@
+{
+  "branch": "alpha",
+  "kind": "condition",
+  "type": "npc-in-party",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "equals",
+        "notEquals"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "boolean",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "equals",
+            "notEquals"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "boolean",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-in-party",
+        "npc": "npc00001",
+        "operator": "equals",
+        "value": true
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"equals\" | \"notEquals\"), value: boolean } & { type: \"npc-in-party\", npc: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/conditions/npc-in-party.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "What it is",
+      "text": "Checks whether an NPC is a member of the party. Use it with `anyPartyNPC` to heal, dismiss or move companions.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Where it lives",
+      "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see trigger-definition). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Fields",
+      "text": "The alpha validator accepts npc-in-party with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Example",
+      "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Shape",
+      "text": "- `type`: `\"npc-in-party\"`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Shape",
+      "text": "- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Shape",
+      "text": "- `operator`: `equals`, `notEquals`. Required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Shape",
+      "text": "- `value`: boolean, required.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Shape",
+      "text": "Minimal example (probed condition):",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Shape",
+      "text": "Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- Live fact (v38, prod, Dec 8-9, 2026, about the effect): `npc-in-party` set true added three NPCs to the member list but did not keep them on the strip. Move them with `moveHere` as well.",
+      "evidence": "untested",
+      "date": "2026-12-09",
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- Field notes (v37, 2026-11-14): party members cannot damage each other (`friendly_fire_intent_stripped`); a sparring partner must leave the party for hits to land.",
+      "evidence": "tested",
+      "date": "2026-11-14",
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "- Not tested: the typed condition on its own. Test: add an NPC with the effect and read the condition on the next turn.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "How it works in play",
+      "text": "Still needs a live test: typed condition behavior.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Pitfalls",
+      "text": "- Party membership, location and scene strip are separate facts; a true here does not mean the NPC is on screen.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Pitfalls",
+      "text": "- `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Branch notes",
+      "text": "- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-in-party",
+      "section": "Branch notes",
+      "text": "- Patch note: alpha, Sep 15, 2026 (party membership conditions).",
+      "evidence": "patch",
+      "date": "2026-09-15",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../alpha/conditions/npc-in-party.html",
+    "overview": "../../../conditions.html#c-npc-in-party"
+  }
+}

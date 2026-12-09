@@ -1,0 +1,91 @@
+# Record `Ability` (beta)
+
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-09 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+
+## Ability
+
+### What it is
+
+An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI. [tested]
+
+### Where it lives
+
+- Entity with an `Ability` component plus `Template` (world definition). 2,278 surveyed. Same on all branches. [survey]
+- Granted by `Trait.abilities` (ability ids), the `player-abilities` effect (`add`/`remove`), and AI-learned abilities guided by `aiInstructions.generateLearnedAbilities`. [official]
+- World-wide knobs in `combatSettings`: `abilityTiers`, `defaultTierId`, `abilityBonus`, `abilityCooldown`, `abilityLearningInterval`. [official]
+### Fields
+
+- <a id="f-record-Ability-bonus"></a>`bonus` (number; required [validator]; seen in 2,278 surveyed records [survey]): Skill-check bonus.
+- <a id="f-record-Ability-cooldown"></a>`cooldown` (number; required [validator]; seen in 2,278 surveyed records [survey])
+- <a id="f-record-Ability-description"></a>`description` (string; required [validator]; seen in 2,278 surveyed records [survey]): 2,000 characters at publish, 3,000 in a draft (`game-state.limit.ability-description`).
+- <a id="f-record-Ability-name"></a>`name` (string; required [validator]; seen in 2,278 surveyed records [survey])
+- <a id="f-record-Ability-requirements"></a>`requirements` (array; required [validator]; seen in 2,278 surveyed records [survey]): `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }`. Survey: 5,048 requirements: 2,630 trait, 1,777 skill, 641 characterLevel.
+
+Starter example (validated with the starter world) [validator]:
+
+```json
+{
+ "abil0001": {
+  "id": "abil0001",
+  "components": {
+   "Ability": {
+    "name": "Steady Hands",
+    "description": "Calm focus under pressure.",
+    "requirements": [],
+    "bonus": 1,
+    "cooldown": 3
+   },
+   "Template": {}
+  }
+ }
+}
+```
+
+### Shape
+
+`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-08]
+
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
+
+```json
+"abil0001": {
+  "id": "abil0001",
+  "components": {
+    "Ability": {
+      "name": "Steady Hands",
+      "description": "Calm focus under pressure.",
+      "requirements": [],
+      "bonus": 1,
+      "cooldown": 3
+    },
+    "Template": {}
+  }
+}
+```
+
+### How it works in play
+
+- Round 5 (2026-12-09, prod v38): with `abilityLearningInterval` 3 and 24 ability points at once, Learn Abilities showed "1 ready". The learn screen said "New discoveries are at least 3 turns apart". After one unlock it stayed at "0 ready" for 5 turns with no countdown. The world had no other eligible ability, so interval vs empty list is unresolved. Points do not equal learn chances.
+Live play, Sep 2026 and Nov 2026 test worlds: every requirement is enforced together (trait, character level, skill); the character panel listed eligible abilities under "Unlockable Abilities" even with 0 ability points; the bonus showed on checks (+8 on one) and was withheld during cooldown. Ability bonuses move the check tier, not the size of a heal (field notes note, v37: "+9999 power" heals the same). [tested prod v38 2026-12-09]
+
+Live play on a private production test world (v38, Dec 8-9, 2026, round 3): with `abilityLearningInterval` 3, seven ordinary turns gave no learn chance ("Learn Abilities" stayed at 0 ready, 0 ability points); the "Learn Ability" button appears only with an ability point to spend (Prod Dec 5 notes). [tested prod v38 2026-12-09]
+
+Not tested yet: tier assignment of AI-learned abilities, `player-abilities` through `satisfyingPlayers`, cooldown display text. [not yet tested]
+
+### Pitfalls
+
+- Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested]
+- Remove obsolete cost fields from generated abilities (Prod Aug 20 fix). [tested prod]
+- `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested]
+
+### Branch notes
+
+- Same on prod, beta, alpha. Ability tiers: Alpha Nov 11, Prod Nov 13, 2026; cooldown remaining shown on alpha (Oct 28). [validator 2026-11-13]
+
+Evidence:
+- Live play, private production test world (engine v38), round 5, Dec 9, 2026: 24 points gave 1 ready; screen text 'at least 3 turns apart'; 0 ready for 5 turns after one unlock (only one eligible ability)
+- Validator: empty Ability, starter world; survey 2,278 records (`docs/api/prod/records/Ability.json`), Dec 8, 2026.
+- Live play: Sep 2026 and Nov 2026 test worlds; private production test world, engine v38, Dec 8-9, 2026 (round 3).
+- Patch notes: Prod Aug 20, Oct 27, Nov 13, Dec 5; Alpha Oct 28, Nov 11, 2026. Field notes.
+
+Key rule: Keep `"Template": {}` on every Ability. Downloaded worlds carry it on every world definition, and in testing a Trait or Quest without it failed validation as “not a world record or listed by any owner”. [validator]

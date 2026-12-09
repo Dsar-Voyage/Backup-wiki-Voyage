@@ -1,0 +1,78 @@
+---
+id: component/WorldVoice
+kind: component
+title: "WorldVoice"
+branches: [prod, beta, alpha]
+status: documented
+tested: none
+updated: 2026-12-09
+published_because: [official, patch-note]
+wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/voices.html
+---
+# WorldVoice
+
+## What it is
+
+A World Voice is a reusable voice for character dialogue. Its `voiceTag` names a base voice (Voyage's voices are Inworld TTS 1.5 voices), and optional speed and effects shape delivery. NPCs and premade characters use it through `worldVoiceId`.
+
+## Where it lives
+
+- Entity with a `WorldVoice` component plus `Template` (world definition). 294 surveyed. Same on all branches.
+- Used by `NPC.worldVoiceId` and `PremadeCharacter.worldVoiceId` (a bad id is an `invalid-reference` warning). `worldVoiceId` overrides the record's `voiceTag` (field notes, v37).
+- `exposeInCharacterCreation: true` offers it in the player's voice picker.
+
+## Shape
+
+| Field | Type | Notes |
+|---|---|---|
+| `label` | string | Display name (294). |
+| `voiceTag` | string | Describes a base voice by words (e.g. "warm older woman, coastal accent"). `exact: <description>` is announced on alpha (Dec 7); validates everywhere as a plain string. |
+| `instructions` | string | Optional (294). How Voyage uses it is undocumented; TTS 1.5 takes no free-text direction. |
+| `speed` | number | Optional (293). The validator accepted 50; field notes says 0.5-2 in practice. |
+| `exposeInCharacterCreation` | boolean | Optional (293). |
+| `tags` | array of strings | Optional; known to the validator (not in the survey fields). A string value fails `game-state.schema.invalid-value`. For matching newly generated characters (Prod Dec 5 / Alpha Dec 3 notes). |
+| `effects` | object | Optional (199): `pitch` {enabled, semitones}; `reverb` {enabled, mix, space: room/hall/cavern}; `echo` {enabled, delayMs, feedback, mix}; `eq` (bands highPass, lowPass, lowShelf, highShelf, bell1, bell2); `distortion` {enabled, drive}; `output` {enabled, gainDb, compressor}. |
+
+The validator checks types, not ranges (semitones 999 validated). Field notes note (v37): once `eq` is used, all six bands are required, though the wiki lists them optional; unused bands go in with `enabled: false`. An empty `WorldVoice` validated.
+
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08):
+
+```json
+"voic0002": {
+  "id": "voic0002",
+  "components": {
+    "WorldVoice": {
+      "label": "Dwarf",
+      "voiceTag": "male deep raspy",
+      "tags": ["dwarf", "female"]
+    },
+    "Template": {}
+  }
+}
+```
+
+## How it works in play
+
+Live evidence is one large-world anecdote (Oct 2026): a human character on the "male goblin chaotic" voice sounded too raspy; moving to "male young charismatic" with pitch +2 fixed it. Field notes (v37): world voices are Inworld TTS 1.5; players who choose another TTS (Gemini) in their own settings are not affected by World Voice settings.
+
+Not tested yet: `tags` matching of generated characters, `exact:` voice tags, `speed` range, effect ranges, `exposeInCharacterCreation` picker.
+
+## Pitfalls
+
+- Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37).
+- Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches.
+- A voice mix-up (goblin voice for a human) in large worlds was fixed in Prod Dec 5.
+
+## Branch notes
+
+- Same record shape on all branches; `exact:` is announced on alpha only (Dec 7) and tags on prod/beta 2.64.0 (Dec 5/4) and alpha (Dec 3).
+
+## Related
+
+[npc](npc.md), [premade-character](premade-character.md), [template](template.md), [../systems/voices.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/voices.html), [../systems/music-and-audio.md](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/music-and-audio.html)
+
+## Evidence
+
+- Official agent guide "Game modes and world voices"; validator probes (tags, exact:, wrong-typed effects), Dec 8, 2026; survey 294 records.
+- Live play: one large world, Oct 2026 (voices article). Field notes.
+- Patch notes: Prod 2.64.0 Dec 5, Beta Dec 4, Alpha Dec 3 and Dec 7, 2026.

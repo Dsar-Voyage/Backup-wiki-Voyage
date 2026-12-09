@@ -1,0 +1,222 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "party-area",
+  "fields": [
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "party-area",
+        "operator": "set",
+        "value": "area0002"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: \"set\", value: string } & { type: \"party-area\" })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/party-area.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "What it is",
+      "text": "Moves the party to another area of its current location from a trigger. Use it for scripted scene changes inside a place.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It moves the party's current area in game state. The matching condition is `party-area`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Fields",
+      "text": "The beta validator accepts party-area with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "How it works in play",
+      "text": "- v37 production play, 2026-11-17: a typed `party-area` effect lost to the narrator's own `<arrival>` into another area on the same turn.",
+      "evidence": "tested",
+      "date": "2026-11-17",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "How it works in play",
+      "text": "- The engine applies the player's own movement before triggers run, so a trigger keyed on `party-area` equal to the old area misses when the player's action walks elsewhere; key one-shot moves on `party-location` instead.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "How it works in play",
+      "text": "- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: from the wilderness, a planning-phase trigger set `party-area` alone to an area of another location (the Toll Booth of Heron Ferry), with the action text \"I wander off toward the toll booth.\" The party ended at Heron Ferry, Toll Booth (header, `party-location` and `party-area` all agreed, Travel Update \"The party has arrived at Heron Ferry.\"). But a planning-phase script that ran before this trigger already read Heron Ferry and the Toll Booth, so the engine's own travel did the trip; the effect alone was not isolated.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": "v39",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "How it works in play",
+      "text": "- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `party-area` set together with `party-location` to a place the narration said was not there did not stick (see party-location).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": "v39",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "How it works in play",
+      "text": "- Not tested yet: the effect alone with no competing travel or arrival (action text \"I wait\"), on v38, and alone to an area of a different location.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Pitfalls",
+      "text": "- The narrator can override it by writing its own arrival into another area on the same turn, or by keeping the party where it was (alpha v39).",
+      "evidence": "tested",
+      "date": null,
+      "branch": "alpha",
+      "engine": "v39",
+      "retest_due": false,
+      "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Pitfalls",
+      "text": "- Value is an id. An area id from another location was not probed; check it in a test before relying on it.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Pitfalls",
+      "text": "- Do not key one-shot moves on the old area; use `party-location`.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-11-17 prod v37 (one observation); 2026-12-09 alpha v39 (rev 3), not isolated"
+    },
+    {
+      "page": null,
+      "item": "party-area",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha in the 2026-12-08 probe. The wiki has no announcement note for this effect.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/party-area.html",
+    "overview": "../../../effects.html#e-party-area"
+  }
+}

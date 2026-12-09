@@ -1,0 +1,270 @@
+{
+  "branch": "beta",
+  "kind": "effect",
+  "type": "location-image",
+  "fields": [
+    {
+      "name": "location",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "area",
+      "kind": "string",
+      "options": [],
+      "optional": true
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "location",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "area",
+          "kind": "string",
+          "options": [],
+          "optional": true
+        }
+      ],
+      "example": {
+        "type": "location-image",
+        "location": "loc00001",
+        "operator": "set",
+        "value": "https://images.aidungeon.com/user_content/your-upload.png"
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: \"set\", value: string } & { type: \"location-image\", location: string } & Partial<{ area: string }>)"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/location-image.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "What it is",
+      "text": "Changes the picture of a location, or of one of its areas, during play. Use it for a town at night, in ruins or in a festival.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It overrides what is stored in the place's `images.establishingShot.imageUrl`. Region map art is not affected; there is no effect for it.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Fields",
+      "text": "The beta validator accepts location-image with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Example",
+      "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. The wiki example trigger (night image, `time-of-day` equals `night` plus `party-location`) validated at the draft and publish stages on all three branches. A short `uploads/<uid>/<file>` link also validated; an off-site link failed. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "How it works in play",
+      "text": "- Round 5 (2026-12-09, prod v38): a night image does not switch back by itself. A place with only a night `location-image` trigger kept the night image the next morning and on return. A paired morning trigger restored the day image. A trigger with only a `time-of-day` condition fires every matching turn wherever the party is and still changes the named place; add `party-location` to limit it. The area image switched to night; its return to day was not confirmed on screen (crossfade still running).",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "How it works in play",
+      "text": "- v37 production play (about 70 tester games, 2026-10-27): area and location images set by a trigger show in the place card and switch the same turn.",
+      "evidence": "tested",
+      "date": "2026-10-27",
+      "branch": "prod",
+      "engine": "v37",
+      "retest_due": true
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "How it works in play",
+      "text": "- The full-screen backdrop and the card thumbnail are different images: testers saw the card change with the area while the backdrop kept the location's main image.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "How it works in play",
+      "text": "- Area art shows only when the player turns that display option on.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "How it works in play",
+      "text": "- Not tested yet: whether a short `uploads/...` link displays; whether a night image switches back by itself (the effect has only `set`); v38 behavior.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Pitfalls",
+      "text": "- Off-site link or empty value: error `game-state.invariant.trigger-location-image-url`: \"location-image must use an official Latitude image-hosting URL.\" Use the full official link.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Pitfalls",
+      "text": "- An `area` outside the location: error `game-state.invariant.trigger-location-image-area` (\"Area ... not found in location ...\"). Use an area id of that location.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Pitfalls",
+      "text": "- A region id as `location`: warning \"references missing locations\".",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Pitfalls",
+      "text": "- Reset: pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Pitfalls",
+      "text": "- Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "location-image",
+      "section": "Branch notes",
+      "text": "Same shape and messages on prod, beta and alpha. Announced alpha Oct 21 and prod Oct 26, 2026 (the wiki changelog entries for those dates; the July and August \"location-image pins\" lines are an unrelated editor change).",
+      "evidence": "patch",
+      "date": "2026-10-26",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../beta/effects/location-image.html",
+    "overview": "../../../effects.html#e-location-image"
+  }
+}

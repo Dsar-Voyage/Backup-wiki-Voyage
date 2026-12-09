@@ -4,7 +4,21 @@ Community-run, not affiliated with Latitude. Everything for building on the prod
 
 Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Document version V38, compatibility revision 7. Sources last fetched: 2026-12-08 15:21:57 UTC.
 
+## The agent loop (every change, no shortcuts)
+1. Read the bible for your branch first: voyage-bible.md (or voyage-bible-lite.md for a small context window).
+2. GET /worlds/{shortId}. Save the download as a checkpoint and keep its ETag. Check data.savedVersion and data.pendingVersionUpgrade before editing.
+3. Edit the downloaded document. Keep shortId, the whole initialGameState and every existing id.
+4. POST /validate with {"stage": "draft", "world": ...}, then again with "stage": "publish".
+5. Fix every error and validate again. Read every warning; fix the ones the bible calls out.
+6. PUT /worlds/{shortId} with If-Match: <ETag>. On 412 revision_conflict, GET again and redo the change on the fresh copy.
+7. GET the world again and confirm your change is there (count the records you meant to keep).
+
+Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible.md, index.json, records/, settings/, conditions/, effects/, articles/). Do not crawl the HTML pages; they hold the same facts with navigation around them.
+
 ## Start here
+- The whole branch in one file, every fact tagged with its evidence: voyage-bible.md (under 60,000 characters: voyage-bible-lite.md)
+- One JSON Schema for the whole world file (OpenAPI + blank world + validator probes + field survey): schema.json
+- Voice tags seen in real worlds, each marked heard in play or survey only: voices.json
 - Index of every file for this branch: index.json
 - Quickstart (steps, starter world, links, trigger effects), human page: ../../prod/build.html
 - Starter world the validator accepts at draft and publish: examples/starter-world.json (the exact document validated) and examples/starter.json (the added records and the verdicts)
@@ -15,53 +29,68 @@ Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Document v
 - Official OpenAPI contract: openapi.json
 - Blank world and version metadata: skeleton.json, version.json
 - Field survey (names, types, counts, enum values seen): fields.json
-- One record type: records/<Component>.json (required fields, allowed values, example, links, survey)
-- One world setting: settings/<key>.json
+- One record type: records/<Component>.json (required fields, allowed values, example, links, survey) and records/<Component>.md (its part of the bible)
+- One world setting: settings/<key>.json and settings/<key>.md
+- One trigger condition or effect type, with its fields, validated example and evidence: conditions/<type>.json and .md, effects/<type>.json and .md
+- Probed limits (when present): limits.json
 - Small list of site pages (title, url, kind): search.json
 
-## Articles for this branch
-- Building and saving a world through the Creator API: articles/save-a-world.md
-- Saving and publishing safely through the API: articles/safe-saves.md
-- Working with the v38 entity format: articles/v38-entities.md
-- Before you publish: a checklist: articles/publish-checklist.md
-- Troubleshooting: symptom, cause, fix: articles/troubleshooting.md
-- Character creation: articles/character-creation.md
-- Drafts, publishing and updating a live world: articles/revisions-and-trash.md
-- Factions, NPC types, lore and relationships: articles/factions-and-lore.md
-- Game modes and difficulty: articles/game-modes.md
-- Items: definitions, settings, shops and rewards: articles/items.md
-- Mods and remixes: articles/mods-and-remixes.md
-- Narrative events: articles/narrative-events.md
-- Narrator instructions and NPC intents: articles/narrator-and-intents.md
-- Places: hidden, discovered and moving: articles/places.md
-- Quests and story arcs: articles/quests-and-arcs.md
-- Reading your world's analytics: articles/world-analytics.md
-- Region maps and world maps: articles/region-maps.md
-- Studio AI Playtests: articles/ai-playtests.md
-- Trailers and gameplay videos: articles/trailers-and-videos.md
-- Trigger recipes: articles/trigger-recipes.md
-- What players control: articles/player-settings.md
-- When a party member or companion is missing from the scene: articles/party-member-missing.md
-- Endings, death and permadeath: articles/endings-and-death.md
-- Getting reliable behavior from the narrator: articles/narrator-reliability.md
-- How damage and healing are calculated: articles/combat-damage.md
-- Images, uploads and approval: articles/images-uploads.md
-- NPC records: what can change in play: articles/npc-records.md
-- Portrait swaps: changing an NPC's picture during play: articles/portrait-swaps.md
-- Script kills and the object budget: articles/script-kills.md
-- Skill checks, success tiers and skills: articles/skill-checks.md
-- The scene strip and NPC placement (v38): articles/scene-strip.md
-- Time and the clock: articles/time-and-clock.md
-- Trigger phases and same-turn order: articles/trigger-phases.md
-- Trigger scripts: how they run and how they fail: articles/trigger-scripts.md
-- AI task instructions and generation settings: articles/ai-instructions.md
-- API errors, retries and access: articles/api-errors.md
-- Glossary of Voyage terms: articles/glossary.md
-- Item tiers are required: articles/item-tiers.md
-- Levels, XP, abilities and resources: articles/progression.md
-- Limits: articles/limits.md
-- Music and audio: articles/music-and-audio.md
-- Voices and voice tags: articles/voices.md
+## Articles for this branch (.md source; .json = front matter, evidence and body)
+- Building and saving a world through the Creator API: articles/save-a-world.md, articles/save-a-world.json
+- Saving and publishing safely through the API: articles/safe-saves.md, articles/safe-saves.json
+- Working with the v38 entity format: articles/v38-entities.md, articles/v38-entities.json
+- Before you publish: a checklist: articles/publish-checklist.md, articles/publish-checklist.json
+- Troubleshooting: symptom, cause, fix: articles/troubleshooting.md, articles/troubleshooting.json
+- Advanced narrator techniques: articles/advanced-narrator-techniques.md, articles/advanced-narrator-techniques.json
+- Building a world with an AI agent: articles/building-with-an-ai-agent.md, articles/building-with-an-ai-agent.json
+- Character creation: articles/character-creation.md, articles/character-creation.json
+- Contributing a guide or correction: articles/contributing.md, articles/contributing.json
+- Designing traits: articles/designing-traits.md, articles/designing-traits.json
+- Drafts, publishing and updating a live world: articles/revisions-and-trash.md, articles/revisions-and-trash.json
+- Factions, NPC types, lore and relationships: articles/factions-and-lore.md, articles/factions-and-lore.json
+- Game modes and difficulty: articles/game-modes.md, articles/game-modes.json
+- Items: definitions, settings, shops and rewards: articles/items.md, articles/items.json
+- Making map art for regions and the world map: articles/map-art.md, articles/map-art.json
+- Mods and remixes: articles/mods-and-remixes.md, articles/mods-and-remixes.json
+- Narrative events: articles/narrative-events.md, articles/narrative-events.json
+- Narrator instructions and NPC intents: articles/narrator-and-intents.md, articles/narrator-and-intents.json
+- Places: hidden, discovered and moving: articles/places.md, articles/places.json
+- Quests and story arcs: articles/quests-and-arcs.md, articles/quests-and-arcs.json
+- Reading your world's analytics: articles/world-analytics.md, articles/world-analytics.json
+- Realms: parallel worlds and realm travel: articles/realms.md, articles/realms.json
+- Region maps and world maps: articles/region-maps.md, articles/region-maps.json
+- Story starts and openings: articles/story-starts.md, articles/story-starts.json
+- Studio AI Playtests: articles/ai-playtests.md, articles/ai-playtests.json
+- Trailers and gameplay videos: articles/trailers-and-videos.md, articles/trailers-and-videos.json
+- Trigger recipes: articles/trigger-recipes.md, articles/trigger-recipes.json
+- What players control: articles/player-settings.md, articles/player-settings.json
+- When a party member or companion is missing from the scene: articles/party-member-missing.md, articles/party-member-missing.json
+- Writing the AI task instructions: articles/writing-ai-instructions.md, articles/writing-ai-instructions.json
+- Endings, death and permadeath: articles/endings-and-death.md, articles/endings-and-death.json
+- Getting reliable behavior from the narrator: articles/narrator-reliability.md, articles/narrator-reliability.json
+- How damage and healing are calculated: articles/combat-damage.md, articles/combat-damage.json
+- Images, uploads and approval: articles/images-uploads.md, articles/images-uploads.json
+- NPC records: what can change in play: articles/npc-records.md, articles/npc-records.json
+- Portrait swaps: changing an NPC's picture during play: articles/portrait-swaps.md, articles/portrait-swaps.json
+- Script kills and the object budget: articles/script-kills.md, articles/script-kills.json
+- Skill checks, success tiers and skills: articles/skill-checks.md, articles/skill-checks.json
+- The scene strip and NPC placement (v38): articles/scene-strip.md, articles/scene-strip.json
+- Time and the clock: articles/time-and-clock.md, articles/time-and-clock.json
+- Trigger phases and same-turn order: articles/trigger-phases.md, articles/trigger-phases.json
+- Trigger scripts: how they run and how they fail: articles/trigger-scripts.md, articles/trigger-scripts.json
+- AI task instructions and generation settings: articles/ai-instructions.md, articles/ai-instructions.json
+- API errors, retries and access: articles/api-errors.md, articles/api-errors.json
+- Areas without a location: articles/orphan-areas.md, articles/orphan-areas.json
+- Engine formulas: damage, checks, health and XP: articles/engine-formulas.md, articles/engine-formulas.json
+- Generation settings: attributes, seeds, archetypes, encounters and names: articles/generation-settings.md, articles/generation-settings.json
+- Glossary of Voyage terms: articles/glossary.md, articles/glossary.json
+- Image model and image prompt settings: articles/image-settings.md, articles/image-settings.json
+- Item tiers are required: articles/item-tiers.md, articles/item-tiers.json
+- Levels, XP, abilities and resources: articles/progression.md, articles/progression.json
+- Limits: articles/limits.md, articles/limits.json
+- Music and audio: articles/music-and-audio.md, articles/music-and-audio.json
+- Voice tag list: articles/voice-tags.md, articles/voice-tags.json
+- Voices and voice tags: articles/voices.md, articles/voices.json
 
 ## Rules for agents
 Use production unless the creator chose another environment, and send every call for one world to one host. Alpha and beta can upgrade a shared draft beyond what production supports, and there is no downgrade. Check data.savedVersion and data.pendingVersionUpgrade before editing, and upgrade only with the creator’s explicit approval.

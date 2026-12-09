@@ -1,0 +1,231 @@
+{
+  "branch": "prod",
+  "kind": "effect",
+  "type": "npc-relationship",
+  "fields": [
+    {
+      "name": "npc",
+      "kind": "string",
+      "options": [],
+      "optional": false
+    },
+    {
+      "name": "operator",
+      "kind": "enum",
+      "options": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "set"
+      ],
+      "optional": false
+    },
+    {
+      "name": "value",
+      "kind": "number",
+      "options": [],
+      "optional": false
+    }
+  ],
+  "variants": [
+    {
+      "fields": [
+        {
+          "name": "npc",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        },
+        {
+          "name": "operator",
+          "kind": "enum",
+          "options": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "set"
+          ],
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "npc-relationship",
+        "npc": "npc00001",
+        "operator": "add",
+        "value": 5
+      },
+      "valid": true,
+      "notes": []
+    }
+  ],
+  "raw_shapes": [
+    "({ operator: (\"add\" | \"subtract\" | \"multiply\" | \"divide\" | \"set\"), value: number } & { type: \"npc-relationship\", npc: string })"
+  ],
+  "accepted_on": [
+    "prod",
+    "beta",
+    "alpha"
+  ],
+  "differs_on": [],
+  "probe_date": "2026-12-08",
+  "notes_markdown": "data/reference/effects/npc-relationship.md",
+  "claims": [
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "What it is",
+      "text": "Changes an NPC's relationship score toward the player from a trigger. Use it for rewards and punishments that the narrator's own updates should not decide.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Where it lives",
+      "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc` is an NPC record id. Scores run from -100 to 100 and map to the world's relationship stages. Conditions: `npc-relationship` and `npc-relationship-stage`.",
+      "evidence": "official",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Fields",
+      "text": "The prod validator accepts npc-relationship with these fields and operators.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Example",
+      "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Shape",
+      "text": "Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. A version with an `npc-in-scene` condition on `anySceneNPC` and this effect on `satisfyingNPCs` also validated (draft and publish, all three branches). One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "How it works in play",
+      "text": "- Live prod v38 test, Dec 8-9, 2026: `set` 150 stored 100 and `set` -150 stored -100, so the score clamps to the range. After the player renamed an NPC, a trigger that targeted it by id still applied `+5`.",
+      "evidence": "tested",
+      "date": "2026-12-09",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "How it works in play",
+      "text": "- Sep 2026 play: the trigger effect and the engine's own update can both land on the same turn; the turn summary listed a relationship line only when the engine's update moved the score, though the log recorded `effect applied: npc-relationship`.",
+      "evidence": "tested",
+      "date": "2026-09",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "How it works in play",
+      "text": "- v37 notes: a finished quest gives a fixed +15 relationship with the \"Major Event\" card, and only a trigger that subtracts afterward changes it. The relationship check needs a named NPC, so one trigger per person.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": "v37",
+      "retest_due": true,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "How it works in play",
+      "text": "- Not tested yet: `multiply` and `divide` results, and rounding of decimals.",
+      "evidence": "untested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Pitfalls",
+      "text": "- No stage effect. `npc-relationship-stage` is rejected as an effect on all three branches. To move an NPC to a stage, `set` a score inside that stage's range.",
+      "evidence": "tested",
+      "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false,
+      "item_last_tested": "2026-12-09 prod v38"
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Pitfalls",
+      "text": "- Do not use the old `relationship` record field; it fails as `runtime-only-field`. The start value is `initialRelationship`.",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Pitfalls",
+      "text": "- `satisfyingNPCs` needs a selecting condition (`game-state.invariant.trigger-npc-selector`).",
+      "evidence": "validator",
+      "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": null,
+      "item": "npc-relationship",
+      "section": "Branch notes",
+      "text": "Same on prod, beta and alpha. Announced alpha Jul 13, 2026 (relationship triggers); small gains stop being lost in prod Oct 5 and alpha Sep 27.",
+      "evidence": "patch",
+      "date": "2026-07-13",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    }
+  ],
+  "links": {
+    "html": "../../../prod/effects/npc-relationship.html",
+    "overview": "../../../effects.html#e-npc-relationship"
+  }
+}

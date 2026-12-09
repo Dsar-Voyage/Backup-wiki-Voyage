@@ -30,9 +30,14 @@ step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
   step tools/build_examples.py
   step tools/build_feature_examples.py
   step tools/probe_triggers.py
+  # Weekly only: the limits probe makes a few thousand POST /validate calls (about an hour per branch, branches in
+  # parallel), so it runs when data/limits/<branch>.json is missing or its "probed" date is 7 or more days old.
+  if [ -n "$("$PY" -X utf8 tools/probe_limits.py --due 7)" ]; then step tools/probe_limits.py; fi
   if [ -f "$PRIVATE_DIR/survey_worlds.json" ]; then step tools/survey_worlds.py; fi
   step tools/diff_branches.py
   step tools/schema_history.py
+  # the private Voyage library (path in a git-ignored file or VOYAGE_LIBRARY): scrubbed notes go to data/reference
+  if [ -n "$VOYAGE_LIBRARY" ] || [ -f "$PRIVATE_DIR/voyage_library_path.txt" ]; then step tools/export_library.py; fi
   step tools/build_site.py
   step tools/check_links.py
   step tools/test_wiki.py

@@ -439,13 +439,15 @@ button.button-link.primary{background:var(--accent)}
 .findings{list-style:none;padding:0;max-width:none;margin:14px 0 12px;display:flex;flex-direction:column;gap:10px}
 .finding{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:14px;padding:14px 18px;border-radius:var(--r-lg);background:var(--raised);border:1px solid var(--line)}
 .finding-tag{align-self:start;justify-self:start;font:600 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:999px;padding:5px 10px}
-.finding-error{--c:var(--danger)}.finding-warning{--c:var(--warn)}.finding-info{--c:var(--text-2)}
+.finding-error{--c:var(--danger)}.finding-warning{--c:var(--warn)}.finding-info{--c:var(--text-2)}.finding-recommendation{--c:var(--ok)}
+.findings:has(.finding-recommendation) .finding{grid-template-columns:9.25rem minmax(0,1fr)}
 .finding h3{margin:0 0 4px;font:600 16px/1.4 var(--sans)}
 .finding p{margin:0;color:var(--text-2)}
+.finding p+p{margin-top:6px}
 .checker-items{margin-top:8px}
 .checker-items summary{cursor:pointer;color:var(--accent);font-size:14.5px}
 .checker-items ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;max-height:18rem;overflow:auto}
-@media (max-width:560px){.finding{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media (max-width:560px){.finding,.findings:has(.finding-recommendation) .finding{grid-template-columns:minmax(0,1fr);gap:8px}}
 .message-filter{position:sticky;top:calc(var(--top) + 8px);z-index:5;display:flex;flex-direction:column;gap:6px;padding:12px 14px;margin:0 0 1em;border-radius:var(--r-lg);background:var(--raised);border:1px solid var(--line-2)}
 .message-filter p{margin:0}
 .message{padding:2px 0 8px;border-bottom:1px solid var(--line)}
@@ -607,3 +609,26 @@ code.cond-example{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font
 /* Compare: a file box and a paste box per side */
 .compare-side{display:flex;flex-direction:column;gap:10px;min-width:0}
 .builder-kept{grid-column:1/-1;margin:0;overflow-wrap:anywhere}
+
+/* ---------- evidence on reference pages: one pill per claim, field deep links ---------- */
+.ev-summary{margin-bottom:2px}
+.freshness{max-width:72ch;margin:.5em 0 1.6em;font-size:14px;color:var(--text-2)}
+.claims{list-style:none;padding:0;margin:.6em 0 1.4em;max-width:72ch}
+.claims>li{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.claims>li:first-child{border-top:0;padding-top:4px}
+.claims>li>p:last-child,.claim>p:last-child{margin-bottom:0}
+.claim-badges{display:flex;flex-wrap:wrap;margin:0 0 2px}
+.claim{max-width:72ch;margin:0 0 1.1em}
+.claim>p.claim-badges{margin:0 0 2px}
+.evidence .claims{margin:.4em 0 .8em}
+.evidence .claims>li{padding:9px 0}
+.ev-list h3{margin:0 0 4px;font-size:1.04rem}
+.field-row{display:inline-flex;align-items:baseline;gap:4px;max-width:100%}
+.field-link{opacity:0;padding:0 5px;border-radius:var(--r-xs);color:var(--text-3);font:600 13px/1.4 var(--mono);text-decoration:none;transition:opacity .15s var(--ease),color .15s}
+.field-link:hover{color:var(--accent)}
+tr:hover .field-link,.field-link:focus-visible,tr:target .field-link{opacity:1}
+tr[id]{scroll-margin-top:96px}
+tr:target td{background:var(--accent-wash)}
+a.type-link{text-decoration:none}
+@media (hover:none){.field-link{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.field-link{transition:none}}
