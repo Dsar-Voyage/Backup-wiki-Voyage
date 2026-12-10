@@ -2,8 +2,8 @@
 id: component/Name
 kind: component
 title: "Name"
-branches: [alpha]
-status: tested
+branches: [beta, alpha]
+status: recheck
 tested: 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-09
 published_because: [tested, official, patch-note]

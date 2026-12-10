@@ -2,8 +2,8 @@
 id: component/CircleCollider2D
 kind: component
 title: "CircleCollider2D"
-branches: [alpha]
-status: tested
+branches: [beta, alpha]
+status: recheck
 tested: 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-09
 published_because: [tested, official]

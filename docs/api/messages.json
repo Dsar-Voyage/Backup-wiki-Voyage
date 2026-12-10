@@ -963,7 +963,7 @@
         "alpha"
       ],
       "meaning": "A record in the entities table is not a world record and nothing lists it as its own. The most common cause is a world definition sent without \"Template\": {}.",
-      "fix": "First, if the record is a world definition, add \"Template\": {}. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, prod, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s areas, an Objective in its Quest’s objectives).",
+      "fix": "First, if the record is a world definition, add \"Template\": {}. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, prod, 2026-12-10). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s areas, an Objective in its Quest’s objectives).",
       "article": "articles/save-a-world.html",
       "messages": [
         {

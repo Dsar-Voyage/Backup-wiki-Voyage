@@ -596,7 +596,7 @@
           "TriggerDefinition",
           "WorldVoice"
         ],
-        "date": "2026-12-09"
+        "date": "2026-12-10"
       },
       "valueRules": [
         {
@@ -605,7 +605,7 @@
           "kind": "string-list",
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting Array<string>",
-          "evidence": "POST /validate, draft and publish, prod, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-10"
         },
         {
           "component": "NPC",
@@ -622,7 +622,7 @@
           ],
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
-          "evidence": "POST /validate, draft and publish, prod, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-10"
         },
         {
           "component": "NPC",
@@ -632,13 +632,13 @@
           "max": 100,
           "code": "game-state.invariant.npc-relationship-range",
           "quote": "relationship must stay within -100 to 100.",
-          "evidence": "POST /validate, draft and publish, prod, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-10"
         }
       ],
       "mapBounds": {
         "code": "game-state.invariant.invalid-map",
         "quote": "x 51 is outside the local region bounds (50 units of distance from center).",
-        "evidence": "POST /validate, draft and publish, prod, 2026-12-09",
+        "evidence": "POST /validate, draft and publish, prod, 2026-12-10",
         "defaultRegionSize": 100
       }
     },
@@ -1189,7 +1189,7 @@
           "TriggerDefinition",
           "WorldVoice"
         ],
-        "date": "2026-12-09"
+        "date": "2026-12-10"
       },
       "valueRules": [
         {
@@ -1198,7 +1198,7 @@
           "kind": "string-list",
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting Array<string>",
-          "evidence": "POST /validate, draft and publish, beta, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-10"
         },
         {
           "component": "NPC",
@@ -1215,7 +1215,7 @@
           ],
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
-          "evidence": "POST /validate, draft and publish, beta, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-10"
         },
         {
           "component": "NPC",
@@ -1225,7 +1225,7 @@
           "max": 100,
           "code": "game-state.invariant.npc-relationship-range",
           "quote": "relationship must stay within -100 to 100.",
-          "evidence": "POST /validate, draft and publish, beta, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-10"
         }
       ],
       "mapBounds": null
@@ -1777,7 +1777,7 @@
           "TriggerDefinition",
           "WorldVoice"
         ],
-        "date": "2026-12-09"
+        "date": "2026-12-10"
       },
       "valueRules": [
         {
@@ -1786,7 +1786,7 @@
           "kind": "string-list",
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting Array<string>",
-          "evidence": "POST /validate, draft and publish, alpha, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, alpha, 2026-12-10"
         },
         {
           "component": "NPC",
@@ -1803,7 +1803,7 @@
           ],
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
-          "evidence": "POST /validate, draft and publish, alpha, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, alpha, 2026-12-10"
         },
         {
           "component": "NPC",
@@ -1813,7 +1813,7 @@
           "max": 100,
           "code": "game-state.invariant.npc-relationship-range",
           "quote": "relationship must stay within -100 to 100.",
-          "evidence": "POST /validate, draft and publish, alpha, 2026-12-09"
+          "evidence": "POST /validate, draft and publish, alpha, 2026-12-10"
         }
       ],
       "mapBounds": null

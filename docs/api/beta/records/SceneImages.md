@@ -1,0 +1,54 @@
+# Companion component `SceneImages` (beta)
+
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC.
+
+## What it is
+
+`SceneImages` holds the artwork of an alpha place: a `map` image for a region and an `establishingShot` for locations and areas. It replaces the prod `images` object (`images.map`, `images.establishingShot`). It is not the story-header scene system (`Scene`, `Image`, `Label`); see Scene objects and the story header. [official]
+
+## Where it lives
+
+- `initialGameState.entities.<id>.components.SceneImages`. [official]
+- Survey (2 worlds via alpha): 2,977 records, equal to prod's image counts: 764 regions + 316 locations + 1,897 areas. [survey]
+- Optional on a place. [official]
+
+## Shape
+
+- `imageUrl` is optional inside the object: a `SceneImages` with a `crop` and no `imageUrl` validated on alpha, compatibility revision 3 (2026-12-09). [validator 2026-12-09]
+- Field notes note (v37): a region map needs a `crop`; without it the draft failed, and `{focus: {x: 50, y: 50}, zoom: 100}` passed. The wiki example uses `{"focus": {"x": 0.5, "y": 0.5}, "zoom": 1}`. The two scales differ; which one the engine expects on alpha is unsettled (see Pitfalls). [tested alpha v37] [retest due]
+
+Example (an alpha region with a map; validated at draft and publish on alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
+
+```json
+"SceneImages": {
+  "map": {
+    "imageUrl": "https://images.aidungeon.com/user_content/your-upload.png",
+    "crop": { "focus": { "x": 0.5, "y": 0.5 }, "zoom": 1 }
+  }
+}
+```
+
+Image links: record image fields are stored as short `uploads/<uid>/<file>` links after compatibility revision 22; the `location-image` effect wants an official Latitude image URL (see `location-image` effect). [official]
+
+## How it works in play
+
+Not tested yet on alpha. The alpha test world of Dec 9, 2026 had no approved images (image approval is per world), so its run did not use this component. In that run's save the start location carried a `SceneImages.establishingShot` entry that the world file did not author; what the server put in it was not read. [not yet tested]
+
+Live observations on prod (the same art fields): in tester runs on default display settings (Nov 2026) players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. In October 2026 play, region maps with feathering on showed blurred edges; with `regionMapBorderFeatheringEnabled` false neighboring maps lined up. Undiscovered regions and locations hide their images in play (alpha notes Oct 28). Not tested: any of these through `SceneImages`. [tested 2026-11]
+
+## Pitfalls
+
+- The wiki example crop (0-1 focus, zoom 1) and the field notes note (0-100 focus, zoom 100) disagree. Use values copied from a Studio-saved record, and validate. [not yet tested]
+- Do not put something a player must see only in area art. [not yet tested]
+- No effect changes region map art; `location-image` changes only location or area art. [not yet tested]
+
+## Branch notes
+
+- alpha: `SceneImages` component (revisions 2 and 3). prod and beta: `images` object on Region (`map`), Location and Area (`establishingShot`). [validator 2026-12-10]
+
+Evidence:
+- `POST /validate` on alpha, revision 3, Dec 9, 2026 (test-world build notes): crop without `imageUrl` valid.
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: State Editor listed `SceneImages.establishingShot` on the start location (not authored); no images shown or tested.
+- Alpha field survey: 2,977 `SceneImages` records, `map` and `establishingShot` fields.
+- Wiki region-maps: alpha region with `SceneImages.map`, validated at draft and publish, Dec 8, 2026; tester runs Nov 2026; live play Oct 2026.
+- Field notes, "Locations and maps" (crop required, v37).

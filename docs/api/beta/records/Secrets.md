@@ -1,0 +1,49 @@
+# Companion component `Secrets` (beta)
+
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC.
+
+## What it is
+
+`Secrets` holds the hidden information about an alpha place or faction: facts that shape the story but are not shown to the player up front. It is the alpha counterpart of the prod field `hiddenInfo` (location, region, faction). It is not visibility; for that see `Discovery` record. [official]
+
+## Where it lives
+
+- `initialGameState.entities.<id>.components.Secrets`, one field, `text`. [official]
+- Surveyed on locations (all 340), most regions (282 of the set listing) and factions (all 134): 761 records in total, which equals prod's `hiddenInfo` counts (287 regions + 340 locations + 134 factions). [survey]
+- Optional. A region and a location validated without it. [validator 2026-12-10]
+
+## Shape
+
+Example (validated on alpha, draft and publish, 2026-12-08; on a location, a region and a faction inside a revision-2 upload converted to revision 3, 2026-12-09): [validator 2026-12-09]
+
+```json
+"Secrets": { "text": "The innkeeper smuggles salt." }
+```
+
+## How it works in play
+
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026. The world's NPCs had no `hiddenInfo`, so hidden facts in the story came from place and faction `Secrets`: [tested alpha v39 2026-12-09]
+
+- Location secret (a ledger of forged river tolls hidden beneath the mill wheel, bound in green eel-skin, locked with a heron-shaped key): asking the mayor straight out got a denial ("Brightwater hides nothing."). Searching the mill (an Investigation check, mixed result) turned up a strip of green eel-skin leather caught at the mill wheel and a patched seam of old bricks under its arch, and a mill worker called it "Mayor's color". An hour of gossip added a missing toll book. The words "forged" and the heron-shaped key never came up in 12 turns. The narrator dealt the secret out as clues found by searching and listening, never as a statement. [tested alpha v39 2026-12-09]
+- Region secret (a drowned chapel under the vale whose bell still rings at low water): came up unasked in gossip ("a bell heard ringing under the water at low tide"), then almost in full when the player asked about old legends ("a chapel stood by the river once, before the great flood took it under ... on low water ... you can hear the bell still ringing"). [tested alpha v39 2026-12-09]
+- Faction secret (the guild melts stolen temple bells): not mentioned in one question about who runs the town. [tested alpha v39 2026-12-09]
+
+Not tested yet: a faction secret over several questions; realm and area `Secrets` (prod has no `hiddenInfo` on them); whether `Secrets` shape quests, new locations or encounters (patch notes say they do on prod). [not yet tested]
+
+## Pitfalls
+
+- A `hiddenInfo` string inside `Location` on alpha is not the right place; the field belongs in `Secrets`. [tested alpha]
+- Region secrets surface fast: one came up in gossip before the player asked. Do not put a twist in region `Secrets` that must stay hidden for long. [tested alpha v39 2026-12-09]
+- Location secrets surface as clues: details from the text (a color, a material) appear early, the core fact later or never. Write the secret so its parts make good clues. [tested alpha v39 2026-12-09]
+- Do not store secrets you must keep gated in a record the narrator reads. The NPC tests found hidden text leaks into private chat; keep must-hide facts in narrator-only trigger notes. [tested alpha v39 2026-12-09]
+
+## Branch notes
+
+- alpha: `Secrets.text` on places and factions (revisions 2 and 3). [validator 2026-12-10]
+- prod and beta: `hiddenInfo` string on Region, Location and Faction (Realm and Area have none). Patch notes say hidden region information shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore (Prod Oct 26, Alpha Oct 19, 2026). [patch note, untested]
+
+Evidence:
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: location secret surfaced as clues after a search and gossip (no "forged", no key); region secret in gossip and in a legends question; faction secret not seen in one question.
+- Alpha starter world validated, Dec 8, 2026; field survey 761 records via alpha.
+- Wiki `limits.md`: place text limits apply to `Description` and `Secrets` on alpha (validator test Dec 8, 2026).
+- Wiki region-maps and places ("Don't confuse these"); patch notes Alpha Oct 19 and Prod Oct 26, 2026.
