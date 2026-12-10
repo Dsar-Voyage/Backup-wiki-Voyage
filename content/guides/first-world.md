@@ -17,8 +17,9 @@ evidence:
   - "Validator length probes, 2026-12-08, as recorded in Limits and AI task instructions: narratorStyle 2,000 and worldBackground 5,000 characters at publish"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 5, Oct 12, Dec 5), Alpha (Aug 19, Nov 9), 2026"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: action-text equals and contains were case-sensitive"
-  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3; the final world with the v39 place records validated on beta at draft and publish with 0 errors and 0 warnings (Example worlds); Beta patch notes of December 9, 2026 (2.65.0): the v39 layout reached beta"
-  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3); the final world with the v39 place records validated on beta at draft and publish with 0 errors and 0 warnings (Example worlds); Beta patch notes of December 9, 2026 (2.65.0): the v39 layout reached beta"
+  - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
+  - "POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation"
 summary: "A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns."
 ---
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
@@ -212,12 +213,13 @@ Alpha and beta store every place as one entity built from shared components: `Pl
   "PlacePaths": { "placeIds": [] } } }
 ```
 
-With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3). It did the same on beta in the daily refresh of December 10, 2026 (beta's blank world, version 39, compatibility revision 3).
+With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3). It did the same on beta in the daily refreshes of December 10, 2026 (beta's blank world, version 39, compatibility revision 3 and then revision 4).
 
 **Mistakes alpha rejected on December 9, 2026 (revision 3):**
 - A place without `Place`: "Realm requires Place." (`game-state.entity.invariant`).
 - A new location with `Transform.position`: `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). Any other `Transform` shape on a location, or a `Transform` on another place, was refused before validation ("can only supply components.Transform.position.x and y on a Location").
-- On beta (December 10, revision 3), a place without `Place` gave the same error. We did not rerun the place `Transform` cases on beta.
+- On beta (December 10, revision 4), every case above gave the same answer.
+- These location checks are skipped when the world lists any mod. See [Region maps: on alpha and beta](../guides/region-maps.md#on-alpha-v39).
 - Earlier, on revision 2, the production records above failed with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm").
 
 The layout is still moving. Before you build on alpha or beta, download a world through that host and copy its shape. Saving through alpha or beta can upgrade a world beyond production ([Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts)).

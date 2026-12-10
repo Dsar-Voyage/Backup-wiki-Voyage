@@ -15,7 +15,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a premade with replacesNpc left no NPC of that name in the game; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: with premadeCustomizationEnabled false the premade offered only Choose; startingPartyNPCs and startingItems of the start arrived"
-  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "What a player goes through when starting a game, and the settings and records a world author uses to shape it."
 ---
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.

@@ -765,10 +765,24 @@
         "beta",
         "alpha"
       ],
-      "meaning": "Seen only on the v39 branches so far (alpha, and beta since 2026-12-09). A place position, grid cell or area order that a world document may not set. On both, two regions in one grid cell (“Region … overlaps this grid cell.”; beta probe 2026-12-10). Seen on alpha only: a Transform position on an Area, or on a Location read back from an alpha world (“Only Region and Location X and Y coordinates can be edited.”); and, on 2026-12-09, a world in the v38 layout whose Location listed two areas and had no entryAreaId (“A location’s entry area is its first area. Reorder its areas to change it.”). Prod and beta (then still v38) accepted that same world.",
+      "meaning": "Seen only on the v39 branches so far (alpha, and beta since 2026-12-09). A place position, grid cell or collision shape that a world document may not set. On both (alpha at revision 3, beta at revision 4, probes of 2026-12-10): a new Location with Transform.position (“Only Region and Location X and Y coordinates can be edited.”), two regions in one grid cell (“Region … overlaps this grid cell.”) and a CircleCollider2D on an Area (“Collision shapes are managed by the game. Creators can change a location’s radius.”). Leave Transform out of new places and give each region its own cell. A world that lists any mod in mods skipped all three checks in our probes, so test places with mods emptied. On alpha only, on 2026-12-09: a world in the v38 layout whose Location listed two areas and had no entryAreaId (“A location’s entry area is its first area. Reorder its areas to change it.”). Prod and beta (then still v38) accepted that same world.",
       "fix": "For a position: drop the Transform from Areas and from read-back Locations. For the entry area: on alpha and beta, build places in the v39 layout (see the alpha record pages) or put the entry area first. Which of the two clears it is not yet tested.",
       "article": null,
       "messages": [
+        {
+          "message": "Collision shapes are managed by the game. Creators can change a location’s radius.",
+          "branches": [
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Only Region and Location X and Y coordinates can be edited.",
+          "branches": [
+            "beta",
+            "alpha"
+          ]
+        },
         {
           "message": "Region \"regn0002\" overlaps this grid cell. Choose an empty cell in the realm.",
           "branches": [
@@ -781,19 +795,14 @@
           "branches": [
             "alpha"
           ]
-        },
-        {
-          "message": "Only Region and Location X and Y coordinates can be edited.",
-          "branches": [
-            "alpha"
-          ]
         }
       ],
       "message_recorded": true,
       "sources": [
         "Re-validation of a v38-layout review world on alpha, 2026-12-09 (prod and beta: valid)",
-        "Validator probe of alpha limits (data/limits/alpha.json), 2026-12-09",
-        "Validator probe of the compatibility revision 3 place model, draft, alpha 2026-12-09 and beta 2026-12-10"
+        "Validator probe of alpha limits (data/limits/alpha.json), 2026-12-09; new Location with Transform.position, draft and publish, alpha revision 3 and beta revision 4, 2026-12-10",
+        "Validator probe of the compatibility revision 3 place model, draft, alpha 2026-12-09 and beta 2026-12-10",
+        "Validator probe: an Area with CircleCollider2D, draft, alpha revision 3 and beta revision 4, 2026-12-10"
       ]
     },
     {

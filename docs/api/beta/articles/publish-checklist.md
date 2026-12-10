@@ -12,7 +12,7 @@ evidence:
   - "Blank world snapshot for each branch: nine social_npc_* starter triggers, 2026-12-08"
   - "Game mode publish limits from POST /validate length probes, 2026-12-08 (Game modes); aiInstructions section limits (AI task instructions); trailer eligibility from Prod Oct 19 and Nov 13 notes (Trailers and gameplay videos)"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
-  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step."
 ---
 Work through this list before every publish. Each item is one check, with a link to the article or source that explains it. The list is long because each item comes from a real failure; skip the ones that don't apply to your world.

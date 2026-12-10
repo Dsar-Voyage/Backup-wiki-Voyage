@@ -69,11 +69,14 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (world 
 - The Party entity's `Transform.parentId` held the party's current area id (position (0, 0, 0) or (1, 0, 0) inside an area). When the header said "Wilderness", `parentId` held the region id, with a position such as (20, 0, 0).
 - Two locations with `CircleCollider2D` radius 1 and 3 drew as the same plain dot on the map (see [`CircleCollider2D` record](circle-collider2d.md)).
 
-Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; whether a Location position authored as revision-3 `position.x`/`y` ever validates; how the party position inside an area is used.
+A new Location with only `position.x` and `y` failed `spatial-edit` at every position we tried, at draft and publish, on alpha (revision 3) and beta (revision 4), 2026-12-10, unless the world listed a mod (see Pitfalls).
+
+Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; editing the position of a Location the server has already placed; how the party position inside an area is used.
 
 ## Pitfalls
 
 - Revision 3: a `Transform` on a realm, region, area or faction fails at import. Put the parent in the role component.
+- A world that lists any mod in `mods`, even an id that does not exist, skipped every `spatial-edit` check in our probes (alpha revision 3 and beta revision 4, 2026-12-10): new Location positions, two regions in one cell and an Area `CircleCollider2D` all validated. Test places with `mods` emptied.
 - Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not round-trip a read-back through validate unchanged; drop the location `Transform` or keep the revision-2 source as the master file.
 - Prod fields `x` and `y` do not exist inside `Transform`; use `position.x` and `position.y`.
 - `z` is not an effect field: `location-move` with `z` drew an unknown-field warning.
@@ -81,9 +84,9 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; whether a
 
 ## Branch notes
 
-- alpha, compatibility revision 3 (seen 2026-12-09): server-managed; Location `position.x`/`y` only; parents in role components.
+- alpha, compatibility revision 3 (seen 2026-12-09), and beta, compatibility revision 4 (seen 2026-12-10): server-managed; Location `position.x`/`y` only; parents in role components. The revision 4 agent guide lists `Transform` as required on a Location, but a new Location without it validated. Every probe gave the same answer on both branches.
 - alpha, compatibility revision 2 (2026-12-08): creator-written on every place, `parentId` as the place link. Revision-2 uploads are still converted.
-- prod and beta (v38): no `Transform` component. `Location` stores `x`, `y`, `region`; `Region` stores `x`, `y`, `realm`; the Location lists areas in `areas`.
+- prod (v38), and beta before 2026-12-09: no `Transform` component. `Location` stores `x`, `y`, `region`; `Region` stores `x`, `y`, `realm`; the Location lists areas in `areas`.
 
 ## Related
 

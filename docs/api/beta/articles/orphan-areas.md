@@ -9,8 +9,8 @@ evidence:
   - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: an area with no parentLocation, with a parentLocation that does not exist and with a region as parentLocation; the old areas map inside Location"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026)"
   - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: an area no location lists, the same area listed, an orphan used by an NPC and by a story start, an area listed by two locations, a location listing a missing area, an area listed as false, a location with no areas, an alpha area with no Transform, with a missing parent and with a region as parent (alpha on compatibility revision 2), and a top-level unassignedAreas list"
-  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
-  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
 summary: "Every area must belong to exactly one location. An area with none is an error that blocks saving and publishing on all three branches, and the old unassignedAreas list is no longer accepted."
 ---
 An area is a place inside a location, such as a dock or an inn inside a town. Older world files kept areas that had no location in a separate list called `unassignedAreas`. Current worlds have no such list: every area must belong to a location. This page shows what the validator does with an area that has none, and how to fix it.
@@ -24,7 +24,7 @@ How an area names its location differs by branch:
 | Branch | Where the link lives | Example |
 | --- | --- | --- |
 | prod (v38), and beta before December 9 | The location lists the area: `"areas": { "<areaId>": true }` | `"areas": { "area0001": true, "area0002": true }` |
-| alpha and beta (v39, compatibility revision 3) | The area names the location: `Area.parentLocation` | `"Area": { "parentLocation": "loc00001" }` |
+| alpha and beta (v39; compatibility revision 3 on alpha, 4 on beta) | The area names the location: `Area.parentLocation` | `"Area": { "parentLocation": "loc00001" }` |
 
 More on both layouts is in [Places](places.md#on-alpha-v39) and [Building with v38 entities](v38-entities.md).
 
@@ -106,7 +106,7 @@ This location and area validated at draft and publish on prod and on beta while 
 }
 ```
 
-The v39 form for alpha and beta, in the compatibility revision 3 shape. Leave `Transform` out; the server manages it. This exact record has not been validated on revision 3. It matches the shape of the areas in the revision 3 starter world, which validated at the draft stage with no errors or warnings. On revision 2 (December 9, before the change), the same area with a `Transform` naming the location in `parentId` validated at draft and publish.
+The v39 form for alpha and beta, in the shape alpha's revision 3 and beta's revision 4 share. Leave `Transform` out; the server manages it. This exact record has not been validated on revision 3. It matches the shape of the areas in the revision 3 starter world, which validated at the draft stage with no errors or warnings. On revision 2 (December 9, before the change), the same area with a `Transform` naming the location in `parentId` validated at draft and publish.
 
 ```json
 "area0009": {
@@ -132,7 +132,7 @@ Validation shows the records are well formed. It does not show how the area play
 ## Summary
 
 - Every area must belong to exactly one location. An area with none fails with `game-state.invariant.area-location-required` at draft and publish on prod, beta and alpha.
-- On prod the location lists the area (`true` only). On alpha and beta (v39, compatibility revision 3) the area names its location in `Area.parentLocation`, and that id must be a location.
+- On prod the location lists the area (`true` only). On alpha and beta (v39; compatibility revision 3 on alpha, 4 on beta) the area names its location in `Area.parentLocation`, and that id must be a location.
 - An area listed by two locations gives a misleading "has no record" error.
 - A top-level `unassignedAreas` list is refused with 400 `invalid_game_state`; convert each entry to an `Area` entity.
 

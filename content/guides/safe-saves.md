@@ -10,7 +10,7 @@ evidence:
   - "Official agent guide for each branch, sections Revision history and restore, Older worlds and World deletion and trash, fetched 2026-12-08"
   - "OpenAPI contract for each branch: revisions, DELETE /worlds/{shortId}, GET /worlds?deleted=true and POST /worlds/{shortId}/restore, fetched 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Nov 20, 2026), Alpha (Oct 28 and Nov 18, 2026)"
-  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact."
 ---
 Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact. Validation passing does not prove that a save kept your content, and drafts can change on the server without an edit from you. Following the steps below helps you catch missing data, avoid branch upgrades you cannot undo, and prevent publish failures.
@@ -53,7 +53,7 @@ Branches do not always run the same version. On 2026-12-08, a blank world create
 | beta | v38 |
 | alpha | v39 |
 
-Since December 9, 2026, beta's blank world is v39 too, compatibility revision 3 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456); our December 10 refresh). Production is still v38.
+Since December 9, 2026, beta's blank world is v39 too: compatibility revision 3 at first and revision 4 by our later December 10 refresh, while alpha's is revision 3 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456); our December 10 refresh). Production is still v38.
 
 Keep each world on its own branch so a save through alpha or beta does not upgrade your draft past what production supports.
 
