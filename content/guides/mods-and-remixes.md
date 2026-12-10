@@ -2,7 +2,7 @@
 title: "Mods and remixes"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-10
 evidence:
   - "OpenAPI contract for each branch: GET /worlds (type), POST /worlds (CreateWorld isMod, isUnremixable), EditableWorld, GET /mods, GET /mods/{shortId}/changes, GET /mods/{shortId}/consumer-count, POST /worlds/{shortId}/mod-impact, POST /worlds/{shortId}/duplicate, the Studio action coverage map, and the analytics schemas VoyageCreatorMod, VoyageCreatorModHost, CreatorRewardsScore, CreatorRewardsBreakdown, CreatorRewardsScoreSource and VoyageCreatorPlaytimeBreakdown, fetched 2026-12-08; identical on all three branches"
   - "Official agent guide for each branch, sections Endpoint families, Mod previews, Revision history and restore, and World deletion and trash, fetched 2026-12-08; same text on all three branches"
@@ -13,6 +13,7 @@ evidence:
   - "A mod with empty sections wiped those sections in worlds that adopted it, Nov 2026 (engine v37)"
   - "Removing a mod reference by draft PUT, and adding it back, Nov 2026 (engine v37)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 25, Sep 9, Sep 21, Sep 28, Oct 12, Oct 19, Oct 26, Nov 2, Nov 13, Nov 19, Dec 2 and Dec 5, 2026), Beta (Jun 12, Jun 18, Jul 7 and Jul 10, 2026), Alpha (Aug 27, Oct 10, Oct 12, Nov 11, Nov 18 and Dec 3, 2026)"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "A mod is a world flagged isMod that other worlds import by shortId and version; a remix is a copy of someone else's world that keeps a link to its source. What the API exposes for each, what applying a mod did in our tests, and how credit works."
 ---
 A **mod** is a world with `isMod` set to `true`. Other worlds import it by listing it in their `mods`. A **remix** is a new world made from another creator's published world. It keeps a "Remixed from" link to the source. A **duplicate** is a copy of a world you own. None of these has a dedicated record type: a mod uses the same world document as any world.
@@ -147,7 +148,7 @@ The contract, agent guide, blank-world fields and validator results above are th
 - Hiding the "Remixed from" link when the original is private.
 - Remixes keeping their source as a mod.
 
-Alpha uses document V39. We did not test mod references in its layout beyond the validator results above.
+Alpha, and beta since December 9, 2026 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)), use document V39. We did not test mod references in that layout beyond the validator results above.
 
 ## Summary
 

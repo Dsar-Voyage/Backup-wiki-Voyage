@@ -2,33 +2,35 @@
 title: "Areas without a location"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Official agent guide for each branch, fetched 2026-12-08: the component table (Area replaces the old unassignedAreas list) and the rule that every Area must be listed by a location (prod, beta) or name its location in Transform.parentId (alpha, compatibility revision 2)"
   - "Official alpha agent guide after compatibility revision 3, fetched 2026-12-09: Area.parentLocation; in the component table Area now replaces the old areas list"
   - "POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: an area with no parentLocation, with a parentLocation that does not exist and with a region as parentLocation; the old areas map inside Location"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026)"
   - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: an area no location lists, the same area listed, an orphan used by an NPC and by a story start, an area listed by two locations, a location listing a missing area, an area listed as false, a location with no areas, an alpha area with no Transform, with a missing parent and with a region as parent (alpha on compatibility revision 2), and a top-level unassignedAreas list"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
 summary: "Every area must belong to exactly one location. An area with none is an error that blocks saving and publishing on all three branches, and the old unassignedAreas list is no longer accepted."
 ---
 An area is a place inside a location, such as a dock or an inn inside a town. Older world files kept areas that had no location in a separate list called `unassignedAreas`. Current worlds have no such list: every area must belong to a location. This page shows what the validator does with an area that has none, and how to fix it.
 
 ## The rule
 
-The official agent guide states it directly. On prod and beta, "a save that leaves one unlisted is rejected." On alpha since compatibility revision 3 ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)), "Set the Area's `Area.parentLocation` to the Location's entity ID." Before that, on revision 2, the alpha guide said `Transform.parentId`. The production and beta guides list `Area` as the component that replaced the old `unassignedAreas` list; the revision 3 alpha guide names the old list `areas`.
+The official agent guide states it directly. On prod, "a save that leaves one unlisted is rejected." On alpha since compatibility revision 3 ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)), and on beta since it moved to the same layout on December 9 ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)), "Set the Area's `Area.parentLocation` to the Location's entity ID." Before that, on revision 2, the alpha guide said `Transform.parentId`. The production guide lists `Area` as the component that replaced the old `unassignedAreas` list; the revision 3 guide on alpha and beta names the old list `areas`.
 
 How an area names its location differs by branch:
 
 | Branch | Where the link lives | Example |
 | --- | --- | --- |
-| prod, beta (v38) | The location lists the area: `"areas": { "<areaId>": true }` | `"areas": { "area0001": true, "area0002": true }` |
-| alpha (v39, compatibility revision 3) | The area names the location: `Area.parentLocation` | `"Area": { "parentLocation": "loc00001" }` |
+| prod (v38), and beta before December 9 | The location lists the area: `"areas": { "<areaId>": true }` | `"areas": { "area0001": true, "area0002": true }` |
+| alpha and beta (v39, compatibility revision 3) | The area names the location: `Area.parentLocation` | `"Area": { "parentLocation": "loc00001" }` |
 
 More on both layouts is in [Places](places.md#on-alpha-v39) and [Building with v38 entities](v38-entities.md).
 
 ## What the validator says
 
-We added an area to the starter world in each of the ways below and sent it to `POST /validate` at the draft and publish stages. Every answer was the same at both stages and on every branch where the case applies. The rows marked alpha are from compatibility revision 3 at the draft stage (December 9); in the rows marked "all", the alpha runs were on revision 2, before that change.
+We added an area to the starter world in each of the ways below and sent it to `POST /validate` at the draft and publish stages. Every answer was the same at both stages and on every branch where the case applies. The rows marked alpha are from compatibility revision 3 at the draft stage (December 9); in the rows marked "all", the alpha runs were on revision 2, before that change. The beta runs on December 9 were on beta's v38 layout. Since beta moved to v39, the four alpha rows gave the same answers on beta (draft, December 10), including the orphan error.
 
 | Case | Branches | Result |
 | --- | --- | --- |
@@ -40,10 +42,10 @@ We added an area to the starter world in each of the ways below and sent it to `
 | One area listed by two locations | prod, beta | Errors (see below) |
 | A location listing an area id that does not exist | prod, beta | Error `game-state.invariant.entity-reference` ("Entity reference ... has no record in GameState.entities.") |
 | A location with an empty `areas` map | prod, beta | Valid, no warnings |
-| An area with no `parentLocation` | alpha | The orphan error, plus `game-state.invariant.location-entry-area` on its Location when it is that Location's `entryAreaId` |
-| An area whose `parentLocation` names a missing id | alpha | Error `game-state.entity.invariant` at `Area.parentLocation` ("... does not exist. Choose an existing Location or remove this reference.") and the orphan error |
-| An area whose `parentLocation` names a region | alpha | Error `game-state.entity.invariant` at `Area.parentLocation` ("... is not a Location. Choose an existing Location or remove this reference.") and the orphan error |
-| The old `areas` map inside an alpha `Location` | alpha | Error `game-state.schema.invalid-value` ("Expecting LocationRole ...") and an unknown-field warning for `areas` |
+| An area with no `parentLocation` | alpha, beta | The orphan error, plus `game-state.invariant.location-entry-area` on its Location when it is that Location's `entryAreaId` |
+| An area whose `parentLocation` names a missing id | alpha, beta | Error `game-state.entity.invariant` at `Area.parentLocation` ("... does not exist. Choose an existing Location or remove this reference.") and the orphan error |
+| An area whose `parentLocation` names a region | alpha, beta | Error `game-state.entity.invariant` at `Area.parentLocation` ("... is not a Location. Choose an existing Location or remove this reference.") and the orphan error |
+| The old `areas` map inside an alpha `Location` | alpha, beta | Error `game-state.schema.invalid-value` ("Expecting LocationRole ...") and an unknown-field warning for `areas` |
 | A top-level `unassignedAreas` list | all | The whole request is refused (below) |
 
 The orphan error reads:
@@ -72,11 +74,11 @@ That was prod's wording; alpha, then on compatibility revision 2, named a differ
 
 1. Find the area id in the error path (`$.entities.<areaId>.components.Area`).
 2. Decide which location it belongs to. An area that should stand alone is really a location of its own.
-3. On prod and beta, add `"<areaId>": true` to that location's `areas`. On alpha, set the area's `Area.parentLocation` to the location id.
-4. Check that no second location lists it (prod and beta).
+3. On prod, add `"<areaId>": true` to that location's `areas`. On alpha and beta, set the area's `Area.parentLocation` to the location id.
+4. Check that no second location lists it (prod).
 5. Validate again at both stages.
 
-This location and area validated at draft and publish on prod and beta (v38), 0 errors and 0 warnings, added to the starter world:
+This location and area validated at draft and publish on prod and on beta while it was still v38 (December 9), 0 errors and 0 warnings, added to the starter world:
 
 ```json
 "loc00001": {
@@ -104,7 +106,7 @@ This location and area validated at draft and publish on prod and beta (v38), 0 
 }
 ```
 
-The alpha form in the compatibility revision 3 shape. Leave `Transform` out; the server manages it. This exact record has not been validated on revision 3. It matches the shape of the areas in the revision 3 starter world, which validated at the draft stage with no errors or warnings. On revision 2 (December 9, before the change), the same area with a `Transform` naming the location in `parentId` validated at draft and publish.
+The v39 form for alpha and beta, in the compatibility revision 3 shape. Leave `Transform` out; the server manages it. This exact record has not been validated on revision 3. It matches the shape of the areas in the revision 3 starter world, which validated at the draft stage with no errors or warnings. On revision 2 (December 9, before the change), the same area with a `Transform` naming the location in `parentId` validated at draft and publish.
 
 ```json
 "area0009": {
@@ -130,7 +132,7 @@ Validation shows the records are well formed. It does not show how the area play
 ## Summary
 
 - Every area must belong to exactly one location. An area with none fails with `game-state.invariant.area-location-required` at draft and publish on prod, beta and alpha.
-- On prod and beta the location lists the area (`true` only). On alpha (compatibility revision 3) the area names its location in `Area.parentLocation`, and that id must be a location.
+- On prod the location lists the area (`true` only). On alpha and beta (v39, compatibility revision 3) the area names its location in `Area.parentLocation`, and that id must be a location.
 - An area listed by two locations gives a misleading "has no record" error.
 - A top-level `unassignedAreas` list is refused with 400 `invalid_game_state`; convert each entry to an `Area` entity.
 

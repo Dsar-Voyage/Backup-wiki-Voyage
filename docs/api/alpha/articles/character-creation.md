@@ -2,7 +2,7 @@
 title: "Character creation"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08"
   - "Validator probes of empty Trait, TraitCategory, PremadeCharacter and StoryStart components, and broken-link probes of the starter world, fetched 2026-12-08"
@@ -15,6 +15,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a premade with replacesNpc left no NPC of that name in the game; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: with premadeCustomizationEnabled false the premade offered only Choose; startingPartyNPCs and startingItems of the start arrived"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "What a player goes through when starting a game, and the settings and records a world author uses to shape it."
 ---
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
@@ -153,7 +154,7 @@ To test a trait or start, run [Studio AI Playtests](ai-playtests.md) with `trait
 
 ## Branch differences
 
-The four records have the same required fields on prod, beta and alpha. The blank-world settings above are identical on all three, and every validation result in this guide was the same on all three. Alpha runs Voyage version 39 with a new layout for place records, but its trait, premade and story start records are unchanged. Alpha shows creator changes first, such as the December 7 setup overview.
+The four records have the same required fields on prod, beta and alpha. The blank-world settings above are identical on all three, and every validation result in this guide was the same on all three. Alpha, and beta since December 9 ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)), run Voyage version 39 with a new layout for place records, but their trait, premade and story start records are unchanged. Alpha shows creator changes first, such as the December 7 setup overview.
 
 ## Summary
 

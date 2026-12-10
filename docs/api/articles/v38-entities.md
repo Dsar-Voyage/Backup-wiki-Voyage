@@ -2,7 +2,7 @@
 title: "Working with the v38 entity format"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Two copies of the same world compared after identical saves, Dec 2026"
   - "Live play logs of scripts checking traits on v38 worlds, Dec 2026"
@@ -14,6 +14,7 @@ evidence:
   - "Official alpha agent guide after compatibility revision 3 (Area.parentLocation; reordering a Location's Areas changes Location.entryAreaId), fetched 2026-12-09"
   - "POST /validate of an NPC whose type names the NPC type by name instead of id: warning invalid-reference, 2026-12-08, recorded in Factions, NPC types, lore and relationships"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: new records with 8-character keys kept them and 9-character keys got generated ids; the save renumbered Order and stored records in Order order"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id."
 ---
 In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id. Ids the server generates are 8 characters; records converted from older worlds mostly kept their names as ids. Knowing how v38 structures entities and assigns ids matters when you edit worlds or write scripts, because generated ids differ per world and script text is not converted to match them.
@@ -85,10 +86,10 @@ Areas are ordered by their location, and here the branches differ:
 
 | Branch | How to reorder the areas of one location |
 | --- | --- |
-| Production and beta | `{"path": ["entities", "loc00001", "components", "Location", "areas"], "keys": ["area0002", "area0001"]}` |
-| Alpha | `{"component": "Area", "locationId": "loc00001", "keys": ["area0002", "area0001"]}` |
+| Production | `{"path": ["entities", "loc00001", "components", "Location", "areas"], "keys": ["area0002", "area0001"]}` |
+| Alpha and beta (v39) | `{"component": "Area", "locationId": "loc00001", "keys": ["area0002", "area0001"]}` |
 
-On production and beta a Location lists its areas as `"areas": {"<areaId>": true}`. On alpha an Area points to its Location through `Area.parentLocation` (since compatibility revision 3; on revision 2 it was `Transform.parentId`), so the order call names the location instead. On alpha the first Area after reordering becomes the Location's `entryAreaId` ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)). We have not called this endpoint ourselves; the bodies above come from the agent guide and the OpenAPI contract.
+On production a Location lists its areas as `"areas": {"<areaId>": true}`. On alpha and beta (v39; beta moved to it on [December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)) an Area points to its Location through `Area.parentLocation` (since compatibility revision 3; on revision 2 it was `Transform.parentId`), so the order call names the location instead. On both, the first Area after reordering becomes the Location's `entryAreaId` (agent guide; [Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)). We have not called this endpoint ourselves; the bodies above come from the agent guide and the OpenAPI contract.
 
 ## Upgrades and safe saves
 
@@ -103,7 +104,7 @@ Production moved to v38 on 2026-12-02, and the December 2 patch notes announced 
 - Converted older worlds mostly kept record names as ids, except premade characters and records whose name collided with another type, which got generated ids.
 - A record added by a full-document save keeps a key that is already a valid id; any other key gets a server-generated 8-character id mapped in `data.entityIds`, and that id differs per world.
 - Add, remove, and check new records through typed triggers using a storage flag or write-boolean from your script, or give them your own valid 8-character keys; never hard-code generated ids.
-- Reorder lists with `PATCH /worlds/{shortId}/order` and `{"component", "keys"}`. Areas reorder per location: by the Location's `areas` path on production and beta, by `component: "Area"` with `locationId` on alpha.
+- Reorder lists with `PATCH /worlds/{shortId}/order` and `{"component", "keys"}`. Areas reorder per location: by the Location's `areas` path on production, by `component: "Area"` with `locationId` on alpha and beta (v39).
 - Always download first, check `heroesVersion`, and compare record counts after any save.
 
 **Read more:** [Building and saving a world through the Creator API](save-a-world.md), [Saving and publishing safely through the API](safe-saves.md), [Trigger recipes](trigger-recipes.md), [Region maps and world maps](region-maps.md), [Places: hidden, discovered and moving](places.md), [Factions, NPC types, lore and relationships](factions-and-lore.md).

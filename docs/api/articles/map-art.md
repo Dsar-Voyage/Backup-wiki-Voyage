@@ -2,7 +2,7 @@
 title: "Making map art for regions and the world map"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Official OpenAPI for each branch, x-media-constraints for REGION_MAP_IMAGE and the region-map generation request, fetched 2026-12-08"
   - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: location coordinates from 0 to 100 and -51, second regions at duplicate, fractional, negative and distant coordinates, region map images with full, short and off-site links, with and without a crop, regionMapBorderFeatheringEnabled as a boolean and a string, and the example on this page. The alpha runs used compatibility revision 2, before alpha moved to revision 3 that day"
@@ -13,6 +13,8 @@ evidence:
   - "Upload and publish errors in our worlds, Nov 2026: per-world approval, 2,000 uploads per account per day, the rate limit with 8 parallel uploads, a world over the image cap"
   - "Live play in a large world whose region art was painted to join up, with feathering on and off, Oct 2026"
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
 summary: "How to plan, paint, cut, upscale, upload and attach region map art so the world map reads as one picture, with the validator rules and the traps we hit."
 ---
 Voyage draws its world map from region records. Each region is one square on a grid, and each square shows one image. If you paint those images as pieces of one picture, players see a single continuous map. This guide covers the whole job: planning the grid, the image rules, painting and cutting, upscaling, uploading and attaching the art.
@@ -21,7 +23,7 @@ The Region record, discovery and feathering are covered in [Region maps and worl
 
 ## 1. Plan the grid
 
-**Regions.** A region's `x` and `y` give its square on the map. On prod and beta they are fields of the `Region` component. On alpha, since compatibility revision 3 ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)), they are `Region.gridPosition.x` and `.y`: whole numbers, one region per cell per realm. The prod and beta validator does not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning there, and on alpha before revision 3. On alpha revision 3, `1.5` failed with `game-state.schema.invalid-value` ("Expecting GridCoordinate …"), and a second region in the same cell failed with `game-state.invariant.spatial-edit` ("Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."). We have not rerun negative or distant cells there. Use whole numbers, one step per square, and check for duplicates yourself.
+**Regions.** A region's `x` and `y` give its square on the map. On prod they are fields of the `Region` component, as they were on beta before December 9. On alpha and beta, since compatibility revision 3 ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219); [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)), they are `Region.gridPosition.x` and `.y`: whole numbers, one region per cell per realm. The prod validator does not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning there, on beta before it moved to v39, and on alpha before revision 3. On revision 3 (alpha on December 9, beta on December 10), `1.5` failed with `game-state.schema.invalid-value` ("Expecting GridCoordinate …"), and a second region in the same cell failed with `game-state.invariant.spatial-edit` ("Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."). We have not rerun negative or distant cells there. Use whole numbers, one step per square, and check for duplicates yourself.
 
 In our own 400-region world, `x` ran from 1 to 20 and `y` from −20 to −1. A tile cut from column *c* and row *r* of the master image (counting from 0 at the top left) went to `x = c + 1` and `y = −(r + 1)`. So `x` grows to the right and `y` grows upward. The tiles lined up as one map in play with this layout. It is our convention, not an official rule, but it matched what Voyage drew.
 
@@ -99,7 +101,7 @@ The validator does not check where a region image link points. A full official l
 
 ## 7. Attach the art
 
-On prod and beta, the image goes in `Region.images.map`. On alpha, it goes in the region's `SceneImages.map`. Both need a `crop` next to the link. Without one, the validator answered:
+On prod, the image goes in `Region.images.map`. On alpha and beta (v39), it goes in the region's `SceneImages.map`. Both need a `crop` next to the link. Without one, the validator answered:
 
 ```text
 Expecting { focus: { x: number, y: number }, zoom: number } at ... images.map.crop but instead got: undefined
@@ -128,7 +130,7 @@ Our full-square tiles used `focus` 50, 50 and `zoom` 100, the values in our worl
 }
 ```
 
-On alpha (compatibility revision 2) the same image validated as a component of the region entity. The revision 3 agent guide still lists `SceneImages` as an optional Region component; we have not rerun it:
+On alpha (compatibility revision 2) the same image validated as a component of the region entity. The revision 3 agent guide, on alpha and now on beta, still lists `SceneImages` as an optional Region component; we have not rerun it on either branch:
 
 ```json
 "SceneImages": {

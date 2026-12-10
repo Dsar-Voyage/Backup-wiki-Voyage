@@ -2,7 +2,7 @@
 title: "Factions, NPC types, lore and relationships"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
   - "Official agent guide for each branch, component table, fetched 2026-12-08"
@@ -17,6 +17,8 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026), faction presence on the region or location"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a faction with initialKnown false was discovered with a 'Faction Update' card when the player named it; npc-relationship set 150 stored 100 and set -150 stored -100; a trait named like a lore entry reached the character"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: Location.factions discovered its faction on arrival; the narrator used details only lore held; relationship multiply and divide stored whole numbers, halves up; stage conditions matched names; same-turn reads saw the old score"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
 summary: "What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work."
 ---
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
@@ -30,7 +32,7 @@ Three record types give a world its social shape: `Faction` for groups, `NPCType
 | [`WorldLore`](../prod/records/WorldLore.html) | A named background fact | Nothing. An empty `WorldLore` validated. | 555 records |
 | [`relationshipStages`](../prod/settings/relationshipStages.html) | A world setting, not a record: named score bands | Must cover -100 to 100 with no gaps or overlaps | Not surveyed |
 
-The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha stores factions differently; see [On alpha (v39)](#on-alpha-v39).
+The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha, and beta since December 9, store factions differently; see [On alpha (v39)](#on-alpha-v39). The beta results in the faction sections below are from December 8, when beta still used the v38 layout.
 
 ## Factions
 
@@ -303,11 +305,13 @@ Validation shows these records are well formed. It does not prove how they play.
 
 ## On alpha (v39)
 
+This section now applies to beta too. Beta moved to the v39 layout on December 9, 2026 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)). In our December 10 refresh, beta's blank world was version 39, compatibility revision 3, and its agent guide matched alpha's. The results below are from alpha unless they say beta. Production still uses the v38 layout.
+
 Alpha splits places and factions into shared components. A faction there is an entity with `Faction`, `Name`, `Description`, `Discovery` and, optionally, `Secrets`. On December 8 (compatibility revision 2), the alpha read of the survey also showed a `Transform` on 133 of the 134 factions, plus `Order`. Since compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)), the agent guide marks `Transform` as server-managed, and a faction must not carry one. The first two results below are from revision 2 (December 8); we have not rerun them on revision 3.
 
 - **`Faction` holds only `factionType`**, and it is required: an empty `Faction` failed with "Expecting one of: "minor" "major"". The probe also reported "Faction requires Name." and "Faction requires Description."
 - **The prod-style shape fails.** `name` and `basicInfo` inside `Faction` drew unknown-field warnings and the error "Expecting FactionRole".
-- **Leave `Transform` out.** On revision 3, a faction with a `Transform` was refused before validation with HTTP 400 `invalid_game_state`: "Could not import initialGameState: Entity fact0001 can only supply components.Transform.position.x and y on a Location." The same faction without `Transform` validated. On revision 2 (December 8), a `Transform` with a `parentId` was optional and validated.
+- **Leave `Transform` out.** On revision 3, a faction with a `Transform` was refused before validation with HTTP 400 `invalid_game_state`: "Could not import initialGameState: Entity fact0001 can only supply components.Transform.position.x and y on a Location." The same faction without `Transform` validated. On beta (December 10, revision 3), the same faction with a `Transform` validated with no errors or warnings. We have not checked what a save keeps. The agent guide on both branches marks `Transform` as server-managed, so leave it out. On revision 2 (December 8), a `Transform` with a `parentId` was optional and validated.
 
 This faction, with no `Transform`, validated at the draft stage on alpha on December 9, 2026 (revision 3), with no errors or warnings:
 
@@ -323,7 +327,7 @@ This faction, with no `Transform`, validated at the draft stage on alpha on Dece
 }
 ```
 
-Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there is an **error**, where prod and beta only warn. On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See [Region maps](../guides/region-maps.md#on-alpha-v39) for the rest of the alpha place layout.
+Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there is an **error**, where prod only warns. On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` Beta gave the same error on December 10. On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See [Region maps](../guides/region-maps.md#on-alpha-v39) for the rest of the v39 place layout.
 
 These did not change on alpha: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
 
@@ -335,17 +339,17 @@ The alpha notes describe some changes that prod and beta notes don't list yet. W
 
 ## Branch differences
 
-Prod and beta answered every case in this guide the same way. Alpha differs only in the faction and place layout above: `factionType` is required, faction text lives in `Name`, `Description` and `Secrets`, a faction carries no `Transform` (since revision 3), places use `FactionPresence`, and a bad faction id on a place is an error.
+Prod and beta answered every case in this guide the same way on December 8, when beta still used the v38 layout. Since December 9, beta uses the v39 layout too. Alpha and beta differ from prod only in the faction and place layout above: `factionType` is required, faction text lives in `Name`, `Description` and `Secrets`, a faction carries no `Transform` (since revision 3), places use `FactionPresence`, and a bad faction id on a place is an error. Only alpha refused a faction with a `Transform` in our probes.
 
 ## Summary
 
-- `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs (`faction`), regions and locations (`factions`) link to it by id. A bad id is only a warning on prod and beta.
+- `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs (`faction`), regions and locations (`factions`) link to it by id. A bad id is only a warning on prod.
 - No trigger reads or changes factions or lore. Voyage no longer creates factions itself, and NPCs get factions only from your list.
 - `NPCType` needs a name, a description and the three damage arrays, which take lowercase values from `combatSettings.damageTypes`. Its only other field is `successBonus`. Tier, level, faction and starting relationship go on the NPC.
 - `NPC.type` and the `npc-type` condition both take the type's id, not its name.
 - `WorldLore` is `name` plus `text`. The validator checks neither for blanks nor duplicates.
 - `relationshipStages` must cover -100 to 100 with no gaps, overlaps or duplicate names. Triggers that name a stage must use the world's current stage names.
 - Use `initialRelationship`, never `relationship`, which fails as `runtime-only-field`. Read scores with `npc-relationship` or `npc-relationship-stage`, and change them with the `npc-relationship` effect. There is no stage effect.
-- On alpha (v39), factions are split into `Faction`, `Name`, `Description`, `Discovery` and `Secrets`, with no `Transform` since compatibility revision 3, and regions and locations use `FactionPresence`.
+- On alpha and beta (v39), factions are split into `Faction`, `Name`, `Description`, `Discovery` and `Secrets`, with no `Transform` since compatibility revision 3, and regions and locations use `FactionPresence`.
 
 **Read more:** [NPC records](../engine/npc-records.md), [Skill checks](../engine/skill-checks.md), [How damage and healing are calculated](../engine/combat-damage.md), [Narrator instructions and NPC intents](../guides/narrator-and-intents.md), [Character creation](../guides/character-creation.md), [Region maps](../guides/region-maps.md), [Working with the v38 entity format](../guides/v38-entities.md), [Limits](../reference/limits.md).

@@ -2,7 +2,7 @@
 title: "Your first world in 30 minutes"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 order: 6
 evidence:
   - "POST /validate of the world after every step (the blank world, then steps 2 to 7 added one at a time) and of the final world, draft and publish stages, prod, beta and alpha, 2026-12-09: all valid with 0 errors and 0 warnings; nothing was saved"
@@ -17,6 +17,8 @@ evidence:
   - "Validator length probes, 2026-12-08, as recorded in Limits and AI task instructions: narratorStyle 2,000 and worldBackground 5,000 characters at publish"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 5, Oct 12, Dec 5), Alpha (Aug 19, Nov 9), 2026"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: action-text equals and contains were case-sensitive"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3; the final world with the v39 place records validated on beta at draft and publish with 0 errors and 0 warnings (Example worlds); Beta patch notes of December 9, 2026 (2.65.0): the v39 layout reached beta"
+  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
 summary: "A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns."
 ---
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
@@ -26,7 +28,7 @@ Each step's world, and the final world, went to the official validator at the dr
 ## Before you start
 
 - **A Voyage account with Creator Studio**, and for the API route a Creator API key. Keys are made in Studio, and the key belongs in a file, never in a chat or a script. See [Building a world with an AI agent](../guides/building-with-an-ai-agent.md#keep-the-key-out-of-the-conversation).
-- **Production.** Build on production unless you have a reason not to. Beta uses the same layout, and everything below gave the same results there. Alpha stores places differently; its version of step 3 is in a collapsed section under that step.
+- **Production.** Build on production unless you have a reason not to. Alpha, and beta since its December 9, 2026 update, store places differently (the v39 layout). Their version of step 3 is in a collapsed section under that step. Everything else below is the same there.
 - **A text editor**, and Python 3 or `curl` if you use the API.
 
 Each step ends with evidence pills. They mean the same as the badges in every article's evidence list:
@@ -181,10 +183,10 @@ The map has four levels, and each level points at the one above by id:
 
 **Evidence:** [[Validator · prod, beta, alpha · 2026-12-09]] [[Official docs]] [[Tested in play · prod v38 · 2026-12-09]] [[Tested in play · alpha v39 · 2026-12-09]]
 
-**Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod and beta with [`game-state.invariant.area-location-required`](../messages.html#game-state-invariant-area-location-required): "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning [`game-state.invariant.invalid-map`](../messages.html#game-state-invariant-invalid-map) ("outside the local region bounds"); the world still validated.
+**Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod, and on beta before it moved to v39, with [`game-state.invariant.area-location-required`](../messages.html#game-state-invariant-area-location-required): "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning [`game-state.invariant.invalid-map`](../messages.html#game-state-invariant-invalid-map) ("outside the local region bounds"); the world still validated.
 
-:::details On alpha: the same four places in the v39 layout
-Alpha stores every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See [Region maps: on alpha](../guides/region-maps.md#on-alpha-v39).
+:::details On alpha and beta: the same four places in the v39 layout
+Alpha and beta store every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026; beta moved to this layout the same day, [Beta, December 9](../beta/changelog.html#r-1580385377896636456)), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See [Region maps: on alpha and beta](../guides/region-maps.md#on-alpha-v39). Production still uses the v38 records above.
 
 ```json
 "fwRealm1": { "id": "fwRealm1", "components": {
@@ -210,14 +212,15 @@ Alpha stores every place as one entity built from shared components: `Place`, on
   "PlacePaths": { "placeIds": [] } } }
 ```
 
-With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3).
+With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3). It did the same on beta in the daily refresh of December 10, 2026 (beta's blank world, version 39, compatibility revision 3).
 
 **Mistakes alpha rejected on December 9, 2026 (revision 3):**
 - A place without `Place`: "Realm requires Place." (`game-state.entity.invariant`).
 - A new location with `Transform.position`: `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). Any other `Transform` shape on a location, or a `Transform` on another place, was refused before validation ("can only supply components.Transform.position.x and y on a Location").
+- On beta (December 10, revision 3), a place without `Place` gave the same error. We did not rerun the place `Transform` cases on beta.
 - Earlier, on revision 2, the production records above failed with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm").
 
-Alpha's layout is still moving. Before you build on alpha, download a world through the alpha host and copy its shape. Saving through alpha can upgrade a world beyond production ([Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts)).
+The layout is still moving. Before you build on alpha or beta, download a world through that host and copy its shape. Saving through alpha or beta can upgrade a world beyond production ([Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts)).
 :::
 
 ## Step 4. Add an NPC
@@ -373,12 +376,12 @@ Our results, December 9, 2026. Each step's world held all the steps before it.
 | Each of steps 2 to 7 | valid | valid | valid | valid | valid | valid |
 | Final world | valid | valid | valid | valid | valid | valid |
 
-Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. The mistakes shown in each step gave these answers:
+Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. These runs were on December 9, when beta still used the v38 layout. Since beta moved to v39, the refresh of December 10 validated the final world with the v39 places on beta at both stages, 0 errors and 0 warnings. The mistakes shown in each step gave these answers:
 
 | Mistake | Step | Answer | Branches |
 | --- | --- | --- | --- |
-| Area missing from `areas` | 3 | error, `area-location-required` | prod, beta |
-| Location 80 units from its region's center | 3 | warning, `invalid-map` | prod, beta |
+| Area missing from `areas` | 3 | error, `area-location-required` | prod, beta (v38, Dec 9) |
+| Location 80 units from its region's center | 3 | warning, `invalid-map` | prod, beta (v38, Dec 9) |
 | Production place records on alpha | 3 | error, `invalid-value` | alpha |
 | Location name instead of id | 4, 5 | warning, `invalid-reference` | all three |
 | Story start or trigger without `Template` | 5, 7 | no diagnostic | all three |
@@ -437,9 +440,9 @@ For a hands-off run, Studio AI Playtests send hosted testers through the world a
 
 ## The final world
 
-This is everything the walkthrough adds on production and beta. Save it as `first-world.json`, using the Copy button. On alpha, use the place records from step 3's alpha section instead of the four production ones.
+This is everything the walkthrough adds on production. Save it as `first-world.json`, using the Copy button. On alpha and beta, use the place records from step 3's v39 section instead of the four production ones.
 
-The whole world, these records on the blank world, is also a download that is revalidated on every refresh: [prod](../api/prod/examples/first-world-world.json), [beta](../api/beta/examples/first-world-world.json) and [alpha](../api/alpha/examples/first-world-world.json) (alpha's uses the v39 place records). Each is `{"note", "initialGameState"}`; see [Example worlds](../examples.html#first-world).
+The whole world, these records on the blank world, is also a download that is revalidated on every refresh: [prod](../api/prod/examples/first-world-world.json), [beta](../api/beta/examples/first-world-world.json) and [alpha](../api/alpha/examples/first-world-world.json) (beta's and alpha's use the v39 place records). Each is `{"note", "initialGameState"}`; see [Example worlds](../examples.html#first-world).
 
 ```json
 {
@@ -524,6 +527,6 @@ with open("world.json", "w", encoding="utf-8") as f:
 - Check with the [World checker](../checker.html), then `POST /validate` at draft and publish. Read the warnings, not only `valid`.
 - Save with `PUT` and `If-Match`, download again and count your records.
 - Test in a new game, and check the opening, a keyword turn, the narrator style, private chat and the map.
-- On alpha, places use the v39 layout; everything else in this walkthrough is the same.
+- On alpha and beta, places use the v39 layout; everything else in this walkthrough is the same. Production still uses v38.
 
 **Read more:** [Building and saving a world](../guides/save-a-world.md), [Working with the v38 entity format](../guides/v38-entities.md), [Story starts](../guides/story-starts.md), [Trigger recipes](../guides/trigger-recipes.md), [Before you publish](../guides/publish-checklist.md), [Troubleshooting](../guides/troubleshooting.md).

@@ -44,7 +44,7 @@ On `409 studio_version_upgrade_required`, go back to step 2; on `409 world_chang
 
 ### Building and saving a world through the Creator API
 
-_The Creator API lets you create, edit, validate, and save Voyage worlds._ Verified 2026-12-09.
+_The Creator API lets you create, edit, validate, and save Voyage worlds._ Verified 2026-12-10.
 
 Evidence:
 
@@ -59,6 +59,8 @@ Evidence:
 - POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: every place needs Place; a new location with Transform.position fails with spatial-edit; a Transform on another entity is refused before validation; leaving Transform out validates [validator 2026-12-09]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026) [patch note, untested]
 - Official OpenAPI contract, 428 revision_required for a missing If-Match, as recorded in API errors, retries and access, 2026-12-08 [official]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 The Creator API lets you create, edit, validate, and save Voyage worlds. Following its host, `ETag`, and validation rules helps you avoid errors and accidental upgrades.
 
@@ -93,7 +95,7 @@ The response also carries `data.savedVersion` and, when an upgrade needs approva
 
 #### Add records or save full documents
 
-- **Single record:** Call `POST /worlds/{shortId}/entities` once per record with `If-Match` (the current `ETag`), a fresh `Idempotency-Key` header, and the record's fields. On production and beta, an `Area` also needs the owning `Location`'s `locationId`. On alpha since compatibility revision 3, the type's fields go in `data` and its other components in `components`, and an `Area` names its Location in `data.parentLocation` (the `locationId` field is still accepted). The response returns the eight-character id in `data.id` and a fresh `ETag`. Retry interrupted requests with the original body and headers.
+- **Single record:** Call `POST /worlds/{shortId}/entities` once per record with `If-Match` (the current `ETag`), a fresh `Idempotency-Key` header, and the record's fields. On production, an `Area` also needs the owning `Location`'s `locationId`. On alpha and beta since compatibility revision 3 (their agent guides match), the type's fields go in `data` and its other components in `components`, and an `Area` names its Location in `data.parentLocation` (the `locationId` field is still accepted). The response returns the eight-character id in `data.id` and a fresh `ETag`. Retry interrupted requests with the original body and headers.
 - **Full document:** Start from a fresh download, keeping `shortId`, the complete `initialGameState`, and every existing id, including old name-like keys. Validate with `POST /validate`, then save with `PUT /worlds/{shortId}` and `If-Match`.
 
 Full-document uploads keep valid keys (eight ASCII letters, digits, underscores, or hyphens). Other keys get generated ids mapped in `data.entityIds`, and references update. Generated ids differ from world to world. In testing, a trait added by `PUT` to two copies of the same world got different ids: typed trigger conditions and effects updated, while a trigger script naming it in a string did not and silently did nothing. Add, remove, or check new records through typed triggers, or give them your own valid eight-character ids.
@@ -115,9 +117,9 @@ The full list of status codes, rate limits and retry rules is in API errors, ret
 - **`409 world_changed`:** The world changed since it opened and nothing was written. Read it again and confirm the current version pair with the creator before retrying.
 - **`409 studio_version_mismatch`:** The world was saved with a different Voyage version than this environment. It is not retryable. An older world must be opened once in this environment's Creator Studio so the creator can confirm the upgrade; a newer draft needs a compatible environment that the creator chooses. Tell the creator rather than retrying.
 
-On production and beta, a `Location` lists areas as `"areas": {"<areaId>": true}`, and an unlisted `Area` is an error. On alpha (`v39`, compatibility revision 3 since December 9), each place is one entity with a role component, an empty `Place`, `Name` `{"name"}` and `Description` `{"text"}`, and it names its parent on the role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation` (the top `Realm` has no parent). A Region also holds its map cell in `gridPosition`, and a Location its first Area in `entryAreaId`. The server manages `Transform`: leave it out. A realm without `Place` failed with "Realm requires Place." (`game-state.entity.invariant`), a new Location with `Transform.position` failed with `game-state.invariant.spatial-edit`, and a `Transform` on any other entity was refused before validation with 400 `invalid_game_state`. On revision 2 (December 8), places named their parent in `Transform.parentId` instead. A full example is in Your first world, and the field rules are in Region maps: on alpha.
+On production, a `Location` lists areas as `"areas": {"<areaId>": true}`, and an unlisted `Area` is an error. Beta did the same until December 9. On alpha and beta (`v39`, compatibility revision 3 since December 9 on both: Alpha, Beta), each place is one entity with a role component, an empty `Place`, `Name` `{"name"}` and `Description` `{"text"}`, and it names its parent on the role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation` (the top `Realm` has no parent). A Region also holds its map cell in `gridPosition`, and a Location its first Area in `entryAreaId`. The server manages `Transform`: leave it out. A realm without `Place` failed with "Realm requires Place." (`game-state.entity.invariant`), a new Location with `Transform.position` failed with `game-state.invariant.spatial-edit`, and a `Transform` on any other entity was refused before validation with 400 `invalid_game_state`. Those results are from alpha. On beta (December 10), a realm without `Place` gave the same error, but a faction with a `Transform` validated; we did not rerun the Location cases there. On revision 2 (December 8), places named their parent in `Transform.parentId` instead. A full example is in Your first world, and the field rules are in Region maps: on alpha and beta.
 
-> **Warning** Reading a world (`GET`) through the alpha host returns the `v39` layout without saving, so it still reads as `v38` on production. Saving through alpha can upgrade the world beyond production, and publishing on production does not downgrade it.
+> **Warning** Reading a world (`GET`) through the alpha host returns the `v39` layout without saving, so it still reads as `v38` on production. Saving through alpha can upgrade the world beyond production, and publishing on production does not downgrade it. The beta notes of December 9 say Creator API downloads now use version 39 there too (Beta, December 9). We have not read or saved a world through the beta host since.
 
 #### Summary
 
@@ -131,7 +133,7 @@ On production and beta, a `Location` lists areas as `"areas": {"<areaId>": true}
 
 ### Saving and publishing safely through the API
 
-_Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact._ Verified 2026-12-08.
+_Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact._ Verified 2026-12-10.
 
 Evidence:
 
@@ -141,6 +143,7 @@ Evidence:
 - Official agent guide for each branch, sections Revision history and restore, Older worlds and World deletion and trash, fetched 2026-12-08 [official]
 - OpenAPI contract for each branch: revisions, DELETE /worlds/{shortId}, GET /worlds?deleted=true and POST /worlds/{shortId}/restore, fetched 2026-12-08 [official]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Nov 20, 2026), Alpha (Oct 28 and Nov 18, 2026) [patch note, untested]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact. Validation passing does not prove that a save kept your content, and drafts can change on the server without an edit from you. Following the steps below helps you catch missing data, avoid branch upgrades you cannot undo, and prevent publish failures.
 
@@ -181,6 +184,8 @@ Branches do not always run the same version. On 2026-12-08, a blank world create
 | production | v38 |
 | beta | v38 |
 | alpha | v39 |
+
+Since December 9, 2026, beta's blank world is v39 too, compatibility revision 3 (Beta, December 9; our December 10 refresh). Production is still v38.
 
 Keep each world on its own branch so a save through alpha or beta does not upgrade your draft past what production supports.
 
@@ -10614,14 +10619,14 @@ What each code means and how to fix it. Meanings restate the official messages; 
 - `game-state.invariant.trigger-malformed`: A trigger has no conditions list or no effects list. Fix: Give the trigger both lists. Empty lists are allowed.
 - `game-state.invariant.invalid-reference`: A link points at an id that is not in the entities table. The message lists the ids it accepts. The world still saves, but the link points nowhere. Fix: Use one of the allowed ids from the message, or clear the field.
 - `game-state.invariant.entity-reference`: A map key names a record that does not exist (seen on a Location’s areas). Fix: Add the missing record or remove the key.
-- `game-state.invariant.spatial-edit`: Alpha only so far. A place position or area order that a world document may not set. Seen twice: a `Transform` position on an Area, or on a Location read back from an alpha world (“Only Region and Location X and Y coordinates can be edited.”); and, on 2026-12-09, a world in the v38 layout whose Location listed two areas and had no `entryAreaId` (“A location’s entry area is its first area. Reorder its areas to change it.”). Prod and beta accepted that same world. Fix: For a position: drop the `Transform` from Areas and from read-back Locations. For the entry area: on alpha, build places in the v39 layout (see the alpha record pages) or put the entry area first. Which of the two clears it is not yet tested.
+- `game-state.invariant.spatial-edit`: Seen only on the v39 branches so far (alpha, and beta since 2026-12-09). A place position, grid cell or area order that a world document may not set. On both, two regions in one grid cell (“Region … overlaps this grid cell.”; beta probe 2026-12-10). Seen on alpha only: a `Transform` position on an Area, or on a Location read back from an alpha world (“Only Region and Location X and Y coordinates can be edited.”); and, on 2026-12-09, a world in the v38 layout whose Location listed two areas and had no `entryAreaId` (“A location’s entry area is its first area. Reorder its areas to change it.”). Prod and beta (then still v38) accepted that same world. Fix: For a position: drop the `Transform` from Areas and from read-back Locations. For the entry area: on alpha and beta, build places in the v39 layout (see the alpha record pages) or put the entry area first. Which of the two clears it is not yet tested.
   - Verbatim: "Only Region and Location X and Y coordinates can be edited."
   - Verbatim: "A location’s entry area is its first area. Reorder its areas to change it."
 - `game-state.invariant.invalid-map`: A map problem. Either an Area’s `paths` name an area that does not exist (an error; the message lists the allowed ids), or a Location sits outside its region: its `x` or `y` is more than half the region size (`locationSettings.regionSize`, 100 in the blank world, so 50 units) from the region’s center (a warning, for example “x 60 is outside the local region bounds (50 units of distance from center)”). Fix: Use an allowed area id or remove the path; for a location, move it within the bound the message names.
   - Verbatim: "x 51 is outside the containing region's bounds."
 - `game-state.entity.invariant`: A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform). Fix: Add the component named in the message, or point the link at a record that has it.
-- `game-state.invariant.place-role`: A v39 place needs a Place component and exactly one place role. Up to compatibility revision 2 it also needed a Transform; on revision 3 (alpha, 2026-12-09) the server manages Transform and a missing Place is reported as “Realm requires Place.” (game-state.entity.invariant). Fix: Give the record Place and one role. On alpha revision 3, leave Transform out.
-- `game-state.invariant.place-parent`: Alpha only (compatibility revision 3, 2026-12-09). A place without the parent its role needs: a Region with no Region.parentRealm is a warning; a Location whose Location.parentRegion names a missing region is an error. Fix: Set Region.parentRealm on the region, or point Location.parentRegion at an existing Region.
+- `game-state.invariant.place-role`: A v39 place needs a Place component and exactly one place role. Up to compatibility revision 2 it also needed a Transform; on revision 3 (alpha and beta, since 2026-12-09) the server manages Transform and a missing Place is reported as “Realm requires Place.” (game-state.entity.invariant). Fix: Give the record Place and one role. On revision 3 (alpha and beta), leave Transform out.
+- `game-state.invariant.place-parent`: Alpha and beta (compatibility revision 3, since 2026-12-09). A place without the parent its role needs: a Region with no Region.parentRealm is a warning; a Location whose Location.parentRegion names a missing region is an error. Fix: Set Region.parentRealm on the region, or point Location.parentRegion at an existing Region.
   - Verbatim: "Region "regn0001" needs a containing Realm."
   - Verbatim: "Location "loc00001" must have a Region parent when placed."
 - `game-state.invariant.location-entry-area`: A v39 Location’s entry area is not one of its own Area children. Fix: Point entryAreaId at an Area whose parent is this Location.
@@ -10648,7 +10653,7 @@ What each code means and how to fix it. Meanings restate the official messages; 
 - `game-state.invariant.invalid-choice`: A value is not one of the ids this world allows, such as an item category or slot, a bonus variable or a skill’s attribute. The message lists the allowed ids. Matching is exact, so `weapon` is not `Weapon`. Fix: Use one of the allowed ids from the message, written exactly as listed.
   - Verbatim: "Slot "hands" is for category "Armor", but item category is "Weapon"."
   - Verbatim: "Invalid category "weapon" at entities > item0001 > category. Allowed IDs: Armor, Consumable, Currency, Tool, Weapon."
-- `game-state.entity.schema`: A record uses a component name the validator does not know (for example `Hidden`). Fix: Use the component names on the record pages; on alpha, hidden and known flags live in `Discovery`.
+- `game-state.entity.schema`: A record uses a component name the validator does not know (for example `Hidden`). Fix: Use the component names on the record pages; on alpha and beta (v39), hidden and known flags live in `Discovery`.
   - Verbatim: "Unknown component: Hidden"
 - `game-state.invariant.scene-image-transform-missing`: An `Image` in an alpha scene has no `Transform`. Fix: Give the image entity a `Transform`.
   - Verbatim: "Scene image "img00001" needs a Transform to be drawn."
@@ -10786,7 +10791,7 @@ The community articles for this branch. Each carries its verified date and evide
 
 ### Working with the v38 entity format
 
-_In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id._ Verified 2026-12-09.
+_In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id._ Verified 2026-12-10.
 
 Evidence:
 
@@ -10800,6 +10805,7 @@ Evidence:
 - Official alpha agent guide after compatibility revision 3 (Area.parentLocation; reordering a Location's Areas changes Location.entryAreaId), fetched 2026-12-09 [official]
 - POST /validate of an NPC whose type names the NPC type by name instead of id: warning invalid-reference, 2026-12-08, recorded in Factions, NPC types, lore and relationships [validator 2026-12-08]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: new records with 8-character keys kept them and 9-character keys got generated ids; the save renumbered Order and stored records in Order order [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id. Ids the server generates are 8 characters; records converted from older worlds mostly kept their names as ids. Knowing how v38 structures entities and assigns ids matters when you edit worlds or write scripts, because generated ids differ per world and script text is not converted to match them.
 
@@ -10870,10 +10876,10 @@ Areas are ordered by their location, and here the branches differ:
 
 | Branch | How to reorder the areas of one location |
 | --- | --- |
-| Production and beta | `{"path": ["entities", "loc00001", "components", "Location", "areas"], "keys": ["area0002", "area0001"]}` |
-| Alpha | `{"component": "Area", "locationId": "loc00001", "keys": ["area0002", "area0001"]}` |
+| Production | `{"path": ["entities", "loc00001", "components", "Location", "areas"], "keys": ["area0002", "area0001"]}` |
+| Alpha and beta (v39) | `{"component": "Area", "locationId": "loc00001", "keys": ["area0002", "area0001"]}` |
 
-On production and beta a Location lists its areas as `"areas": {"<areaId>": true}`. On alpha an Area points to its Location through `Area.parentLocation` (since compatibility revision 3; on revision 2 it was `Transform.parentId`), so the order call names the location instead. On alpha the first Area after reordering becomes the Location's `entryAreaId` (Alpha, December 9). We have not called this endpoint ourselves; the bodies above come from the agent guide and the OpenAPI contract.
+On production a Location lists its areas as `"areas": {"<areaId>": true}`. On alpha and beta (v39; beta moved to it on December 9) an Area points to its Location through `Area.parentLocation` (since compatibility revision 3; on revision 2 it was `Transform.parentId`), so the order call names the location instead. On both, the first Area after reordering becomes the Location's `entryAreaId` (agent guide; Alpha, December 9). We have not called this endpoint ourselves; the bodies above come from the agent guide and the OpenAPI contract.
 
 #### Upgrades and safe saves
 
@@ -10888,14 +10894,14 @@ Production moved to v38 on 2026-12-02, and the December 2 patch notes announced 
 - Converted older worlds mostly kept record names as ids, except premade characters and records whose name collided with another type, which got generated ids.
 - A record added by a full-document save keeps a key that is already a valid id; any other key gets a server-generated 8-character id mapped in `data.entityIds`, and that id differs per world.
 - Add, remove, and check new records through typed triggers using a storage flag or write-boolean from your script, or give them your own valid 8-character keys; never hard-code generated ids.
-- Reorder lists with `PATCH /worlds/{shortId}/order` and `{"component", "keys"}`. Areas reorder per location: by the Location's `areas` path on production and beta, by `component: "Area"` with `locationId` on alpha.
+- Reorder lists with `PATCH /worlds/{shortId}/order` and `{"component", "keys"}`. Areas reorder per location: by the Location's `areas` path on production, by `component: "Area"` with `locationId` on alpha and beta (v39).
 - Always download first, check `heroesVersion`, and compare record counts after any save.
 
 **Read more:** Building and saving a world through the Creator API, Saving and publishing safely through the API, Trigger recipes, Region maps and world maps, Places: hidden, discovered and moving, Factions, NPC types, lore and relationships.
 
 ### Before you publish: a checklist
 
-_A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step._ Verified 2026-12-09.
+_A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step._ Verified 2026-12-10.
 
 Evidence:
 
@@ -10907,6 +10913,7 @@ Evidence:
 - Blank world snapshot for each branch: nine social_npc_* starter triggers, 2026-12-08 [official]
 - Game mode publish limits from POST /validate length probes, 2026-12-08 (Game modes); aiInstructions section limits (AI task instructions); trailer eligibility from Prod Oct 19 and Nov 13 notes (Trailers and gameplay videos) [validator 2026-12-08]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 Work through this list before every publish. Each item is one check, with a link to the article or source that explains it. The list is long because each item comes from a real failure; skip the ones that don't apply to your world.
 
@@ -10919,7 +10926,7 @@ Work through this list before every publish. Each item is one check, with a link
 5. Check `PremadeCharacter.traits`, `Quest.questSource`, `Quest.questLocation`, and `Quest.arcId` links by hand. See Building and saving a world and Quests and story arcs.
 6. Keep `"Template": {}` on every world definition: the validator rejects a `Trait`, `Quest`, `QuestTrigger`, `Arc` or `NarrativeEvent` without it. See Building and saving a world.
 7. Configure 1 to 10 item tiers under `itemSettings.tiers`, and give each item a `tier` key that exists. See Item tiers are required.
-8. On production and beta, list every Area in a Location's `areas` map. See Building and saving a world.
+8. On production, list every Area in a Location's `areas` map. On alpha and beta (v39, beta since December 9), give every Area its Location in `Area.parentLocation`. See Building and saving a world.
 9. Remove `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability`, which are now unknown fields. See Item tiers are required.
 10. Run the file through the World checker. It runs in your browser and sends nothing.
 
@@ -11311,7 +11318,7 @@ Each entry below quotes the code the validator returned in our probes. The Valid
 
 ### Your first world in 30 minutes
 
-_A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns._ Verified 2026-12-09.
+_A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns._ Verified 2026-12-10.
 
 Evidence:
 
@@ -11327,6 +11334,8 @@ Evidence:
 - Validator length probes, 2026-12-08, as recorded in Limits and AI task instructions: narratorStyle 2,000 and worldBackground 5,000 characters at publish [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 5, Oct 12, Dec 5), Alpha (Aug 19, Nov 9), 2026 [patch note, untested]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: action-text equals and contains were case-sensitive [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3; the final world with the v39 place records validated on beta at draft and publish with 0 errors and 0 warnings (Example worlds); Beta patch notes of December 9, 2026 (2.65.0): the v39 layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
 
@@ -11335,7 +11344,7 @@ Each step's world, and the final world, went to the official validator at the dr
 #### Before you start
 
 - **A Voyage account with Creator Studio**, and for the API route a Creator API key. Keys are made in Studio, and the key belongs in a file, never in a chat or a script. See Building a world with an AI agent.
-- **Production.** Build on production unless you have a reason not to. Beta uses the same layout, and everything below gave the same results there. Alpha stores places differently; its version of step 3 is in a collapsed section under that step.
+- **Production.** Build on production unless you have a reason not to. Alpha, and beta since its December 9, 2026 update, store places differently (the v39 layout). Their version of step 3 is in a collapsed section under that step. Everything else below is the same there.
 - **A text editor**, and Python 3 or `curl` if you use the API.
 
 Each step ends with evidence pills. They mean the same as the badges in every article's evidence list:
@@ -11490,10 +11499,10 @@ The map has four levels, and each level points at the one above by id:
 
 **Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Official docs] [Tested in play · prod v38 · 2026-12-09] [Tested in play · alpha v39 · 2026-12-09]
 
-**Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod and beta with `game-state.invariant.area-location-required`: "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning `game-state.invariant.invalid-map` ("outside the local region bounds"); the world still validated.
+**Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod, and on beta before it moved to v39, with `game-state.invariant.area-location-required`: "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning `game-state.invariant.invalid-map` ("outside the local region bounds"); the world still validated.
 
-**On alpha: the same four places in the v39 layout**
-Alpha stores every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See Region maps: on alpha.
+**On alpha and beta: the same four places in the v39 layout**
+Alpha and beta store every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026; beta moved to this layout the same day, Beta, December 9), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See Region maps: on alpha and beta. Production still uses the v38 records above.
 
 ```json
 "fwRealm1": { "id": "fwRealm1", "components": {
@@ -11519,14 +11528,15 @@ Alpha stores every place as one entity built from shared components: `Place`, on
   "PlacePaths": { "placeIds": [] } } }
 ```
 
-With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3).
+With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3). It did the same on beta in the daily refresh of December 10, 2026 (beta's blank world, version 39, compatibility revision 3).
 
 **Mistakes alpha rejected on December 9, 2026 (revision 3):**
 - A place without `Place`: "Realm requires Place." (`game-state.entity.invariant`).
 - A new location with `Transform.position`: `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). Any other `Transform` shape on a location, or a `Transform` on another place, was refused before validation ("can only supply components.Transform.position.x and y on a Location").
+- On beta (December 10, revision 3), a place without `Place` gave the same error. We did not rerun the place `Transform` cases on beta.
 - Earlier, on revision 2, the production records above failed with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm").
 
-Alpha's layout is still moving. Before you build on alpha, download a world through the alpha host and copy its shape. Saving through alpha can upgrade a world beyond production (Building and saving a world).
+The layout is still moving. Before you build on alpha or beta, download a world through that host and copy its shape. Saving through alpha or beta can upgrade a world beyond production (Building and saving a world).
 
 #### Step 4. Add an NPC
 
@@ -11681,12 +11691,12 @@ Our results, December 9, 2026. Each step's world held all the steps before it.
 | Each of steps 2 to 7 | valid | valid | valid | valid | valid | valid |
 | Final world | valid | valid | valid | valid | valid | valid |
 
-Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. The mistakes shown in each step gave these answers:
+Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. These runs were on December 9, when beta still used the v38 layout. Since beta moved to v39, the refresh of December 10 validated the final world with the v39 places on beta at both stages, 0 errors and 0 warnings. The mistakes shown in each step gave these answers:
 
 | Mistake | Step | Answer | Branches |
 | --- | --- | --- | --- |
-| Area missing from `areas` | 3 | error, `area-location-required` | prod, beta |
-| Location 80 units from its region's center | 3 | warning, `invalid-map` | prod, beta |
+| Area missing from `areas` | 3 | error, `area-location-required` | prod, beta (v38, Dec 9) |
+| Location 80 units from its region's center | 3 | warning, `invalid-map` | prod, beta (v38, Dec 9) |
 | Production place records on alpha | 3 | error, `invalid-value` | alpha |
 | Location name instead of id | 4, 5 | warning, `invalid-reference` | all three |
 | Story start or trigger without `Template` | 5, 7 | no diagnostic | all three |
@@ -11745,9 +11755,9 @@ For a hands-off run, Studio AI Playtests send hosted testers through the world a
 
 #### The final world
 
-This is everything the walkthrough adds on production and beta. Save it as `first-world.json`, using the Copy button. On alpha, use the place records from step 3's alpha section instead of the four production ones.
+This is everything the walkthrough adds on production. Save it as `first-world.json`, using the Copy button. On alpha and beta, use the place records from step 3's v39 section instead of the four production ones.
 
-The whole world, these records on the blank world, is also a download that is revalidated on every refresh: prod, beta and alpha (alpha's uses the v39 place records). Each is `{"note", "initialGameState"}`; see Example worlds.
+The whole world, these records on the blank world, is also a download that is revalidated on every refresh: prod, beta and alpha (beta's and alpha's use the v39 place records). Each is `{"note", "initialGameState"}`; see Example worlds.
 
 ```json
 {
@@ -11832,7 +11842,7 @@ with open("world.json", "w", encoding="utf-8") as f:
 - Check with the World checker, then `POST /validate` at draft and publish. Read the warnings, not only `valid`.
 - Save with `PUT` and `If-Match`, download again and count your records.
 - Test in a new game, and check the opening, a keyword turn, the narrator style, private chat and the map.
-- On alpha, places use the v39 layout; everything else in this walkthrough is the same.
+- On alpha and beta, places use the v39 layout; everything else in this walkthrough is the same. Production still uses v38.
 
 **Read more:** Building and saving a world, Working with the v38 entity format, Story starts, Trigger recipes, Before you publish, Troubleshooting.
 
@@ -12107,7 +12117,7 @@ We have no figures for what an agent's own model costs; that depends on your age
 
 ### Character creation
 
-_What a player goes through when starting a game, and the settings and records a world author uses to shape it._ Verified 2026-12-09.
+_What a player goes through when starting a game, and the settings and records a world author uses to shape it._ Verified 2026-12-10.
 
 Evidence:
 
@@ -12122,6 +12132,7 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a premade with replacesNpc left no NPC of that name in the game; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: with premadeCustomizationEnabled false the premade offered only Choose; startingPartyNPCs and startingItems of the start arrived [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
 
@@ -12259,7 +12270,7 @@ To test a trait or start, run Studio AI Playtests with `traitNames` and `storySt
 
 #### Branch differences
 
-The four records have the same required fields on prod, beta and alpha. The blank-world settings above are identical on all three, and every validation result in this guide was the same on all three. Alpha runs Voyage version 39 with a new layout for place records, but its trait, premade and story start records are unchanged. Alpha shows creator changes first, such as the December 7 setup overview.
+The four records have the same required fields on prod, beta and alpha. The blank-world settings above are identical on all three, and every validation result in this guide was the same on all three. Alpha, and beta since December 9 (Beta, December 9), run Voyage version 39 with a new layout for place records, but their trait, premade and story start records are unchanged. Alpha shows creator changes first, such as the December 7 setup overview.
 
 #### Summary
 
@@ -12632,7 +12643,7 @@ Trait and trait category fields, and every validator answer on this page, were t
 
 ### Drafts, publishing and updating a live world
 
-_How a world's draft and published version relate, what publishing, visibility, unpublishing, restores and deletes mean for players, and a safe order of steps for updating a live world._ Verified 2026-12-08.
+_How a world's draft and published version relate, what publishing, visibility, unpublishing, restores and deletes mean for players, and a safe order of steps for updating a live world._ Verified 2026-12-10.
 
 Evidence:
 
@@ -12644,6 +12655,7 @@ Evidence:
 - A PUT returned 412 revision_conflict after a Studio re-save that left the content byte-identical, Oct 2026 [tested 2026-10]
 - Publish responses showed visibility private while the world stayed public, Nov 2026 [tested 2026-11]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 28, Oct 12, Oct 19, Oct 23, Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Apr 24, Apr 28, May 13, May 21 and Jun 4, 2026), Alpha (Sep 23, Oct 19, Oct 28, Oct 31, Nov 30, Dec 1 and Dec 3, 2026) [patch note, untested]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 Every Voyage world has one live draft that Studio and the Creator API edit, and, once you publish, a published version that players get. This page covers how the two relate: publishing, visibility, unpublishing, what restores and deletes mean for a published world, test copies, what an update does to saves players already have, and a safe order for updating a live world. The save mechanics, the revision calls and the trash calls are in Building and saving a world and Saving and publishing safely.
 
@@ -12704,7 +12716,7 @@ Each save of the draft is kept as an immutable revision. The revision calls, the
 
 - **Revisions record the draft, not publishes.** The list of publishes is in analytics (above).
 - **A restore changes the draft only.** The notes say unpublished edits stay private (Prod, September 28), so publish again if players should get the restored content.
-- **A revision download uses the host's current layout.** Downloads come "in the current GameState schema" (contract), which on alpha is the v39 place layout.
+- **A revision download uses the host's current layout.** Downloads come "in the current GameState schema" (contract), which on alpha, and on beta since December 9 (Beta, December 9), is the v39 place layout.
 - **Music stays recoverable.** Music referenced by saved Studio revisions stays available for recovery (agent guide, "Direct music upload flow").
 
 > **Warning**
@@ -12767,7 +12779,7 @@ The notes describe how players are handled across versions:
 
 #### Branch differences
 
-- The endpoints on this page, their parameters and responses, and the agent guide's revision, trash and older-world sections are identical on production, beta and alpha (contracts fetched 2026-12-08). The only difference is the document layout: a download through alpha, including a revision download, uses the v39 place layout.
+- The endpoints on this page, their parameters and responses, and the agent guide's revision, trash and older-world sections are identical on production, beta and alpha (contracts fetched 2026-12-08). The only difference is the document layout: a download through alpha, or through beta since December 9, including a revision download, uses the v39 place layout. Production still uses v38.
 - Blocking old published copies of unpublished worlds, retrying a timed-out publish, duplicating a world that fails today's rules, the per-environment compatibility view and Discovery hiding incompatible worlds are in the alpha notes only so far.
 
 #### Summary
@@ -12784,7 +12796,7 @@ The notes describe how players are handled across versions:
 
 ### Factions, NPC types, lore and relationships
 
-_What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work._ Verified 2026-12-09.
+_What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work._ Verified 2026-12-10.
 
 Evidence:
 
@@ -12801,6 +12813,8 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026), faction presence on the region or location [patch note, untested]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a faction with initialKnown false was discovered with a 'Faction Update' card when the player named it; npc-relationship set 150 stored 100 and set -150 stored -100; a trait named like a lore entry reached the character [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: Location.factions discovered its faction on arrival; the narrator used details only lore held; relationship multiply and divide stored whole numbers, halves up; stage conditions matched names; same-turn reads saw the old score [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
 
@@ -12813,7 +12827,7 @@ Three record types give a world its social shape: `Faction` for groups, `NPCType
 | `WorldLore` | A named background fact | Nothing. An empty `WorldLore` validated. | 555 records |
 | `relationshipStages` | A world setting, not a record: named score bands | Must cover -100 to 100 with no gaps or overlaps | Not surveyed |
 
-The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha stores factions differently; see On alpha (v39).
+The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha, and beta since December 9, store factions differently; see On alpha (v39). The beta results in the faction sections below are from December 8, when beta still used the v38 layout.
 
 #### Factions
 
@@ -13086,11 +13100,13 @@ Validation shows these records are well formed. It does not prove how they play.
 
 #### On alpha (v39)
 
+This section now applies to beta too. Beta moved to the v39 layout on December 9, 2026 (Beta, December 9). In our December 10 refresh, beta's blank world was version 39, compatibility revision 3, and its agent guide matched alpha's. The results below are from alpha unless they say beta. Production still uses the v38 layout.
+
 Alpha splits places and factions into shared components. A faction there is an entity with `Faction`, `Name`, `Description`, `Discovery` and, optionally, `Secrets`. On December 8 (compatibility revision 2), the alpha read of the survey also showed a `Transform` on 133 of the 134 factions, plus `Order`. Since compatibility revision 3 (Alpha, December 9), the agent guide marks `Transform` as server-managed, and a faction must not carry one. The first two results below are from revision 2 (December 8); we have not rerun them on revision 3.
 
 - **`Faction` holds only `factionType`**, and it is required: an empty `Faction` failed with "Expecting one of: "minor" "major"". The probe also reported "Faction requires Name." and "Faction requires Description."
 - **The prod-style shape fails.** `name` and `basicInfo` inside `Faction` drew unknown-field warnings and the error "Expecting FactionRole".
-- **Leave `Transform` out.** On revision 3, a faction with a `Transform` was refused before validation with HTTP 400 `invalid_game_state`: "Could not import initialGameState: Entity fact0001 can only supply components.Transform.position.x and y on a Location." The same faction without `Transform` validated. On revision 2 (December 8), a `Transform` with a `parentId` was optional and validated.
+- **Leave `Transform` out.** On revision 3, a faction with a `Transform` was refused before validation with HTTP 400 `invalid_game_state`: "Could not import initialGameState: Entity fact0001 can only supply components.Transform.position.x and y on a Location." The same faction without `Transform` validated. On beta (December 10, revision 3), the same faction with a `Transform` validated with no errors or warnings. We have not checked what a save keeps. The agent guide on both branches marks `Transform` as server-managed, so leave it out. On revision 2 (December 8), a `Transform` with a `parentId` was optional and validated.
 
 This faction, with no `Transform`, validated at the draft stage on alpha on December 9, 2026 (revision 3), with no errors or warnings:
 
@@ -13106,7 +13122,7 @@ This faction, with no `Transform`, validated at the draft stage on alpha on Dece
 }
 ```
 
-Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there is an **error**, where prod and beta only warn. On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See Region maps for the rest of the alpha place layout.
+Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there is an **error**, where prod only warns. On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` Beta gave the same error on December 10. On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See Region maps for the rest of the v39 place layout.
 
 These did not change on alpha: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
 
@@ -13118,18 +13134,18 @@ The alpha notes describe some changes that prod and beta notes don't list yet. W
 
 #### Branch differences
 
-Prod and beta answered every case in this guide the same way. Alpha differs only in the faction and place layout above: `factionType` is required, faction text lives in `Name`, `Description` and `Secrets`, a faction carries no `Transform` (since revision 3), places use `FactionPresence`, and a bad faction id on a place is an error.
+Prod and beta answered every case in this guide the same way on December 8, when beta still used the v38 layout. Since December 9, beta uses the v39 layout too. Alpha and beta differ from prod only in the faction and place layout above: `factionType` is required, faction text lives in `Name`, `Description` and `Secrets`, a faction carries no `Transform` (since revision 3), places use `FactionPresence`, and a bad faction id on a place is an error. Only alpha refused a faction with a `Transform` in our probes.
 
 #### Summary
 
-- `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs (`faction`), regions and locations (`factions`) link to it by id. A bad id is only a warning on prod and beta.
+- `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs (`faction`), regions and locations (`factions`) link to it by id. A bad id is only a warning on prod.
 - No trigger reads or changes factions or lore. Voyage no longer creates factions itself, and NPCs get factions only from your list.
 - `NPCType` needs a name, a description and the three damage arrays, which take lowercase values from `combatSettings.damageTypes`. Its only other field is `successBonus`. Tier, level, faction and starting relationship go on the NPC.
 - `NPC.type` and the `npc-type` condition both take the type's id, not its name.
 - `WorldLore` is `name` plus `text`. The validator checks neither for blanks nor duplicates.
 - `relationshipStages` must cover -100 to 100 with no gaps, overlaps or duplicate names. Triggers that name a stage must use the world's current stage names.
 - Use `initialRelationship`, never `relationship`, which fails as `runtime-only-field`. Read scores with `npc-relationship` or `npc-relationship-stage`, and change them with the `npc-relationship` effect. There is no stage effect.
-- On alpha (v39), factions are split into `Faction`, `Name`, `Description`, `Discovery` and `Secrets`, with no `Transform` since compatibility revision 3, and regions and locations use `FactionPresence`.
+- On alpha and beta (v39), factions are split into `Faction`, `Name`, `Description`, `Discovery` and `Secrets`, with no `Transform` since compatibility revision 3, and regions and locations use `FactionPresence`.
 
 **Read more:** NPC records, Skill checks, How damage and healing are calculated, Narrator instructions and NPC intents, Character creation, Region maps, Working with the v38 entity format, Limits.
 
@@ -13600,7 +13616,7 @@ None found. On 2026-12-08, prod, beta and alpha gave the same answers to every p
 
 ### Making map art for regions and the world map
 
-_How to plan, paint, cut, upscale, upload and attach region map art so the world map reads as one picture, with the validator rules and the traps we hit._ Verified 2026-12-09.
+_How to plan, paint, cut, upscale, upload and attach region map art so the world map reads as one picture, with the validator rules and the traps we hit._ Verified 2026-12-10.
 
 Evidence:
 
@@ -13613,6 +13629,8 @@ Evidence:
 - Upload and publish errors in our worlds, Nov 2026: per-world approval, 2,000 uploads per account per day, the rate limit with 8 parallel uploads, a world over the image cap [tested 2026-11]
 - Live play in a large world whose region art was painted to join up, with feathering on and off, Oct 2026 [tested 2026-10]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 Voyage draws its world map from region records. Each region is one square on a grid, and each square shows one image. If you paint those images as pieces of one picture, players see a single continuous map. This guide covers the whole job: planning the grid, the image rules, painting and cutting, upscaling, uploading and attaching the art.
 
@@ -13620,7 +13638,7 @@ The Region record, discovery and feathering are covered in Region maps and world
 
 #### 1. Plan the grid
 
-**Regions.** A region's `x` and `y` give its square on the map. On prod and beta they are fields of the `Region` component. On alpha, since compatibility revision 3 (Alpha, December 9), they are `Region.gridPosition.x` and `.y`: whole numbers, one region per cell per realm. The prod and beta validator does not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning there, and on alpha before revision 3. On alpha revision 3, `1.5` failed with `game-state.schema.invalid-value` ("Expecting GridCoordinate …"), and a second region in the same cell failed with `game-state.invariant.spatial-edit` ("Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."). We have not rerun negative or distant cells there. Use whole numbers, one step per square, and check for duplicates yourself.
+**Regions.** A region's `x` and `y` give its square on the map. On prod they are fields of the `Region` component, as they were on beta before December 9. On alpha and beta, since compatibility revision 3 (Alpha, December 9; Beta, December 9), they are `Region.gridPosition.x` and `.y`: whole numbers, one region per cell per realm. The prod validator does not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning there, on beta before it moved to v39, and on alpha before revision 3. On revision 3 (alpha on December 9, beta on December 10), `1.5` failed with `game-state.schema.invalid-value` ("Expecting GridCoordinate …"), and a second region in the same cell failed with `game-state.invariant.spatial-edit` ("Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."). We have not rerun negative or distant cells there. Use whole numbers, one step per square, and check for duplicates yourself.
 
 In our own 400-region world, `x` ran from 1 to 20 and `y` from −20 to −1. A tile cut from column *c* and row *r* of the master image (counting from 0 at the top left) went to `x = c + 1` and `y = −(r + 1)`. So `x` grows to the right and `y` grows upward. The tiles lined up as one map in play with this layout. It is our convention, not an official rule, but it matched what Voyage drew.
 
@@ -13698,7 +13716,7 @@ The validator does not check where a region image link points. A full official l
 
 #### 7. Attach the art
 
-On prod and beta, the image goes in `Region.images.map`. On alpha, it goes in the region's `SceneImages.map`. Both need a `crop` next to the link. Without one, the validator answered:
+On prod, the image goes in `Region.images.map`. On alpha and beta (v39), it goes in the region's `SceneImages.map`. Both need a `crop` next to the link. Without one, the validator answered:
 
 ```text
 Expecting { focus: { x: number, y: number }, zoom: number } at ... images.map.crop but instead got: undefined
@@ -13727,7 +13745,7 @@ Our full-square tiles used `focus` 50, 50 and `zoom` 100, the values in our worl
 }
 ```
 
-On alpha (compatibility revision 2) the same image validated as a component of the region entity. The revision 3 agent guide still lists `SceneImages` as an optional Region component; we have not rerun it:
+On alpha (compatibility revision 2) the same image validated as a component of the region entity. The revision 3 agent guide, on alpha and now on beta, still lists `SceneImages` as an optional Region component; we have not rerun it on either branch:
 
 ```json
 "SceneImages": {
@@ -13765,7 +13783,7 @@ Save the world with the conditional replace flow in Building and saving a world,
 
 ### Mods and remixes
 
-_A mod is a world flagged isMod that other worlds import by shortId and version; a remix is a copy of someone else's world that keeps a link to its source. What the API exposes for each, what applying a mod did in our tests, and how credit works._ Verified 2026-12-08.
+_A mod is a world flagged isMod that other worlds import by shortId and version; a remix is a copy of someone else's world that keeps a link to its source. What the API exposes for each, what applying a mod did in our tests, and how credit works._ Verified 2026-12-10.
 
 Evidence:
 
@@ -13778,6 +13796,7 @@ Evidence:
 - A mod with empty sections wiped those sections in worlds that adopted it, Nov 2026 (engine v37) [tested v37 2026-11] [retest due]
 - Removing a mod reference by draft PUT, and adding it back, Nov 2026 (engine v37) [tested v37 2026-11] [retest due]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 25, Sep 9, Sep 21, Sep 28, Oct 12, Oct 19, Oct 26, Nov 2, Nov 13, Nov 19, Dec 2 and Dec 5, 2026), Beta (Jun 12, Jun 18, Jul 7 and Jul 10, 2026), Alpha (Aug 27, Oct 10, Oct 12, Nov 11, Nov 18 and Dec 3, 2026) [patch note, untested]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 A **mod** is a world with `isMod` set to `true`. Other worlds import it by listing it in their `mods`. A **remix** is a new world made from another creator's published world. It keeps a "Remixed from" link to the source. A **duplicate** is a copy of a world you own. None of these has a dedicated record type: a mod uses the same world document as any world.
 
@@ -13911,7 +13930,7 @@ The contract, agent guide, blank-world fields and validator results above are th
 - Hiding the "Remixed from" link when the original is private.
 - Remixes keeping their source as a mod.
 
-Alpha uses document V39. We did not test mod references in its layout beyond the validator results above.
+Alpha, and beta since December 9, 2026 (Beta, December 9), use document V39. We did not test mod references in that layout beyond the validator results above.
 
 #### Summary
 
@@ -14235,7 +14254,7 @@ Rules can also leak into the story. Phrase them as background facts, and never p
 
 ### Places: hidden, discovered and moving
 
-_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how alpha's V39 layout stores the same flags._ Verified 2026-12-09.
+_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout on alpha and beta stores the same flags._ Verified 2026-12-10.
 
 Evidence:
 
@@ -14250,10 +14269,12 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a known but hidden location stayed off map and journal until location-hidden false; one story mention discovered a location, a region and its realm; location-move add and set moved a ship with the party aboard [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: known-entity set false on a known location changed nothing visible [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-area to another location's area moved the party; party-region landed in Wilderness; party-realm changed the realm but not the region; hiding the current location was skipped; area paths gated walks; known-entity set and toggle worked next turn; a short uploads/ image link displayed; an NPC stayed assigned to a moved ship; party conditions matched ids only [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: `known-entity` (effect and condition), `location-hidden` and `location-move`. Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
-All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Alpha changed its place layout on December 9 (compatibility revision 3); the alpha section below says which results are from which revision. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
+All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Alpha changed its place layout on December 9 (compatibility revision 3), and beta moved to the same v39 layout that day (Beta, December 9). The December 8 beta results are from beta's earlier v38 layout. The v39 section below says which results are from which revision and branch. Production still uses v38. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
 
 #### Known and hidden are two flags
 
@@ -14270,7 +14291,7 @@ In a December 2026 prod test, a location that was known but hidden did not appea
 
 #### Setting the starting state
 
-On prod and beta, `initialKnown` is a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`, so areas have no known flag of their own. A string such as `"no"` failed with "Expecting boolean".
+On prod, and on beta before December 9, `initialKnown` is a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`, so areas have no known flag of their own. A string such as `"no"` failed with "Expecting boolean".
 
 In our field survey, every location, realm and faction carried `initialKnown`, and most regions did (582 of 765). On a test world in October 2026 we saw a draft migration rename the older `known` field to `initialKnown` on NPCs, locations, factions, regions and realms. The alpha notes name `initialKnown` as the JSON field (Alpha, October 21). They also say new realms and regions start with Known turned off, while new locations still start known (Alpha, October 28). We take Studio's Known setting to be `initialKnown`, but no source says so outright. Prod and beta have no matching note about the new defaults.
 
@@ -14317,7 +14338,7 @@ This hidden, unknown location and its reveal trigger validated at the draft and 
 }
 ```
 
-The alpha version of the same location is under On alpha (V39). The trigger is the same on all three branches.
+The v39 version of the same location, for alpha and beta, is under On alpha (V39). The trigger is the same on all three branches.
 
 ##### The two effects
 
@@ -14438,6 +14459,8 @@ Inside a location, a walk to an area its paths list worked. A walk to an area no
 
 #### On alpha (V39)
 
+This section now applies to beta too. Beta moved to the v39 layout on December 9, 2026 (Beta, December 9). In our December 10 refresh, beta's blank world was version 39, compatibility revision 3, its agent guide matched alpha's, and the v39 starter world validated on beta at both stages. The revision 3 place mistakes gave the same answers on beta as on alpha. The results below are from alpha unless they say beta. Production still uses the v38 layout.
+
 Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. Since compatibility revision 3 (Alpha, December 9), a location names its region in `Location.parentRegion`, and the server manages `Transform`. The component table and a full region example are in Region maps: On alpha (v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see Scene objects. For this page, two components matter:
 
 - **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The alpha starter world puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it.
@@ -14460,7 +14483,7 @@ The location from the reveal example looks like this on alpha in the revision 3 
 
 What the alpha validator did differently on revision 2 (December 8; not rerun on revision 3):
 
-- `Discovery.hidden` on a region, realm, area, faction or NPC validated with no warning. On prod and beta, `hidden` is only known on `Location`. This shows the schema allows it, not that the engine uses it.
+- `Discovery.hidden` on a region, realm, area, faction or NPC validated with no warning. On prod, `hidden` is only known on `Location`. This shows the schema allows it, not that the engine uses it.
 - `Discovery` on an area or an NPC validated too.
 - `hidden: true` on the story start's only location drew the same `invalid-choice` warning as on prod.
 - Putting the old `initialKnown` inside `Location` failed: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`.
@@ -14472,10 +14495,10 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 
 | | Production | Beta | Alpha |
 | --- | --- | --- | --- |
-| Document version | 38 | 38 | 39 |
-| Starting known flag | `initialKnown` on Realm, Region, Location, Faction, NPC | Same as production | `Discovery.initialKnown` |
-| Starting hidden flag | `Location.hidden` | Same as production | `Discovery.hidden` |
-| `initialKnown` on an Area | unknown-field warning | unknown-field warning | `Discovery` on an Area validates |
+| Document version | 38 | 39 since December 9 (38 before) | 39 |
+| Starting known flag | `initialKnown` on Realm, Region, Location, Faction, NPC | `Discovery.initialKnown` since December 9 | `Discovery.initialKnown` |
+| Starting hidden flag | `Location.hidden` | The `Discovery` component since December 9; `hidden` in it not yet probed on beta | `Discovery.hidden` |
+| `initialKnown` on an Area | unknown-field warning | unknown-field warning on v38 (December 8); not rerun on v39 | `Discovery` on an Area validates |
 | `known-entity`, `location-hidden`, `location-move`, `location-image` | Same shapes and messages | Same | Same |
 | Hidden locations announced | October 19 | October 16 | October 14 |
 | Undiscovered realms stay hidden | October 26 | October 23 | October 21 |
@@ -14493,7 +14516,7 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 #### Summary
 
 - Known (discovery) and hidden (kept off the map) are separate flags. `known-entity` sets and checks known on realms, regions, locations, factions and NPCs. `location-hidden` sets hidden on locations only, and no condition reads it.
-- Prod and beta store the starting flags as `initialKnown` on each record and `hidden` on `Location`. Alpha (V39) stores both in a `Discovery` component.
+- Prod stores the starting flags as `initialKnown` on each record and `hidden` on `Location`. Alpha and beta (V39) store both in a `Discovery` component.
 - A story start whose locations are all hidden validates with a warning: the start location becomes hidden once the party leaves unless a trigger reveals it.
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.
@@ -14818,7 +14841,7 @@ We have not called the reproduction or delete endpoints for this page. To test a
 
 ### Realms: parallel worlds and realm travel
 
-_How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm._ Verified 2026-12-09.
+_How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm._ Verified 2026-12-10.
 
 Evidence:
 
@@ -14831,6 +14854,8 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 9, Oct 26, Nov 2, Nov 9, Nov 13, Nov 17, Dec 2), Beta (Jun 12, Oct 23, Oct 29, Nov 5), Alpha (Oct 21, Oct 23, Oct 28, Nov 4, Nov 13, Dec 9), 2026 [patch note, untested]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: one story question discovered an undiscovered region and its realm; the realm list showed it as Known, heard of, not visited; npc-realm matched the realm id and never the name [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-realm alone changed the realm but kept the party in a region of the old realm; the party-realm condition matched the realm id [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 A realm is the top level of a Voyage map. A world can hold several realms side by side: a mortal world and a spirit world, two planets, a city above and the tunnels below. Each realm holds its own regions, and players discover and travel between them. This page covers how realms link to the rest of the map, what the validator accepts, what the patch notes promise about realm travel, and what we have tested.
 
@@ -14838,22 +14863,22 @@ A realm is the top level of a Voyage map. A world can hold several realms side b
 
 The map is four levels deep. The official agent guide lists each as its own component: `Realm`, `Region`, `Location` and `Area`.
 
-| Level | On prod and beta (v38) | On alpha (v39, compatibility revision 3) |
+| Level | On prod (v38), and beta before December 9 | On alpha and beta (v39, compatibility revision 3) |
 | --- | --- | --- |
 | Realm | A `Realm` record | A place entity with a `Realm` role |
 | Region | `Region.realm` names the realm's id | `Region.parentRealm` names the realm |
 | Location | `Location.region` names the region | `Location.parentRegion` names the region |
 | Area | Listed in its location's `areas` map | `Area.parentLocation` names the location |
 
-Alpha moved to this layout with compatibility revision 3 (Alpha, December 9). Before that, on revision 2, each alpha place named its parent in `Transform.parentId`.
+Alpha moved to this layout with compatibility revision 3 (Alpha, December 9). Before that, on revision 2, each alpha place named its parent in `Transform.parentId`. Beta moved to the same layout on December 9 (Beta, December 9); in our December 10 refresh, beta's blank world was version 39, compatibility revision 3. Production still uses v38.
 
-A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" (Prod, November 2). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself. On alpha (revision 3), a region with no `parentRealm` validated with the warning `game-state.invariant.place-parent` ("Region "regn0001" needs a containing Realm.").
+A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" (Prod, November 2). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself. On alpha (revision 3), a region with no `parentRealm` validated with the warning `game-state.invariant.place-parent` ("Region "regn0001" needs a containing Realm."). Beta gave the same warning on December 10.
 
-The alpha layout is covered in Region maps: on alpha (v39). The rest of this page uses the prod and beta layout unless it says otherwise.
+The v39 layout of alpha and beta is covered in Region maps: on alpha (v39). The rest of this page uses the prod layout unless it says otherwise. Its beta results are from December 9, before beta moved to v39.
 
 #### What a realm holds
 
-On prod and beta a `Realm` has three fields:
+On prod, and on beta before December 9, a `Realm` has three fields:
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -14984,7 +15009,7 @@ Region maps carry the art. The region-map generator takes the realm's id and des
 
 #### Branch differences
 
-On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On alpha (v39), a realm is a place entity with a `Realm` role, and since compatibility revision 3 regions name it in `Region.parentRealm` (on revision 2 it was `Transform.parentId`). Trigger shapes and the validator's answers to `party-realm` were the same on all three branches on revision 2; we have not rerun them on revision 3. Discovery reached alpha first (October 21), then beta (October 23) and prod (October 26); travel points on the map reached alpha November 4, beta November 5 and prod November 9.
+On prod (and on beta before December 9), a realm is a `Realm` record and regions name it in `realm`. On alpha and beta (v39), a realm is a place entity with a `Realm` role, and since compatibility revision 3 regions name it in `Region.parentRealm` (on revision 2 it was `Transform.parentId`). Trigger shapes and the validator's answers to `party-realm` were the same on all three branches on revision 2; we have not rerun them on revision 3. Discovery reached alpha first (October 21), then beta (October 23) and prod (October 26); travel points on the map reached alpha November 4, beta November 5 and prod November 9.
 
 #### Not yet tested in play
 
@@ -14995,7 +15020,7 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 
 #### Summary
 
-- Realms sit above regions. On prod and beta, `Region.realm` names the realm; a region can also have no realm. Bad realm ids are warnings only.
+- Realms sit above regions. On prod, `Region.realm` names the realm, and on alpha and beta (v39) `Region.parentRealm` does. A region can also have no realm. Bad realm ids are warnings only.
 - A `Realm` holds `name`, `basicInfo` and `initialKnown`. There is no instructions field and no realm-hidden effect.
 - Undiscovered realms stay hidden until a trigger reveals them with `known-entity` or the story mentions one of their regions.
 - The notes describe travel points on the map; how they are defined in the world file is not in our sources. Triggers can move the party with `party-realm` plus the region, location and area effects; `party-realm` alone left the party in its old region.
@@ -15005,7 +15030,7 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 
 ### Region maps and world maps
 
-_How Voyage builds the world map from Region records, how to add region map art, and how to make neighboring regions read as one map._ Verified 2026-12-09.
+_How Voyage builds the world map from Region records, how to add region map art, and how to make neighboring regions read as one map._ Verified 2026-12-10.
 
 Evidence:
 
@@ -15025,12 +15050,14 @@ Evidence:
 - Live play in a large world whose region art was painted to join up, with feathering on and off, Oct 2026 [tested 2026-10]
 - Tester runs on default display settings, Nov 2026 [tested 2026-11]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: one story mention discovered a region and its realm [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 Voyage's world map is a grid of regions. Each region is a Region record with a position and, usually, one square map image. Locations sit inside regions, and areas sit inside locations. Getting the region records and their art right decides whether players see one continuous map or a patchwork of tiles.
 
 #### What a Region holds
 
-This section describes production and beta (v38). Alpha stores places differently; see On alpha (v39).
+This section describes production (v38), and beta before December 9, 2026. Alpha, and beta since December 9, store places differently; see On alpha (v39).
 
 A region is an entity with a `Region` component. The validator requires `name`, `basicInfo`, `x`, and `y`. An empty Region failed with `game-state.invariant.invalid-map-number` ("x must be a finite number."), so every region needs numeric coordinates.
 
@@ -15111,7 +15138,9 @@ Triggers can change place images. The validator lists a `location-image` effect 
 
 #### On alpha (v39)
 
-Alpha stores every place (realm, region, location and area) as one entity built from shared components. Read through the alpha host, a world comes back in this layout. See Building and saving a world for what that means for saving.
+This section now applies to beta too. Beta moved to the v39 layout on December 9, 2026 (Beta, December 9). In our December 10 refresh, beta's blank world was version 39, compatibility revision 3, its agent guide matched alpha's, and the v39 starter world validated on beta at both stages. The revision 3 mistake probes below gave the same answers on beta, except where noted. Production still uses the v38 layout.
+
+Alpha and beta store every place (realm, region, location and area) as one entity built from shared components. Read through the alpha or beta host, a world comes back in this layout. See Building and saving a world for what that means for saving.
 
 Since compatibility revision 3 (Alpha, December 9), each place names its parent on its role component: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. The agent guide marks `Transform` as server-managed. Before that, on revision 2, places named their parent in `Transform.parentId`; that layout no longer validates (see below).
 
@@ -15127,11 +15156,11 @@ Each place needs `Place` and exactly one place role (`Realm`, `Region`, `Locatio
 | `SceneImages` | `map.imageUrl` and `map.crop` for the region map. Locations and areas use `establishingShot` instead. |
 | `Secrets` | `text`, the hidden information |
 | `NPCLevelRange` | `min` and `max` |
-| `FactionPresence` | `factionIds`; see Factions on alpha |
+| `FactionPresence` | `factionIds`; see Factions on alpha and beta |
 
-Leave `Transform` out of a region. On revision 3, the agent guide gives only locations a `Transform.position.x` and `.y`, and a `Transform` on any other entity was refused before validation: "Entity <id> can only supply components.Transform.position.x and y on a Location." Leaving it out validated.
+Leave `Transform` out of a region. On revision 3, the agent guide gives only locations a `Transform.position.x` and `.y`, and a `Transform` on any other entity was refused before validation on alpha: "Entity <id> can only supply components.Transform.position.x and y on a Location." Leaving it out validated. On beta (December 10), a faction with a `Transform` validated instead; we did not rerun a region with a `Transform` there.
 
-What the validator said about region grid cells on revision 3, at the draft stage:
+What the validator said about region grid cells on revision 3, at the draft stage (alpha on December 9, and the same on beta on December 10):
 
 - A region with no `gridPosition` validated with no diagnostic. We have not checked which cell the server gives it.
 - `"x": 1.5` failed with `game-state.schema.invalid-value`: "Expecting GridCoordinate at entities.regn0001.components.Region.gridPosition.x but instead got: 1.5".
@@ -15162,16 +15191,16 @@ In the two surveyed worlds read through alpha on December 8 (revision 2), region
 }
 ```
 
-Locations and areas hang under it. All results below are from revision 3, draft stage:
+Locations and areas hang under it. All results below are from revision 3, draft stage, on alpha. Beta gave the same answers on December 10 for every case except the new Location with `Transform.position`, which we did not rerun there:
 
 - A Location names its Region in `Location.parentRegion`. Without one, the validator warns `game-state.invariant.invalid-reference` ("Location "loc00001" needs a containing Region."). An id that does not exist is an error: `game-state.entity.invariant` (`"nope0001" does not exist. Choose an existing Region or remove this reference.`) plus `game-state.invariant.place-parent` ("Location "loc00001" must have a Region parent when placed.").
 - Leave `Transform` out of a new Location. A new Location carrying `Transform.position` failed with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). The agent guide says Locations expose `Transform.position.x` and `.y`; we have not tested editing them on an existing Location. A Location's radius is `CircleCollider2D.radius` (agent guide).
 - A Location names its first Area in `entryAreaId`. Reordering a Location's Areas changes it (agent guide). Leaving it out validated. An id that does not exist failed twice: `game-state.entity.invariant` (`"nope0001" does not exist. Choose an existing Area or remove this reference.`) and `game-state.invariant.location-entry-area` ("Entry area "nope0001" must be a direct Area child of "loc00001".").
 - An Area names its Location in `Area.parentLocation`. An Area with no Location fails with `game-state.invariant.area-location-required`; the other cases are in Areas without a location.
 - The old `areas` map inside `Location` failed with `game-state.schema.invalid-value` ("Expecting LocationRole …") and an unknown-field warning for `areas`.
-- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area (Alpha, December 7). The December 9 notes say a party arriving at a destination with areas but no entry area arrives in the first area. We have not tested any of these in play.
+- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area (Alpha, December 7). The beta notes say the same (Beta, December 9). The December 9 notes say a party arriving at a destination with areas but no entry area arrives in the first area. We have not tested any of these in play.
 
-To reorder areas within a location on alpha, see Working with the v38 entity format.
+To reorder areas within a location on alpha or beta, see Working with the v38 entity format.
 
 #### Summary
 
@@ -15181,13 +15210,13 @@ To reorder areas within a location on alpha, see Working with the v38 entity for
 - New worlds have `locationSettings.regionMapBorderFeatheringEnabled` off. Keep it off when your region art is painted to join up, and check older worlds.
 - Area art shows only when the player turns it on. `location-image` can change location and area art from a trigger (use a full official link), but nothing changes region map art.
 - Undiscovered regions and realms stay hidden; the notes say a narrator mention reveals a region and its realm.
-- On alpha (v39, compatibility revision 3), a region is a place entity with `Region`, `Place`, `Name` and `Description`. `Region.parentRealm` names its realm, `Region.gridPosition` its whole-number map cell (one region per cell), the map image moves to `SceneImages.map`, and `Transform` is server-managed.
+- On alpha and beta (v39, compatibility revision 3), a region is a place entity with `Region`, `Place`, `Name` and `Description`. `Region.parentRealm` names its realm, `Region.gridPosition` its whole-number map cell (one region per cell), the map image moves to `SceneImages.map`, and `Transform` is server-managed. Production still uses v38.
 
 **Read more:** Realms: parallel worlds and realm travel, Places: hidden, discovered and moving, Factions, NPC types, lore and relationships, Images, uploads and approval, Working with the v38 entity format, Building and saving a world through the Creator API, Time and the clock, Making map art, Areas without a location.
 
 ### Story starts and openings
 
-_What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most._ Verified 2026-12-09.
+_What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most._ Verified 2026-12-10.
 
 Evidence:
 
@@ -15198,6 +15227,7 @@ Evidence:
 - Our field notes from test worlds on engine v37, Oct-Nov 2026: names in the opening text placed before triggers ran, a turn-0 random roll repeating across new games, loaders killed on the opening turn, a Random start opening in an arbitrary region [tested v37 2026-11] [retest due]
 - A November 2026 test world: player-level set at the opening showed 19 Level Up cards (see Levels, XP, abilities and resources) [tested 2026-11]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a start with a default text and a location opening showed only the location opening; story-start by id fired at tick 0, by name never; the default start was listed second [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
 
@@ -15385,7 +15415,7 @@ A generated opening differs from game to game. A fixed opening is the same every
 
 #### Branch differences
 
-The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. Alpha stores places in a different layout (v39), which changes how the referenced locations and areas are stored, not the start itself. Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
+The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. Alpha stores places in a different layout (v39), and beta moved to it on December 9 (Beta, December 9). That changes how the referenced locations and areas are stored, not the start itself. Production still uses v38. Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
 
 #### Not yet tested in play
 
@@ -17006,7 +17036,7 @@ In November 2026, players on beta and alpha reported outfits that stopped changi
 
 ### Skill checks, success tiers and skills
 
-_How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls._ Verified 2026-12-09.
+_How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls._ Verified 2026-12-10.
 
 Evidence:
 
@@ -17020,6 +17050,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: firstSuccessfulTierId 'success' made Basic Success and Mixed Results isSuccess false; only Success was true [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: successBonus 50 gave four critical-success attacks and -50 gave critical failure and mixed results; no damage line names it [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: skill-value read 0 for an untrained skill and 6 for a trained one with +5 gloves; maxSkillLevel 25 capped a set of 40; baseXPFromSkillUpgrade 77 was the fixed part of skill level-up XP [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
 
@@ -17287,7 +17318,7 @@ This NPC validated at draft and publish on prod, beta and alpha:
 
 #### Branch differences
 
-The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and seven skills are identical on prod, beta and alpha. All 107 validator cases behind this article gave the same answer on all three branches. Alpha runs Voyage version 39, but these settings and records are unchanged there. The only differences are in the notes: missing skills counting as level 0 and the retry before a medium-difficulty check are announced for alpha only.
+The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and seven skills are identical on prod, beta and alpha. All 107 validator cases behind this article gave the same answer on all three branches. Alpha, and beta since December 9 (Beta, December 9), run Voyage version 39, but these settings and records are unchanged there. The only differences are in the notes: missing skills counting as level 0 and the retry before a medium-difficulty check are announced for alpha only.
 
 #### Summary
 
@@ -17644,7 +17675,7 @@ We have not tested either. Prod and beta notes do not list these fixes yet.
 
 ### AI task instructions and generation settings
 
-_Every aiInstructions task in a blank world with its default size and save limits, plus the generation settings around it: narrator style, story settings, seeds, archetypes, encounters, names, tips, other and location settings._ Verified 2026-12-09.
+_Every aiInstructions task in a blank world with its default size and save limits, plus the generation settings around it: narrator style, story settings, seeds, archetypes, encounters, names, tips, other and location settings._ Verified 2026-12-10.
 
 Evidence:
 
@@ -17656,6 +17687,7 @@ Evidence:
 - Live play in our test worlds, Sep-Dec 2026: character-creator Generate, encounter instructions, travel settings, NPC update output, resource updates, new games after a world change [tested 2026-12]
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared [tested prod v38 2026-12-09]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; questGenerationGuidance shaped the titles of four generated quests [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 
 A Voyage world carries the text its AI tasks read. Most of it sits in `initialGameState.aiInstructions`, one entry per task. The rest is a set of world settings that feed generation: the narrator style, the world background, seed and archetype lists, encounter elements, name lists and tips. This page lists each one with its blank-world default, the limits the validator enforces, and what the patch notes say it does.
 
@@ -17898,7 +17930,7 @@ Both worlds have every `storySettings`, `tipSettings`, `randomNames` and `locati
 
 | What | Prod | Beta | Alpha |
 | --- | --- | --- | --- |
-| Blank-world document version | 38 | 38 | 39 |
+| Blank-world document version | 38 | 39 since December 9 (38 before) | 39 |
 | `aiInstructions` tasks, sections and default text | same | same | same |
 | Defaults of every other setting on this page | same | same | same |
 | Section, task and setting limits, draft and publish | same | same | same |
@@ -18114,7 +18146,7 @@ None for errors. The contract's error schema, shared responses, per-operation er
 
 ### Areas without a location
 
-_Every area must belong to exactly one location. An area with none is an error that blocks saving and publishing on all three branches, and the old unassignedAreas list is no longer accepted._ Verified 2026-12-09.
+_Every area must belong to exactly one location. An area with none is an error that blocks saving and publishing on all three branches, and the old unassignedAreas list is no longer accepted._ Verified 2026-12-10.
 
 Evidence:
 
@@ -18123,25 +18155,27 @@ Evidence:
 - POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: an area with no parentLocation, with a parentLocation that does not exist and with a region as parentLocation; the old areas map inside Location [validator 2026-12-09]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026) [patch note, untested]
 - Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: an area no location lists, the same area listed, an orphan used by an NPC and by a story start, an area listed by two locations, a location listing a missing area, an area listed as false, a location with no areas, an alpha area with no Transform, with a missing parent and with a region as parent (alpha on compatibility revision 2), and a top-level unassignedAreas list [validator 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 An area is a place inside a location, such as a dock or an inn inside a town. Older world files kept areas that had no location in a separate list called `unassignedAreas`. Current worlds have no such list: every area must belong to a location. This page shows what the validator does with an area that has none, and how to fix it.
 
 #### The rule
 
-The official agent guide states it directly. On prod and beta, "a save that leaves one unlisted is rejected." On alpha since compatibility revision 3 (Alpha, December 9), "Set the Area's `Area.parentLocation` to the Location's entity ID." Before that, on revision 2, the alpha guide said `Transform.parentId`. The production and beta guides list `Area` as the component that replaced the old `unassignedAreas` list; the revision 3 alpha guide names the old list `areas`.
+The official agent guide states it directly. On prod, "a save that leaves one unlisted is rejected." On alpha since compatibility revision 3 (Alpha, December 9), and on beta since it moved to the same layout on December 9 (Beta, December 9), "Set the Area's `Area.parentLocation` to the Location's entity ID." Before that, on revision 2, the alpha guide said `Transform.parentId`. The production guide lists `Area` as the component that replaced the old `unassignedAreas` list; the revision 3 guide on alpha and beta names the old list `areas`.
 
 How an area names its location differs by branch:
 
 | Branch | Where the link lives | Example |
 | --- | --- | --- |
-| prod, beta (v38) | The location lists the area: `"areas": { "<areaId>": true }` | `"areas": { "area0001": true, "area0002": true }` |
-| alpha (v39, compatibility revision 3) | The area names the location: `Area.parentLocation` | `"Area": { "parentLocation": "loc00001" }` |
+| prod (v38), and beta before December 9 | The location lists the area: `"areas": { "<areaId>": true }` | `"areas": { "area0001": true, "area0002": true }` |
+| alpha and beta (v39, compatibility revision 3) | The area names the location: `Area.parentLocation` | `"Area": { "parentLocation": "loc00001" }` |
 
 More on both layouts is in Places and Building with v38 entities.
 
 #### What the validator says
 
-We added an area to the starter world in each of the ways below and sent it to `POST /validate` at the draft and publish stages. Every answer was the same at both stages and on every branch where the case applies. The rows marked alpha are from compatibility revision 3 at the draft stage (December 9); in the rows marked "all", the alpha runs were on revision 2, before that change.
+We added an area to the starter world in each of the ways below and sent it to `POST /validate` at the draft and publish stages. Every answer was the same at both stages and on every branch where the case applies. The rows marked alpha are from compatibility revision 3 at the draft stage (December 9); in the rows marked "all", the alpha runs were on revision 2, before that change. The beta runs on December 9 were on beta's v38 layout. Since beta moved to v39, the four alpha rows gave the same answers on beta (draft, December 10), including the orphan error.
 
 | Case | Branches | Result |
 | --- | --- | --- |
@@ -18153,10 +18187,10 @@ We added an area to the starter world in each of the ways below and sent it to `
 | One area listed by two locations | prod, beta | Errors (see below) |
 | A location listing an area id that does not exist | prod, beta | Error `game-state.invariant.entity-reference` ("Entity reference ... has no record in GameState.entities.") |
 | A location with an empty `areas` map | prod, beta | Valid, no warnings |
-| An area with no `parentLocation` | alpha | The orphan error, plus `game-state.invariant.location-entry-area` on its Location when it is that Location's `entryAreaId` |
-| An area whose `parentLocation` names a missing id | alpha | Error `game-state.entity.invariant` at `Area.parentLocation` ("... does not exist. Choose an existing Location or remove this reference.") and the orphan error |
-| An area whose `parentLocation` names a region | alpha | Error `game-state.entity.invariant` at `Area.parentLocation` ("... is not a Location. Choose an existing Location or remove this reference.") and the orphan error |
-| The old `areas` map inside an alpha `Location` | alpha | Error `game-state.schema.invalid-value` ("Expecting LocationRole ...") and an unknown-field warning for `areas` |
+| An area with no `parentLocation` | alpha, beta | The orphan error, plus `game-state.invariant.location-entry-area` on its Location when it is that Location's `entryAreaId` |
+| An area whose `parentLocation` names a missing id | alpha, beta | Error `game-state.entity.invariant` at `Area.parentLocation` ("... does not exist. Choose an existing Location or remove this reference.") and the orphan error |
+| An area whose `parentLocation` names a region | alpha, beta | Error `game-state.entity.invariant` at `Area.parentLocation` ("... is not a Location. Choose an existing Location or remove this reference.") and the orphan error |
+| The old `areas` map inside an alpha `Location` | alpha, beta | Error `game-state.schema.invalid-value` ("Expecting LocationRole ...") and an unknown-field warning for `areas` |
 | A top-level `unassignedAreas` list | all | The whole request is refused (below) |
 
 The orphan error reads:
@@ -18185,11 +18219,11 @@ That was prod's wording; alpha, then on compatibility revision 2, named a differ
 
 1. Find the area id in the error path (`$.entities.<areaId>.components.Area`).
 2. Decide which location it belongs to. An area that should stand alone is really a location of its own.
-3. On prod and beta, add `"<areaId>": true` to that location's `areas`. On alpha, set the area's `Area.parentLocation` to the location id.
-4. Check that no second location lists it (prod and beta).
+3. On prod, add `"<areaId>": true` to that location's `areas`. On alpha and beta, set the area's `Area.parentLocation` to the location id.
+4. Check that no second location lists it (prod).
 5. Validate again at both stages.
 
-This location and area validated at draft and publish on prod and beta (v38), 0 errors and 0 warnings, added to the starter world:
+This location and area validated at draft and publish on prod and on beta while it was still v38 (December 9), 0 errors and 0 warnings, added to the starter world:
 
 ```json
 "loc00001": {
@@ -18217,7 +18251,7 @@ This location and area validated at draft and publish on prod and beta (v38), 0 
 }
 ```
 
-The alpha form in the compatibility revision 3 shape. Leave `Transform` out; the server manages it. This exact record has not been validated on revision 3. It matches the shape of the areas in the revision 3 starter world, which validated at the draft stage with no errors or warnings. On revision 2 (December 9, before the change), the same area with a `Transform` naming the location in `parentId` validated at draft and publish.
+The v39 form for alpha and beta, in the compatibility revision 3 shape. Leave `Transform` out; the server manages it. This exact record has not been validated on revision 3. It matches the shape of the areas in the revision 3 starter world, which validated at the draft stage with no errors or warnings. On revision 2 (December 9, before the change), the same area with a `Transform` naming the location in `parentId` validated at draft and publish.
 
 ```json
 "area0009": {
@@ -18243,7 +18277,7 @@ Validation shows the records are well formed. It does not show how the area play
 #### Summary
 
 - Every area must belong to exactly one location. An area with none fails with `game-state.invariant.area-location-required` at draft and publish on prod, beta and alpha.
-- On prod and beta the location lists the area (`true` only). On alpha (compatibility revision 3) the area names its location in `Area.parentLocation`, and that id must be a location.
+- On prod the location lists the area (`true` only). On alpha and beta (v39, compatibility revision 3) the area names its location in `Area.parentLocation`, and that id must be a location.
 - An area listed by two locations gives a misleading "has no record" error.
 - A top-level `unassignedAreas` list is refused with 400 `invalid_game_state`; convert each entry to an `Area` entity.
 
@@ -18619,7 +18653,7 @@ This validated at the draft and publish stages on prod, beta and alpha, with 0 e
 
 ### Glossary of Voyage terms
 
-_Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more._ Verified 2026-12-09.
+_Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more._ Verified 2026-12-10.
 
 Evidence:
 
@@ -18630,6 +18664,8 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2 and Dec 5, 2026) [patch note, untested]
 - Terms added 2026-12-08 (abilities, arcs, factions, items, mods, narrative events, places, relationship stages, skill checks, game modes and others) restate facts from the linked articles and their evidence lists; 'our name' marks terms this wiki uses for its own trigger patterns [tested 2026-12-08]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
 
@@ -18645,7 +18681,7 @@ A named band in `combatSettings.abilityTiers` with a fixed skill-check `bonus` a
 `initialGameState.aiInstructions` holds the world-wide instructions for each of 17 AI tasks, such as `generateStory`, `generateDialogue`, and `generateNPCIntents`. Each task has default sections plus a `custom` field; sections and task totals have size limits, counted as JSON. See AI task instructions and generation settings, Narrator instructions and NPC intents and aiInstructions.
 
 **Alpha, beta and prod**:
-Voyage's three branches, each with its own Creator API host. Alpha and beta can upgrade a draft beyond what production supports; on 2026-12-08 a blank world was v38 on production and beta and v39 on alpha. See Saving and publishing safely.
+Voyage's three branches, each with its own Creator API host. Alpha and beta can upgrade a draft beyond what production supports; on 2026-12-08 a blank world was v38 on production and beta and v39 on alpha. Since December 9, 2026, beta's blank world is v39 too; production is still v38. See Saving and publishing safely.
 
 **alwaysRunNPCIntents**:
 `otherSettings.alwaysRunNPCIntents`, shown as "Always Run NPC Intents" in Studio's Other Settings, changes whether a separate NPC intents pass runs each turn outside combat. It is `false` in the blank world and can't change during play. See Narrator instructions and NPC intents and otherSettings.
@@ -18654,7 +18690,7 @@ Voyage's three branches, each with its own Creator API host. Alpha and beta can 
 An `Arc` describes a larger storyline with seven required fields (`theme`, `surfacePremise`, `expectedConclusion`, `status`, `escalationLevel`, `creationTick` and `minQuestsForConclusion`) and no name. A quest points to it with `arcId`, which the validator does not check. See Arc and Quests and story arcs.
 
 **Area**:
-An `Area` is a place inside a location. On production and beta, a Location lists its areas as `"areas": {"<areaId>": true}`; on alpha, an Area is a place entity (see Place below) that names its Location in `Area.parentLocation` (since compatibility revision 3, December 9, 2026; before that, `Transform.parentId`). See Area and Building and saving a world.
+An `Area` is a place inside a location. On production, a Location lists its areas as `"areas": {"<areaId>": true}`; on alpha and beta (v39), an Area is a place entity (see Place below) that names its Location in `Area.parentLocation` (since compatibility revision 3, December 9, 2026; before that, `Transform.parentId`). See Area and Building and saving a world.
 
 **Area art**:
 An area's own image, in `images.establishingShot.imageUrl`. In our tester runs on default settings, players saw the location's image; area art showed only after a display option was turned on. See Region maps and world maps and What players control.
@@ -18731,7 +18767,7 @@ An entry in `itemSettings.tiers` with a display name, color, value range, and ge
 `initialGameState.itemSettings` holds the world-wide item setup: `currencyName`, `itemCategories`, `itemSlots`, `startingItems`, two generation flags and the required `tiers`. See Items and itemSettings.
 
 **Known and hidden places**:
-Two separate flags. Known is discovery: `initialKnown` on prod and beta, set and checked with `known-entity`. Hidden keeps a location off the map: `hidden` on a `Location`, set with `location-hidden`, and no condition reads it. On alpha both live in a `Discovery` component. See Places: hidden, discovered and moving.
+Two separate flags. Known is discovery: `initialKnown` on prod, set and checked with `known-entity`. Hidden keeps a location off the map: `hidden` on a `Location`, set with `location-hidden`, and no condition reads it. On alpha and beta (v39) both live in a `Discovery` component. See Places: hidden, discovered and moving.
 
 **Location**:
 A `Location` is a place inside a region that holds areas. Location and area images live in `images.establishingShot.imageUrl`, and `location-move` can move a location on the map. See Location, Region maps and world maps and Places.
@@ -18769,8 +18805,8 @@ The player's group, held in the server-managed `Party` component. Only party NPC
 **Phase (planning and state)**:
 When a trigger runs. Triggers with an `action`, `action-text`, or `action-success-level` condition run in the planning phase and reach the narrator the same turn; all others run in the state phase after the turn, and `phase: "planning"` moves a mechanical trigger. See Trigger phases and same-turn order.
 
-**Place (alpha, v39)**:
-On alpha, every realm, region, location and area is one entity with an empty `Place` component, exactly one role component (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (December 9, 2026), the role names the parent: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A place without `Place` fails ("Realm requires Place."). Production and beta (v38) keep separate place records. See Region maps: on alpha (v39) and Places: on alpha.
+**Place (alpha and beta, v39)**:
+On alpha, and on beta since December 9, 2026, every realm, region, location and area is one entity with an empty `Place` component, exactly one role component (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (December 9, 2026), the role names the parent: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A place without `Place` fails ("Realm requires Place."). Production (v38) keeps separate place records. See Region maps: on alpha (v39) and Places: on alpha (v39).
 
 **Premade character**:
 A `PremadeCharacter` is a ready-made player character with `traits` and an optional `worldVoiceId`. Premade characters converted to v38 all got generated ids. See PremadeCharacter and Working with the v38 entity format.
@@ -18864,7 +18900,7 @@ A `Trait` is a character option with a `description`, `traitNarrativeEffects`, a
 The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters (our tests saw later rules followed), while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See Getting reliable behavior from the narrator.
 
 **Transform**:
-On alpha (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out, and a `Transform` on any other entity is refused before validation. On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See Building and saving a world and Scene objects.
+On alpha and beta (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out. On alpha, a `Transform` on any other entity is refused before validation; on beta, a faction with a `Transform` validated (December 10). On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See Building and saving a world and Scene objects.
 
 **Trigger**:
 A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `effects`, and an optional `script`. See TriggerDefinition and Trigger recipes.
@@ -18873,7 +18909,7 @@ A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `e
 The allowance that paid AI features draw on. AI-generated media, such as a generated region map, needs a paid plan and uses its Usage, and AI Playtests use weekly Usage or bought Credits; uploading your own image uses none. See Region maps and world maps and Studio AI Playtests.
 
 **v39**:
-The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity and splits factions into components. Since compatibility revision 3 (December 9, 2026), places name their parent on their role component, and the server manages `Transform`. A save through alpha can upgrade a world beyond production. See Saving and publishing safely.
+The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity and splits factions into components. Beta moved to v39 on December 9, 2026; production is still v38. Since compatibility revision 3 (December 9, 2026), places name their parent on their role component, and the server manages `Transform`. A save through alpha or beta can upgrade a world beyond production. See Saving and publishing safely.
 
 **Validation**:
 `POST /validate` checks a world at the `draft` stage or the stronger `publish` stage. It never saves, and passing it does not prove a save kept your content. See Building and saving a world and Validator messages.
@@ -19801,7 +19837,7 @@ Players can mute Voyage: the notes say music in other apps keeps playing when Vo
 
 ### Scene objects and the story header
 
-_What the December 2026 Alpha patch notes say about sceneObjects and scene in Studio files, and the Scene, Camera, Label, Image and mesh components the alpha validator already accepts._ Verified 2026-12-08.
+_What the December 2026 Alpha patch notes say about sceneObjects and scene in Studio files, and the Scene, Camera, Label, Image and mesh components the alpha validator already accepts._ Verified 2026-12-10.
 
 Evidence:
 
@@ -19813,8 +19849,10 @@ Evidence:
 - POST /validate on alpha, draft, 2026-12-09, compatibility revision 3: a Transform on a faction was refused before validation (the message allows Transform.position.x and y only on a Location); scene records were not rerun [validator 2026-12-09]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 9, 2026), Studio no longer edits scene objects [patch note, untested]
 - Our own POST /validate runs, 2026-12-08 (alpha on compatibility revision 2): sceneObjects, scene, scenes and sceneSettings at the top of initialGameState (prod, beta, alpha); 43 guessed component names on alpha; Scene, Camera, Label, Image, MeshFilter and MeshRenderer sent empty or as numbers so the validator prints their types; the example on this page at draft and publish on alpha; Scene member counts 128 and 129; the same records on prod and beta [tested 2026-12-08]
+- Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
+- POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation [validator 2026-12-10]
 
-**Alpha only.** As of December 8, 2026, scene objects appear only in the Alpha patch notes. The published API contract and agent guide have no schema for them yet, but the alpha validator already knows a set of scene components. Prod and beta reject all of them except `Image`.
+**Alpha only.** As of December 8, 2026, scene objects appear only in the Alpha patch notes. The published API contract and agent guide have no schema for them yet, but the alpha validator already knows a set of scene components. Prod and beta rejected all of them except `Image` on December 8, when beta still used the v38 layout. Beta moved to the v39 place layout on December 9 (Beta, December 9); we have not rerun the scene components there.
 
 #### What the patch notes say
 
@@ -19831,7 +19869,7 @@ The story header is the panel at the top of the story. Since August 2026, on all
 We searched every official source checked into this wiki for `sceneObjects` and `scene`:
 
 - **API contract:** None of the three branches' OpenAPI files has a `sceneObjects` or `scene` field.
-- **Agent guide:** Only the alpha guide mentions `sceneObjects`. Its component table lists `Transform` as the entity component that replaces an older list named `sceneObjects`. `Transform` is not a world definition. The guide listed it as creator-editable until compatibility revision 3 (December 9, 2026), which marks it "no, server-managed".
+- **Agent guide:** On December 8, only the alpha guide mentioned `sceneObjects`. Since December 9, beta's guide is the same as alpha's and mentions it too. Its component table lists `Transform` as the entity component that replaces an older list named `sceneObjects`. `Transform` is not a world definition. The guide listed it as creator-editable until compatibility revision 3 (December 9, 2026), which marks it "no, server-managed".
 - **Validator probes and starter worlds:** No stored probe or starter world has a `sceneObjects` or `scene` record.
 
 The guide does not say whether that older list is the same thing as the Studio-file `sceneObjects` in the patch notes. Don't assume they match.
@@ -19882,7 +19920,7 @@ An orthographic camera (`"projection": "orthographic", "orthographicSize": 5` in
 
 #### The Transform component on alpha
 
-**Since compatibility revision 3** (Alpha, December 9), the agent guide marks `Transform` (the component that replaces the old `sceneObjects` list) as server-managed, not creator-editable. Places now name their parents on their role components (`Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`), and only Locations expose `Transform.position.x` and `.y`. A `Transform` on another entity, a faction in our probe, was refused before validation with 400 `invalid_game_state`: "Entity fact0001 can only supply components.Transform.position.x and y on a Location." The same notes say Studio no longer lets you edit scene objects, collision shapes, rotation or scale. We have not tested scene records on revision 3.
+**Since compatibility revision 3** (Alpha, December 9), the agent guide marks `Transform` (the component that replaces the old `sceneObjects` list) as server-managed, not creator-editable. Places now name their parents on their role components (`Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`), and only Locations expose `Transform.position.x` and `.y`. A `Transform` on another entity, a faction in our probe, was refused before validation with 400 `invalid_game_state`: "Entity fact0001 can only supply components.Transform.position.x and y on a Location." The same notes say Studio no longer lets you edit scene objects, collision shapes, rotation or scale. We have not tested scene records on revision 3. Beta moved to the same place layout on December 9, and its guide marks `Transform` the same way. On beta (December 10), the same faction with a `Transform` validated with no errors or warnings, unlike alpha. The beta notes do not mention scene objects.
 
 The rest of this section describes revision 2 (December 8). In the alpha starter world, the realm, region, location, areas and faction each carried a `Transform`:
 
@@ -19911,7 +19949,7 @@ The alpha validator accepts the components above, but neither the contract nor t
 
 - Since December 7, 2026 on alpha, `sceneObjects` and `scene` in Studio files can add images, text labels and static 3D models to the story header. Players see the most specific scene set for the party's current location.
 - No published API contract, guide, probe or starter world has a schema for them yet.
-- The alpha validator already knows `Scene` (`entityIds` up to 128, `cameraId`), `Camera`, `Label`, `Image`, `MeshFilter` and `MeshRenderer`. On revision 2 each member needed a `Transform`; since revision 3 the server manages `Transform`, and we have not rerun scene records. Mesh links must be official Latitude asset URLs. Prod and beta reject all of them except `Image`.
+- The alpha validator already knows `Scene` (`entityIds` up to 128, `cameraId`), `Camera`, `Label`, `Image`, `MeshFilter` and `MeshRenderer`. On revision 2 each member needed a `Transform`; since revision 3 the server manages `Transform`, and we have not rerun scene records. Mesh links must be official Latitude asset URLs. Prod and beta rejected all of them except `Image` (December 8, beta still on v38).
 - Top-level `sceneObjects` or `scene` fields are only unknown-field warnings on every branch.
 - The alpha agent guide maps an older `sceneObjects` list to the `Transform` component, which is server-managed since compatibility revision 3, but it does not say this is the header feature.
 

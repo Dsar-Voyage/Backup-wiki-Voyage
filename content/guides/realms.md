@@ -2,7 +2,7 @@
 title: "Realms: parallel worlds and realm travel"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Official agent guide for each branch (component table: Realm, Region, Location, Area), fetched 2026-12-08"
   - "Validator probes of an empty Realm and Region on prod, beta and alpha, and the starter world's realm and region, fetched 2026-12-08"
@@ -13,6 +13,8 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 9, Oct 26, Nov 2, Nov 9, Nov 13, Nov 17, Dec 2), Beta (Jun 12, Oct 23, Oct 29, Nov 5), Alpha (Oct 21, Oct 23, Oct 28, Nov 4, Nov 13, Dec 9), 2026"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: one story question discovered an undiscovered region and its realm; the realm list showed it as Known, heard of, not visited; npc-realm matched the realm id and never the name"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-realm alone changed the realm but kept the party in a region of the old realm; the party-realm condition matched the realm id"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
 summary: "How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm."
 ---
 A realm is the top level of a Voyage map. A world can hold several realms side by side: a mortal world and a spirit world, two planets, a city above and the tunnels below. Each realm holds its own regions, and players discover and travel between them. This page covers how realms link to the rest of the map, what the validator accepts, what the patch notes promise about realm travel, and what we have tested.
@@ -21,22 +23,22 @@ A realm is the top level of a Voyage map. A world can hold several realms side b
 
 The map is four levels deep. The official agent guide lists each as its own component: `Realm`, `Region`, `Location` and `Area`.
 
-| Level | On prod and beta (v38) | On alpha (v39, compatibility revision 3) |
+| Level | On prod (v38), and beta before December 9 | On alpha and beta (v39, compatibility revision 3) |
 | --- | --- | --- |
 | Realm | A `Realm` record | A place entity with a `Realm` role |
 | Region | `Region.realm` names the realm's id | `Region.parentRealm` names the realm |
 | Location | `Location.region` names the region | `Location.parentRegion` names the region |
 | Area | Listed in its location's `areas` map | `Area.parentLocation` names the location |
 
-Alpha moved to this layout with compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)). Before that, on revision 2, each alpha place named its parent in `Transform.parentId`.
+Alpha moved to this layout with compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)). Before that, on revision 2, each alpha place named its parent in `Transform.parentId`. Beta moved to the same layout on December 9 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)); in our December 10 refresh, beta's blank world was version 39, compatibility revision 3. Production still uses v38.
 
-A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself. On alpha (revision 3), a region with no `parentRealm` validated with the warning `game-state.invariant.place-parent` ("Region "regn0001" needs a containing Realm.").
+A region belongs to at most one realm. A region with no `realm` field validated with no diagnostic on prod and beta, and Studio can move a region to "No realm" ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). A region whose `realm` points at a missing id drew `game-state.invariant.invalid-reference`, a warning, so the world still validates. Check realm ids yourself. On alpha (revision 3), a region with no `parentRealm` validated with the warning `game-state.invariant.place-parent` ("Region "regn0001" needs a containing Realm."). Beta gave the same warning on December 10.
 
-The alpha layout is covered in [Region maps: on alpha (v39)](../guides/region-maps.md#on-alpha-v39). The rest of this page uses the prod and beta layout unless it says otherwise.
+The v39 layout of alpha and beta is covered in [Region maps: on alpha (v39)](../guides/region-maps.md#on-alpha-v39). The rest of this page uses the prod layout unless it says otherwise. Its beta results are from December 9, before beta moved to v39.
 
 ## What a realm holds
 
-On prod and beta a [`Realm`](../prod/records/Realm.html) has three fields:
+On prod, and on beta before December 9, a [`Realm`](../prod/records/Realm.html) has three fields:
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -167,7 +169,7 @@ Region maps carry the art. The region-map generator takes the realm's id and des
 
 ## Branch differences
 
-On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On alpha (v39), a realm is a place entity with a `Realm` role, and since compatibility revision 3 regions name it in `Region.parentRealm` (on revision 2 it was `Transform.parentId`). Trigger shapes and the validator's answers to `party-realm` were the same on all three branches on revision 2; we have not rerun them on revision 3. Discovery reached alpha first (October 21), then beta (October 23) and prod (October 26); travel points on the map reached alpha November 4, beta November 5 and prod November 9.
+On prod (and on beta before December 9), a realm is a `Realm` record and regions name it in `realm`. On alpha and beta (v39), a realm is a place entity with a `Realm` role, and since compatibility revision 3 regions name it in `Region.parentRealm` (on revision 2 it was `Transform.parentId`). Trigger shapes and the validator's answers to `party-realm` were the same on all three branches on revision 2; we have not rerun them on revision 3. Discovery reached alpha first (October 21), then beta (October 23) and prod (October 26); travel points on the map reached alpha November 4, beta November 5 and prod November 9.
 
 ## Not yet tested in play
 
@@ -178,7 +180,7 @@ On prod and beta, a realm is a `Realm` record and regions name it in `realm`. On
 
 ## Summary
 
-- Realms sit above regions. On prod and beta, `Region.realm` names the realm; a region can also have no realm. Bad realm ids are warnings only.
+- Realms sit above regions. On prod, `Region.realm` names the realm, and on alpha and beta (v39) `Region.parentRealm` does. A region can also have no realm. Bad realm ids are warnings only.
 - A `Realm` holds `name`, `basicInfo` and `initialKnown`. There is no instructions field and no realm-hidden effect.
 - Undiscovered realms stay hidden until a trigger reveals them with `known-entity` or the story mentions one of their regions.
 - The notes describe travel points on the map; how they are defined in the world file is not in our sources. Triggers can move the party with `party-realm` plus the region, location and area effects; `party-realm` alone left the party in its old region.

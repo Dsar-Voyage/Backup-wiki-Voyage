@@ -14,7 +14,7 @@ import re
 from datetime import date
 from urllib.parse import urlsplit
 
-from wiki_common import ROOT, BRANCHES, read_json, slug, version_summary
+from wiki_common import ROOT, BRANCHES, read_json, slug, version_summary, uses_split_places
 from wiki_markdown import Markdown, code_block, esc
 from export_library import doc_meta, sections
 
@@ -769,8 +769,11 @@ class Reference:
                 for title, md, default in self._alpha:
                     part, _ = self.claim_blocks(page, name, title + ' (alpha)', md, b, doc, default=default)
                     inner += '<h3>' + esc(title) + '</h3>' + part
-                page.h('On alpha (v39)', 'on-alpha')
-                page.add('<details class="disclosure"><summary>Alpha stores places differently (the v39 split layout). Show what applies only there</summary>' +
+                split = b != 'prod' and uses_split_places(b)
+                page.h('On alpha and beta (v39)' if split else 'On alpha (v39)', 'on-alpha')
+                page.add((('<details class="disclosure" open><summary>This branch stores places in the v39 split layout (alpha since December 9, 2026; beta since 2.65.0 the same day). '
+                           'These notes apply here; prod still uses the layout above</summary>') if split else
+                          '<details class="disclosure"><summary>Alpha stores places differently (the v39 split layout). Show what applies only there</summary>') +
                          inner + ('<p>' + self.H.link('alpha/records/' + name + '.html', 'The alpha page for ' + name, page.path) + ' has all of it in place.</p>' if 'alpha/records/' + name + '.html' in self.site.planned else '') + '</details>')
         related = doc['parts'].get('Related', '')
         if related:

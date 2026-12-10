@@ -2,7 +2,7 @@
 title: "AI task instructions and generation settings"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Official blank world for each branch: initialGameState.aiInstructions (17 tasks), narratorStyle, storySettings, otherSettings, locationSettings, tipSettings, nameFilterSettings, randomNames, authorSeeds, characterArchetypes, locationArchetypes, regionArchetypes, encounterElements, fetched 2026-12-08"
   - "Official OpenAPI description and agent guide for each branch, fetched 2026-12-08: no schema for these settings; worldBackground appears only in image-generation requests"
@@ -12,6 +12,7 @@ evidence:
   - "Live play in our test worlds, Sep-Dec 2026: character-creator Generate, encounter instructions, travel settings, NPC update output, resource updates, new games after a world change"
   - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; questGenerationGuidance shaped the titles of four generated quests"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "Every aiInstructions task in a blank world with its default size and save limits, plus the generation settings around it: narrator style, story settings, seeds, archetypes, encounters, names, tips, other and location settings."
 ---
 A Voyage world carries the text its AI tasks read. Most of it sits in `initialGameState.aiInstructions`, one entry per task. The rest is a set of world settings that feed generation: the narrator style, the world background, seed and archetype lists, encounter elements, name lists and tips. This page lists each one with its blank-world default, the limits the validator enforces, and what the patch notes say it does.
@@ -255,7 +256,7 @@ Both worlds have every `storySettings`, `tipSettings`, `randomNames` and `locati
 
 | What | Prod | Beta | Alpha |
 | --- | --- | --- | --- |
-| Blank-world document version | 38 | 38 | 39 |
+| Blank-world document version | 38 | 39 since December 9 (38 before) | 39 |
 | `aiInstructions` tasks, sections and default text | same | same | same |
 | Defaults of every other setting on this page | same | same | same |
 | Section, task and setting limits, draft and publish | same | same | same |

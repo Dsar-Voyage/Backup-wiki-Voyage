@@ -8,9 +8,9 @@
   },
   "counts": {
     "tested": 2510,
-    "validator": 2867,
+    "validator": 2877,
     "official": 845,
-    "patch": 232,
+    "patch": 251,
     "survey": 166,
     "untested": 433
   },
@@ -26778,6 +26778,28 @@
       "retest_due": false
     },
     {
+      "page": "articles/save-a-world.html",
+      "item": "save-a-world",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/save-a-world.html",
+      "item": "save-a-world",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/safe-saves.html",
       "item": "safe-saves",
       "section": "Evidence",
@@ -26839,6 +26861,17 @@
       "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Nov 20, 2026), Alpha (Oct 28 and Nov 18, 2026)",
       "evidence": "patch",
       "date": "2026-12-05",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/safe-saves.html",
+      "item": "safe-saves",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
       "branch": null,
       "engine": null,
       "retest_due": false
@@ -26954,6 +26987,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/v38-entities.html",
+      "item": "v38-entities",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/publish-checklist.html",
       "item": "publish-checklist",
       "section": "Evidence",
@@ -27039,6 +27083,17 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/publish-checklist.html",
+      "item": "publish-checklist",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
       "retest_due": false
     },
     {
@@ -27237,6 +27292,28 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/first-world.html",
+      "item": "first-world",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3; the final world with the v39 place records validated on beta at draft and publish with 0 errors and 0 warnings (Example worlds); Beta patch notes of December 9, 2026 (2.65.0): the v39 layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/first-world.html",
+      "item": "first-world",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -27526,6 +27603,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/character-creation.html",
+      "item": "character-creation",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/contributing.html",
       "item": "contributing",
       "section": "Evidence",
@@ -27757,6 +27845,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/revisions-and-trash.html",
+      "item": "revisions-and-trash",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/factions-and-lore.html",
       "item": "factions-and-lore",
       "section": "Evidence",
@@ -27897,6 +27996,28 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -28219,6 +28340,28 @@
       "retest_due": false
     },
     {
+      "page": "articles/map-art.html",
+      "item": "map-art",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/map-art.html",
+      "item": "map-art",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/mods-and-remixes.html",
       "item": "mods-and-remixes",
       "section": "Evidence",
@@ -28313,6 +28456,17 @@
       "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 25, Sep 9, Sep 21, Sep 28, Oct 12, Oct 19, Oct 26, Nov 2, Nov 13, Nov 19, Dec 2 and Dec 5, 2026), Beta (Jun 12, Jun 18, Jul 7 and Jul 10, 2026), Alpha (Aug 27, Oct 10, Oct 12, Nov 11, Nov 18 and Dec 3, 2026)",
       "evidence": "patch",
       "date": "2026-12-05",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/mods-and-remixes.html",
+      "item": "mods-and-remixes",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
       "branch": null,
       "engine": null,
       "retest_due": false
@@ -28659,6 +28813,28 @@
       "retest_due": false
     },
     {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/quests-and-arcs.html",
       "item": "quests-and-arcs",
       "section": "Evidence",
@@ -28934,6 +29110,28 @@
       "retest_due": false
     },
     {
+      "page": "articles/realms.html",
+      "item": "realms",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/realms.html",
+      "item": "realms",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/region-maps.html",
       "item": "region-maps",
       "section": "Evidence",
@@ -29110,6 +29308,28 @@
       "retest_due": false
     },
     {
+      "page": "articles/region-maps.html",
+      "item": "region-maps",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/region-maps.html",
+      "item": "region-maps",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/story-starts.html",
       "item": "story-starts",
       "section": "Evidence",
@@ -29184,6 +29404,17 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/story-starts.html",
+      "item": "story-starts",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
       "retest_due": false
     },
     {
@@ -30386,6 +30617,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/skill-checks.html",
+      "item": "skill-checks",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/scene-strip.html",
       "item": "scene-strip",
       "section": "Evidence",
@@ -30881,6 +31123,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/ai-instructions.html",
+      "item": "ai-instructions",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/api-errors.html",
       "item": "api-errors",
       "section": "Evidence",
@@ -30997,6 +31250,28 @@
       "text": "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: an area no location lists, the same area listed, an orphan used by an NPC and by a story start, an area listed by two locations, a location listing a missing area, an area listed as false, a location with no areas, an alpha area with no Transform, with a missing parent and with a region as parent (alpha on compatibility revision 2), and a top-level unassignedAreas list",
       "evidence": "validator",
       "date": "2026-12-09",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/orphan-areas.html",
+      "item": "orphan-areas",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/orphan-areas.html",
+      "item": "orphan-areas",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -31263,6 +31538,28 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/glossary.html",
+      "item": "glossary",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/glossary.html",
+      "item": "glossary",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
       "retest_due": false
     },
     {
@@ -31834,6 +32131,28 @@
       "evidence": "tested",
       "date": "2026-12-08",
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/scene-objects.html",
+      "item": "scene-objects",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta",
+      "evidence": "patch",
+      "date": "2026-12-10",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/scene-objects.html",
+      "item": "scene-objects",
+      "section": "Evidence",
+      "text": "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation",
+      "evidence": "validator",
+      "date": "2026-12-10",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },

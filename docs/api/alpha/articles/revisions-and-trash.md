@@ -2,7 +2,7 @@
 title: "Drafts, publishing and updating a live world"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-10
 evidence:
   - "OpenAPI contract for each branch: GET and PUT /worlds/{shortId}, POST /worlds (visibility), the revision paths, POST /worlds/{shortId}/version-upgrade, POST /worlds/{shortId}/duplicate, publish, unpublish, GET /worlds/{shortId}/analytics (publishes), the Studio action coverage map and the shared error responses, fetched 2026-12-08; identical on all three branches except the initialGameState layout text"
   - "Official agent guide for each branch, sections Environment compatibility, Safe world edit loop, Revision history and restore, Older worlds, Direct music upload flow, World deletion and trash and Mutation and failure rules, fetched 2026-12-08"
@@ -12,6 +12,7 @@ evidence:
   - "A PUT returned 412 revision_conflict after a Studio re-save that left the content byte-identical, Oct 2026"
   - "Publish responses showed visibility private while the world stayed public, Nov 2026"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 28, Oct 12, Oct 19, Oct 23, Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Apr 24, Apr 28, May 13, May 21 and Jun 4, 2026), Alpha (Sep 23, Oct 19, Oct 28, Oct 31, Nov 30, Dec 1 and Dec 3, 2026)"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "How a world's draft and published version relate, what publishing, visibility, unpublishing, restores and deletes mean for players, and a safe order of steps for updating a live world."
 ---
 Every Voyage world has one live draft that Studio and the Creator API edit, and, once you publish, a published version that players get. This page covers how the two relate: publishing, visibility, unpublishing, what restores and deletes mean for a published world, test copies, what an update does to saves players already have, and a safe order for updating a live world. The save mechanics, the revision calls and the trash calls are in [Building and saving a world](save-a-world.md) and [Saving and publishing safely](safe-saves.md).
@@ -73,7 +74,7 @@ Each save of the draft is kept as an immutable revision. The revision calls, the
 
 - **Revisions record the draft, not publishes.** The list of publishes is in analytics (above).
 - **A restore changes the draft only.** The notes say unpublished edits stay private ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)), so publish again if players should get the restored content.
-- **A revision download uses the host's current layout.** Downloads come "in the current GameState schema" (contract), which on alpha is the v39 place layout.
+- **A revision download uses the host's current layout.** Downloads come "in the current GameState schema" (contract), which on alpha, and on beta since December 9 ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)), is the v39 place layout.
 - **Music stays recoverable.** Music referenced by saved Studio revisions stays available for recovery (agent guide, "Direct music upload flow").
 
 > **Warning**
@@ -136,7 +137,7 @@ The notes describe how players are handled across versions:
 
 ## Branch differences
 
-- The endpoints on this page, their parameters and responses, and the agent guide's revision, trash and older-world sections are identical on production, beta and alpha (contracts fetched 2026-12-08). The only difference is the document layout: a download through alpha, including a revision download, uses the v39 place layout.
+- The endpoints on this page, their parameters and responses, and the agent guide's revision, trash and older-world sections are identical on production, beta and alpha (contracts fetched 2026-12-08). The only difference is the document layout: a download through alpha, or through beta since December 9, including a revision download, uses the v39 place layout. Production still uses v38.
 - Blocking old published copies of unpublished worlds, retrying a timed-out publish, duplicating a world that fails today's rules, the per-environment compatibility view and Discovery hiding incompatible worlds are in the alpha notes only so far.
 
 ## Summary

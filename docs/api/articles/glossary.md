@@ -2,7 +2,7 @@
 title: "Glossary of Voyage terms"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "This wiki's articles linked from each term, each verified on the date shown on its own page"
   - "Official agent guide for each branch, component table, world edit loop, revision history and game modes sections, fetched 2026-12-08"
@@ -11,6 +11,8 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2 and Dec 5, 2026)"
   - "Terms added 2026-12-08 (abilities, arcs, factions, items, mods, narrative events, places, relationship stages, skill checks, game modes and others) restate facts from the linked articles and their evidence lists; 'our name' marks terms this wiki uses for its own trigger patterns"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
 summary: "Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more."
 ---
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
@@ -27,7 +29,7 @@ A named band in `combatSettings.abilityTiers` with a fixed skill-check `bonus` a
 `initialGameState.aiInstructions` holds the world-wide instructions for each of 17 AI tasks, such as `generateStory`, `generateDialogue`, and `generateNPCIntents`. Each task has default sections plus a `custom` field; sections and task totals have size limits, counted as JSON. See [AI task instructions and generation settings](ai-instructions.md), [Narrator instructions and NPC intents](narrator-and-intents.md) and [aiInstructions](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/aiInstructions.html).
 
 **Alpha, beta and prod**:
-Voyage's three branches, each with its own Creator API host. Alpha and beta can upgrade a draft beyond what production supports; on 2026-12-08 a blank world was v38 on production and beta and v39 on alpha. See [Saving and publishing safely](safe-saves.md).
+Voyage's three branches, each with its own Creator API host. Alpha and beta can upgrade a draft beyond what production supports; on 2026-12-08 a blank world was v38 on production and beta and v39 on alpha. Since December 9, 2026, beta's blank world is v39 too; production is still v38. See [Saving and publishing safely](safe-saves.md).
 
 **alwaysRunNPCIntents**:
 `otherSettings.alwaysRunNPCIntents`, shown as "Always Run NPC Intents" in Studio's Other Settings, changes whether a separate NPC intents pass runs each turn outside combat. It is `false` in the blank world and can't change during play. See [Narrator instructions and NPC intents](narrator-and-intents.md) and [otherSettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/otherSettings.html).
@@ -36,7 +38,7 @@ Voyage's three branches, each with its own Creator API host. Alpha and beta can 
 An `Arc` describes a larger storyline with seven required fields (`theme`, `surfacePremise`, `expectedConclusion`, `status`, `escalationLevel`, `creationTick` and `minQuestsForConclusion`) and no name. A quest points to it with `arcId`, which the validator does not check. See [Arc](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Arc.html) and [Quests and story arcs](quests-and-arcs.md#arc).
 
 **Area**:
-An `Area` is a place inside a location. On production and beta, a Location lists its areas as `"areas": {"<areaId>": true}`; on alpha, an Area is a place entity (see Place below) that names its Location in `Area.parentLocation` (since compatibility revision 3, December 9, 2026; before that, `Transform.parentId`). See [Area](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Area.html) and [Building and saving a world](save-a-world.md).
+An `Area` is a place inside a location. On production, a Location lists its areas as `"areas": {"<areaId>": true}`; on alpha and beta (v39), an Area is a place entity (see Place below) that names its Location in `Area.parentLocation` (since compatibility revision 3, December 9, 2026; before that, `Transform.parentId`). See [Area](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Area.html) and [Building and saving a world](save-a-world.md).
 
 **Area art**:
 An area's own image, in `images.establishingShot.imageUrl`. In our tester runs on default settings, players saw the location's image; area art showed only after a display option was turned on. See [Region maps and world maps](region-maps.md#location-and-area-art-in-play) and [What players control](player-settings.md#display).
@@ -113,7 +115,7 @@ An entry in `itemSettings.tiers` with a display name, color, value range, and ge
 `initialGameState.itemSettings` holds the world-wide item setup: `currencyName`, `itemCategories`, `itemSlots`, `startingItems`, two generation flags and the required `tiers`. See [Items](items.md#itemsettings) and [itemSettings](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/itemSettings.html).
 
 **Known and hidden places**:
-Two separate flags. Known is discovery: `initialKnown` on prod and beta, set and checked with `known-entity`. Hidden keeps a location off the map: `hidden` on a `Location`, set with `location-hidden`, and no condition reads it. On alpha both live in a `Discovery` component. See [Places: hidden, discovered and moving](places.md#known-and-hidden-are-two-flags).
+Two separate flags. Known is discovery: `initialKnown` on prod, set and checked with `known-entity`. Hidden keeps a location off the map: `hidden` on a `Location`, set with `location-hidden`, and no condition reads it. On alpha and beta (v39) both live in a `Discovery` component. See [Places: hidden, discovered and moving](places.md#known-and-hidden-are-two-flags).
 
 **Location**:
 A `Location` is a place inside a region that holds areas. Location and area images live in `images.establishingShot.imageUrl`, and `location-move` can move a location on the map. See [Location](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Location.html), [Region maps and world maps](region-maps.md) and [Places](places.md).
@@ -151,8 +153,8 @@ The player's group, held in the server-managed `Party` component. Only party NPC
 **Phase (planning and state)**:
 When a trigger runs. Triggers with an `action`, `action-text`, or `action-success-level` condition run in the planning phase and reach the narrator the same turn; all others run in the state phase after the turn, and `phase: "planning"` moves a mechanical trigger. See [Trigger phases and same-turn order](trigger-phases.md).
 
-**Place (alpha, v39)**:
-On alpha, every realm, region, location and area is one entity with an empty `Place` component, exactly one role component (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (December 9, 2026), the role names the parent: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A place without `Place` fails ("Realm requires Place."). Production and beta (v38) keep separate place records. See [Region maps: on alpha (v39)](region-maps.md#on-alpha-v39) and [Places: on alpha](places.md#on-alpha-v39).
+**Place (alpha and beta, v39)**:
+On alpha, and on beta since December 9, 2026, every realm, region, location and area is one entity with an empty `Place` component, exactly one role component (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (December 9, 2026), the role names the parent: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A place without `Place` fails ("Realm requires Place."). Production (v38) keeps separate place records. See [Region maps: on alpha (v39)](region-maps.md#on-alpha-v39) and [Places: on alpha (v39)](places.md#on-alpha-v39).
 
 **Premade character**:
 A `PremadeCharacter` is a ready-made player character with `traits` and an optional `worldVoiceId`. Premade characters converted to v38 all got generated ids. See [PremadeCharacter](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/PremadeCharacter.html) and [Working with the v38 entity format](v38-entities.md).
@@ -246,7 +248,7 @@ A `Trait` is a character option with a `description`, `traitNarrativeEffects`, a
 The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters (our tests saw later rules followed), while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See [Getting reliable behavior from the narrator](narrator-reliability.md).
 
 **Transform**:
-On alpha (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out, and a `Transform` on any other entity is refused before validation. On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See [Building and saving a world](save-a-world.md#errors-and-branch-layouts) and [Scene objects](scene-objects.md#the-transform-component-on-alpha).
+On alpha and beta (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out. On alpha, a `Transform` on any other entity is refused before validation; on beta, a faction with a `Transform` validated (December 10). On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See [Building and saving a world](save-a-world.md#errors-and-branch-layouts) and [Scene objects](scene-objects.md#the-transform-component-on-alpha).
 
 **Trigger**:
 A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `effects`, and an optional `script`. See [TriggerDefinition](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/TriggerDefinition.html) and [Trigger recipes](trigger-recipes.md).
@@ -255,7 +257,7 @@ A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `e
 The allowance that paid AI features draw on. AI-generated media, such as a generated region map, needs a paid plan and uses its Usage, and AI Playtests use weekly Usage or bought Credits; uploading your own image uses none. See [Region maps and world maps](region-maps.md) and [Studio AI Playtests](ai-playtests.md).
 
 **v39**:
-The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity and splits factions into components. Since compatibility revision 3 (December 9, 2026), places name their parent on their role component, and the server manages `Transform`. A save through alpha can upgrade a world beyond production. See [Saving and publishing safely](safe-saves.md#work-on-one-branch-per-world).
+The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity and splits factions into components. Beta moved to v39 on December 9, 2026; production is still v38. Since compatibility revision 3 (December 9, 2026), places name their parent on their role component, and the server manages `Transform`. A save through alpha or beta can upgrade a world beyond production. See [Saving and publishing safely](safe-saves.md#work-on-one-branch-per-world).
 
 **Validation**:
 `POST /validate` checks a world at the `draft` stage or the stronger `publish` stage. It never saves, and passing it does not prove a save kept your content. See [Building and saving a world](save-a-world.md) and [Validator messages](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html).

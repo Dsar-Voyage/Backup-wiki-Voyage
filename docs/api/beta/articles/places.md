@@ -2,7 +2,7 @@
 title: "Places: hidden, discovered and moving"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Validator effect and condition lists for each branch (known-entity, location-hidden, location-image, location-move), 2026-12-08"
   - "POST /validate on each branch's starter world, draft and publish stages, prod, beta and alpha, 2026-12-08: location-move with and without x, y and region; location-hidden, known-entity and location-image with right and wrong ids; initialKnown and hidden on each place record (prod, beta) and in Discovery (alpha); a hidden location revealed by a trigger; a moving location"
@@ -15,11 +15,13 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a known but hidden location stayed off map and journal until location-hidden false; one story mention discovered a location, a region and its realm; location-move add and set moved a ship with the party aboard"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: known-entity set false on a known location changed nothing visible"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-area to another location's area moved the party; party-region landed in Wilderness; party-realm changed the realm but not the region; hiding the current location was skipped; area paths gated walks; known-entity set and toggle worked next turn; a short uploads/ image link displayed; an NPC stayed assigned to a moved ship; party conditions matched ids only"
-summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how alpha's V39 layout stores the same flags."
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on beta, draft, 2026-12-10, compatibility revision 3: the same place mistake probes as on alpha on December 9 (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place) gave the same answers as alpha, rerun the same day; one difference: a faction with a Transform validated on beta with no errors or warnings, while alpha refused it before validation"
+summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout on alpha and beta stores the same flags."
 ---
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-known-entity) (effect and [condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-known-entity)), [`location-hidden`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-hidden) and [`location-move`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
-All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Alpha changed its place layout on December 9 (compatibility revision 3); the alpha section below says which results are from which revision. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
+All shapes on this page validated at the draft and publish stages on prod, beta and alpha on December 8, 2026. Alpha changed its place layout on December 9 (compatibility revision 3), and beta moved to the same v39 layout that day ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)). The December 8 beta results are from beta's earlier v38 layout. The v39 section below says which results are from which revision and branch. Production still uses v38. Validation does not prove how a trigger plays. Where we have not tested play, we say so.
 
 ## Known and hidden are two flags
 
@@ -36,7 +38,7 @@ In a December 2026 prod test, a location that was known but hidden did not appea
 
 ## Setting the starting state
 
-On prod and beta, `initialKnown` is a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`, so areas have no known flag of their own. A string such as `"no"` failed with "Expecting boolean".
+On prod, and on beta before December 9, `initialKnown` is a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`, so areas have no known flag of their own. A string such as `"no"` failed with "Expecting boolean".
 
 In our field survey, every location, realm and faction carried `initialKnown`, and most regions did (582 of 765). On a test world in October 2026 we saw a draft migration rename the older `known` field to `initialKnown` on NPCs, locations, factions, regions and realms. The alpha notes name `initialKnown` as the JSON field ([Alpha, October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700)). They also say new realms and regions start with Known turned off, while new locations still start known ([Alpha, October 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1565176408903389375)). We take Studio's Known setting to be `initialKnown`, but no source says so outright. Prod and beta have no matching note about the new defaults.
 
@@ -83,7 +85,7 @@ This hidden, unknown location and its reveal trigger validated at the draft and 
 }
 ```
 
-The alpha version of the same location is under [On alpha (V39)](#on-alpha-v39). The trigger is the same on all three branches.
+The v39 version of the same location, for alpha and beta, is under [On alpha (V39)](#on-alpha-v39). The trigger is the same on all three branches.
 
 ### The two effects
 
@@ -204,6 +206,8 @@ Inside a location, a walk to an area its paths list worked. A walk to an area no
 
 ## On alpha (V39)
 
+This section now applies to beta too. Beta moved to the v39 layout on December 9, 2026 ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)). In our December 10 refresh, beta's blank world was version 39, compatibility revision 3, its agent guide matched alpha's, and the v39 starter world validated on beta at both stages. The revision 3 place mistakes gave the same answers on beta as on alpha. The results below are from alpha unless they say beta. Production still uses the v38 layout.
+
 Alpha's blank world is document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. Since compatibility revision 3 ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219)), a location names its region in `Location.parentRegion`, and the server manages `Transform`. The component table and a full region example are in [Region maps: On alpha (v39)](region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html). For this page, two components matter:
 
 - **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The alpha starter world puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it.
@@ -226,7 +230,7 @@ The location from the reveal example looks like this on alpha in the revision 3 
 
 What the alpha validator did differently on revision 2 (December 8; not rerun on revision 3):
 
-- `Discovery.hidden` on a region, realm, area, faction or NPC validated with no warning. On prod and beta, `hidden` is only known on `Location`. This shows the schema allows it, not that the engine uses it.
+- `Discovery.hidden` on a region, realm, area, faction or NPC validated with no warning. On prod, `hidden` is only known on `Location`. This shows the schema allows it, not that the engine uses it.
 - `Discovery` on an area or an NPC validated too.
 - `hidden: true` on the story start's only location drew the same `invalid-choice` warning as on prod.
 - Putting the old `initialKnown` inside `Location` failed: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`.
@@ -238,10 +242,10 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 
 | | Production | Beta | Alpha |
 | --- | --- | --- | --- |
-| Document version | 38 | 38 | 39 |
-| Starting known flag | `initialKnown` on Realm, Region, Location, Faction, NPC | Same as production | `Discovery.initialKnown` |
-| Starting hidden flag | `Location.hidden` | Same as production | `Discovery.hidden` |
-| `initialKnown` on an Area | unknown-field warning | unknown-field warning | `Discovery` on an Area validates |
+| Document version | 38 | 39 since December 9 (38 before) | 39 |
+| Starting known flag | `initialKnown` on Realm, Region, Location, Faction, NPC | `Discovery.initialKnown` since December 9 | `Discovery.initialKnown` |
+| Starting hidden flag | `Location.hidden` | The `Discovery` component since December 9; `hidden` in it not yet probed on beta | `Discovery.hidden` |
+| `initialKnown` on an Area | unknown-field warning | unknown-field warning on v38 (December 8); not rerun on v39 | `Discovery` on an Area validates |
 | `known-entity`, `location-hidden`, `location-move`, `location-image` | Same shapes and messages | Same | Same |
 | Hidden locations announced | [October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956) | [October 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1560754365873127505) | [October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803) |
 | Undiscovered realms stay hidden | [October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067) | [October 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1563307165496770641) | [October 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1562626488275312700) |
@@ -259,7 +263,7 @@ On revision 2, the trigger effects and the condition had the same shapes, the sa
 ## Summary
 
 - Known (discovery) and hidden (kept off the map) are separate flags. `known-entity` sets and checks known on realms, regions, locations, factions and NPCs. `location-hidden` sets hidden on locations only, and no condition reads it.
-- Prod and beta store the starting flags as `initialKnown` on each record and `hidden` on `Location`. Alpha (V39) stores both in a `Discovery` component.
+- Prod stores the starting flags as `initialKnown` on each record and `hidden` on `Location`. Alpha and beta (V39) store both in a `Discovery` component.
 - A story start whose locations are all hidden validates with a warning: the start location becomes hidden once the party leaves unless a trigger reveals it.
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.

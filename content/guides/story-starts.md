@@ -2,7 +2,7 @@
 title: "Story starts and openings"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-10
 evidence:
   - "Validator probe of an empty StoryStart component and the blank world's Random start on prod, beta and alpha, fetched 2026-12-08"
   - "POST /validate on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: allowPlayerInput true, false and a string; a Write Your Own start with empty storyStart text; two starts with isDefault true; authoredOpening without sceneNPCs, with a missing NPC, with a locationOpenings entry outside locations, with empty text, and the full example on this page; a story-start setup trigger; a story-start condition naming a start by name; a start with empty locations"
@@ -11,6 +11,7 @@ evidence:
   - "Our field notes from test worlds on engine v37, Oct-Nov 2026: names in the opening text placed before triggers ran, a turn-0 random roll repeating across new games, loaders killed on the opening turn, a Random start opening in an arbitrary region"
   - "A November 2026 test world: player-level set at the opening showed 19 Level Up cards (see Levels, XP, abilities and resources)"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a start with a default text and a location opening showed only the location opening; story-start by id fired at tick 0, by name never; the default start was listed second"
+  - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 3, and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
 summary: "What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most."
 ---
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
@@ -199,7 +200,7 @@ A generated opening differs from game to game. A fixed opening is the same every
 
 ## Branch differences
 
-The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. Alpha stores places in a different layout (v39), which changes how the referenced locations and areas are stored, not the start itself. Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
+The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. Alpha stores places in a different layout (v39), and beta moved to it on December 9 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)). That changes how the referenced locations and areas are stored, not the start itself. Production still uses v38. Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
 
 ## Not yet tested in play
 
