@@ -500,6 +500,21 @@
    "apiVersion": "1.5.0-preview",
    "changes": [
     {
+     "area": "Blank world document",
+     "from": "V39 rev 3",
+     "to": "V39 rev 4"
+    }
+   ],
+   "date": "2026-12-10",
+   "kind": "change",
+   "order": 1,
+   "scope": "beta",
+   "summary": "API 1.5.0-preview, 60 endpoints, 37 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 4"
+  },
+  {
+   "apiVersion": "1.5.0-preview",
+   "changes": [
+    {
      "added": [],
      "area": "Components",
      "removed": [
@@ -1434,7 +1449,7 @@
     "WorldLore",
     "WorldVoice"
    ],
-   "document": "V39 rev 3",
+   "document": "V39 rev 4",
    "endpoints": [
     "DELETE /feedback/{id}",
     "DELETE /uploads/{uploadId}",

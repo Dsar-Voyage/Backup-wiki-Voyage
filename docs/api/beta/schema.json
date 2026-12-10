@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/beta/schema.json",
-  "title": "Voyage world document, beta (V39 rev 3)",
+  "title": "Voyage world document, beta (V39 rev 4)",
   "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-beta.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
     "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-10)",
@@ -3431,7 +3431,7 @@
       },
       "compatibilityRevision": {
         "type": "number",
-        "default": 3,
+        "default": 4,
         "description": "Document version field. Never edit it by hand."
       }
     },

@@ -16,12 +16,12 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-10T02:18:55Z"
+          "last_checked": "2026-12-10T05:00:06Z"
         },
         "beta": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 3
+            "compatibilityRevision": 4
           },
           "savedVersion": {
             "compatibilityRevision": 0,
@@ -33,12 +33,12 @@
               "heroesVersion": 38
             },
             "targetVersion": {
-              "compatibilityRevision": 3,
+              "compatibilityRevision": 4,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-10T02:18:57Z"
+          "last_checked": "2026-12-10T05:00:07Z"
         }
       },
       "openapi": {
@@ -934,7 +934,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 7,
-          "after": 3
+          "after": 4
         },
         {
           "path": "$.initialGameState.heroesVersion",
@@ -968,7 +968,7 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-10T02:18:55Z"
+          "last_checked": "2026-12-10T05:00:06Z"
         },
         "alpha": {
           "document": {
@@ -990,7 +990,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-10T02:18:59Z"
+          "last_checked": "2026-12-10T05:00:09Z"
         }
       },
       "openapi": {

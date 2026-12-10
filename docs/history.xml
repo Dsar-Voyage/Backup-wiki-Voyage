@@ -17,6 +17,15 @@
 <content type="html">&lt;p&gt;API 1.5.0-preview, 60 endpoints, 37 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 3&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Schema fields&lt;/strong&gt;: &lt;details class=&quot;history-names&quot; open&gt;&lt;summary&gt;+ 5 names added&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;PlaytestConfig.emptyTraitCategories&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PlaytestConfig.fromFeedback&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PlaytestConfig.fromFeedback.feedbackId&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PlaytestConfig.fromFeedback.state&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PlaytestRun.report.testerStates&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Blank world document&lt;/strong&gt;: &lt;code&gt;V38 rev 7&lt;/code&gt; → &lt;code&gt;V39 rev 3&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;</content>
 </entry>
 <entry>
+<title>[Beta] Blank world document</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-10-beta-1</id>
+<link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-10"/>
+<published>2026-12-10T00:00:00Z</published>
+<updated>2026-12-10T00:00:00Z</updated>
+<category term="beta"/>
+<content type="html">&lt;p&gt;API 1.5.0-preview, 60 endpoints, 37 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 4&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Blank world document&lt;/strong&gt;: &lt;code&gt;V39 rev 3&lt;/code&gt; → &lt;code&gt;V39 rev 4&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
+<entry>
 <title>[Alpha] Components, Blank world document</title>
 <id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-09-alpha-2</id>
 <link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-09"/>

@@ -3,7 +3,7 @@
   "key": "heroesVersion",
   "path": "initialGameState.heroesVersion",
   "default": 39,
-  "last_checked": "2026-12-10T02:18:59Z",
+  "last_checked": "2026-12-10T05:00:09Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,

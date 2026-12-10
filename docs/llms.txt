@@ -33,7 +33,7 @@ Everything on this wiki for one branch, in one ordered Markdown file, with an ev
 
 ## Pick a branch (each folder is self-contained; start with its llms.txt)
 - prod: api/prod/llms.txt (V38, revision 7, host https://api.aidungeon.com/creator/v1)
-- beta: api/beta/llms.txt (V39, revision 3, host https://api-beta.aidungeon.com/creator/v1)
+- beta: api/beta/llms.txt (V39, revision 4, host https://api-beta.aidungeon.com/creator/v1)
 - alpha: api/alpha/llms.txt (V39, revision 3, host https://api-alpha.aidungeon.com/creator/v1)
 
 ## Across branches
