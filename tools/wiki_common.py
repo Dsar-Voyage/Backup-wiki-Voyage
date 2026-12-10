@@ -244,9 +244,20 @@ def example_document(state, starter_entities, feature):
     return igs
 
 
+def uses_split_places(branch):
+    """True when the branch's blank world is version 39 or later (the split place layout: alpha since 2026-12-09
+    revision 3, beta since 2.65.0 on 2026-12-09). Read from skeleton/<branch>/world.json."""
+    try:
+        world = json.loads((ROOT / 'skeleton' / branch / 'world.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return branch == 'alpha'
+    return (world.get('initialGameState', {}).get('heroesVersion') or 0) >= 39
+
+
 def article_example(slug_name, branch):
     """The final world of an article, read from its own JSON blocks so the article and the download stay one text.
-    first-world: the block under "## The final world"; on alpha the four place records come from the article's alpha block."""
+    first-world: the block under "## The final world"; on v39 branches (uses_split_places) the four place records
+    come from the article's ":::details On alpha" block."""
     paths = [p for p in (ROOT / 'content').rglob(slug_name + '.md')]
     if not paths:
         return None
@@ -258,7 +269,7 @@ def article_example(slug_name, branch):
     world = json.loads(m.group(1))
     igs = world.get('initialGameState') or {}
     records = {rid: ent.get('components', {}) for rid, ent in (igs.get('entities') or {}).items()}
-    if branch == 'alpha':
+    if uses_split_places(branch):
         alpha = re.search(r':::details On alpha[^\n]*\n.*?```json\n(.*?)\n```', text, re.S)
         if not alpha:
             return None
