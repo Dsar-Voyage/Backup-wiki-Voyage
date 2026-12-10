@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-09",
+  "built": "2026-12-10",
   "current_documents": {
     "prod": "V38 rev 7",
     "beta": "V38 rev 7",

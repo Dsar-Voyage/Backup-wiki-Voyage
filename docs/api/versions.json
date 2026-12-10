@@ -2,6 +2,16 @@
   "grouping": "minor version; first post per branch",
   "versions": [
     {
+      "version": "2.65",
+      "beta": {
+        "posted": "2026-12-09T00:00:00Z",
+        "id": "1580385377896636456",
+        "versions": [
+          "2.65.0"
+        ]
+      }
+    },
+    {
       "version": "2.64",
       "prod": {
         "posted": "2026-12-05T19:59:55Z",
