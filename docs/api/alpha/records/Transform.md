@@ -53,8 +53,8 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; editing t
 ## Pitfalls
 
 - Revision 3: a `Transform` on a realm, region, area or faction fails at import. Put the parent in the role component. [validator 2026-12-10]
-- A world that lists any mod in `mods`, even an id that does not exist, skipped every `spatial-edit` check in our probes (alpha revision 3 and beta revision 4, 2026-12-10): new Location positions, two regions in one cell and an Area `CircleCollider2D` all validated. Test places with `mods` emptied. [validator 2026-12-10]
-- Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not round-trip a read-back through validate unchanged; drop the location `Transform` or keep the revision-2 source as the master file. [validator 2026-12-10]
+- A world that lists any mod in `mods`, even an id that does not exist, skipped every `spatial-edit` check in our probes (alpha revision 3 and beta revision 4, 2026-12-10): new Location positions, two regions in one cell and an Area `CircleCollider2D` all validated. Test new places with `mods` emptied; existing placed locations fail that check too, because validate has no stored world to compare with. [validator 2026-12-10]
+- Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not judge a read-back by validate alone: a beta `PUT` that kept every existing location's `Transform` unchanged was accepted (2026-12-09) and read back identical. Dropping the `Transform` passes validate but loses the positions. [validator 2026-12-09]
 - Prod fields `x` and `y` do not exist inside `Transform`; use `position.x` and `position.y`. [tested prod]
 - `z` is not an effect field: `location-move` with `z` drew an unknown-field warning. [validator 2026-12-10]
 - The area order inside a location comes from the `Order` component of each Area, reordered per location with `{"component": "Area", "locationId": "...", "keys": [...]}` (agent guide, not called by us). [official]

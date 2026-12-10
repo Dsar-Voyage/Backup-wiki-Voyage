@@ -132,7 +132,7 @@ Not tested yet: `Location.radius` in play, what `complexityType` and `detailType
 - Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-10]
 - Area names must be unique across the world (field notes v37). [tested v37] [retest due]
 - Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-10]
-- Alpha revision 3 and beta revision 4: a new or read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."), unless the world lists a mod, which skips the check (probes of 2026-12-10). See `Transform` record. [validator 2026-12-10]
+- Alpha revision 3 and beta revision 4: a new or read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."), unless the world lists a mod, which skips the check (probes of 2026-12-10). Validate has no stored world to compare with, so with `mods` emptied it flags existing placed locations too, even in the server's own upgraded copy of a world. A beta `PUT` that kept existing locations' positions unchanged was accepted (2026-12-09) and read back identical. See `Transform` record. [validator 2026-12-10]
 
 ### Branch notes
 
