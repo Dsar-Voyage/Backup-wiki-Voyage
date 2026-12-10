@@ -69,7 +69,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/location-hidden.md",
   "claims": [
     {
@@ -78,7 +78,7 @@
       "section": "What it is",
       "text": "Hides a location from the map and journal, or reveals it again. Use it to keep a place secret until a trigger fires.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -89,7 +89,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It sets the same flag as `Location.hidden` (on alpha, `Discovery.hidden`). It works on locations only. No condition reads the hidden flag.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -100,7 +100,7 @@
       "section": "Fields",
       "text": "The beta validator accepts location-hidden with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -111,7 +111,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -188,7 +188,7 @@
       "section": "Pitfalls",
       "text": "- A region or area id draws the warning `game-state.invariant.invalid-reference` (\"references missing locations\"). Warning only; the world validates and the effect does nothing.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -199,7 +199,7 @@
       "section": "Pitfalls",
       "text": "- A story start whose only location is hidden draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -210,7 +210,7 @@
       "section": "Pitfalls",
       "text": "- No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition; all fail as unknown types on every branch.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

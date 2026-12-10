@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-09T23:00:08Z",
+  "last_checked": "2026-12-10T02:18:59Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -206,56 +206,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "Realm",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Realm.basicInfo"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Realm.name"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Realm requires Description.",
-                "path": "$.entities.PrObE001.components.Realm"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Realm requires Name.",
-                "path": "$.entities.PrObE001.components.Realm"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Realm requires Place.",
-                "path": "$.entities.PrObE001.components.Realm"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Realm requires Transform.",
-                "path": "$.entities.PrObE001.components.Realm"
-              },
-              {
-                "code": "game-state.invariant.place-role",
-                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-                "path": "$.entities.PrObE001.components.Place"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

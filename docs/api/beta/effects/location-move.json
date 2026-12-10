@@ -93,7 +93,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/location-move.md",
   "claims": [
     {
@@ -102,7 +102,7 @@
       "section": "What it is",
       "text": "Moves a location around the map or into another region, for example a traveling ship or a roaming settlement. Areas stay attached to the location.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -124,7 +124,7 @@
       "section": "Fields",
       "text": "The beta validator accepts location-move with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -135,7 +135,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -224,7 +224,7 @@
       "section": "Pitfalls",
       "text": "- Far from the region center: the validator warns `invalid-map` when a location is more than 50 units from the region's center.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -235,7 +235,7 @@
       "section": "Pitfalls",
       "text": "- A name instead of an id (the alpha note's example uses a display name): warning \"references missing locations\". Use the id.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -246,7 +246,7 @@
       "section": "Pitfalls",
       "text": "- Missing region id: warning \"references missing regions\".",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -257,7 +257,7 @@
       "section": "Pitfalls",
       "text": "- There is no `region-move` or `area-move`; both fail as unknown types.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

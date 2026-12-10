@@ -20,14 +20,14 @@ Reads a boolean flag from world storage by key. Use it as a done flag, a switch 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the `write-boolean` effect effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. The flag is set by the `write-boolean` effect effect or by a script writing `storage`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-10]
 
 ### Shape
 
-- `type`: `"read-boolean"`. [validator 2026-12-09]
-- `key`: string, required. The storage key. [validator 2026-12-09]
-- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-09]
-- `value`: boolean, required. [validator 2026-12-09]
+- `type`: `"read-boolean"`. [validator 2026-12-10]
+- `key`: string, required. The storage key. [validator 2026-12-10]
+- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-10]
+- `value`: boolean, required. [validator 2026-12-10]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -36,7 +36,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 - Tested (v38, prod, round 4, 2026-12-09): a key nothing had written read as false. `equals false` and `notEquals true` fired; `equals true` did not. The key did not appear in storage until something wrote it. [tested prod v38 2026-12-09]
 - Tested (25-tester rounds, Nov 2026): a flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn. A flag set by a script-based dispatcher did chain within the turn. Gate follow-ups on the starter's own conditions, or let them act next turn. [tested 2026-11]
 - Tested (field notes, v37): typed `read-boolean` gates cost no script budget; use them to keep every-turn scripts quiet. [tested v37] [retest due]
-- Draft and publish validation: a trigger with 5 `read-boolean` conditions passed; 6 failed at publish only (`game-state.limit.trigger-condition-count`). [validator 2026-12-09]
+- Draft and publish validation: a trigger with 5 `read-boolean` conditions passed; 6 failed at publish only (`game-state.limit.trigger-condition-count`). [validator 2026-12-10]
 - Tested (v38, prod, round 6, Dec 9, 2026): a typed `write-boolean` (and a `toggle`) was not seen by same-turn readers; the next turn saw it. Confirmed again on v38. [tested prod v38 2026-12-09]
 
 ### Pitfalls

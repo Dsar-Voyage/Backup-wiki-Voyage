@@ -69,7 +69,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/quest-next-step-set.md",
   "claims": [
     {
@@ -78,7 +78,7 @@
       "section": "What it is",
       "text": "A trigger effect that sets a quest's Next Step, the line players see above the action box. A creator uses it to point the player at the next goal, for example after an objective or when a narrative event starts.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -89,7 +89,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition` or `QuestTrigger`. `questId` is a `Quest` id. The quest's own `nextStep` field has the same `text` and `source`.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -100,7 +100,7 @@
       "section": "Fields",
       "text": "The beta validator accepts quest-next-step-set with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -111,7 +111,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -167,7 +167,7 @@
       "section": "Pitfalls",
       "text": "- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -190,7 +190,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

@@ -33,9 +33,9 @@ Not tested yet: playback (audio was muted), a combat cue against a set family, a
 
 ### Pitfalls
 
-- **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-09]
+- **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-10]
 - **Case matters:** `"calm"` failed, `"Calm"` passed. [tested prod v38 2026-12-09]
-- **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-09]
+- **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-10]
 - Note the stock spelling "Travelling" (field notes note). [tested prod v38 2026-12-09]
 
 ### Branch notes

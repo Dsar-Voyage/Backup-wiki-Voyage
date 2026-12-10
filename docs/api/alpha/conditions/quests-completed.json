@@ -56,7 +56,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/conditions/quests-completed.md",
   "claims": [
     {
@@ -65,7 +65,7 @@
       "section": "What it is",
       "text": "Checks whether a quest id is in the list of completed quests. Use it where you would use `quest-status` equals `completed`.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -76,7 +76,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -87,7 +87,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts quests-completed with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -98,7 +98,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -109,7 +109,7 @@
       "section": "Shape",
       "text": "- `type`: `\"quests-completed\"`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -120,7 +120,7 @@
       "section": "Shape",
       "text": "- `operator`: `contains`, `notContains`. Required.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -131,7 +131,7 @@
       "section": "Shape",
       "text": "- `value`: any. A quest id (probed example `ques0001`).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -142,7 +142,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -186,7 +186,7 @@
       "section": "Pitfalls",
       "text": "- Using an operator other than `contains` or `notContains` is a validator error.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

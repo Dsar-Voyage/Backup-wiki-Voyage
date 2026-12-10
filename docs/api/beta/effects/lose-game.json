@@ -62,7 +62,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/lose-game.md",
   "claims": [
     {
@@ -71,7 +71,7 @@
       "section": "What it is",
       "text": "Ends the game from a trigger as a loss. Use it for a defeat condition such as the player's health reaching zero or a failed deadline.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -82,7 +82,7 @@
       "section": "Where it lives",
       "text": "A trigger effect, valid in `TriggerDefinition.effects`, `QuestTrigger` effects and a quest's `onCompleteEffects`. The closing text comes from the `lose` instructions in `initialGameState.endGame`. Siblings: `win-game` and `end-game`.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -93,7 +93,7 @@
       "section": "Fields",
       "text": "The beta validator accepts lose-game with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -104,7 +104,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -115,7 +115,7 @@
       "section": "Shape",
       "text": "Other values fail with `game-state.schema.invalid-value`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -194,7 +194,7 @@
       "section": "Pitfalls",
       "text": "- Wrong enum value: `game-state.schema.invalid-value`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

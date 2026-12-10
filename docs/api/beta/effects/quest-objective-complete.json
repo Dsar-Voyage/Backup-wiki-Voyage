@@ -56,7 +56,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/quest-objective-complete.md",
   "claims": [
     {
@@ -65,7 +65,7 @@
       "section": "What it is",
       "text": "A trigger effect that marks one objective of a quest as `completed`. A creator uses it in a quest trigger when the story shows a step was done.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -87,7 +87,7 @@
       "section": "Fields",
       "text": "The beta validator accepts quest-objective-complete with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -98,7 +98,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -142,7 +142,7 @@
       "section": "Pitfalls",
       "text": "- The objective must be listed in the quest's `objectives` map as `{ \"<objectiveId>\": true }`; an array fails validation.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -153,7 +153,7 @@
       "section": "Pitfalls",
       "text": "- A missing quest or objective id is only a warning (`game-state.invariant.invalid-reference`); the validator does not check the link otherwise.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -176,7 +176,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

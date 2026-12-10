@@ -20,13 +20,13 @@ The agent guide lists `Transform` as the component that replaces the old `sceneO
 
 Revision 3 (alpha since 2026-12-09): [validator 2026-12-09]
 
-- `POST /validate` rejected every revision-3 Location position it was given, even the server's own converted world read back from the alpha host: `game-state.invariant.spatial-edit` "Only Region and Location X and Y coordinates can be edited." A Location with no `Transform` validated. [validator 2026-12-09]
+- `POST /validate` rejected every revision-3 Location position it was given, even the server's own converted world read back from the alpha host: `game-state.invariant.spatial-edit` "Only Region and Location X and Y coordinates can be edited." A Location with no `Transform` validated. [validator 2026-12-10]
 - What works today: upload the revision-2 form (`heroesVersion` 39, `compatibilityRevision` 2, `Transform.parentId` on every place); the server converts it to revision 3 and it validates (0 errors, 0 warnings, draft and publish, 2026-12-09). Or send the native revision-3 form with no `Transform` at all; the locations then have no authored position. [validator 2026-12-09]
 - Region placement on revision 3 is `Region.gridPosition` with whole-number `x` and `y`, one region per cell per realm (alpha agent guide). A revision-2 region at `position.x` 100 came back with `gridPosition` (1, 0). [official]
 
 Revision-2 parent rules seen in the validator (2026-12-08): a Location without a containing Region: warning `game-state.invariant.invalid-reference`, "Location ... needs a containing Region."; an Area without a Location: error `game-state.invariant.area-location-required`; a `parentId` that names nothing or an entity with no `Transform`: error `game-state.entity.invariant`, "Expected zzZZ9999 to reference an entity with Transform."; a location far from its region drew `regionSize` "outside the containing region's bounds". [validator 2026-12-08]
 
-Revision-2 example (a location; the server converts it): [validator 2026-12-09]
+Revision-2 example (a location; the server converts it): [validator 2026-12-10]
 
 ```json
 "Transform": {
@@ -50,17 +50,17 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; whether a
 
 ## Pitfalls
 
-- Revision 3: a `Transform` on a realm, region, area or faction fails at import. Put the parent in the role component. [validator 2026-12-09]
-- Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not round-trip a read-back through validate unchanged; drop the location `Transform` or keep the revision-2 source as the master file. [validator 2026-12-09]
+- Revision 3: a `Transform` on a realm, region, area or faction fails at import. Put the parent in the role component. [validator 2026-12-10]
+- Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not round-trip a read-back through validate unchanged; drop the location `Transform` or keep the revision-2 source as the master file. [validator 2026-12-10]
 - Prod fields `x` and `y` do not exist inside `Transform`; use `position.x` and `position.y`. [tested prod]
-- `z` is not an effect field: `location-move` with `z` drew an unknown-field warning. [validator 2026-12-09]
+- `z` is not an effect field: `location-move` with `z` drew an unknown-field warning. [validator 2026-12-10]
 - The area order inside a location comes from the `Order` component of each Area, reordered per location with `{"component": "Area", "locationId": "...", "keys": [...]}` (agent guide, not called by us). [official]
 
 ## Branch notes
 
 - alpha, compatibility revision 3 (seen 2026-12-09): server-managed; Location `position.x`/`y` only; parents in role components. [validator 2026-12-09]
 - alpha, compatibility revision 2 (2026-12-08): creator-written on every place, `parentId` as the place link. Revision-2 uploads are still converted. [validator 2026-12-08]
-- prod and beta (v38): no `Transform` component. `Location` stores `x`, `y`, `region`; `Region` stores `x`, `y`, `realm`; the Location lists areas in `areas`. [validator 2026-12-09]
+- prod and beta (v38): no `Transform` component. `Location` stores `x`, `y`, `region`; `Region` stores `x`, `y`, `realm`; the Location lists areas in `areas`. [validator 2026-12-10]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: State Editor reads of location and Party `Transform` before and after `location-move` `add` and `set` with a region.

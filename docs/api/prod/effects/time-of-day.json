@@ -70,7 +70,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/time-of-day.md",
   "claims": [
     {
@@ -79,7 +79,7 @@
       "section": "What it is",
       "text": "A trigger effect that sets the world clock's time band (dawn, morning, and so on). A creator uses it to start a story at dawn, jump to evening for an event, or keep the band in step with a calendar.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -90,7 +90,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition` (for example under a `story-start` condition). The matching `time-of-day` condition reads the band; the `day` effect sets the day.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -101,7 +101,7 @@
       "section": "Fields",
       "text": "The prod validator accepts time-of-day with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -112,7 +112,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -214,7 +214,7 @@
       "section": "Pitfalls",
       "text": "- The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false

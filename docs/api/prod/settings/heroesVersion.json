@@ -3,7 +3,7 @@
   "key": "heroesVersion",
   "path": "initialGameState.heroesVersion",
   "default": 38,
-  "last_checked": "2026-12-09T23:00:03Z",
+  "last_checked": "2026-12-10T02:18:55Z",
   "field_survey": {
     "branch": "prod",
     "available_for_this_branch": true,
@@ -13,7 +13,20 @@
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
-    "prod->beta": [],
+    "prod->beta": [
+      {
+        "path": "$.initialGameState.heroesVersion",
+        "parts": [
+          "initialGameState",
+          "heroesVersion"
+        ],
+        "kind": "changed",
+        "before_exists": true,
+        "after_exists": true,
+        "before": 38,
+        "after": 39
+      }
+    ],
     "prod->alpha": [
       {
         "path": "$.initialGameState.heroesVersion",

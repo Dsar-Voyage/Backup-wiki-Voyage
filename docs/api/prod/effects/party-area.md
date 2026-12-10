@@ -37,7 +37,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### Pitfalls
 
 - **The narrator can override it** by writing its own arrival into another area on the same turn, or by keeping the party where it was (alpha v39). [tested alpha v39]
-- **Value is an id.** An area id from another location was not probed; check it in a test before relying on it. [validator 2026-12-09]
+- **Value is an id.** An area id from another location was not probed; check it in a test before relying on it. [validator 2026-12-10]
 - **Do not key one-shot moves on the old area;** use `party-location`. [tested prod v38 2026-12-09]
 
 ### Branch notes

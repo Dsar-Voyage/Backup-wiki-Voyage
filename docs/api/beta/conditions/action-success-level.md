@@ -19,13 +19,13 @@ Reacts to the tier of the player's current skill check (for example Great Succes
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). Tier names come from `successLevelSettings` (see skill-checks). [validator 2026-12-09]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). Tier names come from `successLevelSettings` (see skill-checks). [validator 2026-12-10]
 
 ### Shape
 
-- `type`: `"action-success-level"`. [validator 2026-12-09]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-09]
-- `value`: string, optional. A tier name from `successLevelSettings.tiers`, matched by name, not id. A number or `true` is a schema error. A missing value or an unknown name draws the warning `inactive-success-level-condition` ("No matching tier; this condition is inactive until a tier with this name exists."). [validator 2026-12-09]
+- `type`: `"action-success-level"`. [validator 2026-12-10]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-10]
+- `value`: string, optional. A tier name from `successLevelSettings.tiers`, matched by name, not id. A number or `true` is a schema error. A missing value or an unknown name draws the warning `inactive-success-level-condition` ("No matching tier; this condition is inactive until a tier with this name exists."). [validator 2026-12-10]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -41,9 +41,9 @@ Still needs a live test: greaterThan ordering on custom tier sets; multiplayer: 
 
 ### Pitfalls
 
-- Value is the tier name, not the id. `"great-success"` (the id) validated with warning `inactive-success-level-condition`; `"Great Success"` and `"great success"` both matched cleanly. Fix: use the name. [validator 2026-12-09]
-- Combining with `story` or `story-text` is the error `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). `action` and `action-text` on the same trigger validated. [validator 2026-12-09]
-- Renaming a tier leaves triggers inactive with only a warning. Fix: update every trigger that names it. [validator 2026-12-09]
+- Value is the tier name, not the id. `"great-success"` (the id) validated with warning `inactive-success-level-condition`; `"Great Success"` and `"great success"` both matched cleanly. Fix: use the name. [validator 2026-12-10]
+- Combining with `story` or `story-text` is the error `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). `action` and `action-text` on the same trigger validated. [validator 2026-12-10]
+- Renaming a tier leaves triggers inactive with only a warning. Fix: update every trigger that names it. [validator 2026-12-10]
 
 ### Branch notes
 

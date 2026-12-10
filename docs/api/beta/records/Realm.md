@@ -15,9 +15,10 @@ A realm is the top level of the map: a large area that holds regions. A world ne
 - Triggers: `known-entity` (effect and condition) accepts a realm id; `party-realm` effect and condition track the party's realm; `npc-realm` condition matches an NPC's realm by id. [official]
 ### Fields
 
-- <a id="f-record-Realm-basicInfo"></a>`basicInfo` (string; required [validator]; seen in 35 surveyed records [survey]): No length limit hit at 10,000 characters.
-- <a id="f-record-Realm-name"></a>`name` (string; required [validator]; seen in 35 surveyed records [survey])
-- <a id="f-record-Realm-initialKnown"></a>`initialKnown` (boolean; optional; seen in 35 surveyed records [survey]): Set on all 35 surveyed. A string like `"no"` fails: "Expecting boolean". `hidden` on a Realm draws an unknown-field warning.
+- <a id="f-record-Realm-name"></a>`name` (string; optional)
+- <a id="f-record-Realm-basicInfo"></a>`basicInfo` (string; optional): No length limit hit at 10,000 characters.
+- <a id="f-record-Realm-initialKnown"></a>`initialKnown` (boolean; optional): Set on all 35 surveyed. A string like `"no"` fails: "Expecting boolean". `hidden` on a Realm draws an unknown-field warning.
+- Required companion components: Realm requires Place.; Realm requires Name.; Realm requires Description.; Realm requires Transform. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -26,9 +27,16 @@ Starter example (validated with the starter world) [validator]:
  "realm001": {
   "id": "realm001",
   "components": {
-   "Realm": {
-    "name": "The Known Lands",
-    "basicInfo": "The only realm in this starter world."
+   "Realm": {},
+   "Place": {},
+   "Name": {
+    "name": "The Known Lands"
+   },
+   "Description": {
+    "text": "The only realm in this starter world."
+   },
+   "Discovery": {
+    "initialKnown": true
    }
   }
  }
@@ -71,7 +79,7 @@ Not tested yet: realm-level travel points, realm art, moving into an unknown rea
 
 ### Branch notes
 
-- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-09]
+- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-10]
 - alpha (v39): place entity, see Shape. Same trigger shapes and results. Live play on alpha (Dec 9, 2026) showed the realm name in the map's realm selector ("Choose realm, currently viewing ..."). [tested alpha v39 2026-12-09]
 
 Evidence:

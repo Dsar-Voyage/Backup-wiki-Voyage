@@ -33,11 +33,11 @@ Not tested yet: a quest with two required objectives (does one call finish only 
 ### Pitfalls
 
 - The server may regenerate quest-progress triggers on save. When you check a save, compare the triggers you authored, not every quest trigger in the world. [tested prod v38 2026-12-09]
-- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-09]
+- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-10]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-09]
+Same shape on prod, beta and alpha. [validator 2026-12-10]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

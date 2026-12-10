@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-09T23:00:03Z",
+  "last_checked": "2026-12-10T02:18:55Z",
   "required_fields": [],
   "required_companions": [],
   "other_findings": [],
@@ -169,7 +169,35 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Faction",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Faction requires Description.",
+                "path": "$.entities.PrObE001.components.Faction"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Faction requires Name.",
+                "path": "$.entities.PrObE001.components.Faction"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Faction.factionType"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

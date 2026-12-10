@@ -38,9 +38,9 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **A region or area id** draws the warning `game-state.invariant.invalid-reference` ("references missing locations"). Warning only; the world validates and the effect does nothing. [validator 2026-12-09]
-- **A story start whose only location is hidden** draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it. [validator 2026-12-09]
-- **No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition**; all fail as unknown types on every branch. [validator 2026-12-09]
+- **A region or area id** draws the warning `game-state.invariant.invalid-reference` ("references missing locations"). Warning only; the world validates and the effect does nothing. [validator 2026-12-10]
+- **A story start whose only location is hidden** draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it. [validator 2026-12-10]
+- **No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition**; all fail as unknown types on every branch. [validator 2026-12-10]
 - **Hiding the place the party is in** shows no change until the party leaves (alpha v39, v37 notes agree). Do not expect the map to update that turn. [tested alpha v39]
 - **Hidden is not unknown:** the `known-entity` condition stays true for a hidden place. Track "hidden now" with your own flag if a trigger needs it, since no condition reads hidden. [tested prod v38 2026-12-09]
 - **Do not check the save** (`Discovery.hidden`) to see whether a place is hidden on alpha: it did not show a hide set during play. [tested alpha]

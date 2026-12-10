@@ -20,14 +20,14 @@ Compares the region an NPC is in. The NPC record has no region field; the engine
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-10]
 
 ### Shape
 
-- `type`: `"npc-region"`. [validator 2026-12-09]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-09]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-09]
-- `value`: string, required. An id (probed example `regn0001`). A name draws the warning `invalid-reference`. [validator 2026-12-09]
+- `type`: `"npc-region"`. [validator 2026-12-10]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-10]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-10]
+- `value`: string, required. An id (probed example `regn0001`). A name draws the warning `invalid-reference`. [validator 2026-12-10]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -41,7 +41,7 @@ Still needs a live test: regex over ids; NPC in a moving location. [not yet test
 
 ### Pitfalls
 
-- A name value never matches and draws `invalid-reference`. Fix: use the id. [validator 2026-12-09]
+- A name value never matches and draws `invalid-reference`. Fix: use the id. [validator 2026-12-10]
 
 ### Branch notes
 

@@ -10,16 +10,17 @@ A faction is a group (a guild, a house, a gang) that NPCs belong to and regions 
 
 ### Where it lives
 
-- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-09]
+- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-10]
 - Alpha: `Faction` holds only `factionType`; text lives in `Name` record, `Description` record, `Secrets` record, `Discovery` record, optional `Transform` record on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with `FactionPresence` record. A faction entity has no `Place`. [validator 2026-12-09]
 - Not a world definition: no `Template`. Creator-editable. [official]
 ### Fields
 
-- <a id="f-record-Faction-basicInfo"></a>`basicInfo` (string; optional; seen in 134 surveyed records [survey]): Public text, 4,000 at publish, 6,000 in a draft.
-- <a id="f-record-Faction-factionType"></a>`factionType` (string; optional; seen in 134 surveyed records [survey]): Any other value: "Expecting one of: "minor" "major"". Survey: 99 major, 35 minor.
-- <a id="f-record-Faction-hiddenInfo"></a>`hiddenInfo` (string; optional; seen in 134 surveyed records [survey]): Hidden text.
-- <a id="f-record-Faction-initialKnown"></a>`initialKnown` (boolean; optional; seen in 134 surveyed records [survey]): Starts discovered or not.
-- <a id="f-record-Faction-name"></a>`name` (string; optional; seen in 134 surveyed records [survey])
+- <a id="f-record-Faction-factionType"></a>`factionType` (string; required [validator]; one of `minor`, `major` [validator]; seen in 134 surveyed records [survey]): Any other value: "Expecting one of: "minor" "major"". Survey: 99 major, 35 minor.
+- <a id="f-record-Faction-name"></a>`name` (string; optional)
+- <a id="f-record-Faction-basicInfo"></a>`basicInfo` (string; optional): Public text, 4,000 at publish, 6,000 in a draft.
+- <a id="f-record-Faction-hiddenInfo"></a>`hiddenInfo` (string; optional): Hidden text.
+- <a id="f-record-Faction-initialKnown"></a>`initialKnown` (boolean; optional): Starts discovered or not.
+- Required companion components: Faction requires Name.; Faction requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -29,9 +30,16 @@ Starter example (validated with the starter world) [validator]:
   "id": "fact0001",
   "components": {
    "Faction": {
-    "name": "Net Menders' Guild",
-    "basicInfo": "The fishers' guild that runs the town.",
     "factionType": "minor"
+   },
+   "Name": {
+    "name": "Net Menders' Guild"
+   },
+   "Description": {
+    "text": "The fishers' guild that runs the town."
+   },
+   "Discovery": {
+    "initialKnown": true
    }
   }
  }
@@ -72,8 +80,8 @@ Not tested yet: how faction text steers the narrator (one visit did not show the
 
 ### Pitfalls
 
-- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-09]
-- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-09]
+- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-10]
+- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-10]
 - `known-entity` accepts a faction id. A faction never named in the story stays undiscovered. [tested prod v38 2026-12-09]
 
 ### Branch notes

@@ -71,7 +71,7 @@ Not tested yet: `tags` matching of generated characters, `exact:` voice tags, th
 ### Pitfalls
 
 - Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37). [tested v37] [retest due]
-- Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches. [validator 2026-12-09]
+- Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches. [validator 2026-12-10]
 - A voice mix-up (goblin voice for a human) in large worlds was fixed in Prod Dec 5. [not yet tested]
 
 ### Branch notes

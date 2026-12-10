@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<areaId>.components.PlacePaths`, on Area entities (not on locations). [official]
 - Survey: 1,976 records, one per area (prod has 1,977 `paths` lists; the counts are close, not identical). [survey]
-- The starter world's two areas point at each other. [validator 2026-12-09]
+- The starter world's two areas point at each other. [validator 2026-12-10]
 - In play the Party entity carries a `nearbyPaths` list built from the current area's paths (see How it works in play). [tested alpha v39 2026-12-09]
 
 ## Shape
@@ -21,7 +21,7 @@ Example (a market square with paths to two areas of its own town and to the land
 "PlacePaths": { "placeIds": ["zqare012", "zqare013", "zqare021"] }
 ```
 
-A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-09]
+A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-10]
 
 ## How it works in play
 
@@ -36,13 +36,13 @@ Not tested yet: a path to a non-entry area of another location; whether the part
 
 ## Pitfalls
 
-- A wrong id is an error on alpha. On prod a bad area id in `paths` is not covered by the stored probes. [validator 2026-12-09]
+- A wrong id is an error on alpha. On prod a bad area id in `paths` is not covered by the stored probes. [validator 2026-12-10]
 - Paths are not walls: the narrator traveled to places no path listed. Use `location-hidden` or story rules to block a place. [tested alpha v39 2026-12-09]
 - Same-name areas: on alpha v39 "I walk to The Old Well." went to the well inside the party's current location (2 of 2). An older v37 note saw a trip land in another location's same-name area; keep area names distinct when they could be confused from elsewhere. [tested alpha v39]
 
 ## Branch notes
 
-- alpha: `PlacePaths.placeIds` on Area entities (revisions 2 and 3). prod and beta: `Area.paths` (array of area ids, required). `paths` is required by the prod validator ("Expecting Array<string> ... paths"). [validator 2026-12-09]
+- alpha: `PlacePaths.placeIds` on Area entities (revisions 2 and 3). prod and beta: `Area.paths` (array of area ids, required). `paths` is required by the prod validator ("Expecting Array<string> ... paths"). [validator 2026-12-10]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: walk inside a location along a path; one-turn trip along a path to another location's landing; `nearbyPaths` read in the Party editor; trips with no path; "Wilderness" read on the no-path arrival turn.

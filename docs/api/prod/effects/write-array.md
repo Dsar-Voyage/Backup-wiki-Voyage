@@ -38,7 +38,7 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). [valida
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-09]
+Same shape on prod, beta and alpha. [validator 2026-12-10]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

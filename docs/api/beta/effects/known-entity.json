@@ -69,7 +69,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/known-entity.md",
   "claims": [
     {
@@ -78,7 +78,7 @@
       "section": "What it is",
       "text": "Marks a realm, region, location, faction or NPC as known or unknown to the party. Use it to reveal a place or character at a story beat.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -100,7 +100,7 @@
       "section": "Fields",
       "text": "The beta validator accepts known-entity with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -111,7 +111,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -201,7 +201,7 @@
       "section": "Pitfalls",
       "text": "- An area id draws the warning `game-state.invariant.invalid-reference`: \"references missing known NPCs, factions, realms, regions, or locations\". It is only a warning, so the world still validates and the effect points at nothing.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

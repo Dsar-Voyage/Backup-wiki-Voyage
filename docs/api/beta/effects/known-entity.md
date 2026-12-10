@@ -37,7 +37,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **An area id** draws the warning `game-state.invariant.invalid-reference`: "references missing known NPCs, factions, realms, regions, or locations". It is only a warning, so the world still validates and the effect points at nothing. [validator 2026-12-09]
+- **An area id** draws the warning `game-state.invariant.invalid-reference`: "references missing known NPCs, factions, realms, regions, or locations". It is only a warning, so the world still validates and the effect points at nothing. [validator 2026-12-10]
 - **Hidden wins over known.** A known but hidden location stays off the map and journal; use `location-hidden`. [tested prod v38 2026-12-09]
 - **Realms and regions** have no hidden effect; `known-entity` is the only trigger control. [tested prod v38 2026-12-09]
 - **Same-turn reads:** a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later. [tested prod v38 2026-12-09]

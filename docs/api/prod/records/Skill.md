@@ -66,7 +66,7 @@ Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled`
 
 ### Branch notes
 
-- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-09]
+- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-10]
 
 Evidence:
 - Validator: empty Skill and 107 skill-check cases, Dec 8, 2026, all branches; blank-world skeleton; survey 250 records.

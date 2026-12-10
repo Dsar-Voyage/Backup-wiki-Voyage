@@ -474,6 +474,32 @@
    "apiVersion": "1.5.0-preview",
    "changes": [
     {
+     "added": [
+      "PlaytestConfig.emptyTraitCategories",
+      "PlaytestConfig.fromFeedback",
+      "PlaytestConfig.fromFeedback.feedbackId",
+      "PlaytestConfig.fromFeedback.state",
+      "PlaytestRun.report.testerStates"
+     ],
+     "area": "Schema fields",
+     "removed": []
+    },
+    {
+     "area": "Blank world document",
+     "from": "V38 rev 7",
+     "to": "V39 rev 3"
+    }
+   ],
+   "date": "2026-12-10",
+   "kind": "change",
+   "order": 1,
+   "scope": "beta",
+   "summary": "API 1.5.0-preview, 60 endpoints, 37 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 3"
+  },
+  {
+   "apiVersion": "1.5.0-preview",
+   "changes": [
+    {
      "added": [],
      "area": "Components",
      "removed": [
@@ -1408,7 +1434,7 @@
     "WorldLore",
     "WorldVoice"
    ],
-   "document": "V38 rev 7",
+   "document": "V39 rev 3",
    "endpoints": [
     "DELETE /feedback/{id}",
     "DELETE /uploads/{uploadId}",
@@ -1588,6 +1614,10 @@
      "targetVersion.heroesVersion"
     ],
     "PlaytestConfig": [
+     "emptyTraitCategories",
+     "fromFeedback",
+     "fromFeedback.feedbackId",
+     "fromFeedback.state",
      "mission",
      "persona",
      "startingLevels",
@@ -1635,6 +1665,7 @@
      "report.coverageTips",
      "report.findings",
      "report.keyTurns",
+     "report.testerStates",
      "report.triggers",
      "requestedByUserId",
      "source",

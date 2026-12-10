@@ -20,14 +20,14 @@ Compares the area an NPC is stored in. Use it to find which sub-area of a locati
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-10]
 
 ### Shape
 
-- `type`: `"npc-area"`. [validator 2026-12-09]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-09]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-09]
-- `value`: string, required. An id (probed example `area0002`). A name draws the warning `invalid-reference`. [validator 2026-12-09]
+- `type`: `"npc-area"`. [validator 2026-12-10]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-10]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-10]
+- `value`: string, required. An id (probed example `area0002`). A name draws the warning `invalid-reference`. [validator 2026-12-10]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -41,7 +41,7 @@ Still needs a live test: why `moveTo` with an area did not make `npc-area` match
 
 ### Pitfalls
 
-- A name value draws `invalid-reference`. Fix: use area ids. [validator 2026-12-09]
+- A name value draws `invalid-reference`. Fix: use area ids. [validator 2026-12-10]
 
 ### Branch notes
 

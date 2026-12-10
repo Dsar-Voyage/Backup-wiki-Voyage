@@ -69,7 +69,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/write-boolean.md",
   "claims": [
     {
@@ -78,7 +78,7 @@
       "section": "What it is",
       "text": "A trigger effect that stores a true or false flag under a key of your choosing. A creator uses it as a done flag or a switch that other triggers read with a `read-boolean` condition.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -89,7 +89,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`, in a `NarrativeEvent`'s `onCompleteEffects` (the most common use there), or pushed by a script. The matching condition is `read-boolean`.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -100,7 +100,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts write-boolean with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -111,7 +111,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -250,7 +250,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

@@ -69,7 +69,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/conditions/npc-in-party.md",
   "claims": [
     {
@@ -78,7 +78,7 @@
       "section": "What it is",
       "text": "Checks whether an NPC is a member of the party. Use it with `anyPartyNPC` to heal, dismiss or move companions.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -89,7 +89,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -100,7 +100,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts npc-in-party with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -111,7 +111,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -122,7 +122,7 @@
       "section": "Shape",
       "text": "- `type`: `\"npc-in-party\"`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -133,7 +133,7 @@
       "section": "Shape",
       "text": "- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -144,7 +144,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`. Required.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -155,7 +155,7 @@
       "section": "Shape",
       "text": "- `value`: boolean, required.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -166,7 +166,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -244,7 +244,7 @@
       "section": "Pitfalls",
       "text": "- `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

@@ -37,7 +37,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/quest-next-step-clear.md",
   "claims": [
     {
@@ -46,7 +46,7 @@
       "section": "What it is",
       "text": "A trigger effect that clears a quest's current Next Step, the line players see above the action box. A creator uses it when a step is done and nothing replaces it yet.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -57,7 +57,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition` or `QuestTrigger`. `questId` is a `Quest` id. A quest also stores its step in `nextStep`.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -68,7 +68,7 @@
       "section": "Fields",
       "text": "The prod validator accepts quest-next-step-clear with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -79,7 +79,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -135,7 +135,7 @@
       "section": "Pitfalls",
       "text": "- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false

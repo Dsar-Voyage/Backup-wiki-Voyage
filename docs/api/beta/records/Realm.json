@@ -6,21 +6,37 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-09T23:00:05Z",
-  "required_fields": [
+  "last_checked": "2026-12-10T02:18:57Z",
+  "required_fields": [],
+  "required_companions": [
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Realm.name"
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Place.",
+      "path": "$.entities.PrObE001.components.Realm"
     },
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Realm.basicInfo"
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Name.",
+      "path": "$.entities.PrObE001.components.Realm"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Description.",
+      "path": "$.entities.PrObE001.components.Realm"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Realm requires Transform.",
+      "path": "$.entities.PrObE001.components.Realm"
     }
   ],
-  "required_companions": [],
-  "other_findings": [],
+  "other_findings": [
+    {
+      "code": "game-state.invariant.place-role",
+      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+      "path": "$.entities.PrObE001.components.Place"
+    }
+  ],
   "warnings": [],
   "probe_available": true,
   "probe": {
@@ -28,14 +44,29 @@
     "valid": false,
     "errors": [
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Realm.name"
+        "code": "game-state.entity.invariant",
+        "message": "Realm requires Place.",
+        "path": "$.entities.PrObE001.components.Realm"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Realm.basicInfo"
+        "code": "game-state.entity.invariant",
+        "message": "Realm requires Name.",
+        "path": "$.entities.PrObE001.components.Realm"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Realm requires Description.",
+        "path": "$.entities.PrObE001.components.Realm"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Realm requires Transform.",
+        "path": "$.entities.PrObE001.components.Realm"
+      },
+      {
+        "code": "game-state.invariant.place-role",
+        "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+        "path": "$.entities.PrObE001.components.Place"
       }
     ],
     "warnings": []
@@ -46,9 +77,16 @@
     "realm001": {
       "id": "realm001",
       "components": {
-        "Realm": {
-          "name": "The Known Lands",
-          "basicInfo": "The only realm in this starter world."
+        "Realm": {},
+        "Place": {},
+        "Name": {
+          "name": "The Known Lands"
+        },
+        "Description": {
+          "text": "The only realm in this starter world."
+        },
+        "Discovery": {
+          "initialKnown": true
         }
       }
     }
@@ -62,7 +100,7 @@
     {
       "record": "Region",
       "component": "Region",
-      "field": "realm",
+      "field": "parentRealm",
       "shape": "string",
       "example_value_ids": [
         "realm001"
@@ -72,33 +110,31 @@
       ],
       "validator": [
         {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.regn0001.components.Region.realm",
-          "message": "Invalid realm \"zzZZ9999\" at entities > regn0001 > realm. Allowed IDs: The Known Lands (realm001)."
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.regn0001.components.Region.parentRealm",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Realm or remove this reference."
         }
       ],
       "verdict": {
         "draft": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1
+          "valid": false,
+          "errors": 2,
+          "warnings": 0
         },
         "publish": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1,
+          "valid": false,
+          "errors": 2,
+          "warnings": 0,
           "mentions_bad_id": [
             {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
       },
-      "allowed_ids_named": [
-        "realm001"
-      ],
+      "allowed_ids_named": [],
       "checked": true
     }
   ],
@@ -107,39 +143,12 @@
     "available_for_this_branch": true,
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
-    "fields": {
-      "basicInfo": {
-        "count": 35,
-        "types": {
-          "string": 35
-        }
-      },
-      "initialKnown": {
-        "count": 35,
-        "types": {
-          "boolean": 35
-        }
-      },
-      "name": {
-        "count": 35,
-        "types": {
-          "string": 35
-        }
-      }
-    },
+    "fields": {},
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
     "record_count": 35
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "Realm",
@@ -190,6 +199,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

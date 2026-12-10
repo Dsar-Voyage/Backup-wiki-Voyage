@@ -19,13 +19,13 @@ Checks whether a quest id is in the list of completed quests. Use it where you w
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-10]
 
 ### Shape
 
-- `type`: `"quests-completed"`. [validator 2026-12-09]
-- `operator`: `contains`, `notContains`. Required. [validator 2026-12-09]
-- `value`: any. A quest id (probed example `ques0001`). [validator 2026-12-09]
+- `type`: `"quests-completed"`. [validator 2026-12-10]
+- `operator`: `contains`, `notContains`. Required. [validator 2026-12-10]
+- `value`: any. A quest id (probed example `ques0001`). [validator 2026-12-10]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -36,7 +36,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 ### Pitfalls
 
-- Using an operator other than `contains` or `notContains` is a validator error. [validator 2026-12-09]
+- Using an operator other than `contains` or `notContains` is a validator error. [validator 2026-12-10]
 
 ### Branch notes
 

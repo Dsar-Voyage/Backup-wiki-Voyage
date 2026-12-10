@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/beta/schema.json",
-  "title": "Voyage world document, beta (V38 rev 7)",
+  "title": "Voyage world document, beta (V39 rev 3)",
   "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-beta.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
-    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-09)",
+    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-10)",
     "settings and their defaults": "The official blank world for this branch",
-    "record required fields and types in required": "Empty-record validator probes, 2026-12-09",
-    "enum": "Validator answers (allowed values), 2026-12-09",
+    "record required fields and types in required": "Empty-record validator probes, 2026-12-10",
+    "enum": "Validator answers (allowed values), 2026-12-10",
     "record field types, examples and x-seen-in": "Field survey of 2 real worlds read through this branch’s host; examples are values seen, not a complete list",
-    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-09",
+    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-10",
     "Template rule and x-template-required": "POST /validate with Template dropped from one record per type, draft and publish (sources/beta/examples/template.json)",
     "id": "Official OpenAPI (8-character keys are kept) and the official blank world (stock ids)",
     "descriptions": "The wiki’s reference notes (see each page’s evidence)"
@@ -76,7 +76,7 @@
       "required": [
         "entities"
       ],
-      "description": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker. Community note on the quoted \"The server manages Template and Archived markers\": Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "description": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker. Community note on the quoted \"The server manages Template and Archived markers\": Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, beta, 2026-12-09). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "properties": {
         "entities": {
           "type": "object",
@@ -176,335 +176,87 @@
     "components": {
       "Realm": {
         "type": "object",
-        "properties": {
-          "basicInfo": {
-            "type": "string",
-            "x-seen-in": 35,
-            "description": "No length limit hit at 10,000 characters."
-          },
-          "initialKnown": {
-            "type": "boolean",
-            "x-seen-in": 35,
-            "description": "Set on all 35 surveyed. A string like `\"no\"` fails: \"Expecting boolean\". `hidden` on a Realm draws an unknown-field warning."
-          },
-          "name": {
-            "type": "string",
-            "x-seen-in": 35
-          }
-        },
-        "required": [
-          "basicInfo",
-          "name"
-        ],
         "description": "A realm is the top level of the map: a large area that holds regions. A world needs at least one. Players discover realms, and a realm's map stays hidden until the party finds it.",
+        "x-required-companions": [
+          "Realm requires Place.",
+          "Realm requires Name.",
+          "Realm requires Description.",
+          "Realm requires Transform."
+        ],
         "additionalProperties": true
       },
       "Region": {
         "type": "object",
         "properties": {
-          "basicInfo": {
-            "type": "string",
-            "x-seen-in": 765,
-            "description": "4,000 characters at publish, 6,000 in a draft."
-          },
-          "factions": {
-            "type": "array",
-            "x-seen-in": 273,
-            "description": "A bad id is a warning (`invalid-reference`).",
-            "items": {
-              "type": "string",
-              "description": "A record id (Faction)."
-            }
-          },
-          "hiddenInfo": {
-            "type": "string",
-            "x-seen-in": 287,
-            "description": "Hidden text, 4,000 / 6,000."
-          },
-          "images": {
+          "gridPosition": {
             "type": "object",
-            "x-seen-in": 764,
+            "x-seen-in": 765,
             "properties": {
-              "map": {
-                "type": "object",
-                "x-seen-in": 764,
-                "properties": {
-                  "crop": {
-                    "type": "object",
-                    "x-seen-in": 764,
-                    "properties": {
-                      "focus": {
-                        "type": "object",
-                        "x-seen-in": 764,
-                        "properties": {
-                          "x": {
-                            "type": "number",
-                            "x-seen-in": 764
-                          },
-                          "y": {
-                            "type": "number",
-                            "x-seen-in": 764
-                          }
-                        }
-                      },
-                      "zoom": {
-                        "type": "number",
-                        "x-seen-in": 764
-                      }
-                    }
-                  },
-                  "imageUrl": {
-                    "type": "string",
-                    "x-seen-in": 764
-                  }
-                }
+              "x": {
+                "type": "number",
+                "x-seen-in": 765
+              },
+              "y": {
+                "type": "number",
+                "x-seen-in": 765
               }
             }
           },
-          "initialKnown": {
-            "type": "boolean",
-            "x-seen-in": 582
-          },
-          "name": {
+          "parentRealm": {
             "type": "string",
             "x-seen-in": 765
-          },
-          "npcLevelRange": {
-            "type": "object",
-            "x-seen-in": 191,
-            "properties": {
-              "max": {
-                "type": "number",
-                "x-seen-in": 191
-              },
-              "min": {
-                "type": "number",
-                "x-seen-in": 191
-              }
-            }
-          },
-          "realm": {
-            "type": "string",
-            "x-seen-in": 765,
-            "description": "Realm id."
-          },
-          "x": {
-            "type": "number",
-            "x-seen-in": 765,
-            "description": "Finite numbers (`game-state.invariant.invalid-map-number`: \"x must be a finite number.\")."
-          },
-          "y": {
-            "type": "number",
-            "x-seen-in": 765,
-            "description": "Finite numbers (`game-state.invariant.invalid-map-number`: the message for `x` reads \"x must be a finite number.\")."
           }
         },
-        "required": [
-          "basicInfo",
-          "name",
-          "x",
-          "y"
-        ],
         "description": "A region is one cell of Voyage's world map: it has a position, usually one square map image, and holds locations. A grid of regions is the world map, so region records and art decide whether players see one continuous map.",
+        "x-required-companions": [
+          "Region requires Place.",
+          "Region requires Name.",
+          "Region requires Description.",
+          "Region requires Transform."
+        ],
         "additionalProperties": true
       },
       "Location": {
         "type": "object",
         "properties": {
-          "areas": {
-            "type": "object",
-            "x-seen-in": 340,
-            "additionalProperties": {
-              "type": "boolean",
-              "x-seen-in": 1946
-            },
-            "description": "An unlisted Area is an error on prod and beta."
-          },
-          "basicInfo": {
+          "entryAreaId": {
             "type": "string",
-            "x-seen-in": 340,
-            "description": "4,000 at publish, 6,000 in a draft."
+            "x-seen-in": 324
           },
-          "complexityType": {
-            "type": "string",
-            "examples": [
-              "complex",
-              "simple"
-            ],
-            "x-seen-in": 340,
-            "description": "Not explained. Alpha: `DetailGeneration`."
-          },
-          "detailType": {
-            "type": "string",
-            "x-seen-in": 340,
-            "description": "Not explained."
-          },
-          "factions": {
-            "type": "array",
-            "x-seen-in": 316,
-            "description": "Bad id = warning."
-          },
-          "hiddenInfo": {
-            "type": "string",
-            "x-seen-in": 340,
-            "description": "4,000 / 6,000."
-          },
-          "images": {
-            "type": "object",
-            "x-seen-in": 316,
-            "properties": {
-              "establishingShot": {
-                "type": "object",
-                "x-seen-in": 316,
-                "properties": {
-                  "crop": {
-                    "type": "object",
-                    "x-seen-in": 316,
-                    "properties": {
-                      "focus": {
-                        "type": "object",
-                        "x-seen-in": 316,
-                        "properties": {
-                          "x": {
-                            "type": "number",
-                            "x-seen-in": 316
-                          },
-                          "y": {
-                            "type": "number",
-                            "x-seen-in": 316
-                          }
-                        }
-                      },
-                      "zoom": {
-                        "type": "number",
-                        "x-seen-in": 316
-                      }
-                    }
-                  },
-                  "imageUrl": {
-                    "type": "string",
-                    "x-seen-in": 316
-                  }
-                }
-              }
-            }
-          },
-          "initialKnown": {
-            "type": "boolean",
-            "x-seen-in": 340
-          },
-          "name": {
+          "parentRegion": {
             "type": "string",
             "x-seen-in": 340
-          },
-          "radius": {
-            "type": "number",
-            "x-seen-in": 340,
-            "description": "Not explained by any source. Alpha: `CircleCollider2D.radius`."
-          },
-          "region": {
-            "type": "string",
-            "x-seen-in": 340,
-            "description": "Region id."
-          },
-          "x": {
-            "type": "number",
-            "x-seen-in": 340,
-            "description": "Finite numbers; local to the region."
-          },
-          "y": {
-            "type": "number",
-            "x-seen-in": 340,
-            "description": "Finite numbers; local to the region."
           }
         },
-        "required": [
-          "basicInfo",
-          "name",
-          "region",
-          "x",
-          "y"
-        ],
         "description": "A location is a named place on a region's map, such as a town, a ship or a dungeon. It holds areas (the rooms or sites inside it). Story starts, NPCs, quests and the party point at locations, and a location can start hidden, start unknown, or move.",
+        "x-required-companions": [
+          "Location requires Place.",
+          "Location requires Name.",
+          "Location requires Description.",
+          "Location requires Transform."
+        ],
         "additionalProperties": true
       },
       "Area": {
         "type": "object",
         "properties": {
-          "description": {
-            "type": "string",
-            "x-seen-in": 1985,
-            "description": "4,000 at publish, 6,000 in a draft."
-          },
-          "images": {
-            "type": "object",
-            "x-seen-in": 1897,
-            "properties": {
-              "establishingShot": {
-                "type": "object",
-                "x-seen-in": 1897,
-                "properties": {
-                  "crop": {
-                    "type": "object",
-                    "x-seen-in": 1897,
-                    "properties": {
-                      "focus": {
-                        "type": "object",
-                        "x-seen-in": 1897,
-                        "properties": {
-                          "x": {
-                            "type": "number",
-                            "x-seen-in": 1897
-                          },
-                          "y": {
-                            "type": "number",
-                            "x-seen-in": 1897
-                          }
-                        }
-                      },
-                      "zoom": {
-                        "type": "number",
-                        "x-seen-in": 1897
-                      }
-                    }
-                  },
-                  "imageUrl": {
-                    "type": "string",
-                    "x-seen-in": 1695
-                  }
-                }
-              }
-            }
-          },
-          "name": {
+          "parentLocation": {
             "type": "string",
             "x-seen-in": 1985
-          },
-          "paths": {
-            "type": "array",
-            "x-seen-in": 1985,
-            "description": "Set on all surveyed.",
-            "items": {
-              "type": "string",
-              "description": "A record id (Area)."
-            }
           }
         },
-        "required": [
-          "description",
-          "paths"
-        ],
         "description": "An area is a spot inside a location, such as a dock, an inn or a cellar. Areas connect to each other with paths, and the party and NPCs stand in a specific area. Areas have no map position of their own and no known or hidden flag.",
+        "x-required-companions": [
+          "Area requires Place.",
+          "Area requires Name.",
+          "Area requires Description.",
+          "Area requires Transform."
+        ],
         "additionalProperties": true
       },
       "Faction": {
         "type": "object",
         "properties": {
-          "basicInfo": {
-            "type": "string",
-            "x-seen-in": 134,
-            "description": "Public text, 4,000 at publish, 6,000 in a draft."
-          },
           "factionType": {
             "type": "string",
             "examples": [
@@ -512,24 +264,21 @@
               "minor"
             ],
             "x-seen-in": 134,
+            "enum": [
+              "minor",
+              "major"
+            ],
             "description": "Any other value: \"Expecting one of: \"minor\" \"major\"\". Survey: 99 major, 35 minor."
-          },
-          "hiddenInfo": {
-            "type": "string",
-            "x-seen-in": 134,
-            "description": "Hidden text."
-          },
-          "initialKnown": {
-            "type": "boolean",
-            "x-seen-in": 134,
-            "description": "Starts discovered or not."
-          },
-          "name": {
-            "type": "string",
-            "x-seen-in": 134
           }
         },
+        "required": [
+          "factionType"
+        ],
         "description": "A faction is a group (a guild, a house, a gang) that NPCs belong to and regions and locations are tied to. Voyage uses the faction text as context for the narrator, and players discover factions during play. Voyage itself no longer creates factions; yours are the only ones.",
+        "x-required-companions": [
+          "Faction requires Name.",
+          "Faction requires Description."
+        ],
         "additionalProperties": true
       },
       "NPC": {
@@ -3677,17 +3426,17 @@
       },
       "heroesVersion": {
         "type": "number",
-        "default": 38,
+        "default": 39,
         "description": "Document version field. Never edit it by hand."
       },
       "compatibilityRevision": {
         "type": "number",
-        "default": 7,
+        "default": 3,
         "description": "Document version field. Never edit it by hand."
       }
     },
     "condition": {
-      "description": "One trigger condition. Each branch below is one type as the beta validator described it when sent alone (2026-12-09).",
+      "description": "One trigger condition. Each branch below is one type as the beta validator described it when sent alone (2026-12-10).",
       "type": "object",
       "required": [
         "type"
@@ -4694,7 +4443,7 @@
       ]
     },
     "effect": {
-      "description": "One trigger effect. Each branch below is one type as the beta validator described it when sent alone (2026-12-09).",
+      "description": "One trigger effect. Each branch below is one type as the beta validator described it when sent alone (2026-12-10).",
       "type": "object",
       "required": [
         "type"

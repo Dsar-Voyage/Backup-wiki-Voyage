@@ -67,7 +67,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/npc-portrait.md",
   "claims": [
     {
@@ -76,7 +76,7 @@
       "section": "What it is",
       "text": "Sets an NPC's displayed picture from a trigger, by image link or by a named portrait key. See the wiki article for how and when to use swaps.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -87,7 +87,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc` is one named NPC id (group selectors are not allowed for portraits). Named portraits live in the NPC's `portraits` object (name to link, at most 8).",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -98,7 +98,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts npc-portrait with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -109,7 +109,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -153,7 +153,7 @@
       "section": "Pitfalls",
       "text": "- Short link: a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: \"npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits.\" Use the full link.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -164,7 +164,7 @@
       "section": "Pitfalls",
       "text": "- Key mismatch: a key the NPC lacks, the right key in other letter case (`\"evening\"`), or a key on an NPC with no `portraits` fails with the same invariant.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -175,7 +175,7 @@
       "section": "Pitfalls",
       "text": "- Link over 510 characters fails at publish only; a draft accepts it.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

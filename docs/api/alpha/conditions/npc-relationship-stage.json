@@ -75,7 +75,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/conditions/npc-relationship-stage.md",
   "claims": [
     {
@@ -84,7 +84,7 @@
       "section": "What it is",
       "text": "Compares the name of an NPC's relationship stage (such as Friendly or Devoted). Use it when a trigger should react to the named band rather than a raw score.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -95,7 +95,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Stages are defined in `relationshipStages` (the blank world has 11, Nemesis to Devoted; they must cover -100 to 100 with no gaps, overlaps or duplicate names).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -106,7 +106,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts npc-relationship-stage with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -117,7 +117,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -128,7 +128,7 @@
       "section": "Shape",
       "text": "- `type`: `\"npc-relationship-stage\"`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -139,7 +139,7 @@
       "section": "Shape",
       "text": "- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -150,7 +150,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -161,7 +161,7 @@
       "section": "Shape",
       "text": "- `value`: string, required. A stage name from the world's `relationshipStages`. An unknown name draws the warning `game-state.invariant.invalid-reference`. A `regex` such as `^(Ally|Devoted)$` also validated.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -172,7 +172,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -205,7 +205,7 @@
       "section": "How it works in play",
       "text": "- There is no stage effect (the validator rejects it); to move an NPC into a stage, `set` the score inside that stage's range.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -238,7 +238,7 @@
       "section": "Pitfalls",
       "text": "- Renaming a stage leaves the trigger inactive with only a warning. Fix: update every trigger that names it.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

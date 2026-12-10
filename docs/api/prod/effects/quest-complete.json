@@ -37,7 +37,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/quest-complete.md",
   "claims": [
     {
@@ -46,7 +46,7 @@
       "section": "What it is",
       "text": "A trigger effect that completes a quest. A creator uses it to close a quest when an event or a flag shows its goal was reached, independent of the quest's own `completionCondition`.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -57,7 +57,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition` or `QuestTrigger`. `questId` is a `Quest` id. The quest's `onCompleteEffects` run when it completes (follow-up quests, events, rewards, an ending).",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -68,7 +68,7 @@
       "section": "Fields",
       "text": "The prod validator accepts quest-complete with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -79,7 +79,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -172,7 +172,7 @@
       "section": "Pitfalls",
       "text": "- No effect fails, abandons, expires or rejects a quest: `quest-fail`, `quest-abandon`, `quest-expire` and `quest-reject` are not in the validator's lists.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -183,7 +183,7 @@
       "section": "Pitfalls",
       "text": "- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false

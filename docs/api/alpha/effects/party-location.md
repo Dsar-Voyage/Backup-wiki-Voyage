@@ -46,7 +46,7 @@ Related facts from the wiki and field notes: [tested alpha v39 2026-12-09]
 - **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested alpha v39 2026-12-09]
 - **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested alpha v39 2026-12-09]
 - **The narrator can undo it** (alpha v39): when the turn's narration keeps the party where it was, the move does not stick, although same-turn state-phase conditions see the new place. Pair the move with a story note or an action that agrees with it. [tested alpha v39]
-- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-09]
+- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-10]
 
 ### Branch notes
 

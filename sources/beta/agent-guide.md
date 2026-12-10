@@ -24,11 +24,18 @@ For a world that already requires a newer environment, explain the incompatibili
 
 1. List owned worlds with `GET /worlds`.
 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.
-3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the component's authored fields. For an Area, also send the owning Location's `locationId`.
+3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component name as in `entities[id].components`: `"components":{"<Component>":{...}}`. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses:
+   - `Realm`: required `Name`, `Description`; optional `Discovery`
+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`
+   - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`
+   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`
+   - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`
 
-   `{"component":"Area","locationId":"V9gMc4Qr","data":{"name":"Lighthouse","description":"A tall tower.","paths":[]}}`
+   For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.
 
-   The server builds the entity, links an Area to its Location, and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and headers.
+   `{"component":"Area","locationId":"V9gMc4Qr","data":{},"components":{"Name":{"name":"Lighthouse"},"Description":{"text":"A tall tower."}}}`
+
+   The server creates the entity and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and headers.
 4. For full-document edits, start from a fresh download. Preserve `shortId`, the complete `initialGameState`, and existing IDs, including legacy name-like keys. To add an entity here, such as an owned child without a create operation (a quest objective), put it under any unused key and reference it by that key in the same document. You never need to choose an ID: unless the key is already a valid one (eight ASCII letters, digits, underscores, or hyphens), the server saves the entity under a generated ID, updates those references, and returns `data.entityIds`, which maps your key to that ID. Check with `POST /validate`, then save with `PUT /worlds/{shortId}` and `If-Match`.
 5. Read the world again to verify the finished changes. Publish only when the creator explicitly asks.
 
@@ -53,10 +60,11 @@ A stale `If-Match` fails with `412 revision_conflict`; re-read, reconcile, and r
 }
 ```
 
-- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. Its record fields belong inside `components.<Type>`.
+- Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. The type's own fields belong inside `components.<Type>`; each other component, such as `Name` or `Description`, is its own entry in `components`.
 - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.
 - References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.
-- Areas belong to locations. A Location lists its areas as `"areas": {"<areaId>": true}`, and every Area must be listed by a location; a save that leaves one unlisted is rejected.
+- Areas belong to locations. Set the Area’s `Area.parentLocation` to the Location’s entity ID.
+- Regions, Locations and Areas reference their parents with `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. Regions use whole-number `Region.gridPosition.x` and `Region.gridPosition.y`, with one region per cell per realm. Locations expose `Transform.position.x` and `Transform.position.y`. NPC placement uses `NPC.currentLocation` and `NPC.currentArea`. Faction presence uses `FactionPresence.factionIds` on the Region or Location. Location radius uses `CircleCollider2D.radius`, and Area paths use `PlacePaths.placeIds`. Reorder a Location’s Areas to change its first Area in `Location.entryAreaId`.
 - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.
 
 | Component | Replaces the old list | World definition (server adds `Template`) | Creator-editable |
@@ -66,7 +74,8 @@ A stale `If-Match` fails with `412 revision_conflict`; re-read, reconcile, and r
 | `Realm` | `realms` | no | yes |
 | `Region` | `regions` | no | yes |
 | `Location` | `locations` | no | yes |
-| `Area` | `unassignedAreas` | no | yes |
+| `Transform` | `sceneObjects` | no | no, server-managed |
+| `Area` | `areas` | no | yes |
 | `Faction` | `factions` | no | yes |
 | `NPC` | `npcs` | no | yes |
 | `WorldLore` | `worldLore` | no | yes |
@@ -93,9 +102,9 @@ Downloads are always in the current format. An upload in an older format is conv
 
 Full replacements preserve JSON key order. World lists are sorted by the `Order` component (`{"order": number}`). The order of `entities` keys has no meaning. Entities with no `Order` follow the sorted records. Omitting `Order` from an existing record preserves its position.
 
-To rearrange a world list without sending values, call `PATCH /worlds/{shortId}/order` with `If-Match` and `{"component":"NPC","keys":["J3xQ7kNp","B6mT9rLs"]}`. Listed entities come first, and unlisted entities keep their relative order afterward. Only entities that moved get a new `Order`. Send `path` or `component`, not both. A path naming a world list, such as `{"path":["npcs"]}`, is rejected with 400. Areas are ordered by their location, with the path form below.
+To rearrange a world list without sending values, call `PATCH /worlds/{shortId}/order` with `If-Match` and `{"component":"NPC","keys":["J3xQ7kNp","B6mT9rLs"]}`. Listed entities come first, and unlisted entities keep their relative order afterward. Only entities that moved get a new `Order`. Send `path` or `component`, not both. A path naming a world list, such as `{"path":["npcs"]}`, is rejected with 400. To reorder Areas within one Location, send `{"component":"Area","locationId":"V9gMc4Qr","keys":["Q2vN8xLc","T5hR1mWz"]}`.
 
-To rearrange object keys, send `{"path":["entities","V9gMc4Qr","components","Location","areas"],"keys":["Q2vN8xLc","T5hR1mWz"]}` instead. The path starts inside initialGameState and must reach an object that Creator Studio can see. Parent components hold their children's order, as `areas` does here. Arrays are not reorder targets. Integer-index object keys must remain in ascending numeric order. A concurrent change returns 412; download the latest draft before retrying.
+To rearrange object keys, send `path` and `keys`. The path starts inside initialGameState and must reach an object that Creator Studio can see. Arrays are not reorder targets. Integer-index object keys must remain in ascending numeric order. A concurrent change returns 412; download the latest draft before retrying.
 
 ## Game modes and world voices
 
@@ -136,12 +145,13 @@ Creator Studio chat, Studio agent conversations, agent runs, cancellation, chat 
 
 ## Playtests
 
-Hosted AI testers can play a frozen copy of an owned draft on accounts allowlisted for the playtest pilot. Your own agent cannot choose gameplay actions.
+Hosted AI testers play a frozen draft or continue a captured feedback game on accounts allowlisted for the playtest pilot. The hosted testers choose the gameplay actions.
 
 1. Call `POST /worlds/{shortId}/playtests/estimate` with the config below (no idempotency key needed). A test uses weekly usage if it covers the full test alongside active runs, or bought Credits if they cover it. The estimate's `payment` gives the maximum cost (`upTo`) and whether the test can start (`canStart`). For `source: usage`, show the share of `weeklyLimitMicros` when available. For `source: credits`, show the number of Credits.
 2. Start with `POST /worlds/{shortId}/playtests` and an `Idempotency-Key`. Example body: `{"mission":"Test the Warden level-15 title","persona":"questrunner","traitNames":["Warden"],"startingLevels":[14],"turnsPerTester":25,"stopWhen":{"type":"turn-limit"},"usageCapMicros":1000000}`. You may use `testers:[{"startingLevel":14}]` instead of `startingLevels`; never supply both. Optional `storyStartName` selects an authored start. The path supplies worldShortId. The response is 202 with the queued run in `data`.
-3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and the opening scene is free. The run's `usage.charge` shows `chargedTurns` and the amount `charged` in usage micros or Credits according to the source fixed at start.
-4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). Start **one level below** a level trigger: Lv 14 for a Lv 15 gate. Starting at or above the gate skips testing that crossing. Read findings, evidence key turns, and coverage tips before editing and running again. A key turn with `turn: 0` is the opening scene, before the tester's first move.
+   To continue a single-player report from this world, pass `fromFeedback: {feedbackId: "ABC123", state: "after"}` (`before` starts just before the reported turn). Use your own report or one shared with you as the world's creator. Omit `storyStartName` and use `traitNames: []`. Tester entries choose the number of copies. The snapshot supplies the character, level, world, and turn 0 story.
+3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and turn 0 is free. The run's `usage.charge` shows `chargedTurns` and the amount `charged` in usage micros or Credits according to the source fixed at start.
+4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). For draft runs, start one level below the gate, such as Lv 14 for a Lv 15 gate. Starting at or above the gate skips testing that crossing. Read findings, evidence key turns, and coverage tips before editing and running again. A key turn with `turn: 0` shows the story at the starting point, before the tester's first move.
 5. List recent runs with `GET /worlds/{shortId}/playtests?limit=20` (1–20). Stop with `POST /worlds/{shortId}/playtests/{runId}/stop` and an `Idempotency-Key`; each tester finishes its current turn.
 
 If `canStart` is false or start returns "Not enough weekly usage or Credits left", use fewer turns or testers.

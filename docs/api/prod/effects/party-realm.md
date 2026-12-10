@@ -34,7 +34,7 @@ Not tested yet: the effect with an unknown realm (discovery). Set region, locati
 ### Pitfalls
 
 - **Resulting region, location and area** are undocumented; test it and pair it with a more specific party effect. [tested prod v38 2026-12-09]
-- **Unknown id:** not probed for the effect. [validator 2026-12-09]
+- **Unknown id:** not probed for the effect. [validator 2026-12-10]
 - **Undiscovered realms** stay hidden until discovered (prod Oct 26 note), which may matter if the effect moves the party into one. [tested prod]
 
 ### Branch notes

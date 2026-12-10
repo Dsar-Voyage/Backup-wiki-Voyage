@@ -79,7 +79,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/location-image.md",
   "claims": [
     {
@@ -88,7 +88,7 @@
       "section": "What it is",
       "text": "Changes the picture of a location, or of one of its areas, during play. Use it for a town at night, in ruins or in a festival.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -99,7 +99,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. It overrides what is stored in the place's `images.establishingShot.imageUrl`. Region map art is not affected; there is no effect for it.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -110,7 +110,7 @@
       "section": "Fields",
       "text": "The beta validator accepts location-image with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -121,7 +121,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -211,7 +211,7 @@
       "section": "Pitfalls",
       "text": "- Off-site link or empty value: error `game-state.invariant.trigger-location-image-url`: \"location-image must use an official Latitude image-hosting URL.\" Use the full official link.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -222,7 +222,7 @@
       "section": "Pitfalls",
       "text": "- An `area` outside the location: error `game-state.invariant.trigger-location-image-area` (\"Area ... not found in location ...\"). Use an area id of that location.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -233,7 +233,7 @@
       "section": "Pitfalls",
       "text": "- A region id as `location`: warning \"references missing locations\".",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

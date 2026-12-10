@@ -379,9 +379,15 @@
       "fwRealm1": {
         "id": "fwRealm1",
         "components": {
-          "Realm": {
-            "name": "The Northern Strait",
-            "basicInfo": "A cold strait dotted with small islands.",
+          "Realm": {},
+          "Place": {},
+          "Name": {
+            "name": "The Northern Strait"
+          },
+          "Description": {
+            "text": "A cold strait dotted with small islands."
+          },
+          "Discovery": {
             "initialKnown": true
           }
         }
@@ -390,11 +396,20 @@
         "id": "fwRegn01",
         "components": {
           "Region": {
-            "name": "Gray Isle",
-            "basicInfo": "A rocky island of cliffs, sheep fields and one small harbor.",
-            "x": 0,
-            "y": 0,
-            "realm": "fwRealm1",
+            "parentRealm": "fwRealm1",
+            "gridPosition": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "Place": {},
+          "Name": {
+            "name": "Gray Isle"
+          },
+          "Description": {
+            "text": "A rocky island of cliffs, sheep fields and one small harbor."
+          },
+          "Discovery": {
             "initialKnown": true
           }
         }
@@ -403,15 +418,20 @@
         "id": "fwLoc001",
         "components": {
           "Location": {
-            "name": "Gray Point Lighthouse",
-            "basicInfo": "A whitewashed lighthouse on the island's northern cliff.",
-            "hiddenInfo": "The great lens is cracked. One more bad storm could shatter it.",
-            "x": 10,
-            "y": 10,
-            "region": "fwRegn01",
-            "areas": {
-              "fwArea01": true
-            },
+            "parentRegion": "fwRegn01",
+            "entryAreaId": "fwArea01"
+          },
+          "Place": {},
+          "Name": {
+            "name": "Gray Point Lighthouse"
+          },
+          "Description": {
+            "text": "A whitewashed lighthouse on the island's northern cliff."
+          },
+          "Secrets": {
+            "text": "The great lens is cracked. One more bad storm could shatter it."
+          },
+          "Discovery": {
             "initialKnown": true
           }
         }
@@ -420,9 +440,17 @@
         "id": "fwArea01",
         "components": {
           "Area": {
-            "name": "The Lamp Room",
-            "description": "A round glass room at the top of the tower that smells of lamp oil and salt.",
-            "paths": []
+            "parentLocation": "fwLoc001"
+          },
+          "Place": {},
+          "Name": {
+            "name": "The Lamp Room"
+          },
+          "Description": {
+            "text": "A round glass room at the top of the tower that smells of lamp oil and salt."
+          },
+          "PlacePaths": {
+            "placeIds": []
           }
         }
       },
@@ -1860,7 +1888,7 @@
         "custom": ""
       }
     },
-    "heroesVersion": 38,
-    "compatibilityRevision": 7
+    "heroesVersion": 39,
+    "compatibilityRevision": 3
   }
 }

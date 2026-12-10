@@ -21,11 +21,11 @@ A trigger effect that raises, lowers or sets one of the player's skills, and add
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `skill` names a `Skill` of the world. [validator 2026-12-09]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `skill` names a `Skill` of the world. [validator 2026-12-10]
 
 ### Shape
 
-The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-09]
+The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-10]
 
 Validated alone at the draft stage on prod, beta and alpha; a starter-world trigger with `"skill": "survival"` and `satisfyingPlayers` validated at draft and publish on all three (2026-12-08). [validator 2026-12-08]
 
@@ -44,7 +44,7 @@ Not tested yet: `target`. [not yet tested]
 
 - `player-skill` is not a condition type. Read skill levels with the `skill-value` condition. [tested prod v38 2026-12-09]
 - A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested). [tested prod v38 2026-12-09]
-- A string or object `value` fails with `game-state.schema.invalid-value`. [validator 2026-12-09]
+- A string or object `value` fails with `game-state.schema.invalid-value`. [validator 2026-12-10]
 
 ### Branch notes
 

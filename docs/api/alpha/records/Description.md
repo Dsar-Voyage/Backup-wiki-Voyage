@@ -36,16 +36,16 @@ Not tested yet: realm text; a region text test that asks about the region's look
 
 ## Pitfalls
 
-- An empty place role fails: "Region requires Description." (`game-state.entity.invariant`). [validator 2026-12-09]
+- An empty place role fails: "Region requires Description." (`game-state.entity.invariant`). [validator 2026-12-10]
 - Do not put hidden facts here. Prod keeps them in `hiddenInfo` and alpha in `Secrets`. The location text is shown to the player on cards and the loading screen. [tested alpha v39 2026-12-09]
-- Going over 4,000 characters passes the draft and fails at publish. [validator 2026-12-09]
+- Going over 4,000 characters passes the draft and fails at publish. [validator 2026-12-10]
 - Do not rely on the narrator repeating a location's text on arrival; put must-see details in the area text of the area the party arrives in, or in a story note. [tested alpha v39 2026-12-09]
 
 ## Branch notes
 
-- alpha: `Description.text` on places and factions (revisions 2 and 3). [validator 2026-12-09]
-- prod and beta: `basicInfo` on Realm, Region, Location and Faction; `description` on Area. [validator 2026-12-09]
-- NPC, quest, trait and other records keep their own `basicInfo` or `description` fields on alpha. [validator 2026-12-09]
+- alpha: `Description.text` on places and factions (revisions 2 and 3). [validator 2026-12-10]
+- prod and beta: `basicInfo` on Realm, Region, Location and Faction; `description` on Area. [validator 2026-12-10]
+- NPC, quest, trait and other records keep their own `basicInfo` or `description` fields on alpha. [validator 2026-12-10]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: location and area text narrated; location text on the loading screen and location cards; Heron Ferry text unused on arrival; region "lantern-boats" not seen.

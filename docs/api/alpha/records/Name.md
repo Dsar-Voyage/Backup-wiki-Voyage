@@ -33,15 +33,15 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 
 ## Pitfalls
 
-- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-09]
-- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-09]
+- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-10]
+- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-10]
 - Same-name areas: on alpha v39 the area in the party's current location won (2 of 2 turns). The older field notes note (v37, prod) saw a trip by name land in another location's same-name area. Give areas distinct names when a player might name one from elsewhere. [tested alpha v39]
 
 ## Branch notes
 
-- alpha: separate `Name` component (`name`). [validator 2026-12-09]
-- prod and beta: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component. [validator 2026-12-09]
-- Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`. [validator 2026-12-09]
+- alpha: separate `Name` component (`name`). [validator 2026-12-10]
+- prod and beta: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component. [validator 2026-12-10]
+- Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`. [validator 2026-12-10]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: names in header, map, cards and journal; "I walk to The Old Well." from two locations reached each location's own well (header, narration and `party-area` logger agreed).

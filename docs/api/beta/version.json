@@ -9,8 +9,8 @@
       "heroesVersion": 38
     },
     "targetVersion": {
-      "compatibilityRevision": 7,
-      "heroesVersion": 38
+      "compatibilityRevision": 3,
+      "heroesVersion": 39
     }
   }
 }

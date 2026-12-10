@@ -20,14 +20,14 @@ Checks whether an NPC is in the current scene (on the scene strip). Use it to re
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-10]
 
 ### Shape
 
-- `type`: `"npc-in-scene"`. [validator 2026-12-09]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-09]
-- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-09]
-- `value`: boolean, required. [validator 2026-12-09]
+- `type`: `"npc-in-scene"`. [validator 2026-12-10]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-10]
+- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-10]
+- `value`: boolean, required. [validator 2026-12-10]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -43,7 +43,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 - Checking an NPC by name in a script on v38: keys are ids. Fix: use the id. [tested prod v38 2026-12-09]
 - A state-phase check after the story misses newly placed NPCs. Fix: react in the next turn's planning phase. [tested prod v38 2026-12-09]
-- `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-09]
+- `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-10]
 
 ### Branch notes
 

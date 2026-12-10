@@ -15,20 +15,22 @@ A location is a named place on a region's map, such as a town, a ship or a dunge
 - Referenced by `NPC.currentLocation`, `StoryStart.locations`, `Quest.questLocation`; effects `location-hidden`, `location-move`, `location-image`, `known-entity`, `party-location`; conditions `party-location`, `known-entity`. [official]
 ### Fields
 
-- <a id="f-record-Location-basicInfo"></a>`basicInfo` (string; required [validator]; seen in 340 surveyed records [survey]): 4,000 at publish, 6,000 in a draft.
-- <a id="f-record-Location-name"></a>`name` (string; required [validator]; seen in 340 surveyed records [survey])
-- <a id="f-record-Location-region"></a>`region` (string; required [validator]; seen in 340 surveyed records [survey]): Region id.
-- <a id="f-record-Location-x"></a>`x` (number; required [validator]; seen in 340 surveyed records [survey]): Finite numbers; local to the region.
-- <a id="f-record-Location-y"></a>`y` (number; required [validator]; seen in 340 surveyed records [survey]): Finite numbers; local to the region.
-- <a id="f-record-Location-areas"></a>`areas` (object; optional; seen in 340 surveyed records [survey]): An unlisted Area is an error on prod and beta.
-- <a id="f-record-Location-complexityType"></a>`complexityType` (string; optional; seen in 340 surveyed records [survey]): Not explained. Alpha: `DetailGeneration`.
-- <a id="f-record-Location-detailType"></a>`detailType` (string; optional; seen in 340 surveyed records [survey]): Not explained.
-- <a id="f-record-Location-factions"></a>`factions` (array; optional; seen in 316 surveyed records [survey]): Bad id = warning.
-- <a id="f-record-Location-hiddenInfo"></a>`hiddenInfo` (string; optional; seen in 340 surveyed records [survey]): 4,000 / 6,000.
-- <a id="f-record-Location-images"></a>`images` (object; optional; seen in 316 surveyed records [survey])
-- <a id="f-record-Location-initialKnown"></a>`initialKnown` (boolean; optional; seen in 340 surveyed records [survey])
-- <a id="f-record-Location-radius"></a>`radius` (number; optional; seen in 340 surveyed records [survey]): Not explained by any source. Alpha: `CircleCollider2D.radius`.
+- <a id="f-record-Location-entryAreaId"></a>`entryAreaId` (string; optional; seen in 324 surveyed records [survey])
+- <a id="f-record-Location-parentRegion"></a>`parentRegion` (string; optional; seen in 340 surveyed records [survey])
+- <a id="f-record-Location-name"></a>`name` (string; optional)
+- <a id="f-record-Location-basicInfo"></a>`basicInfo` (string; optional): 4,000 at publish, 6,000 in a draft.
+- <a id="f-record-Location-x"></a>`x` (number; optional): Finite numbers; local to the region.
+- <a id="f-record-Location-y"></a>`y` (number; optional): Finite numbers; local to the region.
+- <a id="f-record-Location-region"></a>`region` (string; optional): Region id.
+- <a id="f-record-Location-areas"></a>`areas` (`{ "<areaId>": true }`; optional): An unlisted Area is an error on prod and beta.
+- <a id="f-record-Location-hiddenInfo"></a>`hiddenInfo` (string; optional): 4,000 / 6,000.
+- <a id="f-record-Location-initialKnown"></a>`initialKnown` (boolean; optional)
 - <a id="f-record-Location-hidden"></a>`hidden` (boolean; optional): Locations only; unknown-field warning on every other record type.
+- <a id="f-record-Location-factions"></a>`factions` (array of faction ids; optional): Bad id = warning.
+- <a id="f-record-Location-radius"></a>`radius` (number; optional): Not explained by any source. Alpha: `CircleCollider2D.radius`.
+- <a id="f-record-Location-complexityType"></a>`complexityType` (string; optional): Not explained. Alpha: `DetailGeneration`.
+- <a id="f-record-Location-detailType"></a>`detailType` (string; optional): Not explained.
+- Required companion components: Location requires Place.; Location requires Name.; Location requires Description.; Location requires Transform. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -38,16 +40,33 @@ Starter example (validated with the starter world) [validator]:
   "id": "loc00001",
   "components": {
    "Location": {
-    "name": "Gullhaven",
-    "basicInfo": "A small fishing town on stilts.",
-    "hiddenInfo": "The innkeeper smuggles salt.",
-    "x": 10,
-    "y": 10,
-    "region": "regn0001",
-    "areas": {
-     "area0001": true,
-     "area0002": true
-    }
+    "parentRegion": "regn0001",
+    "entryAreaId": "area0001"
+   },
+   "Place": {},
+   "Name": {
+    "name": "Gullhaven"
+   },
+   "Description": {
+    "text": "A small fishing town on stilts."
+   },
+   "Discovery": {
+    "initialKnown": true
+   },
+   "Secrets": {
+    "text": "The innkeeper smuggles salt."
+   },
+   "DetailGeneration": {
+    "complexityType": "simple",
+    "detailType": "basic"
+   },
+   "CircleCollider2D": {
+    "radius": 1
+   },
+   "FactionPresence": {
+    "factionIds": [
+     "fact0001"
+    ]
    }
   }
  }
@@ -56,7 +75,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Alpha: `entryAreaId` (string, area id; survey 316 of 340). A wrong id is an error: `game-state.invariant.location-entry-area` "Entry area ... must be a direct Area child of ...". [validator 2026-12-09]
+Alpha: `entryAreaId` (string, area id; survey 316 of 340). A wrong id is an error: `game-state.invariant.location-entry-area` "Entry area ... must be a direct Area child of ...". [validator 2026-12-10]
 
 Example (the starter location, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -108,12 +127,12 @@ Not tested yet: `Location.radius` in play, what `complexityType` and `detailType
 
 ### Pitfalls
 
-- If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."): the start becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-09]
-- `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. Use the id, not the name. `z` is unknown. [validator 2026-12-09]
-- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-09]
+- If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."): the start becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-10]
+- `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. Use the id, not the name. `z` is unknown. [validator 2026-12-10]
+- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-10]
 - Area names must be unique across the world (field notes v37). [tested v37] [retest due]
-- Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-09]
-- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See `Transform` record. [validator 2026-12-09]
+- Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-10]
+- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See `Transform` record. [validator 2026-12-10]
 
 ### Branch notes
 

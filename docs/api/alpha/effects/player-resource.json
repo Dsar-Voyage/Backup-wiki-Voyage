@@ -99,7 +99,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/player-resource.md",
   "claims": [
     {
@@ -108,7 +108,7 @@
       "section": "What it is",
       "text": "A trigger effect that changes the player's current value of a resource such as health, stamina or mana. A creator uses it for healing, costs and refills that the narrator does not handle.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -119,7 +119,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `resource` is the id of a `Resource` record; the blank world has one, `health`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -130,7 +130,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts player-resource with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -141,7 +141,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -207,7 +207,7 @@
       "section": "Pitfalls",
       "text": "- Resource ids are case-sensitive in references: `\"Health\"` validates but warns `invalid-reference` (\"references missing resources\"); `\"health\"` is clean.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

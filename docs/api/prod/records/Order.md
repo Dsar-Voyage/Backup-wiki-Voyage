@@ -39,7 +39,7 @@ Not tested yet: the PATCH order endpoint and area ordering. [not yet tested]
 
 ## Branch notes
 
-- Same marker on all branches; area ordering differs (see Shape). [validator 2026-12-09]
+- Same marker on all branches; area ordering differs (see Shape). [validator 2026-12-10]
 
 Evidence:
 - Official agent guide "JSON key order" and OpenAPI `PATCH /worlds/{shortId}/order`, all branches, fetched Dec 8, 2026.

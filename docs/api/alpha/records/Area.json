@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-09T23:00:08Z",
+  "last_checked": "2026-12-10T02:18:59Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -481,77 +481,11 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "Area",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Area.paths"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Area.description"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Area requires Description.",
-                "path": "$.entities.PrObE001.components.Area"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Area requires Name.",
-                "path": "$.entities.PrObE001.components.Area"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Area requires Place.",
-                "path": "$.entities.PrObE001.components.Area"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Area requires Transform.",
-                "path": "$.entities.PrObE001.components.Area"
-              },
-              {
-                "code": "game-state.invariant.place-role",
-                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-                "path": "$.entities.PrObE001.components.Place"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],
-        "changed": [
-          {
-            "name": "Area",
-            "changes": [
-              {
-                "path": "$.old_list",
-                "parts": [
-                  "old_list"
-                ],
-                "kind": "changed",
-                "before_exists": true,
-                "after_exists": true,
-                "before": "unassignedAreas",
-                "after": "areas"
-              }
-            ]
-          }
-        ]
+        "changed": []
       }
     }
   },

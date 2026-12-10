@@ -56,7 +56,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/party-next-step-set.md",
   "claims": [
     {
@@ -65,7 +65,7 @@
       "section": "What it is",
       "text": "Sets the party's \"Next Step\" line, the current objective players see above the action box. It works without a quest id.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -87,7 +87,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts party-next-step-set with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -98,7 +98,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -142,7 +142,7 @@
       "section": "Pitfalls",
       "text": "- Both fields are required; leaving out `source` or `text` fails the shape.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -153,7 +153,7 @@
       "section": "Pitfalls",
       "text": "- No text length limit was probed for this field; keep the line short and test long text before relying on it.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

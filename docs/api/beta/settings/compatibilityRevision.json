@@ -2,8 +2,8 @@
   "branch": "beta",
   "key": "compatibilityRevision",
   "path": "initialGameState.compatibilityRevision",
-  "default": 7,
-  "last_checked": "2026-12-09T23:00:05Z",
+  "default": 3,
+  "last_checked": "2026-12-10T02:18:57Z",
   "field_survey": {
     "branch": "beta",
     "available_for_this_branch": true,
@@ -13,8 +13,7 @@
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
-    "prod->beta": [],
-    "beta->alpha": [
+    "prod->beta": [
       {
         "path": "$.initialGameState.compatibilityRevision",
         "parts": [
@@ -27,7 +26,8 @@
         "before": 7,
         "after": 3
       }
-    ]
+    ],
+    "beta->alpha": []
   },
   "links": {
     "html": "../../../beta/settings/compatibilityRevision.html"

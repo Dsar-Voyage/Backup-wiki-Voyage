@@ -127,7 +127,7 @@ Official default [official]:
 
 ### Shape
 
-Tier fields (probed limits): `displayName` string 0-48 characters; `color` six-digit hex; `description` 1-2000 characters; `rarityGuidance` 1-2000 characters; `generationAllowed` boolean; `valueRange` `{ min, max }` in world currency; `bonusPolicy.initialMaximumPicks` optional number. [validator 2026-12-09]
+Tier fields (probed limits): `displayName` string 0-48 characters; `color` six-digit hex; `description` 1-2000 characters; `rarityGuidance` 1-2000 characters; `generationAllowed` boolean; `valueRange` `{ min, max }` in world currency; `bonusPolicy.initialMaximumPicks` optional number. [validator 2026-12-10]
 
 Validator answers (2026-12-08, prod/beta/alpha, draft and publish): `itemSettings` without `tiers` is an `item-tier` error "Item tiers must be an object."; `"tiers": {}` is an `item-tier` error "Configure between 1 and 10 item tiers."; no `itemSettings` at all is two `game-state.schema.invalid-value` errors on `$.itemSettings`. An item whose `tier` is not configured is only a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."). Adding a category (`"Relic"`) and a slot (`{ "slot": "ring", "category": "Armor", "quantity": 2 }`) validated. `itemValueVariation`, `lootValueMultiplier` and `lootValueVariability` are retired and draw `game-state.schema.unknown-field`. [validator 2026-12-08]
 
@@ -162,8 +162,8 @@ Not tested yet: where `currencyName` shows (not in the inventory), `valueRange` 
 
 ### Pitfalls
 
-- **No `tiers`** fails validation. A world rebuilt from an older download lacks the migrated tiers; copy in the four default tiers. [validator 2026-12-09]
-- **Empty `currencyName`** validates but earlier bugs gave blank new items and placeholder descriptions (Prod Nov 13, Alpha Nov 13). Keep it filled. [validator 2026-12-09]
+- **No `tiers`** fails validation. A world rebuilt from an older download lacks the migrated tiers; copy in the four default tiers. [validator 2026-12-10]
+- **Empty `currencyName`** validates but earlier bugs gave blank new items and placeholder descriptions (Prod Nov 13, Alpha Nov 13). Keep it filled. [validator 2026-12-10]
 - **An item's `category` or `slot`** must match these lists exactly. [tested prod v38 2026-12-09]
 - **Unknown tier on an item** only warns and the item becomes "unclassified"; fix the key. [tested prod v38 2026-12-09]
 - **Retired fields** (`itemValueVariation` and the two loot fields) are warnings only. [tested prod v38 2026-12-09]

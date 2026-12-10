@@ -44,7 +44,7 @@ Live observations on prod (the same art fields): in tester runs on default displ
 
 ## Branch notes
 
-- alpha: `SceneImages` component (revisions 2 and 3). prod and beta: `images` object on Region (`map`), Location and Area (`establishingShot`). [validator 2026-12-09]
+- alpha: `SceneImages` component (revisions 2 and 3). prod and beta: `images` object on Region (`map`), Location and Area (`establishingShot`). [validator 2026-12-10]
 
 Evidence:
 - `POST /validate` on alpha, revision 3, Dec 9, 2026 (test-world build notes): crop without `imageUrl` valid.

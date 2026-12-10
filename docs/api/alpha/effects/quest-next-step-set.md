@@ -35,12 +35,12 @@ Not tested yet: `source: "narrative-event"` on a quest, and the effect without `
 ### Pitfalls
 
 - The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event. [tested prod v38 2026-12-09]
-- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-09]
+- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-10]
 - Without a quest, use `party-next-step-set`. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-09]
+Same shape on prod, beta and alpha. [validator 2026-12-10]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (required fields and enum).

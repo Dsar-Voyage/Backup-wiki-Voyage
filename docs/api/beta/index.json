@@ -2,8 +2,8 @@
   "branch": "beta",
   "version": {
     "document": {
-      "heroesVersion": 38,
-      "compatibilityRevision": 7
+      "heroesVersion": 39,
+      "compatibilityRevision": 3
     },
     "savedVersion": {
       "compatibilityRevision": 0,
@@ -15,14 +15,14 @@
         "heroesVersion": 38
       },
       "targetVersion": {
-        "compatibilityRevision": 7,
-        "heroesVersion": 38
+        "compatibilityRevision": 3,
+        "heroesVersion": 39
       }
     },
     "apiVersion": "1.5.0-preview",
-    "last_checked": "2026-12-09T23:00:05Z"
+    "last_checked": "2026-12-10T02:18:57Z"
   },
-  "last_checked": "2026-12-09T23:00:05Z",
+  "last_checked": "2026-12-10T02:18:57Z",
   "last_built_utc": "2026-12-10",
   "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation_note": "validation is the official validator’s verdict on this branch’s blank world (skeleton.json), not on the starter world or the examples.",

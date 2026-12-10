@@ -6,90 +6,82 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-09T23:00:05Z",
-  "required_fields": [
+  "last_checked": "2026-12-10T02:18:57Z",
+  "required_fields": [],
+  "required_companions": [
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Location.name"
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Place.",
+      "path": "$.entities.PrObE001.components.Location"
     },
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Location.basicInfo"
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Name.",
+      "path": "$.entities.PrObE001.components.Location"
     },
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Location.x"
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Description.",
+      "path": "$.entities.PrObE001.components.Location"
     },
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Location.y"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Location.region"
+      "code": "game-state.entity.invariant",
+      "message": "Location requires Transform.",
+      "path": "$.entities.PrObE001.components.Location"
     }
   ],
-  "required_companions": [],
   "other_findings": [
     {
-      "code": "game-state.invariant.invalid-map-number",
-      "message": "x must be a finite number.",
-      "path": "$.entities.PrObE001.components.Location.x"
-    },
-    {
-      "code": "game-state.invariant.invalid-map-number",
-      "message": "y must be a finite number.",
-      "path": "$.entities.PrObE001.components.Location.y"
+      "code": "game-state.invariant.place-role",
+      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+      "path": "$.entities.PrObE001.components.Place"
     }
   ],
-  "warnings": [],
+  "warnings": [
+    {
+      "code": "game-state.invariant.invalid-reference",
+      "message": "Location \"PrObE001\" needs a containing Region.",
+      "path": "$.entities.PrObE001.components.Location.parentRegion"
+    }
+  ],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty Location component",
     "valid": false,
     "errors": [
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Location.name"
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Place.",
+        "path": "$.entities.PrObE001.components.Location"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Location.basicInfo"
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Name.",
+        "path": "$.entities.PrObE001.components.Location"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Location.x"
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Description.",
+        "path": "$.entities.PrObE001.components.Location"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Location.y"
+        "code": "game-state.entity.invariant",
+        "message": "Location requires Transform.",
+        "path": "$.entities.PrObE001.components.Location"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Location.region"
-      },
-      {
-        "code": "game-state.invariant.invalid-map-number",
-        "message": "x must be a finite number.",
-        "path": "$.entities.PrObE001.components.Location.x"
-      },
-      {
-        "code": "game-state.invariant.invalid-map-number",
-        "message": "y must be a finite number.",
-        "path": "$.entities.PrObE001.components.Location.y"
+        "code": "game-state.invariant.place-role",
+        "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+        "path": "$.entities.PrObE001.components.Place"
       }
     ],
-    "warnings": []
+    "warnings": [
+      {
+        "code": "game-state.invariant.invalid-reference",
+        "message": "Location \"PrObE001\" needs a containing Region.",
+        "path": "$.entities.PrObE001.components.Location.parentRegion"
+      }
+    ]
   },
   "blank_world_records": {},
   "allowed_values": {},
@@ -98,16 +90,33 @@
       "id": "loc00001",
       "components": {
         "Location": {
-          "name": "Gullhaven",
-          "basicInfo": "A small fishing town on stilts.",
-          "hiddenInfo": "The innkeeper smuggles salt.",
-          "x": 10,
-          "y": 10,
-          "region": "regn0001",
-          "areas": {
-            "area0001": true,
-            "area0002": true
-          }
+          "parentRegion": "regn0001",
+          "entryAreaId": "area0001"
+        },
+        "Place": {},
+        "Name": {
+          "name": "Gullhaven"
+        },
+        "Description": {
+          "text": "A small fishing town on stilts."
+        },
+        "Discovery": {
+          "initialKnown": true
+        },
+        "Secrets": {
+          "text": "The innkeeper smuggles salt."
+        },
+        "DetailGeneration": {
+          "complexityType": "simple",
+          "detailType": "basic"
+        },
+        "CircleCollider2D": {
+          "radius": 1
+        },
+        "FactionPresence": {
+          "factionIds": [
+            "fact0001"
+          ]
         }
       }
     }
@@ -120,7 +129,7 @@
     {
       "record": "Location",
       "component": "Location",
-      "field": "region",
+      "field": "parentRegion",
       "shape": "string",
       "example_value_ids": [
         "regn0001"
@@ -130,43 +139,40 @@
       ],
       "validator": [
         {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.loc00001.components.Location.region",
-          "message": "Invalid region \"zzZZ9999\" at entities > loc00001 > region. Allowed IDs: Saltmarsh Coast (regn0001)."
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Location.parentRegion",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Region or remove this reference."
         }
       ],
       "verdict": {
         "draft": {
-          "valid": true,
-          "errors": 0,
+          "valid": false,
+          "errors": 2,
           "warnings": 1
         },
         "publish": {
-          "valid": true,
-          "errors": 0,
+          "valid": false,
+          "errors": 2,
           "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
       },
-      "allowed_ids_named": [
-        "regn0001"
-      ],
+      "allowed_ids_named": [],
       "checked": true
     },
     {
       "record": "Location",
       "component": "Location",
-      "field": "areas.{id}",
-      "shape": "map",
+      "field": "entryAreaId",
+      "shape": "string",
       "example_value_ids": [
-        "area0001",
-        "area0002"
+        "area0001"
       ],
       "example_targets": [
         "Area"
@@ -174,25 +180,75 @@
       "validator": [
         {
           "severity": "error",
-          "code": "game-state.invariant.entity-reference",
-          "path": "$.entities.loc00001.components.Location.areas.zzZZ9999",
-          "message": "Entity reference \"zzZZ9999\" has no record in GameState.entities."
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Area or remove this reference."
+        },
+        {
+          "severity": "error",
+          "code": "game-state.invariant.location-entry-area",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "Entry area \"zzZZ9999\" must be a direct Area child of \"loc00001\"."
         }
       ],
       "verdict": {
         "draft": {
           "valid": false,
-          "errors": 3,
+          "errors": 2,
           "warnings": 0
         },
         "publish": {
           "valid": false,
-          "errors": 3,
+          "errors": 2,
           "warnings": 0,
           "mentions_bad_id": [
             {
               "severity": "error",
-              "code": "game-state.invariant.entity-reference"
+              "code": "game-state.entity.invariant"
+            },
+            {
+              "severity": "error",
+              "code": "game-state.invariant.location-entry-area"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Location",
+      "component": "FactionPresence",
+      "field": "factionIds",
+      "shape": "list",
+      "example_value_ids": [
+        "fact0001"
+      ],
+      "example_targets": [
+        "Faction"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
@@ -202,6 +258,46 @@
     }
   ],
   "links_in": [
+    {
+      "record": "Area",
+      "component": "Area",
+      "field": "parentLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.area0001.components.Area.parentLocation",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Location or remove this reference."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
     {
       "record": "NPC",
       "component": "NPC",
@@ -321,134 +417,16 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "areas": {
-        "count": 340,
+      "entryAreaId": {
+        "count": 324,
         "types": {
-          "object": 340
+          "string": 324
         }
       },
-      "areas.{id}": {
-        "count": 1946,
-        "types": {
-          "boolean": 1946
-        }
-      },
-      "basicInfo": {
+      "parentRegion": {
         "count": 340,
         "types": {
           "string": 340
-        }
-      },
-      "complexityType": {
-        "count": 340,
-        "types": {
-          "string": 340
-        },
-        "values": {
-          "complex": 310,
-          "simple": 30
-        }
-      },
-      "detailType": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "factions": {
-        "count": 316,
-        "types": {
-          "array": 316
-        }
-      },
-      "hiddenInfo": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "images": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot.crop": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot.crop.focus": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot.crop.focus.x": {
-        "count": 316,
-        "types": {
-          "number": 316
-        }
-      },
-      "images.establishingShot.crop.focus.y": {
-        "count": 316,
-        "types": {
-          "number": 316
-        }
-      },
-      "images.establishingShot.crop.zoom": {
-        "count": 316,
-        "types": {
-          "number": 316
-        }
-      },
-      "images.establishingShot.imageUrl": {
-        "count": 316,
-        "types": {
-          "string": 316
-        }
-      },
-      "initialKnown": {
-        "count": 340,
-        "types": {
-          "boolean": 340
-        }
-      },
-      "name": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "radius": {
-        "count": 340,
-        "types": {
-          "number": 340
-        }
-      },
-      "region": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "x": {
-        "count": 340,
-        "types": {
-          "number": 340
-        }
-      },
-      "y": {
-        "count": 340,
-        "types": {
-          "number": 340
         }
       }
     },
@@ -457,14 +435,6 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "Location",
@@ -546,6 +516,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

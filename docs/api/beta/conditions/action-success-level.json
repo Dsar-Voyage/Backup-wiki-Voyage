@@ -64,7 +64,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/conditions/action-success-level.md",
   "claims": [
     {
@@ -73,7 +73,7 @@
       "section": "What it is",
       "text": "Reacts to the tier of the player's current skill check (for example Great Success). Use it to give different story notes or effects for a failed, mixed or critical result. It targets the player whose check produced the result.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -84,7 +84,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). Tier names come from `successLevelSettings` (see skill-checks).",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -95,7 +95,7 @@
       "section": "Fields",
       "text": "The beta validator accepts action-success-level with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -106,7 +106,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -117,7 +117,7 @@
       "section": "Shape",
       "text": "- `type`: `\"action-success-level\"`.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -128,7 +128,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -139,7 +139,7 @@
       "section": "Shape",
       "text": "- `value`: string, optional. A tier name from `successLevelSettings.tiers`, matched by name, not id. A number or `true` is a schema error. A missing value or an unknown name draws the warning `inactive-success-level-condition` (\"No matching tier; this condition is inactive until a tier with this name exists.\").",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -150,7 +150,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -227,7 +227,7 @@
       "section": "Pitfalls",
       "text": "- Value is the tier name, not the id. `\"great-success\"` (the id) validated with warning `inactive-success-level-condition`; `\"Great Success\"` and `\"great success\"` both matched cleanly. Fix: use the name.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -238,7 +238,7 @@
       "section": "Pitfalls",
       "text": "- Combining with `story` or `story-text` is the error `game-state.invariant.trigger-action-success-level-story` (\"Put the story check on a separate trigger.\"). `action` and `action-text` on the same trigger validated.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -249,7 +249,7 @@
       "section": "Pitfalls",
       "text": "- Renaming a tier leaves triggers inactive with only a warning. Fix: update every trigger that names it.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

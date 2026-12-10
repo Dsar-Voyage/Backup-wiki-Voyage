@@ -379,9 +379,16 @@
       "realm001": {
         "id": "realm001",
         "components": {
-          "Realm": {
-            "name": "The Known Lands",
-            "basicInfo": "The only realm in this starter world."
+          "Realm": {},
+          "Place": {},
+          "Name": {
+            "name": "The Known Lands"
+          },
+          "Description": {
+            "text": "The only realm in this starter world."
+          },
+          "Discovery": {
+            "initialKnown": true
           }
         }
       },
@@ -389,14 +396,21 @@
         "id": "regn0001",
         "components": {
           "Region": {
-            "name": "Saltmarsh Coast",
-            "basicInfo": "A windy coast of marsh and fishing villages.",
-            "x": 0,
-            "y": 0,
-            "realm": "realm001",
-            "factions": [
-              "fact0001"
-            ]
+            "parentRealm": "realm001",
+            "gridPosition": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "Place": {},
+          "Name": {
+            "name": "Saltmarsh Coast"
+          },
+          "Description": {
+            "text": "A windy coast of marsh and fishing villages."
+          },
+          "Discovery": {
+            "initialKnown": true
           }
         }
       },
@@ -404,16 +418,33 @@
         "id": "loc00001",
         "components": {
           "Location": {
-            "name": "Gullhaven",
-            "basicInfo": "A small fishing town on stilts.",
-            "hiddenInfo": "The innkeeper smuggles salt.",
-            "x": 10,
-            "y": 10,
-            "region": "regn0001",
-            "areas": {
-              "area0001": true,
-              "area0002": true
-            }
+            "parentRegion": "regn0001",
+            "entryAreaId": "area0001"
+          },
+          "Place": {},
+          "Name": {
+            "name": "Gullhaven"
+          },
+          "Description": {
+            "text": "A small fishing town on stilts."
+          },
+          "Discovery": {
+            "initialKnown": true
+          },
+          "Secrets": {
+            "text": "The innkeeper smuggles salt."
+          },
+          "DetailGeneration": {
+            "complexityType": "simple",
+            "detailType": "basic"
+          },
+          "CircleCollider2D": {
+            "radius": 1
+          },
+          "FactionPresence": {
+            "factionIds": [
+              "fact0001"
+            ]
           }
         }
       },
@@ -421,9 +452,17 @@
         "id": "area0001",
         "components": {
           "Area": {
-            "name": "The Docks",
-            "description": "Creaking piers and drying nets.",
-            "paths": [
+            "parentLocation": "loc00001"
+          },
+          "Place": {},
+          "Name": {
+            "name": "The Docks"
+          },
+          "Description": {
+            "text": "Creaking piers and drying nets."
+          },
+          "PlacePaths": {
+            "placeIds": [
               "area0002"
             ]
           }
@@ -433,9 +472,17 @@
         "id": "area0002",
         "components": {
           "Area": {
-            "name": "The Lantern Inn",
-            "description": "A warm inn above the harbor.",
-            "paths": [
+            "parentLocation": "loc00001"
+          },
+          "Place": {},
+          "Name": {
+            "name": "The Lantern Inn"
+          },
+          "Description": {
+            "text": "A warm inn above the harbor."
+          },
+          "PlacePaths": {
+            "placeIds": [
               "area0001"
             ]
           }
@@ -445,9 +492,16 @@
         "id": "fact0001",
         "components": {
           "Faction": {
-            "name": "Net Menders' Guild",
-            "basicInfo": "The fishers' guild that runs the town.",
             "factionType": "minor"
+          },
+          "Name": {
+            "name": "Net Menders' Guild"
+          },
+          "Description": {
+            "text": "The fishers' guild that runs the town."
+          },
+          "Discovery": {
+            "initialKnown": true
           }
         }
       },
@@ -2043,7 +2097,7 @@
         "custom": ""
       }
     },
-    "heroesVersion": 38,
-    "compatibilityRevision": 7
+    "heroesVersion": 39,
+    "compatibilityRevision": 3
   }
 }

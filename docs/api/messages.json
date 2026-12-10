@@ -39,6 +39,7 @@
       "code": "game-state.entity.invariant",
       "severity": "error",
       "branches": [
+        "beta",
         "alpha"
       ],
       "meaning": "A v39 record is missing a companion component, or a link points at a record without the component it needs (for example Transform).",
@@ -48,144 +49,168 @@
         {
           "message": "\"zzZZ9999\" does not exist. Choose an existing Area or remove this reference.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "\"zzZZ9999\" does not exist. Choose an existing Location or remove this reference.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "\"zzZZ9999\" does not exist. Choose an existing Realm or remove this reference.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "\"zzZZ9999\" does not exist. Choose an existing Region or remove this reference.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Area requires Description.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Area requires Name.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Area requires Place.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Area requires Transform.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Faction requires Description.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Faction requires Name.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Location requires Description.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Location requires Name.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Location requires Place.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Location requires Transform.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Realm requires Description.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Realm requires Name.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Realm requires Place.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Realm requires Transform.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Region requires Description.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Region requires Name.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Region requires Place.",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Region requires Transform.",
           "branches": [
+            "beta",
             "alpha"
           ]
         }
@@ -193,7 +218,9 @@
       "message_recorded": true,
       "sources": [
         "sources/alpha/examples/links.json",
-        "sources/alpha/probes/"
+        "sources/alpha/probes/",
+        "sources/beta/examples/links.json",
+        "sources/beta/probes/"
       ]
     },
     {
@@ -288,8 +315,7 @@
       "code": "game-state.invariant.entity-reference",
       "severity": "error",
       "branches": [
-        "prod",
-        "beta"
+        "prod"
       ],
       "meaning": "A map key names a record that does not exist (seen on a Location’s areas).",
       "fix": "Add the missing record or remove the key.",
@@ -298,14 +324,12 @@
         {
           "message": "Entity reference \"zzZZ9999\" has no record in GameState.entities.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         }
       ],
       "message_recorded": true,
       "sources": [
-        "sources/beta/examples/links.json",
         "sources/prod/examples/links.json"
       ]
     },
@@ -313,8 +337,7 @@
       "code": "game-state.invariant.invalid-map-number",
       "severity": "error",
       "branches": [
-        "prod",
-        "beta"
+        "prod"
       ],
       "meaning": "A map position is not a number.",
       "fix": "Set x and y to finite numbers.",
@@ -323,21 +346,18 @@
         {
           "message": "x must be a finite number.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "y must be a finite number.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         }
       ],
       "message_recorded": true,
       "sources": [
-        "sources/beta/probes/",
         "sources/prod/probes/"
       ]
     },
@@ -379,6 +399,7 @@
       "code": "game-state.invariant.location-entry-area",
       "severity": "error",
       "branches": [
+        "beta",
         "alpha"
       ],
       "meaning": "A v39 Location’s entry area is not one of its own Area children.",
@@ -388,13 +409,15 @@
         {
           "message": "Entry area \"zzZZ9999\" must be a direct Area child of \"loc00001\".",
           "branches": [
+            "beta",
             "alpha"
           ]
         }
       ],
       "message_recorded": true,
       "sources": [
-        "sources/alpha/examples/links.json"
+        "sources/alpha/examples/links.json",
+        "sources/beta/examples/links.json"
       ]
     },
     {
@@ -455,6 +478,7 @@
       "code": "game-state.invariant.place-role",
       "severity": "error",
       "branches": [
+        "beta",
         "alpha"
       ],
       "meaning": "A v39 place needs a Place component and exactly one place role. Up to compatibility revision 2 it also needed a Transform; on revision 3 (alpha, 2026-12-09) the server manages Transform and a missing Place is reported as “Realm requires Place.” (game-state.entity.invariant).",
@@ -464,13 +488,15 @@
         {
           "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
           "branches": [
+            "beta",
             "alpha"
           ]
         }
       ],
       "message_recorded": true,
       "sources": [
-        "sources/alpha/probes/"
+        "sources/alpha/probes/",
+        "sources/beta/probes/"
       ]
     },
     {
@@ -2582,100 +2608,88 @@
           ]
         },
         {
+          "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+          "branches": [
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.x but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting number at entities.PrObE001.components.Location.0.0.0.0.0.y but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.basicInfo but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.name but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Location.0.0.0.0.0.region but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Realm.0.0.name but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.basicInfo but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
-          "branches": [
-            "alpha"
+            "prod"
           ]
         }
       ],
@@ -3110,13 +3124,6 @@
       "article": null,
       "messages": [
         {
-          "message": "Invalid paths \"zzZZ9999\" at entities > area0001 > paths. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
-          "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
           "message": "x 51 is outside the local region bounds (50 units of distance from center).",
           "branches": [
             "prod",
@@ -3131,6 +3138,12 @@
           ]
         },
         {
+          "message": "Invalid paths \"zzZZ9999\" at entities > area0001 > paths. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
+          "branches": [
+            "prod"
+          ]
+        },
+        {
           "message": "x 51 is outside the containing region's bounds.",
           "branches": [
             "alpha"
@@ -3140,7 +3153,6 @@
       "message_recorded": true,
       "sources": [
         "Validator probe for the World checker map bound (tools/probe_field_types.py), 2026-12-09",
-        "sources/beta/examples/links.json",
         "sources/prod/examples/links.json"
       ]
     },
@@ -3261,30 +3273,28 @@
           ]
         },
         {
+          "message": "Location \"PrObE001\" needs a containing Region.",
+          "branches": [
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Invalid factions \"zzZZ9999\" at entities > regn0001 > factions. Allowed IDs: Net Menders' Guild (fact0001).",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Invalid realm \"zzZZ9999\" at entities > regn0001 > realm. Allowed IDs: The Known Lands (realm001).",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Invalid region \"zzZZ9999\" at entities > loc00001 > region. Allowed IDs: Saltmarsh Coast (regn0001).",
           "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
-          "message": "Location \"PrObE001\" needs a containing Region.",
-          "branches": [
-            "alpha"
+            "prod"
           ]
         }
       ],
@@ -3293,6 +3303,7 @@
         "sources/alpha/examples/links.json",
         "sources/alpha/probes/",
         "sources/beta/examples/links.json",
+        "sources/beta/probes/",
         "sources/prod/examples/links.json"
       ]
     },

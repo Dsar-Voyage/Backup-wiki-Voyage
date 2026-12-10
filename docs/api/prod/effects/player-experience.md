@@ -20,11 +20,11 @@ A trigger effect that adds, subtracts or sets the player's character XP. A creat
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. The XP curve it feeds is set by `progressionSettings`. [validator 2026-12-09]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. The XP curve it feeds is set by `progressionSettings`. [validator 2026-12-10]
 
 ### Shape
 
-The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-09]
+The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-10]
 
 Validated alone at the draft stage on prod, beta and alpha (2026-12-08); a starter-world trigger with `add` 300 validated at draft and publish on all three. [validator 2026-12-08]
 
@@ -39,7 +39,7 @@ Not tested yet: `target`. [not yet tested]
 ### Pitfalls
 
 - The old field note "there is no XP effect on production (`player-xp` is rejected)" is still right about the name: `player-xp` is not a type. Use `player-experience`. [tested prod]
-- `player-experience` is not a condition type; the validator rejects it there. Read levels with the `player-level` condition. [validator 2026-12-09]
+- `player-experience` is not a condition type; the validator rejects it there. Read levels with the `player-level` condition. [validator 2026-12-10]
 - Quest and event steps give about 150 to 190 XP each (September 2026 play); size trigger XP against that. [tested 2026-09]
 - Skills raised by a `player-skill` trigger give no character XP, so do not expect this effect to be implied. [tested prod v38 2026-12-09]
 

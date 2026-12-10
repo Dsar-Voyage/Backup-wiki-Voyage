@@ -75,7 +75,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/npc-health.md",
   "claims": [
     {
@@ -84,7 +84,7 @@
       "section": "What it is",
       "text": "Changes an NPC's current health from a trigger. Use it to heal or damage an NPC, revive a downed companion or make an enemy retreat.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -95,7 +95,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc` is an `NPC` record id. The conditions `npc-health` and `npc-health-percent` read it.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -106,7 +106,7 @@
       "section": "Fields",
       "text": "The beta validator accepts npc-health with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -117,7 +117,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -205,7 +205,7 @@
       "section": "Pitfalls",
       "text": "- `satisfyingNPCs` without a selecting condition: error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect \"npc-health\" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.`",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "beta",
       "engine": null,
       "retest_due": false

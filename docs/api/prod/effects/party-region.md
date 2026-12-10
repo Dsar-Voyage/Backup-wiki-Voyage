@@ -34,7 +34,7 @@ Not tested yet: which NPCs stay in scene, and the map view after the move. [not 
 ### Pitfalls
 
 - **What location and area result** is not documented; test it, and pair it with `party-location` if you need a definite place. [tested prod v38 2026-12-09]
-- **Unknown id:** not probed for the effect. [validator 2026-12-09]
+- **Unknown id:** not probed for the effect. [validator 2026-12-10]
 - **Do not confuse with `location-move`,** which moves a place into a region. [tested prod v38 2026-12-09]
 
 ### Branch notes

@@ -643,9 +643,9 @@
       }
     },
     "beta": {
-      "heroesVersion": 38,
-      "revision": 7,
-      "layout": "v38-components",
+      "heroesVersion": 39,
+      "revision": 3,
+      "layout": "v39-split-places",
       "components": [
         "Realm",
         "Region",
@@ -672,34 +672,48 @@
         "WorldVoice"
       ],
       "extraComponents": [
+        "CircleCollider2D",
+        "Description",
+        "DetailGeneration",
+        "Discovery",
+        "FactionPresence",
+        "Name",
         "Order",
+        "Place",
+        "PlacePaths",
+        "Secrets",
         "Template"
       ],
       "links": [
         {
           "component": "Region",
-          "field": "realm",
-          "severity": "warning"
-        },
-        {
-          "component": "Region",
-          "field": "factions",
-          "severity": "warning"
+          "field": "parentRealm",
+          "severity": "error"
         },
         {
           "component": "Location",
-          "field": "region",
-          "severity": "warning"
+          "field": "parentRegion",
+          "severity": "error"
         },
         {
           "component": "Location",
-          "field": "areas.{id}",
+          "field": "entryAreaId",
+          "severity": "error"
+        },
+        {
+          "component": "FactionPresence",
+          "field": "factionIds",
           "severity": "error"
         },
         {
           "component": "Area",
-          "field": "paths",
-          "severity": "warning"
+          "field": "parentLocation",
+          "severity": "error"
+        },
+        {
+          "component": "PlacePaths",
+          "field": "placeIds",
+          "severity": "error"
         },
         {
           "component": "NPC",
@@ -783,77 +797,14 @@
         }
       ],
       "required": {
-        "Realm": [
+        "Faction": [
           {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "basicInfo",
-            "kind": "string",
-            "options": []
-          }
-        ],
-        "Region": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "basicInfo",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "x",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "y",
-            "kind": "number",
-            "options": []
-          }
-        ],
-        "Location": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "basicInfo",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "x",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "y",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "region",
-            "kind": "string",
-            "options": []
-          }
-        ],
-        "Area": [
-          {
-            "field": "description",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "paths",
-            "kind": "array",
-            "options": []
+            "field": "factionType",
+            "kind": "enum",
+            "options": [
+              "minor",
+              "major"
+            ]
           }
         ],
         "ItemDefinition": [
@@ -1277,12 +1228,7 @@
           "evidence": "POST /validate, draft and publish, beta, 2026-12-09"
         }
       ],
-      "mapBounds": {
-        "code": "game-state.invariant.invalid-map",
-        "quote": "x 51 is outside the local region bounds (50 units of distance from center).",
-        "evidence": "POST /validate, draft and publish, beta, 2026-12-09",
-        "defaultRegionSize": 100
-      }
+      "mapBounds": null
     },
     "alpha": {
       "heroesVersion": 39,

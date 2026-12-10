@@ -16,18 +16,18 @@ Example (valid when validated on its own) [validator]:
 
 ### What it is
 
-Reads a string from world storage by key and compares it. Use it to track a named state such as a season (the validator has no `season` or `weather` condition type). [validator 2026-12-09]
+Reads a string from world storage by key and compares it. Use it to track a named state such as a season (the validator has no `season` or `weather` condition type). [validator 2026-12-10]
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-string` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-09]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-string` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-10]
 
 ### Shape
 
-- `type`: `"read-string"`. [validator 2026-12-09]
-- `key`: string, required. [validator 2026-12-09]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-09]
-- `value`: string, required. Capped at 100 characters (JSON-escaped). [validator 2026-12-09]
+- `type`: `"read-string"`. [validator 2026-12-10]
+- `key`: string, required. [validator 2026-12-10]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-10]
+- `value`: string, required. Capped at 100 characters (JSON-escaped). [validator 2026-12-10]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 

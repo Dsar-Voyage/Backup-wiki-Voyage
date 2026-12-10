@@ -45,7 +45,7 @@ Tested (Nov-Dec 2026): [tested prod v38 2026-12]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-09]
+Same shape on prod, beta and alpha. [validator 2026-12-10]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026; trigger-builder and event examples validated at draft and publish.

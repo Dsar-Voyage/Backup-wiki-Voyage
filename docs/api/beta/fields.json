@@ -4,27 +4,40 @@
   "records": {
     "Ability": 2278,
     "Area": 1985,
+    "CircleCollider2D": 340,
+    "Description": 3259,
+    "DetailGeneration": 340,
+    "Discovery": 1091,
     "Faction": 134,
+    "FactionPresence": 457,
     "GameMode": 16,
     "ItemDefinition": 406,
     "Location": 340,
     "NPC": 1034,
+    "NPCLevelRange": 443,
     "NPCType": 99,
+    "Name": 3259,
     "NarrativeEvent": 299,
     "Objective": 67,
     "Order": 12713,
+    "Place": 3125,
+    "PlacePaths": 1976,
     "PremadeCharacter": 103,
     "Quest": 421,
     "QuestTrigger": 505,
     "Realm": 35,
     "Region": 765,
     "Resource": 7,
+    "SceneImages": 2977,
+    "Secrets": 761,
     "Skill": 250,
     "StoryStart": 112,
     "Template": 9850,
     "Trait": 2910,
     "TraitCategory": 32,
+    "Transform": 340,
     "TriggerDefinition": 2118,
+    "VisualTags": 244,
     "WorldLore": 555,
     "WorldVoice": 294
   },
@@ -32,26 +45,40 @@
     "Order+Template+Trait": 2910,
     "Ability+Order+Template": 2278,
     "Order+Template+TriggerDefinition": 2118,
-    "Area": 1985,
+    "Area+Description+Name+Place+PlacePaths+SceneImages": 1896,
     "NPC+Order": 1034,
-    "Order+Region": 765,
     "Order+WorldLore": 555,
     "Order+QuestTrigger+Template": 505,
     "Order+Quest+Template": 421,
     "ItemDefinition+Order+Template": 406,
-    "Location+Order": 340,
+    "Description+Discovery+Name+Order+Place+Region+SceneImages": 351,
     "NarrativeEvent+Order+Template": 299,
     "Order+Template+WorldVoice": 294,
     "Order+Skill+Template": 250,
-    "Faction+Order": 134,
+    "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 187,
+    "Description+Discovery+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 142,
+    "Description+Discovery+Faction+Name+Order+Secrets": 134,
     "Order+StoryStart+Template": 112,
+    "Description+Name+Order+Place+Region+SceneImages": 112,
     "Order+PremadeCharacter+Template": 103,
     "NPCType+Order+Template": 99,
+    "Area+Description+Name+Place+PlacePaths": 80,
     "Objective": 67,
-    "Order+Realm": 35,
+    "Description+FactionPresence+Name+Order+Place+Region+SceneImages+Secrets": 66,
+    "CircleCollider2D+Description+DetailGeneration+Discovery+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 57,
+    "Description+Discovery+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 45,
+    "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+Name+Order+Place+SceneImages+Secrets+Transform": 40,
+    "Description+Discovery+Name+Order+Place+Realm": 35,
     "Order+Template+TraitCategory": 32,
+    "Description+Discovery+Name+Order+Place+Region+SceneImages+Secrets": 24,
+    "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+SceneImages+Secrets+Transform": 24,
+    "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+Secrets+Transform": 24,
     "GameMode+Order+Template": 16,
-    "Order+Resource+Template": 7
+    "Description+Discovery+FactionPresence+Name+Order+Place+Region+SceneImages": 11,
+    "Area+Description+Name+Place": 8,
+    "Order+Resource+Template": 7,
+    "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform": 7,
+    "Description+Name+Order+Place+Region+SceneImages+Secrets": 5
   },
   "components": {
     "Ability": {
@@ -110,80 +137,56 @@
       }
     },
     "Area": {
-      "description": {
+      "parentLocation": {
         "count": 1985,
         "types": {
           "string": 1985
         }
-      },
-      "images": {
-        "count": 1897,
+      }
+    },
+    "CircleCollider2D": {
+      "radius": {
+        "count": 340,
         "types": {
-          "object": 1897
+          "number": 340
+        }
+      }
+    },
+    "Description": {
+      "text": {
+        "count": 3259,
+        "types": {
+          "string": 3259
+        }
+      }
+    },
+    "DetailGeneration": {
+      "complexityType": {
+        "count": 340,
+        "types": {
+          "string": 340
+        },
+        "values": {
+          "complex": 310,
+          "simple": 30
         }
       },
-      "images.establishingShot": {
-        "count": 1897,
+      "detailType": {
+        "count": 340,
         "types": {
-          "object": 1897
+          "string": 340
         }
-      },
-      "images.establishingShot.crop": {
-        "count": 1897,
+      }
+    },
+    "Discovery": {
+      "initialKnown": {
+        "count": 1091,
         "types": {
-          "object": 1897
-        }
-      },
-      "images.establishingShot.crop.focus": {
-        "count": 1897,
-        "types": {
-          "object": 1897
-        }
-      },
-      "images.establishingShot.crop.focus.x": {
-        "count": 1897,
-        "types": {
-          "number": 1897
-        }
-      },
-      "images.establishingShot.crop.focus.y": {
-        "count": 1897,
-        "types": {
-          "number": 1897
-        }
-      },
-      "images.establishingShot.crop.zoom": {
-        "count": 1897,
-        "types": {
-          "number": 1897
-        }
-      },
-      "images.establishingShot.imageUrl": {
-        "count": 1695,
-        "types": {
-          "string": 1695
-        }
-      },
-      "name": {
-        "count": 1985,
-        "types": {
-          "string": 1985
-        }
-      },
-      "paths": {
-        "count": 1985,
-        "types": {
-          "array": 1985
+          "boolean": 1091
         }
       }
     },
     "Faction": {
-      "basicInfo": {
-        "count": 134,
-        "types": {
-          "string": 134
-        }
-      },
       "factionType": {
         "count": 134,
         "types": {
@@ -193,23 +196,13 @@
           "major": 99,
           "minor": 35
         }
-      },
-      "hiddenInfo": {
-        "count": 134,
+      }
+    },
+    "FactionPresence": {
+      "factionIds": {
+        "count": 457,
         "types": {
-          "string": 134
-        }
-      },
-      "initialKnown": {
-        "count": 134,
-        "types": {
-          "boolean": 134
-        }
-      },
-      "name": {
-        "count": 134,
-        "types": {
-          "string": 134
+          "array": 457
         }
       }
     },
@@ -315,134 +308,16 @@
       }
     },
     "Location": {
-      "areas": {
-        "count": 340,
+      "entryAreaId": {
+        "count": 324,
         "types": {
-          "object": 340
+          "string": 324
         }
       },
-      "areas.{id}": {
-        "count": 1946,
-        "types": {
-          "boolean": 1946
-        }
-      },
-      "basicInfo": {
+      "parentRegion": {
         "count": 340,
         "types": {
           "string": 340
-        }
-      },
-      "complexityType": {
-        "count": 340,
-        "types": {
-          "string": 340
-        },
-        "values": {
-          "complex": 310,
-          "simple": 30
-        }
-      },
-      "detailType": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "factions": {
-        "count": 316,
-        "types": {
-          "array": 316
-        }
-      },
-      "hiddenInfo": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "images": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot.crop": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot.crop.focus": {
-        "count": 316,
-        "types": {
-          "object": 316
-        }
-      },
-      "images.establishingShot.crop.focus.x": {
-        "count": 316,
-        "types": {
-          "number": 316
-        }
-      },
-      "images.establishingShot.crop.focus.y": {
-        "count": 316,
-        "types": {
-          "number": 316
-        }
-      },
-      "images.establishingShot.crop.zoom": {
-        "count": 316,
-        "types": {
-          "number": 316
-        }
-      },
-      "images.establishingShot.imageUrl": {
-        "count": 316,
-        "types": {
-          "string": 316
-        }
-      },
-      "initialKnown": {
-        "count": 340,
-        "types": {
-          "boolean": 340
-        }
-      },
-      "name": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "radius": {
-        "count": 340,
-        "types": {
-          "number": 340
-        }
-      },
-      "region": {
-        "count": 340,
-        "types": {
-          "string": 340
-        }
-      },
-      "x": {
-        "count": 340,
-        "types": {
-          "number": 340
-        }
-      },
-      "y": {
-        "count": 340,
-        "types": {
-          "number": 340
         }
       }
     },
@@ -576,6 +451,20 @@
         }
       }
     },
+    "NPCLevelRange": {
+      "max": {
+        "count": 443,
+        "types": {
+          "number": 443
+        }
+      },
+      "min": {
+        "count": 443,
+        "types": {
+          "number": 443
+        }
+      }
+    },
     "NPCType": {
       "description": {
         "count": 99,
@@ -605,6 +494,14 @@
         "count": 99,
         "types": {
           "array": 99
+        }
+      }
+    },
+    "Name": {
+      "name": {
+        "count": 3259,
+        "types": {
+          "string": 3259
         }
       }
     },
@@ -669,6 +566,15 @@
         "count": 12713,
         "types": {
           "number": 12713
+        }
+      }
+    },
+    "Place": {},
+    "PlacePaths": {
+      "placeIds": {
+        "count": 1976,
+        "types": {
+          "array": 1976
         }
       }
     },
@@ -843,139 +749,30 @@
         }
       }
     },
-    "Realm": {
-      "basicInfo": {
-        "count": 35,
-        "types": {
-          "string": 35
-        }
-      },
-      "initialKnown": {
-        "count": 35,
-        "types": {
-          "boolean": 35
-        }
-      },
-      "name": {
-        "count": 35,
-        "types": {
-          "string": 35
-        }
-      }
-    },
+    "Realm": {},
     "Region": {
-      "basicInfo": {
+      "gridPosition": {
         "count": 765,
         "types": {
-          "string": 765
+          "object": 765
         }
       },
-      "factions": {
-        "count": 273,
-        "types": {
-          "array": 273
-        }
-      },
-      "hiddenInfo": {
-        "count": 287,
-        "types": {
-          "string": 287
-        }
-      },
-      "images": {
-        "count": 764,
-        "types": {
-          "object": 764
-        }
-      },
-      "images.map": {
-        "count": 764,
-        "types": {
-          "object": 764
-        }
-      },
-      "images.map.crop": {
-        "count": 764,
-        "types": {
-          "object": 764
-        }
-      },
-      "images.map.crop.focus": {
-        "count": 764,
-        "types": {
-          "object": 764
-        }
-      },
-      "images.map.crop.focus.x": {
-        "count": 764,
-        "types": {
-          "number": 764
-        }
-      },
-      "images.map.crop.focus.y": {
-        "count": 764,
-        "types": {
-          "number": 764
-        }
-      },
-      "images.map.crop.zoom": {
-        "count": 764,
-        "types": {
-          "number": 764
-        }
-      },
-      "images.map.imageUrl": {
-        "count": 764,
-        "types": {
-          "string": 764
-        }
-      },
-      "initialKnown": {
-        "count": 582,
-        "types": {
-          "boolean": 582
-        }
-      },
-      "name": {
-        "count": 765,
-        "types": {
-          "string": 765
-        }
-      },
-      "npcLevelRange": {
-        "count": 191,
-        "types": {
-          "object": 191
-        }
-      },
-      "npcLevelRange.max": {
-        "count": 191,
-        "types": {
-          "number": 191
-        }
-      },
-      "npcLevelRange.min": {
-        "count": 191,
-        "types": {
-          "number": 191
-        }
-      },
-      "realm": {
-        "count": 765,
-        "types": {
-          "string": 765
-        }
-      },
-      "x": {
+      "gridPosition.x": {
         "count": 765,
         "types": {
           "number": 765
         }
       },
-      "y": {
+      "gridPosition.y": {
         "count": 765,
         "types": {
           "number": 765
+        }
+      },
+      "parentRealm": {
+        "count": 765,
+        "types": {
+          "string": 765
         }
       }
     },
@@ -1032,6 +829,100 @@
         "count": 7,
         "types": {
           "string": 7
+        }
+      }
+    },
+    "SceneImages": {
+      "establishingShot": {
+        "count": 2213,
+        "types": {
+          "object": 2213
+        }
+      },
+      "establishingShot.crop": {
+        "count": 2213,
+        "types": {
+          "object": 2213
+        }
+      },
+      "establishingShot.crop.focus": {
+        "count": 2213,
+        "types": {
+          "object": 2213
+        }
+      },
+      "establishingShot.crop.focus.x": {
+        "count": 2213,
+        "types": {
+          "number": 2213
+        }
+      },
+      "establishingShot.crop.focus.y": {
+        "count": 2213,
+        "types": {
+          "number": 2213
+        }
+      },
+      "establishingShot.crop.zoom": {
+        "count": 2213,
+        "types": {
+          "number": 2213
+        }
+      },
+      "establishingShot.imageUrl": {
+        "count": 2011,
+        "types": {
+          "string": 2011
+        }
+      },
+      "map": {
+        "count": 764,
+        "types": {
+          "object": 764
+        }
+      },
+      "map.crop": {
+        "count": 764,
+        "types": {
+          "object": 764
+        }
+      },
+      "map.crop.focus": {
+        "count": 764,
+        "types": {
+          "object": 764
+        }
+      },
+      "map.crop.focus.x": {
+        "count": 764,
+        "types": {
+          "number": 764
+        }
+      },
+      "map.crop.focus.y": {
+        "count": 764,
+        "types": {
+          "number": 764
+        }
+      },
+      "map.crop.zoom": {
+        "count": 764,
+        "types": {
+          "number": 764
+        }
+      },
+      "map.imageUrl": {
+        "count": 764,
+        "types": {
+          "string": 764
+        }
+      }
+    },
+    "Secrets": {
+      "text": {
+        "count": 761,
+        "types": {
+          "string": 761
         }
       }
     },
@@ -1302,6 +1193,26 @@
         }
       }
     },
+    "Transform": {
+      "position": {
+        "count": 340,
+        "types": {
+          "object": 340
+        }
+      },
+      "position.x": {
+        "count": 340,
+        "types": {
+          "number": 340
+        }
+      },
+      "position.y": {
+        "count": 340,
+        "types": {
+          "number": 340
+        }
+      }
+    },
     "TriggerDefinition": {
       "conditions": {
         "count": 2118,
@@ -1491,6 +1402,7 @@
         }
       }
     },
+    "VisualTags": {},
     "WorldLore": {
       "name": {
         "count": 555,

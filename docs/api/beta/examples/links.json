@@ -6,7 +6,7 @@
     {
       "record": "Region",
       "component": "Region",
-      "field": "realm",
+      "field": "parentRealm",
       "shape": "string",
       "example_value_ids": [
         "realm001"
@@ -16,81 +16,37 @@
       ],
       "validator": [
         {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.regn0001.components.Region.realm",
-          "message": "Invalid realm \"zzZZ9999\" at entities > regn0001 > realm. Allowed IDs: The Known Lands (realm001)."
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.regn0001.components.Region.parentRealm",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Realm or remove this reference."
         }
       ],
       "verdict": {
         "draft": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1
+          "valid": false,
+          "errors": 2,
+          "warnings": 0
         },
         "publish": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1,
+          "valid": false,
+          "errors": 2,
+          "warnings": 0,
           "mentions_bad_id": [
             {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
       },
-      "allowed_ids_named": [
-        "realm001"
-      ],
-      "checked": true
-    },
-    {
-      "record": "Region",
-      "component": "Region",
-      "field": "factions",
-      "shape": "list",
-      "example_value_ids": [
-        "fact0001"
-      ],
-      "example_targets": [
-        "Faction"
-      ],
-      "validator": [
-        {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.regn0001.components.Region.factions",
-          "message": "Invalid factions \"zzZZ9999\" at entities > regn0001 > factions. Allowed IDs: Net Menders' Guild (fact0001)."
-        }
-      ],
-      "verdict": {
-        "draft": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1
-        },
-        "publish": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1,
-          "mentions_bad_id": [
-            {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
-            }
-          ]
-        }
-      },
-      "allowed_ids_named": [
-        "fact0001"
-      ],
+      "allowed_ids_named": [],
       "checked": true
     },
     {
       "record": "Location",
       "component": "Location",
-      "field": "region",
+      "field": "parentRegion",
       "shape": "string",
       "example_value_ids": [
         "regn0001"
@@ -100,43 +56,40 @@
       ],
       "validator": [
         {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.loc00001.components.Location.region",
-          "message": "Invalid region \"zzZZ9999\" at entities > loc00001 > region. Allowed IDs: Saltmarsh Coast (regn0001)."
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Location.parentRegion",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Region or remove this reference."
         }
       ],
       "verdict": {
         "draft": {
-          "valid": true,
-          "errors": 0,
+          "valid": false,
+          "errors": 2,
           "warnings": 1
         },
         "publish": {
-          "valid": true,
-          "errors": 0,
+          "valid": false,
+          "errors": 2,
           "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
       },
-      "allowed_ids_named": [
-        "regn0001"
-      ],
+      "allowed_ids_named": [],
       "checked": true
     },
     {
       "record": "Location",
       "component": "Location",
-      "field": "areas.{id}",
-      "shape": "map",
+      "field": "entryAreaId",
+      "shape": "string",
       "example_value_ids": [
-        "area0001",
-        "area0002"
+        "area0001"
       ],
       "example_targets": [
         "Area"
@@ -144,25 +97,75 @@
       "validator": [
         {
           "severity": "error",
-          "code": "game-state.invariant.entity-reference",
-          "path": "$.entities.loc00001.components.Location.areas.zzZZ9999",
-          "message": "Entity reference \"zzZZ9999\" has no record in GameState.entities."
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Area or remove this reference."
+        },
+        {
+          "severity": "error",
+          "code": "game-state.invariant.location-entry-area",
+          "path": "$.entities.loc00001.components.Location.entryAreaId",
+          "message": "Entry area \"zzZZ9999\" must be a direct Area child of \"loc00001\"."
         }
       ],
       "verdict": {
         "draft": {
           "valid": false,
-          "errors": 3,
+          "errors": 2,
           "warnings": 0
         },
         "publish": {
           "valid": false,
-          "errors": 3,
+          "errors": 2,
           "warnings": 0,
           "mentions_bad_id": [
             {
               "severity": "error",
-              "code": "game-state.invariant.entity-reference"
+              "code": "game-state.entity.invariant"
+            },
+            {
+              "severity": "error",
+              "code": "game-state.invariant.location-entry-area"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Location",
+      "component": "FactionPresence",
+      "field": "factionIds",
+      "shape": "list",
+      "example_value_ids": [
+        "fact0001"
+      ],
+      "example_targets": [
+        "Faction"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0
+        },
+        "publish": {
+          "valid": false,
+          "errors": 1,
+          "warnings": 0,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
@@ -173,7 +176,47 @@
     {
       "record": "Area",
       "component": "Area",
-      "field": "paths",
+      "field": "parentLocation",
+      "shape": "string",
+      "example_value_ids": [
+        "loc00001"
+      ],
+      "example_targets": [
+        "Location"
+      ],
+      "validator": [
+        {
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.area0001.components.Area.parentLocation",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Location or remove this reference."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": false,
+          "errors": 3,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "error",
+              "code": "game-state.entity.invariant"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [],
+      "checked": true
+    },
+    {
+      "record": "Area",
+      "component": "PlacePaths",
+      "field": "placeIds",
       "shape": "list",
       "example_value_ids": [
         "area0002"
@@ -183,34 +226,31 @@
       ],
       "validator": [
         {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-map",
-          "path": "$.entities.area0001.components.Area.paths",
-          "message": "Invalid paths \"zzZZ9999\" at entities > area0001 > paths. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference."
         }
       ],
       "verdict": {
         "draft": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1
+          "valid": false,
+          "errors": 1,
+          "warnings": 0
         },
         "publish": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1,
+          "valid": false,
+          "errors": 1,
+          "warnings": 0,
           "mentions_bad_id": [
             {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-map"
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
       },
-      "allowed_ids_named": [
-        "area0001",
-        "area0002"
-      ],
+      "allowed_ids_named": [],
       "checked": true
     },
     {

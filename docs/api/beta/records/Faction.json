@@ -6,28 +6,73 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-09T23:00:05Z",
-  "required_fields": [],
-  "required_companions": [],
+  "last_checked": "2026-12-10T02:18:57Z",
+  "required_fields": [
+    {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+      "path": "$.entities.PrObE001.components.Faction.factionType"
+    }
+  ],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Faction requires Name.",
+      "path": "$.entities.PrObE001.components.Faction"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Faction requires Description.",
+      "path": "$.entities.PrObE001.components.Faction"
+    }
+  ],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty Faction component",
-    "valid": true,
-    "errors": [],
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.schema.invalid-value",
+        "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+        "path": "$.entities.PrObE001.components.Faction.factionType"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Faction requires Name.",
+        "path": "$.entities.PrObE001.components.Faction"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "Faction requires Description.",
+        "path": "$.entities.PrObE001.components.Faction"
+      }
+    ],
     "warnings": []
   },
   "blank_world_records": {},
-  "allowed_values": {},
+  "allowed_values": {
+    "Faction.factionType": [
+      "minor",
+      "major"
+    ]
+  },
   "starter_example": {
     "fact0001": {
       "id": "fact0001",
       "components": {
         "Faction": {
-          "name": "Net Menders' Guild",
-          "basicInfo": "The fishers' guild that runs the town.",
           "factionType": "minor"
+        },
+        "Name": {
+          "name": "Net Menders' Guild"
+        },
+        "Description": {
+          "text": "The fishers' guild that runs the town."
+        },
+        "Discovery": {
+          "initialKnown": true
         }
       }
     }
@@ -39,9 +84,9 @@
   "links_out": [],
   "links_in": [
     {
-      "record": "Region",
-      "component": "Region",
-      "field": "factions",
+      "record": "Location",
+      "component": "FactionPresence",
+      "field": "factionIds",
       "shape": "list",
       "example_value_ids": [
         "fact0001"
@@ -51,33 +96,31 @@
       ],
       "validator": [
         {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.regn0001.components.Region.factions",
-          "message": "Invalid factions \"zzZZ9999\" at entities > regn0001 > factions. Allowed IDs: Net Menders' Guild (fact0001)."
+          "severity": "error",
+          "code": "game-state.entity.invariant",
+          "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
+          "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
         }
       ],
       "verdict": {
         "draft": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1
+          "valid": false,
+          "errors": 1,
+          "warnings": 0
         },
         "publish": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1,
+          "valid": false,
+          "errors": 1,
+          "warnings": 0,
           "mentions_bad_id": [
             {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
+              "severity": "error",
+              "code": "game-state.entity.invariant"
             }
           ]
         }
       },
-      "allowed_ids_named": [
-        "fact0001"
-      ],
+      "allowed_ids_named": [],
       "checked": true
     },
     {
@@ -129,12 +172,6 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "basicInfo": {
-        "count": 134,
-        "types": {
-          "string": 134
-        }
-      },
       "factionType": {
         "count": 134,
         "types": {
@@ -144,24 +181,6 @@
           "major": 99,
           "minor": 35
         }
-      },
-      "hiddenInfo": {
-        "count": 134,
-        "types": {
-          "string": 134
-        }
-      },
-      "initialKnown": {
-        "count": 134,
-        "types": {
-          "boolean": 134
-        }
-      },
-      "name": {
-        "count": 134,
-        "types": {
-          "string": 134
-        }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
@@ -169,14 +188,6 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "Faction",
@@ -206,6 +217,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

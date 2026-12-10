@@ -67,7 +67,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-09",
+  "probe_date": "2026-12-10",
   "notes_markdown": "data/reference/effects/write-string.md",
   "claims": [
     {
@@ -76,7 +76,7 @@
       "section": "What it is",
       "text": "A trigger effect that stores a text value under a key of your choosing. A creator uses it to remember a name, a path or a state word that other triggers read with a `read-string` condition.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -87,7 +87,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`, or pushed by a script. The matching condition is `read-string`.",
       "evidence": "official",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -98,7 +98,7 @@
       "section": "Fields",
       "text": "The prod validator accepts write-string with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -109,7 +109,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -131,7 +131,7 @@
       "section": "Shape",
       "text": "Limit: the `value` is counted as a JSON string with its quotes, so 100 characters, or 98 characters of text. 98 passed and 99 failed with `game-state.limit.trigger-item-value`; 200 passed in a draft. The check runs only at publish.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -153,7 +153,7 @@
       "section": "Pitfalls",
       "text": "- A value over 98 characters passes a draft validation and fails at publish. Keep it short; store long text in script `storage` or use a `story` effect for prose.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -176,7 +176,7 @@
       "section": "Branch notes",
       "text": "Same shape and limit on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "branch": "prod",
       "engine": null,
       "retest_due": false

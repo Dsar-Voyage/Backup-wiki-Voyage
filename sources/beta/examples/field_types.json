@@ -255,36 +255,72 @@
   "location-x-50": {
    "change": "Location x = 50 (regionSize 100)",
    "draft": {
-    "valid": true,
-    "errors": [],
-    "warnings": []
-   },
-   "publish": {
-    "valid": true,
-    "errors": [],
-    "warnings": []
-   }
-  },
-  "location-x-51": {
-   "change": "Location x = 51 (regionSize 100)",
-   "draft": {
-    "valid": true,
-    "errors": [],
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"x\":50}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
     "warnings": [
      {
-      "code": "game-state.invariant.invalid-map",
-      "message": "x 51 is outside the local region bounds (50 units of distance from center).",
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
      }
     ]
    },
    "publish": {
-    "valid": true,
-    "errors": [],
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"x\":50}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
     "warnings": [
      {
-      "code": "game-state.invariant.invalid-map",
-      "message": "x 51 is outside the local region bounds (50 units of distance from center).",
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.loc00001.components.Location.x"
+     }
+    ]
+   }
+  },
+  "location-x-51": {
+   "change": "Location x = 51 (regionSize 100)",
+   "draft": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"x\":51}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.loc00001.components.Location.x"
+     }
+    ]
+   },
+   "publish": {
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"x\":51}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
      }
     ]
@@ -293,23 +329,35 @@
   "location-y-minus-51": {
    "change": "Location y = -51 (regionSize 100)",
    "draft": {
-    "valid": true,
-    "errors": [],
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"y\":-51}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
     "warnings": [
      {
-      "code": "game-state.invariant.invalid-map",
-      "message": "y -51 is outside the local region bounds (50 units of distance from center).",
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'y' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.y"
      }
     ]
    },
    "publish": {
-    "valid": true,
-    "errors": [],
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"y\":-51}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
     "warnings": [
      {
-      "code": "game-state.invariant.invalid-map",
-      "message": "y -51 is outside the local region bounds (50 units of distance from center).",
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'y' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.y"
      }
     ]
@@ -318,14 +366,38 @@
   "location-x-60-size-200": {
    "change": "Location x = 60 with regionSize 200",
    "draft": {
-    "valid": true,
-    "errors": [],
-    "warnings": []
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"x\":60}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.loc00001.components.Location.x"
+     }
+    ]
    },
    "publish": {
-    "valid": true,
-    "errors": [],
-    "warnings": []
+    "valid": false,
+    "errors": [
+     {
+      "code": "game-state.schema.invalid-value",
+      "message": "Expecting LocationRole at entities.loc00001.components.Location but instead got: {\"parentRegion\":\"regn0001\",\"entryAreaId\":\"area0001\",\"x\":60}",
+      "path": "$.entities.loc00001.components.Location"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.loc00001.components.Location.x"
+     }
+    ]
    }
   }
  }

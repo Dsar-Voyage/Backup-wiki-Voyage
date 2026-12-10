@@ -3,7 +3,7 @@
   "key": "heroesVersion",
   "path": "initialGameState.heroesVersion",
   "default": 39,
-  "last_checked": "2026-12-09T23:00:08Z",
+  "last_checked": "2026-12-10T02:18:59Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,
@@ -27,20 +27,7 @@
         "after": 39
       }
     ],
-    "beta->alpha": [
-      {
-        "path": "$.initialGameState.heroesVersion",
-        "parts": [
-          "initialGameState",
-          "heroesVersion"
-        ],
-        "kind": "changed",
-        "before_exists": true,
-        "after_exists": true,
-        "before": 38,
-        "after": 39
-      }
-    ]
+    "beta->alpha": []
   },
   "links": {
     "html": "../../../alpha/settings/heroesVersion.html"

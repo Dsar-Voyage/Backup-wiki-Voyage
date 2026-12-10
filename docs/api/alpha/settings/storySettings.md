@@ -28,8 +28,8 @@ Official default [official]:
 
 ### Shape
 
-- Counted as plain characters (not JSON): a 4,896-character `worldBackground` with 204 line breaks passed the 5,000 publish limit. [validator 2026-12-09]
-- Unknown field: warning `game-state.schema.unknown-field`. [validator 2026-12-09]
+- Counted as plain characters (not JSON): a 4,896-character `worldBackground` with 204 line breaks passed the 5,000 publish limit. [validator 2026-12-10]
+- Unknown field: warning `game-state.schema.unknown-field`. [validator 2026-12-10]
 - Survey: both worlds per branch carry both fields. [survey]
 
 ```json
@@ -55,7 +55,7 @@ Test: write a distinctive fact into `worldBackground`, start a new game, and che
 
 ### Pitfalls
 
-- **Over the limit.** 5,000 characters at publish; a draft can hold 7,500 and then fail to publish. [validator 2026-12-09]
+- **Over the limit.** 5,000 characters at publish; a draft can hold 7,500 and then fail to publish. [validator 2026-12-10]
 - **Missing `worldBackground`.** It is required; send `""` if unused. [tested prod v38 2026-12-09]
 - **Testing in an old game.** Games in progress keep the world they started with. [tested prod v38 2026-12-09]
 

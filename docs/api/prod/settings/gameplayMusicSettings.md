@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UT
 
 ### Where it lives
 
-`initialGameState.gameplayMusicSettings`, a top-level world setting (Studio shows it as `settings/audio.json`, and validator messages name that file). `characterCreationMusic` (`"fantasy"` or `"nonfantasy"`) is a separate top-level setting. Effects `music-track-set` and `music-track-clear` refer to family ids. [validator 2026-12-09]
+`initialGameState.gameplayMusicSettings`, a top-level world setting (Studio shows it as `settings/audio.json`, and validator messages name that file). `characterCreationMusic` (`"fantasy"` or `"nonfantasy"`) is a separate top-level setting. Effects `music-track-set` and `music-track-clear` refer to family ids. [validator 2026-12-10]
 
 ### Fields
 
@@ -29,10 +29,10 @@ Official default [official]:
 
 ### Shape
 
-- Each variant needs at least one HTTPS link (`gameplay-music.variant-without-url`); `http://` links and bare file names fail with `gameplay-music.non-https-url`. Any HTTPS link passed, including other hosts and `.flac`; whether the game plays other hosts or formats is untested. [validator 2026-12-09]
+- Each variant needs at least one HTTPS link (`gameplay-music.variant-without-url`); `http://` links and bare file names fail with `gameplay-music.non-https-url`. Any HTTPS link passed, including other hosts and `.flac`; whether the game plays other hosts or formats is untested. [validator 2026-12-10]
 - Blank world: 21 families: `CharacterCreationFantasy`, `CharacterCreationFuturistic`, `Investigatory`, `Apprehensive`, `Awestruck`, `Calm`, `Dead`, `Distraught`, `Eulogizing`, `Exuberant`, `Fighting`, `Happy`, `Morose`, `Pursued`, `Spooked`, `Triumphant`, `Unconscious`, `Travelling`, `Near_Dead`, `Dying`, `Recover`. Cue owners: `combat` Fighting, `travel` Travelling, `near-death` Near_Dead, `dying` Dying, `dead` Dead, `recovery` Recover, `character-creation` the two CharacterCreation families. Other families have `matchTags` only. [official]
-- About 70 guessed field names at family, variant and setting level (lyrics, loop, volume, ...) all drew `game-state.schema.unknown-field`. The catalog.py stub lists only `variants[].url`; the other URL fields come from the blank world and the wiki. [validator 2026-12-09]
-- Music uploads and generation return a link only; you place it in a variant and save with the safe edit flow. The server shortens image links but keeps music links in full. [validator 2026-12-09]
+- About 70 guessed field names at family, variant and setting level (lyrics, loop, volume, ...) all drew `game-state.schema.unknown-field`. The catalog.py stub lists only `variants[].url`; the other URL fields come from the blank world and the wiki. [validator 2026-12-10]
+- Music uploads and generation return a link only; you place it in a variant and save with the safe edit flow. The server shortens image links but keeps music links in full. [validator 2026-12-10]
 
 ```json
 "gameplayMusicSettings": {
@@ -64,8 +64,8 @@ Not tested yet: how `matchTags` and `cues` pick music, how a pinned family inter
 
 - **Replacing the catalog** deletes the stock families; keep any you reference. [tested prod v38 2026-12-09]
 - **Case matters** in family ids (`"calm"` failed where `"Calm"` passed). [tested prod v38 2026-12-09]
-- **A family needs one variant with a link**; an empty variant fails. [validator 2026-12-09]
-- **Leaving `characterCreationTrackId` pointing at a removed family** is an error. [validator 2026-12-09]
+- **A family needs one variant with a link**; an empty variant fails. [validator 2026-12-10]
+- **Leaving `characterCreationTrackId` pointing at a removed family** is an error. [validator 2026-12-10]
 - **Music links are not rehosted automatically.** Upload through the API and use the returned `musicUrl` within 24 hours. [tested prod v38 2026-12-09]
 
 ### Branch notes
