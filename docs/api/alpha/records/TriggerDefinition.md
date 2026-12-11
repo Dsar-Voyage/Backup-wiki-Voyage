@@ -15,13 +15,13 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 - List order is the `Order` component (`Order` record). [official]
 ### Fields
 
-- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,123 surveyed records [survey]): At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`.
-- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,123 surveyed records [survey]): At most 10 applied per trigger per turn, including ones a script pushes. Survey fields: `type`, `instruction`, `key`, `operator`, `value`, `location`, `npc`, `questId`, `eventId`, `item`, `quantity`, `operation`, `resource`.
-- <a id="f-record-TriggerDefinition-name"></a>`name` (string; required [validator]; seen in 2,123 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,124 surveyed records [survey]): At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`.
+- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,124 surveyed records [survey]): At most 10 applied per trigger per turn, including ones a script pushes. Survey fields: `type`, `instruction`, `key`, `operator`, `value`, `location`, `npc`, `questId`, `eventId`, `item`, `quantity`, `operation`, `resource`.
+- <a id="f-record-TriggerDefinition-name"></a>`name` (string; required [validator]; seen in 2,124 surveyed records [survey])
 - <a id="f-record-TriggerDefinition-phase"></a>`phase` (string; optional; seen in 268 surveyed records [survey]): Moves a mechanical trigger into planning (Alpha Sep 2 notes).
-- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,123 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,124 surveyed records [survey])
 - <a id="f-record-TriggerDefinition-scope"></a>`scope` (string; optional; seen in 298 surveyed records [survey]): No source explains the field.
-- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,190 surveyed records [survey]): Runs top-level in a sandboxed JavaScript isolate.
+- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,189 surveyed records [survey]): Runs top-level in a sandboxed JavaScript isolate.
 
 Starter example (validated with the starter world) [validator]:
 

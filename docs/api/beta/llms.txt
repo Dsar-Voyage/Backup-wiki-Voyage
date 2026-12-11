@@ -2,7 +2,7 @@
 
 Community-run, not affiliated with Latitude. Everything for building on the beta branch is in this folder, except Latitude’s official agent guide (linked at its official URL) and the human HTML pages (marked ../../). Paths are relative to this file.
 
-Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Document version V39, compatibility revision 4. Sources last fetched: 2026-12-11 02:00:08 UTC.
+Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Document version V39, compatibility revision 4. Sources last fetched: 2026-12-11 05:00:10 UTC.
 
 ## The agent loop (every change, no shortcuts)
 0. No world yet (no shortId)? Read the files of step 1, then do the "New world" steps: prove the key with GET /worlds, build and validate offline from skeleton.json (POST /validate needs no shortId), and get a shortId from the creator or, only with their explicit go, from POST /worlds. Then continue at step 2.
