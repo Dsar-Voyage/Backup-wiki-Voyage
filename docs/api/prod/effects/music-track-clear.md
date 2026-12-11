@@ -1,6 +1,6 @@
 # Trigger effect `music-track-clear` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## music-track-clear
 
@@ -33,7 +33,7 @@ Not tested yet: whether contextual music returns (audio not heard). The field no
 ### Pitfalls
 
 - **Stray clears** release other events' pinned tracks. Guard each clear with its own flag. [tested prod v38 2026-12-09]
-- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-10]
+- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-11]
 
 ### Branch notes
 

@@ -67,7 +67,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/item-remove.md",
   "claims": [
     {
@@ -76,7 +76,7 @@
       "section": "What it is",
       "text": "Takes an authored item from the players from a trigger, quest or event reward. Use it for shop prices, trade-ins and cleanup of duplicate items.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -87,7 +87,7 @@
       "section": "Where it lives",
       "text": "A trigger effect, valid in `TriggerDefinition.effects`, `QuestTrigger` effects and `onCompleteEffects` of a `Quest` or `NarrativeEvent`. `item` is an `ItemDefinition` id.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -98,7 +98,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts item-remove with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -109,7 +109,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -164,7 +164,7 @@
       "section": "Pitfalls",
       "text": "- Missing item id or an item name: warning, `triggerDefinitions.<id> references missing items`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

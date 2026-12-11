@@ -3,7 +3,7 @@
   "key": "characterCreationMusic",
   "path": "initialGameState.characterCreationMusic",
   "default": "fantasy",
-  "last_checked": "2026-12-10T08:00:06Z",
+  "last_checked": "2026-12-11T00:01:06Z",
   "field_survey": {
     "branch": "beta",
     "available_for_this_branch": true,

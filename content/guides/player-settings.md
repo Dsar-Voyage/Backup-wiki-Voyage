@@ -8,6 +8,7 @@ evidence:
   - "Blank-world snapshot for each branch: otherSettings.visualNovelModeByDefault, 2026-12-08"
   - "Tester runs on default display settings, Nov 2026 (area art), described in Region maps"
   - "World Voice notes in Voices and voice tags"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), Imagination Cloud suggestions"
 summary: "Display, audio, model and safety settings that players choose for themselves, and what they change about how your world looks and sounds."
 ---
 Players choose a lot about how your world looks and sounds. Two players in the same world can see different pictures, hear different voices or none, and play on a different AI model than the one you tested with. None of these settings are in your world file, so you can't turn them on for a player.
@@ -22,7 +23,7 @@ This page lists the player settings that change how your world comes across, wit
 
 **Next Step bar.** The current quest objective shows above the action box as "Next Step". Players can hide it in Display settings ([June 29](../beta/changelog.html#r-1521265243857223971)).
 
-**Action ideas.** The Imagination Cloud turns a tapped idea into a full action ([October 12](../prod/changelog.html#r-1559238294921945218)). [Since December 5](../prod/changelog.html#r-1578863514242646037), the action goes into the action box for the player to edit instead of being sent. Players can turn one-tap sending back on.
+**Action ideas.** The Imagination Cloud turns a tapped idea into a full action ([October 12](../prod/changelog.html#r-1559238294921945218)). [Since December 5](../prod/changelog.html#r-1578863514242646037), the action goes into the action box for the player to edit instead of being sent. Players can turn one-tap sending back on. On alpha, General and Travel suggestions offer concrete next steps toward the active quest objective, and the Cloud keeps complete suggestions while it retries missing or cut-off ones ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897)).
 
 **Background depth effect.** The play screen's background moves slightly. Players can turn it off in Settings ([August 15](../prod/changelog.html#r-1538399754801905674)).
 

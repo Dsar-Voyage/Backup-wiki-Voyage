@@ -56,7 +56,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/quest-objective-reveal.md",
   "claims": [
     {
@@ -65,7 +65,7 @@
       "section": "What it is",
       "text": "A trigger effect that reveals a hidden objective of a quest (objective statuses are `hidden`, `active` and `completed`). A creator uses it to unfold a quest step by step.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -87,7 +87,7 @@
       "section": "Fields",
       "text": "The prod validator accepts quest-objective-reveal with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -98,7 +98,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -143,7 +143,7 @@
       "section": "Pitfalls",
       "text": "- A missing id is only a warning (`game-state.invariant.invalid-reference`).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -154,7 +154,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false

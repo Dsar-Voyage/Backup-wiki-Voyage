@@ -1,6 +1,6 @@
 # Trigger condition `quest-status` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## quest-status
 
@@ -20,14 +20,14 @@ Compares the status of a quest. Use it to react to accepted, completed or abando
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Also valid inside quest triggers. [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Also valid inside quest triggers. [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"quest-status"`. [validator 2026-12-10]
-- `questId`: string, required. A quest id (probed example `ques0001`). References `Quest` entities (see `Quest` record). [validator 2026-12-10]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-10]
-- `value`: string, required. One of the eight statuses: `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. [validator 2026-12-10]
+- `type`: `"quest-status"`. [validator 2026-12-11]
+- `questId`: string, required. A quest id (probed example `ques0001`). References `Quest` entities (see `Quest` record). [validator 2026-12-11]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-11]
+- `value`: string, required. One of the eight statuses: `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 

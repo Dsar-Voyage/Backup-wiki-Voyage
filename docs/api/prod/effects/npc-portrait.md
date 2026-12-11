@@ -1,6 +1,6 @@
 # Trigger effect `npc-portrait` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## npc-portrait
 
@@ -34,9 +34,9 @@ Not tested yet: the visual novel view after a swap. [not yet tested]
 
 ### Pitfalls
 
-- **Short link:** a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Use the full link. [validator 2026-12-10]
-- **Key mismatch:** a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-10]
-- **Link over 510 characters** fails at publish only; a draft accepts it. [validator 2026-12-10]
+- **Short link:** a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Use the full link. [validator 2026-12-11]
+- **Key mismatch:** a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-11]
+- **Link over 510 characters** fails at publish only; a draft accepts it. [validator 2026-12-11]
 - **Record versus trigger link forms:** record image fields store short links; the effect needs the full form. [tested prod v38 2026-12-09]
 
 ### Branch notes

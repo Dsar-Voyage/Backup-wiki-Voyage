@@ -89,7 +89,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/player-attribute.md",
   "claims": [
     {
@@ -98,7 +98,7 @@
       "section": "What it is",
       "text": "A trigger effect that raises, lowers or sets one of the player's attributes (strength and so on). A creator uses it for training rewards, curses or fixed builds.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -109,7 +109,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `attribute` names an attribute of the world.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -120,7 +120,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts player-attribute with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -131,7 +131,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -142,7 +142,7 @@
       "section": "Shape",
       "text": "The validator's type also lists a function (`<function1>`) as `value`. JSON has no function type, so a world file can only use a number. No source says which players an effect reaches when `target` is left out.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -197,7 +197,7 @@
       "section": "Pitfalls",
       "text": "- `player-attribute` is not a condition type; the validator rejects it there.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -208,7 +208,7 @@
       "section": "Pitfalls",
       "text": "- A string or object `value` fails with `game-state.schema.invalid-value` (seen for `player-level`; the validator lists the same value type here).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

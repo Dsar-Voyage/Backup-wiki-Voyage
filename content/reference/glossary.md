@@ -13,6 +13,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), the in-game State Editor overview"
 summary: "Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more."
 ---
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
@@ -219,7 +220,7 @@ When a player acts, Voyage may call a skill check. The result lands in one of th
 Our name for a separate NPC record for a later stage of a character, with its own text and portrait, swapped in by triggers because an NPC's authored text can't change in play. See [NPC records](../engine/npc-records.md#showing-growth-and-gating-facts) and [Portrait swaps](../engine/portrait-swaps.md#bigger-changes-stage-records).
 
 **State Editor**:
-A tool for editing the entities of a running game. Production's December 2, 2026 notes say it groups entities by type and no longer fails on one entity in a large game. See [Prod, December 2](../prod/changelog.html#r-1577843894308306964).
+A tool for editing the entities of a running game. Production's December 2, 2026 notes say it groups entities by type and no longer fails on one entity in a large game. See [Prod, December 2](../prod/changelog.html#r-1577843894308306964). On alpha it opens to a searchable overview with Room Settings one click away, lets you pick areas and characters by name and move them in place, and shows when a save applies no changes ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897)).
 
 **Storage**:
 Script data under `storage`, shared across triggers: in testing, a value a state-phase script saved was read by planning-phase triggers on the next turn. Store each value as one JSON string per key, and clear one by setting it to `""`. See [Trigger phases](../engine/trigger-phases.md#sharing-values-between-triggers-in-the-same-turn) and [Trigger recipes](../guides/trigger-recipes.md).

@@ -1,6 +1,6 @@
 # Trigger effect `quest-next-step-clear` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## quest-next-step-clear
 
@@ -33,7 +33,7 @@ Not tested yet: clearing a step set by a narrative event. [not yet tested]
 ### Pitfalls
 
 - For a Next Step not tied to any quest, use `party-next-step-clear`, which needs no quest id. [tested prod v38 2026-12-09]
-- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-10]
+- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-11]
 
 ### Branch notes
 

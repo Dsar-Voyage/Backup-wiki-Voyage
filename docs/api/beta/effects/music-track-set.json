@@ -37,7 +37,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/music-track-set.md",
   "claims": [
     {
@@ -46,7 +46,7 @@
       "section": "What it is",
       "text": "Pins one music family so it plays instead of the contextual music until a clear. Use it for a boss theme or a story moment.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -57,7 +57,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects`. `trackId` names a key of `initialGameState.gameplayMusicSettings.tracks`. Every world has the stock catalog (for example `Calm`, `Fighting`).",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -68,7 +68,7 @@
       "section": "Fields",
       "text": "The beta validator accepts music-track-set with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -79,7 +79,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -134,7 +134,7 @@
       "section": "Pitfalls",
       "text": "- Unknown family: error `gameplay-music.trigger-track-missing`: `Trigger container \"trig0001\" references music family \"trck0001\", which is not present in settings/audio.json.` Add the family or use a stock one.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -157,7 +157,7 @@
       "section": "Pitfalls",
       "text": "- Replacing the catalog removes the stock families, so `\"Fighting\"` then fails with the same error.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false

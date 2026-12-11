@@ -1,6 +1,6 @@
 # Trigger effect `quest-accept` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## quest-accept
 
@@ -35,7 +35,7 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 
 ### Pitfalls
 
-- A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself. [validator 2026-12-10]
+- A Quest id that does not exist is only a warning: `game-state.invariant.invalid-reference`. Check the id yourself. [validator 2026-12-11]
 - Keep the trigger's keywords away from phrases such as "I'll help" if other quests are on offer; the player's wording may accept them too. [tested prod v38 2026-12-09]
 - Use `quest-init` instead when the player should get a "New Quest" card and a choice. [tested prod v38 2026-12-09]
 

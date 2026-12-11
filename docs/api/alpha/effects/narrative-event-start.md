@@ -1,6 +1,6 @@
 # Trigger effect `narrative-event-start` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## narrative-event-start
 
@@ -34,7 +34,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Missing event id:** warning `game-state.invariant.invalid-reference`, `references missing narrative-events "evnt0001"`. Check ids yourself. [validator 2026-12-10]
+- **Missing event id:** warning `game-state.invariant.invalid-reference`, `references missing narrative-events "evnt0001"`. Check ids yourself. [validator 2026-12-11]
 - **Script-pushed starts** are not resumed by Voyage's auto-resume; use the typed effect. [tested prod v38 2026-12-09]
 - **A start that needs the party on site** misses players who are elsewhere; start the event wherever the player is for events they must attend. [tested prod v38 2026-12-09]
 - **No stop effect:** plan for a live event to finish. [tested prod v38 2026-12-09]

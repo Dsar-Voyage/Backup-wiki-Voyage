@@ -1,6 +1,6 @@
 # Trigger effect `player-resource` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## player-resource
 
@@ -21,7 +21,7 @@ A trigger effect that changes the player's current value of a resource such as h
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `resource` is the id of a `Resource` record; the blank world has one, `health`. [validator 2026-12-10]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `resource` is the id of a `Resource` record; the blank world has one, `health`. [validator 2026-12-11]
 
 ### Shape
 
@@ -42,7 +42,7 @@ Related live facts: narrator-applied resource changes land after state-phase tri
 
 ### Pitfalls
 
-- Resource ids are case-sensitive in references: `"Health"` validates but warns `invalid-reference` ("references missing resources"); `"health"` is clean. [validator 2026-12-10]
+- Resource ids are case-sensitive in references: `"Health"` validates but warns `invalid-reference` ("references missing resources"); `"health"` is clean. [validator 2026-12-11]
 - A "health keeps draining" report was traced in one world to the health resource's `usageInstructions`, not to a trigger; read that text first when a resource moves unexpectedly. [tested prod v38 2026-12-09]
 - `value` is a number only; `multiply` and `divide` exist for this effect but not for `player-level`. [tested prod v38 2026-12-09]
 - A world update does not change resources in games already running, so test in a new game. [tested prod v38 2026-12-09]

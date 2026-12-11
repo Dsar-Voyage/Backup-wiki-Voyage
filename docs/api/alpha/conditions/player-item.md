@@ -1,6 +1,6 @@
 # Trigger condition `player-item` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## player-item
 
@@ -20,14 +20,14 @@ Compares how many of an item the player holds. Use it for shops, key-item gates 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are `item-add` effect and `item-remove` effect; there is no `player-item` effect. [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are `item-add` effect and `item-remove` effect; there is no `player-item` effect. [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"player-item"`. [validator 2026-12-10]
-- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see `ItemDefinition` record). [validator 2026-12-10]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-10]
-- `value`: number, required. The quantity to compare. [validator 2026-12-10]
+- `type`: `"player-item"`. [validator 2026-12-11]
+- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see `ItemDefinition` record). [validator 2026-12-11]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-11]
+- `value`: number, required. The quantity to compare. [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 

@@ -1,6 +1,6 @@
 # Record `TraitCategory` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## TraitCategory
 
@@ -67,13 +67,13 @@ Not tested yet: `maxSelections` enforcement for subcategories, skip of empty cat
 
 ### Pitfalls
 
-- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-10]
+- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-11]
 - A category with all traits locked by `unlockedBy` appears only once something unlocks it. [not yet tested]
 - Keep `traits` ids exact; broken ids are warnings only. [not yet tested]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-10]
+- Same on all branches. [validator 2026-12-11]
 
 Evidence:
 - Validator: empty TraitCategory, starter world cases, Dec 8, 2026; survey 32 categories (10 with `subcategories`).

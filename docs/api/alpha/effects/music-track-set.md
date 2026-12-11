@@ -1,6 +1,6 @@
 # Trigger effect `music-track-set` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## music-track-set
 
@@ -33,9 +33,9 @@ Not tested yet: playback (audio was muted), a combat cue against a set family, a
 
 ### Pitfalls
 
-- **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-10]
+- **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-11]
 - **Case matters:** `"calm"` failed, `"Calm"` passed. [tested prod v38 2026-12-09]
-- **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-10]
+- **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-11]
 - Note the stock spelling "Travelling" (field notes note). [tested prod v38 2026-12-09]
 
 ### Branch notes

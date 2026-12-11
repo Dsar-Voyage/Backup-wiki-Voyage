@@ -1,6 +1,6 @@
 # Record `StoryStart` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## StoryStart
 
@@ -108,7 +108,7 @@ Not tested yet: `isDefault` on the setup screen; `authoredOpening.text` without 
 
 ### Branch notes
 
-- Same on all branches. Alpha place layout only changes how the referenced places are stored. [validator 2026-12-10]
+- Same on all branches. Alpha place layout only changes how the referenced places are stored. [validator 2026-12-11]
 
 Evidence:
 - Validator: empty StoryStart, `authoredOpening` example, limits, Dec 8, 2026; blank-world `Random` start; survey 112 records.

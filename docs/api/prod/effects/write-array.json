@@ -71,7 +71,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/write-array.md",
   "claims": [
     {
@@ -80,7 +80,7 @@
       "section": "What it is",
       "text": "A trigger effect that stores or changes a list value under a key of your choosing. A creator uses it for lists of flags, names or ids that other triggers read with a `read-array` condition.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -91,7 +91,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`; scripts can push it with `effects.push(...)`. The matching condition is `read-array`. The sibling storage effects are `write-boolean`, `write-number` and `write-string`.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -102,7 +102,7 @@
       "section": "Fields",
       "text": "The prod validator accepts write-array with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -113,7 +113,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -182,7 +182,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false

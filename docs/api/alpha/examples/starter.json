@@ -1,7 +1,7 @@
 {
   "branch": "alpha",
   "heroesVersion": 39,
-  "compatibilityRevision": 3,
+  "compatibilityRevision": 4,
   "layout": "v39-split-places",
   "note": "Starter entities added to this branch's blank world and sent to POST /validate. Nothing was saved.",
   "entities": {

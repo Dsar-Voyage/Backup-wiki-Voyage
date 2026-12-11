@@ -1,6 +1,6 @@
 # World setting `combatSettings` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## combatSettings
 
@@ -63,12 +63,12 @@ Official default [official]:
 
 Rules from validator probes (prod, beta, alpha, draft and publish, 2026-12-08): [validator 2026-12-08]
 
-- `tierXPRewards` needs all seven keys; `{ "boss": 600 }` alone fails with an `invalid-value` error per missing tier. Copy the whole object when you change one value. [validator 2026-12-10]
-- `abilityTiers` holds 1 to 10 tiers (code `ability-tier-settings`). Each `name` is unique, nonblank, at most 120 characters. `defaultTierId` must name an existing tier. [validator 2026-12-10]
-- `abilityBonus` and `abilityCooldown` stay required even when tiers exist. [validator 2026-12-10]
-- `abilityLearningInterval` `5` and `0` validated; `-1` and `1.5` fail with `ability-tier-settings`: "Use a non-negative whole-turn learning interval." Of 54 other guessed names in `combatSettings`, all drew `game-state.schema.unknown-field`. [validator 2026-12-10]
+- `tierXPRewards` needs all seven keys; `{ "boss": 600 }` alone fails with an `invalid-value` error per missing tier. Copy the whole object when you change one value. [validator 2026-12-11]
+- `abilityTiers` holds 1 to 10 tiers (code `ability-tier-settings`). Each `name` is unique, nonblank, at most 120 characters. `defaultTierId` must name an existing tier. [validator 2026-12-11]
+- `abilityBonus` and `abilityCooldown` stay required even when tiers exist. [validator 2026-12-11]
+- `abilityLearningInterval` `5` and `0` validated; `-1` and `1.5` fail with `ability-tier-settings`: "Use a non-negative whole-turn learning interval." Of 54 other guessed names in `combatSettings`, all drew `game-state.schema.unknown-field`. [validator 2026-12-11]
 - `damageTypePresentation`: field notes say it takes one emoji per damage type, shown on Combat Result chips (v37, 2026-10). Its exact value shape was not probed by the wiki; the blank value is `{}`. [tested v37 2026-10] [retest due]
-- NPC damage-type arrays with `"Fire"` (capitalized) drew a warning that lists the allowed lowercase values. [validator 2026-12-10]
+- NPC damage-type arrays with `"Fire"` (capitalized) drew a warning that lists the allowed lowercase values. [validator 2026-12-11]
 
 The `catalog.py` stub lists only the first ten fields; `abilityTiers`, `defaultTierId` and `abilityLearningInterval` come from the wiki progression article and are not in the blank world. [official]
 
@@ -106,9 +106,9 @@ Not tested yet: XP actually granted per tier (no defeat XP seen in round 6), wha
 ### Pitfalls
 
 - **Changing one tier reward only.** Missing tier keys are errors. Send all seven. [tested prod v38 2026-12-09]
-- **Tiers without `defaultTierId`** (or with an unknown id) fail validation (`ability-tier-settings`). [validator 2026-12-10]
+- **Tiers without `defaultTierId`** (or with an unknown id) fail validation (`ability-tier-settings`). [validator 2026-12-11]
 - **Capitalized damage types** in NPC arrays only warn, but they will not match. Use the lowercase list values. [tested prod v38 2026-12-09]
-- **The Ability record has no tier field.** `tier` and `tierId` on an Ability draw `unknown-field`. [validator 2026-12-10]
+- **The Ability record has no tier field.** `tier` and `tierId` on an Ability draw `unknown-field`. [validator 2026-12-11]
 - On alpha, combat XP no longer uses the New Game+ multiplier and every party member gets the amount shown (Alpha Nov 18 note; not in prod or beta notes yet). [tested prod v38 2026-12-09]
 
 ### Branch notes

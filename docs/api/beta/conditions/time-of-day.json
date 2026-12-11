@@ -62,7 +62,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/conditions/time-of-day.md",
   "claims": [
     {
@@ -71,7 +71,7 @@
       "section": "What it is",
       "text": "Compares the time-of-day band. Use it for night-only scenes, shop hours and swapping images or portraits by time.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -82,7 +82,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Changed by the `time-of-day` effect effect. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -93,7 +93,7 @@
       "section": "Fields",
       "text": "The beta validator accepts time-of-day with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -104,7 +104,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -115,7 +115,7 @@
       "section": "Shape",
       "text": "- `type`: `\"time-of-day\"`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -126,7 +126,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -137,7 +137,7 @@
       "section": "Shape",
       "text": "- `value`: string, required. The seven bands are `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -148,7 +148,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -226,7 +226,7 @@
       "section": "Pitfalls",
       "text": "- The validator has no `season` or `weather` condition type. Fix: track them with `read-string`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false

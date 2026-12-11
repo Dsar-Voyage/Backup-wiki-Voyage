@@ -1,6 +1,6 @@
 # Trigger effect `quest-init` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## quest-init
 
@@ -15,7 +15,7 @@ Example (valid when validated on its own) [validator]:
 
 ### What it is
 
-A trigger effect that makes a quest `available`: the player gets a "New Quest" card with Reject and Accept. A creator uses it to offer a quest at a story moment. [validator 2026-12-10]
+A trigger effect that makes a quest `available`: the player gets a "New Quest" card with Reject and Accept. A creator uses it to offer a quest at a story moment. [validator 2026-12-11]
 
 ### Where it lives
 
@@ -33,13 +33,13 @@ Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidd
 
 ### Pitfalls
 
-- A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-10]
+- A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-11]
 - The player's wording can accept an open offer on its own (see `quest-accept`); an offer made here may be accepted by an action such as "I offer to help". [tested prod v38 2026-12-09]
-- A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting `status` fails with `game-state.invariant.invalid-quest-starting-status`. [validator 2026-12-10]
+- A world may only start a quest as `hidden`, `planned`, `available` or `accepted`. Any other starting `status` fails with `game-state.invariant.invalid-quest-starting-status`. [validator 2026-12-11]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-10]
+Same shape on prod, beta and alpha. [validator 2026-12-11]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

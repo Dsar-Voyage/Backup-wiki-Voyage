@@ -1,6 +1,6 @@
 # Trigger condition `party-area` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## party-area
 
@@ -19,13 +19,13 @@ Compares the area the party is in, as a string. Use it to start events on arriva
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-area effect that moves the party. [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-area effect that moves the party. [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"party-area"`. [validator 2026-12-10]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-10]
-- `value`: string, required. A area id on v38 (probed example `area0002`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-10]
+- `type`: `"party-area"`. [validator 2026-12-11]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-11]
+- `value`: string, required. A area id on v38 (probed example `area0002`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -36,7 +36,7 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
   - A script's `check({type: 'party-location'})`, `'party-area'`, `'party-region'` and `'party-realm'` returned id strings. Outside any location (header "Wilderness") `party-location` and `party-area` returned the string `"Wilderness"`, not an id or null; `party-region` still returned the region id.
   - On the arrival turn of a trip to a place no path listed, planning-phase scripts and state-phase conditions both read "Wilderness" while the header showed the destination; the next turn read the destination. A trip along a path read the destination on the same turn.
   - When a trigger moved the party and the narration kept it in place, state-phase conditions read the trigger's place for that turn while the header and the saved position did not.
-  - On a turn whose narration left an area and came back to a different one without a travel card, the header showed the new area while the state-phase `party-area` condition read the old one. [tested alpha v39 2026-12-09]
+  - On a turn whose narration left an area and came back to a different one without a travel card, the header showed the new area while the state-phase `party-area` condition read the old one. [tested alpha v39 2026-12-09] [retest due]
 - Not tested on prod or beta v38 as a typed condition. Test: a trigger on `party-area equals <id>` after a walk and after an "I leave" action. [not yet tested]
 - The engine applies the player's own movement before triggers run. On travel turns, planning-phase conditions were checked before the engine traveled and planning-phase scripts after it (Nov 2026; field notes v36-v37). [tested v37 2026-11] [retest due]
 - Triggers read the state from before the turn; an event gated on the party's place starts the turn after arrival (field notes, v37). [tested v37] [retest due]
@@ -47,15 +47,15 @@ Still needs a live test: an "I leave" action on alpha. [not yet tested]
 
 ### Pitfalls
 
-- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested alpha v39 2026-12-09]
-- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested alpha v39 2026-12-09]
+- A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested alpha v39 2026-12-09] [retest due]
+- When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested alpha v39 2026-12-09] [retest due]
 - Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested v38]
 - Same-name areas: compare ids, never names; on alpha the two "The Old Well" areas matched only their own ids. [tested alpha]
-- `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested alpha v39 2026-12-09]
+- `check({type:'party-area'})` returns `"Wilderness"` outside locations and on the arrival turn of some trips. [tested alpha v39 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Live-tested with ids on alpha v39 (Dec 9, 2026). [tested alpha v39 2026-12-09]
+- Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). Live-tested with ids on alpha v39 (Dec 9, 2026). [tested alpha v39 2026-12-09] [retest due]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `party-area` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).

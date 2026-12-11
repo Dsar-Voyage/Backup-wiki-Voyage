@@ -22,7 +22,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/music-track-clear.md",
   "claims": [
     {
@@ -31,7 +31,7 @@
       "section": "What it is",
       "text": "Returns the music to contextual selection after `music-track-set` pinned a family. Use it to release a pinned track.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -42,7 +42,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects`. It undoes `music-track-set`. Music families live in `initialGameState.gameplayMusicSettings.tracks`.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -53,7 +53,7 @@
       "section": "Fields",
       "text": "The prod validator accepts music-track-clear with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -64,7 +64,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -120,7 +120,7 @@
       "section": "Pitfalls",
       "text": "- Extra `trackId` only produces an unknown-field warning and is ignored.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false

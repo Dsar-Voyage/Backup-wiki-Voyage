@@ -1,6 +1,6 @@
 # Record `WorldLore` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## WorldLore
 
@@ -35,7 +35,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Any other field, such as `hiddenInfo`, draws `game-state.schema.unknown-field`. An empty `WorldLore` validated. [validator 2026-12-10]
+Any other field, such as `hiddenInfo`, draws `game-state.schema.unknown-field`. An empty `WorldLore` validated. [validator 2026-12-11]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -66,13 +66,13 @@ Test next: a lore fact against a contradicting story note. [not yet tested]
 
 ### Pitfalls
 
-- Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-10]
+- Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-11]
 - Do not give a trait the exact name of a lore entry on pre-v38 worlds. [tested prod v38 2026-12-09]
 - There is no trigger access to lore; use trigger story notes to steer the narrator mid-game. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- Same shape on prod, beta and alpha (alpha starter world validated the same record). [validator 2026-12-10]
+- Same shape on prod, beta and alpha (alpha starter world validated the same record). [validator 2026-12-11]
 
 Evidence:
 - Validator probes on the starter world (prod, beta, alpha), Dec 8, 2026; field survey 555 entries.

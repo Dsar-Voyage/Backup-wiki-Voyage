@@ -1,6 +1,6 @@
 # Trigger effect `item-add` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## item-add
 
@@ -24,7 +24,7 @@ A trigger effect: valid in `TriggerDefinition.effects`, `QuestTrigger` effects, 
 
 ### Shape
 
-`quantity` of `0`, `-3` and `1.5` failed with `game-state.schema.invalid-value`. [validator 2026-12-10]
+`quantity` of `0`, `-3` and `1.5` failed with `game-state.schema.invalid-value`. [validator 2026-12-11]
 
 Same shape, same example and same result on prod, beta and alpha in the 2026-12-08 probe. `item-add` inside an `onCompleteEffects` list validated on all three branches. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied). [validator 2026-12-08]
 
@@ -38,10 +38,10 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Missing item id** (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items "zzZZ9999"`. Read your warnings. [validator 2026-12-10]
+- **Missing item id** (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items "zzZZ9999"`. Read your warnings. [validator 2026-12-11]
 - **Double handing.** Add a cleanup trigger per item (count at least 2, then `item-remove` 1) and keep shop triggers only where they own the whole purchase. [tested prod v38 2026-12-09]
 - **A script-created item record.** In v38 a script cannot name a record created by the same push; set a flag and let a typed trigger add the item by its id (wiki trigger recipe 10). [tested prod v38 2026-12-09]
-- There is no `item-tier` effect (it failed validation). [validator 2026-12-10]
+- There is no `item-tier` effect (it failed validation). [validator 2026-12-11]
 
 ### Branch notes
 

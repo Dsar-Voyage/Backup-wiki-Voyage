@@ -1,6 +1,6 @@
 # Trigger effect `time-of-day` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## time-of-day
 
@@ -40,7 +40,7 @@ Not tested yet: how it interacts with narrated time passing later. [not yet test
 - The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested prod v38 2026-12-09]
 - There are only seven values; `season` and `weather` are not accepted. [tested prod v38 2026-12-09]
 - Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09]
-- The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-10]
+- The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-11]
 
 ### Branch notes
 

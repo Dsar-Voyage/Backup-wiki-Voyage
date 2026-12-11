@@ -1,6 +1,6 @@
 # Record `Region` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Region
 
@@ -79,7 +79,7 @@ Starter example (validated with the starter world) [validator]:
 
 The alpha shape of the same region, revision 2 (validated on alpha, 0 errors, 0 warnings, 2026-12-08), is in the wiki region-maps article: `Region`, `Place`, `Name`, `Description`, `Transform` with `parentId` of the realm, `Discovery`, optional `SceneImages.map`, `Secrets`, `NPCLevelRange`, `FactionPresence`. Revision 3 (alpha, 2026-12-09): `Region: {"parentRealm": "realm001"}` and no `Transform` (a `Transform` on a region fails at import: "can only supply components.Transform.position.x and y on a Location"); placement is `Region.gridPosition` with whole-number `x` and `y`, one region per cell per realm (alpha agent guide). A revision-2 region at `Transform.position.x` 100 was converted to `gridPosition` (1, 0). [validator 2026-12-09]
 
-Region art upload: target `REGION_MAP_IMAGE`, at least 600 x 600, 1000 x 1000 recommended, at most 5 MiB (PNG, JPEG, WebP). [validator 2026-12-10]
+Region art upload: target `REGION_MAP_IMAGE`, at least 600 x 600, 1000 x 1000 recommended, at most 5 MiB (PNG, JPEG, WebP). [validator 2026-12-11]
 
 ### How it works in play
 
@@ -87,7 +87,7 @@ Region art upload: target `REGION_MAP_IMAGE`, at least 600 x 600, 1000 x 1000 re
 - Live (Oct 2026, large world): with `regionMapBorderFeatheringEnabled` on, region images showed blurred edges; with it off, neighbors lined up as one map. Field notes note (v37): the house setting is off. [tested v37 2026-10] [retest due]
 - Patch notes (not tested by us): undiscovered regions show as fog with a "?" (Prod Nov 2, 2026); the narrator gets no details about undiscovered neighbors (Alpha Oct 28); in-game Studio can reveal an undiscovered region (Prod Dec 2). [patch note, untested]
 - Field notes (v37): `regionSize` is the region's width in km and the figure reaches the prose; distance is the straight-line pin distance in km. [tested v37] [retest due]
-- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: a region's `NPCLevelRange` 7-9 showed in the map title ("Lanternmere Vale (Lvl 7-9)") and a story-introduced NPC in a town of that region came in at level 7; a location's own range (40-42) won over it for an NPC created there. A region with `Discovery.initialKnown` false stayed unknown and off the map for 14 turns, also after a location was moved into it while the party was not aboard. Region `Secrets` came up in gossip unasked and in full when asked about legends. The story header showed no region name; it showed "Wilderness" outside locations. [tested alpha v39 2026-12-09]
+- Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: a region's `NPCLevelRange` 7-9 showed in the map title ("Lanternmere Vale (Lvl 7-9)") and a story-introduced NPC in a town of that region came in at level 7; a location's own range (40-42) won over it for an NPC created there. A region with `Discovery.initialKnown` false stayed unknown and off the map for 14 turns, also after a location was moved into it while the party was not aboard. Region `Secrets` came up in gossip unasked and in full when asked about legends. The story header showed no region name; it showed "Wilderness" outside locations. [tested alpha v39 2026-12-09] [retest due]
 
 Not tested yet: Studio region reveal, region discovery by mention on alpha, region art through alpha `SceneImages`, `gridPosition` conflicts. [not yet tested]
 
@@ -95,15 +95,15 @@ Not tested yet: Studio region reveal, region discovery by mention on alpha, regi
 
 ### Pitfalls
 
-- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-10]
-- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-10]
+- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-11]
+- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-11]
 - Feathering on makes regions look blurred at the edges; check older worlds. [tested prod v38 2026-12-09]
 - On alpha there are no `x` and `y`. Revision 2 used `Transform.position`; revision 3 uses `Region.gridPosition` (whole numbers) and the parent in `Region.parentRealm`. [tested alpha]
 - Players see no hidden region art at first; plan the opening view. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- prod and beta (v38): fields above. [validator 2026-12-10]
+- prod and beta (v38): fields above. [validator 2026-12-11]
 - alpha (v39): split into components; notes in Where it lives. Compatibility revision 3 (seen 2026-12-09): `parentRealm` and `gridPosition` in `Region`, server-managed `Transform`. A `factions` list inside `Region` fails ("Expecting EmptyPlaceRole"). [validator 2026-12-09]
 - Patch notes by branch: region discovery Alpha Oct 28, Beta Oct 29, Prod Nov 2; Studio region reveal Alpha Nov 20, Beta Nov 30, Prod Dec 2, 2026. [patch note, untested]
 

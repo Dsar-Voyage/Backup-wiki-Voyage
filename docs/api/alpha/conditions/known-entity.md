@@ -1,6 +1,6 @@
 # Trigger condition `known-entity` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## known-entity
 
@@ -20,14 +20,14 @@ Checks whether the player has discovered a realm, region, location, faction or N
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"known-entity"`. [validator 2026-12-10]
-- `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-10]
-- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-10]
-- `value`: boolean, required. [validator 2026-12-10]
+- `type`: `"known-entity"`. [validator 2026-12-11]
+- `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-11]
+- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-11]
+- `value`: boolean, required. [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -38,21 +38,21 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
   - It follows the starting value: `initialKnown` false read false, `initialKnown` true read true from the first turn, before the party had been to the place.
   - A `known-entity` `set` true from a planning-phase trigger was not seen on the same turn; the condition read true from the next turn on.
   - It reads "known", not "visible": a known location with `hidden` true read true while it was off the map, and stayed true after `location-hidden` hid another known location.
-  - A region with `initialKnown` false read false for the whole run, also after a location was moved into it with `location-move` (party not aboard). [tested alpha v39 2026-12-09]
+  - A region with `initialKnown` false read false for the whole run, also after a location was moved into it with `location-move` (party not aboard). [tested alpha v39 2026-12-09] [retest due]
 - Not tested yet: a read after a story mention discovers a place; `notEquals`; NPC and faction ids; a read in the state phase on the turn of a reveal. [not yet tested]
 - Tested (v38, prod, round 6, Dec 9, 2026): after `known-entity` set true on a faction and an NPC, and `toggle` on an unknown location, next-turn readers matched; a same-turn reader did not see the change. [tested prod v38 2026-12-09]
 
 ### Pitfalls
 
-- An area id is invalid. Fix: use the location, region or realm id. [tested alpha v39 2026-12-09]
-- To take a location away use `location-hidden`; `known-entity` set false does not. [tested alpha v39 2026-12-09]
-- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested alpha v39 2026-12-09]
-- A reveal in the planning phase shows up in this condition one turn later. [tested alpha v39 2026-12-09]
+- An area id is invalid. Fix: use the location, region or realm id. [tested alpha v39 2026-12-09] [retest due]
+- To take a location away use `location-hidden`; `known-entity` set false does not. [tested alpha v39 2026-12-09] [retest due]
+- It cannot tell you whether a place is on the map: a hidden place still reads known. Keep your own flag for "hidden". [tested alpha v39 2026-12-09] [retest due]
+- A reveal in the planning phase shows up in this condition one turn later. [tested alpha v39 2026-12-09] [retest due]
 
 ### Branch notes
 
 - Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). [validator 2026-12-08]
-- Live-tested on alpha v39 (Dec 9, 2026). Not yet tested as a typed condition on prod or beta. [tested alpha v39 2026-12-09]
+- Live-tested on alpha v39 (Dec 9, 2026). Not yet tested as a typed condition on prod or beta. [tested alpha v39 2026-12-09] [retest due]
 
 Evidence:
 - Validator probe, Dec 8, 2026, prod, beta, alpha: `known-entity` sent alone to `POST /validate` (draft stage); the shape and the example in Shape were identical on all three branches (wiki `docs/api/conditions.json`, `sources/<branch>/examples/conditions.json`).

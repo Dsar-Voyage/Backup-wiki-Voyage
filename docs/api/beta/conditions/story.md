@@ -1,6 +1,6 @@
 # Trigger condition `story` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## story
 
@@ -18,13 +18,13 @@ Asks the engine's AI judge a yes/no question about the story (for example "The p
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The system attaches an `embeddingId` to the condition itself; Studio may warn "Unknown field 'embeddingId'" and a PUT that strips them gets them back. [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The system attaches an `embeddingId` to the condition itself; Studio may warn "Unknown field 'embeddingId'" and a PUT that strips them gets them back. [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"story"`. [validator 2026-12-10]
-- `query`: string, required. The question the judge answers. Up to 1,000 characters, checked only at publish (`game-state.limit.trigger-item-text`); the draft stage accepted 1,600 and 3,000. [validator 2026-12-10]
-- There is no `operator` and no `value`. [validator 2026-12-10]
+- `type`: `"story"`. [validator 2026-12-11]
+- `query`: string, required. The question the judge answers. Up to 1,000 characters, checked only at publish (`game-state.limit.trigger-item-text`); the draft stage accepted 1,600 and 3,000. [validator 2026-12-11]
+- There is no `operator` and no `value`. [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -41,14 +41,14 @@ Still needs a live test: story check timing on v38; how the judge treats a query
 
 ### Pitfalls
 
-- A `story` condition on the same trigger as `action-success-level` is an error: `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). Fix: split into two triggers. [validator 2026-12-10]
-- A query longer than 1,000 characters passes the draft stage and fails publish with `game-state.limit.trigger-item-text`. Fix: stay at or under 1,000. [validator 2026-12-10]
+- A `story` condition on the same trigger as `action-success-level` is an error: `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). Fix: split into two triggers. [validator 2026-12-11]
+- A query longer than 1,000 characters passes the draft stage and fails publish with `game-state.limit.trigger-item-text`. Fix: stay at or under 1,000. [validator 2026-12-11]
 - A recap of an earlier event can satisfy the question. Fix: write "A recap of an earlier match does not count." into the query. [tested prod v37 2026-11-13] [retest due]
 
 ### Branch notes
 
 - Accepted with the identical shape on prod, beta and alpha (validator probe, 2026-12-08). [validator 2026-12-08]
-- No branch differences found. [validator 2026-12-10]
+- No branch differences found. [validator 2026-12-11]
 
 Evidence:
 - Live play, v37 test worlds (field notes, Nov 13, 2026): story checks one turn late; typed + story pairs story-checked.

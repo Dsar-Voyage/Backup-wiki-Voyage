@@ -1,6 +1,6 @@
 # Trigger condition `player-resource` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## player-resource
 
@@ -20,14 +20,14 @@ Compares one of the player's resources (such as health or a custom mana). Use it
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see `Resource` record). The blank world has `health`. [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see `Resource` record). The blank world has `health`. [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"player-resource"`. [validator 2026-12-10]
-- `resource`: string, required. A resource key or id. A missing resource draws the warning `game-state.invariant.invalid-reference` ("references missing resources"); the probed example `stamina` did this. [validator 2026-12-10]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-10]
-- `value`: number, required. [validator 2026-12-10]
+- `type`: `"player-resource"`. [validator 2026-12-11]
+- `resource`: string, required. A resource key or id. A missing resource draws the warning `game-state.invariant.invalid-reference` ("references missing resources"); the probed example `stamina` did this. [validator 2026-12-11]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-11]
+- `value`: number, required. [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It drew the warning `game-state.invariant.invalid-reference`: the trigger references missing resources "stamina" (the example ids do not exist in the probe world). [validator 2026-12-08]
 
@@ -41,8 +41,8 @@ Still needs a live test: multiplayer target. [not yet tested]
 
 ### Pitfalls
 
-- Case matters: `"Health"` validates but warns `invalid-reference`; `"health"` is clean. Fix: use the exact key. [validator 2026-12-10]
-- A resource that does not exist yet warns but still validates; it never matches. [validator 2026-12-10]
+- Case matters: `"Health"` validates but warns `invalid-reference`; `"health"` is clean. Fix: use the exact key. [validator 2026-12-11]
+- A resource that does not exist yet warns but still validates; it never matches. [validator 2026-12-11]
 
 ### Branch notes
 

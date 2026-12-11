@@ -76,7 +76,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/player-experience.md",
   "claims": [
     {
@@ -85,7 +85,7 @@
       "section": "What it is",
       "text": "A trigger effect that adds, subtracts or sets the player's character XP. A creator uses it to reward story beats that the normal quest and combat XP do not cover.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -96,7 +96,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. The XP curve it feeds is set by `progressionSettings`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -107,7 +107,7 @@
       "section": "Fields",
       "text": "The prod validator accepts player-experience with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -118,7 +118,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -129,7 +129,7 @@
       "section": "Shape",
       "text": "The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -195,7 +195,7 @@
       "section": "Pitfalls",
       "text": "- `player-experience` is not a condition type; the validator rejects it there. Read levels with the `player-level` condition.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "prod",
       "engine": null,
       "retest_due": false

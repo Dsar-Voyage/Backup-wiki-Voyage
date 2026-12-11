@@ -1,6 +1,6 @@
 # Trigger effect `quest-objective-reveal` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## quest-objective-reveal
 
@@ -36,11 +36,11 @@ Validated at the draft stage on prod, beta and alpha (2026-12-08). The probe exa
 ### Pitfalls
 
 - The objective must be listed in the quest's `objectives` map as `{ "<objectiveId>": true }`. [tested prod v38 2026-12-09]
-- A missing id is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-10]
+- A missing id is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-11]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-10]
+Same shape on prod, beta and alpha. [validator 2026-12-11]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (including the warning).

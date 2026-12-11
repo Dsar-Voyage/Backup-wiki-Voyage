@@ -1,6 +1,6 @@
 # Companion component `NPCLevelRange` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC.
 
 ## What it is
 
@@ -22,11 +22,11 @@ Example (a region, validated on alpha at draft and publish, 0 errors, 0 warnings
 
 ## How it works in play
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (random encounters off; NPCs came from the story): [tested alpha v39 2026-12-09]
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (random encounters off; NPCs came from the story): [tested alpha v39 2026-12-09] [retest due]
 
-- Region range 7-9: the map title read "Lanternmere Vale (Lvl 7-9)". A stranger the story introduced in a town of that region with no range of its own was created at level 7 (`hpMax` 150, tier `average`). [tested alpha v39 2026-12-09]
-- Location range 40-42 inside that same region: a stranger the story introduced at that location was created at level 40 (`hpMax` 546, tier `average`). The location's range won over the region's. [tested alpha v39 2026-12-09]
-- The story header shows no level range. [tested alpha v39 2026-12-09]
+- Region range 7-9: the map title read "Lanternmere Vale (Lvl 7-9)". A stranger the story introduced in a town of that region with no range of its own was created at level 7 (`hpMax` 150, tier `average`). [tested alpha v39 2026-12-09] [retest due]
+- Location range 40-42 inside that same region: a stranger the story introduced at that location was created at level 40 (`hpMax` 546, tier `average`). The location's range won over the region's. [tested alpha v39 2026-12-09] [retest due]
+- The story header shows no level range. [tested alpha v39 2026-12-09] [retest due]
 
 Not tested yet: NPCs from random encounters; whether generated levels spread over the range or sit at `min` (both cases landed on `min`); a location range shown anywhere on the map; a region range outside the party's level band. [not yet tested]
 
@@ -34,8 +34,8 @@ Not tested yet: NPCs from random encounters; whether generated levels spread ove
 
 ## Pitfalls
 
-- It is not an NPC field. NPC `level` lives in the NPC record, and authored NPCs keep their own `level`. [tested alpha v39 2026-12-09]
-- A location range overrides its region's range for NPCs created there. A high range on one location puts much stronger strangers in that spot than the map's region label suggests (40 inside a "Lvl 7-9" region). [tested alpha v39 2026-12-09]
+- It is not an NPC field. NPC `level` lives in the NPC record, and authored NPCs keep their own `level`. [tested alpha v39 2026-12-09] [retest due]
+- A location range overrides its region's range for NPCs created there. A high range on one location puts much stronger strangers in that spot than the map's region label suggests (40 inside a "Lvl 7-9" region). [tested alpha v39 2026-12-09] [retest due]
 
 ## Branch notes
 

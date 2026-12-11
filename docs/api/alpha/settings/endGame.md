@@ -1,6 +1,6 @@
 # World setting `endGame` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## endGame
 
@@ -39,7 +39,7 @@ Official default [official]:
 
 ### Shape
 
-`endGame` is an object with exactly three required keys. Each value is an object with two required fields. [validator 2026-12-10]
+`endGame` is an object with exactly three required keys. Each value is an object with two required fields. [validator 2026-12-11]
 
 Both surveyed worlds per branch carry all three blocks. No length limit for `instructions` appears in any source. [survey]
 
@@ -51,7 +51,7 @@ Both surveyed worlds per branch carry all three blocks. No length limit for `ins
 }
 ```
 
-Not validated as written; it follows the shape that validated. The blank-world default validated at draft and publish on all three branches. [validator 2026-12-10]
+Not validated as written; it follows the shape that validated. The blank-world default validated at draft and publish on all three branches. [validator 2026-12-11]
 
 ### How it works in play
 
@@ -68,10 +68,10 @@ Not tested yet: `endScope: "players"` and `othersOutcome` (multiplayer, not test
 
 ### Pitfalls
 
-- **Dropping a block or changing an `endCondition`.** Each is a `game-state.schema.invalid-value` error (messages above). Keep all three and keep `endCondition` equal to its key. [validator 2026-12-10]
+- **Dropping a block or changing an `endCondition`.** Each is a `game-state.schema.invalid-value` error (messages above). Keep all three and keep `endCondition` equal to its key. [validator 2026-12-11]
 - **Empty text is accepted** but the narrator then writes a generic closer. [tested prod v38 2026-12-09]
 - **There is no `game-over` effect.** The effects are `win-game`, `lose-game`, `end-game`. [tested prod v38 2026-12-09]
-- **Expecting the lose block to fire on defeat in non-permadeath worlds.** There, 0 health leads to the knock-out and recovery flow instead; write a trigger with `lose-game` if you want a defeat rule. [validator 2026-12-10]
+- **Expecting the lose block to fire on defeat in non-permadeath worlds.** There, 0 health leads to the knock-out and recovery flow instead; write a trigger with `lose-game` if you want a defeat rule. [validator 2026-12-11]
 
 ### Branch notes
 

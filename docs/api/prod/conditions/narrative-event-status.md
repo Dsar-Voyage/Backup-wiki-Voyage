@@ -1,6 +1,6 @@
 # Trigger condition `narrative-event-status` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## narrative-event-status
 
@@ -20,14 +20,14 @@ Compares the status of a narrative event. Use it to chain events, close stopped 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `NarrativeEvent` entities (see `NarrativeEvent` record). [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `NarrativeEvent` entities (see `NarrativeEvent` record). [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"narrative-event-status"`. [validator 2026-12-10]
-- `eventId`: string, required. A narrative event id (probed example `evnt0001`). A missing event is a reference warning (the probe example warned `references missing narrative-events "evnt0001"`). [validator 2026-12-10]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-10]
-- `value`: string, required. One of `inactive`, `active`, `stopped`, `completed`. The validator does not check the value: `"finished"` validated and never matches. [validator 2026-12-10]
+- `type`: `"narrative-event-status"`. [validator 2026-12-11]
+- `eventId`: string, required. A narrative event id (probed example `evnt0001`). A missing event is a reference warning (the probe example warned `references missing narrative-events "evnt0001"`). [validator 2026-12-11]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-11]
+- `value`: string, required. One of `inactive`, `active`, `stopped`, `completed`. The validator does not check the value: `"finished"` validated and never matches. [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It drew the warning `game-state.invariant.invalid-reference`: the trigger references missing narrative-events "evnt0001" (the example ids do not exist in the probe world). [validator 2026-12-08]
 
@@ -41,7 +41,7 @@ Still needs a live test: the `stopped` value. [not yet tested]
 
 ### Pitfalls
 
-- A typo in `value` never matches and gives no warning. Fix: use only the four statuses. [validator 2026-12-10]
+- A typo in `value` never matches and gives no warning. Fix: use only the four statuses. [validator 2026-12-11]
 - Relying on `completed` only; a `stopped` event never completes. Fix: also check `stopped`. [tested prod v38 2026-12-09]
 
 ### Branch notes

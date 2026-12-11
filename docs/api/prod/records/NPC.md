@@ -1,6 +1,6 @@
 # Record `NPC` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## NPC
 
@@ -66,7 +66,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-10]
+The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-11]
 
 Example (starter NPC with a starting relationship, validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -101,7 +101,7 @@ Earlier live play: `properName` stopped duplicate NPCs when the story used the r
 
 No trigger changes `basicInfo`, `hiddenInfo`, `personality` or `abilities`, nor tier, level or max HP (no `npc-tier` or `npc-level` effect). Show growth with separate stage records swapped by triggers, with a story note at the swap. [tested prod v38 2026-12-09]
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two strangers the story introduced were created as NPC records with `properName`, `aliases` ("Ferryman Dorn"), `level` from the place's `NPCLevelRange` record (7 in a region ranged 7-9; 40 at a location ranged 40-42), `tier` `average`, `hpMax` 150 at level 7 and 546 at level 40, `detailType` `basic`, `currentLocation`/`currentArea` set to where they met the party, and a type the world did not define. `needsDetailGeneration` was false for the first and true for the second. [tested alpha v39 2026-12-09]
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two strangers the story introduced were created as NPC records with `properName`, `aliases` ("Ferryman Dorn"), `level` from the place's `NPCLevelRange` record (7 in a region ranged 7-9; 40 at a location ranged 40-42), `tier` `average`, `hpMax` 150 at level 7 and 546 at level 40, `detailType` `basic`, `currentLocation`/`currentArea` set to where they met the party, and a type the world did not define. `needsDetailGeneration` was false for the first and true for the second. [tested alpha v39 2026-12-09] [retest due]
 
 Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov 19), `healthMultiplier` and `hpMax` authoring, `voiceTag` vs `worldVoiceId` precedence on alpha. [not yet tested]
 
@@ -110,12 +110,12 @@ Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov
 - Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09]
 - A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested prod v38 2026-12-09]
 - Records sharing a near-identical name were once matched wrong by description (Oct 2026, pre-v38); keep same-name records clearly different. [tested v38 2026-10]
-- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-10]
+- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-11]
 - Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- Record shape identical on prod, beta and alpha. Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-10]
+- Record shape identical on prod, beta and alpha. Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-11]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two story-introduced NPCs read in the State Editor (level from place range, HP, tier, `needsDetailGeneration`).

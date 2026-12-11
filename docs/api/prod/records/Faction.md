@@ -1,6 +1,6 @@
 # Record `Faction` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Faction
 
@@ -10,7 +10,7 @@ A faction is a group (a guild, a house, a gang) that NPCs belong to and regions 
 
 ### Where it lives
 
-- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-10]
+- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-11]
 - Alpha: `Faction` holds only `factionType`; text lives in `Name` record, `Description` record, `Secrets` record, `Discovery` record, optional `Transform` record on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with `FactionPresence` record. A faction entity has no `Place`. [validator 2026-12-09]
 - Not a world definition: no `Template`. Creator-editable. [official]
 ### Fields
@@ -72,13 +72,13 @@ Not tested yet: how faction text steers the narrator (one visit did not show the
 
 ### Pitfalls
 
-- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-10]
-- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-10]
+- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-11]
+- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-11]
 - `known-entity` accepts a faction id. A faction never named in the story stays undiscovered. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see `FactionPresence` record, `Secrets` record). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested). [tested alpha v39 2026-12-09]
+- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see `FactionPresence` record, `Secrets` record). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested). [tested alpha v39 2026-12-09] [retest due]
 
 Evidence:
 - Validator probe of empty Faction (prod, beta, alpha) and 57 faction/NPC/lore cases (61 on alpha) on the starter world, Dec 8, 2026.

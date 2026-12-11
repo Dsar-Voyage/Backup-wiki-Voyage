@@ -1,6 +1,6 @@
 # Companion component `Order` (beta)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC.
 
 ## What it is
 
@@ -39,7 +39,7 @@ Not tested yet: the PATCH order endpoint and area ordering. [not yet tested]
 
 ## Branch notes
 
-- Same marker on all branches; area ordering differs (see Shape). [validator 2026-12-10]
+- Same marker on all branches; area ordering differs (see Shape). [validator 2026-12-11]
 
 Evidence:
 - Official agent guide "JSON key order" and OpenAPI `PATCH /worlds/{shortId}/order`, all branches, fetched Dec 8, 2026.

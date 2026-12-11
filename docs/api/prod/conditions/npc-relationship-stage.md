@@ -1,6 +1,6 @@
 # Trigger condition `npc-relationship-stage` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## npc-relationship-stage
 
@@ -20,28 +20,28 @@ Compares the name of an NPC's relationship stage (such as Friendly or Devoted). 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Stages are defined in `relationshipStages` (the blank world has 11, Nemesis to Devoted; they must cover -100 to 100 with no gaps, overlaps or duplicate names). [validator 2026-12-10]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Stages are defined in `relationshipStages` (the blank world has 11, Nemesis to Devoted; they must cover -100 to 100 with no gaps, overlaps or duplicate names). [validator 2026-12-11]
 
 ### Shape
 
-- `type`: `"npc-relationship-stage"`. [validator 2026-12-10]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-10]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-10]
-- `value`: string, required. A stage name from the world's `relationshipStages`. An unknown name draws the warning `game-state.invariant.invalid-reference`. A `regex` such as `^(Ally|Devoted)$` also validated. [validator 2026-12-10]
+- `type`: `"npc-relationship-stage"`. [validator 2026-12-11]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-11]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-11]
+- `value`: string, required. A stage name from the world's `relationshipStages`. An unknown name draws the warning `game-state.invariant.invalid-reference`. A `regex` such as `^(Ally|Devoted)$` also validated. [validator 2026-12-11]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Not tested yet. Test: set a score by effect into a stage range and read the stage condition the next turn. [not yet tested]
-- There is no stage effect (the validator rejects it); to move an NPC into a stage, `set` the score inside that stage's range. [validator 2026-12-10]
+- There is no stage effect (the validator rejects it); to move an NPC into a stage, `set` the score inside that stage's range. [validator 2026-12-11]
 - Tested (v38, prod, round 6, Dec 9, 2026): stage names matched ("Confidant" at 50, "Warm" at 13), and a regex over stage names matched. The details panel showed "Relationship: Warm" with a -100 to 100 meter. [tested prod v38 2026-12-09]
 
 Still needs a live test: case sensitivity of stage names (the stage never was "Friendly" when the lowercase reader ran). [not yet tested]
 
 ### Pitfalls
 
-- Renaming a stage leaves the trigger inactive with only a warning. Fix: update every trigger that names it. [validator 2026-12-10]
+- Renaming a stage leaves the trigger inactive with only a warning. Fix: update every trigger that names it. [validator 2026-12-11]
 
 ### Branch notes
 

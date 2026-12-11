@@ -1,6 +1,6 @@
 # Trigger effect `party-next-step-set` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## party-next-step-set
 
@@ -33,8 +33,8 @@ Not tested yet: length limits in play. [not yet tested]
 
 ### Pitfalls
 
-- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-10]
-- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-10]
+- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-11]
+- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-11]
 - **No quest link.** It does not tie to a quest; a quest's own next step needs `quest-next-step-set` with a `questId`. [tested prod v38 2026-12-09]
 
 ### Branch notes

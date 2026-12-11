@@ -1,6 +1,6 @@
 # Companion component `Objective` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC.
 
 ## What it is
 
@@ -14,7 +14,7 @@ An objective is one step of a quest. It is its own entity, owned by the quest th
 
 ## Shape
 
-The field survey recorded the component but no field paths (67 records), so the shape above comes from the wiki's validator probes, not from the survey. [validator 2026-12-10]
+The field survey recorded the component but no field paths (67 records), so the shape above comes from the wiki's validator probes, not from the survey. [validator 2026-12-11]
 
 Example (part of a chain validated on prod, beta and alpha at draft and publish, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -25,7 +25,7 @@ Example (part of a chain validated on prod, beta and alpha at draft and publish,
 }
 ```
 
-and in the quest: `"objectives": { "obj00001": true }`. [validator 2026-12-10]
+and in the quest: `"objectives": { "obj00001": true }`. [validator 2026-12-11]
 
 ## How it works in play
 
@@ -36,13 +36,13 @@ Not tested yet: whether completing every objective completes an open quest by it
 
 ## Pitfalls
 
-- `["obj00001"]` (array) fails validation. [validator 2026-12-10]
-- An objective that no quest lists fails as "not a world record or listed by any owner". [validator 2026-12-10]
-- The validator has no `objective-status` condition. [validator 2026-12-10]
+- `["obj00001"]` (array) fails validation. [validator 2026-12-11]
+- An objective that no quest lists fails as "not a world record or listed by any owner". [validator 2026-12-11]
+- The validator has no `objective-status` condition. [validator 2026-12-11]
 
 ## Branch notes
 
-- Same on prod, beta, alpha (the guide's component table lists no `Objective` row; it appears in the wiki's probes and the survey). [validator 2026-12-10]
+- Same on prod, beta, alpha (the guide's component table lists no `Objective` row; it appears in the wiki's probes and the survey). [validator 2026-12-11]
 
 Evidence:
 - Wiki quests-and-arcs ("Objectives", validator probes, Dec 8, 2026); field survey: 67 `Objective` records, no field paths.

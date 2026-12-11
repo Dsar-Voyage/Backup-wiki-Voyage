@@ -1,6 +1,6 @@
 # Companion component `Name` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC.
 
 ## What it is
 
@@ -24,24 +24,24 @@ Example (the starter location's name, validated on alpha at draft and publish, 2
 
 ## How it works in play
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09] [retest due]
 
-- The name is what players see: the story header ("Brightwater — Glassmarket Square"), map pins and the map title, Travel Update cards ("The party has arrived at Heron Ferry."), location cards and the journal's faction list ("Glasswright Guild"). [tested alpha v39 2026-12-09]
-- Two areas with the same name in different locations ("The Old Well" in Brightwater and in Heron Ferry, told apart by a red and a yellow bucket in their descriptions): "I walk to The Old Well." from Brightwater's square went to Brightwater's well, and the same words from Heron Ferry's landing went to Heron Ferry's well. Header, narration (bucket color) and the `party-area` condition all matched. Travel by name picked the area inside the party's current location. [tested alpha v39 2026-12-09]
+- The name is what players see: the story header ("Brightwater — Glassmarket Square"), map pins and the map title, Travel Update cards ("The party has arrived at Heron Ferry."), location cards and the journal's faction list ("Glasswright Guild"). [tested alpha v39 2026-12-09] [retest due]
+- Two areas with the same name in different locations ("The Old Well" in Brightwater and in Heron Ferry, told apart by a red and a yellow bucket in their descriptions): "I walk to The Old Well." from Brightwater's square went to Brightwater's well, and the same words from Heron Ferry's landing went to Heron Ferry's well. Header, narration (bucket color) and the `party-area` condition all matched. Travel by name picked the area inside the party's current location. [tested alpha v39 2026-12-09] [retest due]
 
 Not tested yet: a same-name area typed from a third location (neither of the two), and two same-name locations. [not yet tested]
 
 ## Pitfalls
 
-- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-10]
-- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-10]
+- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-11]
+- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-11]
 - Same-name areas: on alpha v39 the area in the party's current location won (2 of 2 turns). The older field notes note (v37, prod) saw a trip by name land in another location's same-name area. Give areas distinct names when a player might name one from elsewhere. [tested alpha v39]
 
 ## Branch notes
 
-- alpha: separate `Name` component (`name`). [validator 2026-12-10]
-- prod and beta: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component. [validator 2026-12-10]
-- Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`. [validator 2026-12-10]
+- alpha: separate `Name` component (`name`). [validator 2026-12-11]
+- prod and beta: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component. [validator 2026-12-11]
+- Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`. [validator 2026-12-11]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: names in header, map, cards and journal; "I walk to The Old Well." from two locations reached each location's own well (header, narration and `party-area` logger agreed).

@@ -1,6 +1,6 @@
 # World setting `otherSettings` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## otherSettings
 
@@ -32,8 +32,8 @@ Official default [official]:
 
 ### Shape
 
-- Any number passed: 0, -5, 1.5 for `npcHealthPerLevel`; 0 and 1,000,000 for `npcMinHealth`. [validator 2026-12-10]
-- An unknown field in `otherSettings` is a `game-state.schema.unknown-field` warning. `maxPlayers`, `newGamePlus` and `defaultDifficulty` were tried and drew that warning: no such settings exist. [validator 2026-12-10]
+- Any number passed: 0, -5, 1.5 for `npcHealthPerLevel`; 0 and 1,000,000 for `npcMinHealth`. [validator 2026-12-11]
+- An unknown field in `otherSettings` is a `game-state.schema.unknown-field` warning. `maxPlayers`, `newGamePlus` and `defaultDifficulty` were tried and drew that warning: no such settings exist. [validator 2026-12-11]
 - Survey: both worlds carry the two numbers; one stores `visualNovelModeByDefault`; neither stores `alwaysRunNPCIntents`. [survey]
 - The `catalog.py` stub lists only the first three fields; `alwaysRunNPCIntents` is in the blank world and the wiki. [official]
 

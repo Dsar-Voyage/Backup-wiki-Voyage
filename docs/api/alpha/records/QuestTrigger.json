@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-10T08:00:08Z",
+  "last_checked": "2026-12-11T00:01:08Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -77,62 +77,62 @@
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 505,
+        "count": 497,
         "types": {
-          "array": 505
+          "array": 497
         }
       },
       "conditions[].query": {
-        "count": 419,
+        "count": 411,
         "types": {
-          "string": 419
+          "string": 411
         }
       },
       "conditions[].type": {
-        "count": 514,
+        "count": 498,
         "types": {
-          "string": 514
+          "string": 498
         }
       },
       "effects": {
-        "count": 505,
+        "count": 497,
         "types": {
-          "array": 505
+          "array": 497
         }
       },
       "effects[].questId": {
-        "count": 491,
+        "count": 483,
         "types": {
-          "string": 491
+          "string": 483
         }
       },
       "effects[].type": {
-        "count": 553,
+        "count": 544,
         "types": {
-          "string": 553
+          "string": 544
         },
         "values": {
-          "quest-progress": 418,
-          "quest-init": 62,
+          "quest-progress": 410,
+          "quest-init": 61,
           "quest-objective-reveal": 48,
           "quest-objective-complete": 25
         }
       },
       "name": {
-        "count": 505,
+        "count": 497,
         "types": {
-          "string": 505
+          "string": 497
         }
       },
       "recurring": {
-        "count": 505,
+        "count": 497,
         "types": {
-          "boolean": 505
+          "boolean": 497
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 505
+    "record_count": 497
   },
   "differences": {
     "prod->alpha": {

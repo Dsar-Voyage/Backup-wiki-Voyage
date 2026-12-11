@@ -1,6 +1,6 @@
 # Trigger effect `write-array` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## write-array
 
@@ -38,7 +38,7 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). [valida
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-10]
+Same shape on prod, beta and alpha. [validator 2026-12-11]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

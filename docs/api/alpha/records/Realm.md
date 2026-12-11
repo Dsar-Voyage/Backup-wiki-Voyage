@@ -1,6 +1,6 @@
 # Record `Realm` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Realm
 
@@ -79,8 +79,8 @@ Not tested yet: realm-level travel points, realm art, moving into an unknown rea
 
 ### Branch notes
 
-- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-10]
-- alpha (v39): place entity, see Shape. Same trigger shapes and results. Live play on alpha (Dec 9, 2026) showed the realm name in the map's realm selector ("Choose realm, currently viewing ..."). [tested alpha v39 2026-12-09]
+- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-11]
+- alpha (v39): place entity, see Shape. Same trigger shapes and results. Live play on alpha (Dec 9, 2026) showed the realm name in the map's realm selector ("Choose realm, currently viewing ..."). [tested alpha v39 2026-12-09] [retest due]
 
 Evidence:
 - Validator probe of empty Realm on each branch (`docs/api/<branch>/records/Realm.json`), Dec 8, 2026; starter world validated draft and publish on all three branches.

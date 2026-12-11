@@ -37,7 +37,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/story.md",
   "claims": [
     {
@@ -46,7 +46,7 @@
       "section": "What it is",
       "text": "A trigger effect that hands the narrator an instruction (a \"story note\") to follow in the next narration. A creator uses it to make the story show a change, name a time or place, or steer a scene when a trigger fires.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -57,7 +57,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`, or in a `QuestTrigger`; scripts push it with `effects.push({ type: \"story\", instruction: \"...\" })`. A `story` condition is a different thing: it takes a `query`, not an `instruction`.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -68,7 +68,7 @@
       "section": "Fields",
       "text": "The beta validator accepts story with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -79,7 +79,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -217,7 +217,7 @@
       "section": "Pitfalls",
       "text": "- `story-text` and `story` are condition types; `story-text` is not an effect (the validator lists it as not an effect type).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -240,7 +240,7 @@
       "section": "Branch notes",
       "text": "Same shape and limit on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false

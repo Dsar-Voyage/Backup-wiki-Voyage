@@ -62,7 +62,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/conditions/action-text.md",
   "claims": [
     {
@@ -71,7 +71,7 @@
       "section": "What it is",
       "text": "Compares the player's typed action text against a string. Use it for exact commands such as a skip phrase, where the AI `action` judge is unreliable. A trigger with this condition runs in the planning phase.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -82,7 +82,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -93,7 +93,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts action-text with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -104,7 +104,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -115,7 +115,7 @@
       "section": "Shape",
       "text": "- `type`: `\"action-text\"`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -126,7 +126,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -137,7 +137,7 @@
       "section": "Shape",
       "text": "- `value`: string, required. Capped at 100 characters (JSON-escaped).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -148,7 +148,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

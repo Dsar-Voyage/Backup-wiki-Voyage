@@ -1,6 +1,6 @@
 # World setting `encounterElements` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## encounterElements
 
@@ -66,7 +66,7 @@ Official default [official]:
 
 ### Shape
 
-An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-10]
+An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-11]
 
 Rules shared by the seed, archetype and encounter maps (validator, all branches, 2026-12-08): every value must be a string (a number or object value, or a list instead of a map, is `game-state.schema.invalid-value`); `{}` validates; removing the key is an error; new entry names validate; a single 60,000-character entry validated at draft and publish, so no per-entry limit was found. [validator 2026-12-08]
 
@@ -92,7 +92,7 @@ Not tested yet: whether a custom entry shows up in encounters; test by setting `
 
 - **There is no `encounters` key.** The keys are `encounterElements`, the `generateEncounters` task and `locationSettings.encountersEnabled`. [not yet tested]
 - **Turning encounters off by editing this map.** Use `encountersEnabled`. [not yet tested]
-- **Wrong value type** (list or object) is an error; use strings. [validator 2026-12-10]
+- **Wrong value type** (list or object) is an error; use strings. [validator 2026-12-11]
 - **A region described as dangerous** got local trouble even when an encounter rule said otherwise. [not yet tested]
 
 ### Branch notes

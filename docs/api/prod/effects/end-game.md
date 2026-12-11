@@ -1,6 +1,6 @@
 # Trigger effect `end-game` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## end-game
 
@@ -23,7 +23,7 @@ A trigger effect, valid in `TriggerDefinition.effects`, in `QuestTrigger` effect
 
 ### Shape
 
-Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`. [validator 2026-12-10]
+Any other value for `endScope` or `othersOutcome` fails with `game-state.schema.invalid-value`. [validator 2026-12-11]
 
 Bare `end-game` validates by itself on prod, beta and alpha (draft and publish for the ending triggers in the wiki article, 2026-12-08). Each value of both optional fields validated, including `endScope: players` with `othersOutcome: ended` and `endScope: game` with `ended`. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied). [validator 2026-12-08]
 
@@ -38,8 +38,8 @@ Bare `end-game` validates by itself on prod, beta and alpha (draft and publish f
 ### Pitfalls
 
 - **Empty `end` text** still ends the game but gives a generic closing paragraph. Write the instruction. [tested prod v38 2026-12-09]
-- **Wrong enum value:** `game-state.schema.invalid-value`. Use only the listed values. [validator 2026-12-10]
-- **Not `game-over`.** That type is unknown to the validator. [validator 2026-12-10]
+- **Wrong enum value:** `game-state.schema.invalid-value`. Use only the listed values. [validator 2026-12-11]
+- **Not `game-over`.** That type is unknown to the validator. [validator 2026-12-11]
 
 ### Branch notes
 

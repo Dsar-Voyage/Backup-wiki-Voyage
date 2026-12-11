@@ -108,7 +108,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/effects/npc-placement.md",
   "claims": [
     {
@@ -117,7 +117,7 @@
       "section": "What it is",
       "text": "Puts an NPC on the scene strip, moves it away, or moves it to a given location and area. It is the only effect that places NPCs.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -128,7 +128,7 @@
       "section": "Where it lives",
       "text": "A trigger effect in `TriggerDefinition.effects` and `QuestTrigger` effects. `npc` is an NPC id. The scene strip is `partyState.sceneNPCs` in a save. Related conditions: `npc-in-scene`, `npc-location`, `npc-area`.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -139,7 +139,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts npc-placement with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -150,7 +150,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -161,7 +161,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -172,7 +172,7 @@
       "section": "Shape",
       "text": "Two shapes (the validator prints both):",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -284,7 +284,7 @@
       "section": "Pitfalls",
       "text": "- `moveTo` without a valid area: error `game-state.invariant.trigger-npc-placement`: `destination is unusable: Area \"\" not found in location \"loc00001\"`. An area the location does not have fails the same way.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

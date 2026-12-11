@@ -1,6 +1,6 @@
 # World setting `progressionSettings` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## progressionSettings
 
@@ -75,7 +75,7 @@ Official default [official]:
 
 ### Shape
 
-- A missing trait id in `levelUpTraitPool` is an error at draft and publish: `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") plus an `invalid-reference` warning that lists allowed ids. [validator 2026-12-10]
+- A missing trait id in `levelUpTraitPool` is an error at draft and publish: `game-state.invariant.progression-level-up-trait-missing` ("Level-up trait pool references missing trait ...") plus an `invalid-reference` warning that lists allowed ids. [validator 2026-12-11]
 - No range checks were found for the numbers. Survey: both worlds per branch carry every field (29 milestone titles between them). [survey]
 
 ```json
@@ -113,7 +113,7 @@ Not tested yet: why no trait pick came at level 30 (the cap), and non-default `a
 
 ### Pitfalls
 
-- **Pool with unknown trait ids** is an error (code above). Create the trait first. [validator 2026-12-10]
+- **Pool with unknown trait ids** is an error (code above). Create the trait first. [validator 2026-12-11]
 - **Changing the cap but not the points.** `maxAttributeValue` only caps the attribute; starting values and the creation cap live in `attributeSettings` setting. [tested prod v38 2026-12-09]
 - **XP lost above a cap.** A level set by trigger restarts the bar at 0, so XP above a cap is lost (field notes). [tested prod v38 2026-12-09]
 - **Existing games** keep the world they started with; test curve changes in a new game. [tested prod v38 2026-12-09]

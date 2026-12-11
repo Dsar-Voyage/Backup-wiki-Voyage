@@ -1,6 +1,6 @@
 # World setting `aiInstructions` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## aiInstructions
 
@@ -77,15 +77,15 @@ Official default [official]:
 
 ### Shape
 
-`{ [task]: { [section]: string } }`. Required (removing the whole setting is an error), but any task, section or default section may be removed. [validator 2026-12-10]
+`{ [task]: { [section]: string } }`. Required (removing the whole setting is an error), but any task, section or default section may be removed. [validator 2026-12-11]
 
 Limits (validator, all branches, 2026-12-08): [validator 2026-12-08]
 
-- One section: 5,000 characters at publish (7,500 draft); in `generateNPCIntents` 8,000 (12,000). Code `game-state.limit.ai-instruction`. [validator 2026-12-10]
-- One task total: table above; code `game-state.limit.ai-task-instructions`. Unknown tasks get 5,000 per section and 20,000 total. [validator 2026-12-10]
-- Counted as compact JSON: a line break or `"` counts as 2; a task total includes section names. A 4,998-character section passed at publish, 4,999 failed. Blank `generateStory` measures 12,119. [validator 2026-12-10]
-- Wrong types (a number, `null` or object as a section; a string as a task) are `game-state.schema.invalid-value`. [validator 2026-12-10]
-- Task and section names are not checked: typos and new sections validate silently. `aiInstructions: {}`, an empty task and a missing default section all validate. [validator 2026-12-10]
+- One section: 5,000 characters at publish (7,500 draft); in `generateNPCIntents` 8,000 (12,000). Code `game-state.limit.ai-instruction`. [validator 2026-12-11]
+- One task total: table above; code `game-state.limit.ai-task-instructions`. Unknown tasks get 5,000 per section and 20,000 total. [validator 2026-12-11]
+- Counted as compact JSON: a line break or `"` counts as 2; a task total includes section names. A 4,998-character section passed at publish, 4,999 failed. Blank `generateStory` measures 12,119. [validator 2026-12-11]
+- Wrong types (a number, `null` or object as a section; a string as a task) are `game-state.schema.invalid-value`. [validator 2026-12-11]
+- Task and section names are not checked: typos and new sections validate silently. `aiInstructions: {}`, an empty task and a missing default section all validate. [validator 2026-12-11]
 
 ```json
 "aiInstructions": {
@@ -120,9 +120,9 @@ Not tested yet: what the engine does when a default section is removed; each tas
 ### Pitfalls
 
 - **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested prod v38 2026-12-09]
-- **Draft passes, publish fails.** Draft limits are 1.5 times publish; write to publish limits. [validator 2026-12-10]
-- **Typos in task names** do nothing and give no warning. [validator 2026-12-10]
-- **Removing `aiInstructions`** is an error; emptying it is not. [validator 2026-12-10]
+- **Draft passes, publish fails.** Draft limits are 1.5 times publish; write to publish limits. [validator 2026-12-11]
+- **Typos in task names** do nothing and give no warning. [validator 2026-12-11]
+- **Removing `aiInstructions`** is an error; emptying it is not. [validator 2026-12-11]
 - **Trait narrative text** is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not measured by the wiki). [tested prod v38 2026-12-09]
 - **Leaks.** Prod fixed instructions leaking into story text on Dec 5. [tested prod]
 

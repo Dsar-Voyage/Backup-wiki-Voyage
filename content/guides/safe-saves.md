@@ -11,6 +11,8 @@ evidence:
   - "OpenAPI contract for each branch: revisions, DELETE /worlds/{shortId}, GET /worlds?deleted=true and POST /worlds/{shortId}/restore, fetched 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Nov 20, 2026), Alpha (Oct 28 and Nov 18, 2026)"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), Studio applies updates by each draft's saved version and revision"
+  - "Refresh of 2026-12-11 (UTC), after the Alpha December 10, 2026 notes: alpha's blank world is version 39, compatibility revision 4 (was 3), like beta; the agent guide did not change; the v39 starter world validated on alpha at draft and publish with 0 errors and 0 warnings; feature examples, link probes and trigger probes gave the same results as at revision 3"
 summary: "Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact."
 ---
 Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact. Validation passing does not prove that a save kept your content, and drafts can change on the server without an edit from you. Following the steps below helps you catch missing data, avoid branch upgrades you cannot undo, and prevent publish failures.
@@ -37,7 +39,7 @@ Compare the records you authored. The server may regenerate some records itself,
 
 ## Account for server-side draft migrations
 
-Drafts can migrate on the server without any edit from you. For example, a compatibility revision bump can rewrite fields such as image links.
+Drafts can migrate on the server without any edit from you. For example, a compatibility revision bump can rewrite fields such as image links. On alpha, Studio uses each draft's saved version and revision to decide which updates to apply, and some version 39 drafts saved at revision 2 or 3 may still contain older-format records ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897)).
 
 If you use a "the live draft changed" check, normalize those server-side rewrites before the check stops you.
 
@@ -53,7 +55,7 @@ Branches do not always run the same version. On 2026-12-08, a blank world create
 | beta | v38 |
 | alpha | v39 |
 
-Since December 9, 2026, beta's blank world is v39 too: compatibility revision 3 at first and revision 4 by our later December 10 refresh, while alpha's is revision 3 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456); our December 10 refresh). Production is still v38.
+Since December 9, 2026, beta's blank world is v39 too: compatibility revision 3 at first and revision 4 by our later December 10 refresh ([Beta, December 9](../beta/changelog.html#r-1580385377896636456); our December 10 refresh). Alpha's blank world reached revision 4 too in our refresh of December 11 (UTC), after the [Alpha, December 10](../alpha/changelog.html#r-1580734235218681897) update. Production is still v38.
 
 Keep each world on its own branch so a save through alpha or beta does not upgrade your draft past what production supports.
 

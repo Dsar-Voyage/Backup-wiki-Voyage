@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/schema.json",
-  "title": "Voyage world document, alpha (V39 rev 3)",
+  "title": "Voyage world document, alpha (V39 rev 4)",
   "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-alpha.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-10). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
-    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-10)",
+    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-11)",
     "settings and their defaults": "The official blank world for this branch",
-    "record required fields and types in required": "Empty-record validator probes, 2026-12-10",
-    "enum": "Validator answers (allowed values), 2026-12-10",
+    "record required fields and types in required": "Empty-record validator probes, 2026-12-11",
+    "enum": "Validator answers (allowed values), 2026-12-11",
     "record field types, examples and x-seen-in": "Field survey of 2 real worlds read through this branch’s host; examples are values seen, not a complete list",
-    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-10",
+    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-11",
     "Template rule and x-template-required": "POST /validate with Template dropped from one record per type, draft and publish (sources/alpha/examples/template.json)",
     "id": "Official OpenAPI (8-character keys are kept) and the official blank world (stock ids)",
     "descriptions": "The wiki’s reference notes (see each page’s evidence)"
@@ -188,6 +188,20 @@
       "Region": {
         "type": "object",
         "properties": {
+          "gridPosition": {
+            "type": "object",
+            "x-seen-in": 765,
+            "properties": {
+              "x": {
+                "type": "number",
+                "x-seen-in": 765
+              },
+              "y": {
+                "type": "number",
+                "x-seen-in": 765
+              }
+            }
+          },
           "parentRealm": {
             "type": "string",
             "x-seen-in": 765
@@ -1140,11 +1154,11 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 505
+            "x-seen-in": 497
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 505
+            "x-seen-in": 497
           }
         },
         "required": [
@@ -1172,7 +1186,7 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 2118
+            "x-seen-in": 2123
           },
           "phase": {
             "type": "string",
@@ -1181,7 +1195,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2118
+            "x-seen-in": 2123
           },
           "scope": {
             "type": "string",
@@ -1193,7 +1207,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1185,
+            "x-seen-in": 1190,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },
@@ -3417,12 +3431,12 @@
       },
       "compatibilityRevision": {
         "type": "number",
-        "default": 3,
+        "default": 4,
         "description": "Document version field. Never edit it by hand."
       }
     },
     "condition": {
-      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-10).",
+      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-11).",
       "type": "object",
       "required": [
         "type"
@@ -4429,7 +4443,7 @@
       ]
     },
     "effect": {
-      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-10).",
+      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-11).",
       "type": "object",
       "required": [
         "type"

@@ -64,7 +64,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/conditions/game-tick.md",
   "claims": [
     {
@@ -73,7 +73,7 @@
       "section": "What it is",
       "text": "Compares the game tick, the engine's turn counter. Use it to start loaders after the opening, to pace systems, or to roll a few turns in before a random choice.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -84,7 +84,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -95,7 +95,7 @@
       "section": "Fields",
       "text": "The beta validator accepts game-tick with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -106,7 +106,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the beta starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -117,7 +117,7 @@
       "section": "Shape",
       "text": "- `type`: `\"game-tick\"`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -128,7 +128,7 @@
       "section": "Shape",
       "text": "- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -139,7 +139,7 @@
       "section": "Shape",
       "text": "- `value`: number, required.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false
@@ -150,7 +150,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "beta",
       "engine": null,
       "retest_due": false

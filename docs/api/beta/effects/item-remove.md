@@ -1,6 +1,6 @@
 # Trigger effect `item-remove` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## item-remove
 
@@ -34,7 +34,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Missing item id or an item name:** warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-10]
+- **Missing item id or an item name:** warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-11]
 - **Double charge** in shops: let the trigger own the whole purchase or pull it. [tested prod v38 2026-12-09]
 - **A status that arrives with an item** (a license): remove the previous version in the same trigger that grants the new one. [tested prod v38 2026-12-09]
 

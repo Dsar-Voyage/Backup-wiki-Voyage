@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-10T08:00:08Z",
+  "last_checked": "2026-12-11T00:01:08Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -191,6 +191,24 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
+      "gridPosition": {
+        "count": 765,
+        "types": {
+          "object": 765
+        }
+      },
+      "gridPosition.x": {
+        "count": 765,
+        "types": {
+          "number": 765
+        }
+      },
+      "gridPosition.y": {
+        "count": 765,
+        "types": {
+          "number": 765
+        }
+      },
       "parentRealm": {
         "count": 765,
         "types": {

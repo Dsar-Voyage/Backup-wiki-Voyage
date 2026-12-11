@@ -1,6 +1,6 @@
 # Trigger effect `location-image` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## location-image
 
@@ -38,9 +38,9 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Off-site link or empty value:** error `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL." Use the full official link. [validator 2026-12-10]
-- **An `area` outside the location:** error `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). Use an area id of that location. [validator 2026-12-10]
-- **A region id as `location`:** warning "references missing locations". [validator 2026-12-10]
+- **Off-site link or empty value:** error `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL." Use the full official link. [validator 2026-12-11]
+- **An `area` outside the location:** error `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). Use an area id of that location. [validator 2026-12-11]
+- **A region id as `location`:** warning "references missing locations". [validator 2026-12-11]
 - **Reset:** pair a night trigger with a day trigger that sets the approved image again; nothing restores it automatically. [tested prod v38 2026-12-09]
 - Link in storage records is shortened by the server (`uploads/<uid>/<file>`); trigger values keep the full link. [tested prod v38 2026-12-09]
 

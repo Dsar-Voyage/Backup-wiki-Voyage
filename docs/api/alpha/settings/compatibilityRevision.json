@@ -2,8 +2,8 @@
   "branch": "alpha",
   "key": "compatibilityRevision",
   "path": "initialGameState.compatibilityRevision",
-  "default": 3,
-  "last_checked": "2026-12-10T08:00:08Z",
+  "default": 4,
+  "last_checked": "2026-12-11T00:01:08Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,
@@ -24,23 +24,10 @@
         "before_exists": true,
         "after_exists": true,
         "before": 7,
-        "after": 3
+        "after": 4
       }
     ],
-    "beta->alpha": [
-      {
-        "path": "$.initialGameState.compatibilityRevision",
-        "parts": [
-          "initialGameState",
-          "compatibilityRevision"
-        ],
-        "kind": "changed",
-        "before_exists": true,
-        "after_exists": true,
-        "before": 4,
-        "after": 3
-      }
-    ]
+    "beta->alpha": []
   },
   "links": {
     "html": "../../../alpha/settings/compatibilityRevision.html"

@@ -15,6 +15,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: end-game with empty end instructions still closed with a short ending paragraph; after any ending the send button was disabled"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: permadeath true: Near Death, Dying, Dead with only Continue buttons, a past-tense epilogue ending on the lose instructions' closing line, a 'You Lost' banner and a disabled text box"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: win-game in a quest's onCompleteEffects ended the game but closed on a generic line, not the win text's sentence; lose-game from a QuestTrigger ended the game on the lose sentence; a companion at 0 with no revive went Near Death then Dying and stayed behind when the party moved; an off-scene NPC set to 0 got no card; win instructions of 20,001 characters validated"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), NPCs brought back to life by the story return with at least 35% health"
 summary: "How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs."
 ---
 A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
@@ -208,6 +209,7 @@ The engine tracks NPC health and death on its own; see [NPC records](../engine/n
 - The Assistant and in-game Studio can revive dead, dying or incapacitated NPCs, restoring at least 35% of maximum health and marking them as recovering ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)). Revived NPCs are no longer treated as permanently recovering ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)).
 - Triggers can affect only the NPCs that met their conditions, for example to revive just the companion who went down ([Prod, October 23](../prod/changelog.html#r-1563268275587121212)).
 - On alpha, dead characters' portraits turn grayscale and return to color when revived ([Alpha, October 21](../alpha/changelog.html#r-1562626488275312700)).
+- On alpha, when the story brings an NPC in the scene back to life, they return with at least 35% of their maximum health before any later damage or healing that turn. Turns saved earlier do not change ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897)).
 
 **From our own tests on test worlds:**
 

@@ -1,6 +1,6 @@
 # Trigger effect `lose-game` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## lose-game
 
@@ -23,7 +23,7 @@ A trigger effect, valid in `TriggerDefinition.effects`, `QuestTrigger` effects a
 
 ### Shape
 
-Other values fail with `game-state.schema.invalid-value`. [validator 2026-12-10]
+Other values fail with `game-state.schema.invalid-value`. [validator 2026-12-11]
 
 Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from the wiki article: condition `player-resource` on `health` with `lessThanOrEqual` 0, effect `{ "type": "lose-game" }`; it validated at the draft and publish stages on all three branches. One trigger applies at most 10 effects in a turn, scripts' pushed effects included; extras are dropped (the “Trigger scripts: how they run and how they fail” article, the “When a party member or companion is missing from the scene” article: a script pushed 11 moves and a story note, 10 moves applied). [validator 2026-12-08]
 
@@ -37,7 +37,7 @@ Validated bare on prod, beta and alpha (probe 2026-12-08). Example trigger from 
 ### Pitfalls
 
 - **A health check:** no condition reads the party's health as a whole (`player-health` and `party-size` are rejected). Use `player-resource` on the `health` resource. [tested prod v38 2026-12-09]
-- **Wrong enum value:** `game-state.schema.invalid-value`. [validator 2026-12-10]
+- **Wrong enum value:** `game-state.schema.invalid-value`. [validator 2026-12-11]
 
 ### Branch notes
 

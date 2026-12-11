@@ -1,6 +1,6 @@
 # Trigger effect `npc-health` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## npc-health
 
@@ -38,7 +38,7 @@ NPC selectors (alpha patch note, Sep 14 and Oct 16, 2026): effects can address `
 
 ### Pitfalls
 
-- **`satisfyingNPCs` without a selecting condition:** error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.` [validator 2026-12-10]
+- **`satisfyingNPCs` without a selecting condition:** error `game-state.invariant.trigger-npc-selector`: `triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.` [validator 2026-12-11]
 - **Narrated wounds** are often not in engine health; the engine's own heal can refill the patient. [tested prod v38 2026-12-09]
 - **Off-scene harm** from summarized turns can drop a canon character; use a per-name `npc-health-percent` trigger. [tested prod v38 2026-12-09]
 

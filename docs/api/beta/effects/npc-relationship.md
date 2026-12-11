@@ -1,6 +1,6 @@
 # Trigger effect `npc-relationship` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## npc-relationship
 
@@ -36,8 +36,8 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### Pitfalls
 
 - **No stage effect.** `npc-relationship-stage` is rejected as an effect on all three branches. To move an NPC to a stage, `set` a score inside that stage's range. [tested prod v38 2026-12-09]
-- **Do not use the old `relationship` record field;** it fails as `runtime-only-field`. The start value is `initialRelationship`. [validator 2026-12-10]
-- **`satisfyingNPCs`** needs a selecting condition (`game-state.invariant.trigger-npc-selector`). [validator 2026-12-10]
+- **Do not use the old `relationship` record field;** it fails as `runtime-only-field`. The start value is `initialRelationship`. [validator 2026-12-11]
+- **`satisfyingNPCs`** needs a selecting condition (`game-state.invariant.trigger-npc-selector`). [validator 2026-12-11]
 
 ### Branch notes
 

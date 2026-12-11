@@ -3,7 +3,7 @@
   "key": "narratorStyle",
   "path": "initialGameState.narratorStyle",
   "default": "",
-  "last_checked": "2026-12-10T08:00:08Z",
+  "last_checked": "2026-12-11T00:01:08Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,

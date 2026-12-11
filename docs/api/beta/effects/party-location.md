@@ -1,6 +1,6 @@
 # Trigger effect `party-location` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## party-location
 
@@ -27,7 +27,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, planning-phase triggers that set `party-location` and `party-area` together: [tested alpha v39 2026-12-09]
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, planning-phase triggers that set `party-location` and `party-area` together: [tested alpha v39 2026-12-09] [retest due]
 
 - The narration won over the effect. At a cave, "I climb aboard the Drifting Barge." fired a trigger that set the party to the barge location and its deck. The narrator wrote that no barge was there; the header, the narration and the party's saved position (Party `Transform.parentId` = the cave's area, `ridingVehicle` false) stayed at the cave. Only the state-phase `party-location` and `party-area` conditions read the barge that turn. [tested prod v38 2026-12-09]
 - At the barge, the same trigger matched the place the party was already in; afterwards the Party's `ridingVehicle` flag was true (the narration had the player land on the deck, so the source of the flag is not isolated). [tested prod v38 2026-12-09]
@@ -46,7 +46,7 @@ Related facts from the wiki and field notes: [tested prod v38 2026-12-09]
 - **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested prod v38 2026-12-09]
 - **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested prod v38 2026-12-09]
 - **The narrator can undo it** (alpha v39): when the turn's narration keeps the party where it was, the move does not stick, although same-turn state-phase conditions see the new place. Pair the move with a story note or an action that agrees with it. [tested alpha v39]
-- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-10]
+- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-11]
 
 ### Branch notes
 

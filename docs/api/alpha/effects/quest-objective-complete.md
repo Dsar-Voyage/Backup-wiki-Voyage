@@ -1,6 +1,6 @@
 # Trigger effect `quest-objective-complete` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## quest-objective-complete
 
@@ -37,13 +37,13 @@ Not tested yet: whether completing every objective completes an open quest by it
 
 ### Pitfalls
 
-- The objective must be listed in the quest's `objectives` map as `{ "<objectiveId>": true }`; an array fails validation. [validator 2026-12-10]
-- A missing quest or objective id is only a warning (`game-state.invariant.invalid-reference`); the validator does not check the link otherwise. [validator 2026-12-10]
+- The objective must be listed in the quest's `objectives` map as `{ "<objectiveId>": true }`; an array fails validation. [validator 2026-12-11]
+- A missing quest or objective id is only a warning (`game-state.invariant.invalid-reference`); the validator does not check the link otherwise. [validator 2026-12-11]
 - Objectives have no create operation in the API; a new one goes under any unused key in a full-document upload, and the server returns the real id in `data.entityIds`. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-10]
+Same shape on prod, beta and alpha. [validator 2026-12-11]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (including the warning).

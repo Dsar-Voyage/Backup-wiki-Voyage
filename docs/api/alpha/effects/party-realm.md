@@ -1,6 +1,6 @@
 # Trigger effect `party-realm` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## party-realm
 
@@ -34,7 +34,7 @@ Not tested yet: the effect with an unknown realm (discovery). Set region, locati
 ### Pitfalls
 
 - **Resulting region, location and area** are undocumented; test it and pair it with a more specific party effect. [tested prod v38 2026-12-09]
-- **Unknown id:** not probed for the effect. [validator 2026-12-10]
+- **Unknown id:** not probed for the effect. [validator 2026-12-11]
 - **Undiscovered realms** stay hidden until discovered (prod Oct 26 note), which may matter if the effect moves the party into one. [tested prod]
 
 ### Branch notes

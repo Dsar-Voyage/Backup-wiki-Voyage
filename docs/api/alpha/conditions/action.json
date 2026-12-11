@@ -37,7 +37,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-10",
+  "probe_date": "2026-12-11",
   "notes_markdown": "data/reference/conditions/action.md",
   "claims": [
     {
@@ -46,7 +46,7 @@
       "section": "What it is",
       "text": "Asks the AI judge a yes/no question about what the player's action means (for example \"The player asks about the festival.\"). Use it for intent that has no fixed wording. It runs before the narrator writes, so effects land the same turn.",
       "evidence": "official",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -57,7 +57,7 @@
       "section": "Where it lives",
       "text": "An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -68,7 +68,7 @@
       "section": "Fields",
       "text": "The alpha validator accepts action with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -79,7 +79,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the alpha starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -90,7 +90,7 @@
       "section": "Shape",
       "text": "- `type`: `\"action\"`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -101,7 +101,7 @@
       "section": "Shape",
       "text": "- `query`: string, required. The question about the player's action. Same 1,000-character publish limit as `story`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -112,7 +112,7 @@
       "section": "Shape",
       "text": "- There is no `operator` and no `value`.",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -123,7 +123,7 @@
       "section": "Shape",
       "text": "Minimal example (probed condition):",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -213,7 +213,7 @@
       "section": "Pitfalls",
       "text": "- A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`).",
       "evidence": "validator",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

@@ -1,6 +1,6 @@
 # Record `QuestTrigger` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## QuestTrigger
 
@@ -14,14 +14,14 @@ A quest trigger is a rule that moves a quest forward: conditions on one side, ef
 - Its effects point at quests by `questId` and objectives by `objectiveId`. [official]
 ### Fields
 
-- <a id="f-record-QuestTrigger-conditions"></a>`conditions` (array; required [validator]; seen in 505 surveyed records [survey]): Same condition shapes as `TriggerDefinition` (`story` and `action` take `query`; `quest-status` takes `questId`). Survey: 514 conditions, 419 with `query`.
-- <a id="f-record-QuestTrigger-effects"></a>`effects` (array; required [validator]; seen in 505 surveyed records [survey]): Survey effect mix: `quest-progress` 418, `quest-init` 62, `quest-objective-reveal` 48, `quest-objective-complete` 25. Effect list is the `TriggerDefinition` list.
-- <a id="f-record-QuestTrigger-name"></a>`name` (string; required [validator]; seen in 505 surveyed records [survey])
-- <a id="f-record-QuestTrigger-recurring"></a>`recurring` (boolean; optional; seen in 505 surveyed records [survey])
+- <a id="f-record-QuestTrigger-conditions"></a>`conditions` (array; required [validator]; seen in 497 surveyed records [survey]): Same condition shapes as `TriggerDefinition` (`story` and `action` take `query`; `quest-status` takes `questId`). Survey: 514 conditions, 419 with `query`.
+- <a id="f-record-QuestTrigger-effects"></a>`effects` (array; required [validator]; seen in 497 surveyed records [survey]): Survey effect mix: `quest-progress` 418, `quest-init` 62, `quest-objective-reveal` 48, `quest-objective-complete` 25. Effect list is the `TriggerDefinition` list.
+- <a id="f-record-QuestTrigger-name"></a>`name` (string; required [validator]; seen in 497 surveyed records [survey])
+- <a id="f-record-QuestTrigger-recurring"></a>`recurring` (boolean; optional; seen in 497 surveyed records [survey])
 
 ### Shape
 
-The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-10]
+The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-11]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -54,14 +54,14 @@ Tested as a record once (round 6, below). The effects it carries (`quest-accept`
 
 ### Pitfalls
 
-- Missing `Template` fails as an unowned entity. [validator 2026-12-10]
-- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-10]
+- Missing `Template` fails as an unowned entity. [validator 2026-12-11]
+- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-11]
 - Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested prod v38 2026-12-09]
 - Saving from an older layout once stored quest triggers empty. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-10]
+- Same on all branches. [validator 2026-12-11]
 
 Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.

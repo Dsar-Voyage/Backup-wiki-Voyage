@@ -1,6 +1,6 @@
 # World setting `authorSeeds` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## authorSeeds
 
@@ -63,7 +63,7 @@ Official default [official]:
 
 ### Shape
 
-An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-10]
+An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-11]
 
 Rules shared by the seed, archetype and encounter maps (validator, all branches, 2026-12-08): every value must be a string (a number or object value, or a list instead of a map, is `game-state.schema.invalid-value`); `{}` validates; removing the key is an error; new entry names validate; a single 60,000-character entry validated at draft and publish, so no per-entry limit was found. [validator 2026-12-08]
 
@@ -86,8 +86,8 @@ Not tested yet. No source shows how an entry is chosen or whether it reaches the
 ### Pitfalls
 
 - **Assuming a seed is picked by name.** No source says so. Treat the whole map as optional flavor. [not yet tested]
-- **Wrong value type** (list or number) is an error. Keep strings. [validator 2026-12-10]
-- **Removing the key** is an error; use `{}` to empty it. [validator 2026-12-10]
+- **Wrong value type** (list or number) is an error. Keep strings. [validator 2026-12-11]
+- **Removing the key** is an error; use `{}` to empty it. [validator 2026-12-11]
 
 ### Branch notes
 

@@ -4,9 +4,18 @@
 <id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.xml</id>
 <link rel="self" href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.xml"/>
 <link rel="alternate" href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html"/>
-<updated>2026-12-10T00:00:00Z</updated>
+<updated>2026-12-11T00:00:00Z</updated>
 <author><name>Dsar</name></author>
 <subtitle>Names added to or removed from Voyage’s official sources: Creator API endpoints and schemas, components, settings and the document version.</subtitle>
+<entry>
+<title>[Alpha] Blank world document</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-11-alpha-2</id>
+<link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-11"/>
+<published>2026-12-11T00:00:00Z</published>
+<updated>2026-12-11T00:00:00Z</updated>
+<category term="alpha"/>
+<content type="html">&lt;p&gt;API 1.5.0-preview, 60 endpoints, 37 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 4&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Blank world document&lt;/strong&gt;: &lt;code&gt;V39 rev 3&lt;/code&gt; → &lt;code&gt;V39 rev 4&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
 <entry>
 <title>[Beta] Schema fields, Blank world document</title>
 <id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-10-beta-1</id>

@@ -1232,7 +1232,7 @@
     },
     "alpha": {
       "heroesVersion": 39,
-      "revision": 3,
+      "revision": 4,
       "layout": "v39-split-places",
       "components": [
         "Realm",

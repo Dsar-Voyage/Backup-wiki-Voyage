@@ -1,6 +1,6 @@
 # Companion component `Discovery` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-10 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC.
 
 ## What it is
 
@@ -9,15 +9,15 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 ## Where it lives
 
 - `initialGameState.entities.<id>.components.Discovery`. [official]
-- The alpha starter world puts it on the realm, region, location and faction. It is optional: a location and a region validated without it. [validator 2026-12-10]
-- Changed in play by the `known-entity` effect and `location-hidden` effect; read by the `known-entity` condition (no condition reads `hidden`). Same trigger shapes on all branches. [tested alpha v39 2026-12-09]
-- It is a starting value. In live play the `known-entity` effect did not rewrite `Discovery.initialKnown` in the save (see How it works in play). [tested alpha v39 2026-12-09]
+- The alpha starter world puts it on the realm, region, location and faction. It is optional: a location and a region validated without it. [validator 2026-12-11]
+- Changed in play by the `known-entity` effect and `location-hidden` effect; read by the `known-entity` condition (no condition reads `hidden`). Same trigger shapes on all branches. [tested alpha v39 2026-12-09] [retest due]
+- It is a starting value. In live play the `known-entity` effect did not rewrite `Discovery.initialKnown` in the save (see How it works in play). [tested alpha v39 2026-12-09] [retest due]
 
 ## Shape
 
 - The validator (revision 2, 2026-12-08) accepted `Discovery` on a region, realm, area, faction and NPC (`hidden` too) with no warning. On prod and beta `hidden` is known only on `Location`. This shows the schema allows it, not that the engine uses it. Not probed again on revision 3. [validator 2026-12-08]
-- `Discovery` on an Area validated; on prod `initialKnown` on an Area draws an unknown-field warning. [validator 2026-12-10]
-- There is no `Hidden` component ("Unknown component: Hidden"). [validator 2026-12-10]
+- `Discovery` on an Area validated; on prod `initialKnown` on an Area draws an unknown-field warning. [validator 2026-12-11]
+- There is no `Hidden` component ("Unknown component: Hidden"). [validator 2026-12-11]
 
 Example (a known but hidden location in the native revision-3 form; the same `Discovery` validated on alpha at draft and publish inside a revision-2 upload, 0 errors, 0 warnings, 2026-12-09): [validator 2026-12-09]
 
@@ -36,15 +36,15 @@ Example (a known but hidden location in the native revision-3 form; the same `Di
 
 ## How it works in play
 
-Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09]
+Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09] [retest due]
 
-- `initialKnown` false on a location: its name was not on the map at the start (an "Unknown" pin instead), and a `known-entity` condition read false. [tested alpha v39 2026-12-09]
+- `initialKnown` false on a location: its name was not on the map at the start (an "Unknown" pin instead), and a `known-entity` condition read false. [tested alpha v39 2026-12-09] [retest due]
 - `initialKnown` true with `hidden` true on a location: not on the map at the start, while the `known-entity` condition read true on every turn. Hidden wins over known on alpha too. [tested alpha]
-- `location-hidden` set false on that location: the map named it after the turn and the party could travel there by name in one turn. The save then showed `Discovery` `{initialKnown: true, hidden: false}`. [tested alpha v39 2026-12-09]
-- `known-entity` set true on the unknown location: the map named it after the turn, with no discovery card or notice. The save still showed `Discovery.initialKnown` false; the live known state is stored somewhere else. [tested alpha v39 2026-12-09]
-- `location-hidden` set true on a location while the party stood in it: the map still listed it that turn; it was gone from the map after the party traveled away. The save never showed `hidden: true` on that location's `Discovery`, before or after. Its `known-entity` condition stayed true. [tested alpha v39 2026-12-09]
-- `initialKnown` false on a region: it stayed unknown (condition false, not on the map) for the whole run, including after a location was moved into it with `location-move` while the party was not aboard. [tested alpha v39 2026-12-09]
-- `initialKnown` true on a faction: it was listed in the journal's Factions list from the start. [tested alpha v39 2026-12-09]
+- `location-hidden` set false on that location: the map named it after the turn and the party could travel there by name in one turn. The save then showed `Discovery` `{initialKnown: true, hidden: false}`. [tested alpha v39 2026-12-09] [retest due]
+- `known-entity` set true on the unknown location: the map named it after the turn, with no discovery card or notice. The save still showed `Discovery.initialKnown` false; the live known state is stored somewhere else. [tested alpha v39 2026-12-09] [retest due]
+- `location-hidden` set true on a location while the party stood in it: the map still listed it that turn; it was gone from the map after the party traveled away. The save never showed `hidden: true` on that location's `Discovery`, before or after. Its `known-entity` condition stayed true. [tested alpha v39 2026-12-09] [retest due]
+- `initialKnown` false on a region: it stayed unknown (condition false, not on the map) for the whole run, including after a location was moved into it with `location-move` while the party was not aboard. [tested alpha v39 2026-12-09] [retest due]
+- `initialKnown` true on a faction: it was listed in the journal's Factions list from the start. [tested alpha v39 2026-12-09] [retest due]
 
 Earlier live play on a private production test world (v38, Dec 8-9, 2026, prod fields): a story mention discovered an undiscovered location, region and the region's realm; `known-entity` set false on a seen location changed nothing visible; a faction with `initialKnown` false stayed out of the journal until the story named it ("Faction Update" card). [tested prod v38 2026-12-09]
 
@@ -52,15 +52,15 @@ Not tested yet on alpha: discovery by story mention; `known-entity` set false; `
 
 ## Pitfalls
 
-- Putting `initialKnown` inside `Location` on alpha fails: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`. [validator 2026-12-10]
-- If every location in a story start is hidden, the world validates with warning `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."). The start location is visible while the party is there and hidden after they leave unless a trigger reveals it. [validator 2026-12-10]
+- Putting `initialKnown` inside `Location` on alpha fails: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`. [validator 2026-12-11]
+- If every location in a story start is hidden, the world validates with warning `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."). The start location is visible while the party is there and hidden after they leave unless a trigger reveals it. [validator 2026-12-11]
 - Alpha notes say new realms and regions start with Known off in Studio, while new locations start known (Alpha, Oct 28). Check the value you save. [tested alpha]
-- Do not read `Discovery` in a save (State Editor) to learn whether a place is known now. It kept the starting value after a `known-entity` reveal. Use the `known-entity` condition. [tested alpha v39 2026-12-09]
+- Do not read `Discovery` in a save (State Editor) to learn whether a place is known now. It kept the starting value after a `known-entity` reveal. Use the `known-entity` condition. [tested alpha v39 2026-12-09] [retest due]
 
 ## Branch notes
 
-- alpha: this component (compatibility revisions 2 and 3). [validator 2026-12-10]
-- prod and beta: `initialKnown` on Realm, Region, Location, Faction, NPC; `hidden` on Location. The `known-entity`, `location-hidden`, `location-move`, `location-image` effects behave the same on all three branches. [validator 2026-12-10]
+- alpha: this component (compatibility revisions 2 and 3). [validator 2026-12-11]
+- prod and beta: `initialKnown` on Realm, Region, Location, Faction, NPC; `hidden` on Location. The `known-entity`, `location-hidden`, `location-move`, `location-image` effects behave the same on all three branches. [validator 2026-12-11]
 - Patch notes: hidden locations (Alpha Oct 14, Beta Oct 16, Prod Oct 19, 2026); hidden realms (Oct 21 / 23 / 26); region discovery (Oct 28 / 29, Nov 2). [patch note, untested]
 
 Evidence:
