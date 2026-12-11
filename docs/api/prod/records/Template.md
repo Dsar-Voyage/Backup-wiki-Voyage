@@ -6,7 +6,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 `Template` is an empty marker on world definitions: records that define things the game later copies or instantiates (quests, traits, items, triggers, game modes ...). Downloaded worlds carry `"Template": {}` next to the record component. A creator sends it as `{}`. [official]
 
-Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-10). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator 2026-12-10]
+Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator 2026-12-11]
 
 ## Where it lives
 

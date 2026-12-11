@@ -1396,9 +1396,9 @@
     }
    },
    "effects[].key": {
-    "count": 1378,
+    "count": 1409,
     "types": {
-     "string": 1378
+     "string": 1409
     }
    },
    "effects[].location": {
@@ -1420,9 +1420,9 @@
     }
    },
    "effects[].operator": {
-    "count": 2186,
+    "count": 2217,
     "types": {
-     "string": 2186
+     "string": 2217
     }
    },
    "effects[].quantity": {
@@ -1444,16 +1444,16 @@
     }
    },
    "effects[].type": {
-    "count": 3628,
+    "count": 3659,
     "types": {
-     "string": 3628
+     "string": 3659
     }
    },
    "effects[].value": {
-    "count": 2186,
+    "count": 2217,
     "types": {
      "number": 365,
-     "string": 1309,
+     "string": 1340,
      "boolean": 512
     }
    },

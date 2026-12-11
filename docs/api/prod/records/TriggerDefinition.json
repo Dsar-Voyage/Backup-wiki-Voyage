@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-11T05:00:07Z",
+  "last_checked": "2026-12-11T08:00:09Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -417,9 +417,9 @@
         }
       },
       "effects[].key": {
-        "count": 1378,
+        "count": 1409,
         "types": {
-          "string": 1378
+          "string": 1409
         }
       },
       "effects[].location": {
@@ -441,9 +441,9 @@
         }
       },
       "effects[].operator": {
-        "count": 2186,
+        "count": 2217,
         "types": {
-          "string": 2186
+          "string": 2217
         }
       },
       "effects[].quantity": {
@@ -465,16 +465,16 @@
         }
       },
       "effects[].type": {
-        "count": 3628,
+        "count": 3659,
         "types": {
-          "string": 3628
+          "string": 3659
         }
       },
       "effects[].value": {
-        "count": 2186,
+        "count": 2217,
         "types": {
           "number": 365,
-          "string": 1309,
+          "string": 1340,
           "boolean": 512
         }
       },
