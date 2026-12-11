@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-11T00:01:06Z",
+  "last_checked": "2026-12-11T02:00:08Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",

@@ -6,7 +6,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 `Place` is an empty marker component on alpha (document v39). It tells the engine that an entity is a place on the map. Every realm, region, location and area is one entity that carries `Place`, exactly one role component (`Realm`, `Region`, `Location` or `Area`) and the shared place components (`Name`, `Description` and others). [official]
 
-On prod and beta there is no `Place` component. Those branches keep four separate record types instead (see Branch notes). [official]
+Beta has the same component since its December 9, 2026 update (document v39, compatibility revision 4). Prod has no `Place` component; it keeps four separate record types instead (see Branch notes). [official]
 
 ## Where it lives
 
@@ -59,12 +59,14 @@ Not tested yet: the journal's World lists (Regions, Locations) for places; the s
 - Factions are not places. A faction entity carries `Name`, `Description`, `Discovery`, `Secrets` (and on revision 2 an optional `Transform`) but no `Place` (starter world; 133 of 134 surveyed factions). [validator 2026-12-11]
 - Using the prod record shape (`Location: { name, basicInfo, x, y, region }`) on alpha fails. Alpha says "Expecting LocationRole" for the old `initialKnown` inside `Location`; move it to `Discovery`. [validator 2026-12-11]
 - Revision 3: do not send `Transform` on a realm, region, area or faction. It fails at import: "can only supply components.Transform.position.x and y on a Location". Put the parent in the role component. [validator 2026-12-11]
+- A world that lists any mod in `mods`, even an id that does not exist, skips every `spatial-edit` check (beta revision 4 and alpha revision 3, 2026-12-10): two regions in one cell then validate. Validate place edits with `mods` emptied. [validator 2026-12-10]
 
 ## Branch notes
 
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Place` required on every realm, region, location and area, exactly as on alpha. Probe: a realm without `Place` gives "Realm requires Place.", "Realm requires Transform." and `game-state.invariant.place-role` "Entity \"realm001\" needs Place, exactly one place role, and Transform." (the same text on alpha revision 3). The starter world carries `Place` on 5 entities. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
 - alpha, compatibility revision 3 (seen 2026-12-09): parents in the role components (`Region.parentRealm`, `Location.parentRegion`, `Area.parentLocation`); `Transform` is server-managed. A revision-2 upload is converted by the server. [validator 2026-12-09]
 - alpha, compatibility revision 2 (2026-12-08): place entities with `Transform.parentId` as the parent link. [validator 2026-12-08]
-- prod and beta (document v38): separate `Realm`, `Region`, `Location` and `Area` records with their own fields. See `Realm` record, `Region` record, `Location` record, `Area` record. [validator 2026-12-11]
+- prod (document v38), and beta before 2026-12-09: separate `Realm`, `Region`, `Location` and `Area` records with their own fields. See `Realm` record, `Region` record, `Location` record, `Area` record. [validator 2026-12-09]
 - A save through the alpha host can upgrade a world beyond what production accepts (agent guide, "Environment compatibility"). Keep one branch per world. [official]
 
 Evidence:
@@ -74,3 +76,6 @@ Evidence:
 - Alpha starter world validated at draft and publish, Dec 8, 2026 (`sources/alpha/examples/starter.json`).
 - Field survey, 2 worlds read through alpha (`data/fields/alpha.json`, 3,117 `Place` records).
 - Wiki articles: region-maps ("On alpha (v39)"), places ("On alpha (V39)"), save-a-world.
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- `POST /validate` place mistake probes on beta (revision 4) and alpha (revision 3), draft, Dec 10, 2026: identical answers; with any entry in `mods` the `spatial-edit` checks are skipped (`beta_v4_mods_1210.txt`, `alpha_v4_mods_1210.txt`).
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

@@ -5,8 +5,8 @@ title: "Secrets"
 branches: [beta, alpha]
 status: recheck
 tested: 2026-12-09 alpha v39 (rev 3)
-updated: 2026-12-09
-published_because: [tested, official]
+updated: 2026-12-10
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ---
 # Secrets
@@ -52,8 +52,9 @@ Not tested yet: a faction secret over several questions; realm and area `Secrets
 
 ## Branch notes
 
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Secrets.text` on places and factions, as on alpha; the beta starter world's location carries one. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
 - alpha: `Secrets.text` on places and factions (revisions 2 and 3).
-- prod and beta: `hiddenInfo` string on Region, Location and Faction (Realm and Area have none). Patch notes say hidden region information shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore (Prod Oct 26, Alpha Oct 19, 2026).
+- prod, and beta before 2026-12-09: `hiddenInfo` string on Region, Location and Faction (Realm and Area have none). Patch notes say hidden region information shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore (Prod Oct 26, Alpha Oct 19, 2026).
 
 ## Related
 
@@ -65,3 +66,5 @@ Not tested yet: a faction secret over several questions; realm and area `Secrets
 - Alpha starter world validated, Dec 8, 2026; field survey 761 records via alpha.
 - Wiki `limits.md`: place text limits apply to `Description` and `Secrets` on alpha (validator test Dec 8, 2026).
 - Wiki region-maps and places ("Don't confuse these"); patch notes Alpha Oct 19 and Prod Oct 26, 2026.
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

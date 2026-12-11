@@ -46,22 +46,23 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (world 
 - The Party entity's `Transform.parentId` held the party's current area id (position (0, 0, 0) or (1, 0, 0) inside an area). When the header said "Wilderness", `parentId` held the region id, with a position such as (20, 0, 0). [tested alpha v39 2026-12-09] [retest due]
 - Two locations with `CircleCollider2D` radius 1 and 3 drew as the same plain dot on the map (see `CircleCollider2D` record). [tested alpha v39 2026-12-09] [retest due]
 
-A new Location with only `position.x` and `y` failed `spatial-edit` at every position we tried, at draft and publish, on alpha (revision 3) and beta (revision 4), 2026-12-10, unless the world listed a mod (see Pitfalls). [validator 2026-12-10]
+A new Location with only `position.x` and `y` failed `spatial-edit` at every position probed, at draft and publish, on alpha (revision 3) and beta (revision 4), 2026-12-10, unless the world listed a mod (see Pitfalls). [validator 2026-12-10]
 
 Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; editing the position of a Location the server has already placed; how the party position inside an area is used. [not yet tested]
 
 ## Pitfalls
 
 - Revision 3: a `Transform` on a realm, region, area or faction fails at import. Put the parent in the role component. [validator 2026-12-11]
-- A world that lists any mod in `mods`, even an id that does not exist, skipped every `spatial-edit` check in our probes (alpha revision 3 and beta revision 4, 2026-12-10): new Location positions, two regions in one cell and an Area `CircleCollider2D` all validated. Test new places with `mods` emptied; existing placed locations fail that check too, because validate has no stored world to compare with. [validator 2026-12-10]
-- Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not judge a read-back by validate alone: a beta `PUT` that kept every existing location's `Transform` unchanged was accepted (2026-12-09) and read back identical. Dropping the `Transform` passes validate but loses the positions. [validator 2026-12-09]
+- Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not round-trip a read-back through validate unchanged; drop the location `Transform` or keep the revision-2 source as the master file. [validator 2026-12-11]
 - Prod fields `x` and `y` do not exist inside `Transform`; use `position.x` and `position.y`. [tested prod]
 - `z` is not an effect field: `location-move` with `z` drew an unknown-field warning. [validator 2026-12-11]
 - The area order inside a location comes from the `Order` component of each Area, reordered per location with `{"component": "Area", "locationId": "...", "keys": [...]}` (agent guide, not called by us). [official]
+- A world that lists any mod in `mods`, even an id that does not exist, skipped every `spatial-edit` check (alpha revision 3 and beta revision 4, 2026-12-10): new Location positions, two regions in one cell and an Area `CircleCollider2D` all validated. A faction `Transform` was still refused. Validate place edits with `mods` emptied. [validator 2026-12-10]
 
 ## Branch notes
 
-- alpha, compatibility revision 3 (seen 2026-12-09), and beta, compatibility revision 4 (seen 2026-12-10): server-managed; Location `position.x`/`y` only; parents in role components. The revision 4 agent guide lists `Transform` as required on a Location, but a new Location without it validated. Every probe gave the same answer on both branches. [validator 2026-12-10]
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): server-managed, the same as alpha revision 3 in every probe. A new Location with only `Transform.position` `x`/`y` failed `spatial-edit` ("Only Region and Location X and Y coordinates can be edited.") at (0.5, 0.5), (0.2, 0.7), (0, 0), (0.99, 0.01) and at publish; a Location with no `Transform` validated; `position.z`, or a `Transform` on an area or faction, is refused before validation ("can only supply components.Transform.position.x and y on a Location"). A faction `Transform` that validated on beta earlier the same day at revision 3 is refused at revision 4. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
+- alpha, compatibility revision 3 (seen 2026-12-09): server-managed; Location `position.x`/`y` only; parents in role components. [validator 2026-12-09]
 - alpha, compatibility revision 2 (2026-12-08): creator-written on every place, `parentId` as the place link. Revision-2 uploads are still converted. [validator 2026-12-08]
 - prod (v38), and beta before 2026-12-09: no `Transform` component. `Location` stores `x`, `y`, `region`; `Region` stores `x`, `y`, `realm`; the Location lists areas in `areas`. [validator 2026-12-09]
 
@@ -72,3 +73,6 @@ Evidence:
 - Field survey, 2 worlds via alpha: 3,250 `Transform` records, `parentId` on 3,215 (revision 2).
 - Official alpha agent guide, component table (Transform replaces `sceneObjects`), "Areas belong to locations", region grid.
 - Wiki articles scene-objects, region-maps, places, save-a-world; `docs/api/alpha/records/Transform.json`.
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- `POST /validate` place mistake probes on beta (revision 4) and alpha (revision 3), draft, Dec 10, 2026: identical answers; with any entry in `mods` the `spatial-edit` checks are skipped (`beta_v4_mods_1210.txt`, `alpha_v4_mods_1210.txt`).
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

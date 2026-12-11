@@ -42,7 +42,8 @@ Not tested yet: a path to a non-entry area of another location; whether the part
 
 ## Branch notes
 
-- alpha: `PlacePaths.placeIds` on Area entities (revisions 2 and 3). prod and beta: `Area.paths` (array of area ids, required). `paths` is required by the prod validator ("Expecting Array<string> ... paths"). [validator 2026-12-11]
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `PlacePaths.placeIds` on Area entities, as on alpha; the beta starter world's two areas link each other this way and validate. The beta note also says paths to a specific area take the party straight there (alpha Dec 7 note; untested on beta). beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
+- alpha: `PlacePaths.placeIds` on Area entities (revisions 2 and 3). prod, and beta before 2026-12-09: `Area.paths` (array of area ids, required). `paths` is required by the prod validator ("Expecting Array<string> ... paths"). [validator 2026-12-09]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: walk inside a location along a path; one-turn trip along a path to another location's landing; `nearbyPaths` read in the Party editor; trips with no path; "Wilderness" read on the no-path arrival turn.
@@ -51,3 +52,5 @@ Evidence:
 - Alpha starter world validated, Dec 8, 2026; field survey 1,976 records.
 - Alpha patch notes Dec 7, 2026 (paths to an Area, starting elevation), via wiki region-maps.
 - Field notes, "Names and records".
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

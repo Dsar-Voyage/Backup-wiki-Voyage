@@ -5,7 +5,7 @@ title: "Discovery"
 branches: [beta, alpha]
 status: recheck
 tested: 2026-12-09 alpha v39 (rev 3)
-updated: 2026-12-09
+updated: 2026-12-10
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
 ---
@@ -13,7 +13,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
 
 ## What it is
 
-`Discovery` holds the starting visibility of an alpha place or faction: whether the party already knows it (`initialKnown`) and, for locations, whether it is kept off the map (`hidden`). On prod and beta these are plain fields on each record (`initialKnown` everywhere, `hidden` on `Location` only).
+`Discovery` holds the starting visibility of an alpha place or faction: whether the party already knows it (`initialKnown`) and, for locations, whether it is kept off the map (`hidden`). Beta uses this component since December 9, 2026. On prod these are plain fields on each record (`initialKnown` everywhere, `hidden` on `Location` only).
 
 ## Where it lives
 
@@ -73,8 +73,9 @@ Not tested yet on alpha: discovery by story mention; `known-entity` set false; `
 
 ## Branch notes
 
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): this component, as on alpha; the beta starter world sets `Discovery.initialKnown` on its realm, region, location and faction. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
 - alpha: this component (compatibility revisions 2 and 3).
-- prod and beta: `initialKnown` on Realm, Region, Location, Faction, NPC; `hidden` on Location. The `known-entity`, `location-hidden`, `location-move`, `location-image` effects behave the same on all three branches.
+- prod, and beta before 2026-12-09: `initialKnown` on Realm, Region, Location, Faction, NPC; `hidden` on Location. The `known-entity`, `location-hidden`, `location-move`, `location-image` effects behave the same on all three branches.
 - Patch notes: hidden locations (Alpha Oct 14, Beta Oct 16, Prod Oct 19, 2026); hidden realms (Oct 21 / 23 / 26); region discovery (Oct 28 / 29, Nov 2).
 
 ## Related
@@ -87,3 +88,5 @@ Not tested yet on alpha: discovery by story mention; `known-entity` set false; `
 - Live play, private production test world, engine v38, Dec 8-9, 2026 (via the places article).
 - Wiki article places (evidence list): alpha starter world and validator probes of empty place components, Dec 8, 2026; field survey `Discovery.initialKnown` (1,091 records); alpha patch notes.
 - Alpha starter world validated, draft and publish, Dec 8, 2026.
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

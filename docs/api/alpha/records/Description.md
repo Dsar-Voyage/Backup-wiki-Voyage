@@ -43,8 +43,9 @@ Not tested yet: realm text; a region text test that asks about the region's look
 
 ## Branch notes
 
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Description.text` on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
 - alpha: `Description.text` on places and factions (revisions 2 and 3). [validator 2026-12-11]
-- prod and beta: `basicInfo` on Realm, Region, Location and Faction; `description` on Area. [validator 2026-12-11]
+- prod, and beta before 2026-12-09: `basicInfo` on Realm, Region, Location and Faction; `description` on Area. [validator 2026-12-09]
 - NPC, quest, trait and other records keep their own `basicInfo` or `description` fields on alpha. [validator 2026-12-11]
 
 Evidence:
@@ -53,3 +54,5 @@ Evidence:
 - Field survey, 2 worlds via alpha: 3,251 `Description` records.
 - Wiki `content/reference/limits.md`: place and faction description limits on alpha, validator test Dec 8, 2026.
 - Wiki glossary: "On alpha, every realm, region, location and area is one entity with ... Name, Description and Transform."
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

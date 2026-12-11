@@ -5,8 +5,8 @@ title: "SceneImages"
 branches: [beta, alpha]
 status: recheck
 tested: none
-updated: 2026-12-09
-published_because: [official]
+updated: 2026-12-10
+published_because: [official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ---
 # SceneImages
@@ -60,7 +60,8 @@ Live observations on prod (the same art fields): in tester runs on default displ
 
 ## Branch notes
 
-- alpha: `SceneImages` component (revisions 2 and 3). prod and beta: `images` object on Region (`map`), Location and Area (`establishingShot`).
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `SceneImages` component, as on alpha (survey: `establishingShot` 2,213, `map` 764 on both branches). beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
+- alpha: `SceneImages` component (revisions 2 and 3). prod, and beta before 2026-12-09: `images` object on Region (`map`), Location and Area (`establishingShot`).
 
 ## Related
 
@@ -73,3 +74,5 @@ Live observations on prod (the same art fields): in tester runs on default displ
 - Alpha field survey: 2,977 `SceneImages` records, `map` and `establishingShot` fields.
 - Wiki region-maps: alpha region with `SceneImages.map`, validated at draft and publish, Dec 8, 2026; tester runs Nov 2026; live play Oct 2026.
 - Field notes, "Locations and maps" (crop required, v37).
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

@@ -5,7 +5,7 @@ title: "FactionPresence"
 branches: [beta, alpha]
 status: recheck
 tested: 2026-12-09 alpha v39 (rev 3), not isolated
-updated: 2026-12-09
+updated: 2026-12-10
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/factions-and-lore.html
 ---
@@ -47,12 +47,13 @@ Not tested yet: a faction linked only through `FactionPresence` (no NPC link), a
 ## Pitfalls
 
 - A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component.
-- Bad faction ids are an error here but only a warning on prod and beta, so a prod-built list with a typo fails on alpha.
+- Bad faction ids are an error here (alpha, and beta since 2026-12-09) but only a warning on prod, so a prod-built list with a typo fails on alpha and beta.
 - Use ids, not names.
 
 ## Branch notes
 
-- alpha: component (revisions 2 and 3). prod and beta: `Region.factions` and `Location.factions` (bad id = `invalid-reference` warning).
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): component, as on alpha. A bad id is an error on beta too: `game-state.entity.invariant` "\"nope0001\" does not exist. Choose an existing Faction or remove this reference." at `FactionPresence.factionIds["0"]`. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
+- alpha: component (revisions 2 and 3). prod, and beta before 2026-12-09: `Region.factions` and `Location.factions` (bad id = `invalid-reference` warning).
 
 ## Related
 
@@ -63,3 +64,6 @@ Not tested yet: a faction linked only through `FactionPresence` (no NPC link), a
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: stallholder named the guild as a power in town; journal Factions list ("Type: Local"); faction secret not mentioned. Not isolated from the mayor's `NPC.faction` link.
 - Wiki factions-and-lore ("On alpha (v39)"): POST /validate on alpha starter world, Dec 8, 2026.
 - Field survey via alpha: 385 records.
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- `POST /validate` place mistake probes on beta (revision 4) and alpha (revision 3), draft, Dec 10, 2026: identical answers; with any entry in `mods` the `spatial-edit` checks are skipped (`beta_v4_mods_1210.txt`, `alpha_v4_mods_1210.txt`).
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.

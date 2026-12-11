@@ -11,9 +11,9 @@
     },
     "pendingVersionUpgrade": null,
     "apiVersion": "1.5.0-preview",
-    "last_checked": "2026-12-11T00:01:04Z"
+    "last_checked": "2026-12-11T02:00:04Z"
   },
-  "last_checked": "2026-12-11T00:01:04Z",
+  "last_checked": "2026-12-11T02:00:04Z",
   "last_built_utc": "2026-12-11",
   "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation_note": "validation is the official validator’s verdict on this branch’s blank world (skeleton.json), not on the starter world or the examples.",

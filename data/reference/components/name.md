@@ -5,7 +5,7 @@ title: "Name"
 branches: [beta, alpha]
 status: recheck
 tested: 2026-12-09 alpha v39 (rev 3)
-updated: 2026-12-09
+updated: 2026-12-10
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ---
@@ -13,7 +13,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 
 ## What it is
 
-`Name` holds the display name of an alpha entity. It carries the text that prod and beta store in each record's own `name` field. On alpha it is required on every place and every faction.
+`Name` holds the display name of an alpha entity. It carries the text that prod (and beta before December 9, 2026) store in each record's own `name` field. Beta uses `Name` since its v39 update. On alpha it is required on every place and every faction.
 
 ## Where it lives
 
@@ -52,8 +52,9 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 
 ## Branch notes
 
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): separate `Name` component on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
 - alpha: separate `Name` component (`name`).
-- prod and beta: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component.
+- prod, and beta before 2026-12-09: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component.
 - Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`.
 
 ## Related
@@ -67,3 +68,5 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 - Field survey of 2 worlds read through alpha: 3,251 records, one string field.
 - Wiki articles region-maps and factions-and-lore ("On alpha (v39)").
 - Field notes note: field notes, "Names and records" (area names unique across the world, v37, Oct 19, 2026).
+- Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
+- Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
