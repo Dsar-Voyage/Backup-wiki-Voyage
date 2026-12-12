@@ -1,6 +1,6 @@
 # Set up an agent for building Voyage worlds
 
-For an AI agent. A creator pasted one line that pointed here. Do the steps below once, in order. Ask the creator only where a step says so. Source: the Voyage Community Wiki (https://dsar-voyage.github.io/Backup-wiki-Voyage/), community-run and not affiliated with Latitude. Generated 2026-12-11 UTC.
+For an AI agent. A creator pasted one line that pointed here. Do the steps below once, in order. Ask the creator only where a step says so. Source: the Voyage Community Wiki (https://dsar-voyage.github.io/Backup-wiki-Voyage/), community-run and not affiliated with Latitude. Generated 2026-12-12 UTC.
 
 ## 1. Pick a branch and a world
 

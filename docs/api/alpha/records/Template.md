@@ -1,6 +1,6 @@
 # Companion component `Template` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-11 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-12 UTC.
 
 ## The rule
 

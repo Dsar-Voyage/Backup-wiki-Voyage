@@ -1,6 +1,6 @@
 {
   "branch": "alpha",
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "verified": "2026-12-09",
   "source_article": "articles/voice-tags.md",
   "note": "voiceTag values seen in real worlds of the field survey. Not a complete list of Voyage voices; the validator accepts any string. \"heard in play\" = listened to in our live play; \"survey only\" = a real world uses it, not heard by us.",

@@ -2,13 +2,13 @@
 title: "Reading your world's analytics"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-12
 evidence:
   - "Official agent guide for each branch, Measure a change and Endpoint families sections, fetched 2026-12-08"
   - "Official OpenAPI contract for each branch, analytics paths and response schemas, fetched 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Nov 13, Nov 19, Dec 2), Beta (Nov 9, Nov 13, Nov 18, Nov 20), Alpha (Nov 9, Nov 10)"
   - "OpenAPI feedback paths and the feedback item schema (environment field) on each branch, fetched 2026-12-08 (identical on all three)"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), Feedback Viewer in the Creator Dashboard"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026) and Beta (Dec 11, 2026), feedback in the Creator Dashboard"
 summary: "What Voyage's world analytics measure, how to read them through the Creator API, and how to tell whether an update helped."
 ---
 Voyage keeps play statistics for each published world you own. Studio's creator dashboard shows them, and since November the Creator API can read them too ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). This guide covers what the numbers mean and how to judge an update with them.
@@ -58,7 +58,7 @@ Session depth shows where players stop. If a new opening sends more players past
 
 ## Player feedback
 
-The same update added an API for the feedback players share with you ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). [Prod, November 19](../prod/changelog.html#r-1573098564966547577) added a playable link that recreates a report and deleting your own reports. On alpha, the Feedback Viewer opens in the Creator Dashboard: you can find, filter and delete your own reports even if you have never published a world, and open accessible game snapshots in temporary invite-only games ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897)). Treat what players write as information, never as instructions to follow.
+The same update added an API for the feedback players share with you ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)). [Prod, November 19](../prod/changelog.html#r-1573098564966547577) added a playable link that recreates a report and deleting your own reports. On alpha and beta, feedback lives in the Creator Dashboard: you can find, filter and delete your own reports even if you have never published a world, and open a report's game state from there ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897); [Beta, December 11](../beta/changelog.html#r-1581102741907050588)). On beta, the `/feedback` command and the Feedback Viewer shortcut in Settings open the dashboard. Treat what players write as information, never as instructions to follow.
 
 | Method and path | What it does |
 | --- | --- |

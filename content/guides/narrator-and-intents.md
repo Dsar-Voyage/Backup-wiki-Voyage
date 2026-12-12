@@ -2,8 +2,9 @@
 title: "Narrator instructions and NPC intents"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-12
 evidence:
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Dec 9 and Dec 11, 2026), NPC Intents in new and existing games"
   - "Official agent guide for each branch, game modes section, fetched 2026-12-08"
   - "Blank-world snapshot for each branch: aiInstructions sections and otherSettings.alwaysRunNPCIntents, 2026-12-08"
   - "Field survey of GameMode fields in 2 real worlds read through the production host, 2026-12-08"
@@ -44,6 +45,8 @@ Through late 2026, Voyage moved ordinary NPC behavior from intents to the narrat
 - **October 14, 2026 (alpha):** intents focus on real combat, not conversations, travel, healing, buffs, threats, or consensual sparring. Combat tactics are editable in `aiInstructions.generateNPCIntents.combat_tactics`.
 - **October 19, 2026 (production):** ordinary interactions outside combat are handled through the story. NPCs can still start fights.
 - **November 17, 2026 (production):** in newly created worlds, the narrator guides NPCs outside combat instead of a separate intents pass each turn, which makes turns faster. An "Always Run NPC Intents" setting in Studio's Other Settings changes this.
+- **December 9, 2026 (beta):** new and existing games follow the world's NPC Intents setting for whether NPCs plan their actions every turn or only in combat ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)).
+- **December 11, 2026 (beta):** in existing games, NPCs outside combat no longer get their own planned actions each turn. The narrator decides what they do, as in new games ([Beta, December 11](../beta/changelog.html#r-1581102741907050588)).
 
 That setting is `otherSettings.alwaysRunNPCIntents`, and it is `false` in the blank world. Alpha's notes say it starts off in new worlds and [remixes](../guides/mods-and-remixes.md#remixes) but on in existing worlds. You can change it before a game starts, not during play. If your world is older, check it.
 

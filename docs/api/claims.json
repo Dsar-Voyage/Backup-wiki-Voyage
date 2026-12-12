@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-11",
+  "built": "2026-12-12",
   "current_documents": {
     "prod": "V38 rev 7",
     "beta": "V39 rev 4",
@@ -10,7 +10,7 @@
     "tested": 2606,
     "validator": 2966,
     "official": 888,
-    "patch": 260,
+    "patch": 261,
     "survey": 176,
     "untested": 454
   },
@@ -28629,6 +28629,17 @@
       "page": "articles/narrator-and-intents.html",
       "item": "narrator-and-intents",
       "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Dec 9 and Dec 11, 2026), NPC Intents in new and existing games",
+      "evidence": "patch",
+      "date": "2026-12-11",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/narrator-and-intents.html",
+      "item": "narrator-and-intents",
+      "section": "Evidence",
       "text": "Official agent guide for each branch, game modes section, fetched 2026-12-08",
       "evidence": "official",
       "date": "2026-12-08",
@@ -29091,10 +29102,10 @@
       "page": "articles/world-analytics.html",
       "item": "world-analytics",
       "section": "Evidence",
-      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), Feedback Viewer in the Creator Dashboard",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026) and Beta (Dec 11, 2026), feedback in the Creator Dashboard",
       "evidence": "patch",
-      "date": "2026-12-10",
-      "branch": "alpha",
+      "date": "2026-12-11",
+      "branch": null,
       "engine": null,
       "retest_due": false
     },
@@ -30147,10 +30158,10 @@
       "page": "articles/endings-and-death.html",
       "item": "endings-and-death",
       "section": "Evidence",
-      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), NPCs brought back to life by the story return with at least 35% health",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), NPCs brought back to life by the story return with at least 35% health; Beta (Dec 11, 2026), revived NPCs no longer stay dead",
       "evidence": "patch",
-      "date": "2026-12-10",
-      "branch": "alpha",
+      "date": "2026-12-11",
+      "branch": null,
       "engine": null,
       "retest_due": false
     },

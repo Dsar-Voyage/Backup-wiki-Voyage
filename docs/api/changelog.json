@@ -6,6 +6,23 @@
   },
   "latest": [
     {
+      "id": "1581102741907050588",
+      "posted": "2026-12-11T00:00:00Z",
+      "edited": "",
+      "title": "December 11th, 2026 Patch Notes",
+      "body": "## December 11th, 2026 Patch Notes\n\n-# 2.66.0\n**Improvements**\n- The in-game State Editor was reorganized to look and work like Studio. Game state is now grouped into familiar sections (Story, Map, Characters, Items, Mechanics, AI, and Audio) with a file tree, breadcrumbs, and search, and you can pick from dropdowns and named records instead of typing raw IDs.\n- Feedback now lives in one place in the Creator Dashboard. You can find your reports even if you've never published a world, then filter, search, copy, or delete them, and open a report's game state from there. The /feedback command and the Feedback Viewer shortcut in Settings now open the dashboard.\n- In existing games, NPCs outside of combat will no longer get their own planned actions each turn (through NPCIntents). The narrator decides what they do, the same as in new games.\n- The audio button now shows a speaker with an X when sound is muted.\n- Studio and Image Generations now follow your \"Use any AI provider\" privacy setting. When it's turned off, Studio will only offer AI models with zero data retention. (**Note**: If your default model changes because of this, it will now show ‘1x’ usage, as it becomes the base that every other Studio model is compared to. Actual usage hasn’t changed.)\n- Studio will now ask you to reload the page if your tab is out of date after an update, instead of risking a world that looks blank. Updates can take up to 15 minutes to finish.\n- On iOS and Android, you may now be asked whether you're enjoying Voyage right after a high point, like leveling up, completing a quest, winning a fight, or publishing a world.\n- Public pages for shared scenes and images will now show a small \"AI-generated image\" label at the bottom of the page.\n- New private, invite-only, and friends-only games may now start with Creative Mode turned on, so Undo is available and the Assistant can make changes beyond the world's usual item and stat limits. You can still switch it off in settings, and public games aren't affected. This is a limited test, so only some players will see it.\n\n**Bug Fixes**\n- Fixed an issue where asking to go to an area within your current location could send you traveling somewhere else entirely.\n- Fixed an issue where NPCs stayed dead after the story clearly brought them back to life. Revived NPCs will now return with some health restored. Earlier turns won't be corrected retroactively.\n- Fixed an issue where NPCs could be given a reused portrait that didn't fit them, such as an adult portrait for a teenager or the wrong kind of animal. Voyage will now draw a fresh portrait when there isn't a close match.\n- Fixed an issue where the same adventure could be open in two places at once, such as Alpha and Beta, which could cause one of them to lose progress. You'll now see where it's already open, with a \"Continue here\" button to move it over.\n- Fixed an issue in character creation where discarding your edits to a premade character left nothing selected, so you couldn't continue. Your original premade will now stay selected.\n- Fixed an issue where tablets with wide screens couldn't hold the narration card to pause. Holding to pause and tapping to resume will now work at any screen width.\n- Fixed an issue on tablet and desktop where the Credit store opened behind the Settings window after choosing \"Purchase Credits.\" Pressing Esc now closes only the store.\n- Fixed an issue where Voyage saves could go missing after two accounts were merged.\n- Fixed an issue in Studio where narrative events were listed without their titles.\n- Fixed an issue where a newly created world asked you to upgrade it before you could make your first edit in Studio.",
+      "source_url": "https://discord.com/channels/903327676884979802/1581102741907050588/1581102741907050588",
+      "source_name": "Voyage",
+      "manual": true,
+      "tags": [
+        "Beta"
+      ],
+      "branch": "beta",
+      "branches": [
+        "beta"
+      ]
+    },
+    {
       "id": "1580734235218681897",
       "posted": "2026-12-10T23:53:30Z",
       "edited": "",
@@ -317,23 +334,6 @@
       "branch": "alpha",
       "branches": [
         "alpha"
-      ]
-    },
-    {
-      "id": "1572029541562716392",
-      "posted": "2026-11-16T23:24:09Z",
-      "edited": "",
-      "title": "November 16th, 2026 Patch Notes",
-      "body": "-# 2.59.0\n**New Features**\n- You can now upload your own character portraits in solo games. Uploaded portraits count against the limit of 10, and won’t show if you join Multiplayer.\n- Selecting expensive story models that consume high amount of usage for your tier will now show a High Usage warning, and those models are marked with a distinct $$$$ indicator.\n\n**Improvements**\n- NPC relationships will swing less often for the wrong reasons, the characters in a scene will be more accurate after you move, skill checks will be called more consistently, and travel will land on the wrong destination less often.\n- NPC conversations now carry into the story through their summaries rather than the full dialogue.\n- Skills, resources, locations, and areas that a creator has renamed now show their new names throughout the game while keeping their existing progress and mechanics.\n- Playtesting from Studio with Save and Play or Save and Quick Play will now start faster.\n- Image links in Studio's JSON views, downloads, and the Creator API are now shown as short paths, and they no longer count against a world's character limits. Full links will still work.\n- On desktop, cards on Home now scroll behind the top bar, matching Discover and Saves.\n\n**Bug Fixes**\n- Fixed an issue where Party chat messages could influence the story and how actions were judged.\n- Fixed an issue where the host of a private game could get stuck as a spectator without a character.\n- Fixed an issue where more players than a room's limit could join, ready up, or start a game.\n- Fixed an issue where a trigger could not grant a skill the character didn't already have.\n- Fixed an issue where the map kept showing the previous realm after the party moved to a region with no realm.\n- Fixed an issue where \"Updated\" on world and mod pages showed the last time someone played instead of the last time the content was edited.\n- Fixed an issue where an NPC's alternate portraits weren't prepared ahead of time for visual novel mode, causing a wait the first time one was used. Published worlds will need to be republished to benefit.\n- Fixed an issue where long text overlapped and couldn't be read when editing a saved character.\n- Fixed an issue where Like, Reply, and the options menu on a long mod comment were hard to reach on iPhone.\n- Fixed an issue where the Premium badge ladder was shown in reverse order. It now runs from Copper to Opal.\n- Fixed an issue where a world trailer had to be uploaded again if the connection dropped right after the upload finished. \"Try processing again\" will now stay available.\n- Fixed an issue where Studio could show \"Saving your changes\" while discarding, and where the leave dialog's buttons could be used before a save or discard had finished.\n- Fixed an issue where the Models in use panel showed Voyage models when playing an AI Dungeon adventure on voyage.io.\n- Fixed an issue where Ask the Narrator usage could be counted even though the Narrator never answered, such as when a message was sent twice in a row.\n- Fixed an issue where account data exports could get stuck in the queue. Exports that were stuck will now be processed.\n- Fixed an issue where a Google Play free trial that failed to convert kept paid features for several days after the trial ended.\n:aid_logo:",
-      "source_url": "https://discord.com/channels/903327676884979802/1572029541562716392/1572029541562716392",
-      "source_name": "Voyage",
-      "manual": true,
-      "tags": [
-        "Beta"
-      ],
-      "branch": "beta",
-      "branches": [
-        "beta"
       ]
     }
   ]
