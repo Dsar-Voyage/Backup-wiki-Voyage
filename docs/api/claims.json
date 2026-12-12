@@ -27804,7 +27804,7 @@
       "page": "articles/revisions-and-trash.html",
       "item": "revisions-and-trash",
       "section": "Evidence",
-      "text": "List of the fields Auto-update world settings syncs into a save on load, shared by Dsar on 2026-12-12 (not in the official docs or patch notes; untested)",
+      "text": "List of the fields Auto-update world settings syncs into a save on load, received 2026-12-12 (unofficial: not in the official docs or patch notes; untested)",
       "evidence": "patch",
       "date": "2026-12-12",
       "branch": null,
