@@ -25,7 +25,7 @@ Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible-lite.md
 
 ## Start here (read in this order)
 - First: voyage-bible-lite.md (59,659 bytes, 60 KB), the rules, shapes, validated starter records and the most common pitfalls; then the per-item files (records/<Type>.md, conditions/<type>.md, effects/<type>.md) for the types you touch.
-- Search only, do not load whole: voyage-bible.md (1,661,568 bytes, 1,662 KB), the whole branch in one file, every fact tagged with its evidence.
+- Search only, do not load whole: voyage-bible.md (1,663,509 bytes, 1,664 KB), the whole branch in one file, every fact tagged with its evidence.
 - One JSON Schema for the whole world file (OpenAPI + blank world + validator probes + field survey): schema.json (164,290 bytes, 164 KB)
 - Voice tags seen in real worlds, each marked heard in play or survey only: voices.json
 - Index of every file for this branch: index.json (13,827 bytes, 14 KB)

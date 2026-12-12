@@ -10,7 +10,7 @@
     "tested": 2606,
     "validator": 2966,
     "official": 888,
-    "patch": 266,
+    "patch": 267,
     "survey": 176,
     "untested": 454
   },
@@ -27798,6 +27798,17 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/revisions-and-trash.html",
+      "item": "revisions-and-trash",
+      "section": "Evidence",
+      "text": "List of the fields Auto-update world settings syncs into a save on load, shared by Dsar on 2026-12-12 (not in the official docs or patch notes; untested)",
+      "evidence": "patch",
+      "date": "2026-12-12",
+      "branch": null,
+      "engine": null,
       "retest_due": false
     },
     {

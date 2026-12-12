@@ -2,8 +2,9 @@
 title: "Drafts, publishing and updating a live world"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-12
 evidence:
+  - "List of the fields Auto-update world settings syncs into a save on load, shared by Dsar on 2026-12-12 (not in the official docs or patch notes; untested)"
   - "OpenAPI contract for each branch: GET and PUT /worlds/{shortId}, POST /worlds (visibility), the revision paths, POST /worlds/{shortId}/version-upgrade, POST /worlds/{shortId}/duplicate, publish, unpublish, GET /worlds/{shortId}/analytics (publishes), the Studio action coverage map and the shared error responses, fetched 2026-12-08; identical on all three branches except the initialGameState layout text"
   - "Official agent guide for each branch, sections Environment compatibility, Safe world edit loop, Revision history and restore, Older worlds, Direct music upload flow, World deletion and trash and Mutation and failure rules, fetched 2026-12-08"
   - "Blank world snapshot for each branch: visibility private, 2026-12-08"
@@ -111,6 +112,46 @@ The patch notes add the following. We have not tested these ourselves.
 - Characters that already have a voice in existing saves keep it ([Prod, November 13](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1570977160317898936)).
 - Studio's warning about premade characters above the Max Starting Attribute does not change published worlds or existing games ([Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)).
 - Some platform improvements reach a world only when you republish it, such as advance preparation of named NPC portraits for visual novel mode ([Prod, November 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1572338754666889256)) and, on alpha, the order of trait categories, game modes and story starts ([Alpha, September 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1552452221453737997)).
+
+### Auto-update world settings
+
+A save carries its own copy of the world. A player setting, **Auto-update world settings**, is on by default and copies part of the current world into the save each time the save is loaded. This list of what it copies was shared by Dsar on December 12, 2026. It is not in the official docs or patch notes yet, and we have not tested it.
+
+Top-level game state fields it syncs (18):
+
+- `aiInstructions`
+- `narratorStyle`
+- `storySettings`
+- `encounterElements`
+- `tipSettings`
+- `otherSettings`
+- `progressionSettings`
+- `nameFilterSettings`
+- `authorSeeds`
+- `skillSettings`
+- `attributeSettings`
+- `combatSettings`
+- `resourceSettings`
+- `locationSettings`
+- `itemSettings`
+- `death`
+- `characterCreationSettings`
+- `premadeCharacters`
+
+World details it syncs from `gameConfig`:
+
+- `worldTitle`
+- `worldDescription`
+- `worldImage`
+- `worldContentRating`
+- `worldUpdatedAt`
+- `worldPublishedVersion`, bumped to the new version on a full sync
+
+What this means for an update, read from the list:
+
+- Settings changes reach games already in progress: AI instructions, narrator style, story settings, the combat, skill, attribute, resource, location and item settings, death settings, character creation settings and premade characters. Players who turned the setting off keep the old values.
+- World records are not on the list: NPCs, places, items, quests, events and triggers stay as the save has them. That matches what we observed above (existing saves kept their triggers). Test record changes in a new game.
+- The names are the older top-level section names. On a v38 or v39 world some of these live elsewhere (premade characters, for example, are records in the `entities` table); we have not checked how the sync maps them.
 
 ### Engine versions and older environments
 
