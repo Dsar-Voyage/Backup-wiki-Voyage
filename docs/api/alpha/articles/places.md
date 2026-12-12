@@ -2,8 +2,9 @@
 title: "Places: hidden, discovered and moving"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-12
 evidence:
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), area order sets the entry point, entry area field removed"
   - "Validator effect and condition lists for each branch (known-entity, location-hidden, location-image, location-move), 2026-12-08"
   - "POST /validate on each branch's starter world, draft and publish stages, prod, beta and alpha, 2026-12-08: location-move with and without x, y and region; location-hidden, known-entity and location-image with right and wrong ids; initialKnown and hidden on each place record (prod, beta) and in Discovery (alpha); a hidden location revealed by a trigger; a moving location"
   - "Validator probes of empty place components and the alpha starter world (document V39, Discovery, PlacePaths), 2026-12-08"
@@ -229,6 +230,8 @@ The location from the reveal example looks like this on alpha in the revision 3 
   }
 }
 ```
+
+Per the [Alpha, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369) notes (not tested by us yet), the order of a location's areas decides where players enter it, and the Studio JSON editor no longer has a separate entry area field. A world needs a Location before you can add an Area, in Studio and in the live State Editor.
 
 What the alpha validator did differently on revision 2 (December 8; not rerun on revision 3):
 

@@ -2,8 +2,9 @@
 title: "Skill checks, success tiers and skills"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-12
 evidence:
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), skill Name, Description and StartingItems components; successful social checks stop hostile NPC actions that turn"
   - "Official blank world for each branch (successLevelSettings, skillSettings, attributeSettings, the seven blank-world Skill records), fetched 2026-12-08"
   - "Validator probe of an empty Skill component, all three branches"
   - "POST /validate of the starter world with custom tier sets, Skill records, action-success-level and skill-value conditions, and NPC and NPC type bonus fields: 107 cases, draft (and publish where stated), all three branches, 2026-12-08 (nothing saved)"
@@ -282,6 +283,8 @@ This NPC validated at draft and publish on prod, beta and alpha:
 ```
 
 ## Branch differences
+
+The [Alpha, December 11](../alpha/changelog.html#r-1581116909519372369) notes (not tested by us yet) move skill names and descriptions to `components.Name.name` and `components.Description.text`, and put a skill's starting items in `components.StartingItems.items`, each with `item` and `quantity`. Existing worlds and saves convert when opened. The same notes say that when a targeted persuasion, deception or intimidation check succeeds against an NPC acting against it, that NPC's attacks and other hostile actions stop for the turn, while defending or healing can still happen.
 
 The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and seven skills are identical on prod, beta and alpha. All 107 validator cases behind this article gave the same answer on all three branches. Alpha, and beta since December 9 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)), run Voyage version 39, but these settings and records are unchanged there. The only differences are in the notes: missing skills counting as level 0 and the retry before a medium-difficulty check are announced for alpha only.
 

@@ -12844,10 +12844,11 @@ The notes describe how players are handled across versions:
 
 ### Factions, NPC types, lore and relationships
 
-_What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work._ Verified 2026-12-10.
+_What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work._ Verified 2026-12-12.
 
 Evidence:
 
+- Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components [patch note, untested]
 - Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08 [official]
 - Official agent guide for each branch, component table, fetched 2026-12-08 [official]
 - Blank world for each branch: relationshipStages, combatSettings.damageTypes and the aiInstructions faction and relationship blocks [official]
@@ -13175,7 +13176,9 @@ Places point at factions through a `FactionPresence` component, `{ "factionIds":
 
 On alpha, deleting a faction in Studio also clears it from the Affiliated Factions lists of locations and regions (Alpha, December 10). We have not checked whether the same cleanup happens when a world is saved through the API.
 
-These did not change on alpha: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
+These did not change on alpha up to December 10: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
+
+World Lore changes on alpha with the Alpha, December 11 notes (not tested by us yet): in JSON, a lore entry uses an empty `components.WorldLore` object, puts its text in `components.Description.text`, and can set a title in `components.Name.name`. Studio shows separate Name and Description sections, and the wand fills only the description.
 
 The alpha notes describe some changes that prod and beta notes don't list yet. We have not tested them.
 
@@ -13997,10 +14000,11 @@ Alpha, and beta since December 9, 2026 (Beta, December 9), use document V39. We 
 
 ### Narrative events
 
-_How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends._ Verified 2026-12-09.
+_How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends._ Verified 2026-12-12.
 
 Evidence:
 
+- Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), narrative event title in components.Name.name [patch note, untested]
 - Official draft validator, empty NarrativeEvent component on a blank world, each branch [official]
 - POST /validate probes on the starter world, prod, beta and alpha, 2026-12-08: required and optional NarrativeEvent fields with and without Template, status and turnsActive, targetTurns, onCompleteEffects, start/stop/complete effects, bad references; full example at draft and publish [validator 2026-12-08]
 - Validator condition and effect lists for TriggerDefinition and QuestTrigger, each branch [validator 2026-12-11]
@@ -14191,6 +14195,8 @@ Beats guide the narrator and NPC intents, so they interact with your other AI in
 
 #### Branch differences
 
+On alpha, the December 11 notes move the event title to `components.Name.name` and the details to `components.NarrativeEvent.beats`, `components.NarrativeEvent.targetTurns` and `components.NarrativeEvent.onCompleteEffects`. Existing titles carry over. We have not tested this shape yet.
+
 The validator answered every probe in this guide the same way on prod, beta and alpha, and the empty-record probe is identical on all three. Production's stored notes start in August, so the July notes that introduced events and recurring events appear only in the beta and alpha changelogs. Alpha's newest notes change when story-based quest checks run (Alpha, December 7); see Quests and story arcs. We have not tested whether that touches quests that complete on an event.
 
 #### Summary
@@ -14308,10 +14314,11 @@ Rules can also leak into the story. Phrase them as background facts, and never p
 
 ### Places: hidden, discovered and moving
 
-_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout on alpha and beta stores the same flags._ Verified 2026-12-10.
+_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout on alpha and beta stores the same flags._ Verified 2026-12-12.
 
 Evidence:
 
+- Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), area order sets the entry point, entry area field removed [patch note, untested]
 - Validator effect and condition lists for each branch (known-entity, location-hidden, location-image, location-move), 2026-12-08 [validator 2026-12-08]
 - POST /validate on each branch's starter world, draft and publish stages, prod, beta and alpha, 2026-12-08: location-move with and without x, y and region; location-hidden, known-entity and location-image with right and wrong ids; initialKnown and hidden on each place record (prod, beta) and in Discovery (alpha); a hidden location revealed by a trigger; a moving location [validator 2026-12-08]
 - Validator probes of empty place components and the alpha starter world (document V39, Discovery, PlacePaths), 2026-12-08 [validator 2026-12-08]
@@ -14536,6 +14543,8 @@ The location from the reveal example looks like this on alpha in the revision 3 
   }
 }
 ```
+
+Per the Alpha, December 11 notes (not tested by us yet), the order of a location's areas decides where players enter it, and the Studio JSON editor no longer has a separate entry area field. A world needs a Location before you can add an Area, in Studio and in the live State Editor.
 
 What the alpha validator did differently on revision 2 (December 8; not rerun on revision 3):
 
@@ -17335,10 +17344,11 @@ In testing, several patterns made script kills worse:
 
 ### Skill checks, success tiers and skills
 
-_How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls._ Verified 2026-12-10.
+_How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls._ Verified 2026-12-12.
 
 Evidence:
 
+- Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), skill Name, Description and StartingItems components; successful social checks stop hostile NPC actions that turn [patch note, untested]
 - Official blank world for each branch (successLevelSettings, skillSettings, attributeSettings, the seven blank-world Skill records), fetched 2026-12-08 [official]
 - Validator probe of an empty Skill component, all three branches [validator 2026-12-11]
 - POST /validate of the starter world with custom tier sets, Skill records, action-success-level and skill-value conditions, and NPC and NPC type bonus fields: 107 cases, draft (and publish where stated), all three branches, 2026-12-08 (nothing saved) [validator 2026-12-08]
@@ -17616,6 +17626,8 @@ This NPC validated at draft and publish on prod, beta and alpha:
 ```
 
 #### Branch differences
+
+The Alpha, December 11 notes (not tested by us yet) move skill names and descriptions to `components.Name.name` and `components.Description.text`, and put a skill's starting items in `components.StartingItems.items`, each with `item` and `quantity`. Existing worlds and saves convert when opened. The same notes say that when a targeted persuasion, deception or intimidation check succeeds against an NPC acting against it, that NPC's attacks and other hostile actions stop for the turn, while defending or healing can still happen.
 
 The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and seven skills are identical on prod, beta and alpha. All 107 validator cases behind this article gave the same answer on all three branches. Alpha, and beta since December 9 (Beta, December 9), run Voyage version 39, but these settings and records are unchanged there. The only differences are in the notes: missing skills counting as level 0 and the retry before a medium-difficulty check are announced for alpha only.
 
@@ -20362,10 +20374,11 @@ Every other tag above is listed because a real world uses it, not because we hav
 
 ### Voices and voice tags
 
-_How Voyage picks a character's voice: World Voice records, the voiceTag that names a base voice, and the voice changes in the December 2026 patch notes._ Verified 2026-12-08.
+_How Voyage picks a character's voice: World Voice records, the voiceTag that names a base voice, and the voice changes in the December 2026 patch notes._ Verified 2026-12-12.
 
 Evidence:
 
+- Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), voice names in components.Name.name [patch note, untested]
 - Official agent guide for each branch, world voices section, fetched 2026-12-08 [official]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production 2.64.0 (Dec 5, 2026), Beta 2.64.0 (Dec 4, 2026), Alpha (Dec 3 and Dec 7, 2026) [patch note, untested]
 - Starter world WorldVoice record and validator probes on production, 2026-12-08 [validator 2026-12-08]
@@ -20473,6 +20486,8 @@ The same release fixed a voice mix-up:
 **Alpha, December 7, 2026** (Alpha, December 7):
 
 > "Creators can use `exact: <description>` in a World Voice's `voiceTag` to give every character who uses it the same base voice."
+
+**Alpha, December 11, 2026** (Alpha, December 11): custom voice names go in `components.Name.name` in Studio JSON and the Creator API, and renaming a voice carries over when saves sync with the world.
 
 The alpha note names the field: `tags` on a World Voice (`worldVoices` is the older section name; in the v38 layout that is the `WorldVoice` component). The production and beta notes describe the same feature without naming the field. The agent guide snapshots from 2026-12-08 do not describe `tags` or the `exact:` form yet.
 

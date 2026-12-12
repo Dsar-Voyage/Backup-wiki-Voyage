@@ -10,7 +10,7 @@
     "tested": 2606,
     "validator": 2966,
     "official": 888,
-    "patch": 261,
+    "patch": 266,
     "survey": 176,
     "untested": 454
   },
@@ -27903,6 +27903,17 @@
       "page": "articles/factions-and-lore.html",
       "item": "factions-and-lore",
       "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components",
+      "evidence": "patch",
+      "date": "2026-12-11",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
       "text": "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08",
       "evidence": "official",
       "date": "2026-12-08",
@@ -28530,6 +28541,17 @@
       "page": "articles/narrative-events.html",
       "item": "narrative-events",
       "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), narrative event title in components.Name.name",
+      "evidence": "patch",
+      "date": "2026-12-11",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/narrative-events.html",
+      "item": "narrative-events",
+      "section": "Evidence",
       "text": "Official draft validator, empty NarrativeEvent component on a blank world, each branch",
       "evidence": "official",
       "date": "2026-12-11",
@@ -28756,6 +28778,17 @@
       "branch": "beta",
       "engine": null,
       "retest_due": true
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), area order sets the entry point, entry area field removed",
+      "evidence": "patch",
+      "date": "2026-12-11",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "articles/places.html",
@@ -30664,6 +30697,17 @@
       "page": "articles/skill-checks.html",
       "item": "skill-checks",
       "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), skill Name, Description and StartingItems components; successful social checks stop hostile NPC actions that turn",
+      "evidence": "patch",
+      "date": "2026-12-11",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/skill-checks.html",
+      "item": "skill-checks",
+      "section": "Evidence",
       "text": "Official blank world for each branch (successLevelSettings, skillSettings, attributeSettings, the seven blank-world Skill records), fetched 2026-12-08",
       "evidence": "official",
       "date": "2026-12-08",
@@ -32384,6 +32428,17 @@
       "evidence": "tested",
       "date": "2026-10",
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/voices.html",
+      "item": "voices",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), voice names in components.Name.name",
+      "evidence": "patch",
+      "date": "2026-12-11",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },

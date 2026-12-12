@@ -2,8 +2,9 @@
 title: "Narrative events"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-12
 evidence:
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), narrative event title in components.Name.name"
   - "Official draft validator, empty NarrativeEvent component on a blank world, each branch"
   - "POST /validate probes on the starter world, prod, beta and alpha, 2026-12-08: required and optional NarrativeEvent fields with and without Template, status and turnsActive, targetTurns, onCompleteEffects, start/stop/complete effects, bad references; full example at draft and publish"
   - "Validator condition and effect lists for TriggerDefinition and QuestTrigger, each branch"
@@ -194,6 +195,8 @@ Beats guide the narrator and NPC intents, so they interact with your other AI in
 - **Losing events on save.** A save from an older-layout backup once validated with warnings only and stored every narrative event empty. Count events before and after each save; see [Saving and publishing safely](safe-saves.md).
 
 ## Branch differences
+
+On alpha, the [December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369) notes move the event title to `components.Name.name` and the details to `components.NarrativeEvent.beats`, `components.NarrativeEvent.targetTurns` and `components.NarrativeEvent.onCompleteEffects`. Existing titles carry over. We have not tested this shape yet.
 
 The validator answered every probe in this guide the same way on prod, beta and alpha, and the empty-record probe is identical on all three. Production's stored notes start in August, so the July notes that introduced events and recurring events appear only in the beta and alpha changelogs. Alpha's newest notes change when story-based quest checks run ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)); see [Quests and story arcs](quests-and-arcs.md#branch-differences). We have not tested whether that touches quests that complete on an event.
 

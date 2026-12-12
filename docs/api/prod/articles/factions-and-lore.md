@@ -2,8 +2,9 @@
 title: "Factions, NPC types, lore and relationships"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-12
 evidence:
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components"
   - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
   - "Official agent guide for each branch, component table, fetched 2026-12-08"
   - "Blank world for each branch: relationshipStages, combatSettings.damageTypes and the aiInstructions faction and relationship blocks"
@@ -332,7 +333,9 @@ Places point at factions through a `FactionPresence` component, `{ "factionIds":
 
 On alpha, deleting a faction in Studio also clears it from the Affiliated Factions lists of locations and regions ([Alpha, December 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580734235218681897)). We have not checked whether the same cleanup happens when a world is saved through the API.
 
-These did not change on alpha: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
+These did not change on alpha up to December 10: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
+
+World Lore changes on alpha with the [Alpha, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369) notes (not tested by us yet): in JSON, a lore entry uses an empty `components.WorldLore` object, puts its text in `components.Description.text`, and can set a title in `components.Name.name`. Studio shows separate Name and Description sections, and the wand fills only the description.
 
 The alpha notes describe some changes that prod and beta notes don't list yet. We have not tested them.
 

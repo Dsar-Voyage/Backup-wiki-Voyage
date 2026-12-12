@@ -2,8 +2,9 @@
 title: "Voices and voice tags"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-12
 evidence:
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), voice names in components.Name.name"
   - "Official agent guide for each branch, world voices section, fetched 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production 2.64.0 (Dec 5, 2026), Beta 2.64.0 (Dec 4, 2026), Alpha (Dec 3 and Dec 7, 2026)"
   - "Starter world WorldVoice record and validator probes on production, 2026-12-08"
@@ -112,6 +113,8 @@ The same release fixed a voice mix-up:
 **Alpha, December 7, 2026** ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)):
 
 > "Creators can use `exact: <description>` in a World Voice's `voiceTag` to give every character who uses it the same base voice."
+
+**Alpha, December 11, 2026** ([Alpha, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369)): custom voice names go in `components.Name.name` in Studio JSON and the Creator API, and renaming a voice carries over when saves sync with the world.
 
 The alpha note names the field: `tags` on a World Voice (`worldVoices` is the older section name; in the v38 layout that is the `WorldVoice` component). The production and beta notes describe the same feature without naming the field. The agent guide snapshots from 2026-12-08 do not describe `tags` or the `exact:` form yet.
 
