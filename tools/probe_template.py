@@ -59,6 +59,11 @@ def main():
                 if main_ and main_[0] not in targets:
                     targets[main_[0]] = k
         rb = results[b] = {'targets': targets, 'baseline': {}, 'without': {}}
+        if (starter.get('layout') or '').endswith('-named-components'):
+            # the branch keeps record names in the Name and Description components (see build_examples.split_named);
+            # the articles' examples use the older fields, so convert them the same way
+            from build_examples import split_named
+            igs['entities'] = split_named(igs['entities'])
         for stage in ('draft', 'publish'):
             d = validate(base, igs, stage)
             rb['baseline'][stage] = {'valid': d.get('valid'), 'errors': len(d.get('errors') or []), 'warnings': len(d.get('warnings') or []),

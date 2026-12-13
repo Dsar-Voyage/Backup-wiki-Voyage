@@ -170,11 +170,12 @@ def validate(base, key, world, ents, stage):
 def split_named(ents):
     """Alpha (Dec 2026): WorldLore, WorldVoice and TraitCategory keep their name and text in the shared Name and
     Description components, like places (POST /validate: "WorldLore requires Description", "WorldVoice requires
-    Name", "TraitCategory requires Name"). Returns a copy of the starter in that shape."""
+    Name", "TraitCategory requires Name", "NarrativeEvent requires Name"). Returns a copy of the starter in that shape."""
     ents = copy.deepcopy(ents)
     moves = {"WorldLore": (("name", "Name", "name"), ("text", "Description", "text")),
              "WorldVoice": (("label", "Name", "name"),),
-             "TraitCategory": (("name", "Name", "name"),)}
+             "TraitCategory": (("name", "Name", "name"),),
+             "NarrativeEvent": (("title", "Name", "name"),)}
     for ent in ents.values():
         comps = ent["components"]
         for role, fields in moves.items():
