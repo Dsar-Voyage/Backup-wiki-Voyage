@@ -16,10 +16,11 @@ A skill is something a character can be trained in (athletics, persuasion). It i
 ### Fields
 
 - <a id="f-record-Skill-attribute"></a>`attribute` (string; required [validator]; seen in 250 surveyed records [survey]): Must be one of `attributeSettings.attributeNames`, exact case; `"Dexterity"` or `"luck"` -> `game-state.invariant.invalid-choice`.
-- <a id="f-record-Skill-description"></a>`description` (string; required [validator]; seen in 250 surveyed records [survey])
-- <a id="f-record-Skill-name"></a>`name` (string; required [validator]; seen in 250 surveyed records [survey]): An empty string validated.
-- <a id="f-record-Skill-startingItems"></a>`startingItems` (array; required [validator]; seen in 250 surveyed records [survey]): Bad id = warning.
 - <a id="f-record-Skill-type"></a>`type` (string; required [validator]; seen in 250 surveyed records [survey]): Any string validated. Blank world uses `utility`; `skillSettings.skillTypeDifficultyBonus` has keys `none`, `magic`, `combat`, `utility`.
+- <a id="f-record-Skill-name"></a>`name` (string; optional): An empty string validated.
+- <a id="f-record-Skill-description"></a>`description` (string; optional)
+- <a id="f-record-Skill-startingItems"></a>`startingItems` (`[{ item, quantity }]`; optional): Bad id = warning.
+- Required companion components: Skill requires Name.; Skill requires Description. [validator]
 
 ### Shape
 
@@ -66,7 +67,7 @@ Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled`
 
 ### Branch notes
 
-- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-11]
+- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-13]
 
 Evidence:
 - Validator: empty Skill and 107 skill-check cases, Dec 8, 2026, all branches; blank-world skeleton; survey 250 records.
@@ -74,4 +75,4 @@ Evidence:
 - Patch notes: Beta Jun 5, Jun 12; Prod Sep 28, Nov 17; Alpha Nov 13, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 4, 10: trigger-raised skill is trained; only authored skills offered.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

@@ -1,6 +1,6 @@
 {
  "probe": "blank world + starter records (+ Arc, Objective, QuestTrigger, NarrativeEvent); Template dropped from one record per type; POST /validate draft and publish",
- "date": "2026-12-11",
+ "date": "2026-12-13",
  "branch": "alpha",
  "baseline": {
   "draft": {
@@ -121,12 +121,12 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.evnt0001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+      "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.evnt0001.components.NarrativeEvent.0.status but instead got: undefined",
       "path": "$.entities.evnt0001.components.NarrativeEvent.status"
      },
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting number at entities.evnt0001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+      "message": "Expecting number at entities.evnt0001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
       "path": "$.entities.evnt0001.components.NarrativeEvent.turnsActive"
      },
      {
@@ -142,12 +142,12 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.evnt0001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+      "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.evnt0001.components.NarrativeEvent.0.status but instead got: undefined",
       "path": "$.entities.evnt0001.components.NarrativeEvent.status"
      },
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting number at entities.evnt0001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+      "message": "Expecting number at entities.evnt0001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
       "path": "$.entities.evnt0001.components.NarrativeEvent.turnsActive"
      },
      {

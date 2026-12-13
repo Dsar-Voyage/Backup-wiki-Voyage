@@ -375,6 +375,16 @@
     "kind": "API operation"
   },
   {
+    "title": "GET /worlds/{shortId}/analytics/ai-cost-series",
+    "url": "../../alpha/api.html#endpoint-get-worlds-shortid-analytics-ai-cost-series",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/analytics/ai-tasks",
+    "url": "../../alpha/api.html#endpoint-get-worlds-shortid-analytics-ai-tasks",
+    "kind": "API operation"
+  },
+  {
     "title": "GET /worlds/{shortId}/analytics/daily",
     "url": "../../alpha/api.html#endpoint-get-worlds-shortid-analytics-daily",
     "kind": "API operation"
@@ -630,6 +640,11 @@
     "kind": "API schema"
   },
   {
+    "title": "VoyageCreatorAiCost",
+    "url": "../../alpha/api.html#schema-voyagecreatoraicost",
+    "kind": "API schema"
+  },
+  {
     "title": "VoyageCreatorMod",
     "url": "../../alpha/api.html#schema-voyagecreatormod",
     "kind": "API schema"
@@ -687,6 +702,21 @@
   {
     "title": "VoyageCreatorSeriesPoint",
     "url": "../../alpha/api.html#schema-voyagecreatorseriespoint",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorAiTasks",
+    "url": "../../alpha/api.html#schema-voyagecreatoraitasks",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorAiTask",
+    "url": "../../alpha/api.html#schema-voyagecreatoraitask",
+    "kind": "API schema"
+  },
+  {
+    "title": "VoyageCreatorAiTaskSections",
+    "url": "../../alpha/api.html#schema-voyagecreatoraitasksections",
     "kind": "API schema"
   },
   {

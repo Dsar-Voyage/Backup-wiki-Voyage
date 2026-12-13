@@ -64,7 +64,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Optional, accepted: `resistances`, `vulnerabilities` (damage types). `subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-11]
+Optional, accepted: `resistances`, `vulnerabilities` (damage types). `subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-13]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -102,7 +102,7 @@ Not tested yet: `requirements` on traits in the creator, `resistances` and `vuln
 
 ### Pitfalls
 
-- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-11]
+- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-13]
 - A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits (Working with the v38 entity format). [tested prod v38 2026-12-09]
 - Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested prod v38 2026-12-09]
 - Removing a creator option strands it in old characters and premades (field notes, v37). [tested v37] [retest due]
@@ -110,7 +110,7 @@ Not tested yet: `requirements` on traits in the creator, `resistances` and `vuln
 
 ### Branch notes
 
-- Same on all branches. 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it). [validator 2026-12-11]
+- Same on all branches. 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it). [validator 2026-12-13]
 
 Evidence:
 - Validator: empty Trait, subcategory probes, Dec 8, 2026, all branches; survey 2,910 traits.
@@ -119,4 +119,4 @@ Evidence:
 - Patch notes: Prod Sep 14, Sep 21; Alpha Jul 8, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 11, M6 step 9, M8 step 0.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

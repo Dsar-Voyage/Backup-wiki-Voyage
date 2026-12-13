@@ -213,6 +213,48 @@
             "beta",
             "alpha"
           ]
+        },
+        {
+          "message": "NarrativeEvent requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Resource requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Skill requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Skill requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "TraitCategory requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "WorldLore requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "WorldVoice requires Name.",
+          "branches": [
+            "alpha"
+          ]
         }
       ],
       "message_recorded": true,
@@ -972,7 +1014,7 @@
         "alpha"
       ],
       "meaning": "A record in the entities table is not a world record and nothing lists it as its own. The most common cause is a world definition sent without \"Template\": {}.",
-      "fix": "First, if the record is a world definition, add \"Template\": {}. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, prod, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s areas, an Objective in its Quest’s objectives).",
+      "fix": "First, if the record is a world definition, add \"Template\": {}. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, prod, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s areas, an Objective in its Quest’s objectives).",
       "article": "articles/save-a-world.html",
       "messages": [
         {
@@ -2150,23 +2192,7 @@
           ]
         },
         {
-          "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting Array<{ attribute: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.attributes but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2191,14 +2217,6 @@
         },
         {
           "message": "Expecting Array<{ skill: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.skills but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2246,55 +2264,7 @@
           ]
         },
         {
-          "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting number at entities.PrObE001.components.Quest.0.0.creationTick but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2319,14 +2289,6 @@
         },
         {
           "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.0.status but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2438,22 +2400,6 @@
           ]
         },
         {
-          "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
           "branches": [
             "prod",
@@ -2510,54 +2456,6 @@
           ]
         },
         {
-          "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.description but instead got: undefined",
           "branches": [
             "prod",
@@ -2606,7 +2504,7 @@
           ]
         },
         {
-          "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
+          "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2614,11 +2512,73 @@
           ]
         },
         {
-          "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
+          "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
           "branches": [
             "prod",
-            "beta",
-            "alpha"
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
           ]
         },
         {
@@ -2629,9 +2589,84 @@
           ]
         },
         {
+          "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
           "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
           "branches": [
             "prod"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Int at entities.PrObE001.components.Resource.0.rechargeRate but instead got: undefined",
+          "branches": [
+            "alpha"
           ]
         },
         {
@@ -2647,6 +2682,12 @@
           ]
         },
         {
+          "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.x but instead got: undefined",
           "branches": [
             "prod"
@@ -2656,6 +2697,42 @@
           "message": "Expecting number at entities.PrObE001.components.Region.0.0.0.y but instead got: undefined",
           "branches": [
             "prod"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.gainPerLevel but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.initialValue but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.maxValue but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Resource.0.restRechargeMultiplier but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.maxSelections but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.status but instead got: undefined",
+          "branches": [
+            "alpha"
           ]
         },
         {
@@ -2683,6 +2760,12 @@
           ]
         },
         {
+          "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.beats but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting string at entities.PrObE001.components.Realm.0.0.basicInfo but instead got: undefined",
           "branches": [
             "prod"
@@ -2704,6 +2787,24 @@
           "message": "Expecting string at entities.PrObE001.components.Region.0.0.0.name but instead got: undefined",
           "branches": [
             "prod"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Resource.0.color but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.attribute but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
+          "branches": [
+            "alpha"
           ]
         }
       ],
@@ -3263,14 +3364,6 @@
           ]
         },
         {
-          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001).",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001).",
           "branches": [
             "prod",
@@ -3279,11 +3372,17 @@
           ]
         },
         {
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001).",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
           "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: voic0001.",
           "branches": [
             "prod",
-            "beta",
-            "alpha"
+            "beta"
           ]
         },
         {
@@ -3309,6 +3408,18 @@
           "message": "Invalid region \"zzZZ9999\" at entities > loc00001 > region. Allowed IDs: Saltmarsh Coast (regn0001).",
           "branches": [
             "prod"
+          ]
+        },
+        {
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > components > TraitCategory > traits. Allowed IDs: Sea-Born (trat0001).",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: Innkeeper (voic0001).",
+          "branches": [
+            "alpha"
           ]
         }
       ],

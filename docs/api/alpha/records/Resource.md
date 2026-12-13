@@ -18,12 +18,13 @@ A resource is a bar the character spends and recovers: health, mana, stamina. Th
 - <a id="f-record-Resource-gainPerLevel"></a>`gainPerLevel` (number; required [validator]; seen in 7 surveyed records [survey])
 - <a id="f-record-Resource-initialValue"></a>`initialValue` (number; required [validator]; seen in 7 surveyed records [survey])
 - <a id="f-record-Resource-maxValue"></a>`maxValue` (number; required [validator]; seen in 7 surveyed records [survey])
-- <a id="f-record-Resource-name"></a>`name` (string; required [validator]; seen in 7 surveyed records [survey])
 - <a id="f-record-Resource-rechargeRate"></a>`rechargeRate` (number; required [validator]; seen in 7 surveyed records [survey]): `0.5` fails ("Expecting Int"); a negative value validated.
 - <a id="f-record-Resource-restRechargeMultiplier"></a>`restRechargeMultiplier` (number; required [validator]; seen in 7 surveyed records [survey]): `0` validated.
 - <a id="f-record-Resource-isHealth"></a>`isHealth` (boolean; optional; seen in 5 surveyed records [survey]): Marks the health resource (5 of 7 surveyed).
 - <a id="f-record-Resource-usageInstructions"></a>`usageInstructions` (string; optional; seen in 7 surveyed records [survey]): AI guidance.
+- <a id="f-record-Resource-name"></a>`name` (string; optional)
 - <a id="f-record-Resource-description"></a>`description` (string; optional): Player-facing help text.
+- Required companion components: Resource requires Name. [validator]
 
 ### Shape
 
@@ -56,14 +57,14 @@ Patch notes (not tested): description shows on an info icon (Prod Nov 9); a worl
 
 ### Pitfalls
 
-- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-11]
+- Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-13]
 - Keep one `isHealth` resource and avoid ids that differ only in case (alpha fixed this Nov 13; prod/beta notes silent). [tested prod v38 2026-12-09]
 - Test changes in a new game: running games keep their old resources. [tested prod v38 2026-12-09]
 - A clamp on a narrator-changed resource belongs in the planning phase of the next turn. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- Same on all branches. Alpha-only notes: health-bar styling follows the health flag (Nov 13), fewer broken bars on renames (Dec 1). [validator 2026-12-11]
+- Same on all branches. Alpha-only notes: health-bar styling follows the health flag (Nov 13), fewer broken bars on renames (Dec 1). [validator 2026-12-13]
 
 Evidence:
 - Validator probe of empty Resource, example validated, Dec 8, 2026; blank-world snapshot (`health`); survey 7 records.
@@ -71,4 +72,4 @@ Evidence:
 - Patch notes: Prod Nov 9, Nov 17, Dec 5; Alpha Nov 7, Nov 13, Dec 1; Beta Jun 4.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 steps 1 and 8: second bar, rechargeRate.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

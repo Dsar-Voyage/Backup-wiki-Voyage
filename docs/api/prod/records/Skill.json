@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-11T08:00:09Z",
+  "last_checked": "2026-12-13T18:46:04Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -242,7 +242,66 @@
       }
     },
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Skill",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.startingItems"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.attribute"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.type"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Skill requires Description.",
+                "path": "$.entities.PrObE001.components.Skill"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Skill requires Name.",
+                "path": "$.entities.PrObE001.components.Skill"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.attribute but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.attribute"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.type"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

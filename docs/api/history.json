@@ -5,6 +5,53 @@
       "apiVersion": "1.5.0-preview",
       "changes": [
         {
+          "added": [
+            "GET /worlds/{shortId}/analytics/ai-cost-series",
+            "GET /worlds/{shortId}/analytics/ai-tasks"
+          ],
+          "area": "Endpoints",
+          "removed": []
+        },
+        {
+          "added": [
+            "VoyageCreatorAiCost",
+            "VoyageCreatorAiTask",
+            "VoyageCreatorAiTaskSections",
+            "VoyageCreatorAiTasks"
+          ],
+          "area": "Schemas",
+          "removed": []
+        },
+        {
+          "added": [
+            "VoyageCreatorOverview.worlds[].aiCost",
+            "VoyageCreatorWorld.aiCost",
+            "VoyageCreatorWorld.aiCost.asOf",
+            "VoyageCreatorWorld.aiCost.percentile",
+            "VoyageCreatorWorld.aiCost.poolP25",
+            "VoyageCreatorWorld.aiCost.poolP75",
+            "VoyageCreatorWorld.aiCost.value",
+            "VoyageCreatorWorldDetail.world.aiCost"
+          ],
+          "area": "Schema fields",
+          "removed": []
+        },
+        {
+          "area": "Blank world document",
+          "from": "V39 rev 4",
+          "to": "V39 rev 9"
+        }
+      ],
+      "date": "2026-12-13",
+      "kind": "change",
+      "order": 2,
+      "scope": "alpha",
+      "summary": "API 1.5.0-preview, 62 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 9"
+    },
+    {
+      "apiVersion": "1.5.0-preview",
+      "changes": [
+        {
           "area": "Blank world document",
           "from": "V39 rev 3",
           "to": "V39 rev 4"

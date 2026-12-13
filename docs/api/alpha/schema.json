@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/schema.json",
-  "title": "Voyage world document, alpha (V39 rev 4)",
-  "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-alpha.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+  "title": "Voyage world document, alpha (V39 rev 9)",
+  "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-alpha.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
-    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-11)",
+    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-13)",
     "settings and their defaults": "The official blank world for this branch",
-    "record required fields and types in required": "Empty-record validator probes, 2026-12-11",
-    "enum": "Validator answers (allowed values), 2026-12-11",
+    "record required fields and types in required": "Empty-record validator probes, 2026-12-13",
+    "enum": "Validator answers (allowed values), 2026-12-13",
     "record field types, examples and x-seen-in": "Field survey of 2 real worlds read through this branch’s host; examples are values seen, not a complete list",
-    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-11",
+    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-13",
     "Template rule and x-template-required": "POST /validate with Template dropped from one record per type, draft and publish (sources/alpha/examples/template.json)",
     "id": "Official OpenAPI (8-character keys are kept) and the official blank world (stock ids)",
     "descriptions": "The wiki’s reference notes (see each page’s evidence)"
@@ -76,7 +76,7 @@
       "required": [
         "entities"
       ],
-      "description": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker. Community note on the quoted \"The server manages Template and Archived markers\": Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "description": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker. Community note on the quoted \"The server manages Template and Archived markers\": Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "properties": {
         "entities": {
           "type": "object",
@@ -398,19 +398,10 @@
       },
       "WorldLore": {
         "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "x-seen-in": 555,
-            "description": "An entry with no name validated; so did two entries with the same name (Studio is stricter)."
-          },
-          "text": {
-            "type": "string",
-            "x-seen-in": 555,
-            "description": "4,000 characters per entry (limits article)."
-          }
-        },
         "description": "A world lore entry is one named fact about the world: history, customs, an event. The narrator draws on lore when it writes. Each entry is its own record with a `name` and a `text`.",
+        "x-required-companions": [
+          "WorldLore requires Description."
+        ],
         "additionalProperties": true
       },
       "ItemDefinition": {
@@ -528,10 +519,6 @@
             "type": "number",
             "x-seen-in": 7
           },
-          "name": {
-            "type": "string",
-            "x-seen-in": 7
-          },
           "rechargeRate": {
             "type": "number",
             "x-seen-in": 7,
@@ -553,11 +540,13 @@
           "gainPerLevel",
           "initialValue",
           "maxValue",
-          "name",
           "rechargeRate",
           "restRechargeMultiplier"
         ],
         "description": "A resource is a bar the character spends and recovers: health, mana, stamina. The blank world has one, `health`. Its id is what traits, requirements and triggers reference. One resource carries `isHealth`.",
+        "x-required-companions": [
+          "Resource requires Name."
+        ],
         "additionalProperties": true
       },
       "Skill": {
@@ -568,20 +557,6 @@
             "x-seen-in": 250,
             "description": "Must be one of `attributeSettings.attributeNames`, exact case; `\"Dexterity\"` or `\"luck\"` -> `game-state.invariant.invalid-choice`."
           },
-          "description": {
-            "type": "string",
-            "x-seen-in": 250
-          },
-          "name": {
-            "type": "string",
-            "x-seen-in": 250,
-            "description": "An empty string validated."
-          },
-          "startingItems": {
-            "type": "array",
-            "x-seen-in": 250,
-            "description": "Bad id = warning."
-          },
           "type": {
             "type": "string",
             "x-seen-in": 250,
@@ -590,12 +565,13 @@
         },
         "required": [
           "attribute",
-          "description",
-          "name",
-          "startingItems",
           "type"
         ],
         "description": "A skill is something a character can be trained in (athletics, persuasion). It is tied to one attribute, grows with use and training, and is what skill checks roll against. The blank world has seven utility skills.",
+        "x-required-companions": [
+          "Skill requires Name.",
+          "Skill requires Description."
+        ],
         "additionalProperties": true
       },
       "Ability": {
@@ -916,19 +892,9 @@
       "TraitCategory": {
         "type": "object",
         "properties": {
-          "description": {
-            "type": "string",
-            "x-seen-in": 32,
-            "description": "Shown above the choices (Beta Jul 27)."
-          },
           "maxSelections": {
             "type": "number",
             "x-seen-in": 32
-          },
-          "name": {
-            "type": "string",
-            "x-seen-in": 32,
-            "description": "No limit hit at 500 characters."
           },
           "subcategories": {
             "type": "array",
@@ -964,10 +930,12 @@
         },
         "required": [
           "maxSelections",
-          "name",
           "traits"
         ],
         "description": "A trait category is one step of the custom character creator: a named group of traits with a maximum number of picks. Categories appear in the order you set; a category can have collapsible subgroups.",
+        "x-required-companions": [
+          "TraitCategory requires Name."
+        ],
         "additionalProperties": true
       },
       "PremadeCharacter": {
@@ -1186,7 +1154,7 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 2124
+            "x-seen-in": 2127
           },
           "phase": {
             "type": "string",
@@ -1195,7 +1163,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2124
+            "x-seen-in": 2127
           },
           "scope": {
             "type": "string",
@@ -1207,7 +1175,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1189,
+            "x-seen-in": 1192,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },
@@ -1265,10 +1233,6 @@
             "x-seen-in": 299,
             "description": "A string such as `\"3\"` fails."
           },
-          "title": {
-            "type": "string",
-            "x-seen-in": 299
-          },
           "status": {
             "enum": [
               "inactive",
@@ -1284,10 +1248,12 @@
         "required": [
           "beats",
           "status",
-          "title",
           "turnsActive"
         ],
         "description": "A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. A trigger starts it, the beats steer the narrator and NPC intents while it runs, and it ends completed or stopped. Quests can wait for an event to complete and start the next one.",
+        "x-required-companions": [
+          "NarrativeEvent requires Name."
+        ],
         "additionalProperties": true
       },
       "WorldVoice": {
@@ -1309,11 +1275,6 @@
             "x-seen-in": 294,
             "description": "Optional (294). How Voyage uses it is undocumented; TTS 1.5 takes no free-text direction."
           },
-          "label": {
-            "type": "string",
-            "x-seen-in": 294,
-            "description": "Display name (294)."
-          },
           "speed": {
             "type": "number",
             "x-seen-in": 293,
@@ -1326,6 +1287,9 @@
           }
         },
         "description": "A World Voice is a reusable voice for character dialogue. Its `voiceTag` names a base voice (Voyage's voices are Inworld TTS 1.5 voices), and optional speed and effects shape delivery. NPCs and premade characters use it through `worldVoiceId`.",
+        "x-required-companions": [
+          "WorldVoice requires Name."
+        ],
         "additionalProperties": true
       }
     },
@@ -3431,12 +3395,12 @@
       },
       "compatibilityRevision": {
         "type": "number",
-        "default": 4,
+        "default": 9,
         "description": "Document version field. Never edit it by hand."
       }
     },
     "condition": {
-      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-11).",
+      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-13).",
       "type": "object",
       "required": [
         "type"
@@ -4443,7 +4407,7 @@
       ]
     },
     "effect": {
-      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-11).",
+      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-13).",
       "type": "object",
       "required": [
         "type"
@@ -5559,7 +5523,7 @@
       "required": [
         "components"
       ],
-      "description": "One record: entities[id] = {id, components: {<Type>: data}}. Give new records 8-character keys (letters, digits, _ or -): a key that is already a valid 8-character id is kept; the server replaces any other key on save and returns the mapping in data.entityIds (POST /validate does not flag longer keys). The official blank world’s own records keep their longer stock ids (Random, acrobatics, athletics, health ...); keep them as they are. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "description": "One record: entities[id] = {id, components: {<Type>: data}}. Give new records 8-character keys (letters, digits, _ or -): a key that is already a valid 8-character id is kept; the server replaces any other key on save and returns the mapping in data.entityIds (POST /validate does not flag longer keys). The official blank world’s own records keep their longer stock ids (Random, acrobatics, athletics, health ...); keep them as they are. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "properties": {
         "id": {
           "anyOf": [
@@ -5668,7 +5632,7 @@
             "Template": {
               "type": "object",
               "maxProperties": 0,
-              "description": "The empty world-definition marker. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them."
+              "description": "The empty world-definition marker. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them."
             }
           },
           "additionalProperties": true

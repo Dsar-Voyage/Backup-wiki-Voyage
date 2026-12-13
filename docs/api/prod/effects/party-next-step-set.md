@@ -33,8 +33,8 @@ Not tested yet: length limits in play. [not yet tested]
 
 ### Pitfalls
 
-- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-11]
-- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-11]
+- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-13]
+- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-13]
 - **No quest link.** It does not tie to a quest; a quest's own next step needs `quest-next-step-set` with a `questId`. [tested prod v38 2026-12-09]
 
 ### Branch notes

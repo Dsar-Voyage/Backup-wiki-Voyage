@@ -33,16 +33,16 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 
 ## Pitfalls
 
-- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-11]
-- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-11]
+- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-13]
+- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-13]
 - Same-name areas: on alpha v39 the area in the party's current location won (2 of 2 turns). The older field notes note (v37, prod) saw a trip by name land in another location's same-name area. Give areas distinct names when a player might name one from elsewhere. [tested alpha v39]
 
 ## Branch notes
 
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): separate `Name` component on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
-- alpha: separate `Name` component (`name`). [validator 2026-12-11]
+- alpha: separate `Name` component (`name`). [validator 2026-12-13]
 - prod, and beta before 2026-12-09: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component. [validator 2026-12-09]
-- Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`. [validator 2026-12-11]
+- Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`. [validator 2026-12-13]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: names in header, map, cards and journal; "I walk to The Old Well." from two locations reached each location's own well (header, narration and `party-area` logger agreed).

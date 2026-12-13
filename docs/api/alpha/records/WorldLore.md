@@ -14,8 +14,9 @@ A world lore entry is one named fact about the world: history, customs, an event
 - No effect or condition reads or writes lore; a guessed `world-lore` effect was rejected on every branch. [official]
 ### Fields
 
-- <a id="f-record-WorldLore-name"></a>`name` (string; optional; seen in 555 surveyed records [survey]): An entry with no name validated; so did two entries with the same name (Studio is stricter).
-- <a id="f-record-WorldLore-text"></a>`text` (string; optional; seen in 555 surveyed records [survey]): 4,000 characters per entry (limits article).
+- <a id="f-record-WorldLore-name"></a>`name` (string; optional): An entry with no name validated; so did two entries with the same name (Studio is stricter).
+- <a id="f-record-WorldLore-text"></a>`text` (string; optional): 4,000 characters per entry (limits article).
+- Required companion components: WorldLore requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -24,8 +25,11 @@ Starter example (validated with the starter world) [validator]:
  "lore0001": {
   "id": "lore0001",
   "components": {
-   "WorldLore": {
-    "name": "The Grey Tide",
+   "WorldLore": {},
+   "Name": {
+    "name": "The Grey Tide"
+   },
+   "Description": {
     "text": "Once a year the sea turns grey and the fish vanish for a week."
    }
   }
@@ -35,7 +39,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Any other field, such as `hiddenInfo`, draws `game-state.schema.unknown-field`. An empty `WorldLore` validated. [validator 2026-12-11]
+Any other field, such as `hiddenInfo`, draws `game-state.schema.unknown-field`. An empty `WorldLore` validated. [validator 2026-12-13]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -66,13 +70,13 @@ Test next: a lore fact against a contradicting story note. [not yet tested]
 
 ### Pitfalls
 
-- Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-11]
+- Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-13]
 - Do not give a trait the exact name of a lore entry on pre-v38 worlds. [tested prod v38 2026-12-09]
 - There is no trigger access to lore; use trigger story notes to steer the narrator mid-game. [tested prod v38 2026-12-09]
 
 ### Branch notes
 
-- Same shape on prod, beta and alpha (alpha starter world validated the same record). [validator 2026-12-11]
+- Same shape on prod, beta and alpha (alpha starter world validated the same record). [validator 2026-12-13]
 
 Evidence:
 - Validator probes on the starter world (prod, beta, alpha), Dec 8, 2026; field survey 555 entries.

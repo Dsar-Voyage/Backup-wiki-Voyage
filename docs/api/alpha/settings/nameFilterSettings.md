@@ -156,11 +156,11 @@ Official default [official]:
 
 ### Shape
 
-`{ "<banned name>": { "replacements": [string, ...] } }` [validator 2026-12-11]
+`{ "<banned name>": { "replacements": [string, ...] } }` [validator 2026-12-13]
 
-- An entry that is a plain string, or a non-string replacement, is `game-state.schema.invalid-value`. [validator 2026-12-11]
-- A `replacements` value that is a string also makes the limit check fail with `game-state.limit.validation-failed`. [validator 2026-12-11]
-- `{}` and new entries validated. An unknown field inside an entry is a `game-state.schema.unknown-field` warning. [validator 2026-12-11]
+- An entry that is a plain string, or a non-string replacement, is `game-state.schema.invalid-value`. [validator 2026-12-13]
+- A `replacements` value that is a string also makes the limit check fail with `game-state.limit.validation-failed`. [validator 2026-12-13]
+- `{}` and new entries validated. An unknown field inside an entry is a `game-state.schema.unknown-field` warning. [validator 2026-12-13]
 - Survey: 75 entries across the two surveyed worlds. [survey]
 
 ```json
@@ -179,8 +179,8 @@ Not tested yet. Patch note only: banned names in NPC-generated structured data a
 
 ### Pitfalls
 
-- **A string where an object belongs** (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-11]
-- **String `replacements`** crashes the limit check with `game-state.limit.validation-failed`. [validator 2026-12-11]
+- **A string where an object belongs** (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-13]
+- **String `replacements`** crashes the limit check with `game-state.limit.validation-failed`. [validator 2026-12-13]
 - **Authored NPCs**: nothing says the filter changes names you wrote. [not yet tested]
 
 ### Branch notes

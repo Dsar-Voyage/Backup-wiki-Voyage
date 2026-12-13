@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-11T08:00:10Z",
+  "last_checked": "2026-12-13T18:46:05Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -184,7 +184,51 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "TraitCategory",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.traits"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "TraitCategory requires Name.",
+                "path": "$.entities.PrObE001.components.TraitCategory"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.traits"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.maxSelections but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

@@ -19,7 +19,7 @@
     "Name": 3259,
     "NarrativeEvent": 299,
     "Objective": 67,
-    "Order": 12711,
+    "Order": 12714,
     "Place": 3125,
     "PlacePaths": 1976,
     "PremadeCharacter": 103,
@@ -32,11 +32,11 @@
     "Secrets": 761,
     "Skill": 250,
     "StoryStart": 112,
-    "Template": 9848,
+    "Template": 9851,
     "Trait": 2910,
     "TraitCategory": 32,
     "Transform": 340,
-    "TriggerDefinition": 2124,
+    "TriggerDefinition": 2127,
     "VisualTags": 244,
     "WorldLore": 555,
     "WorldVoice": 294
@@ -44,7 +44,7 @@
   "component_sets": {
     "Order+Template+Trait": 2910,
     "Ability+Order+Template": 2278,
-    "Order+Template+TriggerDefinition": 2124,
+    "Order+Template+TriggerDefinition": 2127,
     "Area+Description+Name+Place+PlacePaths+SceneImages": 1896,
     "NPC+Order": 1034,
     "Order+WorldLore": 555,
@@ -563,9 +563,9 @@
     "Objective": {},
     "Order": {
       "order": {
-        "count": 12711,
+        "count": 12714,
         "types": {
-          "number": 12711
+          "number": 12714
         }
       }
     },
@@ -1215,9 +1215,9 @@
     },
     "TriggerDefinition": {
       "conditions": {
-        "count": 2124,
+        "count": 2127,
         "types": {
-          "array": 2124
+          "array": 2127
         }
       },
       "conditions[].eventId": {
@@ -1233,9 +1233,9 @@
         }
       },
       "conditions[].key": {
-        "count": 2869,
+        "count": 2873,
         "types": {
-          "string": 2869
+          "string": 2873
         }
       },
       "conditions[].npc": {
@@ -1245,9 +1245,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5326,
+        "count": 5330,
         "types": {
-          "string": 5326
+          "string": 5330
         }
       },
       "conditions[].query": {
@@ -1269,23 +1269,23 @@
         }
       },
       "conditions[].type": {
-        "count": 5435,
+        "count": 5439,
         "types": {
-          "string": 5435
+          "string": 5439
         }
       },
       "conditions[].value": {
-        "count": 5326,
+        "count": 5330,
         "types": {
-          "number": 1509,
+          "number": 1513,
           "string": 2554,
           "boolean": 1263
         }
       },
       "effects": {
-        "count": 2124,
+        "count": 2127,
         "types": {
-          "array": 2124
+          "array": 2127
         }
       },
       "effects[].eventId": {
@@ -1295,9 +1295,9 @@
         }
       },
       "effects[].instruction": {
-        "count": 915,
+        "count": 916,
         "types": {
-          "string": 915
+          "string": 916
         }
       },
       "effects[].item": {
@@ -1319,15 +1319,15 @@
         }
       },
       "effects[].npc": {
-        "count": 281,
+        "count": 282,
         "types": {
-          "string": 281
+          "string": 282
         }
       },
       "effects[].operation": {
-        "count": 30,
+        "count": 31,
         "types": {
-          "string": 30
+          "string": 31
         }
       },
       "effects[].operator": {
@@ -1355,9 +1355,9 @@
         }
       },
       "effects[].type": {
-        "count": 3659,
+        "count": 3661,
         "types": {
-          "string": 3659
+          "string": 3661
         }
       },
       "effects[].value": {
@@ -1369,9 +1369,9 @@
         }
       },
       "name": {
-        "count": 2124,
+        "count": 2127,
         "types": {
-          "string": 2124
+          "string": 2127
         }
       },
       "phase": {
@@ -1381,9 +1381,9 @@
         }
       },
       "recurring": {
-        "count": 2124,
+        "count": 2127,
         "types": {
-          "boolean": 2124
+          "boolean": 2127
         }
       },
       "scope": {
@@ -1396,9 +1396,9 @@
         }
       },
       "script": {
-        "count": 1189,
+        "count": 1192,
         "types": {
-          "string": 1189
+          "string": 1192
         }
       }
     },

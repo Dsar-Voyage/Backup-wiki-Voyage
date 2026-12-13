@@ -1,23 +1,23 @@
 {
   "format_version": 1,
   "source_sha256": {
-    "data/fields/alpha.json": "6f5fad9a609ec50112fecd977f1c6506e3d9bde434c8501a458fbacfcfc37ebf",
-    "data/fields/beta.json": "207efd82882c0cd5874c21680e8a0a5bd7fc74d409559960616008f3069b648e",
-    "data/fields/prod.json": "132d4125288fa980832562a7f9e2832d2c11e290b55cd69876847de429cacb21",
-    "skeleton/alpha/version.json": "5280b760391a32298982011fa3b04716a69a753bafbad9f461b6d5eb85d13c95",
-    "skeleton/alpha/world.json": "fdc6dfd7d4d8638b34e02cad7da3e55945a5056dfac1d88b3bd9b4cf929a1425",
+    "data/fields/alpha.json": "ba7a02357867b4a27260ccfd5b9e6fa5e141f435b60417d49a6a5b33eba9378d",
+    "data/fields/beta.json": "93db3810abb18456c9ad4207cc6942d138756ae39176b48af6683df6aa0418bb",
+    "data/fields/prod.json": "14d7edfd2212ca5323766f38930009833e82094c2b0144f2e9d4f9c192e284fd",
+    "skeleton/alpha/version.json": "cbaa7ec387bd096e3a139f23807aa9101c09997a0fff2c91629d8ec821ef3a9f",
+    "skeleton/alpha/world.json": "c608f949f25e2b49f88731ea68f715f325f0d66b3ac8251183bfce34893f5230",
     "skeleton/beta/version.json": "37b97c7fb3592791f680d987928d3334d860a0f6cd80d97aaf01e9c8529b3e9e",
     "skeleton/beta/world.json": "fdc6dfd7d4d8638b34e02cad7da3e55945a5056dfac1d88b3bd9b4cf929a1425",
     "skeleton/prod/version.json": "44e23ff32d085c0cfd0e2485a06ea41e477147322d0a8516e72965e49263a490",
     "skeleton/prod/world.json": "335b6ae635b94212785f3f37734a7d2459ef87ceeb67ffc198152cbc9db6b055",
-    "sources/alpha/agent-guide.md": "9c5a23c82bbe6ddaaa6ff2bea314e3f8b63d6de806c97f3850a8e2bce8490ab0",
+    "sources/alpha/agent-guide.md": "b9af4190b31245394427ad36e1fd16e5dd59d8a878e566f6f84328a7c6a3c759",
     "sources/alpha/examples/conditions.json": "0cc617f4ce02ab61e199541334a9ef44f7b4582f17f5865fc41c974357c4bde3",
     "sources/alpha/examples/effects.json": "1661bcd2fcaeddafc4141e1c5de33aaa667d564c9bbe8331ed2149c0ec5388b6",
     "sources/alpha/examples/features.json": "5f61e31c1463d03a479e55a77a6278aa90fd374c066a4feff07a036e08d0fc56",
-    "sources/alpha/examples/links.json": "7d42edf2d97c03b51c2c918900f414845d935a331fcef84ac2fe6d599201939f",
-    "sources/alpha/examples/starter.json": "d50cfc6070db047b2b8c7ee9dee6386b1f4e15de2024ce6b92f6bbd0ad2cfa8f",
+    "sources/alpha/examples/links.json": "c14e87e073a0660d59a83ce0f38301a0767450ab700119dfd38ecbdd07d3bcf4",
+    "sources/alpha/examples/starter.json": "8d5fb66ee68842fc5376672e7eda32256cf184c88ccace65b54db6f97a471da8",
     "sources/alpha/examples/vocab.json": "a246793471755dc5b087e24d0b93d4e53e86b73eff6833bf5ebd415a8bb9b385",
-    "sources/alpha/openapi.json": "a655523e64d5cbec7739ae1eea67013dc07bc71e748fdb988f4bdc0827b88c80",
+    "sources/alpha/openapi.json": "4456148992d82a822f5031faef3e052cede98b5a80aa80b32dea9c43a03828a4",
     "sources/alpha/probes/Ability.json": "e0ec23a53e0d9e763b86917913d988d1564e85a239fb0520caeaedcb26ca46d0",
     "sources/alpha/probes/Arc.json": "e85b54d51e06882a83a440f17d8a9902bb606813075dceab13205a287544979a",
     "sources/alpha/probes/Area.json": "91756908da72092cf9e7f656c054f181618bf5be1570cde693918358aff61029",
@@ -25,7 +25,7 @@
     "sources/alpha/probes/GameMode.json": "8a5ad298916537747d8c7bdabd132a679230b3a997325482c4906870eba2e485",
     "sources/alpha/probes/ItemDefinition.json": "cb9a0cb1828e10599a2f1d101c4a8886072f8d26ddb71891caed230851e16e6f",
     "sources/alpha/probes/Location.json": "c5ece7bff6f00e9d3a4cc36b5fb4affffeea5bd87f710a23ee50b060148bd77b",
-    "sources/alpha/probes/NarrativeEvent.json": "5fe6e081c57ea550ba926eea70265427604d9828f867b33286da05365b476759",
+    "sources/alpha/probes/NarrativeEvent.json": "b4bb37e8223d2e0c7bd44bd5568e5250a6cf5bdd2cdad6d71f4a2ef30f7234c4",
     "sources/alpha/probes/NPC.json": "2105663c3100afdf3b9cd3302be5376e15503fe2fa2bbca035362e0d6a3775a4",
     "sources/alpha/probes/NPCType.json": "b21050ffb7efb2b51e047816bb86e45d9f2f504e0511271db4fedcb34043920d",
     "sources/alpha/probes/PremadeCharacter.json": "ce0be26a5460501bef1a18504bab2924d27464e0dac3b085c7284865d723c6ad",
@@ -33,14 +33,14 @@
     "sources/alpha/probes/QuestTrigger.json": "94eb0a63f77595170102d96fcb1233dcd32c80c980e6bd47fa2b8c90f1813d27",
     "sources/alpha/probes/Realm.json": "795648652332d7f20e93a6943aa2d2e44782a6d632cf3a7c587753450462fb53",
     "sources/alpha/probes/Region.json": "ea5be494def68495e099e69d420c524751d6de040acfb835c3964bd767fc5ede",
-    "sources/alpha/probes/Resource.json": "067bb818c80208abdcd426e3515c463cd1f3751927435f86a6614284997506e2",
-    "sources/alpha/probes/Skill.json": "6075ac5662e3ee6b238fc7f22d3a0cf7b21a2b82090e643dd67798bae09fe997",
+    "sources/alpha/probes/Resource.json": "6bea534e20ce046cb3c215333d68952bdb5da3de8597c5bf7e0b4371ceceb1ce",
+    "sources/alpha/probes/Skill.json": "786ab9a51ce07ece5ec5c530d3def9a16e99f1b19c197d004f7373b6f0d9c0a0",
     "sources/alpha/probes/StoryStart.json": "661c8f8740ef20a49a41d870b531bbdcf743069888b509c50ca4dd75776845f3",
     "sources/alpha/probes/Trait.json": "5a764c85f18faebf9d8a127e618f66c7e15a95eb44e271bd6c32f217cc635d26",
-    "sources/alpha/probes/TraitCategory.json": "32ec81311dd9340bf4799fe01f630a10f2239d4b6548d81b1f08321873b06683",
+    "sources/alpha/probes/TraitCategory.json": "11b3aa2d3ed59d49371f30861a8967223f005aff402f74aa94f460aed04e4add",
     "sources/alpha/probes/TriggerDefinition.json": "cfb2499eea05ad0e17a24b9bab1b184544ff6d7b54559180ce650ef59dec898f",
-    "sources/alpha/probes/WorldLore.json": "20add88fc062528ccc852d067a52d30747755fa0507f7840afc16d9d47551672",
-    "sources/alpha/probes/WorldVoice.json": "d1f2b3bf637bc01d9a9342144288a8d23d66651814c9c03aa18e178c71cf05d3",
+    "sources/alpha/probes/WorldLore.json": "89732d8e4ec19cdef4b20d830dee4b761168cf22a75971412eefa7abe690e662",
+    "sources/alpha/probes/WorldVoice.json": "797af08330b5f37c91d9bff8af66ca052c793ac64582012472b9f4409bde89f9",
     "sources/alpha/validate_blank_draft.json": "45a89f53b4948263d392a339e3d6387aa7d4487a3c6ab40522ac5cb00feddaf3",
     "sources/alpha/validate_blank_publish.json": "6fa1921f05db6264f299e4d977932575b7beed9b922dc09489bc60cf80ed6fa2",
     "sources/beta/agent-guide.md": "9c5a23c82bbe6ddaaa6ff2bea314e3f8b63d6de806c97f3850a8e2bce8490ab0",
@@ -126,7 +126,7 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-11T08:00:09Z"
+          "last_checked": "2026-12-13T18:46:04Z"
         },
         "beta": {
           "document": {
@@ -148,7 +148,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-11T08:00:10Z"
+          "last_checked": "2026-12-13T18:46:05Z"
         }
       },
       "openapi": {
@@ -1078,38 +1078,228 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-11T08:00:09Z"
+          "last_checked": "2026-12-13T18:46:04Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 4
+            "compatibilityRevision": 9
           },
           "savedVersion": {
-            "compatibilityRevision": 0,
+            "compatibilityRevision": 2,
             "heroesVersion": 39
           },
           "pendingVersionUpgrade": {
             "sourceVersion": {
-              "compatibilityRevision": 0,
+              "compatibilityRevision": 2,
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 4,
+              "compatibilityRevision": 9,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-11T08:00:12Z"
+          "last_checked": "2026-12-13T18:46:07Z"
         }
       },
       "openapi": {
         "paths": {
-          "added": [],
+          "added": [
+            "/worlds/{shortId}/analytics/ai-cost-series",
+            "/worlds/{shortId}/analytics/ai-tasks"
+          ],
           "removed": []
         },
         "operations": {
-          "added": [],
+          "added": [
+            {
+              "name": "GET /worlds/{shortId}/analytics/ai-cost-series",
+              "after": {
+                "operationId": "getCreatorWorldDashboardAiCostSeries",
+                "security": [
+                  {
+                    "creatorApiKey": []
+                  }
+                ],
+                "summary": "Dashboard AI cost series for an owned world",
+                "description": "The dashboard chart's AI cost series (metric AiCost): per completed UTC day, the world's AI cost over the calendar month ending that day as a share of the Voyage revenue its paying players brought in, with the quartiles of worlds with 20+ paying players over that month. chartDays is 30, 60 or 90; defaults to 30. Null while kpiChart or the aiCost section is off or the lake is absent. Unpublished worlds return the not_published state documented on /analytics/dashboard.",
+                "parameters": [
+                  {
+                    "name": "shortId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "chartDays",
+                    "in": "query",
+                    "schema": {
+                      "type": "integer",
+                      "enum": [
+                        30,
+                        60,
+                        90
+                      ],
+                      "default": 30
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Dashboard AI cost series",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "required": [
+                            "data"
+                          ],
+                          "properties": {
+                            "data": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/VoyageCreatorSeries"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "shortId": {
+                                      "type": "string"
+                                    },
+                                    "published": {
+                                      "const": false
+                                    },
+                                    "unavailableReason": {
+                                      "const": "not_published"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "description": "invalid_range: malformed or excessive date range; invalid_analytics_view: unknown view or invalid chartDays"
+                  },
+                  "403": {
+                    "description": "analytics_not_enabled: Creator Analytics is not available for this account yet"
+                  },
+                  "404": {
+                    "description": "World not found or not owned by the caller"
+                  },
+                  "429": {
+                    "description": "Rate limited; analytics reads share the per-account costly limit"
+                  },
+                  "503": {
+                    "description": "analytics_unavailable: the analytics store could not be read. Nothing is returned as zeros; retry after Retry-After."
+                  }
+                },
+                "servers": [
+                  {
+                    "url": "/creator/v1",
+                    "description": "The API host serving this contract. Use the production host by default; requests are never redirected between environments."
+                  }
+                ]
+              }
+            },
+            {
+              "name": "GET /worlds/{shortId}/analytics/ai-tasks",
+              "after": {
+                "operationId": "getCreatorWorldDashboardAiTasks",
+                "security": [
+                  {
+                    "creatorApiKey": []
+                  }
+                ],
+                "summary": "Dashboard AI cost by task for an owned world",
+                "description": "The dashboard's AI cost breakdown: asOf, the last day of the rolling month it covers, and per AI task, largest first, its share of the world's paid AI cost over that month, the average share across worlds with 20+ paying players, and the prompt tokens it sent by section. Null while the aiCost section is off or the lake is absent. Unpublished worlds return the not_published state documented on /analytics/dashboard.",
+                "parameters": [
+                  {
+                    "name": "shortId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Dashboard AI tasks",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "required": [
+                            "data"
+                          ],
+                          "properties": {
+                            "data": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/components/schemas/VoyageCreatorAiTasks"
+                                },
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "shortId": {
+                                      "type": "string"
+                                    },
+                                    "published": {
+                                      "const": false
+                                    },
+                                    "unavailableReason": {
+                                      "const": "not_published"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "description": "invalid_range: malformed or excessive date range; invalid_analytics_view: unknown view or invalid chartDays"
+                  },
+                  "403": {
+                    "description": "analytics_not_enabled: Creator Analytics is not available for this account yet"
+                  },
+                  "404": {
+                    "description": "World not found or not owned by the caller"
+                  },
+                  "429": {
+                    "description": "Rate limited; analytics reads share the per-account costly limit"
+                  },
+                  "503": {
+                    "description": "analytics_unavailable: the analytics store could not be read. Nothing is returned as zeros; retry after Retry-After."
+                  }
+                },
+                "servers": [
+                  {
+                    "url": "/creator/v1",
+                    "description": "The API host serving this contract. Use the production host by default; requests are never redirected between environments."
+                  }
+                ]
+              }
+            }
+          ],
           "removed": [],
           "changed": [
             {
@@ -1334,7 +1524,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Create one record from its authored fields. Display names may repeat within or across types. The server builds the entity, links an Area to its Location, and returns a unique data.id for references. Use the returned ETag for the next create.",
-                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
+                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `TraitCategory`: required `Name`; optional `Description`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
                 },
                 {
                   "path": "$.requestBody.content.application/json.schema.oneOf",
@@ -1466,7 +1656,178 @@
           ]
         },
         "schemas": {
-          "added": [],
+          "added": [
+            {
+              "name": "VoyageCreatorAiCost",
+              "after": {
+                "type": "object",
+                "description": "A world's rolling-month AI cost share and its standing, read from one day of the mart.",
+                "required": [],
+                "properties": {
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "percentile": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "percent_rank within the pool, 0 to 1, higher is better (1 = the cheapest)."
+                  },
+                  "poolP25": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "poolP75": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "asOf": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The last day (UTC) of the rolling month; null before the mart has a day."
+                  }
+                }
+              }
+            },
+            {
+              "name": "VoyageCreatorAiTask",
+              "after": {
+                "type": "object",
+                "description": "One AI task's part of a world's paid AI cost over the rolling month.",
+                "required": [
+                  "task",
+                  "share",
+                  "sections"
+                ],
+                "properties": {
+                  "task": {
+                    "type": "string",
+                    "description": "The engine task name (generateStory, TTS, …)."
+                  },
+                  "share": {
+                    "type": "number",
+                    "description": "Its share of the world's paid AI cost, 0 to 1."
+                  },
+                  "averageShare": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The average share of this task across worlds with 20+ paying players over the same month,\ncounting a world without it as 0. Null when there is no such world."
+                  },
+                  "sections": {
+                    "$ref": "#/components/schemas/VoyageCreatorAiTaskSections"
+                  }
+                }
+              }
+            },
+            {
+              "name": "VoyageCreatorAiTaskSections",
+              "after": {
+                "type": "object",
+                "description": "Prompt tokens the task sent over the month, by section.",
+                "required": [
+                  "creatorInstructions",
+                  "baseInstructions",
+                  "state",
+                  "config",
+                  "memory",
+                  "summary",
+                  "story",
+                  "other"
+                ],
+                "properties": {
+                  "creatorInstructions": {
+                    "type": "number",
+                    "description": "The world's own AI instructions for the task."
+                  },
+                  "baseInstructions": {
+                    "type": "number",
+                    "description": "The engine's instructions for the task."
+                  },
+                  "state": {
+                    "type": "number",
+                    "description": "Game and world state: characters, places, items."
+                  },
+                  "config": {
+                    "type": "number",
+                    "description": "Settings: world settings and guidance sent as config messages, such as game mode and damage types. Safety text inside a task's own instructions counts as base instructions."
+                  },
+                  "memory": {
+                    "type": "number",
+                    "description": "Memories picked for the turn."
+                  },
+                  "summary": {
+                    "type": "number"
+                  },
+                  "story": {
+                    "type": "number",
+                    "description": "Recent story turns."
+                  },
+                  "other": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            {
+              "name": "VoyageCreatorAiTasks",
+              "after": {
+                "type": "object",
+                "description": "A world's paid AI cost by AI task over the rolling month ending on asOf.",
+                "required": [
+                  "asOf",
+                  "tasks"
+                ],
+                "properties": {
+                  "asOf": {
+                    "type": "string",
+                    "description": "The last day (UTC) of the rolling month, the newest day the task mart has built."
+                  },
+                  "tasks": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/VoyageCreatorAiTask"
+                    }
+                  }
+                }
+              }
+            }
+          ],
           "removed": [],
           "changed": [
             {
@@ -1483,7 +1844,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             },
@@ -1501,7 +1862,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
                 }
               ]
             },
@@ -1636,13 +1997,149 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
-                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorMetric",
+              "changes": [
+                {
+                  "path": "$.enum",
+                  "parts": [
+                    "enum"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    "PlayDays",
+                    "Playtime",
+                    "Playthrough",
+                    "WeeklyPlayers",
+                    "NewAccountPlayDays",
+                    "NewAccountPlaytime",
+                    "NewAccountPlaythrough",
+                    "StartRate",
+                    "NewAccounts",
+                    "DailyPlayers",
+                    "DailyHours",
+                    "Starts"
+                  ],
+                  "after": [
+                    "PlayDays",
+                    "Playtime",
+                    "Playthrough",
+                    "WeeklyPlayers",
+                    "NewAccountPlayDays",
+                    "NewAccountPlaytime",
+                    "NewAccountPlaythrough",
+                    "StartRate",
+                    "NewAccounts",
+                    "DailyPlayers",
+                    "DailyHours",
+                    "Starts",
+                    "AiCost"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorPlaytimeBreakdown",
+              "changes": [
+                {
+                  "path": "$.properties.notCountedHours.description",
+                  "parts": [
+                    "properties",
+                    "notCountedHours",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Other players' hours the score did not count: public-server rooms, players on the paid-plan\ndemo and play past each player's monthly cap (raw minus credited hours).",
+                  "after": "Other players' hours the score did not count: public-server rooms, players on the paid-plan\ndemo or a trial, and play past each player's monthly cap (raw minus credited hours)."
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorSeriesPoint",
+              "changes": [
+                {
+                  "path": "$.properties.poolP25.description",
+                  "parts": [
+                    "properties",
+                    "poolP25",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "The quartiles of that day's pool (published worlds with 20+ weekly players that day), the\n\"Average range\". Null for weekly players and new accounts, which are not ranked.",
+                  "after": "The quartiles of that day's pool (published worlds with 20+ weekly players that day; for\nAiCost, worlds with 20+ paying players over the rolling month ending that day), the \"Average\nrange\". Null for weekly players and new accounts, which are not ranked."
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorWorld",
+              "changes": [
+                {
+                  "path": "$.properties.aiCost",
+                  "parts": [
+                    "properties",
+                    "aiCost"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/VoyageCreatorAiCost"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Its paying players' Voyage AI cost over the calendar month ending on the newest closed day, as\na share of the Voyage revenue they brought in, against worlds with 20+ paying players over\nthat month. Lower is cheaper: percentile is still higher-is-better (1 = the cheapest). Null while\nthe aiCost section is off."
+                  }
                 }
               ]
             }
           ]
         },
         "metadata": [
+          {
+            "path": "$.x-creator-analytics-coverage.voyageCreatorWorldAiCostSeries",
+            "parts": [
+              "x-creator-analytics-coverage",
+              "voyageCreatorWorldAiCostSeries"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "api": "/worlds/{shortId}/analytics/ai-cost-series",
+              "studio": "ai-cost-series"
+            }
+          },
+          {
+            "path": "$.x-creator-analytics-coverage.voyageCreatorWorldAiTasks",
+            "parts": [
+              "x-creator-analytics-coverage",
+              "voyageCreatorWorldAiTasks"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "api": "/worlds/{shortId}/analytics/ai-tasks",
+              "studio": "ai-tasks"
+            }
+          },
           {
             "path": "$.x-creator-studio-action-coverage.room.creator_studio_respond_to_playtest_confirmation",
             "parts": [
@@ -1666,7 +2163,7 @@
           "section": "Safe world edit loop",
           "id": "safe-world-edit-loop",
           "kind": "changed",
-          "hunk": "--- prod\n+++ alpha\n@@ -1,9 +1,16 @@\n 1. List owned worlds with `GET /worlds`.\n 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.\n-3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the component's authored fields. For an Area, also send the owning Location's `locationId`.\n+3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component  …\n+   - `Realm`: required `Name`, `Description`; optional `Discovery`\n+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`\n+   - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`\n+   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`\n+   - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`\n \n-   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{\"name\":\"Lighthouse\",\"description\":\"A tall tower.\",\"paths\":[]}}`\n+   For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.\n \n-   The server builds the entity, links an Area to its Location, and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request …\n+   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{},\"components\":{\"Name\":{\"name\":\"Lighthouse\"},\"Description\":{\"text\":\"A tall tower.\"}}}`\n+\n+   The server creates the entity and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and hea …\n 4. For full-document edits, start from a fresh download. Preserve `shortId`, the complete `initialGameState`, and existing IDs, including legacy name-like keys. To add an entity here, such as an owned child without a create operation (a quest objective), put  …\n 5. Read the world again to verify the finished changes. Publish only when the creator explicitly asks.",
+          "hunk": "--- prod\n+++ alpha\n@@ -1,9 +1,22 @@\n 1. List owned worlds with `GET /worlds`.\n 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.\n-3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the component's authored fields. For an Area, also send the owning Location's `locationId`.\n+3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component  …\n+   - `Realm`: required `Name`, `Description`; optional `Discovery`\n+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`\n+   - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`\n+   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`\n+   - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`\n+   - `WorldLore`: required `Description`; optional `Name`\n+   - `Resource`: required `Name`; optional `Description`\n+   - `Skill`: required `Name`, `Description`; optional `StartingItems`\n+   - `TraitCategory`: required `Name`; optional `Description`\n+   - `NarrativeEvent`: required `Name`\n+   - `WorldVoice`: required `Name`\n \n-   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{\"name\":\"Lighthouse\",\"description\":\"A tall tower.\",\"paths\":[]}}`\n+   For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.\n \n-   The server builds the entity, links an Area to its Location, and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request …\n+   `{\"component\":\"Area\",\"locationId\":\"V9gMc4Qr\",\"data\":{},\"components\":{\"Name\":{\"name\":\"Lighthouse\"},\"Description\":{\"text\":\"A tall tower.\"}}}`\n+\n+   The server creates the entity and returns a fresh eight-character `data.id`. Two Areas can both be named Lighthouse. Use the returned ID for references and the returned `ETag` for the next create. Retry an interrupted request with its original body and hea …\n 4. For full-document edits, start from a fresh download. Preserve `shortId`, the complete `initialGameState`, and existing IDs, including legacy name-like keys. To add an entity here, such as an owned child without a create operation (a quest objective), put  …\n 5. Read the world again to verify the finished changes. Publish only when the creator explicitly asks.",
           "truncated": true
         },
         {
@@ -1684,10 +2181,24 @@
           "truncated": true
         },
         {
+          "section": "Game modes and world voices",
+          "id": "game-modes-and-world-voices",
+          "kind": "changed",
+          "hunk": "--- prod\n+++ alpha\n@@ -1,4 +1,4 @@\n-In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`. Use the entity ID in references.\n+In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same e …\n \n - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while i …\n-- **World voices** are reusable voices for spoken character dialogue. A voice has a display `label` and a `voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and pl …\n+- **World voices** are reusable voices for spoken character dialogue. A voice has a display `Name.name` and a `WorldVoice.voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize  …",
+          "truncated": true
+        },
+        {
           "section": "Playtests",
           "id": "playtests",
           "kind": "changed",
           "hunk": "--- prod\n+++ alpha\n@@ -1,8 +1,9 @@\n-Hosted AI testers can play a frozen copy of an owned draft on accounts allowlisted for the playtest pilot. Your own agent cannot choose gameplay actions.\n+Hosted AI testers play a frozen draft or continue a captured feedback game on accounts allowlisted for the playtest pilot. The hosted testers choose the gameplay actions.\n \n 1. Call `POST /worlds/{shortId}/playtests/estimate` with the config below (no idempotency key needed). A test uses weekly usage if it covers the full test alongside active runs, or bought Credits if they cover it. The estimate's `payment` gives the maximum co …\n 2. Start with `POST /worlds/{shortId}/playtests` and an `Idempotency-Key`. Example body: `{\"mission\":\"Test the Warden level-15 title\",\"persona\":\"questrunner\",\"traitNames\":[\"Warden\"],\"startingLevels\":[14],\"turnsPerTester\":25,\"stopWhen\":{\"type\":\"turn-limit\"},\"u …\n-3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and the opening scene is free. The run's `usage.charg …\n-4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). Start **one level below** a level trigger: Lv 14 for a Lv 15 gat …\n+   To continue a single-player report from this world, pass `fromFeedback: {feedbackId: \"ABC123\", state: \"after\"}` (`before` starts just before the reported turn). Use your own report or one shared with you as the world's creator. Omit `storyStartName` and us …\n+3. Poll `GET /worlds/{shortId}/playtests/{runId}` every ~10 seconds until completed, stopped, or failed. Read `data.testers` for progress and `data.events` for recent events. Only turns played are charged, and turn 0 is free. The run's `usage.charge` shows `c …\n+4. Read `data.report.triggers`, the per-tester trigger grid. Each outcome is fired (with turn), never-fired, skipped-start-level, or not-applicable (the trigger needs a trait this tester lacks). For draft runs, start one level below the gate, such as Lv 14 fo …\n 5. List recent runs with `GET /worlds/{shortId}/playtests?limit=20` (1–20). Stop with `POST /worlds/{shortId}/playtests/{runId}/stop` and an `Idempotency-Key`; each tester finishes its current turn.\n ",
+          "truncated": true
+        },
+        {
+          "section": "Measure a change",
+          "id": "measure-a-change",
+          "kind": "changed",
+          "hunk": "--- prod\n+++ alpha\n@@ -1,5 +1,5 @@\n Analytics are read-only and cover only worlds you own. They count completed UTC days, exclude the creator's own play, and never include individual players.\n \n-Dashboard parity: `GET /analytics?view=overview` returns your dashboard across owned published worlds and mods; `view=score` returns creator scores and source-hour breakdowns, and `view=referral-credits` returns eligible referral credits. `GET /worlds/{shortI …\n+Dashboard parity: `GET /analytics?view=overview` returns your dashboard across owned published worlds and mods; `view=score` returns creator scores and source-hour breakdowns, and `view=referral-credits` returns eligible referral credits. `GET /worlds/{shortI …\n \n 1. `GET /worlds/{shortId}/analytics` returns `publishes` (dated publishes, oldest first), retention cohorts and `dataThrough`, the last day the analytics store has finished. Days after it are never returned, so don't treat them as zero.",
           "truncated": true
         }
       ],
@@ -1847,6 +2358,59 @@
           }
         },
         {
+          "component": "NarrativeEvent",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.title"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "NarrativeEvent requires Name.",
+                "path": "$.entities.PrObE001.components.NarrativeEvent"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.status but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.beats but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
           "component": "Realm",
           "errors": {
             "only_before": [
@@ -1961,6 +2525,224 @@
             "only_before": [],
             "only_after": []
           }
+        },
+        {
+          "component": "Resource",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.rechargeRate"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.gainPerLevel"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.initialValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.maxValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.restRechargeMultiplier"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.color"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Resource requires Name.",
+                "path": "$.entities.PrObE001.components.Resource"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Int at entities.PrObE001.components.Resource.0.rechargeRate but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.rechargeRate"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.gainPerLevel but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.gainPerLevel"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.initialValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.initialValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.maxValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.maxValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.restRechargeMultiplier but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.restRechargeMultiplier"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Resource.0.color but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.color"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Skill",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.startingItems"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.attribute"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.type"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Skill requires Description.",
+                "path": "$.entities.PrObE001.components.Skill"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Skill requires Name.",
+                "path": "$.entities.PrObE001.components.Skill"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.attribute but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.attribute"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.type"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "TraitCategory",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.traits"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "TraitCategory requires Name.",
+                "path": "$.entities.PrObE001.components.TraitCategory"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.traits"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.maxSelections but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "WorldLore",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldLore requires Description.",
+                "path": "$.entities.PrObE001.components.WorldLore"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "WorldVoice",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldVoice requires Name.",
+                "path": "$.entities.PrObE001.components.WorldVoice"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
         }
       ],
       "component_catalog": {
@@ -1996,7 +2778,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 7,
-          "after": 4
+          "after": 9
         },
         {
           "path": "$.initialGameState.heroesVersion",
@@ -2011,7 +2793,615 @@
           "after": 39
         }
       ],
-      "starter_records": [],
+      "starter_records": [
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Improves the player's agility and balance, enabling them to perform acrobatic maneuvers."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "acrobatics"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Improves the player's agility and balance, enabling them to perform acrobatic maneuvers.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "acrobatics",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Improves overall physical performance, enhancing running, jumping, climbing, and other physical feats."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "athletics"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Improves overall physical performance, enhancing running, jumping, climbing, and other physical feats.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "athletics",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.health.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "health",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "health"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.health.components.Resource.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "health",
+            "components",
+            "Resource",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "health",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Allows the player to use fear as a tool, potentially allowing them to scare off enemies or influence confrontations."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "intimidation"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Allows the player to use fear as a tool, potentially allowing them to scare off enemies or influence confrontations.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "intimidation",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Enables careful examination and analysis of surroundings, helping the player uncover clues and secrets."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "investigation"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Enables careful examination and analysis of surroundings, helping the player uncover clues and secrets.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "investigation",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Enables the player to entertain others through acts such as dancing, singing, or acting."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "performance"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Enables the player to entertain others through acts such as dancing, singing, or acting.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "performance",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Enhances the player's ability to influence others through dialogue."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "persuasion"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Enhances the player's ability to influence others through dialogue.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "persuasion",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Improves the player's ability to endure harsh environments, find food and water, and build shelters."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "survival"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Improves the player's ability to endure harsh environments, find food and water, and build shelters.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "survival",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        }
+      ],
       "world_metadata": [],
       "validation": []
     },
@@ -2039,58 +3429,1545 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-11T08:00:10Z"
+          "last_checked": "2026-12-13T18:46:05Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 4
+            "compatibilityRevision": 9
           },
           "savedVersion": {
-            "compatibilityRevision": 0,
+            "compatibilityRevision": 2,
             "heroesVersion": 39
           },
           "pendingVersionUpgrade": {
             "sourceVersion": {
-              "compatibilityRevision": 0,
+              "compatibilityRevision": 2,
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 4,
+              "compatibilityRevision": 9,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-11T08:00:12Z"
+          "last_checked": "2026-12-13T18:46:07Z"
         }
       },
       "openapi": {
         "paths": {
-          "added": [],
+          "added": [
+            "/worlds/{shortId}/analytics/ai-cost-series",
+            "/worlds/{shortId}/analytics/ai-tasks"
+          ],
           "removed": []
         },
         "operations": {
-          "added": [],
+          "added": [
+            {
+              "name": "GET /worlds/{shortId}/analytics/ai-cost-series",
+              "after": {
+                "operationId": "getCreatorWorldDashboardAiCostSeries",
+                "security": [
+                  {
+                    "creatorApiKey": []
+                  }
+                ],
+                "summary": "Dashboard AI cost series for an owned world",
+                "description": "The dashboard chart's AI cost series (metric AiCost): per completed UTC day, the world's AI cost over the calendar month ending that day as a share of the Voyage revenue its paying players brought in, with the quartiles of worlds with 20+ paying players over that month. chartDays is 30, 60 or 90; defaults to 30. Null while kpiChart or the aiCost section is off or the lake is absent. Unpublished worlds return the not_published state documented on /analytics/dashboard.",
+                "parameters": [
+                  {
+                    "name": "shortId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "chartDays",
+                    "in": "query",
+                    "schema": {
+                      "type": "integer",
+                      "enum": [
+                        30,
+                        60,
+                        90
+                      ],
+                      "default": 30
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Dashboard AI cost series",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "required": [
+                            "data"
+                          ],
+                          "properties": {
+                            "data": {
+                              "anyOf": [
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/VoyageCreatorSeries"
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "shortId": {
+                                      "type": "string"
+                                    },
+                                    "published": {
+                                      "const": false
+                                    },
+                                    "unavailableReason": {
+                                      "const": "not_published"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "description": "invalid_range: malformed or excessive date range; invalid_analytics_view: unknown view or invalid chartDays"
+                  },
+                  "403": {
+                    "description": "analytics_not_enabled: Creator Analytics is not available for this account yet"
+                  },
+                  "404": {
+                    "description": "World not found or not owned by the caller"
+                  },
+                  "429": {
+                    "description": "Rate limited; analytics reads share the per-account costly limit"
+                  },
+                  "503": {
+                    "description": "analytics_unavailable: the analytics store could not be read. Nothing is returned as zeros; retry after Retry-After."
+                  }
+                },
+                "servers": [
+                  {
+                    "url": "/creator/v1",
+                    "description": "The API host serving this contract. Use the production host by default; requests are never redirected between environments."
+                  }
+                ]
+              }
+            },
+            {
+              "name": "GET /worlds/{shortId}/analytics/ai-tasks",
+              "after": {
+                "operationId": "getCreatorWorldDashboardAiTasks",
+                "security": [
+                  {
+                    "creatorApiKey": []
+                  }
+                ],
+                "summary": "Dashboard AI cost by task for an owned world",
+                "description": "The dashboard's AI cost breakdown: asOf, the last day of the rolling month it covers, and per AI task, largest first, its share of the world's paid AI cost over that month, the average share across worlds with 20+ paying players, and the prompt tokens it sent by section. Null while the aiCost section is off or the lake is absent. Unpublished worlds return the not_published state documented on /analytics/dashboard.",
+                "parameters": [
+                  {
+                    "name": "shortId",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Dashboard AI tasks",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "required": [
+                            "data"
+                          ],
+                          "properties": {
+                            "data": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/components/schemas/VoyageCreatorAiTasks"
+                                },
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "shortId": {
+                                      "type": "string"
+                                    },
+                                    "published": {
+                                      "const": false
+                                    },
+                                    "unavailableReason": {
+                                      "const": "not_published"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "description": "invalid_range: malformed or excessive date range; invalid_analytics_view: unknown view or invalid chartDays"
+                  },
+                  "403": {
+                    "description": "analytics_not_enabled: Creator Analytics is not available for this account yet"
+                  },
+                  "404": {
+                    "description": "World not found or not owned by the caller"
+                  },
+                  "429": {
+                    "description": "Rate limited; analytics reads share the per-account costly limit"
+                  },
+                  "503": {
+                    "description": "analytics_unavailable: the analytics store could not be read. Nothing is returned as zeros; retry after Retry-After."
+                  }
+                },
+                "servers": [
+                  {
+                    "url": "/creator/v1",
+                    "description": "The API host serving this contract. Use the production host by default; requests are never redirected between environments."
+                  }
+                ]
+              }
+            }
+          ],
           "removed": [],
-          "changed": []
+          "changed": [
+            {
+              "name": "POST /worlds/{shortId}/entities",
+              "changes": [
+                {
+                  "path": "$.description",
+                  "parts": [
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create.",
+                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `TraitCategory`: required `Name`; optional `Description`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
+                }
+              ]
+            }
+          ]
         },
         "schemas": {
-          "added": [],
+          "added": [
+            {
+              "name": "VoyageCreatorAiCost",
+              "after": {
+                "type": "object",
+                "description": "A world's rolling-month AI cost share and its standing, read from one day of the mart.",
+                "required": [],
+                "properties": {
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "percentile": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "percent_rank within the pool, 0 to 1, higher is better (1 = the cheapest)."
+                  },
+                  "poolP25": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "poolP75": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "asOf": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The last day (UTC) of the rolling month; null before the mart has a day."
+                  }
+                }
+              }
+            },
+            {
+              "name": "VoyageCreatorAiTask",
+              "after": {
+                "type": "object",
+                "description": "One AI task's part of a world's paid AI cost over the rolling month.",
+                "required": [
+                  "task",
+                  "share",
+                  "sections"
+                ],
+                "properties": {
+                  "task": {
+                    "type": "string",
+                    "description": "The engine task name (generateStory, TTS, …)."
+                  },
+                  "share": {
+                    "type": "number",
+                    "description": "Its share of the world's paid AI cost, 0 to 1."
+                  },
+                  "averageShare": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The average share of this task across worlds with 20+ paying players over the same month,\ncounting a world without it as 0. Null when there is no such world."
+                  },
+                  "sections": {
+                    "$ref": "#/components/schemas/VoyageCreatorAiTaskSections"
+                  }
+                }
+              }
+            },
+            {
+              "name": "VoyageCreatorAiTaskSections",
+              "after": {
+                "type": "object",
+                "description": "Prompt tokens the task sent over the month, by section.",
+                "required": [
+                  "creatorInstructions",
+                  "baseInstructions",
+                  "state",
+                  "config",
+                  "memory",
+                  "summary",
+                  "story",
+                  "other"
+                ],
+                "properties": {
+                  "creatorInstructions": {
+                    "type": "number",
+                    "description": "The world's own AI instructions for the task."
+                  },
+                  "baseInstructions": {
+                    "type": "number",
+                    "description": "The engine's instructions for the task."
+                  },
+                  "state": {
+                    "type": "number",
+                    "description": "Game and world state: characters, places, items."
+                  },
+                  "config": {
+                    "type": "number",
+                    "description": "Settings: world settings and guidance sent as config messages, such as game mode and damage types. Safety text inside a task's own instructions counts as base instructions."
+                  },
+                  "memory": {
+                    "type": "number",
+                    "description": "Memories picked for the turn."
+                  },
+                  "summary": {
+                    "type": "number"
+                  },
+                  "story": {
+                    "type": "number",
+                    "description": "Recent story turns."
+                  },
+                  "other": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            {
+              "name": "VoyageCreatorAiTasks",
+              "after": {
+                "type": "object",
+                "description": "A world's paid AI cost by AI task over the rolling month ending on asOf.",
+                "required": [
+                  "asOf",
+                  "tasks"
+                ],
+                "properties": {
+                  "asOf": {
+                    "type": "string",
+                    "description": "The last day (UTC) of the rolling month, the newest day the task mart has built."
+                  },
+                  "tasks": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/VoyageCreatorAiTask"
+                    }
+                  }
+                }
+              }
+            }
+          ],
           "removed": [],
-          "changed": []
+          "changed": [
+            {
+              "name": "CreateWorld",
+              "changes": [
+                {
+                  "path": "$.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "EditableWorld",
+              "changes": [
+                {
+                  "path": "$.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "ValidationRequest",
+              "changes": [
+                {
+                  "path": "$.properties.world.properties.initialGameState.description",
+                  "parts": [
+                    "properties",
+                    "world",
+                    "properties",
+                    "initialGameState",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker.",
+                  "after": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorMetric",
+              "changes": [
+                {
+                  "path": "$.enum",
+                  "parts": [
+                    "enum"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": [
+                    "PlayDays",
+                    "Playtime",
+                    "Playthrough",
+                    "WeeklyPlayers",
+                    "NewAccountPlayDays",
+                    "NewAccountPlaytime",
+                    "NewAccountPlaythrough",
+                    "StartRate",
+                    "NewAccounts",
+                    "DailyPlayers",
+                    "DailyHours",
+                    "Starts"
+                  ],
+                  "after": [
+                    "PlayDays",
+                    "Playtime",
+                    "Playthrough",
+                    "WeeklyPlayers",
+                    "NewAccountPlayDays",
+                    "NewAccountPlaytime",
+                    "NewAccountPlaythrough",
+                    "StartRate",
+                    "NewAccounts",
+                    "DailyPlayers",
+                    "DailyHours",
+                    "Starts",
+                    "AiCost"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorPlaytimeBreakdown",
+              "changes": [
+                {
+                  "path": "$.properties.notCountedHours.description",
+                  "parts": [
+                    "properties",
+                    "notCountedHours",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Other players' hours the score did not count: public-server rooms, players on the paid-plan\ndemo and play past each player's monthly cap (raw minus credited hours).",
+                  "after": "Other players' hours the score did not count: public-server rooms, players on the paid-plan\ndemo or a trial, and play past each player's monthly cap (raw minus credited hours)."
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorSeriesPoint",
+              "changes": [
+                {
+                  "path": "$.properties.poolP25.description",
+                  "parts": [
+                    "properties",
+                    "poolP25",
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "The quartiles of that day's pool (published worlds with 20+ weekly players that day), the\n\"Average range\". Null for weekly players and new accounts, which are not ranked.",
+                  "after": "The quartiles of that day's pool (published worlds with 20+ weekly players that day; for\nAiCost, worlds with 20+ paying players over the rolling month ending that day), the \"Average\nrange\". Null for weekly players and new accounts, which are not ranked."
+                }
+              ]
+            },
+            {
+              "name": "VoyageCreatorWorld",
+              "changes": [
+                {
+                  "path": "$.properties.aiCost",
+                  "parts": [
+                    "properties",
+                    "aiCost"
+                  ],
+                  "kind": "added",
+                  "before_exists": false,
+                  "after_exists": true,
+                  "before": null,
+                  "after": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/VoyageCreatorAiCost"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Its paying players' Voyage AI cost over the calendar month ending on the newest closed day, as\na share of the Voyage revenue they brought in, against worlds with 20+ paying players over\nthat month. Lower is cheaper: percentile is still higher-is-better (1 = the cheapest). Null while\nthe aiCost section is off."
+                  }
+                }
+              ]
+            }
+          ]
         },
-        "metadata": [],
+        "metadata": [
+          {
+            "path": "$.x-creator-analytics-coverage.voyageCreatorWorldAiCostSeries",
+            "parts": [
+              "x-creator-analytics-coverage",
+              "voyageCreatorWorldAiCostSeries"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "api": "/worlds/{shortId}/analytics/ai-cost-series",
+              "studio": "ai-cost-series"
+            }
+          },
+          {
+            "path": "$.x-creator-analytics-coverage.voyageCreatorWorldAiTasks",
+            "parts": [
+              "x-creator-analytics-coverage",
+              "voyageCreatorWorldAiTasks"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "api": "/worlds/{shortId}/analytics/ai-tasks",
+              "studio": "ai-tasks"
+            }
+          }
+        ],
         "other_components": []
       },
-      "guide": [],
-      "probes": [],
+      "guide": [
+        {
+          "section": "Safe world edit loop",
+          "id": "safe-world-edit-loop",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -7,4 +7,10 @@\n    - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`\n    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`\n+   - `WorldLore`: required `Description`; optional `Name`\n+   - `Resource`: required `Name`; optional `Description`\n+   - `Skill`: required `Name`, `Description`; optional `StartingItems`\n+   - `TraitCategory`: required `Name`; optional `Description`\n+   - `NarrativeEvent`: required `Name`\n+   - `WorldVoice`: required `Name`\n \n    For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.",
+          "truncated": false
+        },
+        {
+          "section": "Game modes and world voices",
+          "id": "game-modes-and-world-voices",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -1,4 +1,4 @@\n-In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`. Use the entity ID in references.\n+In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same e …\n \n - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while i …\n-- **World voices** are reusable voices for spoken character dialogue. A voice has a display `label` and a `voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and pl …\n+- **World voices** are reusable voices for spoken character dialogue. A voice has a display `Name.name` and a `WorldVoice.voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize  …",
+          "truncated": true
+        },
+        {
+          "section": "Measure a change",
+          "id": "measure-a-change",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -1,5 +1,5 @@\n Analytics are read-only and cover only worlds you own. They count completed UTC days, exclude the creator's own play, and never include individual players.\n \n-Dashboard parity: `GET /analytics?view=overview` returns your dashboard across owned published worlds and mods; `view=score` returns creator scores and source-hour breakdowns, and `view=referral-credits` returns eligible referral credits. `GET /worlds/{shortI …\n+Dashboard parity: `GET /analytics?view=overview` returns your dashboard across owned published worlds and mods; `view=score` returns creator scores and source-hour breakdowns, and `view=referral-credits` returns eligible referral credits. `GET /worlds/{shortI …\n \n 1. `GET /worlds/{shortId}/analytics` returns `publishes` (dated publishes, oldest first), retention cohorts and `dataThrough`, the last day the analytics store has finished. Days after it are never returned, so don't treat them as zero.",
+          "truncated": true
+        }
+      ],
+      "probes": [
+        {
+          "component": "NarrativeEvent",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.title"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "NarrativeEvent requires Name.",
+                "path": "$.entities.PrObE001.components.NarrativeEvent"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.status but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.beats but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Resource",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Int at entities.PrObE001.components.Resource.0.0.rechargeRate but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.rechargeRate"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.gainPerLevel but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.gainPerLevel"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.initialValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.initialValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.maxValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.maxValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.0.restRechargeMultiplier but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.restRechargeMultiplier"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Resource.0.0.color but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.color"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Resource.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Resource requires Name.",
+                "path": "$.entities.PrObE001.components.Resource"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Int at entities.PrObE001.components.Resource.0.rechargeRate but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.rechargeRate"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.gainPerLevel but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.gainPerLevel"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.initialValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.initialValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.maxValue but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.maxValue"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Resource.0.restRechargeMultiplier but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.restRechargeMultiplier"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Resource.0.color but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Resource.color"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Skill",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.startingItems"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.attribute"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.type"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Skill requires Description.",
+                "path": "$.entities.PrObE001.components.Skill"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Skill requires Name.",
+                "path": "$.entities.PrObE001.components.Skill"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.attribute but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.attribute"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Skill.type"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "TraitCategory",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.traits"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "TraitCategory requires Name.",
+                "path": "$.entities.PrObE001.components.TraitCategory"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.traits"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.maxSelections but instead got: undefined",
+                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "WorldLore",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldLore requires Description.",
+                "path": "$.entities.PrObE001.components.WorldLore"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "WorldVoice",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldVoice requires Name.",
+                "path": "$.entities.PrObE001.components.WorldVoice"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "component_catalog": {
         "added": [],
         "removed": [],
         "changed": []
       },
-      "skeleton": [],
-      "starter_records": [],
+      "skeleton": [
+        {
+          "path": "$.initialGameState.compatibilityRevision",
+          "parts": [
+            "initialGameState",
+            "compatibilityRevision"
+          ],
+          "kind": "changed",
+          "before_exists": true,
+          "after_exists": true,
+          "before": 4,
+          "after": 9
+        }
+      ],
+      "starter_records": [
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Improves the player's agility and balance, enabling them to perform acrobatic maneuvers."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "acrobatics"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Improves the player's agility and balance, enabling them to perform acrobatic maneuvers.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "acrobatics",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.acrobatics.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "acrobatics",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Improves overall physical performance, enhancing running, jumping, climbing, and other physical feats."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "athletics"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Improves overall physical performance, enhancing running, jumping, climbing, and other physical feats.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "athletics",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.athletics.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "athletics",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.health.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "health",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "health"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.health.components.Resource.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "health",
+            "components",
+            "Resource",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "health",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Allows the player to use fear as a tool, potentially allowing them to scare off enemies or influence confrontations."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "intimidation"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Allows the player to use fear as a tool, potentially allowing them to scare off enemies or influence confrontations.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "intimidation",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.intimidation.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "intimidation",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Enables careful examination and analysis of surroundings, helping the player uncover clues and secrets."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "investigation"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Enables careful examination and analysis of surroundings, helping the player uncover clues and secrets.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "investigation",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.investigation.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "investigation",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Enables the player to entertain others through acts such as dancing, singing, or acting."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "performance"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Enables the player to entertain others through acts such as dancing, singing, or acting.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "performance",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.performance.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "performance",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Enhances the player's ability to influence others through dialogue."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "persuasion"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Enhances the player's ability to influence others through dialogue.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "persuasion",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.persuasion.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "persuasion",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Description"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "text": "Improves the player's ability to endure harsh environments, find food and water, and build shelters."
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Name"
+          ],
+          "kind": "added",
+          "before_exists": false,
+          "after_exists": true,
+          "before": null,
+          "after": {
+            "name": "survival"
+          }
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Skill.description",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Skill",
+            "description"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "Improves the player's ability to endure harsh environments, find food and water, and build shelters.",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Skill.name",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Skill",
+            "name"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": "survival",
+          "after": null
+        },
+        {
+          "path": "$.initialGameState.entities.survival.components.Skill.startingItems",
+          "parts": [
+            "initialGameState",
+            "entities",
+            "survival",
+            "components",
+            "Skill",
+            "startingItems"
+          ],
+          "kind": "removed",
+          "before_exists": true,
+          "after_exists": false,
+          "before": [],
+          "after": null
+        }
+      ],
       "world_metadata": [],
       "validation": []
     }

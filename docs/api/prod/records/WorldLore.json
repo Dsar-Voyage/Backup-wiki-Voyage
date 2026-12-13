@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-11T08:00:09Z",
+  "last_checked": "2026-12-13T18:46:04Z",
   "required_fields": [],
   "required_companions": [],
   "other_findings": [],
@@ -69,7 +69,25 @@
       }
     },
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "WorldLore",
+          "errors": {
+            "only_before": [],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldLore requires Description.",
+                "path": "$.entities.PrObE001.components.WorldLore"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

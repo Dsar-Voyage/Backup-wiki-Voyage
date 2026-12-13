@@ -23,7 +23,7 @@ A narrative event is a multi-turn story moment written ahead of time: a title an
 
 ### Shape
 
-`status` (`inactive`, `active`, `stopped`, `completed`) and `turnsActive` are runtime fields. The empty-record probe asks for them only when `Template` is missing (and then still fails as unowned). With `Template` the validator ignores them. Do not write them. `completionCondition` on an event is an unknown field. An `Order` component is accepted. [validator 2026-12-11]
+`status` (`inactive`, `active`, `stopped`, `completed`) and `turnsActive` are runtime fields. The empty-record probe asks for them only when `Template` is missing (and then still fails as unowned). With `Template` the validator ignores them. Do not write them. `completionCondition` on an event is an unknown field. An `Order` component is accepted. [validator 2026-12-13]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -59,9 +59,9 @@ Not tested yet: stop and resume on v38; starting an event that is already runnin
 
 ### Pitfalls
 
-- Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-11]
-- No effect stops or completes an event: `narrative-event-stop` and `narrative-event-complete` are unknown. Only `narrative-event-start` exists. [validator 2026-12-11]
-- A misspelled status value in the condition (`"finished"`) validates and never matches. A missing `eventId` is a warning or nothing. [validator 2026-12-11]
+- Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-13]
+- No effect stops or completes an event: `narrative-event-stop` and `narrative-event-complete` are unknown. Only `narrative-event-start` exists. [validator 2026-12-13]
+- A misspelled status value in the condition (`"finished"`) validates and never matches. A missing `eventId` is a warning or nothing. [validator 2026-12-13]
 - If later content depends on flags written by `onCompleteEffects`, also handle `stopped`. [tested prod v38 2026-12-09]
 - Copying a saved game's event (with `status`, `turnsActive`, `originId`) into the world record is wrong. [tested prod v38 2026-12-09]
 - A save from an older layout once stored events empty; count before and after. [tested prod v38 2026-12-09]
@@ -76,4 +76,4 @@ Evidence:
 - Patch notes: Beta Jul 7, Jul 10, Aug 25, Sep 15; Alpha Jul 1, Jul 8, Sep 10, Oct 16; Prod Aug 25, Sep 21.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 steps 3-7, M1 step 10: chain, Next Step from an event, early completion, two starts.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-11). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-13). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
