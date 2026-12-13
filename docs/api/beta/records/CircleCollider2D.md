@@ -1,6 +1,6 @@
 # Companion component `CircleCollider2D` (beta)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-12 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-13 UTC.
 
 ## What it is
 
