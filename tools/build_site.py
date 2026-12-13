@@ -1174,7 +1174,7 @@ class Site:
             data = self.branches[b]
             version = version_summary(data)
             layout = str((data['starter'] or {}).get('layout', 'unknown'))
-            layout_label = {'v38-components': 'One entities table (v38)', 'v39-split-places': 'Split places (v39)'}.get(layout, layout)
+            layout_label = {'v38-components': 'One entities table (v38)', 'v39-split-places': 'Split places (v39)', 'v39-split-places-named-components': 'Split places, named lore, voices and trait categories (v39)'}.get(layout, layout)
             rows = [('Document', 'V' + esc(version['document']['heroesVersion']) + ' · rev ' + esc(version['document']['compatibilityRevision'])),
                     ('Records', '<span title="' + esc(layout) + '">' + esc(layout_label) + '</span>'),
                     ('Upgrade', badge('Newer version offered', 'warn') if version['pendingVersionUpgrade'] else '<span class="muted">None offered</span>'),

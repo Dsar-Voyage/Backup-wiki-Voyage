@@ -167,6 +167,25 @@ def validate(base, key, world, ents, stage):
             "warnings": data.get("warnings", []) or []}
 
 
+def split_named(ents):
+    """Alpha (Dec 2026): WorldLore, WorldVoice and TraitCategory keep their name and text in the shared Name and
+    Description components, like places (POST /validate: "WorldLore requires Description", "WorldVoice requires
+    Name", "TraitCategory requires Name"). Returns a copy of the starter in that shape."""
+    ents = copy.deepcopy(ents)
+    moves = {"WorldLore": (("name", "Name", "name"), ("text", "Description", "text")),
+             "WorldVoice": (("label", "Name", "name"),),
+             "TraitCategory": (("name", "Name", "name"),)}
+    for ent in ents.values():
+        comps = ent["components"]
+        for role, fields in moves.items():
+            if role not in comps:
+                continue
+            for old, comp, new in fields:
+                if old in comps[role]:
+                    comps.setdefault(comp, {})[new] = comps[role].pop(old)
+    return ents
+
+
 def reference_fields(ents):
     """Every string or list-of-strings field whose value is an id in the starter: (entity, component, path, kind)."""
     ids = set(ents)
@@ -345,6 +364,11 @@ def main():
         layout = "v39-split-places" if (version or 0) >= 39 else "v38-components"
         ents = starter_v39() if layout.startswith("v39") else starter_v38()
         stages = {s: validate(base, key, world, ents, s) for s in ("draft", "publish")}
+        if layout.startswith("v39") and not stages["draft"]["valid"]:
+            alt = split_named(ents)
+            alt_stages = {s: validate(base, key, world, alt, s) for s in ("draft", "publish")}
+            if alt_stages["draft"]["valid"]:
+                ents, stages, layout = alt, alt_stages, layout + "-named-components"
         write("sources/%s/examples/starter.json" % branch, {
             "branch": branch, "heroesVersion": version,
             "compatibilityRevision": world["initialGameState"].get("compatibilityRevision"),
