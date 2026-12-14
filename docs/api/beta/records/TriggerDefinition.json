@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-13T18:46:05Z",
+  "last_checked": "2026-12-14T05:01:17Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -325,9 +325,9 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 2127,
+        "count": 2128,
         "types": {
-          "array": 2127
+          "array": 2128
         }
       },
       "conditions[].eventId": {
@@ -355,9 +355,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5330,
+        "count": 5334,
         "types": {
-          "string": 5330
+          "string": 5334
         }
       },
       "conditions[].query": {
@@ -379,23 +379,23 @@
         }
       },
       "conditions[].type": {
-        "count": 5439,
+        "count": 5443,
         "types": {
-          "string": 5439
+          "string": 5443
         }
       },
       "conditions[].value": {
-        "count": 5330,
+        "count": 5334,
         "types": {
           "number": 1513,
-          "string": 2554,
+          "string": 2558,
           "boolean": 1263
         }
       },
       "effects": {
-        "count": 2127,
+        "count": 2128,
         "types": {
-          "array": 2127
+          "array": 2128
         }
       },
       "effects[].eventId": {
@@ -405,9 +405,9 @@
         }
       },
       "effects[].instruction": {
-        "count": 916,
+        "count": 917,
         "types": {
-          "string": 916
+          "string": 917
         }
       },
       "effects[].item": {
@@ -441,9 +441,9 @@
         }
       },
       "effects[].operator": {
-        "count": 2217,
+        "count": 2218,
         "types": {
-          "string": 2217
+          "string": 2218
         }
       },
       "effects[].quantity": {
@@ -465,23 +465,23 @@
         }
       },
       "effects[].type": {
-        "count": 3661,
+        "count": 3663,
         "types": {
-          "string": 3661
+          "string": 3663
         }
       },
       "effects[].value": {
-        "count": 2217,
+        "count": 2218,
         "types": {
           "number": 365,
-          "string": 1340,
+          "string": 1341,
           "boolean": 512
         }
       },
       "name": {
-        "count": 2127,
+        "count": 2128,
         "types": {
-          "string": 2127
+          "string": 2128
         }
       },
       "phase": {
@@ -491,9 +491,9 @@
         }
       },
       "recurring": {
-        "count": 2127,
+        "count": 2128,
         "types": {
-          "boolean": 2127
+          "boolean": 2128
         }
       },
       "scope": {
@@ -506,14 +506,14 @@
         }
       },
       "script": {
-        "count": 1192,
+        "count": 1193,
         "types": {
-          "string": 1192
+          "string": 1193
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2127
+    "record_count": 2128
   },
   "differences": {
     "prod->beta": {
