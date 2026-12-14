@@ -2,8 +2,9 @@
 title: "Before you publish: a checklist"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-13
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "This wiki's articles linked from each item, each verified on the date shown on its own page"
   - "Official agent guide for each branch, safe world edit loop, revision history, direct image upload flow, analytics and feedback sections, fetched 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 19, Dec 2 and Dec 5, 2026), Beta (Nov 30 and Dec 3, 2026), Alpha (Dec 3 and Dec 7, 2026)"
@@ -33,7 +34,7 @@ Work through this list before every publish. Each item is one check, with a link
 
 ## Content limits
 
-11. Put a trait's narrator rules early in `traitNarrativeEffects` (the Voyage team reported a 1,000-character read; our tests saw later rules followed), and keep description plus narrative effects under 6,000. See [Getting reliable behavior from the narrator](narrator-reliability.md).
+11. Put a trait's narrator rules early in `traitNarrativeEffects` (the narrator is no longer cut at 1,000 characters, Voyage team, Dec 14, 2026), and keep description plus narrative effects under 6,000. See [Getting reliable behavior from the narrator](narrator-reliability.md).
 12. Keep story instructions to at most 30,000 serialized characters, and each instruction section to 5,000 (8,000 in `generateNPCIntents`), counted as JSON. See [AI task instructions and generation settings](ai-instructions.md#how-instruction-text-is-shaped-and-measured).
 13. Keep each game mode within its publish limits: `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000 each, `askTheNarratorPrompt` 1,000, and 100,000 for all modes together. Drafts accept more. See [Game modes and difficulty](game-modes.md#game-modes).
 14. Keep each trigger within the 10,000-character limit, which is checked only at publish. See [Saving and publishing safely](safe-saves.md).
@@ -96,7 +97,7 @@ Work through this list before every publish. Each item is one check, with a link
 ## Summary
 
 - Validate at both stages, read the warnings, and run the [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html).
-- Respect the limits: 1,000 characters of trait rules read, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on [Limits](limits.md).
+- Respect the limits: 6,000 characters for a trait's description plus narrative effects, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on [Limits](limits.md).
 - Check `Quest.arcId` and the other unchecked links by hand, and decide on the nine starter social triggers.
 - Test with Save & Play when you need a fresh opening; Save & Quick Play can reuse the last one.
 - Upload every image under this world, and run Check Rating before you publish.

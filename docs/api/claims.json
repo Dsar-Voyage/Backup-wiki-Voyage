@@ -10,7 +10,7 @@
     "tested": 2606,
     "validator": 2966,
     "official": 889,
-    "patch": 267,
+    "patch": 275,
     "survey": 176,
     "untested": 454
   },
@@ -27034,6 +27034,17 @@
       "page": "articles/publish-checklist.html",
       "item": "publish-checklist",
       "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/publish-checklist.html",
+      "item": "publish-checklist",
+      "section": "Evidence",
       "text": "This wiki's articles linked from each item, each verified on the date shown on its own page",
       "evidence": "untested",
       "date": null,
@@ -27137,6 +27148,17 @@
       "evidence": "official",
       "date": "2026-12-13",
       "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/troubleshooting.html",
+      "item": "troubleshooting",
+      "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": null,
       "engine": null,
       "retest_due": false
     },
@@ -27540,6 +27562,17 @@
       "page": "articles/character-creation.html",
       "item": "character-creation",
       "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/character-creation.html",
+      "item": "character-creation",
+      "section": "Evidence",
       "text": "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08",
       "evidence": "official",
       "date": "2026-12-08",
@@ -27697,6 +27730,17 @@
       "text": "This wiki's product principles and evidence rules (evidence over assertion; honest about limits; never copy the Unofficial Voyage Wiki; no keys or private ids)",
       "evidence": "untested",
       "date": null,
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/designing-traits.html",
+      "item": "designing-traits",
+      "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
       "branch": null,
       "engine": null,
       "retest_due": false
@@ -30224,6 +30268,17 @@
       "page": "articles/narrator-reliability.html",
       "item": "narrator-reliability",
       "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/narrator-reliability.html",
+      "item": "narrator-reliability",
+      "section": "Evidence",
       "text": "About 50 test games of a multi-round tournament event, Nov 2026",
       "evidence": "tested",
       "date": "2026-11",
@@ -31258,6 +31313,17 @@
       "page": "articles/ai-instructions.html",
       "item": "ai-instructions",
       "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/ai-instructions.html",
+      "item": "ai-instructions",
+      "section": "Evidence",
       "text": "Official blank world for each branch: initialGameState.aiInstructions (17 tasks), narratorStyle, storySettings, otherSettings, locationSettings, tipSettings, nameFilterSettings, randomNames, authorSeeds, characterArchetypes, locationArchetypes, regionArchetypes, encounterElements, fetched 2026-12-08",
       "evidence": "official",
       "date": "2026-12-08",
@@ -31687,6 +31753,17 @@
       "page": "articles/glossary.html",
       "item": "glossary",
       "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/glossary.html",
+      "item": "glossary",
+      "section": "Evidence",
       "text": "This wiki's articles linked from each term, each verified on the date shown on its own page",
       "evidence": "untested",
       "date": null,
@@ -32044,6 +32121,17 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": null,
+      "engine": null,
       "retest_due": false
     },
     {

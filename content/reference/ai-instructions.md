@@ -2,8 +2,9 @@
 title: "AI task instructions and generation settings"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Official blank world for each branch: initialGameState.aiInstructions (17 tasks), narratorStyle, storySettings, otherSettings, locationSettings, tipSettings, nameFilterSettings, randomNames, authorSeeds, characterArchetypes, locationArchetypes, regionArchetypes, encounterElements, fetched 2026-12-08"
   - "Official OpenAPI description and agent guide for each branch, fetched 2026-12-08: no schema for these settings; worldBackground appears only in image-generation requests"
   - "Our own POST /validate runs on the starter world, prod, beta and alpha, draft and publish, 2026-12-08: an oversized custom section in each of the 17 tasks, section and task size boundaries, escaped characters, unknown tasks and sections, wrong types, removed fields, a trait's description plus narrative effects, and the example on this page"
@@ -86,7 +87,7 @@ The published limits match what the notes announced: story instructions up to 30
 ### Instruction text outside aiInstructions
 
 - **Game modes** carry `instructions`, `npcIntentInstructions` (5,000 characters) and `askTheNarratorPrompt`. See [Narrator and intents](../guides/narrator-and-intents.md).
-- **Trait narrative effects.** The Voyage team reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`. Our December 2026 tests saw rules after characters 1,040 and 1,500 still followed. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+- **Trait narrative effects.** The Voyage team first reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`, then reported on December 14, 2026 that this limit is gone. Our December 2026 tests had already seen rules after characters 1,040 and 1,500 followed. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
 - **Resources** have usage instructions. See the `generateActionInfo` note above.
 
 ## Generation settings

@@ -2,8 +2,9 @@
 title: "Getting reliable behavior from the narrator"
 section: engine
 branches: [prod, beta]
-verified: 2026-12-09
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "About 50 test games of a multi-round tournament event, Nov 2026"
   - "Date-tracking tests over 25 tester runs, Oct-Nov 2026"
   - "Trait length note: reported by the Voyage team to a creator, Oct 2026; not independently measured"
@@ -56,13 +57,13 @@ Instructions such as "anyone who gives a count uses that number" leak into dialo
 
 ## Ordering trait narrative effects
 
-As reported by the Voyage team, the narrator reads only the first 1,000 characters of a trait's narrative effects, although the validator only enforces a 6,000-character limit on description plus narrative effects. In one December 2026 test on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3), so the cut may be looser than reported. A round 6 test went further: a rule placed after character 1,500 of one trait's narrative effects was followed on 4 of the 8 turns after the trait was added, every time together with a rule at character 480 of another trait, and neither appeared after the traits were removed. So in our tests the narrator saw text well past 1,000 characters. Put the rules the narrator must follow first anyway, and keep flavor in the description. Traits, trait categories and the character creator are covered in [Character creation](../guides/character-creation.md).
+The Voyage team first reported that the narrator reads only the first 1,000 characters of a trait's narrative effects, and on December 14, 2026 reported that this limit is gone. The validator still enforces a 6,000-character limit on description plus narrative effects. In one December 2026 test on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3), so the cut may be looser than reported. A round 6 test went further: a rule placed after character 1,500 of one trait's narrative effects was followed on 4 of the 8 turns after the trait was added, every time together with a rule at character 480 of another trait, and neither appeared after the traits were removed. So in our tests the narrator saw text well past 1,000 characters, as the lifted limit now confirms. Put the rules the narrator must follow first anyway, and keep flavor in the description. Traits, trait categories and the character creator are covered in [Character creation](../guides/character-creation.md).
 
 ## Summary
 
 - Replace multi-turn tallies with fixed teams, a fixed order, per-step story notes, an AI story check on step end (never a recap) advancing a step counter, next-turn announcements, and a final "it is over" note.
 - Date drift stayed away in testing with a lore entry named after the event with the date written out, a day-by-day "days left" table, and short date notes.
 - Never put example values in a rule, and phrase notes as background facts rather than lines to speak.
-- Put rules the narrator must follow first in a trait's narrative effects and keep flavor in the description, given the reported 1,000-character narrator read limit versus the validator's 6,000-character limit.
+- Put rules the narrator must follow first in a trait's narrative effects and keep flavor in the description. The 1,000-character read limit is gone (Dec 14, 2026); the validator's 6,000-character limit remains.
 
 **Read more:** [Narrative events](../guides/narrative-events.md), [Time and the clock](../engine/time-and-clock.md), [Character creation](../guides/character-creation.md), [Trigger recipes](../guides/trigger-recipes.md), [Narrator instructions and NPC intents](../guides/narrator-and-intents.md).

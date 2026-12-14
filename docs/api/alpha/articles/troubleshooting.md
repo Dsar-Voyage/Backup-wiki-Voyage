@@ -2,8 +2,9 @@
 title: "Troubleshooting: symptom, cause, fix"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "This wiki's articles linked from each entry, each verified on the date shown on its own page"
   - "Official agent guide for each branch, world edit loop, older worlds and mutation rules sections, fetched 2026-12-08"
   - "Validator message notes on this wiki's Validator messages page, built from the validator probes, 2026-12-08"
@@ -212,7 +213,7 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 
 ### The narrator ignores the later rules in a trait
 
-**Cause:** Often the rule's place in the text or how it is worded. As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. In our December 2026 tests, rules after characters 1,040 and 1,500 were still followed on some turns, so length alone may not be the cause.
+**Cause:** Often the rule's place in the text or how it is worded. The Voyage team reported on December 14, 2026 that the narrator no longer reads only the first 1,000 characters of `traitNarrativeEffects` (the validator allows 6,000 for description plus narrative effects), and our December tests already saw rules after characters 1,040 and 1,500 followed, so length alone is unlikely to be the cause.
 
 **Fix:** Put the rules the narrator must follow first, and keep flavor in the description. See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
 

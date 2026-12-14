@@ -2,8 +2,9 @@
 title: "Glossary of Voyage terms"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "This wiki's articles linked from each term, each verified on the date shown on its own page"
   - "Official agent guide for each branch, component table, world edit loop, revision history and game modes sections, fetched 2026-12-08"
   - "Starter world records and blank-world settings for production, 2026-12-08"
@@ -246,7 +247,7 @@ The empty `"Template": {}` component that marks world definitions such as items,
 A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See [Trait](../prod/records/Trait.html) and [TraitCategory](../prod/records/TraitCategory.html).
 
 **Trait narrative effects**:
-The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters (our tests saw later rules followed), while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
+The narrator-facing text of a trait, in `traitNarrativeEffects`. The narrator is no longer limited to its first 1,000 characters (Voyage team, Dec 14, 2026), and the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).
 
 **Transform**:
 On alpha and beta (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out. A `Transform` on any other entity is refused before validation on both branches (on beta since revision 4, December 10). On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See [Building and saving a world](../guides/save-a-world.md#errors-and-branch-layouts) and [Scene objects](../reference/scene-objects.md#the-transform-component-on-alpha).

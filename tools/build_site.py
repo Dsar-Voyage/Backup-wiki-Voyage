@@ -2598,7 +2598,7 @@ class Site:
             [w('Triggers have conditions and effects lists; at most 10 effects and 5 conditions'), 'Error or warning', page.a('articles/trigger-scripts.html', 'Trigger scripts')],
             [w('Scripts with a <code>return</code> outside any function'), 'Error', page.a('articles/trigger-scripts.html', 'Trigger scripts')],
             [w('Trigger and storage size in arrays and objects'), 'Note, warning over 4,500', page.a('articles/script-kills.html', 'Script kills')],
-            [w('Trait narrative effects over 1,000 characters; description plus narrative over 6,000'), 'Warning or error', page.a('articles/narrator-reliability.html', 'Narrator reliability')],
+            [w('Trait description plus narrative effects over 6,000 characters'), 'Error', page.a('articles/narrator-reliability.html', 'Narrator reliability')],
             [w('Triggers over 10,000 characters (checked by Voyage only at publish)'), 'Warning', page.a('articles/troubleshooting.html#a-trigger-passes-draft-validation-but-publishing-fails', 'Troubleshooting')],
             [w('One-shot (non-recurring) triggers whose script sets <code>skip = true</code>'), 'Warning', page.a('articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done', 'Trigger recipes')],
             [w('<code>npc-portrait</code> effects with a short, foreign or over-long image link'), 'Error', page.a('articles/portrait-swaps.html', 'Portrait swaps')],

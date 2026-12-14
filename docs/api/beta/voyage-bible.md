@@ -10947,10 +10947,11 @@ Production moved to v38 on 2026-12-02, and the December 2 patch notes announced 
 
 ### Before you publish: a checklist
 
-_A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step._ Verified 2026-12-13.
+_A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - This wiki's articles linked from each item, each verified on the date shown on its own page [not yet tested]
 - Official agent guide for each branch, safe world edit loop, revision history, direct image upload flow, analytics and feedback sections, fetched 2026-12-08 [official]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 19, Dec 2 and Dec 5, 2026), Beta (Nov 30 and Dec 3, 2026), Alpha (Dec 3 and Dec 7, 2026) [patch note, untested]
@@ -10979,7 +10980,7 @@ Work through this list before every publish. Each item is one check, with a link
 
 #### Content limits
 
-11. Put a trait's narrator rules early in `traitNarrativeEffects` (the Voyage team reported a 1,000-character read; our tests saw later rules followed), and keep description plus narrative effects under 6,000. See Getting reliable behavior from the narrator.
+11. Put a trait's narrator rules early in `traitNarrativeEffects` (the narrator is no longer cut at 1,000 characters, Voyage team, Dec 14, 2026), and keep description plus narrative effects under 6,000. See Getting reliable behavior from the narrator.
 12. Keep story instructions to at most 30,000 serialized characters, and each instruction section to 5,000 (8,000 in `generateNPCIntents`), counted as JSON. See AI task instructions and generation settings.
 13. Keep each game mode within its publish limits: `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000 each, `askTheNarratorPrompt` 1,000, and 100,000 for all modes together. Drafts accept more. See Game modes and difficulty.
 14. Keep each trigger within the 10,000-character limit, which is checked only at publish. See Saving and publishing safely.
@@ -11042,7 +11043,7 @@ Work through this list before every publish. Each item is one check, with a link
 #### Summary
 
 - Validate at both stages, read the warnings, and run the World checker.
-- Respect the limits: 1,000 characters of trait rules read, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on Limits.
+- Respect the limits: 6,000 characters for a trait's description plus narrative effects, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on Limits.
 - Check `Quest.arcId` and the other unchecked links by hand, and decide on the nine starter social triggers.
 - Test with Save & Play when you need a fresh opening; Save & Quick Play can reuse the last one.
 - Upload every image under this world, and run Check Rating before you publish.
@@ -11055,10 +11056,11 @@ Work through this list before every publish. Each item is one check, with a link
 
 ### Troubleshooting: symptom, cause, fix
 
-_Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence._ Verified 2026-12-09.
+_Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - This wiki's articles linked from each entry, each verified on the date shown on its own page [not yet tested]
 - Official agent guide for each branch, world edit loop, older worlds and mutation rules sections, fetched 2026-12-08 [official]
 - Validator message notes on this wiki's Validator messages page, built from the validator probes, 2026-12-08 [validator 2026-12-08]
@@ -11266,7 +11268,7 @@ Each entry below quotes the code the validator returned in our probes. The Valid
 
 ##### The narrator ignores the later rules in a trait
 
-**Cause:** Often the rule's place in the text or how it is worded. As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. In our December 2026 tests, rules after characters 1,040 and 1,500 were still followed on some turns, so length alone may not be the cause.
+**Cause:** Often the rule's place in the text or how it is worded. The Voyage team reported on December 14, 2026 that the narrator no longer reads only the first 1,000 characters of `traitNarrativeEffects` (the validator allows 6,000 for description plus narrative effects), and our December tests already saw rules after characters 1,040 and 1,500 followed, so length alone is unlikely to be the cause.
 
 **Fix:** Put the rules the narrator must follow first, and keep flavor in the description. See Getting reliable behavior from the narrator.
 
@@ -12168,10 +12170,11 @@ We have no figures for what an agent's own model costs; that depends on your age
 
 ### Character creation
 
-_What a player goes through when starting a game, and the settings and records a world author uses to shape it._ Verified 2026-12-10.
+_What a player goes through when starting a game, and the settings and records a world author uses to shape it._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08 [official]
 - Validator probes of empty Trait, TraitCategory, PremadeCharacter and StoryStart components, and broken-link probes of the starter world, fetched 2026-12-08 [validator 2026-12-08]
 - POST /validate of the starter world with added premade, story start, trait and category fields, draft and publish stages, all three branches, 2026-12-08 (nothing saved) [validator 2026-12-08]
@@ -12313,7 +12316,7 @@ In v38, records you add can get server-generated ids that differ per world, and 
 - **Broken links still validate.** A missing id in a trait, category or story start draws only a warning, and the world stays valid at both stages. A missing id in `PremadeCharacter.traits` draws nothing at all, so check it by hand.
 - **Add the premade's traits first.** In December 2026, a full-document save added new traits and a premade that listed them under their temporary keys. The server rewrote other references to the new ids, but not the premade's `traits`, and the save failed with 400 "Create the entity first". Saving the traits first, reading back their ids, then adding the premade worked. The official guide says keys that are already valid 8-character ids are kept. We have not tested whether that avoids this case.
 - **Premade attributes are capped.** A premade attribute above `maxStartingAttribute` is a validation error (`game-state.invariant.premade-attribute-cap`) at draft and publish on all three branches. Lower the value or raise the cap. Studio has pointed this out since Prod, December 5. Published worlds and running games are not changed.
-- **Put the rules early in narrative effects.** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. Our December 2026 tests saw rules after character 1,040 (2 of 6 turns) and after character 1,500 (4 of 8 turns) still followed, so the cut, if there is one, is later. Put the rules first anyway. See Getting reliable behavior from the narrator.
+- **Put the rules early in narrative effects.** The Voyage team reported on December 14, 2026 that the narrator no longer reads only the first 1,000 characters of `traitNarrativeEffects`; our December tests had already seen rules after character 1,040 (2 of 6 turns) and 1,500 (4 of 8 turns) followed. The validator still allows 6,000 for description plus narrative effects, so traits can now carry real mechanics. Put the rules first anyway. See Getting reliable behavior from the narrator.
 - **An empty `locations` list leaves the start to chance.** The blank world's `Random` start has empty `locations`. In a test world, a start like it opened in an arbitrary region. Give it a curated list if that matters.
 - **Customizing premades had bugs.** Customizing a premade lost its original traits until Prod, December 2. Changing a premade's traits blocked the start until Prod, December 5. If a player reports either, ask which branch they play on.
 
@@ -12456,10 +12459,11 @@ The wiki is community-run and not affiliated with Latitude. Each report is check
 
 ### Designing traits
 
-_How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play._ Verified 2026-12-09.
+_How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - Validator probes of empty Trait and TraitCategory components on prod, beta and alpha, fetched 2026-12-08 [validator 2026-12-08]
 - POST /validate on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: a trait chain with unlockedBy, excludedBy and a characterLevel requirement; a trait requirement; a trait gated by a story start id; a trait listed in no category, in a premade and in the level-up pool; player-traits add, remove and set with a list; an empty trait category [validator 2026-12-09]
 - POST /validate, 2026-12-09, prod: a maxSelections field inside a subcategory (unknown-field warning); empty traits and subcategories (valid) [validator 2026-12-09]
@@ -12646,11 +12650,13 @@ What we know from play and the notes:
 
 In round 6 (December 2026, prod): `set` with a list replaced every trait the character had, `remove` by id took one off, and `add` with a list added each. The `player-traits` condition matched a trait id with `contains`; the trait's name never matched.
 
-#### Narrative effects and the 1,000-character read
+#### Narrative effects: room for real mechanics
 
 `traitNarrativeEffects` is the text the narrator gets about the trait. The validator limits `description` plus `traitNarrativeEffects` together to 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`).
 
-The Voyage team reported that the narrator reads only the first 1,000 characters of narrative effects. Our tests do not bear that out. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). In a round 6 test, a rule after character 1,500 of one trait was followed on 4 of the 8 turns after the trait was added, always together with a rule at character 480 of another trait, and neither came back after the traits were removed. So the narrator saw text well past 1,000 characters in our tests. The reported limit may still apply elsewhere, so:
+The Voyage team had reported that the narrator reads only the first 1,000 characters of narrative effects. On December 14, 2026 the team reported that this read limit is gone. That matches our tests. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). In a round 6 test, a rule after character 1,500 of one trait was followed on 4 of the 8 turns after the trait was added, always together with a rule at character 480 of another trait, and neither came back after the traits were removed. So the narrator saw text well past 1,000 characters in our tests.
+
+The validator total above still applies, so a trait can now carry real mechanics within 6,000 characters for card and narrative effects together: how it is used, what it costs, how it grows, how it fails, what counters it, and how the world reacts. Every trait a character has is read each turn, so budget the whole build as well as each trait. Tie growth and costs to things the game tracks (level, skills, statuses, triggers). The narrator cannot keep a count over many turns (Getting reliable behavior from the narrator). When you write long narrative effects:
 
 - Put the rules the narrator must follow early, most important first.
 - Keep flavor for players in `description`.
@@ -12687,7 +12693,7 @@ Trait and trait category fields, and every validator answer on this page, were t
 - A class is a category whose traits grant abilities and unlock later categories.
 - Traits only the story should grant belong in no category; they validate there, in premades and in the level-up pool.
 - `player-traits` adds, removes or sets traits by id; all three are tested on v38 (`set` replaces every trait). Use typed triggers for records added by a save.
-- Put narrator rules early in narrative effects. The Voyage team reported a 1,000-character read, but our tests saw rules after 1,040 and 1,500 followed.
+- Narrative effects are no longer cut at 1,000 characters (Voyage team, Dec 14, 2026); the validator's 6,000-character total for card plus narrative effects still applies. Put the narrator's rules first.
 - Traits in `levelUpTraitPool` were offered at level-up picks under "Unlockable Traits" (round 6).
 
 **Read more:** Character creation, Story starts and openings, Levels, XP, abilities and resources, Trigger recipes, Working with the v38 entity format, Getting reliable behavior from the narrator.
@@ -16709,10 +16715,11 @@ Every probe on this page got the same answer on prod, beta and alpha: the `endGa
 
 ### Getting reliable behavior from the narrator
 
-_The narrator in Voyage cannot reliably track multi-turn tallies or dates on its own._ Verified 2026-12-09.
+_The narrator in Voyage cannot reliably track multi-turn tallies or dates on its own._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - About 50 test games of a multi-round tournament event, Nov 2026 [tested 2026-11]
 - Date-tracking tests over 25 tester runs, Oct-Nov 2026 [tested 2026-11]
 - Trait length note: reported by the Voyage team to a creator, Oct 2026; not independently measured [tested 2026-10]
@@ -16764,14 +16771,14 @@ Instructions such as "anyone who gives a count uses that number" leak into dialo
 
 #### Ordering trait narrative effects
 
-As reported by the Voyage team, the narrator reads only the first 1,000 characters of a trait's narrative effects, although the validator only enforces a 6,000-character limit on description plus narrative effects. In one December 2026 test on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3), so the cut may be looser than reported. A round 6 test went further: a rule placed after character 1,500 of one trait's narrative effects was followed on 4 of the 8 turns after the trait was added, every time together with a rule at character 480 of another trait, and neither appeared after the traits were removed. So in our tests the narrator saw text well past 1,000 characters. Put the rules the narrator must follow first anyway, and keep flavor in the description. Traits, trait categories and the character creator are covered in Character creation.
+The Voyage team first reported that the narrator reads only the first 1,000 characters of a trait's narrative effects, and on December 14, 2026 reported that this limit is gone. The validator still enforces a 6,000-character limit on description plus narrative effects. In one December 2026 test on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3), so the cut may be looser than reported. A round 6 test went further: a rule placed after character 1,500 of one trait's narrative effects was followed on 4 of the 8 turns after the trait was added, every time together with a rule at character 480 of another trait, and neither appeared after the traits were removed. So in our tests the narrator saw text well past 1,000 characters, as the lifted limit now confirms. Put the rules the narrator must follow first anyway, and keep flavor in the description. Traits, trait categories and the character creator are covered in Character creation.
 
 #### Summary
 
 - Replace multi-turn tallies with fixed teams, a fixed order, per-step story notes, an AI story check on step end (never a recap) advancing a step counter, next-turn announcements, and a final "it is over" note.
 - Date drift stayed away in testing with a lore entry named after the event with the date written out, a day-by-day "days left" table, and short date notes.
 - Never put example values in a rule, and phrase notes as background facts rather than lines to speak.
-- Put rules the narrator must follow first in a trait's narrative effects and keep flavor in the description, given the reported 1,000-character narrator read limit versus the validator's 6,000-character limit.
+- Put rules the narrator must follow first in a trait's narrative effects and keep flavor in the description. The 1,000-character read limit is gone (Dec 14, 2026); the validator's 6,000-character limit remains.
 
 **Read more:** Narrative events, Time and the clock, Character creation, Trigger recipes, Narrator instructions and NPC intents.
 
@@ -18103,10 +18110,11 @@ We have not tested either. Prod and beta notes do not list these fixes yet.
 
 ### AI task instructions and generation settings
 
-_Every aiInstructions task in a blank world with its default size and save limits, plus the generation settings around it: narrator style, story settings, seeds, archetypes, encounters, names, tips, other and location settings._ Verified 2026-12-10.
+_Every aiInstructions task in a blank world with its default size and save limits, plus the generation settings around it: narrator style, story settings, seeds, archetypes, encounters, names, tips, other and location settings._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - Official blank world for each branch: initialGameState.aiInstructions (17 tasks), narratorStyle, storySettings, otherSettings, locationSettings, tipSettings, nameFilterSettings, randomNames, authorSeeds, characterArchetypes, locationArchetypes, regionArchetypes, encounterElements, fetched 2026-12-08 [official]
 - Official OpenAPI description and agent guide for each branch, fetched 2026-12-08: no schema for these settings; worldBackground appears only in image-generation requests [official]
 - Our own POST /validate runs on the starter world, prod, beta and alpha, draft and publish, 2026-12-08: an oversized custom section in each of the 17 tasks, section and task size boundaries, escaped characters, unknown tasks and sections, wrong types, removed fields, a trait's description plus narrative effects, and the example on this page [validator 2026-12-08]
@@ -18188,7 +18196,7 @@ The published limits match what the notes announced: story instructions up to 30
 ##### Instruction text outside aiInstructions
 
 - **Game modes** carry `instructions`, `npcIntentInstructions` (5,000 characters) and `askTheNarratorPrompt`. See Narrator and intents.
-- **Trait narrative effects.** The Voyage team reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`. Our December 2026 tests saw rules after characters 1,040 and 1,500 still followed. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See Getting reliable behavior from the narrator.
+- **Trait narrative effects.** The Voyage team first reported that the narrator reads only the first 1,000 characters of a trait's `traitNarrativeEffects`, then reported on December 14, 2026 that this limit is gone. Our December 2026 tests had already seen rules after characters 1,040 and 1,500 followed. The validator only limits description plus narrative effects together: 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`, our test on all three branches, 2026-12-08). See Getting reliable behavior from the narrator.
 - **Resources** have usage instructions. See the `generateActionInfo` note above.
 
 #### Generation settings
@@ -19081,10 +19089,11 @@ This validated at the draft and publish stages on prod, beta and alpha, with 0 e
 
 ### Glossary of Voyage terms
 
-_Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more._ Verified 2026-12-10.
+_Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - This wiki's articles linked from each term, each verified on the date shown on its own page [not yet tested]
 - Official agent guide for each branch, component table, world edit loop, revision history and game modes sections, fetched 2026-12-08 [official]
 - Starter world records and blank-world settings for production, 2026-12-08 [validator 2026-12-08]
@@ -19326,7 +19335,7 @@ The empty `"Template": {}` component that marks world definitions such as items,
 A `Trait` is a character option with a `description`, `traitNarrativeEffects`, and links to skills, attributes, resources, starting items, and abilities. Traits are grouped in trait categories (`TraitCategory`, with `maxSelections`). See Trait and TraitCategory.
 
 **Trait narrative effects**:
-The narrator-facing text of a trait, in `traitNarrativeEffects`. As reported by the Voyage team, the narrator reads only its first 1,000 characters (our tests saw later rules followed), while the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See Getting reliable behavior from the narrator.
+The narrator-facing text of a trait, in `traitNarrativeEffects`. The narrator is no longer limited to its first 1,000 characters (Voyage team, Dec 14, 2026), and the validator allows 6,000 for description plus narrative effects at publish (9,000 in a draft). See Getting reliable behavior from the narrator.
 
 **Transform**:
 On alpha and beta (v39), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out. A `Transform` on any other entity is refused before validation on both branches (on beta since revision 4, December 10). On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See Building and saving a world and Scene objects.
@@ -19949,10 +19958,11 @@ Both blocks together, added to the starter world, validated with no errors or wa
 
 ### Limits
 
-_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-09.
+_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-14.
 
 Evidence:
 
+- Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet [patch note, untested]
 - Voyage patch notes, Jun-Dec 2026 (linked per row) [patch note, untested]
 - Official agent guide and Creator API description, Dec 2026 [official]
 - Validator responses and live testing, Oct-Dec 2026 [validator 2026-12]
@@ -20018,7 +20028,7 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | Item `name` | 120 characters at publish, 180 in a draft | Our validator test, 2026-12-08 (Items) |
 | Item description, and item Media Content (such as a book's text) | 4,000 characters each at publish; the description is also checked in a draft, at 6,000 | Prod, November 9; Items |
 | Trait description plus narrative effects | 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`) | Our validator test, 2026-12-08; Narrator reliability |
-| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team; in our tests rules after character 1,040 and after character 1,500 were still followed | Narrator reliability |
+| Trait narrative effects the narrator reads | no longer cut at 1,000 characters (Voyage team, Dec 14, 2026); in our earlier tests rules after character 1,040 and 1,500 were already followed. The 6,000-character validator total for description plus narrative effects still applies | Narrator reliability |
 | One World Lore entry's `text` | 4,000 characters at publish, 6,000 in a draft (`game-state.limit.world-lore-text`) | Our validator test, 2026-12-08 |
 | One NPC record | 8,000 characters at publish, 12,000 in a draft, counted over the whole record, not one field (`game-state.limit.npc`) | Our validator test, 2026-12-08 |
 | NPC type `description` | 8,000 characters at publish, 12,000 in a draft (`game-state.limit.npc-type-description`) | Our validator tests, 2026-12-08 and 2026-12-09 |

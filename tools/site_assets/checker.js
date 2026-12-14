@@ -845,7 +845,6 @@
     }
 
     // Traits.
-    const longNarrative = [];
     const overLimit = [];
     for (const id of byComponent.Trait || []) {
       const t = entities[id].components.Trait;
@@ -853,12 +852,9 @@
       const narrative = typeof t.traitNarrativeEffects === 'string' ? t.traitNarrativeEffects.length : 0;
       const description = typeof t.description === 'string' ? t.description.length : 0;
       if (description + narrative > 6000) overLimit.push(label(id) + ': ' + (description + narrative).toLocaleString('en-US') + ' characters');
-      else if (narrative > 1000) longNarrative.push(label(id) + ': ' + narrative.toLocaleString('en-US') + ' characters');
     }
     if (overLimit.length) add('error', 'traits', plural(overLimit.length, 'trait') + ' over the 6,000-character limit',
       'The validator limits description plus narrative effects to 6,000 characters.', overLimit);
-    if (longNarrative.length) add('warning', 'traits', plural(longNarrative.length, 'trait') + ' with narrative effects over 1,000 characters',
-      'The narrator reads only the first 1,000 characters of a trait’s narrative effects. Put the rules it must follow first.', longNarrative);
 
     checkTyped({state, entities, ids, byComponent, branchKey, label, nameOf, add, reads});
 

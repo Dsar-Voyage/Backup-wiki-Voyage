@@ -2,8 +2,9 @@
 title: "Designing traits"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Validator probes of empty Trait and TraitCategory components on prod, beta and alpha, fetched 2026-12-08"
   - "POST /validate on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: a trait chain with unlockedBy, excludedBy and a characterLevel requirement; a trait requirement; a trait gated by a story start id; a trait listed in no category, in a premade and in the level-up pool; player-traits add, remove and set with a list; an empty trait category"
   - "POST /validate, 2026-12-09, prod: a maxSelections field inside a subcategory (unknown-field warning); empty traits and subcategories (valid)"
@@ -191,11 +192,13 @@ What we know from play and the notes:
 
 In round 6 (December 2026, prod): `set` with a list replaced every trait the character had, `remove` by id took one off, and `add` with a list added each. The `player-traits` condition matched a trait id with `contains`; the trait's name never matched.
 
-## Narrative effects and the 1,000-character read
+## Narrative effects: room for real mechanics
 
 `traitNarrativeEffects` is the text the narrator gets about the trait. The validator limits `description` plus `traitNarrativeEffects` together to 6,000 characters at publish and 9,000 in a draft (`game-state.limit.trait-text-total`).
 
-The Voyage team reported that the narrator reads only the first 1,000 characters of narrative effects. Our tests do not bear that out. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). In a round 6 test, a rule after character 1,500 of one trait was followed on 4 of the 8 turns after the trait was added, always together with a rule at character 480 of another trait, and neither came back after the traits were removed. So the narrator saw text well past 1,000 characters in our tests. The reported limit may still apply elsewhere, so:
+The Voyage team had reported that the narrator reads only the first 1,000 characters of narrative effects. On December 14, 2026 the team reported that this read limit is gone. That matches our tests. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). In a round 6 test, a rule after character 1,500 of one trait was followed on 4 of the 8 turns after the trait was added, always together with a rule at character 480 of another trait, and neither came back after the traits were removed. So the narrator saw text well past 1,000 characters in our tests.
+
+The validator total above still applies, so a trait can now carry real mechanics within 6,000 characters for card and narrative effects together: how it is used, what it costs, how it grows, how it fails, what counters it, and how the world reacts. Every trait a character has is read each turn, so budget the whole build as well as each trait. Tie growth and costs to things the game tracks (level, skills, statuses, triggers). The narrator cannot keep a count over many turns ([Getting reliable behavior from the narrator](../engine/narrator-reliability.md)). When you write long narrative effects:
 
 - Put the rules the narrator must follow early, most important first.
 - Keep flavor for players in `description`.
@@ -232,7 +235,7 @@ Trait and trait category fields, and every validator answer on this page, were t
 - A class is a category whose traits grant abilities and unlock later categories.
 - Traits only the story should grant belong in no category; they validate there, in premades and in the level-up pool.
 - `player-traits` adds, removes or sets traits by id; all three are tested on v38 (`set` replaces every trait). Use typed triggers for records added by a save.
-- Put narrator rules early in narrative effects. The Voyage team reported a 1,000-character read, but our tests saw rules after 1,040 and 1,500 followed.
+- Narrative effects are no longer cut at 1,000 characters (Voyage team, Dec 14, 2026); the validator's 6,000-character total for card plus narrative effects still applies. Put the narrator's rules first.
 - Traits in `levelUpTraitPool` were offered at level-up picks under "Unlockable Traits" (round 6).
 
 **Read more:** [Character creation](../guides/character-creation.md), [Story starts and openings](../guides/story-starts.md), [Levels, XP, abilities and resources](../reference/progression.md), [Trigger recipes](../guides/trigger-recipes.md), [Working with the v38 entity format](../guides/v38-entities.md), [Getting reliable behavior from the narrator](../engine/narrator-reliability.md).

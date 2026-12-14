@@ -2,8 +2,9 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
   - "Official agent guide and Creator API description, Dec 2026"
   - "Validator responses and live testing, Oct-Dec 2026"
@@ -70,7 +71,7 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | Item `name` | 120 characters at publish, 180 in a draft | Our validator test, 2026-12-08 ([Items](items.md#required-fields)) |
 | Item description, and item Media Content (such as a book's text) | 4,000 characters each at publish; the description is also checked in a draft, at 6,000 | [Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084); [Items](items.md#required-fields) |
 | Trait description plus narrative effects | 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`) | Our validator test, 2026-12-08; [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html) |
-| Trait narrative effects the narrator reads | the first 1,000 characters, as reported by the Voyage team; in our tests rules after character 1,040 and after character 1,500 were still followed | [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html) |
+| Trait narrative effects the narrator reads | no longer cut at 1,000 characters (Voyage team, Dec 14, 2026); in our earlier tests rules after character 1,040 and 1,500 were already followed. The 6,000-character validator total for description plus narrative effects still applies | [Narrator reliability](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html) |
 | One World Lore entry's `text` | 4,000 characters at publish, 6,000 in a draft (`game-state.limit.world-lore-text`) | Our validator test, 2026-12-08 |
 | One NPC record | 8,000 characters at publish, 12,000 in a draft, counted over the whole record, not one field (`game-state.limit.npc`) | Our validator test, 2026-12-08 |
 | NPC type `description` | 8,000 characters at publish, 12,000 in a draft (`game-state.limit.npc-type-description`) | Our validator tests, 2026-12-08 and 2026-12-09 |

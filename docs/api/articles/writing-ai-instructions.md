@@ -135,7 +135,7 @@ In a full-document save, a task you send with only `custom` replaces the whole t
 
 - **The narrator style and world background** sit in `narratorStyle` and `storySettings`, counted as plain characters ([reference](ai-instructions.md#generation-settings)).
 - **Game modes** carry `instructions`, `npcIntentInstructions` and `askTheNarratorPrompt` ([Game modes and difficulty](game-modes.md)).
-- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules early ([Designing traits](designing-traits.md#narrative-effects-and-the-1-000-character-read)).
+- **Trait narrative effects** reach the narrator for characters who hold the trait; keep rules early ([Designing traits](designing-traits.md#narrative-effects-room-for-real-mechanics)).
 - **Story notes from triggers** add one-turn instructions ([Trigger recipes](trigger-recipes.md)).
 
 ## Not yet tested in play

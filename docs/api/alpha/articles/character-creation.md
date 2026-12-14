@@ -2,8 +2,9 @@
 title: "Character creation"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-14
 evidence:
+  - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08"
   - "Validator probes of empty Trait, TraitCategory, PremadeCharacter and StoryStart components, and broken-link probes of the starter world, fetched 2026-12-08"
   - "POST /validate of the starter world with added premade, story start, trait and category fields, draft and publish stages, all three branches, 2026-12-08 (nothing saved)"
@@ -146,7 +147,7 @@ In v38, records you add can get server-generated ids that differ per world, and 
 - **Broken links still validate.** A missing id in a trait, category or story start draws only a warning, and the world stays valid at both stages. A missing id in `PremadeCharacter.traits` draws nothing at all, so check it by hand.
 - **Add the premade's traits first.** In December 2026, a full-document save added new traits and a premade that listed them under their temporary keys. The server rewrote other references to the new ids, but not the premade's `traits`, and the save failed with 400 "Create the entity first". Saving the traits first, reading back their ids, then adding the premade worked. The official guide says keys that are already valid 8-character ids are kept. We have not tested whether that avoids this case.
 - **Premade attributes are capped.** A premade attribute above `maxStartingAttribute` is a validation error (`game-state.invariant.premade-attribute-cap`) at draft and publish on all three branches. Lower the value or raise the cap. Studio has pointed this out since [Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037). Published worlds and running games are not changed.
-- **Put the rules early in narrative effects.** As reported by the Voyage team, the narrator reads only the first 1,000 characters of `traitNarrativeEffects`, though the validator allows 6,000 for description plus narrative effects. Our December 2026 tests saw rules after character 1,040 (2 of 6 turns) and after character 1,500 (4 of 8 turns) still followed, so the cut, if there is one, is later. Put the rules first anyway. See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html#ordering-trait-narrative-effects).
+- **Put the rules early in narrative effects.** The Voyage team reported on December 14, 2026 that the narrator no longer reads only the first 1,000 characters of `traitNarrativeEffects`; our December tests had already seen rules after character 1,040 (2 of 6 turns) and 1,500 (4 of 8 turns) followed. The validator still allows 6,000 for description plus narrative effects, so traits can now carry real mechanics. Put the rules first anyway. See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html#ordering-trait-narrative-effects).
 - **An empty `locations` list leaves the start to chance.** The blank world's `Random` start has empty `locations`. In a test world, a start like it opened in an arbitrary region. Give it a curated list if that matters.
 - **Customizing premades had bugs.** Customizing a premade lost its original traits until [Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964). Changing a premade's traits blocked the start until [Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037). If a player reports either, ask which branch they play on.
 
