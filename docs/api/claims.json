@@ -8,9 +8,9 @@
   },
   "counts": {
     "tested": 2606,
-    "validator": 2968,
-    "official": 889,
-    "patch": 279,
+    "validator": 2987,
+    "official": 891,
+    "patch": 280,
     "survey": 176,
     "untested": 454
   },
@@ -26836,6 +26836,28 @@
       "page": "articles/safe-saves.html",
       "item": "safe-saves",
       "section": "Evidence",
+      "text": "Daily refresh and POST /validate, 2026-12-15: production's and beta's blank worlds are v39 compatibility revision 9 and alpha's is revision 11, and production's agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha with 0 errors and 0 warnings (6 runs); nothing was saved",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/safe-saves.html",
+      "item": "safe-saves",
+      "section": "Evidence",
+      "text": "Maintainer report from a world builder on beta, Dec 2026: lore records saved without the empty WorldLore component validated but were not stored",
+      "evidence": "validator",
+      "date": "2026-12",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/safe-saves.html",
+      "item": "safe-saves",
+      "section": "Evidence",
       "text": "A publish from an old-layout backup that validated with warnings only but stored four collections empty, Nov 2026",
       "evidence": "validator",
       "date": "2026-11",
@@ -27071,6 +27093,17 @@
       "evidence": "patch",
       "date": "2026-12-14",
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/publish-checklist.html",
+      "item": "publish-checklist",
+      "section": "Evidence",
+      "text": "Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 (beta 9, alpha 11) and the v39 starter world validated on all three; lore, voices, trait categories, narrative events, skills and resources need Name and Description (see Building and saving a world)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },
@@ -27746,6 +27779,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/character-creation.html",
+      "item": "character-creation",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the story start example in the prod shape (valid on prod and beta at draft and publish, invalid on alpha: \"StoryStart requires Name.\", \"StoryStart requires Description.\") and in the alpha shape with Name, Description and StartingItems (valid on alpha, invalid on prod and beta); trait categories with name and description in Name and Description; Beta patch notes of December 14, 2026 (2.67.0)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/contributing.html",
       "item": "contributing",
       "section": "Evidence",
@@ -27900,6 +27944,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/designing-traits.html",
+      "item": "designing-traits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the trait chain with its two categories named in Name.name and described in Description.text, draft and publish, 0 errors and 0 warnings; the same chain with name and description inside TraitCategory failed (\"TraitCategory requires Name.\"); subcategories, a maxSelections inside a subcategory (unknown-field warning), an empty traits list and a 501-character Name.name (publish) gave the same answers on all three; Beta patch notes of December 14, 2026 (2.67.0)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/revisions-and-trash.html",
       "item": "revisions-and-trash",
       "section": "Evidence",
@@ -28006,6 +28061,17 @@
       "evidence": "patch",
       "date": "2026-12-10",
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/revisions-and-trash.html",
+      "item": "revisions-and-trash",
+      "section": "Evidence",
+      "text": "Daily refresh, 2026-12-15: production's blank world, agent guide and OpenAPI contract read as v39 revision 9, matching beta's (alpha's blank world was revision 11)",
+      "evidence": "official",
+      "date": "2026-12-15",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },
@@ -28193,6 +28259,39 @@
       "evidence": "patch",
       "date": "2026-12-10",
       "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the v39 faction, the lore entry and the NPC type examples on this page; the v38 faction shape, an empty Faction, detailType, a bad factionType, a FactionPresence id that does not exist, a factions list in Region, FactionPresence on an area and a faction name in NPC.faction; lore in the old name/text shape, without the WorldLore component (with and without a mod listed), without Name, with hiddenInfo, with an empty or duplicate name; the prod NPC type shape on alpha and the alpha shape on prod and beta, an empty NPCType, a capitalized damage type and tier on the alpha shape",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "Maintainer report from a world builder on beta, Dec 2026: a full-document save of lore records without the empty WorldLore component validated but stored no lore",
+      "evidence": "validator",
+      "date": "2026-12",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "Beta patch notes of December 14, 2026 (2.67.0): world lore and other records use the same file format as places and factions",
+      "evidence": "patch",
+      "date": "2026-12-14",
+      "branch": "beta",
       "engine": null,
       "retest_due": false
     },
@@ -28417,6 +28516,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/items.html",
+      "item": "items",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the shop and the reward records with the event title in Name.name, draft and publish, 0 errors and 0 warnings; the event with the old title field failed (\"NarrativeEvent requires Name.\"); a skill's StartingItems component with a missing item id drew the invalid-reference warning",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/map-art.html",
       "item": "map-art",
       "section": "Evidence",
@@ -28533,6 +28643,17 @@
       "text": "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform",
       "evidence": "validator",
       "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/map-art.html",
+      "item": "map-art",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the v39 region on this page with SceneImages.map at grid cell 1, -1 validated at draft and publish with 0 errors and 0 warnings; without a crop it failed with the Expecting { focus ... } message on all three; on prod a Location Transform.position x of 50 validated cleanly and 51 or -51 drew invalid-map (outside the containing region's bounds)",
+      "evidence": "validator",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -28758,6 +28879,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/narrative-events.html",
+      "item": "narrative-events",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the minimal-record probes repeated with the title in Name.name, the old title field, a record without Name, targetTurns as a string, completionCondition and Order; the complete example at draft and publish, 0 errors and 0 warnings on all three; Beta patch notes of December 14, 2026 (2.67.0)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/narrator-and-intents.html",
       "item": "narrator-and-intents",
       "section": "Evidence",
@@ -28888,6 +29020,17 @@
       "branch": "beta",
       "engine": null,
       "retest_due": true
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on prod, beta and alpha, 2026-12-15 (prod and beta at v39 compatibility revision 9, alpha at revision 11), inside the full starter world: the v39 hidden location with its reveal trigger, the location alone, the known-entity condition and the two location-move triggers were valid with 0 errors and 0 warnings at draft and publish on all three (24 runs); the v38 location failed at draft on all three (6 errors: Expecting LocationRole, Location requires Place); 30 effect, condition and Discovery probes at draft gave the same answers on all three branches (Discovery.hidden outside a Location and Discovery on an Area or NPC failed with game-state.invariant.spatial-edit unless the world listed a mod; NPC.initialKnown validated); nothing was saved",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "articles/places.html",
@@ -29256,6 +29399,17 @@
       "page": "articles/realms.html",
       "item": "realms",
       "section": "Evidence",
+      "text": "POST /validate on prod, beta and alpha, 2026-12-15 (prod and beta at v39 compatibility revision 9, alpha at revision 11), inside the full starter world: the v39 second realm (realm, region, location and area) alone, with the realm-travel trigger and with the per-realm story trigger was valid with 0 errors and 0 warnings at draft and publish on all three (18 runs); the v38 second realm failed at draft on all three (25 errors, among them Expecting EmptyPlaceRole and Realm requires Place); probes at draft gave the same answers on all three: party-realm given a region id and a realm name (invalid-reference warnings), an instructions field on Realm (Expecting EmptyPlaceRole), a region with no parentRealm (place-parent warning) and with a missing parentRealm (two errors); nothing was saved",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/realms.html",
+      "item": "realms",
+      "section": "Evidence",
       "text": "Official agent guide for each branch (component table: Realm, Region, Location, Area), fetched 2026-12-08",
       "evidence": "official",
       "date": "2026-12-08",
@@ -29369,6 +29523,17 @@
       "text": "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform",
       "evidence": "validator",
       "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/region-maps.html",
+      "item": "region-maps",
+      "section": "Evidence",
+      "text": "POST /validate on prod, beta and alpha, 2026-12-15 (prod and beta at v39 compatibility revision 9, alpha at revision 11), inside the full starter world: the v39 region with SceneImages, Secrets, NPCLevelRange and FactionPresence was valid with 0 errors and 0 warnings at draft and publish on all three; the v38 region failed at draft on all three (7 errors: Expecting RegionRole, Region requires Place); the place mistake probes (parents, gridPosition, two regions in one cell, entryAreaId, FactionPresence, the old areas map, a realm without Place, Transform on a realm, region, faction or area, a Location Transform.position new and existing at draft and publish, CircleCollider2D on an Area, the same with an entry in mods) gave the same answers on all three branches; a Location with Transform.position now validated (it had failed spatial-edit on December 9-10); a mods entry must be an object with shortId and version; nothing was saved",
+      "evidence": "validator",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -29689,6 +29854,17 @@
       "evidence": "patch",
       "date": "2026-12-10",
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/story-starts.html",
+      "item": "story-starts",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the three starts on this page (the third with its trigger) validated at draft and publish on prod and beta with 0 errors and 0 warnings and failed on alpha (\"StoryStart requires Name.\", \"StoryStart requires Description.\"); the alpha versions with Name, Description and StartingItems validated on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at ...StoryStart...name\")",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },
@@ -30947,6 +31123,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/skill-checks.html",
+      "item": "skill-checks",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): a Skill with its name and description in Name and Description, with and without Template, draft and publish, 0 errors and 0 warnings; a trait raising it; the old name/description/startingItems shape and a skill without Description failed; an empty name, type social, attribute Dexterity and a StartingItems component with a missing item id gave the answers in the table; Beta patch notes of December 14, 2026 (2.67.0)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/scene-strip.html",
       "item": "scene-strip",
       "section": "Evidence",
@@ -31533,6 +31720,28 @@
       "page": "articles/orphan-areas.html",
       "item": "orphan-areas",
       "section": "Evidence",
+      "text": "POST /validate on prod, beta and alpha, 2026-12-15 (prod and beta at v39 compatibility revision 9, alpha at revision 11), inside the full starter world: the v39 area example was valid with 0 errors and 0 warnings at draft and publish on all three; the v38 location and area failed at draft on all three (15 errors, among them Expecting LocationRole and Expecting AreaRole); an area with no parentLocation (draft and publish), used as an NPC's currentArea and in a story start's locationAreas, with a missing parentLocation, with a region as parentLocation, the starter's entry area with no parentLocation and the old areas map in Location gave the same codes and messages on all three; a top-level unassignedAreas list was refused with 400 invalid_game_state on all three (the message names compatibility revision 9 on prod and beta, 11 on alpha); nothing was saved",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/orphan-areas.html",
+      "item": "orphan-areas",
+      "section": "Evidence",
+      "text": "Official agent guide for each branch in this wiki's sources, refresh of 2026-12-15: production's guide matches beta's (Area.parentLocation; Area replaces the old areas list)",
+      "evidence": "official",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/orphan-areas.html",
+      "item": "orphan-areas",
+      "section": "Evidence",
       "text": "Official agent guide for each branch, fetched 2026-12-08: the component table (Area replaces the old unassignedAreas list) and the rule that every Area must be listed by a location (prod, beta) or name its location in Transform.parentId (alpha, compatibility revision 2)",
       "evidence": "official",
       "date": "2026-12-08",
@@ -31926,6 +32135,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/glossary.html",
+      "item": "glossary",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15: a narrative event with its title in Name.name validated and one with the old title field failed (\"NarrativeEvent requires Name.\"); lore without the empty WorldLore component failed (spatial-edit) unless the world listed a mod",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/image-settings.html",
       "item": "image-settings",
       "section": "Evidence",
@@ -32087,6 +32307,17 @@
       "evidence": "patch",
       "date": null,
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/progression.html",
+      "item": "progression",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the Resource with its name and description in Name and Description and the trigger examples, draft and publish, 0 errors and 0 warnings; a Resource with the old name field failed (\"Resource requires Name.\"); a Resource without Description validated; Beta patch notes of December 14, 2026 (2.67.0)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },
@@ -32691,6 +32922,17 @@
       "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-08: a World Voice with tags, with tags as a string, with an exact: voiceTag, and with wrong-typed effects (the validator prints each effect's type); a semitones value of 999 and speed 50 on prod",
       "evidence": "validator",
       "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/voices.html",
+      "item": "voices",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the two World Voices on this page with the name in Name.name validated at draft and publish with 0 errors and 0 warnings; a voice with the old label field failed on all three (\"WorldVoice requires Name.\", game-state.entity.invariant, plus an unknown-field warning for label), as did an empty WorldVoice; tags as a string, exact: in voiceTag, a missing worldVoiceId and speed 50 with semitones 999 gave the same answers as on 2026-12-08; Beta patch notes of December 14, 2026 (2.67.0)",
+      "evidence": "validator",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false

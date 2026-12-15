@@ -2,13 +2,14 @@
 title: "Levels, XP, abilities and resources"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-15
 evidence:
   - "Official blank world for each branch (progressionSettings, combatSettings, aiInstructions.generateLearnedAbilities, the health Resource), fetched 2026-12-08"
   - "Validator probes of empty Ability and Resource components, and the effect and condition shapes from the trigger probes, fetched 2026-12-08"
   - "POST /validate of the starter world with the records, settings and triggers shown here, draft and publish stages, all three branches, 2026-12-08 (nothing saved)"
   - "Field survey of real worlds (Ability, Resource, NPC tier, progressionSettings, combatSettings)"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 20 to Dec 5), Beta (Jun 4 to Jul 10), Alpha (May 7 to Dec 1)"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the Resource with its name and description in Name and Description and the trigger examples, draft and publish, 0 errors and 0 warnings; a Resource with the old name field failed (\"Resource requires Name.\"); a Resource without Description validated; Beta patch notes of December 14, 2026 (2.67.0)"
   - "Live play of test worlds, Sep and Nov 2026 (level-up rewards, ability requirements and cooldowns, XP pace, Level Up cards)"
   - "POST /validate gap probes, 2026-12-08, prod, beta and alpha: combatSettings sent as a number on prod (the validator prints its type), 54 guessed setting names in combatSettings on all three branches (only abilityLearningInterval is a real field), abilityLearningInterval values 5, 0, -1 and 1.5 with and without tiers, and player-level effects with a string or object value"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: player-level add 4 and set 25 mid-game each showed one Level Up card listing all levels gained; a skill level-up gave 174 XP to the skill and the character with charXPPerSkillLevel 7; maxAttributeValue 20 capped a set of 40; locationDiscoveryXP 37 gave 37 XP at the opening; known-entity gave no XP"
@@ -154,11 +155,11 @@ Other notes on learned abilities:
 
 ### The Resource record
 
-A [`Resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Resource.html) is a world definition (the old list name was `resourceSettings`). Its id is what triggers, traits and requirements reference.
+A [`Resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Resource.html) is a world definition (the old list name was `resourceSettings`). Its id is what triggers, traits and requirements reference. Since Voyage 2.67 its name and player-facing description sit in the shared `Name` and `Description` components ([Beta, December 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-4e83a4980a46)); on December 15, 2026 the agent guides of all three branches list `Name` as required for `Resource` and `Description` as optional.
 
 | Field | Required | Shape | Notes |
 | --- | --- | --- | --- |
-| `name` | yes | string | |
+| `Name.name` | yes | string | In the `Name` component. A Resource with the old `name` field failed on all three branches on December 15, 2026 with "Resource requires Name." and unknown-field warnings. |
 | `initialValue`, `maxValue` | yes | numbers | |
 | `rechargeRate` | yes | integer | `0.5` fails with "Expecting Int". A negative value such as `-4` validated. |
 | `restRechargeMultiplier` | yes | number | `0` validated. |
@@ -166,13 +167,13 @@ A [`Resource`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Res
 | `gainPerLevel` | yes | number | |
 | `isHealth` | no | boolean | Marks the health resource. |
 | `usageInstructions` | no | string | Guidance for the AI. |
-| `description` | no | string | Help text for players. |
+| `Description.text` | no | string | Help text for players, in the `Description` component (`description` in `Resource` before 2.67). |
 
 The blank world has one resource, id `health`: `initialValue` and `maxValue` 80, `rechargeRate` 1, `restRechargeMultiplier` 1, color `#ef4444`, `gainPerLevel` 10, `isHealth` true, and about 800 characters of `usageInstructions` under "Health Changes" and "Don't Deduct Health When". In the field survey, all 7 Resource records carry `usageInstructions` and 5 carry `isHealth`.
 
 ### `description` and `usageInstructions`
 
-`description` is what players read from an info icon in character stats, character details and the character creation review ([Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084)). Creator documentation clarified that `description` is player-facing help and `usageInstructions` is guidance for the AI ([Alpha, November 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1568712418807382127)).
+The description (`Description.text` since 2.67) is what players read from an info icon in character stats, character details and the character creation review ([Prod, November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084)). Creator documentation clarified that `description` is player-facing help and `usageInstructions` is guidance for the AI ([Alpha, November 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1568712418807382127)).
 
 In one test world we traced a "health keeps draining" report to the health resource's `usageInstructions`. The turn's resource update followed that text. When a resource moves in ways you don't expect, read its `usageInstructions` first.
 
@@ -238,11 +239,10 @@ These records add a resource and a second ability to the starter world:
 ```json
 {
   "res00001": { "id": "res00001", "components": { "Resource": {
-    "name": "Mana", "initialValue": 20, "maxValue": 20, "rechargeRate": 1,
+    "initialValue": 20, "maxValue": 20, "rechargeRate": 1,
     "restRechargeMultiplier": 1, "color": "#3b82f6", "gainPerLevel": 5, "isHealth": false,
-    "description": "Spent to cast spells.",
     "usageInstructions": "Casting a spell costs 2 to 8 Mana."
-  }, "Template": {} } },
+  }, "Name": { "name": "Mana" }, "Description": { "text": "Spent to cast spells." }, "Template": {} } },
   "abil0002": { "id": "abil0002", "components": { "Ability": {
     "name": "Second Wind", "description": "Catch your breath mid-fight.",
     "requirements": [
@@ -299,11 +299,11 @@ One trigger per family. `athletics`, `survival` and `health` are ids from the bl
 }
 ```
 
-Both blocks together, added to the starter world, validated with no errors or warnings at draft and publish on prod, beta and alpha. Validation shows the records are well formed. It does not prove how they play.
+Both blocks together, added to the starter world, validated with no errors or warnings at draft and publish on prod, beta and alpha (last on December 15, 2026, with the resource's name and description in `Name` and `Description`). Validation shows the records are well formed. It does not prove how they play.
 
 ## Branch differences
 
-- The settings defaults, the Ability and Resource probes, the effect and condition shapes and every validation result on this page are the same on prod, beta and alpha.
+- The settings defaults, the Ability and Resource probes, the effect and condition shapes and every validation result on this page are the same on prod, beta and alpha. On all three, a Resource keeps its name and description in `Name` and `Description` since 2.67 (validated December 15, 2026).
 - Announced on alpha only so far: combat XP without the New Game+ multiplier, health bars following `isHealth`, and the fix for resource ids that differ only by capitalization.
 
 ## Summary
@@ -311,7 +311,7 @@ Both blocks together, added to the starter world, validated with no errors or wa
 - `progressionSettings` sets the curve (default 1,000 XP for level 2, then 400 more per level) and the point, trait-pick and title rewards. In play, the bar counted XP within the level and rewards matched the settings exactly.
 - `combatSettings.tierXPRewards` needs all seven tiers. `abilityTiers` (1 to 10, unique names) needs a valid `defaultTierId`, and `abilityBonus` and `abilityCooldown` stay required. The optional `abilityLearningInterval` (a whole number of turns, 0 or more) sets how often abilities are learned.
 - An Ability needs `name`, `description`, `requirements`, `bonus` and `cooldown`. All requirements are enforced together, and the bonus is withheld during cooldown.
-- A Resource needs seven fields, with an integer `rechargeRate`. `description` is for players and `usageInstructions` is for the AI. Reference ids in their exact case.
+- A Resource needs `Name.name` plus six fields in `Resource`, with an integer `rechargeRate`. `Description.text` is for players and `usageInstructions` is for the AI. Reference ids in their exact case.
 - Effects: `player-level`, `player-experience`, `player-skill`, `player-attribute`, `player-abilities` and `player-resource`. Conditions: `player-level`, `skill-value` and `player-resource`.
 - A world update does not change resources in running games, so test resource changes in a new game.
 

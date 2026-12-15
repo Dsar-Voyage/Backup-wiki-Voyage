@@ -2,7 +2,7 @@
 title: "Narrative events"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-12
+verified: 2026-12-15
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), narrative event title in components.Name.name"
   - "Official draft validator, empty NarrativeEvent component on a blank world, each branch"
@@ -14,6 +14,7 @@ evidence:
   - "Live play in large test worlds, Oct-Nov 2026: stopped events, completion timing, a saved game's event records"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not; an event with a story completion check started and completed on the same turn (turnsActive 1 of 2)"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: narrative-event-status read the state from before that turn's changes; events completed after 0 to 2 turns; two starts in one trigger started neither; an event's onCompleteEffects started the next event the same turn; a narrative-event Next Step showed with an Open active quest button and outlived the event; a quest completed with its event"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the minimal-record probes repeated with the title in Name.name, the old title field, a record without Name, targetTurns as a string, completionCondition and Order; the complete example at draft and publish, 0 errors and 0 warnings on all three; Beta patch notes of December 14, 2026 (2.67.0)"
 summary: "How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends."
 ---
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
@@ -22,11 +23,11 @@ The patch notes introduced them this way: creators can make "multi-turn Narrativ
 
 ## The NarrativeEvent record
 
-A narrative event is a world definition. Keep `"Template": {}` on it, as surveyed worlds do. The agent guide lists `NarrativeEvent` as the component that replaced the old `narrativeEvents` list.
+A narrative event is a world definition. Keep `"Template": {}` on it, as surveyed worlds do. The agent guide lists `NarrativeEvent` as the component that replaced the old `narrativeEvents` list. Since Voyage 2.67 the event's title is its `Name.name`, in a `Name` component next to `NarrativeEvent` ([Beta, December 14](../beta/changelog.html#r-manual-4e83a4980a46)); on December 15, 2026 the agent guides of all three branches list `Name` as required for `NarrativeEvent`.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `title` | string | yes | The event's name |
+| `Name.name` | string | yes | The event's name, in the `Name` component. Before 2.67 it was `NarrativeEvent.title`, which now fails: "NarrativeEvent requires Name." (`game-state.entity.invariant`) plus an unknown-field warning for `title` |
 | `beats` | string | yes | One string, not a list. Surveyed worlds number the beats on separate lines |
 | `targetTurns` | number | no | A string such as `"3"` fails validation |
 | `onCompleteEffects` | list of effects | no | Same shapes as trigger effects; an unknown effect type fails validation |
@@ -35,23 +36,24 @@ Studio has a multiline editor for `beats` ([Prod, August 25](../prod/changelog.h
 
 ### Why the empty-record probe asks for status and turnsActive
 
-The validator's answer for an empty `NarrativeEvent` without `Template` asks for four fields: `title`, `beats`, `status` (`inactive`, `active`, `stopped` or `completed`) and `turnsActive` (number). It also fails the record as `game-state.invariant.unowned-entity`. The field survey shows the opposite: all 299 surveyed events carry `title`, `beats`, `targetTurns` and `onCompleteEffects`, and none carries `status` or `turnsActive`.
+The validator's answer for an empty `NarrativeEvent` without `Template` asks for four fields (in our December 8 probe, before 2.67): `title`, `beats`, `status` (`inactive`, `active`, `stopped` or `completed`) and `turnsActive` (number). It also fails the record as `game-state.invariant.unowned-entity`. The field survey shows the opposite: all 299 surveyed events carry `title`, `beats`, `targetTurns` and `onCompleteEffects`, and none carries `status` or `turnsActive`.
 
-We sent minimal events to `POST /validate` on prod, beta and alpha to settle it. Every branch answered the same way:
+We sent minimal events to `POST /validate` on prod, beta and alpha to settle it, first on December 8 with `title` and again on December 15, 2026 with the title in `Name.name`. Every branch answered the same way, and both runs agreed apart from the title's place:
 
 | Probe | Result |
 | --- | --- |
-| `title` + `beats` + `Template` | valid, no warnings |
+| `Name` + `beats` + `Template` | valid, no warnings |
 | Same, plus `targetTurns` and `onCompleteEffects` | valid, no warnings |
 | Same, plus `status: "inactive"` and `turnsActive: 0` | valid, no warnings |
-| `title` + `beats` + `targetTurns` + `onCompleteEffects`, no `Template` | errors: missing `status`, missing `turnsActive`, unowned entity |
+| `Name` + `beats` + `targetTurns` + `onCompleteEffects`, no `Template` | errors: missing `status`, missing `turnsActive`, unowned entity |
 | Same with `status` and `turnsActive`, no `Template` | error: unowned entity |
-| `Template` and `title` only | error: missing `beats` |
+| `Template` and `Name` only | error: missing `beats` |
+| `beats` + `Template`, no `Name` (December 15) | error: "NarrativeEvent requires Name." |
 | `Template`, `status: 5`, `turnsActive: "x"` | valid, no warnings |
 
 So `status` and `turnsActive` belong to a running event, not to the world record. With `Template`, the validator does not check them at all, even a number in `status`. Without `Template`, it reads the record as a running event and still rejects it as unowned. In a saved game we inspected, each running event carried `status`, `turnsActive` and an `originId` pointing back to its world record, next to the authored fields.
 
-Write world records with `title`, `beats`, `targetTurns`, `onCompleteEffects` and `Template`. Leave `status` and `turnsActive` out.
+Write world records with `Name`, `beats`, `targetTurns`, `onCompleteEffects` and `Template`. Leave `status` and `turnsActive` out.
 
 An unknown field such as `completionCondition` validates with a `game-state.schema.unknown-field` warning: events have no completion condition field.
 
@@ -111,7 +113,7 @@ For quest fields, starting statuses and quest triggers, see [Quests and story ar
 
 ## A complete example
 
-This validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. Build it on the [starter world](../prod/build.html#starter), which holds `npc00001` and `loc00001`.
+This validated with no errors or warnings at the draft and publish stages on prod, beta and alpha on December 15, 2026. Build it on the [starter world](../prod/build.html#starter), which holds `npc00001` and `loc00001`.
 
 - `trig0002` starts the event, accepts the quest and sets its Next Step.
 - `ques0002` completes when `evnt0001` completes, then starts the follow-up event `evnt0002`.
@@ -120,19 +122,17 @@ This validated with no errors or warnings at the draft and publish stages on pro
 ```json
 {
   "evnt0001": { "id": "evnt0001", "components": { "NarrativeEvent": {
-    "title": "The Grey Tide",
     "beats": "1. The sea around Gullhaven turns grey and the nets come up empty.\n2. Worried fishers crowd the Lantern Inn; Mara Venn keeps the peace.\n3. On the last day the color drains from the water and the fish return.",
     "targetTurns": 4,
     "onCompleteEffects": [
       { "type": "write-boolean", "key": "greyTideOver", "operator": "set", "value": true }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "The Grey Tide" }, "Template": {} } },
   "evnt0002": { "id": "evnt0002", "components": { "NarrativeEvent": {
-    "title": "Boats Go Out Again",
     "beats": "1. The first boats leave at dawn.\n2. The docks fill with the day's catch.",
     "targetTurns": 2,
     "onCompleteEffects": []
-  }, "Template": {} } },
+  }, "Name": { "name": "Boats Go Out Again" }, "Template": {} } },
   "ques0002": { "id": "ques0002", "components": { "Quest": {
     "name": "Weather the Grey Tide", "questSource": "npc00001", "questLocation": "loc00001",
     "creationTick": 0, "detailType": "basic", "status": "hidden",
@@ -196,13 +196,13 @@ Beats guide the narrator and NPC intents, so they interact with your other AI in
 
 ## Branch differences
 
-On alpha, the [December 11](../alpha/changelog.html#r-1581116909519372369) notes move the event title to `components.Name.name` and the details to `components.NarrativeEvent.beats`, `components.NarrativeEvent.targetTurns` and `components.NarrativeEvent.onCompleteEffects`. Existing titles carry over. We have not tested this shape yet.
+The [Alpha, December 11](../alpha/changelog.html#r-1581116909519372369) notes moved the event title to `components.Name.name` and kept the details in `components.NarrativeEvent.beats`, `components.NarrativeEvent.targetTurns` and `components.NarrativeEvent.onCompleteEffects`; existing titles carry over. Beta followed with 2.67.0 ([Beta, December 14](../beta/changelog.html#r-manual-4e83a4980a46)), and on December 15, 2026 the production validator wanted the same shape.
 
-The validator answered every probe in this guide the same way on prod, beta and alpha, and the empty-record probe is identical on all three. Production's stored notes start in August, so the July notes that introduced events and recurring events appear only in the beta and alpha changelogs. Alpha's newest notes change when story-based quest checks run ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)); see [Quests and story arcs](../guides/quests-and-arcs.md#branch-differences). We have not tested whether that touches quests that complete on an event.
+The validator answered every probe in this guide the same way on prod, beta and alpha, on December 8 and again on December 15, and the empty-record probe is identical on all three. Production's stored notes start in August, so the July notes that introduced events and recurring events appear only in the beta and alpha changelogs. Alpha's newest notes change when story-based quest checks run ([Alpha, December 7](../alpha/changelog.html#r-1579652217672040462)); see [Quests and story arcs](../guides/quests-and-arcs.md#branch-differences). We have not tested whether that touches quests that complete on an event.
 
 ## Summary
 
-- A `NarrativeEvent` world record needs `title`, `beats` (one string) and `Template`; add `targetTurns` (number) and `onCompleteEffects`.
+- A `NarrativeEvent` world record needs `beats` (one string), a `Name` component with the title (`title` before 2.67 now fails) and `Template`; add `targetTurns` (number) and `onCompleteEffects`.
 - `status` and `turnsActive` are runtime fields. The validator asks for them only when `Template` is missing, and the record still fails as unowned.
 - Start events with the typed `narrative-event-start` effect; no effect stops or completes one.
 - Read them with `narrative-event-status` and the values `inactive`, `active`, `stopped`, `completed`.

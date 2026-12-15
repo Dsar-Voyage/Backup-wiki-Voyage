@@ -383,7 +383,7 @@ Our results, December 9, 2026. Each step's world held all the steps before it.
 | Each of steps 2 to 7 | valid | valid | valid | valid | valid | valid |
 | Final world | valid | valid | valid | valid | valid | valid |
 
-Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. These runs were on December 9, when beta still used the v38 layout. Since beta moved to v39, the refresh of December 10 validated the final world with the v39 places on beta at both stages, 0 errors and 0 warnings. The mistakes shown in each step gave these answers:
+Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. These runs were on December 9, when beta still used the v38 layout. Since beta moved to v39, the refresh of December 10 validated the final world with the v39 places on beta at both stages, 0 errors and 0 warnings, and since production moved too, the refresh of December 15 did the same on prod, beta and alpha. The mistakes shown in each step gave these answers:
 
 | Mistake | Step | Answer | Branches |
 | --- | --- | --- | --- |
@@ -447,9 +447,9 @@ For a hands-off run, Studio AI Playtests send hosted testers through the world a
 
 ## The final world
 
-This is everything the walkthrough adds on production. Save it as `first-world.json`, using the Copy button. On alpha and beta, use the place records from step 3's v39 section instead of the four production ones.
+This is everything the walkthrough adds, as first written for production's v38 layout. Save it as `first-world.json`, using the Copy button. Since December 15, 2026 every branch uses v39, so replace the four v38 place records with the ones from step 3's v39 section (on alpha, also give the story start the shape from step 5).
 
-The whole world, these records on the blank world, is also a download that is revalidated on every refresh: [prod](../api/prod/examples/first-world-world.json), [beta](../api/beta/examples/first-world-world.json) and [alpha](../api/alpha/examples/first-world-world.json) (beta's and alpha's use the v39 place records). Each is `{"note", "initialGameState"}`; see [Example worlds](../examples.html#first-world).
+The whole world, these records on the blank world, is also a download that is revalidated on every refresh: [prod](../api/prod/examples/first-world-world.json), [beta](../api/beta/examples/first-world-world.json) and [alpha](../api/alpha/examples/first-world-world.json) (all three use the v39 place records since December 15, 2026, and alpha's story start keeps its name and description in `Name` and `Description`). Each is `{"note", "initialGameState"}`; see [Example worlds](../examples.html#first-world).
 
 ```json
 {
@@ -530,10 +530,10 @@ with open("world.json", "w", encoding="utf-8") as f:
 ## Summary
 
 - Start from a fresh `GET /worlds/{shortId}` on production, keep the `ETag`, and keep every record you did not add.
-- Add records under 8-character ids, link them by id, list each area in its location's `areas`, and give every world definition `"Template": {}`.
+- Add records under 8-character ids, link them by id, give each area its location in `Area.parentLocation` (v39; in v38 the location listed it in `areas`), and give every world definition `"Template": {}`.
 - Check with the [World checker](../checker.html), then `POST /validate` at draft and publish. Read the warnings, not only `valid`.
 - Save with `PUT` and `If-Match`, download again and count your records.
 - Test in a new game, and check the opening, a keyword turn, the narrator style, private chat and the map.
-- On alpha and beta, places use the v39 layout; everything else in this walkthrough is the same. Production still uses v38.
+- All three branches use the v39 place layout (production since December 15, 2026); use the places from step 3's v39 section. On alpha, a story start also keeps its name and description in `Name` and `Description`.
 
 **Read more:** [Building and saving a world](../guides/save-a-world.md), [Working with the v38 entity format](../guides/v38-entities.md), [Story starts](../guides/story-starts.md), [Trigger recipes](../guides/trigger-recipes.md), [Before you publish](../guides/publish-checklist.md), [Troubleshooting](../guides/troubleshooting.md).

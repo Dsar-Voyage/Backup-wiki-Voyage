@@ -2,7 +2,7 @@
 title: "Skill checks, success tiers and skills"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-12
+verified: 2026-12-15
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), skill Name, Description and StartingItems components; successful social checks stop hostile NPC actions that turn"
   - "Official blank world for each branch (successLevelSettings, skillSettings, attributeSettings, the seven blank-world Skill records), fetched 2026-12-08"
@@ -16,6 +16,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: successBonus 50 gave four critical-success attacks and -50 gave critical failure and mixed results; no damage line names it"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: skill-value read 0 for an untrained skill and 6 for a trained one with +5 gloves; maxSkillLevel 25 capped a set of 40; baseXPFromSkillUpgrade 77 was the fixed part of skill level-up XP"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): a Skill with its name and description in Name and Description, with and without Template, draft and publish, 0 errors and 0 warnings; a trait raising it; the old name/description/startingItems shape and a skill without Description failed; an empty name, type social, attribute Dexterity and a StartingItems component with a missing item id gave the answers in the table; Beta patch notes of December 14, 2026 (2.67.0)"
 summary: "How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls."
 ---
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
@@ -141,17 +142,19 @@ This trigger validated at draft and publish on prod, beta and alpha:
 
 ## Skill records
 
-A [`Skill`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Skill.html) is a world definition in the `entities` table. The validator probe of an empty Skill requires five fields:
+A [`Skill`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Skill.html) is a world definition in the `entities` table. Since Voyage 2.67 its name and description sit in the shared `Name` and `Description` components, and its starting items in an optional `StartingItems` component ([Beta, December 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-4e83a4980a46); [Alpha, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369)). On December 15, 2026 the agent guides of all three branches list `Name` and `Description` as required for `Skill` and `StartingItems` as optional, and the validator agreed on every branch:
 
 | Field | Shape | What the validator checks |
 | --- | --- | --- |
-| `name` | string | Required. An empty string still validated. |
+| `Name.name` | string | Required: "Skill requires Name." (`game-state.entity.invariant`) without the component. An empty string still validated. |
 | `attribute` | string | Must be one of `attributeSettings.attributeNames`, matched exactly: `"Dexterity"` and `"luck"` drew the warning `game-state.invariant.invalid-choice`. |
 | `type` | string | Any string validated, including `"social"` and `""`. The blank world uses `"utility"`, and `skillSettings.skillTypeDifficultyBonus` has keys `none`, `magic`, `combat` and `utility`. |
-| `description` | string | Required. |
-| `startingItems` | `[{ "item": id, "quantity": number }]` | Required, may be empty. A missing item id is a warning, `game-state.invariant.invalid-reference`. |
+| `Description.text` | string | Required: "Skill requires Description." without it. |
+| `StartingItems.items` | `[{ "item": id, "quantity": number }]` | Optional component. A missing item id is a warning, `game-state.invariant.invalid-reference`. |
 
-The starter world used for this wiki's examples adds no skills, but the blank world it builds on has seven. Each has an id equal to its lowercase name, type `utility` and no starting items:
+`attribute` and `type` stay in the `Skill` component. Before 2.67, `name`, `description` and `startingItems` were fields of `Skill` too. A skill still written that way fails at draft on all three branches with "Skill requires Name." and "Skill requires Description." and draws an unknown-field warning for each old field.
+
+The starter world used for this wiki's examples adds no skills, but the blank world it builds on has seven. Each has an id equal to its lowercase name in `Name.name`, type `utility`, a `Description` and no `StartingItems`:
 
 | Skill id | Attribute |
 | --- | --- |
@@ -163,21 +166,20 @@ The starter world used for this wiki's examples adds no skills, but the blank wo
 | `persuasion` | charisma |
 | `survival` | constitution |
 
-In the field survey, all 250 skills in 2 real worlds have these five fields. A world may publish with up to 250 skill definitions (see [Limits](limits.md)).
+In the field survey (read before 2.67), all 250 skills in 2 real worlds had the five fields of the old shape. A world may publish with up to 250 skill definitions (see [Limits](limits.md)).
 
-This minimal skill validated at draft and publish on prod, beta and alpha. It also validated without `"Template": {}`, but keep it, as with every world definition (see [Building and saving a world](save-a-world.md)).
+This minimal skill validated at draft and publish on prod, beta and alpha on December 15, 2026, with 0 errors and 0 warnings. It also validated without `"Template": {}`, but keep it, as with every world definition (see [Building and saving a world](save-a-world.md)).
 
 ```json
 "skil0001": {
   "id": "skil0001",
   "components": {
     "Skill": {
-      "name": "Seamanship",
       "attribute": "dexterity",
-      "type": "utility",
-      "description": "Handling boats, knots and rigging.",
-      "startingItems": []
+      "type": "utility"
     },
+    "Name": { "name": "Seamanship" },
+    "Description": { "text": "Handling boats, knots and rigging." },
     "Template": {}
   }
 }
@@ -284,16 +286,16 @@ This NPC validated at draft and publish on prod, beta and alpha:
 
 ## Branch differences
 
-The [Alpha, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369) notes (not tested by us yet) move skill names and descriptions to `components.Name.name` and `components.Description.text`, and put a skill's starting items in `components.StartingItems.items`, each with `item` and `quantity`. Existing worlds and saves convert when opened. The same notes say that when a targeted persuasion, deception or intimidation check succeeds against an NPC acting against it, that NPC's attacks and other hostile actions stop for the turn, while defending or healing can still happen.
+The [Alpha, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369) notes moved skill names and descriptions to `components.Name.name` and `components.Description.text`, and a skill's starting items to `components.StartingItems.items`, each with `item` and `quantity`. Beta followed with 2.67.0 ([Beta, December 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-4e83a4980a46)), and on December 15, 2026 the validators of all three branches wanted that shape (see [Skill records](#skill-records)). Existing worlds and saves convert when opened. The alpha notes also say that when a targeted persuasion, deception or intimidation check succeeds against an NPC acting against it, that NPC's attacks and other hostile actions stop for the turn, while defending or healing can still happen.
 
-The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and seven skills are identical on prod, beta and alpha. All 107 validator cases behind this article gave the same answer on all three branches. Alpha, and beta since December 9 ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)), run Voyage version 39, but these settings and records are unchanged there. The only differences are in the notes: missing skills counting as level 0 and the retry before a medium-difficulty check are announced for alpha only.
+The blank-world `successLevelSettings`, `skillSettings`, `attributeSettings` and seven skills are identical on prod, beta and alpha. All 107 validator cases behind this article gave the same answer on all three branches on December 8, and the skill record probes of December 15 did too. All three branches now run Voyage version 39 (alpha and beta since December 9, [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); production since December 15); apart from the skill's name, description and starting items, these settings and records are unchanged there. The only differences are in the notes: missing skills counting as level 0 and the retry before a medium-difficulty check are announced for alpha only.
 
 ## Summary
 
 - `successLevelSettings` holds 2 to 20 tiers with whole-number, gap-free score ranges. Only the lowest tier has no `minScore`, and only the highest has no `maxScore`. `firstSuccessfulTierId` must name a tier, and images must be Latitude-hosted.
 - Tier mistakes are errors with the code `success-level-settings` and a plain message.
 - `action-success-level` runs in the planning phase and matches a tier by name, ignoring case. An id or an old name only draws the warning `inactive-success-level-condition`, and the validator calls the condition inactive. It cannot share a trigger with `story` or `story-text`.
-- A Skill needs `name`, `attribute`, `type`, `description` and `startingItems`. The blank world already has seven utility skills. `skill-value` and `player-skill` take the skill id.
+- A Skill needs `attribute` and `type` in `Skill`, plus `Name.name` and `Description.text`; starting items go in an optional `StartingItems` component. The blank world already has seven utility skills. `skill-value` and `player-skill` take the skill id.
 - There is no attribute condition. `player-attribute` is an effect only.
 - NPCs take `successBonus`, `damageModifier` and `damageReductionModifier`. NPC types take only `successBonus`. Any `successBonus`, even `0`, gives the narrator the NPC's rolled outcome.
 

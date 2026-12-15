@@ -2,7 +2,7 @@
 title: "Making map art for regions and the world map"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-15
 evidence:
   - "Official OpenAPI for each branch, x-media-constraints for REGION_MAP_IMAGE and the region-map generation request, fetched 2026-12-08"
   - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: location coordinates from 0 to 100 and -51, second regions at duplicate, fractional, negative and distant coordinates, region map images with full, short and off-site links, with and without a crop, regionMapBorderFeatheringEnabled as a boolean and a string, and the example on this page. The alpha runs used compatibility revision 2, before alpha moved to revision 3 that day"
@@ -15,6 +15,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the v39 region on this page with SceneImages.map at grid cell 1, -1 validated at draft and publish with 0 errors and 0 warnings; without a crop it failed with the Expecting { focus ... } message on all three; on prod a Location Transform.position x of 50 validated cleanly and 51 or -51 drew invalid-map (outside the containing region's bounds)"
 summary: "How to plan, paint, cut, upscale, upload and attach region map art so the world map reads as one picture, with the validator rules and the traps we hit."
 ---
 Voyage draws its world map from region records. Each region is one square on a grid, and each square shows one image. If you paint those images as pieces of one picture, players see a single continuous map. This guide covers the whole job: planning the grid, the image rules, painting and cutting, upscaling, uploading and attaching the art.
@@ -23,17 +24,17 @@ The Region record, discovery and feathering are covered in [Region maps and worl
 
 ## 1. Plan the grid
 
-**Regions.** A region's `x` and `y` give its square on the map. On prod they are fields of the `Region` component, as they were on beta before December 9. On alpha and beta, since compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219); [Beta, December 9](../beta/changelog.html#r-1580385377896636456)), they are `Region.gridPosition.x` and `.y`: whole numbers, one region per cell per realm. The prod validator does not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning there, on beta before it moved to v39, and on alpha before revision 3. On revision 3 (alpha on December 9, beta on December 10), `1.5` failed with `game-state.schema.invalid-value` ("Expecting GridCoordinate …"), and a second region in the same cell failed with `game-state.invariant.spatial-edit` ("Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."). We have not rerun negative or distant cells there. Use whole numbers, one step per square, and check for duplicates yourself.
+**Regions.** A region's `x` and `y` give its square on the map. On all three branches they are `Region.gridPosition.x` and `.y`: whole numbers, one region per cell per realm (alpha and beta since compatibility revision 3, [Alpha, December 9](../alpha/changelog.html#r-1580281385711702219), [Beta, December 9](../beta/changelog.html#r-1580385377896636456); production since its move to v39 on December 15, 2026). In the v38 layout (production until December 15, beta until December 9) they were `x` and `y` fields of the `Region` component, and that validator did not check the grid: a second region at the same `x` and `y` as the first, at `0.5`, at negative numbers and at `1000, 1000` all validated with no warning. On revision 3 (alpha on December 9, beta on December 10), and on all three branches on December 15 ([Region maps](../guides/region-maps.md#on-alpha-v39)), `1.5` failed with `game-state.schema.invalid-value` ("Expecting GridCoordinate …"), and a second region in the same cell failed with `game-state.invariant.spatial-edit` ("Region "regn0002" overlaps this grid cell. Choose an empty cell in the realm."). A region at cell 1, -1 validated on all three branches on December 15; we have not rerun distant cells there. Use whole numbers, one step per square, and check for duplicates yourself.
 
 In our own 400-region world, `x` ran from 1 to 20 and `y` from −20 to −1. A tile cut from column *c* and row *r* of the master image (counting from 0 at the top left) went to `x = c + 1` and `y = −(r + 1)`. So `x` grows to the right and `y` grows upward. The tiles lined up as one map in play with this layout. It is our convention, not an official rule, but it matched what Voyage drew.
 
-**Places inside a region.** A location's `x` and `y` are local to its region and centered on it. With the default `locationSettings.regionSize` of 100, every value from −50 to 50 validated, and 51 or −51 drew a warning:
+**Places inside a region.** A location's position is local to its region and centered on it. In v38 it was the location's `x` and `y`; in v39 it is `Transform.position.x` and `.y`, which the server sets when you leave it out ([Region maps](../guides/region-maps.md#on-alpha-v39)). With the default `locationSettings.regionSize` of 100, every value from −50 to 50 validated in v38, and 51 or −51 drew a warning:
 
 ```text
 game-state.invariant.invalid-map: x 51 is outside the local region bounds (50 units of distance from center).
 ```
 
-So the bounds are half of `regionSize` in each direction. It is a warning, so the world still saves. Alpha (on compatibility revision 2, where a location's coordinates were `Transform.position`) worded it as "outside the containing region's bounds"; we have not rerun this on revision 3. Lay out your art so that the places a location sits on are where its coordinates put it.
+So the bounds are half of `regionSize` in each direction. It is a warning, so the world still saves. In v39 the bound is the same: on December 15, 2026 a `Transform.position.x` of 50 validated cleanly on prod, and 51 or −51 drew `game-state.invariant.invalid-map` worded "x 51 is outside the containing region's bounds." Lay out your art so that the places a location sits on are where its coordinates put it.
 
 **Region size and scale.** `regionSize` is one number for the whole world. It also changes travel: with `regionSize` 500, nearby places in our tests were far enough apart that short errands turned into journeys with travel encounters ([AI task instructions and generation settings](../reference/ai-instructions.md#locationsettings)). Pick it for travel feel, then paint to it.
 
@@ -101,13 +102,35 @@ The validator does not check where a region image link points. A full official l
 
 ## 7. Attach the art
 
-On prod, the image goes in `Region.images.map`. On alpha and beta (v39), it goes in the region's `SceneImages.map`. Both need a `crop` next to the link. Without one, the validator answered:
+On all three branches (v39), the image goes in the region's `SceneImages.map` component. In the v38 layout (production until December 15, 2026) it was `Region.images.map`. Both need a `crop` next to the link. Without one, the validator answered (v38 shown; on December 15 the v39 message on all three branches ended in `...SceneImages.map.0.crop but instead got: undefined`):
 
 ```text
 Expecting { focus: { x: number, y: number }, zoom: number } at ... images.map.crop but instead got: undefined
 ```
 
-Our full-square tiles used `focus` 50, 50 and `zoom` 100, the values in our world after upload. This region validated at the draft and publish stages on prod and beta (merged into the starter world), with 0 errors and 0 warnings:
+Our full-square tiles used `focus` 50, 50 and `zoom` 100, the values in our world after upload. This region replaced the starter world's region and validated at the draft and publish stages on prod, beta and alpha on December 15, 2026, with 0 errors and 0 warnings:
+
+```json
+"regn0001": {
+  "id": "regn0001",
+  "components": {
+    "Region": { "parentRealm": "realm001", "gridPosition": { "x": 1, "y": -1 } },
+    "Place": {},
+    "Name": { "name": "Saltmarsh Coast" },
+    "Description": { "text": "A windy coast of marsh and fishing villages." },
+    "Discovery": { "initialKnown": true },
+    "SceneImages": {
+      "map": {
+        "imageUrl": "https://images.aidungeon.com/user_content/00000000/example-map.png",
+        "crop": { "focus": { "x": 50, "y": 50 }, "zoom": 100 }
+      }
+    }
+  }
+}
+```
+
+:::details The same region in the v38 layout (production until December 15, 2026)
+This validated on prod and beta on December 9, 2026, before v39 reached them. It now fails on all three branches.
 
 ```json
 "regn0001": {
@@ -129,19 +152,9 @@ Our full-square tiles used `focus` 50, 50 and `zoom` 100, the values in our worl
   }
 }
 ```
+:::
 
-On alpha (compatibility revision 2) the same image validated as a component of the region entity. The revision 3 agent guide, on alpha and now on beta, still lists `SceneImages` as an optional Region component; we have not rerun it on either branch:
-
-```json
-"SceneImages": {
-  "map": {
-    "imageUrl": "https://images.aidungeon.com/user_content/00000000/example-map.png",
-    "crop": { "focus": { "x": 50, "y": 50 }, "zoom": 100 }
-  }
-}
-```
-
-The link in both is a placeholder. Use the `imageUrl` that moderation returns. The server stores record image links in the short `uploads/...` form ([Images, uploads and approval](../engine/images-uploads.md#short-links-and-full-links)). Validation shows the records are well formed; it does not show how the map draws.
+The link is a placeholder. Use the `imageUrl` that moderation returns. The server stores record image links in the short `uploads/...` form ([Images, uploads and approval](../engine/images-uploads.md#short-links-and-full-links)). Validation shows the records are well formed; it does not show how the map draws.
 
 Save the world with the conditional replace flow in [Building and saving a world](../guides/save-a-world.md), then read it back and count the regions that have art.
 
@@ -158,7 +171,7 @@ Save the world with the conditional replace flow in [Building and saving a world
 
 ## Summary
 
-- Plan a whole-number grid: the validator accepts duplicate and fractional region coordinates without a warning.
+- Plan a whole-number grid in `Region.gridPosition`: in v39 (all three branches since December 15, 2026) a fractional cell or two regions in one cell is an error, unless the world lists a mod.
 - Location coordinates are local to the region and must stay within half of `regionSize` of its center, or they draw an `invalid-map` warning.
 - Paint one picture and cut it into equal squares; upscale by repainting overlapping sub-tiles and stitching them.
 - Turn feathering off, upload and approve every tile under the world that uses it, and keep under the daily upload cap.

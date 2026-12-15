@@ -2,7 +2,7 @@
 title: "Voices and voice tags"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-12
+verified: 2026-12-15
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), voice names in components.Name.name"
   - "Official agent guide for each branch, world voices section, fetched 2026-12-08"
@@ -12,17 +12,18 @@ evidence:
   - "Creator report that Voyage voices are Inworld TTS 1.5 voices, matched against Inworld's public voice descriptions, Oct 2026"
   - "Live play in one large world: a character re-voiced after the first tag sounded too raspy, Oct 2026"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-08: a World Voice with tags, with tags as a string, with an exact: voiceTag, and with wrong-typed effects (the validator prints each effect's type); a semitones value of 999 and speed 50 on prod"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the two World Voices on this page with the name in Name.name validated at draft and publish with 0 errors and 0 warnings; a voice with the old label field failed on all three (\"WorldVoice requires Name.\", game-state.entity.invariant, plus an unknown-field warning for label), as did an empty WorldVoice; tags as a string, exact: in voiceTag, a missing worldVoiceId and speed 50 with semitones 999 gave the same answers as on 2026-12-08; Beta patch notes of December 14, 2026 (2.67.0)"
 summary: "How Voyage picks a character's voice: World Voice records, the voiceTag that names a base voice, and the voice changes in the December 2026 patch notes."
 ---
 Voyage speaks character dialogue with voices from Inworld's text-to-speech service. In a world, you define reusable voices as World Voice records and assign them to characters. Each World Voice's `voiceTag` names the base voice, and its other fields shape delivery and playback.
 
 ## What a World Voice holds
 
-A World Voice is an entity with a `WorldVoice` component. The official agent guide describes these fields:
+A World Voice is an entity with a `WorldVoice` component and a `Name` component. Since Voyage 2.67 the display name sits in `Name.name`, not in `WorldVoice` ([Beta, December 14](../beta/changelog.html#r-manual-4e83a4980a46)); on December 15, 2026 the agent guides of all three branches list `Name` as required for `WorldVoice`. The official agent guide describes these fields:
 
 | Field | What it does |
 | --- | --- |
-| `label` | The display name of the voice. |
+| `Name.name` | The display name of the voice, in the `Name` component. It was `WorldVoice.label` before 2.67. |
 | `voiceTag` | Matches a base voice by description from Voyage's curated cast. |
 | `instructions` | Optional. Customizes delivery. |
 | `speed` | Optional. Customizes delivery. |
@@ -31,22 +32,22 @@ A World Voice is an entity with a `WorldVoice` component. The official agent gui
 
 To give a character a voice, set the NPC's or premade character's `worldVoiceId` to the World Voice's entity id.
 
-Here is the World Voice from our starter world, which validated at the draft and publish stages:
+Here is the World Voice from our starter world, which validated at the draft and publish stages on prod, beta and alpha on December 15, 2026:
 
 ```json
 "voic0001": {
   "id": "voic0001",
   "components": {
     "WorldVoice": {
-      "label": "Innkeeper",
       "voiceTag": "warm older woman, coastal accent"
     },
+    "Name": { "name": "Innkeeper" },
     "Template": {}
   }
 }
 ```
 
-The validator is lenient here. An empty `WorldVoice` component passed validation in our probe, and a `worldVoiceId` that pointed at a missing id drew only a warning (`game-state.invariant.invalid-reference`), so the world still validated.
+The validator needs the name. A voice that still has `label` instead of `Name` failed at draft on all three branches on December 15, 2026 with `game-state.entity.invariant` ("WorldVoice requires Name.") and the warning `game-state.schema.unknown-field` ("Unknown field 'label' is not defined by the current GameState schema and may have no effect."). An empty `WorldVoice` with no `Name` failed the same way; it had validated on December 8, before 2.67. The rest is lenient: a `worldVoiceId` that pointed at a missing id drew only a warning (`game-state.invariant.invalid-reference`), so the world still validated.
 
 ## Voice tags are Inworld voices
 
@@ -116,19 +117,21 @@ The same release fixed a voice mix-up:
 
 **Alpha, December 11, 2026** ([Alpha, December 11](../alpha/changelog.html#r-1581116909519372369)): custom voice names go in `components.Name.name` in Studio JSON and the Creator API, and renaming a voice carries over when saves sync with the world.
 
-The alpha note names the field: `tags` on a World Voice (`worldVoices` is the older section name; in the v38 layout that is the `WorldVoice` component). The production and beta notes describe the same feature without naming the field. The agent guide snapshots from 2026-12-08 do not describe `tags` or the `exact:` form yet.
+**Beta 2.67.0, December 14, 2026** ([Beta, December 14](../beta/changelog.html#r-manual-4e83a4980a46)): voices, with world lore, narrative events, trait categories, skills and resources, "now use the same file format as places and factions," and existing worlds and saves convert automatically. On December 15 the production validator wanted the same shape; see [Record names live in Name and Description](../guides/save-a-world.md#record-names-live-in-name-and-description).
 
-The validator already knows the field on all three branches. Its type for `WorldVoice` includes an optional `tags: Array<string>`. This World Voice, with an NPC that uses it, validated at draft and publish on prod, beta and alpha:
+The alpha note names the field: `tags` on a World Voice (`worldVoices` is the older section name; in the entity layout that is the `WorldVoice` component). The production and beta notes describe the same feature without naming the field. The agent guide snapshots from 2026-12-08 do not describe `tags` or the `exact:` form yet.
+
+The validator already knows the field on all three branches. Its type for `WorldVoice` includes an optional `tags: Array<string>`. This World Voice, with an NPC that uses it, validated at draft and publish on prod, beta and alpha on December 15, 2026, with 0 errors and 0 warnings:
 
 ```json
 "voic0002": {
   "id": "voic0002",
   "components": {
     "WorldVoice": {
-      "label": "Dwarf",
       "voiceTag": "male deep raspy",
       "tags": ["dwarf", "female"]
     },
+    "Name": { "name": "Dwarf" },
     "Template": {}
   }
 },
@@ -151,7 +154,7 @@ The validator already knows the field on all three branches. Its type for `World
 
 ## Summary
 
-- A World Voice has a `label` and a `voiceTag`, plus optional `instructions`, `speed`, and `effects`; assign it with an NPC's or premade character's `worldVoiceId`, and set `exposeInCharacterCreation: true` to offer it to players.
+- A World Voice has a name in `Name.name` (`label` before 2.67 now fails validation) and a `voiceTag`, plus optional `instructions`, `speed`, and `effects`; assign it with an NPC's or premade character's `worldVoiceId`, and set `exposeInCharacterCreation: true` to offer it to players.
 - Voice tags name Inworld TTS voices by description. The tag-to-voice matches above are likely, not confirmed, so listen before you commit to a tag.
 - Inworld's TTS 1.5 takes no free-text style directions, so rely on `voiceTag`, `speed`, and the playback `effects` (`pitch`, `reverb`, `echo`, `eq`, `distortion`, `output`).
 - Since 2.64.0 on production and beta, World Voice tags give matching characters generated in play that voice, and a mismatched-voice bug in worlds with many characters was fixed. The field is `tags`, a list of strings; the validator accepts it on all three branches. How tags match characters in play is untested.

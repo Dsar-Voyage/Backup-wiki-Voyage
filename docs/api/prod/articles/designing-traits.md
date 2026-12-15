@@ -2,7 +2,7 @@
 title: "Designing traits"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-14
+verified: 2026-12-15
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Validator probes of empty Trait and TraitCategory components on prod, beta and alpha, fetched 2026-12-08"
@@ -15,17 +15,18 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: triggers added traits that showed on the character sheet; a trait rule placed after character 1,040 of narrative effects was followed on 2 of 6 turns, a short trait's rule on 2 of 3"
   - "Narrator read limit for trait narrative effects, as reported by the Voyage team"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-traits set with a list replaced all traits, remove and list add worked, the condition matched ids not names; a trait rule after character 1,500 was followed; the level-up pool's traits were offered"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the trait chain with its two categories named in Name.name and described in Description.text, draft and publish, 0 errors and 0 warnings; the same chain with name and description inside TraitCategory failed (\"TraitCategory requires Name.\"); subcategories, a maxSelections inside a subcategory (unknown-field warning), an empty traits list and a 501-character Name.name (publish) gave the same answers on all three; Beta patch notes of December 14, 2026 (2.67.0)"
 summary: "How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play."
 ---
 Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in [Character creation](character-creation.md#trait); this page does not repeat it.
 
 ## Categories are the creator's steps
 
-Each [`TraitCategory`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/TraitCategory.html) is one step of the custom character creator. It needs `name`, `maxSelections` and `traits` (trait ids), and its optional `description` shows above the choices.
+Each [`TraitCategory`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/TraitCategory.html) is one step of the custom character creator. It needs `maxSelections` and `traits` (trait ids) in `TraitCategory` and a name in `Name.name`, and its optional description, in `Description.text`, shows above the choices. Since Voyage 2.67 the name and description sit in those shared components instead of `TraitCategory` ([Beta, December 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-4e83a4980a46)); a category with `name` inside `TraitCategory` failed on all three branches on December 15, 2026 with "TraitCategory requires Name." (`game-state.entity.invariant`) and an unknown-field warning. Trait records did not change: a `Trait` still holds its own `name` and `description`.
 
 - **Order.** The creator shows categories in the order you set in Studio ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)).
 - **Skipped when empty.** The creator skips categories with no available options ([Prod, September 28](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1554225141062307870)). The alpha note adds that navigation, drafts and Review no longer get stuck on empty required categories ([Alpha, September 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1552452221453737997)). A category with an empty `traits` list validates.
-- **Subcategories.** `subcategories`, a list of `{ name, description, traits }`, groups traits inside one step. 10 of the 32 surveyed categories use it. There is no per-group limit: a `maxSelections` inside a subcategory drew `game-state.schema.unknown-field` on prod. Older notes describe a `subcategory` field on each trait; the validator no longer knows it ([Character creation](character-creation.md#traitcategory)).
+- **Subcategories.** `subcategories`, a list of `{ name, description, traits }`, groups traits inside one step. 10 of the 32 surveyed categories use it. There is no per-group limit: a `maxSelections` inside a subcategory drew `game-state.schema.unknown-field` on prod (December 9) and on all three branches (December 15). Older notes describe a `subcategory` field on each trait; the validator no longer knows it ([Character creation](character-creation.md#traitcategory)).
 - **The 40-trait cap.** Players keep up to 40 starting traits, and the validator errors when a custom or premade character can start with more ([Alpha, July 8](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1524561466286670036)).
 
 How `maxSelections` is enforced when a category has subcategories is not yet tested.
@@ -46,7 +47,7 @@ What we saw:
 
 `requirements` is the third gate. Each entry is `{ "type": "resource" | "attribute" | "skill" | "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }`. The validator accepts both shapes. How the creator and level-up picks use requirements is not yet tested.
 
-This chain validated at the draft and publish stages on prod, beta and alpha on 2026-12-09. "Watch Sergeant" needs "Soldier", "Smuggler" is closed to soldiers, and "Veteran" requires level 5:
+This chain validated at the draft and publish stages on prod, beta and alpha on 2026-12-09, and again with the 2.67 category shape on 2026-12-15, with 0 errors and 0 warnings. "Watch Sergeant" needs "Soldier", "Smuggler" is closed to soldiers, and "Veteran" requires level 5:
 
 ```json
 "trat0101": {
@@ -100,14 +101,17 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
 "tcat0101": {
   "id": "tcat0101",
   "components": {
-    "TraitCategory": { "name": "Path", "maxSelections": 1, "description": "Choose your past.", "traits": ["trat0101", "trat0103"] },
+    "TraitCategory": { "maxSelections": 1, "traits": ["trat0101", "trat0103"] },
+    "Name": { "name": "Path" },
+    "Description": { "text": "Choose your past." },
     "Template": {}
   }
 },
 "tcat0102": {
   "id": "tcat0102",
   "components": {
-    "TraitCategory": { "name": "Rank", "maxSelections": 1, "traits": ["trat0102"] },
+    "TraitCategory": { "maxSelections": 1, "traits": ["trat0102"] },
+    "Name": { "name": "Rank" },
     "Template": {}
   }
 }
@@ -220,7 +224,7 @@ See [Getting reliable behavior from the narrator](narrator-reliability.md#orderi
 
 ## Branch differences
 
-Trait and trait category fields, and every validator answer on this page, were the same on prod, beta and alpha on 2026-12-09. Several fixes reached alpha first: trait capitalization (alpha October 21, prod no matching note), clearing incompatible picks (alpha September 3), and unspent invalid level-up picks (alpha November 13).
+Trait and trait category fields, and every validator answer on this page, were the same on prod, beta and alpha on 2026-12-09 and again on 2026-12-15, after 2.67 moved the category's name and description to `Name` and `Description` on all three. Several fixes reached alpha first: trait capitalization (alpha October 21, prod no matching note), clearing incompatible picks (alpha September 3), and unspent invalid level-up picks (alpha November 13).
 
 ## Not yet tested in play
 

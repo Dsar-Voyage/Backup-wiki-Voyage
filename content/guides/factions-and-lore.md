@@ -2,7 +2,7 @@
 title: "Factions, NPC types, lore and relationships"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-12
+verified: 2026-12-15
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components"
   - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
@@ -21,69 +21,75 @@ evidence:
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), deleting a faction clears it from Affiliated Factions"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the v39 faction, the lore entry and the NPC type examples on this page; the v38 faction shape, an empty Faction, detailType, a bad factionType, a FactionPresence id that does not exist, a factions list in Region, FactionPresence on an area and a faction name in NPC.faction; lore in the old name/text shape, without the WorldLore component (with and without a mod listed), without Name, with hiddenInfo, with an empty or duplicate name; the prod NPC type shape on alpha and the alpha shape on prod and beta, an empty NPCType, a capitalized damage type and tier on the alpha shape"
+  - "Maintainer report from a world builder on beta, Dec 2026: a full-document save of lore records without the empty WorldLore component validated but stored no lore"
+  - "Beta patch notes of December 14, 2026 (2.67.0): world lore and other records use the same file format as places and factions"
 summary: "What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work."
 ---
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
 
 ## The records at a glance
 
-| Record | Holds | Validator requires (prod, beta) | In the field survey |
+| Record | Holds | Validator requires (December 15, 2026) | In the field survey |
 | --- | --- | --- | --- |
-| [`Faction`](../prod/records/Faction.html) | A group: name, public and hidden text, size, whether it starts known | Nothing. An empty `Faction` validated. | 134 records |
-| [`NPCType`](../prod/records/NPCType.html) | A kind of character: name, description, damage profile, default `successBonus` | `name`, `description`, `vulnerabilities`, `resistances`, `immunities` | 99 records |
-| [`WorldLore`](../prod/records/WorldLore.html) | A named background fact | Nothing. An empty `WorldLore` validated. | 555 records |
+| [`Faction`](../prod/records/Faction.html) | A group: name, public and hidden text, size, whether it starts known | `Faction.factionType`, `Name` and `Description` (all three branches) | 134 records |
+| [`NPCType`](../prod/records/NPCType.html) | A kind of character: name, description, damage profile, default `successBonus` | Prod and beta: `name`, `description`, `vulnerabilities`, `resistances`, `immunities`. Alpha: `Name` and `Description` | 99 records |
+| [`WorldLore`](../prod/records/WorldLore.html) | A named background fact | An empty `"WorldLore": {}` plus `Description` (all three branches) | 555 records |
 | [`relationshipStages`](../prod/settings/relationshipStages.html) | A world setting, not a record: named score bands | Must cover -100 to 100 with no gaps or overlaps | Not surveyed |
 
-The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. Alpha, and beta since December 9, store factions differently; see [On alpha (v39)](#on-alpha-v39). The beta results in the faction sections below are from December 8, when beta still used the v38 layout.
+The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. All three branches now store factions in the v39 layout (alpha and beta since December 9, 2026, production since December 15), and since Voyage 2.67 lore keeps its name and text in `Name` and `Description` too ([Beta, December 14](../beta/changelog.html#r-manual-4e83a4980a46)). On alpha, NPC types also moved to that shape. The examples below say which branches they validated on.
 
 ## Factions
 
 ### Fields
 
-| Field | Type | What the evidence says |
-| --- | --- | --- |
-| `name` | string | The name shown in play. Set in all 134 surveyed factions. |
-| `basicInfo` | string | Public description. Set in all 134. |
-| `hiddenInfo` | string | Hidden description. Set in all 134. |
-| `factionType` | `"major"` or `"minor"` | Any other value is an error ("Expecting one of: "minor" "major""). Leaving it out validated on prod and beta. The survey saw 99 major and 35 minor. |
-| `initialKnown` | boolean | Set in all 134. Whether the faction starts discovered. In a December 2026 prod test, a faction with `initialKnown` false was not in the journal ("No factions discovered yet.") until the story named it. |
+A faction is an entity built from shared components, like a place:
 
-This faction validated at the draft and publish stages on prod and beta, with no errors or warnings:
+| Component and field | Type | What the evidence says |
+| --- | --- | --- |
+| `Faction.factionType` | `"major"` or `"minor"` | Required. An empty `Faction`, or any other value, is an error ("Expecting one of: "minor" "major""). The survey saw 99 major and 35 minor. |
+| `Name.name` | string | The name shown in play. "Faction requires Name." without it. |
+| `Description.text` | string | Public description. "Faction requires Description." without it. |
+| `Secrets.text` | string | Optional. Hidden description. |
+| `Discovery.initialKnown` | boolean | Whether the faction starts discovered. In a December 2026 prod test (engine v38), a faction with `initialKnown` false was not in the journal ("No factions discovered yet.") until the story named it. |
+
+In the v38 layout (production until December 15, 2026) the same five values were fields of `Faction`: `name`, `basicInfo`, `hiddenInfo`, `factionType` and `initialKnown`. All 134 surveyed factions set them. That shape now fails on all three branches with "Expecting FactionRole", "Faction requires Name." and "Faction requires Description.", plus unknown-field warnings.
+
+This faction replaced the starter world's faction and validated at the draft and publish stages on prod, beta and alpha on December 15, 2026, with no errors or warnings:
 
 ```json
 "fact0001": {
   "id": "fact0001",
   "components": {
-    "Faction": {
-      "name": "Net Menders' Guild",
-      "basicInfo": "The fishers' guild that runs the town.",
-      "hiddenInfo": "The guild master owes the smugglers money.",
-      "factionType": "major",
-      "initialKnown": false
-    }
+    "Faction": { "factionType": "major" },
+    "Name": { "name": "Net Menders' Guild" },
+    "Description": { "text": "The fishers' guild that runs the town." },
+    "Secrets": { "text": "The guild master owes the smugglers money." },
+    "Discovery": { "initialKnown": false }
   }
 }
 ```
 
-**Remove `detailType`.** Older faction data carried a `detailType` field. The alpha notes call it obsolete and ask creators to remove it ([Alpha, September 21](../alpha/changelog.html#r-1551727226649583727)). On prod and beta it now draws `game-state.schema.unknown-field` (a warning). On alpha it is an error. Prod also fixed worlds that failed to start because of obsolete faction settings ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)), and creators no longer need a retired faction-generation field to pass validation ([Prod, August 12](../prod/changelog.html#r-1537166299162091530)).
+Leave `Transform` out of a faction. A faction with one is refused before validation with HTTP 400 `invalid_game_state` on all three branches; see [On alpha (v39)](#on-alpha-v39).
+
+**Remove `detailType`.** Older faction data carried a `detailType` field. The alpha notes call it obsolete and ask creators to remove it ([Alpha, September 21](../alpha/changelog.html#r-1551727226649583727)). On December 15, 2026 it was an error on all three branches: `game-state.schema.invalid-value` ("Expecting FactionRole") plus an unknown-field warning. Before v39 reached them, prod and beta only warned. Prod also fixed worlds that failed to start because of obsolete faction settings ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)), and creators no longer need a retired faction-generation field to pass validation ([Prod, August 12](../prod/changelog.html#r-1537166299162091530)).
 
 ### Linking NPCs and places to a faction
 
-Three fields point at a faction by its entity id:
+Two fields point at a faction by its entity id (December 15, 2026, all three branches):
 
-| Field | Shape | Survey (prod read) | Bad id |
+| Field | Shape | Survey (prod read, v38) | Bad id |
 | --- | --- | --- | --- |
 | `NPC.faction` | one id (string) | 874 of 1,034 NPCs | Warning, `game-state.invariant.invalid-reference` |
-| `Region.factions` | list of ids | 273 of 765 regions | Warning, same code |
-| `Location.factions` | list of ids | 316 of 340 locations | Warning, same code |
+| `FactionPresence.factionIds` on a Region or Location | list of ids | 273 of 765 regions and 316 of 340 locations had a `factions` list | **Error**, `game-state.entity.invariant`: `"nope0001" does not exist. Choose an existing Faction or remove this reference.` |
 
-Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the same warning, and the message lists the allowed ids as `Name (id)`. Because these are warnings, a world with a broken faction link still saves. Check them yourself.
+Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the warning, and the message lists the allowed ids as `Name (id)`. A broken `NPC.faction` is only a warning, so check it yourself; a broken `FactionPresence` id blocks the save.
 
-Areas have no faction field: `Area.factions` drew `game-state.schema.unknown-field` on prod and beta.
+The v38 `factions` list inside `Region` or `Location` is gone: in `Region` it failed with "Expecting RegionRole" and an unknown-field warning. Areas have no faction link: `FactionPresence` on an area failed with `game-state.invariant.spatial-edit` ("FactionPresence.factionIds is managed by the game for this entity.").
 
 ### What Voyage does with factions in play
 
-The notes describe these behaviors. In round 6 (December 2026, prod), arriving at a location whose `Location.factions` listed an undiscovered faction showed "Faction Update: You've discovered the faction: …", and the story then had one of its members speak; a visual detail from the faction's text did not come up. Earlier we tested discovery by name: in a December 2026 prod test, the first time the player asked about an undiscovered faction by name, a card read "Faction Update: You've discovered the faction: …" and the faction appeared in the journal. A member NPC who was never mentioned stayed out of the journal.
+The notes describe these behaviors. In round 6 (December 2026, prod, engine v38), arriving at a location whose `Location.factions` (now `FactionPresence`) listed an undiscovered faction showed "Faction Update: You've discovered the faction: …", and the story then had one of its members speak; a visual detail from the faction's text did not come up. Earlier we tested discovery by name: in a December 2026 prod test, the first time the player asked about an undiscovered faction by name, a card read "Faction Update: You've discovered the faction: …" and the faction appeared in the journal. A member NPC who was never mentioned stayed out of the journal.
 
 - **Voyage no longer makes factions.** It stopped creating or updating faction records; creator factions still appear in play and inform the AI ([Beta, August 3](../beta/changelog.html#r-1533961676813242461)).
 - **NPCs get factions from your list.** The blank world's `aiInstructions.generateNPCDetails.faction_affiliation` tells the AI that affiliation is optional, to use only the factions provided, and to assign one only when membership is stated or strongly implied. Prod fixed newly detailed characters getting factions they had nothing to do with ([Prod, November 13](../prod/changelog.html#r-1570977160317898936)).
@@ -96,6 +102,8 @@ The notes describe these behaviors. In round 6 (December 2026, prod), arriving a
 
 ### Fields
 
+On prod and beta (December 15, 2026, revision 9) an NPC type keeps every field in `NPCType`:
+
 | Field | Type | What the evidence says |
 | --- | --- | --- |
 | `name` | string | Required. |
@@ -105,7 +113,7 @@ The notes describe these behaviors. In round 6 (December 2026, prod), arriving a
 
 What the damage arrays do in combat is covered in [How damage and healing are calculated](../engine/combat-damage.md). In short, NPCs inherit their type's arrays at runtime.
 
-This NPC type replaced the starter world's type and validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
+This NPC type replaced the starter world's type and validated at the draft and publish stages on prod and beta on December 15, 2026, with no errors or warnings. On alpha it failed (see below):
 
 ```json
 "ntyp0001": {
@@ -123,6 +131,27 @@ This NPC type replaced the starter world's type and validated at the draft and p
   }
 }
 ```
+
+**On alpha (revision 11).** The name, description and damage arrays moved out of `NPCType`: the name to `Name.name`, the description to `Description.text`, and the arrays to a `DamageAffinities` component. `NPCType` keeps `successBonus` (and, per the alpha validator, `tags`). The shape above failed on alpha with "NPCType requires Name." and "NPCType requires Description." (`game-state.entity.invariant`) and an unknown-field warning for each moved field. This version validated at draft and publish on alpha on December 15, 2026, with no errors or warnings, and failed on prod and beta ("Unknown component: DamageAffinities" and missing `name`, `description` and arrays):
+
+```json
+"ntyp0001": {
+  "id": "ntyp0001",
+  "components": {
+    "NPCType": { "successBonus": 3 },
+    "Name": { "name": "Sea Wraith" },
+    "Description": { "text": "Drowned sailors who walk the marsh at the Grey Tide." },
+    "DamageAffinities": {
+      "vulnerabilities": ["fire"],
+      "resistances": ["water"],
+      "immunities": ["poisoning"]
+    },
+    "Template": {}
+  }
+}
+```
+
+On alpha `DamageAffinities` is optional: the same type without it validated. A damage value in the wrong case still draws the warning there, and `tier` on `NPCType` is still an unknown field.
 
 ### What goes on the type and what goes on the NPC
 
@@ -153,25 +182,28 @@ The notes say narrator-created NPCs use the world's NPC types ([Prod, August 24]
 
 ## World lore
 
-A `WorldLore` entry has two fields, `name` and `text`. All 555 surveyed entries set both. Any other field, such as `hiddenInfo`, drew `game-state.schema.unknown-field`.
+A lore entry has a name and a text. Since Voyage 2.67 they sit in `Name.name` and `Description.text`, and the entry keeps an empty `WorldLore` component that marks it as lore ([Beta, December 14](../beta/changelog.html#r-manual-4e83a4980a46); [Alpha, December 11](../alpha/changelog.html#r-1581116909519372369)). On December 15, 2026 the agent guides of all three branches list `Description` as required for `WorldLore` and `Name` as optional. Before 2.67 the two values were `WorldLore.name` and `WorldLore.text`; all 555 surveyed entries set both.
 
-This second lore entry validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
+This second lore entry validated at the draft and publish stages on prod, beta and alpha on December 15, 2026, with no errors or warnings:
 
 ```json
 "lore0002": {
   "id": "lore0002",
   "components": {
-    "WorldLore": {
-      "name": "Salt Tithe",
-      "text": "Every boat pays one barrel of salt a season to the guild."
-    }
+    "WorldLore": {},
+    "Name": { "name": "Salt Tithe" },
+    "Description": { "text": "Every boat pays one barrel of salt a season to the guild." }
   }
 }
 ```
 
+**Keep `"WorldLore": {}`.** It is empty, but it is what makes the entity a lore entry. A world builder reported to us that on beta a full-document save of lore records without it passed `POST /validate`, yet the save silently dropped the lore. In our own validator runs on December 15, the same entry without `WorldLore` failed on all three branches with `game-state.invariant.spatial-edit` ("Name.name is managed by the game for this entity."), but it validated with 0 errors once the world listed a mod, because a mod in `mods` skips that check ([Region maps](../guides/region-maps.md#on-alpha-v39)). So a clean validation of a world with mods does not prove your lore will be kept. Count lore entries before and after each save ([Saving and publishing safely](../guides/safe-saves.md)).
+
+The old shape no longer validates. `WorldLore` with `name` and `text` failed on all three branches with "WorldLore requires Description." (`game-state.entity.invariant`) and an unknown-field warning for each field. An empty `WorldLore` with no `Description` failed the same way. Any other field in `WorldLore`, such as `hiddenInfo`, still draws `game-state.schema.unknown-field`.
+
 What the validator does not check:
 
-- An entry with no `name` validated.
+- An entry with no `Name` component, or with an empty `Name.name`, validated.
 - Two entries with the same name validated. Studio is stricter: blank or duplicate names show an error there ([Alpha, October 14](../alpha/changelog.html#r-1560070156540190803)). Studio also gained the missing Name field for renaming lore ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)).
 
 What the evidence says about lore in play:
@@ -307,7 +339,7 @@ Validation shows these records are well formed. It does not prove how they play.
 
 ## On alpha (v39)
 
-This section now applies to beta too. Beta moved to the v39 layout on December 9, 2026 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)). In our December 10 refreshes, beta's blank world moved from compatibility revision 3 to revision 4 (alpha's stayed at revision 3), and its agent guide matched alpha's. The results below are from alpha unless they say beta. Production still uses the v38 layout.
+This section now applies to all three branches. Beta moved to the v39 layout on December 9, 2026 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)), and production on December 15, 2026 (revision 9, the same as beta's; alpha's is revision 11). The faction rules in [Factions](#factions) above are the December 15 results on prod, beta and alpha. The history below is from alpha unless it says beta: in our December 10 refreshes, beta's blank world moved from compatibility revision 3 to revision 4 (alpha's stayed at revision 3), and its agent guide matched alpha's.
 
 Alpha splits places and factions into shared components. A faction there is an entity with `Faction`, `Name`, `Description`, `Discovery` and, optionally, `Secrets`. On December 8 (compatibility revision 2), the alpha read of the survey also showed a `Transform` on 133 of the 134 factions, plus `Order`. Since compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)), the agent guide marks `Transform` as server-managed, and a faction must not carry one. The first two results below are from revision 2 (December 8); we have not rerun them on revision 3.
 
@@ -333,9 +365,9 @@ Places point at factions through a `FactionPresence` component, `{ "factionIds":
 
 On alpha, deleting a faction in Studio also clears it from the Affiliated Factions lists of locations and regions ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897)). We have not checked whether the same cleanup happens when a world is saved through the API.
 
-These did not change on alpha up to December 10: `NPC.faction` (one id, a warning when bad), `NPCType`, `WorldLore`, `relationshipStages`, and all three relationship trigger types.
+These did not change up to December 15: `NPC.faction` (one id, a warning when bad), `relationshipStages`, and all three relationship trigger types. `NPCType` changed on alpha only, and `WorldLore` on all three branches with 2.67; both are covered above.
 
-World Lore changes on alpha with the [Alpha, December 11](../alpha/changelog.html#r-1581116909519372369) notes (not tested by us yet): in JSON, a lore entry uses an empty `components.WorldLore` object, puts its text in `components.Description.text`, and can set a title in `components.Name.name`. Studio shows separate Name and Description sections, and the wand fills only the description.
+The [Alpha, December 11](../alpha/changelog.html#r-1581116909519372369) notes introduced the lore shape now used on every branch: an empty `components.WorldLore` object, the text in `components.Description.text` and an optional title in `components.Name.name`. Studio shows separate Name and Description sections, and the wand fills only the description. We have not looked at the Studio side ourselves.
 
 The alpha notes describe some changes that prod and beta notes don't list yet. We have not tested them.
 
@@ -345,17 +377,17 @@ The alpha notes describe some changes that prod and beta notes don't list yet. W
 
 ## Branch differences
 
-Prod and beta answered every case in this guide the same way on December 8, when beta still used the v38 layout. Since December 9, beta uses the v39 layout too. Alpha and beta differ from prod only in the faction and place layout above: `factionType` is required, faction text lives in `Name`, `Description` and `Secrets`, a faction carries no `Transform` (since revision 3), places use `FactionPresence`, and a bad faction id on a place is an error. Both branches now refuse a faction with a `Transform` (beta since revision 4).
+On December 15, 2026 prod, beta and alpha gave the same answer to every faction, lore, relationship and link probe in this guide. All three use the v39 faction layout (`factionType` required; text in `Name`, `Description` and `Secrets`; no `Transform`; `FactionPresence` on places, where a bad id is an error) and the 2.67 lore shape. The one difference is the NPC type: alpha (revision 11) keeps its name, description and damage arrays in `Name`, `Description` and `DamageAffinities`, while prod and beta (revision 9) keep them in `NPCType`. On December 8, before v39 reached them, prod and beta used the v38 faction fields shown in [Factions](#factions).
 
 ## Summary
 
-- `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs (`faction`), regions and locations (`factions`) link to it by id. A bad id is only a warning on prod.
+- A faction is `Faction.factionType` (`major` or `minor`, required) plus `Name`, `Description`, optional `Secrets` and `Discovery.initialKnown`, with no `Transform`. NPCs link to it with `faction` (a bad id is a warning), regions and locations with `FactionPresence.factionIds` (a bad id is an error).
 - No trigger reads or changes factions or lore. Voyage no longer creates factions itself, and NPCs get factions only from your list.
-- `NPCType` needs a name, a description and the three damage arrays, which take lowercase values from `combatSettings.damageTypes`. Its only other field is `successBonus`. Tier, level, faction and starting relationship go on the NPC.
+- `NPCType` needs a name, a description and the three damage arrays, which take lowercase values from `combatSettings.damageTypes`. Its only other field is `successBonus`. On alpha the name and description go in `Name` and `Description` and the arrays in `DamageAffinities`. Tier, level, faction and starting relationship go on the NPC.
 - `NPC.type` and the `npc-type` condition both take the type's id, not its name.
-- `WorldLore` is `name` plus `text`. The validator checks neither for blanks nor duplicates.
+- A lore entry is an empty `"WorldLore": {}` plus `Name.name` and `Description.text`. Keep the empty component: without it a save can drop the lore. The validator checks neither for blank nor duplicate names.
 - `relationshipStages` must cover -100 to 100 with no gaps, overlaps or duplicate names. Triggers that name a stage must use the world's current stage names.
 - Use `initialRelationship`, never `relationship`, which fails as `runtime-only-field`. Read scores with `npc-relationship` or `npc-relationship-stage`, and change them with the `npc-relationship` effect. There is no stage effect.
-- On alpha and beta (v39), factions are split into `Faction`, `Name`, `Description`, `Discovery` and `Secrets`, with no `Transform` since compatibility revision 3, and regions and locations use `FactionPresence`.
+- All three branches are on v39: production since December 15, 2026, alpha and beta since December 9.
 
 **Read more:** [NPC records](../engine/npc-records.md), [Skill checks](../engine/skill-checks.md), [How damage and healing are calculated](../engine/combat-damage.md), [Narrator instructions and NPC intents](../guides/narrator-and-intents.md), [Character creation](../guides/character-creation.md), [Region maps](../guides/region-maps.md), [Working with the v38 entity format](../guides/v38-entities.md), [Limits](../reference/limits.md).

@@ -2,7 +2,7 @@
 title: "Items: definitions, settings, shops and rewards"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-15
 evidence:
   - "Official draft validator, empty ItemDefinition component on a blank world, each branch, fetched 2026-12-08"
   - "POST /validate probes on the starter world, prod, beta and alpha, 2026-12-08: optional item fields, bonuses, categories, slots, tiers, starting items, item conditions and effects, rewards, length limits (draft, and publish where stated)"
@@ -15,6 +15,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: starting items arrived equipped and item skill bonuses showed in the skill level; a Currency-category item was spent in a story purchase; with image and tier generation off, a story-made item had neither"
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: unequipping the gloves removed their +5 from the skill level and the check; re-equipping restored it"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: pickCount 3 did not change the +2 bonus shown; mediaContent did not show on the item card; a custom neck slot showed under Trinkets; item-remove of 5 with 3 held removed 3; a trigger shop charged once; the Currencies section showed the item name, not currencyName"
+  - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the shop and the reward records with the event title in Name.name, draft and publish, 0 errors and 0 warnings; the event with the old title field failed (\"NarrativeEvent requires Name.\"); a skill's StartingItems component with a missing item id drew the invalid-reference warning"
 summary: "What an ItemDefinition record holds, the itemSettings defaults, how traits and story starts hand out items, and the trigger conditions and effects that make shops and item rewards."
 ---
 Items in a Voyage world come from two places: the item records you author (`ItemDefinition`), and items the AI makes up during play. This guide covers the record, the world-wide `itemSettings`, how items reach a character, the trigger pieces that check, give and take items, and what the patch notes say about item art and AI-generated items.
@@ -122,10 +123,10 @@ These fields hand out items. Each takes a list of `{ "item": "<item id>", "quant
 | --- | --- |
 | Every new character | `itemSettings.startingItems` |
 | A trait | `Trait.startingItems` |
-| A story start | `StoryStart.startingItems` |
-| A skill | `Skill.startingItems` (an empty list on each blank-world skill) |
+| A story start | `StoryStart.startingItems` on prod and beta; on alpha (revision 11) the start's `StartingItems.items` component |
+| A skill | The skill's optional `StartingItems.items` component (since 2.67; it was `Skill.startingItems`, an empty list on each blank-world skill) |
 
-A missing item id in any of these is only a warning (`game-state.invariant.invalid-reference`), and the world still passes publish. The warning lists the allowed ids, for example "Allowed IDs: Gutting Knife (item0001)". Check your ids yourself.
+A missing item id in any of these is only a warning (`game-state.invariant.invalid-reference`), and the world still passes publish; on December 15, 2026 a skill's `StartingItems` gave the same warning on all three branches. The warning lists the allowed ids, for example "Allowed IDs: Gutting Knife (item0001)". Check your ids yourself.
 
 The notes say characters joining an already-started game get the world-defined inventory from all of these: general, trait, story-start and skill items ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). New characters created after a world update get the updated items ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
 
@@ -209,7 +210,7 @@ with this in `itemSettings`:
 "startingItems": [ { "item": "itemcoin", "quantity": 20 } ]
 ```
 
-This document validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. That shows the records are well formed. It does not show how the shop plays.
+This document validated with no errors or warnings at the draft and publish stages on prod, beta and alpha (last on December 15, 2026). That shows the records are well formed. It does not show how the shop plays.
 
 Why it is built this way:
 
@@ -228,7 +229,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
 
 ### Example: quest and event rewards
 
-`onCompleteEffects` on a `Quest` or a `NarrativeEvent` accept `item-add` and `item-remove`. The notes announced this together with the trigger pieces ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)). These records, added to the three items above on the starter world, validated with no errors or warnings at draft and publish on prod, beta and alpha:
+`onCompleteEffects` on a `Quest` or a `NarrativeEvent` accept `item-add` and `item-remove`. The notes announced this together with the trigger pieces ([Alpha, October 16](../alpha/changelog.html#r-1560843112602017953)). These records, added to the three items above on the starter world, validated with no errors or warnings at draft and publish on prod, beta and alpha on December 15, 2026. Since Voyage 2.67 the event's title sits in `Name.name` ([Narrative events](../guides/narrative-events.md#the-narrativeevent-record)):
 
 ```json
 {
@@ -243,14 +244,13 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
     ]
   }, "Template": {} } },
   "nevt0001": { "id": "nevt0001", "components": { "NarrativeEvent": {
-    "title": "The Harbor Fair",
     "beats": "Stalls go up along the docks; Mara runs a ring-toss for prizes.",
     "status": "inactive", "turnsActive": 0, "targetTurns": 4,
     "onCompleteEffects": [
       { "type": "item-add", "item": "itemhelm", "quantity": 1 },
       { "type": "item-remove", "item": "itemcoin", "quantity": 5 }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "The Harbor Fair" }, "Template": {} } },
   "qtrg0001": { "id": "qtrg0001", "components": { "QuestTrigger": {
     "name": "Nets delivered", "recurring": false,
     "conditions": [
@@ -306,7 +306,7 @@ None found. On 2026-12-08, prod, beta and alpha gave the same answers to every p
 - `ItemDefinition` needs `name`, `category`, `description` and `bonuses`. `tier`, `slot`, `imageUrl` and `mediaContent` are optional. `value`, `price`, `quantity`, `rarity` and `refinable` are unknown fields.
 - Bonuses are `{ type, variable, value, pickCount? }` with type `resource`, `stat`, `attribute` or `skill`. A wrong variable, category or slot is only a warning, and the validator does not enforce tier bonus limits.
 - `itemSettings` holds `currencyName`, `itemCategories`, `itemSlots`, `startingItems`, `imageGenerationEnabled`, `tierGenerationEnabled` and the required `tiers`. An unknown tier on an item is now a warning (`item-tier`), not a blocker.
-- Items reach characters through `itemSettings.startingItems` and the `startingItems` of traits, story starts and skills. A bad id there is only a warning.
+- Items reach characters through `itemSettings.startingItems`, the `startingItems` of traits and story starts, and a skill's `StartingItems` component (on alpha a story start's too). A bad id there is only a warning.
 - Triggers use the `player-item` condition and the `item-add` / `item-remove` effects (whole-number `quantity` of at least 1, optional `target`). Quest and narrative-event `onCompleteEffects` and quest triggers accept the same effects.
 - A shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. In live tests, watch for double-settled purchases and per-character `check()` results.
 - Item art: upload with `ITEM_IMAGE` (600 × 600 minimum, 1000 × 1000 recommended) or generate with `POST /worlds/{shortId}/images/item` on a paid plan.

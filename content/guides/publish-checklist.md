@@ -2,9 +2,10 @@
 title: "Before you publish: a checklist"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-14
+verified: 2026-12-15
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
+  - "Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 (beta 9, alpha 11) and the v39 starter world validated on all three; lore, voices, trait categories, narrative events, skills and resources need Name and Description (see Building and saving a world)"
   - "This wiki's articles linked from each item, each verified on the date shown on its own page"
   - "Official agent guide for each branch, safe world edit loop, revision history, direct image upload flow, analytics and feedback sections, fetched 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Oct 19, Dec 2 and Dec 5, 2026), Beta (Nov 30 and Dec 3, 2026), Alpha (Dec 3 and Dec 7, 2026)"
@@ -28,7 +29,7 @@ Work through this list before every publish. Each item is one check, with a link
 5. Check `PremadeCharacter.traits`, `Quest.questSource`, `Quest.questLocation`, and `Quest.arcId` links by hand. See [Building and saving a world](../guides/save-a-world.md) and [Quests and story arcs](../guides/quests-and-arcs.md#common-mistakes).
 6. Keep `"Template": {}` on every world definition: the validator rejects a `Trait`, `Quest`, `QuestTrigger`, `Arc` or `NarrativeEvent` without it. See [Building and saving a world](../guides/save-a-world.md).
 7. Configure 1 to 10 item tiers under `itemSettings.tiers`, and give each item a `tier` key that exists. See [Item tiers are required](../reference/item-tiers.md).
-8. On production, list every Area in a Location's `areas` map. On alpha and beta (v39, beta since December 9), give every Area its Location in `Area.parentLocation`. See [Building and saving a world](../guides/save-a-world.md).
+8. Give every Area its Location in `Area.parentLocation`. All three branches use the v39 layout (production since December 15, 2026); the old `areas` map in a Location now fails. Since 2.67, also keep the names and text of lore, voices, trait categories, narrative events, skills and resources in `Name` and `Description`, with an empty `"WorldLore": {}` on each lore entry. See [Building and saving a world](../guides/save-a-world.md#record-names-live-in-name-and-description).
 9. Remove `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability`, which are now unknown fields. See [Item tiers are required](../reference/item-tiers.md).
 10. Run the file through the [World checker](../checker.html). It runs in your browser and sends nothing.
 

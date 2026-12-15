@@ -2,8 +2,10 @@
 title: "Saving and publishing safely through the API"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-15
 evidence:
+  - "Daily refresh and POST /validate, 2026-12-15: production's and beta's blank worlds are v39 compatibility revision 9 and alpha's is revision 11, and production's agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha with 0 errors and 0 warnings (6 runs); nothing was saved"
+  - "Maintainer report from a world builder on beta, Dec 2026: lore records saved without the empty WorldLore component validated but were not stored"
   - "A publish from an old-layout backup that validated with warnings only but stored four collections empty, Nov 2026"
   - "Server-side migrations of drafts between compatibility revisions observed on GET, Nov-Dec 2026"
   - "Blank worlds created on all three branches on 2026-12-08: production v38 rev 7, beta v38 (pending upgrade to rev 7), alpha v39 (pending upgrade to rev 2)"
@@ -34,6 +36,9 @@ Check these main collections:
 - NPCs
 - Locations
 - Triggers
+- World lore: a world builder reported that a beta save of lore entries without the empty `"WorldLore": {}` component validated but stored no lore ([World lore](../guides/factions-and-lore.md#world-lore))
+
+Count only a complete download. During production's switch to v39 on December 15, 2026, one download of a world came back without its place components; see [Check that a download is complete](../guides/save-a-world.md#check-that-a-download-is-complete).
 
 Compare the records you authored. The server may regenerate some records itself, for example generated quest-progress triggers (see [Quests and story arcs](../guides/quests-and-arcs.md#questtrigger)). Comparing the records you authored keeps those server-regenerated records from skewing your check.
 
@@ -47,15 +52,15 @@ If you use a "the live draft changed" check, normalize those server-side rewrite
 
 Work on one branch per world. A draft saved through alpha or beta can be upgraded beyond what production supports, and publishing on production does not downgrade it.
 
-Branches do not always run the same version. On 2026-12-08, a blank world created on each branch had the following version:
+Branches do not always run the same version. A blank world on each branch had the following version:
 
-| Branch | Blank world version (2026-12-08) |
-| --- | --- |
-| production | v38 |
-| beta | v38 |
-| alpha | v39 |
+| Branch | 2026-12-08 (blank worlds we created) | 2026-12-15 (daily refresh) |
+| --- | --- | --- |
+| production | v38, compatibility revision 7 | v39, compatibility revision 9 |
+| beta | v38 | v39, compatibility revision 9 |
+| alpha | v39 | v39, compatibility revision 11 |
 
-Since December 9, 2026, beta's blank world is v39 too: compatibility revision 3 at first and revision 4 by our later December 10 refresh ([Beta, December 9](../beta/changelog.html#r-1580385377896636456); our December 10 refresh). Alpha's blank world reached revision 4 too in our refresh of December 11 (UTC), after the [Alpha, December 10](../alpha/changelog.html#r-1580734235218681897) update. Production is still v38.
+Beta's blank world became v39 on December 9, 2026: compatibility revision 3 at first and revision 4 by our later December 10 refresh ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)). Alpha's reached revision 4 in our refresh of December 11 (UTC), after the [Alpha, December 10](../alpha/changelog.html#r-1580734235218681897) update. Production moved to v39 on December 15, 2026, at the same revision as beta, and its agent guide and OpenAPI contract now match beta's. That day alpha was two compatibility revisions ahead, and only alpha wanted `NPCType` and `StoryStart` names in `Name` and `Description` ([Record names live in Name and Description](../guides/save-a-world.md#record-names-live-in-name-and-description)).
 
 Keep each world on its own branch so a save through alpha or beta does not upgrade your draft past what production supports.
 
@@ -95,10 +100,10 @@ The patch notes describe how an update reaches games that players already have; 
 
 ## Summary
 
-- Count quests, quest triggers, narrative events, NPCs, locations, and triggers in your file and in a fresh download after saving, and stop if any is empty or smaller than before.
+- Count quests, quest triggers, narrative events, NPCs, locations, and triggers in your file and in a fresh, complete download after saving, and stop if any is empty or smaller than before.
 - Compare the records you authored, because the server may regenerate some records itself, such as generated quest-progress triggers.
 - Normalize server-side rewrites from compatibility revision bumps (such as image links) before a "the live draft changed" check stops you.
-- Work on one branch per world, because a draft saved through alpha or beta can be upgraded beyond what production supports, and publishing on production does not downgrade it.
+- Work on one branch per world, because a draft saved through alpha or beta can be upgraded beyond what production supports, and publishing on production does not downgrade it. All three branches are v39 since December 15, 2026, but alpha was two compatibility revisions ahead that day.
 - Publish only when you mean to, expect `visibility: private` in the publish response, and keep triggers within the 10,000-character limit checked at publish.
 - Go back with the revision calls: list, download, then restore with a fresh `If-Match`. Restores move forward and keep current metadata; `409 revision_version_mismatch` means the revision needs a newer environment.
 - `DELETE /worlds/{shortId}` moves a world to the trash; list it with `GET /worlds?deleted=true` and bring it back with `POST /worlds/{shortId}/restore`. Unused, never-published worlds are deleted for good after 30 days in the trash.
