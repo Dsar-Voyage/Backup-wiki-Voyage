@@ -6,6 +6,7 @@ verified: 2026-12-15
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "This wiki's articles linked from each entry, each verified on the date shown on its own page"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), State Editor reorganized like Studio"
   - "Official agent guide for each branch, world edit loop, older worlds and mutation rules sections, fetched 2026-12-08"
   - "Validator message notes on this wiki's Validator messages page, built from the validator probes, 2026-12-08"
   - "Validator codes quoted in the Validator errors and warnings section come from the POST /validate runs recorded in each linked article, 2026-12-08"
@@ -307,6 +308,12 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 **Cause:** A clock script killed mid-turn once left the world clock about 20 days behind the story for the rest of the game.
 
 **Fix:** Give the clock a catch-up path: a state-phase script that pushes a `day` effect when the narration says days have passed. See [Trigger recipes](trigger-recipes.md#6-keep-the-date-from-drifting).
+
+### "IDs cannot be edited" when pasting into the State Editor
+
+**Cause:** Since production 2.67.3 ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)), the State Editor locks IDs. Pasted JSON that adds or removes a record, changes a reference, or moves a reference condition by inserting or removing one before it is refused with "IDs cannot be edited. Use the named dropdown in Form to change a reference."
+
+**Fix:** Paste only text edits, conditions appended at the end, and Trigger Writable tables. Change references with the named dropdown in Form, and add new records in Form view, in Studio for new games, or with a new game. See [The State Editor locks IDs](revisions-and-trash.md#the-state-editor-locks-ids).
 
 ## Summary
 

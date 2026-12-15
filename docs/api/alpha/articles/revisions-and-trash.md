@@ -15,6 +15,9 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Sep 28, Oct 12, Oct 19, Oct 23, Oct 27, Nov 9, Nov 13, Nov 17, Dec 2 and Dec 5, 2026), Beta (Apr 24, Apr 28, May 13, May 21 and Jun 4, 2026), Alpha (Sep 23, Oct 19, Oct 28, Oct 31, Nov 30, Dec 1 and Dec 3, 2026)"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "Daily refresh, 2026-12-15: production's blank world, agent guide and OpenAPI contract read as v39 revision 9, matching beta's (alpha's blank world was revision 11)"
+  - "Live probe on a production singleplayer test game, 2026-12-15 (Voyage 2.67.3 State Editor): pasted JSON was refused with \"Fix invalid values before saving\" / \"IDs cannot be edited. Use the named dropdown in Form to change a reference.\" when it added an NPC type, a trigger definition or a runtime trigger, deleted an NPC type, changed an NPC's faction, changed a condition's npc, inserted a condition before a reference condition or removed one, and for a whole save (and its sections one at a time) that added records and changed a resource reference; accepted were a description edit, appended conditions, Trigger Writable edits, and a whole save with text and loader-table changes only, which saved, survived a reload and played two more turns"
+  - "The State Editor's ID check in the production web app, read 2026-12-15: locked collection and party-map keys, reference fields, triggerWritable exempt"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), State Editor reorganized like Studio, Areas created from the State Editor's Areas page"
 summary: "How a world's draft and published version relate, what publishing, visibility, unpublishing, restores and deletes mean for players, and a safe order of steps for updating a live world."
 ---
 Every Voyage world has one live draft that Studio and the Creator API edit, and, once you publish, a published version that players get. This page covers how the two relate: publishing, visibility, unpublishing, what restores and deletes mean for a published world, test copies, what an update does to saves players already have, and a safe order for updating a live world. The save mechanics, the revision calls and the trash calls are in [Building and saving a world](save-a-world.md) and [Saving and publishing safely](safe-saves.md).
@@ -154,6 +157,51 @@ What this means for an update, read from the list:
 - World records are not on the list: NPCs, places, items, quests, events and triggers stay as the save has them. That matches what we observed above (existing saves kept their triggers). Test record changes in a new game.
 - The names are the older top-level section names. On a v38 or v39 world some of these live elsewhere (premade characters, for example, are records in the `entities` table); we have not checked how the sync maps them.
 
+### The State Editor locks IDs
+
+Production's December 15, 2026 release (2.67.3) rebuilt the in-game State Editor to look and work like Studio ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)). We probed it live the same day on a singleplayer test game on production, by pasting JSON into the editor and opening Review changes. Unless a step below says it was saved, each change was discarded after Review.
+
+The editor's footer says "IDs are locked. Change references in Form." When pasted JSON breaks that rule, the editor shows "Fix invalid values before saving" and "IDs cannot be edited. Use the named dropdown in Form to change a reference."
+
+**Refused** (pasted as JSON):
+
+- Adding or removing a record: adding an NPC type, a trigger definition or a runtime trigger, and deleting an NPC type.
+- Changing a reference: setting an NPC's faction to another existing faction, and changing a condition's `npc` from `anySceneNPC` to a named NPC.
+- Inserting a condition before a reference condition, or removing a reference condition. Arrays are compared by position, so a reference condition that moves counts as a changed reference.
+- A whole save that added an NPC, a trigger definition and its runtime trigger, and changed the resource a trigger names. It was refused in All sections, and its changed sections were refused one at a time too.
+
+**Accepted:**
+
+- Text edits, such as an NPC type's description (Review showed "1 change across 1 section").
+- A condition appended at the end of a trigger's conditions, such as an `npc-in-scene` condition that names an existing NPC, or a `read-number` condition.
+- Loader tables in Mechanics › Advanced › Trigger Writable: one table value changed and one table removed passed Review.
+- A whole save whose only changes were text and Trigger Writable tables. Review showed "28 changes across 1 section", Save changes was accepted, the change was still there after a page reload, and two more turns played normally.
+
+**What the check covers.** We also read the editor's check in production's web app code the same day. Beyond the cases above, it is not probed one by one:
+
+- the keys of every entity collection (for example `npcs`, `triggerDefinitions`, `npcTypes`, `traits`, `abilities` and `itemTypes`) and of each party's `triggers`, `quests`, `questTriggers`, `narrativeEvents`, `arcs` and `objectives` maps;
+- reference values: id fields (`id`, fields ending in `Id` or `Ids`, and `uuid`), fields such as an NPC's `type` and `faction`, trait lists, and the references inside trigger conditions and effects (NPC, location, area, region, resource, skill, attribute, item, `questId`, `eventId`, and the `value` of typed conditions such as `party-location` or `npc-type`);
+- `triggerWritable` is exempt.
+
+**Where things are in the 2.67.3 editor:**
+
+- Every top-level collection is one file in the tree, for example Characters › NPCs › World NPCs for `npcs` and Mechanics › Advanced › Trigger Definitions for `triggerDefinitions`.
+- The old `parties` state is split into Party State, Story › Quests, Story › Narrative Events, and Mechanics › Advanced › Triggers, Trigger Writable and Quest Triggers.
+- The { } button switches a file to JSON.
+- "Download whole game state JSON" exports the whole save.
+
+**What this means for creators and players:**
+
+- New records can't be pasted into a running game. Add them in the State Editor's Form view, add them in Studio so they reach new games, or start a new game. Per the notes, hosts can create an Area from the State Editor's Areas page ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)).
+- To change a reference in a running game, use the named dropdown in Form, as the message says.
+- A tool that patches saves must keep every key and every reference value as the save has them. Text, scripts, appended conditions and loader tables can change; leave new records and changed references for a new game.
+
+**Not probed:**
+
+- Pasting into each file of the tree on its own, apart from Trigger Writable and the whole save in All sections.
+- Whether Form view can add every record type.
+- Beta: its December 11 notes describe the same rebuilt editor ([Beta, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1581102741907050588)), but we probed production only.
+
 ### Engine versions and older environments
 
 Upgrading a world's engine version is a separate step from publishing. The contract says confirming [`POST /worlds/{shortId}/version-upgrade`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-version-upgrade) saves the world at the newer version, after which older environments may no longer play it once it is published. Production upgrades older worlds automatically when they open. See [Building and saving a world](save-a-world.md#read-and-check-the-version-first).
@@ -190,6 +238,7 @@ The notes describe how players are handled across versions:
 - Revisions record the draft. A restore changes only the draft, on the host you call (a restore through alpha upgraded a world beyond beta in our test); publish again to ship it.
 - Deleting a published world keeps players' saves, and a world that was ever published is not purged after 30 days.
 - Try updates on a duplicate, and test them in a new game: existing saves kept the triggers they started with in our tests. An engine upgrade can stop older environments from playing the published world.
+- Since production 2.67.3 the State Editor locks IDs: pasted JSON can't add or remove records or change references. New records reach a running game only through Form view, or come with a new game.
 - Update in this order: one host, checkpoint, note the revision, build on a copy, test, validate, save, count, publish, watch.
 
 **Read more:** [Saving and publishing safely through the API](safe-saves.md), [Building and saving a world through the Creator API](save-a-world.md), [Before you publish: a checklist](publish-checklist.md), [Working with the v38 entity format](v38-entities.md), [Reading your world's analytics](world-analytics.md), [Studio AI Playtests](ai-playtests.md).
