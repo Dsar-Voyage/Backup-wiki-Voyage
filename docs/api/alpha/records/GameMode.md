@@ -15,9 +15,9 @@ A game mode is a preset a player picks when a game starts. It can set the diffic
 - No world setting for a default difficulty, player limits, timers or New Game+ was found (`otherSettings.maxPlayers`, `newGamePlus`, `defaultDifficulty` validate but draw unknown-field warnings). [validator 2026-12-15]
 ### Fields
 
-- <a id="f-record-GameMode-description"></a>`description` (string; required [validator]; seen in 16 surveyed records [survey]): Draft Limit: 750; Publish Limit: 500
+- <a id="f-record-GameMode-description"></a>`description` (string; required [validator]): Draft Limit: 750; Publish Limit: 500
 - <a id="f-record-GameMode-instructions"></a>`instructions` (string; required [validator]; seen in 16 surveyed records [survey]): Draft Limit: 7,500; Publish Limit: 5,000
-- <a id="f-record-GameMode-name"></a>`name` (string; required [validator]; seen in 16 surveyed records [survey]): Draft Limit: 180; Publish Limit: 120
+- <a id="f-record-GameMode-name"></a>`name` (string; required [validator]): Draft Limit: 180; Publish Limit: 120
 - <a id="f-record-GameMode-askTheNarratorPrompt"></a>`askTheNarratorPrompt` (string; optional; seen in 16 surveyed records [survey]): Draft Limit: 1,500; Publish Limit: 1,000
 - <a id="f-record-GameMode-difficulty"></a>`difficulty` (string; optional; seen in 16 surveyed records [survey]): Draft Limit: any string; Publish Limit: any string
 - <a id="f-record-GameMode-npcIntentInstructions"></a>`npcIntentInstructions` (string; optional; seen in 16 surveyed records [survey]): Draft Limit: 7,500; Publish Limit: 5,000

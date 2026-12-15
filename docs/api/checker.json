@@ -1394,16 +1394,6 @@
         ],
         "GameMode": [
           {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "description",
-            "kind": "string",
-            "options": []
-          },
-          {
             "field": "instructions",
             "kind": "string",
             "options": []
@@ -1496,11 +1486,6 @@
           }
         ],
         "Quest": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
           {
             "field": "questSource",
             "kind": "string",

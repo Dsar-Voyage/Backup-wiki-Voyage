@@ -1,7 +1,7 @@
 {
   "last_built_utc": "2026-12-15",
   "source_sha256": {
-    "data/fields/alpha.json": "6970298cf5ee1436498c47797e57440312df39a083348f74df8544f2375ae470",
+    "data/fields/alpha.json": "58fcb8967147ee0e15d58df7f13c6a8de241a184b19cc64ce3ac3107237d539d",
     "data/fields/beta.json": "404e19d66ee85c46c88fc4a4738faf61ee1613aeadd53a6e76042291eaff34fa",
     "data/fields/prod.json": "70a897396760120a63375061aedd8007305f78cecea205082bdc1eae27ea8e10",
     "skeleton/alpha/version.json": "f3fd7409af17f4243f89901ba6505e577c5370e03d687a46be3d10d473666657",

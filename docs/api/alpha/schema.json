@@ -676,11 +676,6 @@
             "x-seen-in": 16,
             "description": "Draft Limit: 1,500; Publish Limit: 1,000"
           },
-          "description": {
-            "type": "string",
-            "x-seen-in": 16,
-            "description": "Draft Limit: 750; Publish Limit: 500"
-          },
           "difficulty": {
             "type": "string",
             "examples": [
@@ -698,15 +693,18 @@
             "x-seen-in": 16,
             "description": "Draft Limit: 7,500; Publish Limit: 5,000"
           },
-          "name": {
-            "type": "string",
-            "x-seen-in": 16,
-            "description": "Draft Limit: 180; Publish Limit: 120"
-          },
           "npcIntentInstructions": {
             "type": "string",
             "x-seen-in": 16,
             "description": "Draft Limit: 7,500; Publish Limit: 5,000"
+          },
+          "name": {
+            "type": "string",
+            "description": "Draft Limit: 180; Publish Limit: 120"
+          },
+          "description": {
+            "type": "string",
+            "description": "Draft Limit: 750; Publish Limit: 500"
           }
         },
         "required": [
@@ -980,10 +978,6 @@
             "type": "string",
             "x-seen-in": 421
           },
-          "name": {
-            "type": "string",
-            "x-seen-in": 421
-          },
           "questDesignBrief": {
             "type": "string",
             "x-seen-in": 181
@@ -1016,6 +1010,9 @@
               "abandoned",
               "rejected"
             ]
+          },
+          "name": {
+            "type": "string"
           },
           "creationTick": {
             "type": "number"

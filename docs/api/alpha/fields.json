@@ -6,7 +6,7 @@
     "Area": 1985,
     "CircleCollider2D": 340,
     "DamageAffinities": 71,
-    "Description": 4312,
+    "Description": 4328,
     "DetailGeneration": 340,
     "Discovery": 1091,
     "Faction": 134,
@@ -17,7 +17,7 @@
     "NPC": 1034,
     "NPCLevelRange": 443,
     "NPCType": 99,
-    "Name": 4912,
+    "Name": 5349,
     "NarrativeEvent": 299,
     "Objective": 67,
     "Order": 12728,
@@ -51,7 +51,7 @@
     "NPC+Order": 1034,
     "Description+Name+Order+WorldLore": 555,
     "Order+QuestTrigger+Template": 497,
-    "Order+Quest+Template": 421,
+    "Name+Order+Quest+Template": 421,
     "ItemDefinition+Order+Template": 406,
     "Description+Discovery+Name+Order+Place+Region+SceneImages": 351,
     "Name+NarrativeEvent+Order+Template": 299,
@@ -77,7 +77,7 @@
     "Description+Discovery+Name+Order+Place+Region+SceneImages+Secrets": 24,
     "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+SceneImages+Secrets+Transform": 24,
     "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+Secrets+Transform": 24,
-    "GameMode+Order+Template": 16,
+    "Description+GameMode+Name+Order+Template": 16,
     "Description+Discovery+FactionPresence+Name+Order+Place+Region+SceneImages": 11,
     "Area+Description+Name+Place": 8,
     "Name+Order+Resource+Template": 7,
@@ -159,9 +159,9 @@
     "DamageAffinities": {},
     "Description": {
       "text": {
-        "count": 4312,
+        "count": 4328,
         "types": {
-          "string": 4312
+          "string": 4328
         }
       }
     },
@@ -218,12 +218,6 @@
           "string": 16
         }
       },
-      "description": {
-        "count": 16,
-        "types": {
-          "string": 16
-        }
-      },
       "difficulty": {
         "count": 16,
         "types": {
@@ -238,12 +232,6 @@
         }
       },
       "instructions": {
-        "count": 16,
-        "types": {
-          "string": 16
-        }
-      },
-      "name": {
         "count": 16,
         "types": {
           "string": 16
@@ -473,9 +461,9 @@
     "NPCType": {},
     "Name": {
       "name": {
-        "count": 4912,
+        "count": 5349,
         "types": {
-          "string": 4912
+          "string": 5349
         }
       }
     },
@@ -616,12 +604,6 @@
         }
       },
       "mainObjective": {
-        "count": 421,
-        "types": {
-          "string": 421
-        }
-      },
-      "name": {
         "count": 421,
         "types": {
           "string": 421

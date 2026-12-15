@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-15T20:00:18Z",
+  "last_checked": "2026-12-15T23:00:16Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -268,12 +268,6 @@
         }
       },
       "mainObjective": {
-        "count": 421,
-        "types": {
-          "string": 421
-        }
-      },
-      "name": {
         "count": 421,
         "types": {
           "string": 421
