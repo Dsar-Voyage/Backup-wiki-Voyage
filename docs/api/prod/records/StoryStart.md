@@ -14,15 +14,15 @@ A story start is an opening a player picks when a game begins. It names the star
 - Links: `locations`, `locationAreas`, `startingQuests`, `startingPartyNPCs`, `startingItems`; trait `unlockedBy` and `excludedBy` can name a story start id; the `story-start` condition checks which one a game began from. [official]
 ### Fields
 
-- <a id="f-record-StoryStart-description"></a>`description` (string; required [validator]; seen in 115 surveyed records [survey])
-- <a id="f-record-StoryStart-locationAreas"></a>`locationAreas` (array; required [validator]; seen in 115 surveyed records [survey])
-- <a id="f-record-StoryStart-locations"></a>`locations` (array; required [validator]; seen in 115 surveyed records [survey]): Empty = chance (the `Random` start opened in an arbitrary region).
-- <a id="f-record-StoryStart-name"></a>`name` (string; required [validator]; seen in 115 surveyed records [survey])
-- <a id="f-record-StoryStart-storyStart"></a>`storyStart` (string; required [validator]; seen in 115 surveyed records [survey]): Guidance for the opening the AI writes.
-- <a id="f-record-StoryStart-isDefault"></a>`isDefault` (boolean; optional; seen in 115 surveyed records [survey])
-- <a id="f-record-StoryStart-questGenerationGuidance"></a>`questGenerationGuidance` (string; optional; seen in 114 surveyed records [survey])
-- <a id="f-record-StoryStart-startingPartyNPCs"></a>`startingPartyNPCs` (array; optional; seen in 112 surveyed records [survey])
-- <a id="f-record-StoryStart-startingQuests"></a>`startingQuests` (array; optional; seen in 113 surveyed records [survey])
+- <a id="f-record-StoryStart-description"></a>`description` (string; required [validator]; seen in 117 surveyed records [survey])
+- <a id="f-record-StoryStart-locationAreas"></a>`locationAreas` (array; required [validator]; seen in 117 surveyed records [survey])
+- <a id="f-record-StoryStart-locations"></a>`locations` (array; required [validator]; seen in 117 surveyed records [survey]): Empty = chance (the `Random` start opened in an arbitrary region).
+- <a id="f-record-StoryStart-name"></a>`name` (string; required [validator]; seen in 117 surveyed records [survey])
+- <a id="f-record-StoryStart-storyStart"></a>`storyStart` (string; required [validator]; seen in 117 surveyed records [survey]): Guidance for the opening the AI writes.
+- <a id="f-record-StoryStart-isDefault"></a>`isDefault` (boolean; optional; seen in 117 surveyed records [survey])
+- <a id="f-record-StoryStart-questGenerationGuidance"></a>`questGenerationGuidance` (string; optional; seen in 116 surveyed records [survey])
+- <a id="f-record-StoryStart-startingPartyNPCs"></a>`startingPartyNPCs` (array; optional; seen in 114 surveyed records [survey])
+- <a id="f-record-StoryStart-startingQuests"></a>`startingQuests` (array; optional; seen in 115 surveyed records [survey])
 - <a id="f-record-StoryStart-startingItems"></a>`startingItems` (`[{ item, quantity }]`; optional)
 - <a id="f-record-StoryStart-authoredOpening"></a>`authoredOpening` (`{ text, sceneNPCs, locationOpenings? }`; optional): Replaces the generated opening with fixed prose; `locationOpenings` is `[{ location, text }]`.
 

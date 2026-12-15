@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-15T14:00:09Z",
+  "last_checked": "2026-12-15T17:00:19Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -346,62 +346,62 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "description": {
-        "count": 115,
+        "count": 117,
         "types": {
-          "string": 115
+          "string": 117
         }
       },
       "isDefault": {
-        "count": 115,
+        "count": 117,
         "types": {
-          "boolean": 115
+          "boolean": 117
         }
       },
       "locationAreas": {
-        "count": 115,
+        "count": 117,
         "types": {
-          "array": 115
+          "array": 117
         }
       },
       "locations": {
+        "count": 117,
+        "types": {
+          "array": 117
+        }
+      },
+      "name": {
+        "count": 117,
+        "types": {
+          "string": 117
+        }
+      },
+      "questGenerationGuidance": {
+        "count": 116,
+        "types": {
+          "string": 116
+        }
+      },
+      "startingPartyNPCs": {
+        "count": 114,
+        "types": {
+          "array": 114
+        }
+      },
+      "startingQuests": {
         "count": 115,
         "types": {
           "array": 115
         }
       },
-      "name": {
-        "count": 115,
-        "types": {
-          "string": 115
-        }
-      },
-      "questGenerationGuidance": {
-        "count": 114,
-        "types": {
-          "string": 114
-        }
-      },
-      "startingPartyNPCs": {
-        "count": 112,
-        "types": {
-          "array": 112
-        }
-      },
-      "startingQuests": {
-        "count": 113,
-        "types": {
-          "array": 113
-        }
-      },
       "storyStart": {
-        "count": 115,
+        "count": 117,
         "types": {
-          "string": 115
+          "string": 117
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 115
+    "record_count": 117
   },
   "differences": {
     "prod->beta": {

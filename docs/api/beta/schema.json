@@ -638,15 +638,15 @@
         "properties": {
           "description": {
             "type": "string",
-            "x-seen-in": 115
+            "x-seen-in": 117
           },
           "isDefault": {
             "type": "boolean",
-            "x-seen-in": 115
+            "x-seen-in": 117
           },
           "locationAreas": {
             "type": "array",
-            "x-seen-in": 115,
+            "x-seen-in": 117,
             "items": {
               "type": "string",
               "description": "A record id (Area)."
@@ -654,7 +654,7 @@
           },
           "locations": {
             "type": "array",
-            "x-seen-in": 115,
+            "x-seen-in": 117,
             "description": "Empty = chance (the `Random` start opened in an arbitrary region).",
             "items": {
               "type": "string",
@@ -663,15 +663,15 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 115
+            "x-seen-in": 117
           },
           "questGenerationGuidance": {
             "type": "string",
-            "x-seen-in": 114
+            "x-seen-in": 116
           },
           "startingPartyNPCs": {
             "type": "array",
-            "x-seen-in": 112,
+            "x-seen-in": 114,
             "items": {
               "type": "string",
               "description": "A record id (NPC)."
@@ -679,7 +679,7 @@
           },
           "startingQuests": {
             "type": "array",
-            "x-seen-in": 113,
+            "x-seen-in": 115,
             "items": {
               "type": "string",
               "description": "A record id (Quest)."
@@ -687,7 +687,7 @@
           },
           "storyStart": {
             "type": "string",
-            "x-seen-in": 115,
+            "x-seen-in": 117,
             "description": "Guidance for the opening the AI writes."
           }
         },
@@ -1154,7 +1154,7 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 2133
+            "x-seen-in": 2135
           },
           "phase": {
             "type": "string",
@@ -1163,7 +1163,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2133
+            "x-seen-in": 2135
           },
           "scope": {
             "type": "string",
@@ -1175,7 +1175,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1198,
+            "x-seen-in": 1200,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },
