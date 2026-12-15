@@ -1121,7 +1121,7 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 2135
+            "x-seen-in": 2136
           },
           "phase": {
             "type": "string",
@@ -1130,7 +1130,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2135
+            "x-seen-in": 2136
           },
           "scope": {
             "type": "string",
@@ -1142,7 +1142,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1200,
+            "x-seen-in": 1201,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },
