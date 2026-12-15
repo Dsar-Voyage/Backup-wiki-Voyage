@@ -4,7 +4,8 @@
   "kind": "companion component",
   "html": "../../../alpha/records/DamageAffinities.html",
   "published_because": [
-    "official"
+    "official",
+    "patch-note"
   ],
   "tested": "none",
   "updated": "2026-12-14",

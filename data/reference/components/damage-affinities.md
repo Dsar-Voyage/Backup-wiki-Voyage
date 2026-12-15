@@ -6,7 +6,7 @@ branches: [alpha]
 status: stub
 tested: none
 updated: 2026-12-14
-published_because: [official]
+published_because: [official, patch-note]
 ---
 # DamageAffinities
 

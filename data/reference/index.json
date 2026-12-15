@@ -71,7 +71,8 @@
    "tested": "none",
    "updated": "2026-12-14",
    "published_because": [
-    "official"
+    "official",
+    "patch-note"
    ]
   },
   {
