@@ -2,7 +2,7 @@
 title: "Troubleshooting: symptom, cause, fix"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-14
+verified: 2026-12-15
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "This wiki's articles linked from each entry, each verified on the date shown on its own page"
@@ -11,6 +11,7 @@ evidence:
   - "Validator codes quoted in the Validator errors and warnings section come from the POST /validate runs recorded in each linked article, 2026-12-08"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Prod (Nov 19, Dec 5), Beta (Dec 4), Alpha (Nov 16)"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
+  - "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)"
 summary: "Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence."
 ---
 This page is an index. Each entry names a symptom, gives the cause and the fix in a sentence or two, and links to the article that holds the evidence. If your problem is a validator message, start with [Validator messages](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html). To check a world file before you save it, use the [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html).
@@ -68,6 +69,12 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 **Cause:** Many text limits allow one and a half times as much in a draft as at publish. Game mode fields fail with `game-state.limit.game-mode-name`, `-description`, `-instructions`, `-npc-intent-instructions` or `-ask-the-narrator-prompt`, and all modes together with `game-state.limit.game-modes`. Items fail with `game-state.limit.item-name`, `item-description` or `item-media-content`.
 
 **Fix:** Write to the publish limits: game mode `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000, `askTheNarratorPrompt` 1,000, all modes 100,000; item `name` 120, description and Media Content 4,000; a trigger `story` instruction or query 1,000, a `write-string` value 98; place, lore and faction texts 4,000; an NPC record 8,000 as JSON. See [Game modes and difficulty](game-modes.md#game-modes), [Items](items.md#required-fields) and [Limits](limits.md#text-fields).
+
+### Publishing fails with "Traits exceeds the 1,750,000 character limit"
+
+**Cause:** All traits together are over 1,750,000 characters (`game-state.limit.traits`). Draft validation checks only 2,625,000, so the world saved and validated as a draft. The validator counts the JSON of every `Trait` component keyed by its trait id, so the count is higher than the text alone, and the message's N is the exact overrun.
+
+**Fix:** Shorten narrative effects or descriptions, or remove traits, by at least N characters, then validate with `{"stage": "publish"}`. See [Measure your trait total](limits.md#measure-your-trait-total) and [Designing traits](designing-traits.md#narrative-effects-room-for-real-mechanics).
 
 ### An AI instruction section fails at publish though it looks shorter than the limit
 

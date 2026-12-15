@@ -212,6 +212,42 @@ class ReviewCheckerTests(unittest.TestCase):
                 if warns:
                     self.assertIn('invalid-map', hits[0]['detail'])
 
+    # ---- 5. all traits together (game-state.limit.traits) ----
+    def trait_world(self, count, size, drop_requirements=False, emoji=0):
+        """The starter world plus generated traits, the shape POST /validate counted on 2026-12-15."""
+        world = base_world()
+        ents = world['initialGameState']['entities']
+        for i in range(count):
+            trait = {'name': 'Trait %d' % i, 'description': 'Raised on the water.', 'traitNarrativeEffects': 'a' * (size - 2 * emoji) + '\U0001F600' * emoji,
+                     'skills': [], 'attributes': [], 'resources': [], 'startingItems': [], 'abilities': [], 'requirements': [],
+                     'unlockedBy': [], 'excludedBy': []}
+            if drop_requirements:
+                del trait['requirements']
+            ents['tr%06d' % i] = {'id': 'tr%06d' % i, 'components': {'Trait': trait, 'Template': {}, 'Name': {'name': 'x' * 50}}}
+        return world
+
+    def test_trait_total_matches_the_validator_count(self):
+        # Validator overruns recorded on prod, beta and alpha, 2026-12-15, for these exact worlds (starter + generated traits):
+        # 350 x 5,000 -> "by 78,243"; 700 x 2,500 -> "by 156,293"; 350 x 5,000 with 500 emoji each, no requirements and a
+        # Name component -> "by 78,243"; 180 x 5,000 -> valid at publish.
+        over, wide, mixed, under = self.run_checker(self.trait_world(350, 5000), self.trait_world(700, 2500),
+                                                    self.trait_world(350, 5000, drop_requirements=True, emoji=500), self.trait_world(180, 5000))
+        for findings, n in ((over, '78,243'), (wide, '156,293'), (mixed, '78,243')):
+            hits = [f for f in findings if f['rule'] == 'trait-total']
+            self.assertEqual([f['severity'] for f in hits], ['error'])
+            self.assertIn(n + ' characters over the 1,750,000', hits[0]['title'])
+            self.assertIn('game-state.limit.traits', hits[0]['detail'])
+        self.assertNotIn('trait-total', self.rules(under))
+
+    def test_trait_total_warns_above_95_percent(self):
+        # Each generated trait counts about 5,221 characters, so 320 of them land between 95% (1,662,500) and 1,750,000.
+        near, = self.run_checker(self.trait_world(320, 5000))
+        hits = [f for f in near if f['rule'] == 'trait-total']
+        self.assertEqual([f['severity'] for f in hits], ['warning'])
+        self.assertIn('2,625,000', hits[0]['detail'])
+        for b in ('prod', 'beta', 'alpha'):
+            self.assertNotIn('trait-total', self.rules(self.run_checker(base_world(b), branch=b)[0]))
+
 
 if __name__ == '__main__':
     unittest.main()

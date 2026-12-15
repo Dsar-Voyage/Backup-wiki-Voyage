@@ -47,6 +47,7 @@
     'feathering': {url: 'articles/region-maps.html#making-regions-join-up', label: 'Read: Making regions join up'},
     'event-stopped': {url: 'articles/narrative-events.html#what-we-saw-in-play', label: 'Read: Narrative events in play'},
     'script-names': {url: 'articles/v38-entities.html#scripts-and-typed-references', label: 'Read: Scripts and typed references'},
+    'trait-total': {url: 'articles/limits.html#measure-your-trait-total', label: 'Read: Measure your trait total'},
   };
 
   // Condition and effect types the validator rejected when each was sent alone to POST /validate (draft) on prod,
@@ -853,6 +854,32 @@
 
     // Traits.
     const overLimit = [];
+    // All traits together, counted the way POST /validate counted them on prod, beta and alpha, 2026-12-15: the
+    // JSON of one object {trait id: Trait component} (the component as sent, unknown fields included; a missing
+    // `requirements` counts as "requirements":[]), in JavaScript string length. Name, Description and Template
+    // components on the record do not count. The counts matched the "exceeds by N" messages exactly.
+    let traitTotal = 0, traitCount = 0;
+    for (const id of byComponent.Trait || []) {
+      const t = entities[id].components.Trait;
+      if (!isObject(t)) continue;
+      const body = 'requirements' in t ? t : Object.assign({}, t, {requirements: []});
+      traitTotal += JSON.stringify(id).length + 1 + JSON.stringify(body).length;
+      traitCount += 1;
+    }
+    if (traitCount) traitTotal += 2 + (traitCount - 1);
+    const TRAIT_TOTAL = 1750000;
+    const traitTotalText = traitTotal.toLocaleString('en-US') + ' characters across ' + plural(traitCount, 'trait');
+    if (traitTotal > TRAIT_TOTAL) {
+      add('error', 'trait-total', 'All traits together are ' + (traitTotal - TRAIT_TOTAL).toLocaleString('en-US') + ' characters over the 1,750,000 publish limit',
+        'Counted as the validator counts them: ' + traitTotalText + '. Publishing fails with ' + code('game-state.limit.traits') +
+        '. A draft is checked only against 2,625,000, so a draft can pass and the publish still fail.', [],
+        'Shorten trait texts or remove traits until the total is at most 1,750,000.');
+    } else if (traitTotal > TRAIT_TOTAL * 0.95) {
+      add('warning', 'trait-total', 'All traits together are within 5% of the 1,750,000 publish limit',
+        'Counted as the validator counts them: ' + traitTotalText + ', leaving ' + (TRAIT_TOTAL - traitTotal).toLocaleString('en-US') +
+        '. A draft is checked only against 2,625,000, so a world can pass draft validation and fail at publish once it grows past 1,750,000.', [],
+        'Validate with the publish stage after each trait change.');
+    }
     for (const id of byComponent.Trait || []) {
       const t = entities[id].components.Trait;
       if (!isObject(t)) continue;

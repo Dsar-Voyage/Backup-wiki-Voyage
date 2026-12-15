@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2606,
-    "validator": 2987,
+    "validator": 2992,
     "official": 891,
     "patch": 280,
     "survey": 176,
@@ -27218,6 +27218,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/publish-checklist.html",
+      "item": "publish-checklist",
+      "section": "Evidence",
+      "text": "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/troubleshooting.html",
       "item": "troubleshooting",
       "section": "Evidence",
@@ -27293,6 +27304,17 @@
       "branch": "prod",
       "engine": "v38",
       "retest_due": true
+    },
+    {
+      "page": "articles/troubleshooting.html",
+      "item": "troubleshooting",
+      "section": "Evidence",
+      "text": "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "articles/first-world.html",
@@ -27948,6 +27970,17 @@
       "item": "designing-traits",
       "section": "Evidence",
       "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the trait chain with its two categories named in Name.name and described in Description.text, draft and publish, 0 errors and 0 warnings; the same chain with name and description inside TraitCategory failed (\"TraitCategory requires Name.\"); subcategories, a maxSelections inside a subcategory (unknown-field warning), an empty traits list and a 501-character Name.name (publish) gave the same answers on all three; Beta patch notes of December 14, 2026 (2.67.0)",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/designing-traits.html",
+      "item": "designing-traits",
+      "section": "Evidence",
+      "text": "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)",
       "evidence": "validator",
       "date": "2026-12-15",
       "branch": "prod",
@@ -32579,6 +32612,28 @@
       "item": "limits",
       "section": "Evidence",
       "text": "POST /validate on the starter world, publish, 2026-12-15: lore Description.text 4,000 passes and 4,001 fails (game-state.limit.world-lore-text) on prod and alpha; NPC type Description.text 8,000 passes and 8,001 fails on alpha (game-state.limit.npc-type-description); a trait category Name.name of 501 characters passes on prod",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world plus 180 to 1,000 generated traits, prod, beta and alpha, draft and publish, 2026-12-15: the trait total counted 1,750,000 passes and 1,750,001 fails at publish (\"Traits exceeds the 1,750,000 character limit by 1 character\", game-state.limit.traits, path $.traits); at draft 1,750,001 and 2,625,000 pass and 2,625,001 fails; the overrun matched the JSON of all Trait components keyed by trait id, in JavaScript string length, in every probe (name, description, unknown fields, list items, reordering, emoji, escapes, a missing requirements list, Name, Description and Template components each varied alone); padding one trait by 1,000,000 characters recovered the unpadded total exactly",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate, publish, prod, 2026-12-15: a real test world of 1,829 traits (ids longer than 8 characters, 257 emoji-range characters, 4,839 non-ASCII characters in all) padded by 1,750,000 characters gave the total 1,627,105, exactly the count by the rule; the summed compact JSON of its Trait components was 1,582,587 (1,608,324 with Python's default ASCII escaping)",
       "evidence": "validator",
       "date": "2026-12-15",
       "branch": "prod",

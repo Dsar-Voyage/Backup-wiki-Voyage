@@ -16,6 +16,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "Latitude Guidebook page Series Built on Sexualizing Minors (help.voyage.io), updated November 25, 2026, read 2026-12-13"
+  - "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)"
 summary: "A step-by-step list of what to check before and after you publish a Voyage world, with a link to the evidence for each step."
 ---
 Work through this list before every publish. Each item is one check, with a link to the article or source that explains it. The list is long because each item comes from a real failure; skip the ones that don't apply to your world.
@@ -36,6 +37,7 @@ Work through this list before every publish. Each item is one check, with a link
 ## Content limits
 
 11. Put a trait's narrator rules early in `traitNarrativeEffects` (the narrator is no longer cut at 1,000 characters, Voyage team, Dec 14, 2026), and keep description plus narrative effects under 6,000. See [Getting reliable behavior from the narrator](narrator-reliability.md).
+    Keep all traits together at or under 1,750,000 characters, counted as the JSON of every `Trait` keyed by its id. Draft validation allows 2,625,000, so only a publish-stage validation catches it (`game-state.limit.traits`). See [Measure your trait total](limits.md#measure-your-trait-total).
 12. Keep story instructions to at most 30,000 serialized characters, and each instruction section to 5,000 (8,000 in `generateNPCIntents`), counted as JSON. See [AI task instructions and generation settings](ai-instructions.md#how-instruction-text-is-shaped-and-measured).
 13. Keep each game mode within its publish limits: `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000 each, `askTheNarratorPrompt` 1,000, and 100,000 for all modes together. Drafts accept more. See [Game modes and difficulty](game-modes.md#game-modes).
 14. Keep each trigger within the 10,000-character limit, which is checked only at publish. See [Saving and publishing safely](safe-saves.md).
@@ -98,7 +100,7 @@ Work through this list before every publish. Each item is one check, with a link
 ## Summary
 
 - Validate at both stages, read the warnings, and run the [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html).
-- Respect the limits: 6,000 characters for a trait's description plus narrative effects, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on [Limits](limits.md).
+- Respect the limits: 6,000 characters for a trait's description plus narrative effects, 1,750,000 for all traits together, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on [Limits](limits.md).
 - Check `Quest.arcId` and the other unchecked links by hand, and decide on the nine starter social triggers.
 - Test with Save & Play when you need a fresh opening; Save & Quick Play can reuse the last one.
 - Upload every image under this world, and run Check Rating before you publish.

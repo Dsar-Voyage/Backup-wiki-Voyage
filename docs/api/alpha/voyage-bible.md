@@ -10797,8 +10797,9 @@ What each code means and how to fix it. Meanings restate the official messages; 
   - Verbatim: "Total authored GameState size exceeds the 12,500,000 character limit by 469,628 characters"
 - `game-state.limit.trait-text-total`: A trait’s description plus `traitNarrativeEffects` is over 6,000 characters (9,000 in a draft). Fix: Shorten them; the narrator reportedly reads only the first 1,000 characters of narrative effects.
   - Verbatim: "Trait "Long" combined description and traitNarrativeEffects exceeds the 6,000 character limit by 1 character"
-- `game-state.limit.traits`: All trait records together are over 1,750,000 characters as JSON (2,625,000 in a draft). Fix: Shorten trait texts or remove traits.
+- `game-state.limit.traits`: All traits together are over 1,750,000 characters at publish. A draft is checked only against 2,625,000, so a draft can pass and the publish fail. The count is the JSON of every `Trait` component keyed by its trait id (names, descriptions, narrative effects, lists and field names all count; `Name`, `Description` and `Template` components do not), and N in the message is the exact overrun. Fix: Shorten trait texts or remove traits until the total is at most 1,750,000. To measure your exact total, see the Limits page.
   - Verbatim: "Traits exceeds the 1,750,000 character limit by 79,593 characters"
+  - Verbatim: "Traits exceeds the 1,750,000 character limit by 1 character"
 - `game-state.limit.trigger-item-text`: A trigger’s `story` instruction or query is over 1,000 characters. Checked at publish only. Fix: Shorten the text or split it over triggers.
   - Verbatim: "Trigger "trig0101" effect 1 text exceeds the 1,000 character limit by 2,000 characters"
 - `game-state.limit.trigger-item-value`: A trigger value is over its limit, counted with quotes: `write-string` 100, an `npc-portrait` link 512. Checked at publish only. Fix: Shorten the value.
@@ -11026,6 +11027,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09] [retest due]
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - Latitude Guidebook page Series Built on Sexualizing Minors (help.voyage.io), updated November 25, 2026, read 2026-12-13 [official]
+- POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits ("Traits exceeds the 1,750,000 character limit by 1 character", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits) [validator 2026-12-15]
 
 Work through this list before every publish. Each item is one check, with a link to the article or source that explains it. The list is long because each item comes from a real failure; skip the ones that don't apply to your world.
 
@@ -11045,6 +11047,7 @@ Work through this list before every publish. Each item is one check, with a link
 #### Content limits
 
 11. Put a trait's narrator rules early in `traitNarrativeEffects` (the narrator is no longer cut at 1,000 characters, Voyage team, Dec 14, 2026), and keep description plus narrative effects under 6,000. See Getting reliable behavior from the narrator.
+    Keep all traits together at or under 1,750,000 characters, counted as the JSON of every `Trait` keyed by its id. Draft validation allows 2,625,000, so only a publish-stage validation catches it (`game-state.limit.traits`). See Measure your trait total.
 12. Keep story instructions to at most 30,000 serialized characters, and each instruction section to 5,000 (8,000 in `generateNPCIntents`), counted as JSON. See AI task instructions and generation settings.
 13. Keep each game mode within its publish limits: `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000 each, `askTheNarratorPrompt` 1,000, and 100,000 for all modes together. Drafts accept more. See Game modes and difficulty.
 14. Keep each trigger within the 10,000-character limit, which is checked only at publish. See Saving and publishing safely.
@@ -11107,7 +11110,7 @@ Work through this list before every publish. Each item is one check, with a link
 #### Summary
 
 - Validate at both stages, read the warnings, and run the World checker.
-- Respect the limits: 6,000 characters for a trait's description plus narrative effects, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on Limits.
+- Respect the limits: 6,000 characters for a trait's description plus narrative effects, 1,750,000 for all traits together, 30,000 for story instructions, 5,000 per instruction section and per game mode `instructions` or `npcIntentInstructions`, 10,000 per trigger, 1,000 per trigger story note or query, 4,000 per place, lore or faction text, 8,000 per NPC record, and 10 effects per trigger. All of them are on Limits.
 - Check `Quest.arcId` and the other unchecked links by hand, and decide on the nine starter social triggers.
 - Test with Save & Play when you need a fresh opening; Save & Quick Play can reuse the last one.
 - Upload every image under this world, and run Check Rating before you publish.
@@ -11120,7 +11123,7 @@ Work through this list before every publish. Each item is one check, with a link
 
 ### Troubleshooting: symptom, cause, fix
 
-_Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence._ Verified 2026-12-14.
+_Common problems creators hit when building a Voyage world, each with its cause, its fix, and the article that has the evidence._ Verified 2026-12-15.
 
 Evidence:
 
@@ -11131,6 +11134,7 @@ Evidence:
 - Validator codes quoted in the Validator errors and warnings section come from the POST /validate runs recorded in each linked article, 2026-12-08 [validator 2026-12-08]
 - Voyage patch notes stored verbatim in this wiki's changelog: Prod (Nov 19, Dec 5), Beta (Dec 4), Alpha (Nov 16) [patch note, untested]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed [tested prod v38 2026-12-09] [retest due]
+- POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits ("Traits exceeds the 1,750,000 character limit by 1 character", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits) [validator 2026-12-15]
 
 This page is an index. Each entry names a symptom, gives the cause and the fix in a sentence or two, and links to the article that holds the evidence. If your problem is a validator message, start with Validator messages. To check a world file before you save it, use the World checker.
 
@@ -11187,6 +11191,12 @@ Each entry below quotes the code the validator returned in our probes. The Valid
 **Cause:** Many text limits allow one and a half times as much in a draft as at publish. Game mode fields fail with `game-state.limit.game-mode-name`, `-description`, `-instructions`, `-npc-intent-instructions` or `-ask-the-narrator-prompt`, and all modes together with `game-state.limit.game-modes`. Items fail with `game-state.limit.item-name`, `item-description` or `item-media-content`.
 
 **Fix:** Write to the publish limits: game mode `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000, `askTheNarratorPrompt` 1,000, all modes 100,000; item `name` 120, description and Media Content 4,000; a trigger `story` instruction or query 1,000, a `write-string` value 98; place, lore and faction texts 4,000; an NPC record 8,000 as JSON. See Game modes and difficulty, Items and Limits.
+
+##### Publishing fails with "Traits exceeds the 1,750,000 character limit"
+
+**Cause:** All traits together are over 1,750,000 characters (`game-state.limit.traits`). Draft validation checks only 2,625,000, so the world saved and validated as a draft. The validator counts the JSON of every `Trait` component keyed by its trait id, so the count is higher than the text alone, and the message's N is the exact overrun.
+
+**Fix:** Shorten narrative effects or descriptions, or remove traits, by at least N characters, then validate with `{"stage": "publish"}`. See Measure your trait total and Designing traits.
 
 ##### An AI instruction section fails at publish though it looks shorter than the limit
 
@@ -12570,6 +12580,7 @@ Evidence:
 - Narrator read limit for trait narrative effects, as reported by the Voyage team [not yet tested]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-traits set with a list replaced all traits, remove and list add worked, the condition matched ids not names; a trait rule after character 1,500 was followed; the level-up pool's traits were offered [tested prod v38 2026-12-09] [retest due]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the trait chain with its two categories named in Name.name and described in Description.text, draft and publish, 0 errors and 0 warnings; the same chain with name and description inside TraitCategory failed ("TraitCategory requires Name."); subcategories, a maxSelections inside a subcategory (unknown-field warning), an empty traits list and a 501-character Name.name (publish) gave the same answers on all three; Beta patch notes of December 14, 2026 (2.67.0) [validator 2026-12-15]
+- POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits ("Traits exceeds the 1,750,000 character limit by 1 character", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits) [validator 2026-12-15]
 
 Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in Character creation; this page does not repeat it.
 
@@ -12755,11 +12766,13 @@ In round 6 (December 2026, prod): `set` with a list replaced every trait the cha
 
 The Voyage team had reported that the narrator reads only the first 1,000 characters of narrative effects. On December 14, 2026 the team reported that this read limit is gone. That matches our tests. In December 2026 on prod, a rule placed after character 1,040 of a 1,110-character text was still followed on 2 of 6 turns, about as often as a short trait's rule (2 of 3). In a round 6 test, a rule after character 1,500 of one trait was followed on 4 of the 8 turns after the trait was added, always together with a rule at character 480 of another trait, and neither came back after the traits were removed. So the narrator saw text well past 1,000 characters in our tests.
 
-The validator total above still applies, so a trait can now carry real mechanics within 6,000 characters for card and narrative effects together: how it is used, what it costs, how it grows, how it fails, what counters it, and how the world reacts. Every trait a character has is read each turn, so budget the whole build as well as each trait. Tie growth and costs to things the game tracks (level, skills, statuses, triggers). The narrator cannot keep a count over many turns (Getting reliable behavior from the narrator). When you write long narrative effects:
+The whole world has a trait budget as well: all traits together may hold 1,750,000 characters at publish (`game-state.limit.traits`, "Traits exceeds the 1,750,000 character limit by N characters"). The validator counts the JSON of every `Trait` component keyed by its id, so names, descriptions, narrative effects, lists and field names all count, about 12 characters per trait (with 8-character ids) on top of its component. A draft is checked only against 2,625,000, so a world that grows its narrative effects can pass every draft check and still fail at publish (prod, beta and alpha, December 15, 2026). 350 traits of 5,000 characters already exceed it. Measure your trait total shows the exact rule and how to read your number from the validator.
+
+The per-trait total above still applies, so a trait can now carry real mechanics within 6,000 characters for card and narrative effects together: how it is used, what it costs, how it grows, how it fails, what counters it, and how the world reacts. Every trait a character has is read each turn, so budget the whole build as well as each trait. Tie growth and costs to things the game tracks (level, skills, statuses, triggers). The narrator cannot keep a count over many turns (Getting reliable behavior from the narrator). When you write long narrative effects:
 
 - Put the rules the narrator must follow early, most important first.
 - Keep flavor for players in `description`.
-- Check lengths before you save. Nothing warns you.
+- Check lengths before you save: each trait against 6,000 and all traits against 1,750,000. A draft save does not warn you about either publish limit; the World checker does.
 
 See Getting reliable behavior from the narrator.
 
@@ -19967,6 +19980,8 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: script budget: 3 of 5 scripts of 150 ms ran in one phase; a trait rule after character 1,040 was still followed [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; 11 script-pushed effects applied 10; five 150 ms scripts in one phase: three ran, the fourth timed out, the fifth did not run [tested prod v38 2026-12-09] [retest due]
 - POST /validate on the starter world, publish, 2026-12-15: lore Description.text 4,000 passes and 4,001 fails (game-state.limit.world-lore-text) on prod and alpha; NPC type Description.text 8,000 passes and 8,001 fails on alpha (game-state.limit.npc-type-description); a trait category Name.name of 501 characters passes on prod [validator 2026-12-15]
+- POST /validate on the starter world plus 180 to 1,000 generated traits, prod, beta and alpha, draft and publish, 2026-12-15: the trait total counted 1,750,000 passes and 1,750,001 fails at publish ("Traits exceeds the 1,750,000 character limit by 1 character", game-state.limit.traits, path $.traits); at draft 1,750,001 and 2,625,000 pass and 2,625,001 fails; the overrun matched the JSON of all Trait components keyed by trait id, in JavaScript string length, in every probe (name, description, unknown fields, list items, reordering, emoji, escapes, a missing requirements list, Name, Description and Template components each varied alone); padding one trait by 1,000,000 characters recovered the unpadded total exactly [validator 2026-12-15]
+- POST /validate, publish, prod, 2026-12-15: a real test world of 1,829 traits (ids longer than 8 characters, 257 emoji-range characters, 4,839 non-ASCII characters in all) padded by 1,750,000 characters gave the total 1,627,105, exactly the count by the rule; the summed compact JSON of its Trait components was 1,582,587 (1,608,324 with Python's default ASCII escaping) [validator 2026-12-15]
 
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
 
@@ -19983,7 +19998,7 @@ On 2026-12-08 we went just over each limit below with `POST /validate` on prod, 
 | NPCs | 2,000,000 characters (3,000,000) | `game-state.limit.npcs` | Beta, July 22; our validator test |
 | Locations | 2,000,000 characters (3,000,000) | `game-state.limit.locations` | Beta, July 22; our validator test |
 | Items (the item catalog) | 350,000 characters (525,000) | `game-state.limit.items` | Prod, November 9; our validator test |
-| Traits | 1,750,000 JSON characters (2,625,000) | `game-state.limit.traits` | Beta, July 22; our validator test |
+| Traits | 1,750,000 characters, counted as in Measure your trait total (2,625,000; a draft does not check 1,750,000) | `game-state.limit.traits` | Beta, July 22; our validator test, 2026-12-15 |
 | Abilities | 1,500 entries (2,250) | `game-state.limit.ability-count` | Beta, July 22; our validator test; see Abilities |
 | Semantic triggers | 500 entries (not checked; 1,510 passed) | `game-state.limit.semantic-trigger-count` | Beta, July 22; our validator test |
 | Mechanical triggers | 4,000 entries (not checked; 7,000 passed) | `game-state.limit.mechanical-trigger-count` | Beta, July 22; our validator test |
@@ -19993,7 +20008,58 @@ On 2026-12-08 we went just over each limit below with `POST /validate` on prod, 
 | Success tiers (`successLevelSettings`) | 2 to 20 tiers | `success-level-settings` | Alpha, September 29; our validator test, 2026-12-08 (Skill checks) |
 | Ability tiers (`combatSettings.abilityTiers`) | 1 to 10 tiers; each name unique and at most 120 characters | `ability-tier-settings` | Our validator test, 2026-12-08 (Progression) |
 
-The character totals count each record as JSON, so ids, field names and short fields count along with the text. For traits our count matched the compact JSON of the Trait components exactly; for NPCs, items, lore and locations it came within half a percent of it. In our probe, triggers with a `story` condition counted as semantic and triggers with only a `game-tick` condition counted as mechanical. Triggers have no character total of their own: 1,300 triggers of about 9,800 characters each raised only the whole-world error.
+The character totals count each record as JSON, so ids, field names and short fields count along with the text. For traits we found the exact rule (below); for NPCs, items, lore and locations our count came within half a percent of the compact JSON of the records. In our probe, triggers with a `story` condition counted as semantic and triggers with only a `game-tick` condition counted as mechanical. Triggers have no character total of their own: 1,300 triggers of about 9,800 characters each raised only the whole-world error.
+
+##### Measure your trait total
+
+The trait limit is checked only at publish. A draft is checked against 2,625,000 instead, so a world between 1,750,001 and 2,625,000 trait characters passes draft validation and then fails to publish with:
+
+```text
+Traits exceeds the 1,750,000 character limit by 1 character
+```
+
+The code is `game-state.limit.traits` and the path is `$.traits`. On December 15, 2026 we validated generated traits on prod, beta and alpha: a total of exactly 1,750,000 passed at publish and 1,750,001 failed with the message above; at draft 2,625,000 passed and 2,625,001 failed with "Traits exceeds the 2,625,000 character limit by 1 character". All three branches counted the same.
+
+**What counts.** The validator writes all `Trait` components as one JSON object keyed by trait id, with no spaces, and counts its length:
+
+```text
+{"trat0001":{"name":"Sea-Born","description":"…","traitNarrativeEffects":"…","skills":[],…},"trat0002":{…}}
+```
+
+We changed one thing at a time across 350 traits and compared the overrun in the message:
+
+- Everything inside `Trait` counts: `name`, `description`, `traitNarrativeEffects`, every list and its items, the field names, and even a field the validator does not know.
+- Each trait adds its quoted id, a colon and a comma: 12 characters for an 8-character id. The braces add 2 once.
+- A trait without `requirements` counts as if it had `"requirements":[]` (18 characters).
+- `Name`, `Description` and `Template` components on a trait record count nothing. Field order does not matter.
+- Characters are counted as JavaScript counts them: an em dash is 1, an emoji 2. A line break, `"` or `\` is 2, because JSON escapes it. Numbers count as JavaScript writes them, so `1.0` counts as `1`.
+
+So the sum of each trait's text is not the total, and a quick script can be off in either direction. Python's `json.dumps` escapes every non-ASCII character by default (6 characters for an em dash, 12 for an emoji), counts an emoji as 1 once unescaped, and writes `1.0` as `1.0`; summing components one by one leaves out the ids. This Python 3 function follows the rule; it matched the validator in every probe that used whole numbers:
+
+```python
+import json
+
+def trait_total(entities):
+    traits = {}
+    for rid, ent in entities.items():
+        trait = (ent.get("components") or {}).get("Trait")
+        if isinstance(trait, dict):
+            traits[rid] = trait if "requirements" in trait else dict(trait, requirements=[])
+    text = json.dumps(traits, separators=(",", ":"), ensure_ascii=False)
+    return len(text.encode("utf-16-le")) // 2  # JavaScript string length
+```
+
+The World checker counts the same way. It reports an error over 1,750,000 and a warning above 95% of it.
+
+**Measure with the validator itself.** To read the exact number for your world, pad one trait in a scratch copy and let the publish check tell you the overrun:
+
+1. Add P plain letters (`aaaa…`) to one trait's `traitNarrativeEffects`. Pick P large enough that the total passes 1,750,000; if you have no idea, use 1,750,000.
+2. Send the copy to `POST /validate` with `"stage": "publish"`. Validation saves nothing, and the padded trait also fails `game-state.limit.trait-text-total`; ignore that error.
+3. Read N from "Traits exceeds the 1,750,000 character limit by N characters". Your total is 1,750,000 + N − P.
+
+On December 15, 2026 a world whose traits counted 940,333 by the rule above, padded by 1,000,000, gave N = 190,333 on all three branches: 1,750,000 + 190,333 − 1,000,000 = 940,333.
+
+On a real test world of 1,829 traits, with long ids and some emoji, the pad probe on prod gave 1,627,105, the same as the rule. Summing the compact JSON of each `Trait` component gave 1,582,587, and 1,608,324 with Python's default escaping, so neither shortcut is safe near the limit.
 
 Image links do not count against these character limits since November 17.
 
@@ -20082,7 +20148,7 @@ Scripts are also killed when too many objects are loaded at once; that limit is 
 
 #### Summary
 
-- World size limits come from the July 2026 patch notes, and the validator enforces the same numbers at publish; the item catalog is 350,000 characters since November. Totals count records as JSON, not only their text.
+- World size limits come from the July 2026 patch notes, and the validator enforces the same numbers at publish; the item catalog is 350,000 characters since November. Totals count records as JSON, not only their text. All traits together may hold 1,750,000 characters at publish, counted as the JSON of every `Trait` keyed by its id; a draft allows 2,625,000, so measure before you publish.
 - Many single records have their own limit too: 4,000 characters for a lore entry's text and for place and faction descriptions, 8,000 for an NPC record and for a story start (whole record), 2,000 for an ability description.
 - Trigger limits that bite in practice: 5 conditions and 10,000 characters a record, 1,000 characters for a `story` instruction or query, 98 characters for a `write-string` value (all checked only at publish), 10 effects a turn, and a script budget of about 500 ms shared per phase (450 ms of script time passed and 600 ms did not in our test).
 - Trailers: 20 completed uploads a day, 500 world plays and a 48-hour-old account to qualify, MP4, MOV or WebM up to 262,144,000 bytes (250 MiB); the five-minute limit is stated only in the alpha notes. See Trailers and gameplay videos.

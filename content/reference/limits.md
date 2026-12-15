@@ -20,6 +20,8 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: script budget: 3 of 5 scripts of 150 ms ran in one phase; a trait rule after character 1,040 was still followed"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; 11 script-pushed effects applied 10; five 150 ms scripts in one phase: three ran, the fourth timed out, the fifth did not run"
   - "POST /validate on the starter world, publish, 2026-12-15: lore Description.text 4,000 passes and 4,001 fails (game-state.limit.world-lore-text) on prod and alpha; NPC type Description.text 8,000 passes and 8,001 fails on alpha (game-state.limit.npc-type-description); a trait category Name.name of 501 characters passes on prod"
+  - "POST /validate on the starter world plus 180 to 1,000 generated traits, prod, beta and alpha, draft and publish, 2026-12-15: the trait total counted 1,750,000 passes and 1,750,001 fails at publish (\"Traits exceeds the 1,750,000 character limit by 1 character\", game-state.limit.traits, path $.traits); at draft 1,750,001 and 2,625,000 pass and 2,625,001 fails; the overrun matched the JSON of all Trait components keyed by trait id, in JavaScript string length, in every probe (name, description, unknown fields, list items, reordering, emoji, escapes, a missing requirements list, Name, Description and Template components each varied alone); padding one trait by 1,000,000 characters recovered the unpadded total exactly"
+  - "POST /validate, publish, prod, 2026-12-15: a real test world of 1,829 traits (ids longer than 8 characters, 257 emoji-range characters, 4,839 non-ASCII characters in all) padded by 1,750,000 characters gave the total 1,627,105, exactly the count by the rule; the summed compact JSON of its Trait components was 1,582,587 (1,608,324 with Python's default ASCII escaping)"
 summary: "Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source."
 ---
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
@@ -37,7 +39,7 @@ On 2026-12-08 we went just over each limit below with `POST /validate` on prod, 
 | NPCs | 2,000,000 characters (3,000,000) | `game-state.limit.npcs` | [Beta, July 22](../beta/changelog.html#r-1529565968207052941); our validator test |
 | Locations | 2,000,000 characters (3,000,000) | `game-state.limit.locations` | [Beta, July 22](../beta/changelog.html#r-1529565968207052941); our validator test |
 | Items (the item catalog) | 350,000 characters (525,000) | `game-state.limit.items` | [Prod, November 9](../prod/changelog.html#r-1569428410202067084); our validator test |
-| Traits | 1,750,000 JSON characters (2,625,000) | `game-state.limit.traits` | [Beta, July 22](../beta/changelog.html#r-1529565968207052941); our validator test |
+| Traits | 1,750,000 characters, counted as in [Measure your trait total](#measure-your-trait-total) (2,625,000; a draft does not check 1,750,000) | `game-state.limit.traits` | [Beta, July 22](../beta/changelog.html#r-1529565968207052941); our validator test, 2026-12-15 |
 | Abilities | 1,500 entries (2,250) | `game-state.limit.ability-count` | [Beta, July 22](../beta/changelog.html#r-1529565968207052941); our validator test; see [Abilities](progression.md#abilities) |
 | Semantic triggers | 500 entries (not checked; 1,510 passed) | `game-state.limit.semantic-trigger-count` | [Beta, July 22](../beta/changelog.html#r-1529565968207052941); our validator test |
 | Mechanical triggers | 4,000 entries (not checked; 7,000 passed) | `game-state.limit.mechanical-trigger-count` | [Beta, July 22](../beta/changelog.html#r-1529565968207052941); our validator test |
@@ -47,7 +49,58 @@ On 2026-12-08 we went just over each limit below with `POST /validate` on prod, 
 | Success tiers (`successLevelSettings`) | 2 to 20 tiers | `success-level-settings` | [Alpha, September 29](../alpha/changelog.html#r-1554678793690550272); our validator test, 2026-12-08 ([Skill checks](../engine/skill-checks.md#tier-errors)) |
 | Ability tiers (`combatSettings.abilityTiers`) | 1 to 10 tiers; each name unique and at most 120 characters | `ability-tier-settings` | Our validator test, 2026-12-08 ([Progression](progression.md#learned-abilities-and-ability-tiers)) |
 
-The character totals count each record as JSON, so ids, field names and short fields count along with the text. For traits our count matched the compact JSON of the Trait components exactly; for NPCs, items, lore and locations it came within half a percent of it. In our probe, triggers with a [`story`](../conditions.html#c-story) condition counted as semantic and triggers with only a [`game-tick`](../conditions.html#c-game-tick) condition counted as mechanical. Triggers have no character total of their own: 1,300 triggers of about 9,800 characters each raised only the whole-world error.
+The character totals count each record as JSON, so ids, field names and short fields count along with the text. For traits we found the exact rule (below); for NPCs, items, lore and locations our count came within half a percent of the compact JSON of the records. In our probe, triggers with a [`story`](../conditions.html#c-story) condition counted as semantic and triggers with only a [`game-tick`](../conditions.html#c-game-tick) condition counted as mechanical. Triggers have no character total of their own: 1,300 triggers of about 9,800 characters each raised only the whole-world error.
+
+### Measure your trait total
+
+The trait limit is checked only at publish. A draft is checked against 2,625,000 instead, so a world between 1,750,001 and 2,625,000 trait characters passes draft validation and then fails to publish with:
+
+```text
+Traits exceeds the 1,750,000 character limit by 1 character
+```
+
+The code is `game-state.limit.traits` and the path is `$.traits`. On December 15, 2026 we validated generated traits on prod, beta and alpha: a total of exactly 1,750,000 passed at publish and 1,750,001 failed with the message above; at draft 2,625,000 passed and 2,625,001 failed with "Traits exceeds the 2,625,000 character limit by 1 character". All three branches counted the same.
+
+**What counts.** The validator writes all `Trait` components as one JSON object keyed by trait id, with no spaces, and counts its length:
+
+```text
+{"trat0001":{"name":"Sea-Born","description":"…","traitNarrativeEffects":"…","skills":[],…},"trat0002":{…}}
+```
+
+We changed one thing at a time across 350 traits and compared the overrun in the message:
+
+- Everything inside `Trait` counts: `name`, `description`, `traitNarrativeEffects`, every list and its items, the field names, and even a field the validator does not know.
+- Each trait adds its quoted id, a colon and a comma: 12 characters for an 8-character id. The braces add 2 once.
+- A trait without `requirements` counts as if it had `"requirements":[]` (18 characters).
+- `Name`, `Description` and `Template` components on a trait record count nothing. Field order does not matter.
+- Characters are counted as JavaScript counts them: an em dash is 1, an emoji 2. A line break, `"` or `\` is 2, because JSON escapes it. Numbers count as JavaScript writes them, so `1.0` counts as `1`.
+
+So the sum of each trait's text is not the total, and a quick script can be off in either direction. Python's `json.dumps` escapes every non-ASCII character by default (6 characters for an em dash, 12 for an emoji), counts an emoji as 1 once unescaped, and writes `1.0` as `1.0`; summing components one by one leaves out the ids. This Python 3 function follows the rule; it matched the validator in every probe that used whole numbers:
+
+```python
+import json
+
+def trait_total(entities):
+    traits = {}
+    for rid, ent in entities.items():
+        trait = (ent.get("components") or {}).get("Trait")
+        if isinstance(trait, dict):
+            traits[rid] = trait if "requirements" in trait else dict(trait, requirements=[])
+    text = json.dumps(traits, separators=(",", ":"), ensure_ascii=False)
+    return len(text.encode("utf-16-le")) // 2  # JavaScript string length
+```
+
+The [World checker](../checker.html) counts the same way. It reports an error over 1,750,000 and a warning above 95% of it.
+
+**Measure with the validator itself.** To read the exact number for your world, pad one trait in a scratch copy and let the publish check tell you the overrun:
+
+1. Add P plain letters (`aaaa…`) to one trait's `traitNarrativeEffects`. Pick P large enough that the total passes 1,750,000; if you have no idea, use 1,750,000.
+2. Send the copy to `POST /validate` with `"stage": "publish"`. Validation saves nothing, and the padded trait also fails `game-state.limit.trait-text-total`; ignore that error.
+3. Read N from "Traits exceeds the 1,750,000 character limit by N characters". Your total is 1,750,000 + N − P.
+
+On December 15, 2026 a world whose traits counted 940,333 by the rule above, padded by 1,000,000, gave N = 190,333 on all three branches: 1,750,000 + 190,333 − 1,000,000 = 940,333.
+
+On a real test world of 1,829 traits, with long ids and some emoji, the pad probe on prod gave 1,627,105, the same as the rule. Summing the compact JSON of each `Trait` component gave 1,582,587, and 1,608,324 with Python's default escaping, so neither shortcut is safe near the limit.
 
 Image links do not count against these character limits since [November 17](../prod/changelog.html#r-1572338754666889256).
 
@@ -136,7 +189,7 @@ Scripts are also killed when too many objects are loaded at once; that limit is 
 
 ## Summary
 
-- World size limits come from the July 2026 patch notes, and the validator enforces the same numbers at publish; the item catalog is 350,000 characters since November. Totals count records as JSON, not only their text.
+- World size limits come from the July 2026 patch notes, and the validator enforces the same numbers at publish; the item catalog is 350,000 characters since November. Totals count records as JSON, not only their text. All traits together may hold 1,750,000 characters at publish, counted as the JSON of every `Trait` keyed by its id; a draft allows 2,625,000, so measure before you publish.
 - Many single records have their own limit too: 4,000 characters for a lore entry's text and for place and faction descriptions, 8,000 for an NPC record and for a story start (whole record), 2,000 for an ability description.
 - Trigger limits that bite in practice: 5 conditions and 10,000 characters a record, 1,000 characters for a `story` instruction or query, 98 characters for a `write-string` value (all checked only at publish), 10 effects a turn, and a script budget of about 500 ms shared per phase (450 ms of script time passed and 600 ms did not in our test).
 - Trailers: 20 completed uploads a day, 500 world plays and a 48-hour-old account to qualify, MP4, MOV or WebM up to 262,144,000 bytes (250 MiB); the five-minute limit is stated only in the alpha notes. See [Trailers and gameplay videos](../guides/trailers-and-videos.md).

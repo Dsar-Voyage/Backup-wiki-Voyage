@@ -1924,12 +1924,28 @@
         "beta",
         "alpha"
       ],
-      "meaning": "All trait records together are over 1,750,000 characters as JSON (2,625,000 in a draft).",
-      "fix": "Shorten trait texts or remove traits.",
+      "meaning": "All traits together are over 1,750,000 characters at publish. A draft is checked only against 2,625,000, so a draft can pass and the publish fail. The count is the JSON of every Trait component keyed by its trait id (names, descriptions, narrative effects, lists and field names all count; Name, Description and Template components do not), and N in the message is the exact overrun.",
+      "fix": "Shorten trait texts or remove traits until the total is at most 1,750,000. To measure your exact total, see the Limits page.",
       "article": "articles/limits.html",
       "messages": [
         {
+          "message": "Traits exceeds the 1,750,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Traits exceeds the 1,750,000 character limit by 79,593 characters",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Traits exceeds the 2,625,000 character limit by 1 character",
           "branches": [
             "prod",
             "beta",
@@ -1939,6 +1955,8 @@
       ],
       "message_recorded": true,
       "sources": [
+        "POST /validate, draft stage, traits totalling 2,625,001 counted characters, 2026-12-15 (path $.traits; same on all branches)",
+        "POST /validate, publish stage, traits totalling 1,750,001 counted characters, 2026-12-15 (path $.traits; same on all branches)",
         "Validator probe for the gap pass, 2026-12-08 (same on all branches)"
       ]
     },
