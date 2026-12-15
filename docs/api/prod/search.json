@@ -1560,6 +1560,41 @@
     "kind": "Trigger effect"
   },
   {
+    "title": "CircleCollider2D",
+    "url": "../../prod/records/CircleCollider2D.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Description",
+    "url": "../../prod/records/Description.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "DetailGeneration",
+    "url": "../../prod/records/DetailGeneration.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Discovery",
+    "url": "../../prod/records/Discovery.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "FactionPresence",
+    "url": "../../prod/records/FactionPresence.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Name",
+    "url": "../../prod/records/Name.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "NPCLevelRange",
+    "url": "../../prod/records/NPCLevelRange.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "Objective",
     "url": "../../prod/records/Objective.html",
     "kind": "Companion component"
@@ -1570,8 +1605,38 @@
     "kind": "Companion component"
   },
   {
+    "title": "Place",
+    "url": "../../prod/records/Place.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "PlacePaths",
+    "url": "../../prod/records/PlacePaths.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "SceneImages",
+    "url": "../../prod/records/SceneImages.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Secrets",
+    "url": "../../prod/records/Secrets.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "Template",
     "url": "../../prod/records/Template.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Transform",
+    "url": "../../prod/records/Transform.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "VisualTags",
+    "url": "../../prod/records/VisualTags.html",
     "kind": "Companion component"
   },
   {

@@ -1,0 +1,24 @@
+{
+  "branch": "alpha",
+  "component": "StartingItems",
+  "kind": "companion component",
+  "html": "../../../alpha/records/StartingItems.html",
+  "published_because": [
+    "official",
+    "patch-note"
+  ],
+  "tested": "none",
+  "updated": "2026-12-14",
+  "fields": {},
+  "sections": {
+    "What it is": "",
+    "Where it lives": "",
+    "Shape": "- alpha:",
+    "How it works in play": "",
+    "Pitfalls": "",
+    "Branch notes": "",
+    "Related": "",
+    "Evidence": ""
+  },
+  "markdown": "StartingItems.md"
+}

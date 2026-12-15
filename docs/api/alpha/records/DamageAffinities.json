@@ -1,0 +1,23 @@
+{
+  "branch": "alpha",
+  "component": "DamageAffinities",
+  "kind": "companion component",
+  "html": "../../../alpha/records/DamageAffinities.html",
+  "published_because": [
+    "official"
+  ],
+  "tested": "none",
+  "updated": "2026-12-14",
+  "fields": {},
+  "sections": {
+    "What it is": "",
+    "Where it lives": "",
+    "Shape": "- alpha:",
+    "How it works in play": "",
+    "Pitfalls": "",
+    "Branch notes": "",
+    "Related": "",
+    "Evidence": ""
+  },
+  "markdown": "DamageAffinities.md"
+}

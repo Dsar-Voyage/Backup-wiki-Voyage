@@ -2,7 +2,7 @@
 id: component/VisualTags
 kind: component
 title: "VisualTags"
-branches: [beta, alpha]
+branches: [prod, beta, alpha]
 status: recheck
 tested: 2026-12-09 alpha v39 (rev 3), one run
 updated: 2026-12-09

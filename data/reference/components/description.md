@@ -2,7 +2,7 @@
 id: component/Description
 kind: component
 title: "Description"
-branches: [beta, alpha]
+branches: [prod, beta, alpha]
 status: recheck
 tested: 2026-12-09 alpha v39 (rev 3)
 updated: 2026-12-10

@@ -2,7 +2,7 @@
 id: component/SceneImages
 kind: component
 title: "SceneImages"
-branches: [beta, alpha]
+branches: [prod, beta, alpha]
 status: recheck
 tested: none
 updated: 2026-12-10

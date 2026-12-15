@@ -2,7 +2,7 @@
 id: component/DetailGeneration
 kind: component
 title: "DetailGeneration"
-branches: [beta, alpha]
+branches: [prod, beta, alpha]
 status: recheck
 tested: 2026-12-09 alpha v39 (rev 3), indirect only
 updated: 2026-12-09
