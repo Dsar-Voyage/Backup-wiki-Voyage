@@ -2397,9 +2397,9 @@
   },
   "otherSettings": {
    "alwaysRunNPCIntents": {
-    "count": 1,
+    "count": 2,
     "types": {
-     "boolean": 1
+     "boolean": 2
     }
    },
    "npcHealthPerLevel": {
