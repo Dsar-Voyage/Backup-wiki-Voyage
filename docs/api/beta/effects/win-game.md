@@ -27,17 +27,17 @@ The bare effect validated at the draft stage on prod, beta and alpha. It also va
 
 ### How it works in play
 
-Tested on a private production test world, engine v38 (Dec 8-9, 2026): `win-game` used the `win` end text; the text asked for a closing sentence, and that sentence was the last line of the final story. The game then showed a "You Won" banner ("Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. The notes say that when an ending fires, the turn finishes, the final text appears and input locks; Play Again starts a fresh room. [tested prod v38 2026-12-09]
+Tested on a private production test world, engine v38 (Dec 8-9, 2026): `win-game` used the `win` end text; the text asked for a closing sentence, and that sentence was the last line of the final story. The game then showed a "You Won" banner ("Click to play again") and a Play Again button, and the Abilities, Skills and Items buttons disappeared. The notes say that when an ending fires, the turn finishes, the final text appears and input locks; Play Again starts a fresh room. [tested prod v38 2026-12-09] [retest due]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): `win-game` in a quest's `onCompleteEffects` ended the game when the quest completed ("You Won - You won! Click to play again.", Play Again, greyed-out action box), but the last line was a generic "The adventure reaches its victorious end.", not the `win` text's required sentence. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `win-game` in a quest's `onCompleteEffects` ended the game when the quest completed ("You Won - You won! Click to play again.", Play Again, greyed-out action box), but the last line was a generic "The adventure reaches its victorious end.", not the `win` text's required sentence. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: `endScope` and `othersOutcome` (they matter only in multiplayer, which we do not test). [not yet tested]
 
 ### Pitfalls
 
-- If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested prod v38 2026-12-09]
-- Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. The notes say `othersOutcome: ended` gives other players a neutral ending instead of winning. [tested prod v38 2026-12-09]
-- A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested prod v38 2026-12-09]
+- If the end text is empty (`""`), the ending still comes with a short generic closing paragraph and the same banner, but you lose control of the last lines. [tested prod v38 2026-12-09] [retest due]
+- Our sources do not say which players `players` covers or what `endScope` defaults to when omitted. The notes say `othersOutcome: ended` gives other players a neutral ending instead of winning. [tested prod v38 2026-12-09] [retest due]
+- A quest-complete trigger is often the right gate; `quests-completed contains <id>` works in place of `quest-status`. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

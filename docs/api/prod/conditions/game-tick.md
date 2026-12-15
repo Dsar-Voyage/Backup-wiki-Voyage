@@ -19,27 +19,27 @@ Compares the game tick, the engine's turn counter. Use it to start loaders after
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"game-tick"`. [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-14]
-- `value`: number, required. [validator 2026-12-14]
+- `type`: `"game-tick"`. [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-15]
+- `value`: number, required. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (v38, prod, Dec 8-9, 2026): the tick rose by exactly 1 on each of 15 turns, the opening being tick 0. Travel to another location, "I sleep until morning" and "I wait for one hour" each still added 1. The tick counts turns, not time. [tested prod v38 2026-12-09]
-- Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`. [tested prod v38 2026-12-09]
+- Tested (v38, prod, Dec 8-9, 2026): the tick rose by exactly 1 on each of 15 turns, the opening being tick 0. Travel to another location, "I sleep until morning" and "I wait for one hour" each still added 1. The tick counts turns, not time. [tested prod v38 2026-12-09] [retest due]
+- Tested (2026): a trigger gated on `game-tick` = 0 once failed to fire in a fresh game. Start loaders at `game-tick >= 1`. [tested prod v38 2026-12-09] [retest due]
 - Field notes (v37): roll a few ticks in (3 or later) before a random pick to avoid identical starts. [tested v37] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): a state-phase trigger on `equals` 0 fired at the opening (tick 0) in three new games; its planning-phase twin never logged a line, so planning triggers do not run on the opening. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): a state-phase trigger on `equals` 0 fired at the opening (tick 0) in three new games; its planning-phase twin never logged a line, so planning triggers do not run on the opening. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- `equals 0` fires at the opening only in the state phase; a planning-phase trigger (action, action-text or action-success-level condition, or `phase: planning`) misses it. Fix: keep opening triggers in the state phase, or use `greaterThanOrEqual 1`. [tested prod v38 2026-12-09]
-- Do not use the tick for in-game time; it ignores skips. [tested prod v38 2026-12-09]
+- `equals 0` fires at the opening only in the state phase; a planning-phase trigger (action, action-text or action-success-level condition, or `phase: planning`) misses it. Fix: keep opening triggers in the state phase, or use `greaterThanOrEqual 1`. [tested prod v38 2026-12-09] [retest due]
+- Do not use the tick for in-game time; it ignores skips. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

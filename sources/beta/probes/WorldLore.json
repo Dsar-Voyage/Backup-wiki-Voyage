@@ -1,6 +1,12 @@
 {
   "probe": "blank world + one entity with an empty WorldLore component",
-  "valid": true,
-  "errors": [],
+  "valid": false,
+  "errors": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "WorldLore requires Description.",
+      "path": "$.entities.PrObE001.components.WorldLore"
+    }
+  ],
   "warnings": []
 }

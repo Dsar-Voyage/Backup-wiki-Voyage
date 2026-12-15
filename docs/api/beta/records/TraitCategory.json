@@ -6,25 +6,26 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:07Z",
+  "last_checked": "2026-12-15T03:56:38Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.TraitCategory.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+      "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.maxSelections but instead got: undefined",
       "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
     },
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
+      "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
       "path": "$.entities.PrObE001.components.TraitCategory.traits"
     }
   ],
-  "required_companions": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "TraitCategory requires Name.",
+      "path": "$.entities.PrObE001.components.TraitCategory"
+    }
+  ],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
@@ -34,18 +35,18 @@
     "errors": [
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.TraitCategory.name"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
+        "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.maxSelections but instead got: undefined",
         "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
       },
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
+        "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
         "path": "$.entities.PrObE001.components.TraitCategory.traits"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "TraitCategory requires Name.",
+        "path": "$.entities.PrObE001.components.TraitCategory"
       }
     ],
     "warnings": []
@@ -57,13 +58,15 @@
       "id": "tcat0001",
       "components": {
         "TraitCategory": {
-          "name": "Upbringing",
           "maxSelections": 1,
           "traits": [
             "trat0001"
           ]
         },
-        "Template": {}
+        "Template": {},
+        "Name": {
+          "name": "Upbringing"
+        }
       }
     }
   },
@@ -88,7 +91,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.tcat0001.components.TraitCategory.traits",
-          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001)."
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > components > TraitCategory > traits. Allowed IDs: Sea-Born (trat0001)."
         }
       ],
       "verdict": {
@@ -122,22 +125,10 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "description": {
-        "count": 32,
-        "types": {
-          "string": 32
-        }
-      },
       "maxSelections": {
         "count": 32,
         "types": {
           "number": 32
-        }
-      },
-      "name": {
-        "count": 32,
-        "types": {
-          "string": 32
         }
       },
       "subcategories": {
@@ -184,51 +175,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "TraitCategory",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.0.traits but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TraitCategory.traits"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.0.maxSelections but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.TraitCategory.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TraitCategory.name"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "TraitCategory requires Name.",
-                "path": "$.entities.PrObE001.components.TraitCategory"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TraitCategory.traits"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.TraitCategory.0.maxSelections but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TraitCategory.maxSelections"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

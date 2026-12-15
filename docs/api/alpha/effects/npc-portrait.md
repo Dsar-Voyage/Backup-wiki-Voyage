@@ -28,16 +28,16 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): (private technique) a key "night" swapped the scene-strip image; a full official link swapped it; key "day" swapped back from the link to the default portrait. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): (private technique) a key "night" swapped the scene-strip image; a full official link swapped it; key "day" swapped back from the link to the default portrait. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: the visual novel view after a swap. [not yet tested]
 
 ### Pitfalls
 
-- **Short link:** a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Use the full link. [validator 2026-12-14]
-- **Key mismatch:** a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-14]
-- **Link over 510 characters** fails at publish only; a draft accepts it. [validator 2026-12-14]
-- **Record versus trigger link forms:** record image fields store short links; the effect needs the full form. [tested prod v38 2026-12-09]
+- **Short link:** a `uploads/...` short link or a link on another host fails with the invariant `trigger-npc-portrait-url`: "npc-portrait must use an official Latitude image-hosting URL or a key in the named NPC's portraits." Use the full link. [validator 2026-12-15]
+- **Key mismatch:** a key the NPC lacks, the right key in other letter case (`"evening"`), or a key on an NPC with no `portraits` fails with the same invariant. [validator 2026-12-15]
+- **Link over 510 characters** fails at publish only; a draft accepts it. [validator 2026-12-15]
+- **Record versus trigger link forms:** record image fields store short links; the effect needs the full form. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

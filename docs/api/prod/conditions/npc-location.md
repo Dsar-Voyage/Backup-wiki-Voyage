@@ -20,27 +20,27 @@ Compares the location an NPC is stored in. Use it to check whether an NPC is at 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"npc-location"`. [validator 2026-12-14]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-14]
-- `value`: string, required. An id (probed example `loc00001`). A name draws the warning `invalid-reference`. [validator 2026-12-14]
+- `type`: `"npc-location"`. [validator 2026-12-15]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-15]
+- `value`: string, required. An id (probed example `loc00001`). A name draws the warning `invalid-reference`. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Not tested as a typed condition. Test: place an NPC with `npc-placement` `moveTo`, then check `npc-location equals <id>` the same and next turn. [not yet tested]
-- Live fact: an NPC can be in the party's place yet not on the strip; party membership, stored place and scene strip are three separate facts (the “When a party member or companion is missing from the scene” article). [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): ids match. After `moveTo`, the next turn's reader matched the new location; a same-turn reader did not see the move. [tested prod v38 2026-12-09]
+- Live fact: an NPC can be in the party's place yet not on the strip; party membership, stored place and scene strip are three separate facts (the “When a party member or companion is missing from the scene” article). [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): ids match. After `moveTo`, the next turn's reader matched the new location; a same-turn reader did not see the move. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- On v38 location values are ids; comparing to a location name never matches. [tested prod v38 2026-12-09]
-- `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-14]
+- On v38 location values are ids; comparing to a location name never matches. [tested prod v38 2026-12-09] [retest due]
+- `anySceneNPC` and `anyPartyNPC` select NPCs for a later `satisfyingNPCs` effect target; without such a condition `satisfyingNPCs` is the error `game-state.invariant.trigger-npc-selector`. [validator 2026-12-15]
 
 ### Branch notes
 

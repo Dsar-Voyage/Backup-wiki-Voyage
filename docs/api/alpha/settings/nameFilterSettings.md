@@ -156,11 +156,11 @@ Official default [official]:
 
 ### Shape
 
-`{ "<banned name>": { "replacements": [string, ...] } }` [validator 2026-12-14]
+`{ "<banned name>": { "replacements": [string, ...] } }` [validator 2026-12-15]
 
-- An entry that is a plain string, or a non-string replacement, is `game-state.schema.invalid-value`. [validator 2026-12-14]
-- A `replacements` value that is a string also makes the limit check fail with `game-state.limit.validation-failed`. [validator 2026-12-14]
-- `{}` and new entries validated. An unknown field inside an entry is a `game-state.schema.unknown-field` warning. [validator 2026-12-14]
+- An entry that is a plain string, or a non-string replacement, is `game-state.schema.invalid-value`. [validator 2026-12-15]
+- A `replacements` value that is a string also makes the limit check fail with `game-state.limit.validation-failed`. [validator 2026-12-15]
+- `{}` and new entries validated. An unknown field inside an entry is a `game-state.schema.unknown-field` warning. [validator 2026-12-15]
 - Survey: 75 entries across the two surveyed worlds. [survey]
 
 ```json
@@ -175,12 +175,12 @@ Validated at draft and publish on prod, beta and alpha, merged into the blank wo
 
 Not tested yet. Patch note only: banned names in NPC-generated structured data are cleaned before they can get past the world's name filter (Alpha Jul 8). Test: add a common generated name (one you see often in a test world) with an obvious replacement, generate NPCs in a new game and check that the original never appears. [not yet tested]
 
-- Round 6 (Dec 9, 2026) did not settle it: the filtered name never came up in the creator or in generation. [tested 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: the filtered name never came up in the creator or in generation. [tested 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- **A string where an object belongs** (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-14]
-- **String `replacements`** crashes the limit check with `game-state.limit.validation-failed`. [validator 2026-12-14]
+- **A string where an object belongs** (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-15]
+- **String `replacements`** crashes the limit check with `game-state.limit.validation-failed`. [validator 2026-12-15]
 - **Authored NPCs**: nothing says the filter changes names you wrote. [not yet tested]
 
 ### Branch notes

@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:09Z",
+  "last_checked": "2026-12-15T03:56:40Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -126,8 +126,8 @@
     },
     {
       "record": "StoryStart",
-      "component": "StoryStart",
-      "field": "startingItems.0.item",
+      "component": "StartingItems",
+      "field": "items.0.item",
       "shape": "string",
       "example_value_ids": [
         "item0001"
@@ -139,8 +139,8 @@
         {
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.strt0001.components.StoryStart.startingItems[0].item",
-          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+          "path": "$.entities.strt0001.components.StartingItems.items[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > components > StartingItems > items > 0 > item. Allowed IDs: Gutting Knife (item0001)."
         }
       ],
       "verdict": {

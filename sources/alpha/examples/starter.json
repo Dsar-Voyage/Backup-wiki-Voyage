@@ -1,8 +1,18 @@
 {
   "branch": "alpha",
   "heroesVersion": 39,
-  "compatibilityRevision": 9,
+  "compatibilityRevision": 11,
   "layout": "v39-split-places-named-components",
+  "named_components": [
+    "NPCType",
+    "NarrativeEvent",
+    "Resource",
+    "Skill",
+    "StoryStart",
+    "TraitCategory",
+    "WorldLore",
+    "WorldVoice"
+  ],
   "note": "Starter entities added to this branch's blank world and sent to POST /validate. Nothing was saved.",
   "entities": {
     "realm001": {
@@ -208,14 +218,14 @@
     "ntyp0001": {
       "id": "ntyp0001",
       "components": {
-        "NPCType": {
-          "name": "Townsfolk",
-          "description": "Ordinary people of the coast.",
-          "vulnerabilities": [],
-          "resistances": [],
-          "immunities": []
+        "NPCType": {},
+        "Template": {},
+        "Name": {
+          "name": "Townsfolk"
         },
-        "Template": {}
+        "Description": {
+          "text": "Ordinary people of the coast."
+        }
       }
     },
     "abil0001": {
@@ -316,8 +326,6 @@
       "id": "strt0001",
       "components": {
         "StoryStart": {
-          "name": "Arrival",
-          "description": "You arrive in Gullhaven by boat.",
           "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
           "locations": [
             "loc00001"
@@ -330,15 +338,23 @@
           ],
           "startingPartyNPCs": [
             "npc00001"
-          ],
-          "startingItems": [
+          ]
+        },
+        "Template": {},
+        "Name": {
+          "name": "Arrival"
+        },
+        "Description": {
+          "text": "You arrive in Gullhaven by boat."
+        },
+        "StartingItems": {
+          "items": [
             {
               "item": "item0001",
               "quantity": 1
             }
           ]
-        },
-        "Template": {}
+        }
       }
     }
   },

@@ -20,27 +20,27 @@ Checks whether the player has discovered a realm, region, location, faction or N
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"known-entity"`. [validator 2026-12-14]
-- `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-14]
-- `value`: boolean, required. [validator 2026-12-14]
+- `type`: `"known-entity"`. [validator 2026-12-15]
+- `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-15]
+- `value`: boolean, required. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
-- Live facts (v38, prod, Dec 8-9, 2026, other side): one story mention discovered a location, a region and its realm; a faction with `initialKnown` false was discovered with a "Faction Update" card when the player named it. `known-entity` set false on a known location changed nothing visible (it stayed in the journal). Revealing a location with the effect gave no XP. [tested prod v38 2026-12-09]
+- Live facts (v38, prod, Dec 8-9, 2026, other side): one story mention discovered a location, a region and its realm; a faction with `initialKnown` false was discovered with a "Faction Update" card when the player named it. `known-entity` set false on a known location changed nothing visible (it stayed in the journal). Revealing a location with the effect gave no XP. [tested prod v38 2026-12-09] [retest due]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: eight logger triggers read `equals` true and `equals` false for three locations and one region on every turn (planning phase, gated on the action text), for 14 and 12 turns in two runs. Each turn exactly one of each pair fired, so the condition gave a clean answer every time.
   - It follows the starting value: `initialKnown` false read false, `initialKnown` true read true from the first turn, before the party had been to the place.
   - A `known-entity` `set` true from a planning-phase trigger was not seen on the same turn; the condition read true from the next turn on.
   - It reads "known", not "visible": a known location with `hidden` true read true while it was off the map, and stayed true after `location-hidden` hid another known location.
   - A region with `initialKnown` false read false for the whole run, also after a location was moved into it with `location-move` (party not aboard). [tested alpha v39 2026-12-09] [retest due]
 - Not tested yet: a read after a story mention discovers a place; `notEquals`; NPC and faction ids; a read in the state phase on the turn of a reveal. [not yet tested]
-- Tested (v38, prod, round 6, Dec 9, 2026): after `known-entity` set true on a faction and an NPC, and `toggle` on an unknown location, next-turn readers matched; a same-turn reader did not see the change. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): after `known-entity` set true on a faction and an NPC, and `toggle` on an unknown location, next-turn readers matched; a same-turn reader did not see the change. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 

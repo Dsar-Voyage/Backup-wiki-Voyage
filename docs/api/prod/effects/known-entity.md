@@ -28,20 +28,20 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Live prod v38 test, Dec 2026: `set` false on a location the party had already seen changed nothing visible; it stayed in the journal. To take a location away use `location-hidden`. [tested prod v38 2026-12]
-- Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP. [tested prod v38 2026-12-09]
-- Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known. [tested prod v38 2026-12-09]
+- Live prod v38 test, Dec 2026: `set` false on a location the party had already seen changed nothing visible; it stayed in the journal. To take a location away use `location-hidden`. [tested prod v38 2026-12] [retest due]
+- Revealing a location with `known-entity` gave no discovery XP (`locationDiscoveryXP`); the first visit came with a story event worth XP. [tested prod v38 2026-12-09] [retest due]
+- Other discovery paths seen in the same test: a place named in the story was discovered; a region and its realm were discovered when named; a location the story never named stayed undiscovered; moving a location into an undiscovered region (party aboard) made the region known. [tested prod v38 2026-12-09] [retest due]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: `set` true on an unknown location from a typed (planning-phase) trigger. A planning-phase `known-entity` condition read false on that same turn and true on the next turn and every later turn. After the turn the map named the location (one "Unknown" pin took its name). No discovery card or notice appeared. The save's `Discovery.initialKnown` stayed false. [tested alpha v39 2026-12-09] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): `set` true on a faction and an NPC worked (next-turn readers); `toggle` on an unknown location made it known; `toggle` on a known, visited location left it known. A same-turn reader did not see it. The runtime known flag is not shown in the State Editor. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `set` true on a faction and an NPC worked (next-turn readers); `toggle` on an unknown location made it known; `toggle` on a known, visited location left it known. A same-turn reader did not see it. The runtime known flag is not shown in the State Editor. [tested prod v38 2026-12-09] [retest due]
 - Not tested yet: `set` true on a region on alpha. [not yet tested]
 
 ### Pitfalls
 
-- **An area id** draws the warning `game-state.invariant.invalid-reference`: "references missing known NPCs, factions, realms, regions, or locations". It is only a warning, so the world still validates and the effect points at nothing. [validator 2026-12-14]
-- **Hidden wins over known.** A known but hidden location stays off the map and journal; use `location-hidden`. [tested prod v38 2026-12-09]
-- **Realms and regions** have no hidden effect; `known-entity` is the only trigger control. [tested prod v38 2026-12-09]
-- **Same-turn reads:** a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later. [tested prod v38 2026-12-09]
-- **No notice:** the reveal is silent (no card); have the story or a story note say what the party learned. [tested prod v38 2026-12-09]
+- **An area id** draws the warning `game-state.invariant.invalid-reference`: "references missing known NPCs, factions, realms, regions, or locations". It is only a warning, so the world still validates and the effect points at nothing. [validator 2026-12-15]
+- **Hidden wins over known.** A known but hidden location stays off the map and journal; use `location-hidden`. [tested prod v38 2026-12-09] [retest due]
+- **Realms and regions** have no hidden effect; `known-entity` is the only trigger control. [tested prod v38 2026-12-09] [retest due]
+- **Same-turn reads:** a planning-phase condition did not see the new value until the next turn (whether a state-phase condition sees it the same turn is not tested). Gate follow-up triggers a turn later. [tested prod v38 2026-12-09] [retest due]
+- **No notice:** the reveal is silent (no card); have the story or a story note say what the party learned. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

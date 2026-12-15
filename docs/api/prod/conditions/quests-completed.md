@@ -19,24 +19,24 @@ Checks whether a quest id is in the list of completed quests. Use it where you w
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"quests-completed"`. [validator 2026-12-14]
-- `operator`: `contains`, `notContains`. Required. [validator 2026-12-14]
-- `value`: any. A quest id (probed example `ques0001`). [validator 2026-12-14]
+- `type`: `"quests-completed"`. [validator 2026-12-15]
+- `operator`: `contains`, `notContains`. Required. [validator 2026-12-15]
+- `value`: any. A quest id (probed example `ques0001`). [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Not tested in play. The wiki says `contains` with a quest id works in place of `quest-status` `completed` (validated). A shorter route: `win-game` in the quest's `onCompleteEffects`. [not yet tested]
-- Tested (v38, prod, round 6, Dec 9, 2026): `contains` the quest id matched; `contains` the name never did; `notContains` the id stayed silent once the quest was done. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `contains` the quest id matched; `contains` the name never did; `notContains` the id stayed silent once the quest was done. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- Using an operator other than `contains` or `notContains` is a validator error. [validator 2026-12-14]
+- Using an operator other than `contains` or `notContains` is a validator error. [validator 2026-12-15]
 
 ### Branch notes
 

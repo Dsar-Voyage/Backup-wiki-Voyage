@@ -20,29 +20,29 @@ Compares one of the player's resources (such as health or a custom mana). Use it
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see `Resource` record). The blank world has `health`. [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). References `Resource` entities (see `Resource` record). The blank world has `health`. [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"player-resource"`. [validator 2026-12-14]
-- `resource`: string, required. A resource key or id. A missing resource draws the warning `game-state.invariant.invalid-reference` ("references missing resources"); the probed example `stamina` did this. [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-14]
-- `value`: number, required. [validator 2026-12-14]
+- `type`: `"player-resource"`. [validator 2026-12-15]
+- `resource`: string, required. A resource key or id. A missing resource draws the warning `game-state.invariant.invalid-reference` ("references missing resources"); the probed example `stamina` did this. [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-15]
+- `value`: number, required. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. It drew the warning `game-state.invariant.invalid-reference`: the trigger references missing resources "stamina" (the example ids do not exist in the probe world). [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (v38, prod, Dec 8-9, 2026): `player-resource` on `health` `lessThanOrEqual 0` matched on the turn health reached 0; the story only said the character's legs gave way. [tested prod v38 2026-12-09]
-- No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): a custom resource matched by its id and also by its name ("Grit"), despite the validator warning on names. `health` `<= 40` matched in planning before a heal. [tested prod v38 2026-12-09]
+- Tested (v38, prod, Dec 8-9, 2026): `player-resource` on `health` `lessThanOrEqual 0` matched on the turn health reached 0; the story only said the character's legs gave way. [tested prod v38 2026-12-09] [retest due]
+- No condition reads the party's health as a whole: `player-health`, `player-health-percent` and `party-size` are rejected. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): a custom resource matched by its id and also by its name ("Grit"), despite the validator warning on names. `health` `<= 40` matched in planning before a heal. [tested prod v38 2026-12-09] [retest due]
 
 Still needs a live test: multiplayer target. [not yet tested]
 
 ### Pitfalls
 
-- Case matters: `"Health"` validates but warns `invalid-reference`; `"health"` is clean. Fix: use the exact key. [validator 2026-12-14]
-- A resource that does not exist yet warns but still validates; it never matches. [validator 2026-12-14]
+- Case matters: `"Health"` validates but warns `invalid-reference`; `"health"` is clean. Fix: use the exact key. [validator 2026-12-15]
+- A resource that does not exist yet warns but still validates; it never matches. [validator 2026-12-15]
 
 ### Branch notes
 

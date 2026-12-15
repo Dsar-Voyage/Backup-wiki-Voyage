@@ -18,29 +18,29 @@ Asks the AI judge a yes/no question about what the player's action means (for ex
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"action"`. [validator 2026-12-14]
-- `query`: string, required. The question about the player's action. Same 1,000-character publish limit as `story`. [validator 2026-12-14]
-- There is no `operator` and no `value`. [validator 2026-12-14]
+- `type`: `"action"`. [validator 2026-12-15]
+- `query`: string, required. The question about the player's action. Same 1,000-character publish limit as `story`. [validator 2026-12-15]
+- There is no `operator` and no `value`. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Tested (field notes, v37, 2026-10-19): the judge is unreliable for player commands. "Twenty-one days later." was judged not to be a time skip. Gate commands with a typed `action-text` regex and parse them strictly in the script. [tested prod v37 2026-10-19] [retest due]
-- Keep a test list of lines that must not trigger the command. [tested prod v38 2026-12-09]
+- Keep a test list of lines that must not trigger the command. [tested prod v38 2026-12-09] [retest due]
 - Not tested on v38. [not yet tested]
-- Tested (v38, prod, round 6, Dec 9, 2026): the judge matched "greets someone" on a greeting action; the control "attacks someone" did not match. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): the judge matched "greets someone" on a greeting action; the control "attacks someone" did not match. [tested prod v38 2026-12-09] [retest due]
 
 Still needs a live test: interaction with multiplayer (`perCharacter`, alpha only). [not yet tested]
 
 ### Pitfalls
 
-- Using `action` to catch exact commands misses variants. Fix: use `action-text` condition with a regex, and keep `action` for fuzzy intent. [tested prod v38 2026-12-09]
-- A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`). [validator 2026-12-14]
+- Using `action` to catch exact commands misses variants. Fix: use `action-text` condition with a regex, and keep `action` for fuzzy intent. [tested prod v38 2026-12-09] [retest due]
+- A `query` over 1,000 characters passes draft and fails publish (`game-state.limit.trigger-item-text`). [validator 2026-12-15]
 
 ### Branch notes
 

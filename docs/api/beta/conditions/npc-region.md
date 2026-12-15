@@ -20,28 +20,28 @@ Compares the region an NPC is in. The NPC record has no region field; the engine
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"npc-region"`. [validator 2026-12-14]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-14]
-- `value`: string, required. An id (probed example `regn0001`). A name draws the warning `invalid-reference`. [validator 2026-12-14]
+- `type`: `"npc-region"`. [validator 2026-12-15]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-15]
+- `value`: string, required. An id (probed example `regn0001`). A name draws the warning `invalid-reference`. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (v38, prod, Dec 8-9, 2026) on an NPC in the starting location: `equals` with the region's id (`regn0001`) matched. The same with the region name ("Saltmarsh Coast") never matched, and a wrong-region control never matched. [tested prod v38 2026-12-09]
+- Tested (v38, prod, Dec 8-9, 2026) on an NPC in the starting location: `equals` with the region's id (`regn0001`) matched. The same with the region name ("Saltmarsh Coast") never matched, and a wrong-region control never matched. [tested prod v38 2026-12-09] [retest due]
 
 Still needs a live test: regex over ids; NPC in a moving location. [not yet tested]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): ids match. An NPC aboard a moved ship kept the ship's region (the move stayed in the region). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): ids match. An NPC aboard a moved ship kept the ship's region (the move stayed in the region). [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- A name value never matches and draws `invalid-reference`. Fix: use the id. [validator 2026-12-14]
+- A name value never matches and draws `invalid-reference`. Fix: use the id. [validator 2026-12-15]
 
 ### Branch notes
 

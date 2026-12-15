@@ -20,7 +20,7 @@ Example (validated on alpha at draft and publish, 2026-12-08; again inside the r
 "CircleCollider2D": { "radius": 1 }
 ```
 
-Default seen on revision 3: a converted prod world read through the alpha host showed `radius` 10 on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-14]
+Default seen on revision 3: a converted prod world read through the alpha host showed `radius` 10 on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-15]
 
 ## How it works in play
 
@@ -37,7 +37,7 @@ Not tested yet: large radii (10 and more), overlap of two circles, and any effec
 
 ## Branch notes
 
-- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): separate component, as on alpha. The beta starter world carries `CircleCollider2D` `{radius: 1}` on its location and validates. An Area with `CircleCollider2D` fails on both branches: `game-state.invariant.spatial-edit` "Collision shapes are managed by the game. Creators can change a location’s radius." A Location with no `CircleCollider2D` validates. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): separate component, as on alpha. The beta starter world carries `CircleCollider2D` `{radius: 1}` on its location and validates. An Area with `CircleCollider2D` fails on both branches: `game-state.invariant.spatial-edit` "Collision shapes are managed by the game. Creators can change a location’s radius." A Location with no `CircleCollider2D` validates. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
 - alpha: separate component (revisions 2 and 3). prod, and beta before 2026-12-09: `radius` on `Location`. [validator 2026-12-09]
 
 Evidence:

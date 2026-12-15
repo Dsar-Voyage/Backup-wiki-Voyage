@@ -28,24 +28,24 @@ Validated alone at the draft stage on prod, beta and alpha; the wiki's trigger-b
 
 ### How it works in play
 
-Tested (Nov-Dec 2026): [tested prod v38 2026-12]
+Tested (Nov-Dec 2026): [tested prod v38 2026-12] [retest due]
 
-- A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn; a follow-up gated on it sees false (25-tester rounds on one event chain). A flag set by a script-based dispatcher did chain within the turn. [tested prod v38 2026-12-09]
-- A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it. [tested prod v38 2026-12]
-- A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it. [tested prod v38 2026-12-09]
-- Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` on a never-written key gave true; a second toggle gave false. Same-turn readers did not see either. [tested prod v38 2026-12-09]
+- A flag written with a typed `write-boolean` is not visible to other triggers' conditions in the same turn; a follow-up gated on it sees false (25-tester rounds on one event chain). A flag set by a script-based dispatcher did chain within the turn. [tested prod v38 2026-12-09] [retest due]
+- A key nothing has written reads as false: `equals false` fired, `notEquals true` fired, `equals true` did not (Dec 2026, prod). The key does not appear in storage until something writes it. [tested prod v38 2026-12] [retest due]
+- A typed `write-boolean` applies after all scripts, so a later script's storage write cannot overwrite it. [tested prod v38 2026-12-09] [retest due]
+- Over the 10-effect cap, extra flags are dropped: a long skip that pushed one `write-boolean` per done flag lost every flag past the tenth. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` on a never-written key gave true; a second toggle gave false. Same-turn readers did not see either. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- Do not gate a follow-up trigger on a flag written by its starter in the same turn. Gate it on the starter's conditions, or let it act next turn. [tested prod v38 2026-12-09]
-- Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested prod v38 2026-12-09]
-- Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested prod v38 2026-12-09]
-- Gate one-shot triggers with a `read-boolean ... equals false` condition and set the flag in the same run that does the work (recipe 7). [tested prod v38 2026-12-09]
+- Do not gate a follow-up trigger on a flag written by its starter in the same turn. Gate it on the starter's conditions, or let it act next turn. [tested prod v38 2026-12-09] [retest due]
+- Stay within 10 effects per trigger; write bulk flags to `storage` in a script instead. [tested prod v38 2026-12-09] [retest due]
+- Event `onCompleteEffects` do not run when an event ends stopped instead of completed, so flags written there stay unset. [tested prod v38 2026-12-09] [retest due]
+- Gate one-shot triggers with a `read-boolean ... equals false` condition and set the flag in the same run that does the work (recipe 7). [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-14]
+Same shape on prod, beta and alpha. [validator 2026-12-15]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026; trigger-builder and event examples validated at draft and publish.

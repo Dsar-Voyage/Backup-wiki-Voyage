@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:09Z",
+  "last_checked": "2026-12-15T03:56:40Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -204,7 +204,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.startingQuests",
-          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > startingQuests. Allowed IDs: Fresh Nets (ques0001)."
+          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingQuests. Allowed IDs: Fresh Nets (ques0001)."
         }
       ],
       "verdict": {

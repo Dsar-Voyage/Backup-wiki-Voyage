@@ -26,14 +26,14 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). [valida
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): after a clear, the line fell back to the open objective's text, and a party step shown at the time disappeared too. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): after a clear, the line fell back to the open objective's text, and a party step shown at the time disappeared too. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: clearing a step set by a narrative event. [not yet tested]
 
 ### Pitfalls
 
-- For a Next Step not tied to any quest, use `party-next-step-clear`, which needs no quest id. [tested prod v38 2026-12-09]
-- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-14]
+- For a Next Step not tied to any quest, use `party-next-step-clear`, which needs no quest id. [tested prod v38 2026-12-09] [retest due]
+- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-15]
 
 ### Branch notes
 

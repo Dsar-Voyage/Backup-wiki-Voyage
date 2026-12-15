@@ -231,15 +231,80 @@ def apply_settings(igs, settings):
     return igs
 
 
-def example_document(state, starter_entities, feature):
+# Record types whose name and text moved out of the type component into shared components (v39, Voyage 2.67:
+# prod rev 9 and beta on 2026-12-15; alpha also NPCType and StoryStart). Evidence: the agent guides' "Components each
+# type uses" lists, the blank worlds (Skill, Resource, StoryStart on alpha) and POST /validate ("<Type> requires Name.",
+# "Unknown field 'label'", "Expecting { items: Array<{ item: string, quantity: number }> } at ...StartingItems",
+# "Expecting Partial<{ vulnerabilities, resistances, immunities }> at ...DamageAffinities").
+# role: ((old field on the role component, new component, field on the new component), ...)
+NAMED_MOVES = {
+    'WorldLore': (('name', 'Name', 'name'), ('text', 'Description', 'text')),
+    'WorldVoice': (('label', 'Name', 'name'),),
+    'TraitCategory': (('name', 'Name', 'name'), ('description', 'Description', 'text')),
+    'NarrativeEvent': (('title', 'Name', 'name'),),
+    'Resource': (('name', 'Name', 'name'), ('description', 'Description', 'text')),
+    'Skill': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('startingItems', 'StartingItems', 'items')),
+    'NPCType': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('vulnerabilities', 'DamageAffinities', 'vulnerabilities'),
+                ('resistances', 'DamageAffinities', 'resistances'), ('immunities', 'DamageAffinities', 'immunities')),
+    'StoryStart': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('startingItems', 'StartingItems', 'items')),
+}
+
+
+def split_named(entities, roles):
+    """A copy of {id: {id, components}} (or {id: components}) with each listed role's name and text fields moved to the
+    shared components in NAMED_MOVES. Empty lists are dropped instead of moved (the blank worlds carry no empty
+    StartingItems or DamageAffinities). Roles not listed, and fields already moved, are left alone."""
+    out = json.loads(json.dumps(entities or {}))
+    for ent in out.values():
+        comps = ent.get('components', ent) if isinstance(ent, dict) else None
+        if not isinstance(comps, dict):
+            continue
+        for role in roles or ():
+            body = comps.get(role)
+            if not isinstance(body, dict):
+                continue
+            for old, comp, new in NAMED_MOVES.get(role, ()):
+                if old not in body:
+                    continue
+                value = body.pop(old)
+                if value == [] and comp not in ('Name', 'Description'):
+                    continue
+                comps.setdefault(comp, {})[new] = value
+    return out
+
+
+def guide_component_lists(guide):
+    """The agent guide's "Components each type uses" list: {type: {'required': [...], 'optional': [...]}}."""
+    out = {}
+    for m in re.finditer(r'^\s*- `(\w+)`: (required [^\n]*)$', guide or '', re.M):
+        parts = dict(re.match(r'(required|optional) (.*)', p.strip()).groups() for p in m.group(2).split(';')
+                     if re.match(r'\s*(required|optional) ', p))
+        out[m.group(1)] = {k: re.findall(r'`(\w+)`', parts.get(k, '')) for k in ('required', 'optional')}
+    return out
+
+
+def guide_named_roles(guide):
+    """Record types in NAMED_MOVES that the branch's agent guide says use the Name or Description component."""
+    lists = guide_component_lists(guide)
+    return sorted(r for r in NAMED_MOVES if r in lists and {'Name', 'Description'} & set(lists[r]['required'] + lists[r]['optional']))
+
+
+def named_roles(starter):
+    """The record types the branch's starter world keeps in Name/Description (sources/<branch>/examples/starter.json)."""
+    return list((starter or {}).get('named_components') or [])
+
+
+def example_document(state, starter_entities, feature, named=None):
     """The exact initialGameState validated for one example: the blank world (plus the starter records unless base is "blank"),
-    the example's settings and its records as {id, components} entities."""
+    the example's settings and its records as {id, components} entities. named: the branch's named_roles(); the example's
+    records are converted to that shape (split_named)."""
     igs = json.loads(json.dumps(state))
     igs.setdefault('entities', {})
     if feature.get('base') != 'blank':
         igs['entities'].update(json.loads(json.dumps(starter_entities or {})))
     apply_settings(igs, feature.get('settings'))
-    for rid, comps in (feature.get('records') or {}).items():
+    records = split_named(feature.get('records') or {}, named) if named else (feature.get('records') or {})
+    for rid, comps in records.items():
         igs['entities'][rid] = {'id': rid, 'components': json.loads(json.dumps(comps))}
     return igs
 

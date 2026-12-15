@@ -2,7 +2,7 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-14
+verified: 2026-12-15
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
@@ -19,6 +19,7 @@ evidence:
   - "POST /validate with a 65 MiB body, 2026-12-08: 413 request_too_large on all three branches"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: script budget: 3 of 5 scripts of 150 ms ran in one phase; a trait rule after character 1,040 was still followed"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a trait rule after character 1,500 was followed; 11 script-pushed effects applied 10; five 150 ms scripts in one phase: three ran, the fourth timed out, the fifth did not run"
+  - "POST /validate on the starter world, publish, 2026-12-15: lore Description.text 4,000 passes and 4,001 fails (game-state.limit.world-lore-text) on prod and alpha; NPC type Description.text 8,000 passes and 8,001 fails on alpha (game-state.limit.npc-type-description); a trait category Name.name of 501 characters passes on prod"
 summary: "Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source."
 ---
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
@@ -50,6 +51,8 @@ The character totals count each record as JSON, so ids, field names and short fi
 
 Image links do not count against these character limits since [November 17](../prod/changelog.html#r-1572338754666889256).
 
+Since 2.67 a lore entry's text sits in `Description.text` (and on alpha an NPC type's description too), and the limits did not move: on December 15, 2026, 4,001 characters of lore `Description.text` failed at publish on prod and alpha with `game-state.limit.world-lore-text`, and 8,001 characters of an NPC type's `Description.text` failed on alpha with `game-state.limit.npc-type-description`; 4,000 and 8,000 passed.
+
 During play, lore, items, factions, NPC types, NPCs, realms, regions, locations, areas and abilities can grow to 1.5 times their authored limits. What you publish still has to fit the normal limits ([Prod, September 9](../prod/changelog.html#r-1547326052966080523)).
 
 ## Text fields
@@ -77,7 +80,7 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | NPC type `description` | 8,000 characters at publish, 12,000 in a draft (`game-state.limit.npc-type-description`) | Our validator tests, 2026-12-08 and 2026-12-09 |
 | Location `basicInfo` and `hiddenInfo`; Region and Faction `basicInfo`; Area `description` | 4,000 characters each at publish, 6,000 in a draft. On alpha the same limits apply to the `Description` and `Secrets` text of places and factions. | Our validator test, 2026-12-08 |
 | Ability `description` | 2,000 characters at publish, 3,000 in a draft (`game-state.limit.ability-description`) | Our validator test, 2026-12-08 |
-| No limit hit at 10,000 characters | Realm `basicInfo` (alpha: realm `Description`), premade character `description`, Quest `mainObjective`, Skill `description`; and at 500 characters, a lore entry's `name`, a trait category's `name` and a World Voice's `label` | Our validator test, 2026-12-08 |
+| No limit hit at 10,000 characters | Realm `basicInfo` (alpha: realm `Description`), premade character `description`, Quest `mainObjective`, Skill `description`; and at 500 characters, a lore entry's `name`, a trait category's `name` and a World Voice's `label` (since 2.67 all three are `Name.name`; a trait category's `Name.name` of 501 characters still passed at publish on prod, 2026-12-15) | Our validator test, 2026-12-08 |
 | Name-filter mods | up to 150,000 characters pass validation | [Beta, June 18](../beta/changelog.html#r-1517269517967823010); see [Mods and remixes](../guides/mods-and-remixes.md#what-a-mod-can-change) |
 | Private Studio world notes | 50,000 characters | [Alpha, October 6](../alpha/changelog.html#r-1557166499213348975) |
 | Private creation notes (`creationNotes`, the Studio scratch pad) | 2,000 characters | [Prod, September 14](../prod/changelog.html#r-1549167909933293568), [Alpha, September 3](../alpha/changelog.html#r-1545220185500418202) |

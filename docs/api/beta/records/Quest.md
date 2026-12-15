@@ -51,11 +51,11 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Required (empty-record probe): `name` (string), `questSource` (string), `questLocation` (string; left out it still validated once other fields were filled in), `creationTick` (number; same), `detailType` (`basic` or `detailed`), `status`. [validator 2026-12-14]
+Required (empty-record probe): `name` (string), `questSource` (string), `questLocation` (string; left out it still validated once other fields were filled in), `creationTick` (number; same), `detailType` (`basic` or `detailed`), `status`. [validator 2026-12-15]
 
-`status` accepts `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. A world may start a quest only as `hidden`, `planned`, `available` or `accepted`; otherwise `game-state.invariant.invalid-quest-starting-status`. `initialStatus` is an unknown field now. [validator 2026-12-14]
+`status` accepts `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. A world may start a quest only as `hidden`, `planned`, `available` or `accepted`; otherwise `game-state.invariant.invalid-quest-starting-status`. `initialStatus` is an unknown field now. [validator 2026-12-15]
 
-Optional, known to the validator: `mainObjective`, `questStatement`, `questDesignBrief` (strings), `conclusive` (boolean), `completionCondition` (`{type: "story", query}` or `{type: "narrative-event-completed", eventId}`), `objectives`, `nextStep` (`{text, source}`; source `objective` or `narrative-event`), `onCompleteEffects` (effects, including `item-add` and `win-game`), `arcId`. [validator 2026-12-14]
+Optional, known to the validator: `mainObjective`, `questStatement`, `questDesignBrief` (strings), `conclusive` (boolean), `completionCondition` (`{type: "story", query}` or `{type: "narrative-event-completed", eventId}`), `objectives`, `nextStep` (`{text, source}`; source `objective` or `narrative-event`), `onCompleteEffects` (effects, including `item-add` and `win-game`), `arcId`. [validator 2026-12-15]
 
 Survey: every quest had `mainObjective`, `questStatement`, `completionCondition`, `conclusive`; 181 of 421 had `questDesignBrief`; all 421 were `status: hidden`. [survey]
 
@@ -82,31 +82,31 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
-Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2): [tested prod v38 2026-12-09]
+Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2): [tested prod v38 2026-12-09] [retest due]
 
-- `quest-plan` -> `planned`: not shown to the player. `quest-init` -> `available`: a "New Quest" card with Reject and Accept and a journal entry under Available. `quest-accept` -> `accepted`: under In Progress, active, objective in the story. [validator 2026-12-14]
-- A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins. [tested prod v38 2026-12-09]
-- The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open. [tested prod v38 2026-12-09]
-- `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing. [tested prod v38 2026-12-09]
-- An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): the authored `nextStep` showed above the action box as "Objective: ..." once the quest was accepted. `quest-accept` on a `hidden` quest put it straight under In Progress with no offer card; the journal added an automatic "Travel to ..." step. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `onCompleteEffects` `quest-init` offered the next quest; a quest with `completionCondition` `narrative-event-completed` completed with its event; `win-game` in `onCompleteEffects` ended the game. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): one `quest-progress` completed the whole quest ("Quest Completed"), though the story said the task was not done. [tested prod v38 2026-12-09]
+- `quest-plan` -> `planned`: not shown to the player. `quest-init` -> `available`: a "New Quest" card with Reject and Accept and a journal entry under Available. `quest-accept` -> `accepted`: under In Progress, active, objective in the story. [validator 2026-12-15]
+- A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins. [tested prod v38 2026-12-09] [retest due]
+- The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open. [tested prod v38 2026-12-09] [retest due]
+- `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing. [tested prod v38 2026-12-09] [retest due]
+- An authored arc with two quests: the server re-id'd the arc, added its own quest, and completing both authored quests left the arc active. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): the authored `nextStep` showed above the action box as "Objective: ..." once the quest was accepted. `quest-accept` on a `hidden` quest put it straight under In Progress with no offer card; the journal added an automatic "Travel to ..." step. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `onCompleteEffects` `quest-init` offered the next quest; a quest with `completionCondition` `narrative-event-completed` completed with its event; `win-game` in `onCompleteEffects` ended the game. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): one `quest-progress` completed the whole quest ("Quest Completed"), though the story said the task was not done. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: the Alpha Dec 7 timing change for story-based checks. [not yet tested]
 
 ### Pitfalls
 
-- Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-14]
-- Starting as `completed`, `expired`, `abandoned` or `rejected` fails. [validator 2026-12-14]
-- `objectives` as an array fails; use `{ "obj00001": true }`. [validator 2026-12-14]
-- Missing ids in `questSource`, `questLocation`, `arcId` draw no diagnostic; ids in effects and `startingQuests` draw `invalid-reference` warnings. Check them. [validator 2026-12-14]
-- No effect fails, abandons, expires or rejects a quest; there is no `failed` status. [validator 2026-12-14]
-- Saving from an older-layout backup validated with warnings and stored quests empty; count quests before and after each save. [validator 2026-12-14]
+- Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-15]
+- Starting as `completed`, `expired`, `abandoned` or `rejected` fails. [validator 2026-12-15]
+- `objectives` as an array fails; use `{ "obj00001": true }`. [validator 2026-12-15]
+- Missing ids in `questSource`, `questLocation`, `arcId` draw no diagnostic; ids in effects and `startingQuests` draw `invalid-reference` warnings. Check them. [validator 2026-12-15]
+- No effect fails, abandons, expires or rejects a quest; there is no `failed` status. [validator 2026-12-15]
+- Saving from an older-layout backup validated with warnings and stored quests empty; count quests before and after each save. [validator 2026-12-15]
 
 ### Branch notes
 
-- Same fields on prod, beta and alpha. Alpha's Dec 7 notes change when story-based quest checks run (untested). Studio gives new quests a default `completionCondition` (Prod Aug 25). [validator 2026-12-14]
+- Same fields on prod, beta and alpha. Alpha's Dec 7 notes change when story-based quest checks run (untested). Studio gives new quests a default `completionCondition` (Prod Aug 25). [validator 2026-12-15]
 
 Evidence:
 - Validator: empty Quest (all branches), optional-field and starting-status probes, Dec 8, 2026; survey 421 quests.

@@ -6,16 +6,28 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:05Z",
+  "last_checked": "2026-12-15T03:56:36Z",
   "required_fields": [],
-  "required_companions": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "WorldVoice requires Name.",
+      "path": "$.entities.PrObE001.components.WorldVoice"
+    }
+  ],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty WorldVoice component",
-    "valid": true,
-    "errors": [],
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.entity.invariant",
+        "message": "WorldVoice requires Name.",
+        "path": "$.entities.PrObE001.components.WorldVoice"
+      }
+    ],
     "warnings": []
   },
   "blank_world_records": {},
@@ -25,10 +37,12 @@
       "id": "voic0001",
       "components": {
         "WorldVoice": {
-          "label": "Innkeeper",
           "voiceTag": "warm older woman, coastal accent"
         },
-        "Template": {}
+        "Template": {},
+        "Name": {
+          "name": "Innkeeper"
+        }
       }
     }
   },
@@ -54,7 +68,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.worldVoiceId",
-          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: voic0001."
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: Innkeeper (voic0001)."
         }
       ],
       "verdict": {
@@ -75,7 +89,9 @@
           ]
         }
       },
-      "allowed_ids_named": [],
+      "allowed_ids_named": [
+        "voic0001"
+      ],
       "checked": true
     }
   ],
@@ -378,12 +394,6 @@
           "string": 294
         }
       },
-      "label": {
-        "count": 294,
-        "types": {
-          "string": 294
-        }
-      },
       "speed": {
         "count": 293,
         "types": {
@@ -410,25 +420,7 @@
       }
     },
     "prod->alpha": {
-      "probes": [
-        {
-          "component": "WorldVoice",
-          "errors": {
-            "only_before": [],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "WorldVoice requires Name.",
-                "path": "$.entities.PrObE001.components.WorldVoice"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

@@ -3,14 +3,29 @@
   "valid": false,
   "errors": [
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Area.0.0.0.description but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Area.description"
+      "code": "game-state.entity.invariant",
+      "message": "Area requires Place.",
+      "path": "$.entities.PrObE001.components.Area"
     },
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.PrObE001.components.Area.0.0.0.paths but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Area.paths"
+      "code": "game-state.entity.invariant",
+      "message": "Area requires Name.",
+      "path": "$.entities.PrObE001.components.Area"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Area requires Description.",
+      "path": "$.entities.PrObE001.components.Area"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Area requires Transform.",
+      "path": "$.entities.PrObE001.components.Area"
+    },
+    {
+      "code": "game-state.invariant.place-role",
+      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+      "path": "$.entities.PrObE001.components.Place"
     },
     {
       "code": "game-state.invariant.area-location-required",

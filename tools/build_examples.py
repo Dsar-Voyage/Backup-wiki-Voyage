@@ -3,7 +3,11 @@
 The starter holds one of each common record (realm, region, location, two areas, faction, NPC, lore, item, trigger,
 story start, voice, NPC type, ability, trait, trait category, premade character, game mode, quest), wired together
 by id. The document format is chosen from the branch's blank world: heroesVersion 38 uses the record-per-component
-layout, 39 and later use the split place components (Place, Name, Description, Transform, ...).
+layout, 39 and later use the split place components (Place, Name, Description, Transform, ...). On 39 the validator
+and the branch's agent guide decide which other record types keep their name and text in the shared Name / Description
+components (Voyage 2.67: the guide's "Components each type uses" list, plus "<Type> requires Name." errors and
+unknown-field warnings); those types are converted (wiki_common.split_named) until the starter validates, and the list
+is written to starter.json as named_components (the feature examples and the Template probe convert theirs the same way).
 
 Each branch's starter is sent to POST /validate at the draft and publish stages. Nothing is saved.
 Then every reference field is probed: the field is pointed at an id that does not exist and the validator's
@@ -23,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_sources import BRANCHES, ROOT, call, write  # noqa: E402
+from wiki_common import NAMED_MOVES, guide_named_roles, split_named  # noqa: E402
 
 BOGUS = "zzZZ9999"
 # Records the server treats as world definitions (it keeps Template on them). Trait and Quest fail validation
@@ -167,24 +172,40 @@ def validate(base, key, world, ents, stage):
             "warnings": data.get("warnings", []) or []}
 
 
-def split_named(ents):
-    """Alpha (Dec 2026): WorldLore, WorldVoice and TraitCategory keep their name and text in the shared Name and
-    Description components, like places (POST /validate: "WorldLore requires Description", "WorldVoice requires
-    Name", "TraitCategory requires Name", "NarrativeEvent requires Name"). Returns a copy of the starter in that shape."""
-    ents = copy.deepcopy(ents)
-    moves = {"WorldLore": (("name", "Name", "name"), ("text", "Description", "text")),
-             "WorldVoice": (("label", "Name", "name"),),
-             "TraitCategory": (("name", "Name", "name"),),
-             "NarrativeEvent": (("title", "Name", "name"),)}
-    for ent in ents.values():
-        comps = ent["components"]
-        for role, fields in moves.items():
-            if role not in comps:
-                continue
-            for old, comp, new in fields:
-                if old in comps[role]:
-                    comps.setdefault(comp, {})[new] = comps[role].pop(old)
-    return ents
+def roles_to_name(result):
+    """Record types the validator wants in the Name / Description layout: "<Type> requires <Component>." errors for a
+    component NAMED_MOVES puts on that type, and unknown-field warnings for a field NAMED_MOVES moves off it."""
+    roles = set()
+    for item in result["errors"]:
+        m = re.match(r"^(\w+) requires (\w+)\.$", item.get("message") or "")
+        if m and m.group(2) in {c for _, c, _ in NAMED_MOVES.get(m.group(1), ())}:
+            roles.add(m.group(1))
+    for item in result["warnings"]:
+        m = re.search(r"\.components\.(\w+)\.(\w+)$", item.get("path") or "")
+        if item.get("code") == "game-state.schema.unknown-field" and m and \
+                m.group(2) in {old for old, _, _ in NAMED_MOVES.get(m.group(1), ())}:
+            roles.add(m.group(1))
+    return roles
+
+
+def starter_for(base, key, world, version, guide=""):
+    """(layout, entities, validation, named roles) for one branch. v39: start from the types the agent guide lists with
+    Name / Description, convert the record types the validator names (roles_to_name) and validate again, until it names
+    no new type (at most four rounds)."""
+    if (version or 0) < 39:
+        ents = starter_v38()
+        return "v38-components", ents, {s: validate(base, key, world, ents, s) for s in ("draft", "publish")}, []
+    plain = starter_v39()
+    roles = set(guide_named_roles(guide))
+    for _ in range(4):
+        ents = split_named(plain, roles)
+        draft = validate(base, key, world, ents, "draft")
+        new = roles_to_name(draft) - roles
+        if draft["valid"] or not new:
+            break
+        roles |= new
+    stages = {"draft": draft, "publish": validate(base, key, world, ents, "publish")}
+    return ("v39-split-places-named-components" if roles else "v39-split-places"), ents, stages, sorted(roles)
 
 
 def reference_fields(ents):
@@ -362,22 +383,20 @@ def main():
             continue
         world = json.loads((ROOT / "skeleton" / branch / "world.json").read_text(encoding="utf-8"))
         version = world["initialGameState"].get("heroesVersion")
-        layout = "v39-split-places" if (version or 0) >= 39 else "v38-components"
-        ents = starter_v39() if layout.startswith("v39") else starter_v38()
-        stages = {s: validate(base, key, world, ents, s) for s in ("draft", "publish")}
-        if layout.startswith("v39") and not stages["draft"]["valid"]:
-            alt = split_named(ents)
-            alt_stages = {s: validate(base, key, world, alt, s) for s in ("draft", "publish")}
-            if alt_stages["draft"]["valid"]:
-                ents, stages, layout = alt, alt_stages, layout + "-named-components"
+        guide = (ROOT / "sources" / branch / "agent-guide.md").read_text(encoding="utf-8-sig")
+        layout, ents, stages, named = starter_for(base, key, world, version, guide)
         write("sources/%s/examples/starter.json" % branch, {
             "branch": branch, "heroesVersion": version,
             "compatibilityRevision": world["initialGameState"].get("compatibilityRevision"),
             "layout": layout,
+            "named_components": named,
             "note": "Starter entities added to this branch's blank world and sent to POST /validate. Nothing was saved.",
             "entities": ents, "validation": stages,
         })
-        print(branch, layout, {s: (r["valid"], len(r["errors"]), len(r["warnings"])) for s, r in stages.items()})
+        print(branch, layout, named, {s: (r["valid"], len(r["errors"]), len(r["warnings"])) for s, r in stages.items()})
+        for s_, r in stages.items():
+            for e in r["errors"][:9]:
+                print("   ", s_, "ERROR", e.get("code"), e.get("path"), (e.get("message") or "")[:200])
         rows = probe_links(base, key, world, ents)
         write("sources/%s/examples/links.json" % branch, {
             "branch": branch, "bogus_id": BOGUS,

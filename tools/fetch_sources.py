@@ -6,7 +6,7 @@ With a key:       skeleton/<branch>/world.json  (a blank world created on each b
 
 The key and the skeleton world ids stay on the maintainer's machine:
   VOYAGE_KEY_FILE=<path to a Creator API key file>
-  local/skeletons.json = {"prod": "<shortId>", "beta": "<shortId>", "alpha": "<shortId>"}   (git-ignored)
+  skeletons.json in the git-ignored local folder = {"prod": "<shortId>", "beta": "<shortId>", "alpha": "<shortId>"}
 Without them only the public files are refreshed (this is what the GitHub Action does).
 
 Usage: python -X utf8 tools/fetch_sources.py
@@ -51,6 +51,34 @@ def call(url, key=None, body=None):
     raise RuntimeError("%s: %s" % (url, last))
 
 
+PLACE_ROLES = ("Realm", "Region", "Location", "Area")
+
+
+def sparse_places(world):
+    """Place entities of a v39 read that lack the Place component. Production (2026-12-15, v39 rev 9) sometimes answers
+    GET /worlds/{shortId} with a sparse export of the same world (no Place, Transform, PlacePaths, ...), which then
+    fails POST /validate; a read a little later is complete. Returns the ids of the place entities without Place."""
+    igs = (world or {}).get("initialGameState") or {}
+    if (igs.get("heroesVersion") or 0) < 39:
+        return []
+    return [eid for eid, ent in (igs.get("entities") or {}).items()
+            if any(r in (ent.get("components") or {}) for r in PLACE_ROLES) and "Place" not in ent["components"]]
+
+
+def read_world(base, short_id, key, tries=8, wait=20):
+    """GET /worlds/{shortId}, read again (up to tries times, wait seconds apart) while the read is sparse
+    (sparse_places). Returns (parsed response, number of reads). A read that stays sparse is returned as it is."""
+    for n in range(1, tries + 1):
+        res = json.loads(call(base + "/worlds/" + short_id, key))
+        missing = sparse_places((res.get("data") or {}).get("world"))
+        if not missing:
+            return res, n
+        print("  sparse read (%d place entities without Place), reading again" % len(missing), flush=True)
+        if n < tries:
+            time.sleep(wait)
+    return res, tries
+
+
 def write(rel, data):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -85,7 +113,7 @@ def main():
         print(branch, "public docs ok")
         if not (key and ids.get(branch)):
             continue
-        got = json.loads(call(base + "/worlds/" + ids[branch], key))["data"]
+        got = read_world(base, ids[branch], key)[0]["data"]
         world = scrub(got["world"])
         meta = {k: v for k, v in got.items() if k in ("savedVersion", "pendingVersionUpgrade")}
         write("skeleton/%s/world.json" % branch, world)

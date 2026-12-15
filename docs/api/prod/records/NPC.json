@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:05Z",
+  "last_checked": "2026-12-15T03:56:36Z",
   "required_fields": [],
   "required_companions": [],
   "other_findings": [],
@@ -184,7 +184,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.worldVoiceId",
-          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: voic0001."
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: Innkeeper (voic0001)."
         }
       ],
       "verdict": {
@@ -205,7 +205,9 @@
           ]
         }
       },
-      "allowed_ids_named": [],
+      "allowed_ids_named": [
+        "voic0001"
+      ],
       "checked": true
     },
     {

@@ -20,7 +20,7 @@ A trigger effect that adds to, subtracts from or sets the player's character lev
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. Rewards per level come from `progressionSettings`. [validator 2026-12-14]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. Rewards per level come from `progressionSettings`. [validator 2026-12-15]
 
 ### Shape
 
@@ -30,21 +30,21 @@ Validated alone at the draft stage on prod, beta and alpha; a starter-world trig
 
 ### How it works in play
 
-Tested on prod, engine v38 (Dec 8-9, 2026): [tested prod v38 2026-12-09]
+Tested on prod, engine v38 (Dec 8-9, 2026): [tested prod v38 2026-12-09] [retest due]
 
-- `add` 4 at level 1, and later `set` 25 at level 5, each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement; at level 25 the bar read 0 / 10,600, which fits the default curve (1,000 + 400 x 24). The card also noted that party NPCs had grown. [tested prod v38 2026-12-09]
+- `add` 4 at level 1, and later `set` 25 at level 5, each showed one Level Up card that listed every level gained (+10 maximum health and 1 ability point per level, 1 attribute point every fifth level, and the titles earned). XP then started at 0 of the new level's requirement; at level 25 the bar read 0 / 10,600, which fits the default curve (1,000 + 400 x 24). The card also noted that party NPCs had grown. [tested prod v38 2026-12-09] [retest due]
 - `set` with `target: "satisfyingPlayers"` set a stage-skip character to level 6 with matching HP and points (v37). [tested v37] [retest due]
 - Lowering the level (`set` below the current one) kept the attributes and points already spent; the XP bar restarted at 0, so XP earned above a cap is lost (v37, 2026-11-12). Level caps by period use this. [tested v37 2026-11-12] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): `subtract` 1 (4 to 3) kept the XP in the bar; maximum health and the custom resource maximum were not reduced; Level Up choices did not change. `set` 99 with `maxCharacterLevel` 30 gave 30 and one card for levels 6-30. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `subtract` 1 (4 to 3) kept the XP in the bar; maximum health and the custom resource maximum were not reduced; Level Up choices did not change. `set` 99 with `maxCharacterLevel` 30 gave 30 and one card for levels 6-30. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: `target` with more than one player. [not yet tested]
 
 ### Pitfalls
 
-- At the very start of a game, one `player-level set` showed 19 Level Up cards on one story start (Nov 2026 test world). Granting the XP with `player-experience` at tick 0 showed one card. The cause is unknown; mid-game it did not happen. [tested 2026-11]
+- At the very start of a game, one `player-level set` showed 19 Level Up cards on one story start (Nov 2026 test world). Granting the XP with `player-experience` at tick 0 showed one card. The cause is unknown; mid-game it did not happen. [tested 2026-11] [retest due]
 - A `player-level` check from a script can return an object keyed by player instead of a number (v37, 2026-11-24). Read both forms. [tested v37 2026-11-24] [retest due]
-- Do not send a number as a string. [tested prod v38 2026-12-09]
-- Skill and trait rewards come from `progressionSettings`, not from this effect, but the level-up gives them as usual. [tested prod v38 2026-12-09]
+- Do not send a number as a string. [tested prod v38 2026-12-09] [retest due]
+- Skill and trait rewards come from `progressionSettings`, not from this effect, but the level-up gives them as usual. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

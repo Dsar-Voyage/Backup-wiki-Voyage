@@ -63,12 +63,12 @@ Official default [official]:
 
 Rules from validator probes (prod, beta, alpha, draft and publish, 2026-12-08): [validator 2026-12-08]
 
-- `tierXPRewards` needs all seven keys; `{ "boss": 600 }` alone fails with an `invalid-value` error per missing tier. Copy the whole object when you change one value. [validator 2026-12-14]
-- `abilityTiers` holds 1 to 10 tiers (code `ability-tier-settings`). Each `name` is unique, nonblank, at most 120 characters. `defaultTierId` must name an existing tier. [validator 2026-12-14]
-- `abilityBonus` and `abilityCooldown` stay required even when tiers exist. [validator 2026-12-14]
-- `abilityLearningInterval` `5` and `0` validated; `-1` and `1.5` fail with `ability-tier-settings`: "Use a non-negative whole-turn learning interval." Of 54 other guessed names in `combatSettings`, all drew `game-state.schema.unknown-field`. [validator 2026-12-14]
+- `tierXPRewards` needs all seven keys; `{ "boss": 600 }` alone fails with an `invalid-value` error per missing tier. Copy the whole object when you change one value. [validator 2026-12-15]
+- `abilityTiers` holds 1 to 10 tiers (code `ability-tier-settings`). Each `name` is unique, nonblank, at most 120 characters. `defaultTierId` must name an existing tier. [validator 2026-12-15]
+- `abilityBonus` and `abilityCooldown` stay required even when tiers exist. [validator 2026-12-15]
+- `abilityLearningInterval` `5` and `0` validated; `-1` and `1.5` fail with `ability-tier-settings`: "Use a non-negative whole-turn learning interval." Of 54 other guessed names in `combatSettings`, all drew `game-state.schema.unknown-field`. [validator 2026-12-15]
 - `damageTypePresentation`: field notes say it takes one emoji per damage type, shown on Combat Result chips (v37, 2026-10). Its exact value shape was not probed by the wiki; the blank value is `{}`. [tested v37 2026-10] [retest due]
-- NPC damage-type arrays with `"Fire"` (capitalized) drew a warning that lists the allowed lowercase values. [validator 2026-12-14]
+- NPC damage-type arrays with `"Fire"` (capitalized) drew a warning that lists the allowed lowercase values. [validator 2026-12-15]
 
 The `catalog.py` stub lists only the first ten fields; `abilityTiers`, `defaultTierId` and `abilityLearningInterval` come from the wiki progression article and are not in the blank world. [official]
 
@@ -94,22 +94,22 @@ The ability-tier part validated when merged into the blank world's `combatSettin
 ### How it works in play
 
 - Round 5 (2026-12-09, prod v38): with `abilityLearningInterval` 3 and 24 ability points at once, Learn Abilities showed "1 ready". The learn screen said "New discoveries are at least 3 turns apart". After one unlock it stayed at "0 ready" for 5 turns with no countdown. The world had no other eligible ability, so interval vs empty list is unresolved. Points do not equal learn chances.
-Live evidence is thin. [tested prod v38 2026-12-09]
-- `abilityLearningInterval` 3: no learn chance appeared over seven turns when the character had no ability points (prod v38, 2026-12-09, round 3). So the setting alone did not trigger learning. [tested prod v38 2026-12-09]
+Live evidence is thin. [tested prod v38 2026-12-09] [retest due]
+- `abilityLearningInterval` 3: no learn chance appeared over seven turns when the character had no ability points (prod v38, 2026-12-09, round 3). So the setting alone did not trigger learning. [tested prod v38 2026-12-09] [retest due]
 - `tierXPRewards`: the notes say it sets XP for defeating an NPC of each tier (Prod Nov 19 patch note). Every NPC `tier` seen in the field survey is one of its keys. No live test of the amounts is recorded. [tested prod]
 - The "Learn Ability" button appears only when the player has an ability point to spend (Prod Dec 5 note). [tested prod]
-- Tested (v38, prod, round 6, Dec 9, 2026): with `abilityTiers` (minor bonus 4 / cooldown 2, major 12 / 8) and flat `abilityBonus` 10 / `abilityCooldown` 20, trigger-added abilities used their own values (+2, 3 turns): neither tiers nor flat values applied to authored abilities. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `abilityTiers` (minor bonus 4 / cooldown 2, major 12 / 8) and flat `abilityBonus` 10 / `abilityCooldown` 20, trigger-added abilities used their own values (+2, 3 turns): neither tiers nor flat values applied to authored abilities. [tested prod v38 2026-12-09] [retest due]
 - Probe (POST /validate, prod, round 6, Dec 9, 2026): `damageTypePresentation` is `{ "<damageType>": { "emoji": string } }`; a plain string, number, array or unknown type key errors; extra fields (`icon`, `color`) are unknown-field warnings. [validator 2026-12-09]
 
 Not tested yet: XP actually granted per tier (no defeat XP seen in round 6), what applies to AI-learned abilities once tiers exist, what `npcDailyHealingAmount` does, and what `abilityLearningInterval` counts. [not yet tested]
 
 ### Pitfalls
 
-- **Changing one tier reward only.** Missing tier keys are errors. Send all seven. [tested prod v38 2026-12-09]
-- **Tiers without `defaultTierId`** (or with an unknown id) fail validation (`ability-tier-settings`). [validator 2026-12-14]
-- **Capitalized damage types** in NPC arrays only warn, but they will not match. Use the lowercase list values. [tested prod v38 2026-12-09]
-- **The Ability record has no tier field.** `tier` and `tierId` on an Ability draw `unknown-field`. [validator 2026-12-14]
-- On alpha, combat XP no longer uses the New Game+ multiplier and every party member gets the amount shown (Alpha Nov 18 note; not in prod or beta notes yet). [tested prod v38 2026-12-09]
+- **Changing one tier reward only.** Missing tier keys are errors. Send all seven. [tested prod v38 2026-12-09] [retest due]
+- **Tiers without `defaultTierId`** (or with an unknown id) fail validation (`ability-tier-settings`). [validator 2026-12-15]
+- **Capitalized damage types** in NPC arrays only warn, but they will not match. Use the lowercase list values. [tested prod v38 2026-12-09] [retest due]
+- **The Ability record has no tier field.** `tier` and `tierId` on an Ability draw `unknown-field`. [validator 2026-12-15]
+- On alpha, combat XP no longer uses the New Game+ multiplier and every party member gets the amount shown (Alpha Nov 18 note; not in prod or beta notes yet). [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

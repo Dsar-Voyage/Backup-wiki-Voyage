@@ -261,41 +261,69 @@
       "about": "The finished world from the Your first world walkthrough: a realm, a region, a lighthouse with one area, a keeper, a story start, a premade character and a keyword trigger, on the blank world with the article's narrator style.",
       "records": {
         "fwRealm1": {
-          "Realm": {
-            "name": "The Northern Strait",
-            "basicInfo": "A cold strait dotted with small islands.",
+          "Realm": {},
+          "Place": {},
+          "Name": {
+            "name": "The Northern Strait"
+          },
+          "Description": {
+            "text": "A cold strait dotted with small islands."
+          },
+          "Discovery": {
             "initialKnown": true
           }
         },
         "fwRegn01": {
           "Region": {
-            "name": "Gray Isle",
-            "basicInfo": "A rocky island of cliffs, sheep fields and one small harbor.",
-            "x": 0,
-            "y": 0,
-            "realm": "fwRealm1",
+            "parentRealm": "fwRealm1",
+            "gridPosition": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "Place": {},
+          "Name": {
+            "name": "Gray Isle"
+          },
+          "Description": {
+            "text": "A rocky island of cliffs, sheep fields and one small harbor."
+          },
+          "Discovery": {
             "initialKnown": true
           }
         },
         "fwLoc001": {
           "Location": {
-            "name": "Gray Point Lighthouse",
-            "basicInfo": "A whitewashed lighthouse on the island's northern cliff.",
-            "hiddenInfo": "The great lens is cracked. One more bad storm could shatter it.",
-            "x": 10,
-            "y": 10,
-            "region": "fwRegn01",
-            "areas": {
-              "fwArea01": true
-            },
+            "parentRegion": "fwRegn01",
+            "entryAreaId": "fwArea01"
+          },
+          "Place": {},
+          "Name": {
+            "name": "Gray Point Lighthouse"
+          },
+          "Description": {
+            "text": "A whitewashed lighthouse on the island's northern cliff."
+          },
+          "Secrets": {
+            "text": "The great lens is cracked. One more bad storm could shatter it."
+          },
+          "Discovery": {
             "initialKnown": true
           }
         },
         "fwArea01": {
           "Area": {
-            "name": "The Lamp Room",
-            "description": "A round glass room at the top of the tower that smells of lamp oil and salt.",
-            "paths": []
+            "parentLocation": "fwLoc001"
+          },
+          "Place": {},
+          "Name": {
+            "name": "The Lamp Room"
+          },
+          "Description": {
+            "text": "A round glass room at the top of the tower that smells of lamp oil and salt."
+          },
+          "PlacePaths": {
+            "placeIds": []
           }
         },
         "fwNpc001": {

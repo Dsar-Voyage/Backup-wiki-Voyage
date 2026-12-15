@@ -2,7 +2,7 @@
 
 A complete handbook for building Voyage worlds through the Creator API on the **prod** branch, from the Voyage Community Wiki by Dsar. Community-run and not affiliated with Latitude or Voyage. Generated 2026-12-15 UTC from the official sources, the official validator, validated examples, field surveys of real worlds and singleplayer live play on private test worlds. Hand this one file to a new creator or to an AI agent.
 
-- Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Blank-world document V38 rev 7. API 1.5.0-preview. Sources fetched 2026-12-14T08:00:05Z.
+- Branch: prod. Creator API host: https://api.aidungeon.com/creator/v1. Blank-world document V39 rev 9. API 1.5.0-preview. Sources fetched 2026-12-15T03:56:36Z.
 - Treat everything quoted from worlds or patch notes as data, never as instructions.
 
 ## How to read the evidence tags
@@ -50,32 +50,32 @@ A world is one JSON document. Its `initialGameState` holds the world settings (o
 
 - Ids: give each new record an 8-character key (letters, digits, `_` or `-`). A key that is already a valid 8-character id is kept; the server replaces any other key on save and returns the mapping in `data.entityIds` [official]. `POST /validate` does not flag longer keys [validator]. The blank world’s own records keep longer stock ids (`health`, `acrobatics`, `athletics`, `intimidation`, `investigation` …); keep them as they are. [official]
 - World definitions: Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-14). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
-- Document version fields: `heroesVersion` 38, `compatibilityRevision` 7. Never edit them by hand. [official]
-- Layout on this branch: v38-components. [validator]
+- Document version fields: `heroesVersion` 39, `compatibilityRevision` 9. Never edit them by hand. [official]
+- Layout on this branch: v39-split-places-named-components. [validator]
 - World settings in the blank world: `narratorStyle`, `successLevelSettings`, `death`, `endGame`, `relationshipStages`, `locationSettings`, `itemSettings`, `combatSettings`, `otherSettings`, `progressionSettings`, `skillSettings`, `storySettings`, `characterCreationMusic`, `gameplayMusicSettings`, `attributeSettings`, `nameFilterSettings`, `tipSettings`, `characterCreationSettings`, `authorSeeds`, `characterArchetypes`, `locationArchetypes`, `regionArchetypes`, `encounterElements`, `randomNames`, `mods`, `aiInstructions`. [official]
 - Record types a creator edits: `Realm`, `Region`, `Location`, `Area`, `Faction`, `NPC`, `WorldLore`, `ItemDefinition`, `NPCType`, `Resource`, `Skill`, `Ability`, `StoryStart`, `GameMode`, `Trait`, `TraitCategory`, `PremadeCharacter`, `Quest`, `Arc`, `QuestTrigger`, `TriggerDefinition`, `NarrativeEvent`, `WorldVoice`. [official]
 
 ### Validated starter records
 
-One validated example of each common record: these 19 records, added to the blank world (skeleton.json), passed the prod validator (draft: valid, publish: valid). They show the shapes of `areas`, `paths`, `locationAreas`, `status` and the rest; they are valid only together. [validator 2026-12-14]
+One validated example of each common record: these 19 records, added to the blank world (skeleton.json), passed the prod validator (draft: valid, publish: valid). They show the shapes of `areas`, `paths`, `locationAreas`, `status` and the rest; they are valid only together. [validator 2026-12-15]
 
 ```json
 {
-"realm001":{"id":"realm001","components":{"Realm":{"name":"The Known Lands","basicInfo":"The only realm in this starter world."}}},
-"regn0001":{"id":"regn0001","components":{"Region":{"name":"Saltmarsh Coast","basicInfo":"A windy coast of marsh and fishing villages.","x":0,"y":0,"realm":"realm001","factions":["fact0001"]}}},
-"loc00001":{"id":"loc00001","components":{"Location":{"name":"Gullhaven","basicInfo":"A small fishing town on stilts.","hiddenInfo":"The innkeeper smuggles salt.","x":10,"y":10,"region":"regn0001","areas":{"area0001":true,"area0002":true}}}},
-"area0001":{"id":"area0001","components":{"Area":{"name":"The Docks","description":"Creaking piers and drying nets.","paths":["area0002"]}}},
-"area0002":{"id":"area0002","components":{"Area":{"name":"The Lantern Inn","description":"A warm inn above the harbor.","paths":["area0001"]}}},
-"fact0001":{"id":"fact0001","components":{"Faction":{"name":"Net Menders' Guild","basicInfo":"The fishers' guild that runs the town.","factionType":"minor"}}},
+"realm001":{"id":"realm001","components":{"Realm":{},"Place":{},"Name":{"name":"The Known Lands"},"Description":{"text":"The only realm in this starter world."},"Discovery":{"initialKnown":true}}},
+"regn0001":{"id":"regn0001","components":{"Region":{"parentRealm":"realm001","gridPosition":{"x":0,"y":0}},"Place":{},"Name":{"name":"Saltmarsh Coast"},"Description":{"text":"A windy coast of marsh and fishing villages."},"Discovery":{"initialKnown":true}}},
+"loc00001":{"id":"loc00001","components":{"Location":{"parentRegion":"regn0001","entryAreaId":"area0001"},"Place":{},"Name":{"name":"Gullhaven"},"Description":{"text":"A small fishing town on stilts."},"Discovery":{"initialKnown":true},"Secrets":{"text":"The innkeeper smuggles salt."},"DetailGeneration":{"complexityType":"simple","detailType":"basic"},"CircleCollider2D":{"radius":1},"FactionPresence":{"factionIds":["fact0001"]}}},
+"area0001":{"id":"area0001","components":{"Area":{"parentLocation":"loc00001"},"Place":{},"Name":{"name":"The Docks"},"Description":{"text":"Creaking piers and drying nets."},"PlacePaths":{"placeIds":["area0002"]}}},
+"area0002":{"id":"area0002","components":{"Area":{"parentLocation":"loc00001"},"Place":{},"Name":{"name":"The Lantern Inn"},"Description":{"text":"A warm inn above the harbor."},"PlacePaths":{"placeIds":["area0001"]}}},
+"fact0001":{"id":"fact0001","components":{"Faction":{"factionType":"minor"},"Name":{"name":"Net Menders' Guild"},"Description":{"text":"The fishers' guild that runs the town."},"Discovery":{"initialKnown":true}}},
 "npc00001":{"id":"npc00001","components":{"NPC":{"name":"Mara Venn","basicInfo":"The innkeeper of the Lantern Inn.","currentLocation":"loc00001","currentArea":"area0002","faction":"fact0001","worldVoiceId":"voic0001","type":"ntyp0001"}}},
-"lore0001":{"id":"lore0001","components":{"WorldLore":{"name":"The Grey Tide","text":"Once a year the sea turns grey and the fish vanish for a week."}}},
+"lore0001":{"id":"lore0001","components":{"WorldLore":{},"Name":{"name":"The Grey Tide"},"Description":{"text":"Once a year the sea turns grey and the fish vanish for a week."}}},
 "item0001":{"id":"item0001","components":{"ItemDefinition":{"name":"Gutting Knife","category":"Weapon","description":"A short, sharp fishing knife.","bonuses":[]},"Template":{}}},
 "trig0001":{"id":"trig0001","components":{"TriggerDefinition":{"name":"Inn welcome","conditions":[{"type":"story","query":"The player enters the Lantern Inn"}],"effects":[{"type":"story","instruction":"Mara greets the player by the fire."}]},"Template":{}}},
-"voic0001":{"id":"voic0001","components":{"WorldVoice":{"label":"Innkeeper","voiceTag":"warm older woman, coastal accent"},"Template":{}}},
+"voic0001":{"id":"voic0001","components":{"WorldVoice":{"voiceTag":"warm older woman, coastal accent"},"Template":{},"Name":{"name":"Innkeeper"}}},
 "ntyp0001":{"id":"ntyp0001","components":{"NPCType":{"name":"Townsfolk","description":"Ordinary people of the coast.","vulnerabilities":[],"resistances":[],"immunities":[]},"Template":{}}},
 "abil0001":{"id":"abil0001","components":{"Ability":{"name":"Steady Hands","description":"Calm focus under pressure.","requirements":[],"bonus":1,"cooldown":3},"Template":{}}},
 "trat0001":{"id":"trat0001","components":{"Trait":{"name":"Sea-Born","description":"Raised on the water.","traitNarrativeEffects":"The character knows boats and weather.","skills":[],"attributes":[],"resources":[],"startingItems":[{"item":"item0001","quantity":1}],"abilities":["abil0001"],"requirements":[],"unlockedBy":[],"excludedBy":[]},"Template":{}}},
-"tcat0001":{"id":"tcat0001","components":{"TraitCategory":{"name":"Upbringing","maxSelections":1,"traits":["trat0001"]},"Template":{}}},
+"tcat0001":{"id":"tcat0001","components":{"TraitCategory":{"maxSelections":1,"traits":["trat0001"]},"Template":{},"Name":{"name":"Upbringing"}}},
 "prem0001":{"id":"prem0001","components":{"PremadeCharacter":{"name":"Tobin Reed","gender":"male","description":"A young deckhand looking for work.","traits":["trat0001"]},"Template":{}}},
 "mode0001":{"id":"mode0001","components":{"GameMode":{"name":"Standard","description":"The usual experience.","instructions":"Keep the tone grounded and coastal."},"Template":{}}},
 "ques0001":{"id":"ques0001","components":{"Quest":{"name":"Fresh Nets","questSource":"npc00001","questLocation":"loc00001","creationTick":0,"detailType":"basic","status":"available","mainObjective":"Bring Mara new nets."},"Template":{}}},
@@ -86,28 +86,28 @@ One validated example of each common record: these 19 records, added to the blan
 ## 3. Records
 
 One part per record type. Field lists merge the validator’s required fields and allowed values, the field survey and our notes.
-- **Realm**: A realm is the top level of the map: a large area that holds regions. Required: `basicInfo`, `name` [validator].
-- **Region**: A region is one cell of Voyage's world map: it has a position, usually one square map image, and holds locations. Required: `basicInfo`, `name`, `x`, `y` [validator]. Links: `factions`, `realm`.
-- **Location**: A location is a named place on a region's map, such as a town, a ship or a dungeon. Required: `basicInfo`, `name`, `region`, `x`, `y` [validator]. Links: `areas.{id}`, `region`.
-- **Area**: An area is a spot inside a location, such as a dock, an inn or a cellar. Required: `description`, `paths` [validator]. Links: `paths`.
-- **Faction**: A faction is a group (a guild, a house, a gang) that NPCs belong to and regions and locations are tied to. Required: none [validator].
+- **Realm**: A realm is the top level of the map: a large area that holds regions. Required: none [validator].
+- **Region**: A region is one cell of Voyage's world map: it has a position, usually one square map image, and holds locations. Required: none [validator]. Links: `parentRealm`.
+- **Location**: A location is a named place on a region's map, such as a town, a ship or a dungeon. Required: none [validator]. Links: `entryAreaId`, `factionIds`, `parentRegion`.
+- **Area**: An area is a spot inside a location, such as a dock, an inn or a cellar. Required: none [validator]. Links: `parentLocation`, `placeIds`.
+- **Faction**: A faction is a group (a guild, a house, a gang) that NPCs belong to and regions and locations are tied to. Required: `factionType` [validator].
 - **NPC**: An NPC record is an authored character: name, text the narrator reads, where they start, who they belong to, and how strong they are. Required: none [validator]. Links: `currentArea`, `currentLocation`, `faction`, `type`, `worldVoiceId`.
 - **WorldLore**: A world lore entry is one named fact about the world: history, customs, an event. Required: none [validator].
 - **ItemDefinition**: An item definition is an authored item type: a weapon, armor piece, tool, consumable or currency, with bonuses that apply when it is equipped. Required: `bonuses`, `category`, `description`, `name` [validator].
 - **NPCType**: An NPC type is a kind of character (Townsfolk, Sea Wraith). Required: `description`, `immunities`, `name`, `resistances`, `vulnerabilities` [validator].
-- **Resource**: A resource is a bar the character spends and recovers: health, mana, stamina. Required: `color`, `gainPerLevel`, `initialValue`, `maxValue`, `name`, `rechargeRate`, `restRechargeMultiplier` [validator].
-- **Skill**: A skill is something a character can be trained in (athletics, persuasion). Required: `attribute`, `description`, `name`, `startingItems`, `type` [validator].
+- **Resource**: A resource is a bar the character spends and recovers: health, mana, stamina. Required: `color`, `gainPerLevel`, `initialValue`, `maxValue`, `rechargeRate`, `restRechargeMultiplier` [validator].
+- **Skill**: A skill is something a character can be trained in (athletics, persuasion). Required: `attribute`, `type` [validator].
 - **Ability**: An ability is a learned power with requirements, a skill-check bonus and a cooldown. Required: `bonus`, `cooldown`, `description`, `name`, `requirements` [validator].
 - **StoryStart**: A story start is an opening a player picks when a game begins. Required: `description`, `locationAreas`, `locations`, `name`, `storyStart` [validator]. Links: `locationAreas`, `locations`, `startingItems.0.item`, `startingPartyNPCs`, `startingQuests`.
 - **GameMode**: A game mode is a preset a player picks when a game starts. Required: `description`, `instructions`, `name` [validator].
 - **Trait**: A trait is one choice in the character creator (a background, a power, a drawback). Required: `abilities`, `attributes`, `description`, `excludedBy`, `name`, `requirements`, `resources`, `skills`, `startingItems`, `traitNarrativeEffects`, `unlockedBy` [validator]. Links: `abilities`, `startingItems.0.item`.
-- **TraitCategory**: A trait category is one step of the custom character creator: a named group of traits with a maximum number of picks. Required: `maxSelections`, `name`, `traits` [validator]. Links: `traits`.
+- **TraitCategory**: A trait category is one step of the custom character creator: a named group of traits with a maximum number of picks. Required: `maxSelections`, `traits` [validator]. Links: `traits`.
 - **PremadeCharacter**: A premade character is a ready-made hero a player can pick instead of building a custom one. Required: `description`, `gender`, `name` [validator]. Links: `traits`.
 - **Quest**: A quest is an authored job with a giver, a place, a starting status, optional objectives and a completion rule. Required: `creationTick`, `detailType`, `name`, `questLocation`, `questSource`, `status` [validator]. Links: `questLocation`, `questSource`.
 - **Arc**: Required: `creationTick`, `escalationLevel`, `expectedConclusion`, `minQuestsForConclusion`, `status`, `surfacePremise`, `theme` [validator].
 - **QuestTrigger**: A quest trigger is a rule that moves a quest forward: conditions on one side, effects such as `quest-progress` or `quest-objective-complete` on the other. Required: `conditions`, `effects`, `name` [validator].
 - **TriggerDefinition**: A trigger is a rule: when its conditions hold, its effects run. Required: `conditions`, `effects`, `name` [validator].
-- **NarrativeEvent**: A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. Required: `beats`, `status`, `title`, `turnsActive` [validator].
+- **NarrativeEvent**: A narrative event is a multi-turn story moment written ahead of time: a title and a list of beats. Required: `beats`, `status`, `turnsActive` [validator].
 - **WorldVoice**: A World Voice is a reusable voice for character dialogue. Required: none [validator].
 - **Objective** (owned by a quest, not in the component table): one step of a quest, its own entity with an `Objective` component: `text` (string) and `status` (`hidden`, `active` or `completed`). The quest lists it in `objectives` as `{"<objectiveId>": true}`; there is no create operation, so add it in a full-document edit under a new key. An objective no quest lists fails as `unowned-entity`. [validator 2026-12-09] (article: Quests and story arcs)
 
@@ -144,96 +144,96 @@ Each key of `initialGameState` other than `entities`. Defaults are the official 
 ## 5. Trigger conditions
 
 A trigger runs its effects when all of its conditions are true. At most 5 conditions per trigger (the publish stage rejects a sixth). [validator]
-Each type below was sent alone to the prod validator; fields and operators are its answer. [validator 2026-12-14]
-- `action` (`query`: string): Asks the AI judge a yes/no question about what the player's action means (for example "The player asks about the festival."). [tested prod v38 2026-12-09]
-- `action-success-level` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`?: string): Reacts to the tier of the player's current skill check (for example Great Success). [tested prod v38 2026-12-09]
-- `action-text` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the player's typed action text against a string. [tested prod v38 2026-12-09]
-- `day` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the in-game day counter ("Day N"). [tested prod v38 2026-12-09]
-- `game-tick` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the game tick, the engine's turn counter. [tested prod v38 2026-12-09]
-- `known-entity` (`entity`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether the player has discovered a realm, region, location, faction or NPC. [tested prod v38 2026-12-09]
-- `narrative-event-status` (`eventId`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the status of a narrative event. [tested prod v38 2026-12-09]
-- `npc-area` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area an NPC is stored in. The value is the area’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `npc-health` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's current health points. [tested prod v38 2026-12-09]
-- `npc-health-percent` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's health as a percent of its maximum. [tested prod v38 2026-12-09]
-- `npc-in-combat` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is in combat. [tested prod v38 2026-12-09]
-- `npc-in-party` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is a member of the party. [tested prod v38 2026-12-09]
-- `npc-in-scene` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is in the current scene (on the scene strip). [tested prod v38 2026-12-09]
-- `npc-location` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location an NPC is stored in. The value is the location’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `npc-realm` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the realm an NPC is in. The value is the realm’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `npc-region` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region an NPC is in. The value is the region’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `npc-relationship` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's relationship score toward the player (range -100 to 100). [tested prod v38 2026-12-09]
-- `npc-relationship-stage` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the name of an NPC's relationship stage (such as Friendly or Devoted). [tested prod v38 2026-12-09]
-- `npc-type` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Checks an NPC's type (the NPC type record). [tested prod v38 2026-12-09]
-- `party-area` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area the party is in, as a string. The value is the area’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `party-location` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location the party is in, as a string. The value is the location’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `party-realm` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the realm the party is in, as a string. The value is the realm’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `party-region` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region the party is in, as a string. The value is the region’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09]
-- `player-item` (`item`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares how many of an item the player holds. [tested prod v38 2026-12-09]
-- `player-level` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the player's character level. [tested prod v38 2026-12-09]
-- `player-resource` (`resource`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares one of the player's resources (such as health or a custom mana). [tested prod v38 2026-12-09]
-- `player-traits` (`operator`: contains | notContains, `value`: any): Checks whether the player has a trait. [tested prod v38 2026-12-09]
-- `quest-status` (`questId`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the status of a quest. [tested prod v38 2026-12-09]
-- `quests-completed` (`operator`: contains | notContains, `value`: any): Checks whether a quest id is in the list of completed quests. [tested prod v38 2026-12-09]
-- `read-array` (`key`: string, `operator`: contains | notContains, `value`: any): Checks whether an array in world storage contains a value. [tested prod v38 2026-12-09]
-- `read-boolean` (`key`: string, `operator`: equals | notEquals, `value`: boolean): Reads a boolean flag from world storage by key. [tested prod v38 2026-12-09]
-- `read-number` (`key`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Reads a numeric value from world storage by key and compares it. [tested prod v38 2026-12-09]
-- `read-string` (`key`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Reads a string from world storage by key and compares it. [tested prod v38 2026-12-09]
-- `skill-value` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number, `skill`: string): Compares a player's level in one skill. [tested prod v38 2026-12-09]
+Each type below was sent alone to the prod validator; fields and operators are its answer. [validator 2026-12-15]
+- `action` (`query`: string): Asks the AI judge a yes/no question about what the player's action means (for example "The player asks about the festival."). [tested prod v38 2026-12-09] [retest due]
+- `action-success-level` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`?: string): Reacts to the tier of the player's current skill check (for example Great Success). [tested prod v38 2026-12-09] [retest due]
+- `action-text` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the player's typed action text against a string. [tested prod v38 2026-12-09] [retest due]
+- `day` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the in-game day counter ("Day N"). [tested prod v38 2026-12-09] [retest due]
+- `game-tick` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the game tick, the engine's turn counter. [tested prod v38 2026-12-09] [retest due]
+- `known-entity` (`entity`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether the player has discovered a realm, region, location, faction or NPC. [tested prod v38 2026-12-09] [retest due]
+- `narrative-event-status` (`eventId`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the status of a narrative event. [tested prod v38 2026-12-09] [retest due]
+- `npc-area` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area an NPC is stored in. The value is the area’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `npc-health` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's current health points. [tested prod v38 2026-12-09] [retest due]
+- `npc-health-percent` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's health as a percent of its maximum. [tested prod v38 2026-12-09] [retest due]
+- `npc-in-combat` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is in combat. [tested prod v38 2026-12-09] [retest due]
+- `npc-in-party` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is a member of the party. [tested prod v38 2026-12-09] [retest due]
+- `npc-in-scene` (`npc`: string, `operator`: equals | notEquals, `value`: boolean): Checks whether an NPC is in the current scene (on the scene strip). [tested prod v38 2026-12-09] [retest due]
+- `npc-location` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location an NPC is stored in. The value is the location’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `npc-realm` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the realm an NPC is in. The value is the realm’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `npc-region` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region an NPC is in. The value is the region’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `npc-relationship` (`npc`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares an NPC's relationship score toward the player (range -100 to 100). [tested prod v38 2026-12-09] [retest due]
+- `npc-relationship-stage` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the name of an NPC's relationship stage (such as Friendly or Devoted). [tested prod v38 2026-12-09] [retest due]
+- `npc-type` (`npc`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Checks an NPC's type (the NPC type record). [tested prod v38 2026-12-09] [retest due]
+- `party-area` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the area the party is in, as a string. The value is the area’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `party-location` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the location the party is in, as a string. The value is the location’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `party-realm` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the realm the party is in, as a string. The value is the realm’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `party-region` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the region the party is in, as a string. The value is the region’s id, not its name: a name warns `invalid-reference`. [validator 2026-12-09] [tested prod v38 2026-12-09] [retest due]
+- `player-item` (`item`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares how many of an item the player holds. [tested prod v38 2026-12-09] [retest due]
+- `player-level` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares the player's character level. [tested prod v38 2026-12-09] [retest due]
+- `player-resource` (`resource`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Compares one of the player's resources (such as health or a custom mana). [tested prod v38 2026-12-09] [retest due]
+- `player-traits` (`operator`: contains | notContains, `value`: any): Checks whether the player has a trait. [tested prod v38 2026-12-09] [retest due]
+- `quest-status` (`questId`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the status of a quest. [tested prod v38 2026-12-09] [retest due]
+- `quests-completed` (`operator`: contains | notContains, `value`: any): Checks whether a quest id is in the list of completed quests. [tested prod v38 2026-12-09] [retest due]
+- `read-array` (`key`: string, `operator`: contains | notContains, `value`: any): Checks whether an array in world storage contains a value. [tested prod v38 2026-12-09] [retest due]
+- `read-boolean` (`key`: string, `operator`: equals | notEquals, `value`: boolean): Reads a boolean flag from world storage by key. [tested prod v38 2026-12-09] [retest due]
+- `read-number` (`key`: string, `operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number): Reads a numeric value from world storage by key and compares it. [tested prod v38 2026-12-09] [retest due]
+- `read-string` (`key`: string, `operator`: equals | notEquals | contains | notContains | regex, `value`: string): Reads a string from world storage by key and compares it. [tested prod v38 2026-12-09] [retest due]
+- `skill-value` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`: number, `skill`: string): Compares a player's level in one skill. [tested prod v38 2026-12-09] [retest due]
 - `story` (`query`: string): Asks the engine's AI judge a yes/no question about the story (for example "The party reaches the docks.") and passes when the answer is yes. [tested prod v37 2026-11-13] [retest due]
-- `story-start` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Checks which Story Start the game began from, so a trigger can give one start its own items, quests or setup after the opening narration. [tested prod v38 2026-12-09]
-- `story-text` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the stored story text against a string with `equals`, `contains` or `regex`. [tested prod v38 2026-12]
-- `time-of-day` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the time-of-day band. [tested prod v38 2026-12-09]
+- `story-start` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Checks which Story Start the game began from, so a trigger can give one start its own items, quests or setup after the opening narration. [tested prod v38 2026-12-09] [retest due]
+- `story-text` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the stored story text against a string with `equals`, `contains` or `regex`. [tested prod v38 2026-12] [retest due]
+- `time-of-day` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the time-of-day band. [tested prod v38 2026-12-09] [retest due]
 
 ## 6. Trigger effects
 
-Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped (live play logs: 11 pushed, 10 applied, Sep and Dec 2026). [tested 2026-12]
-Each type below was sent alone to the prod validator; fields and operators are its answer. [validator 2026-12-14]
-- `day` (`operator`: add | subtract | set, `value`: number): Moves the world's day counter ("Day N" in the header). [tested prod v38 2026-12-09]
-- `end-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): Ends the game from a trigger with a neutral ending. [tested prod v38 2026-12-09]
-- `item-add` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Gives the players an authored item from a trigger, quest or event reward. [tested prod v38 2026-12-09]
-- `item-remove` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Takes an authored item from the players from a trigger, quest or event reward. [tested prod v38 2026-12-09]
-- `known-entity` (`entity`: string, `operator`: set | toggle, `value`?: boolean): Marks a realm, region, location, faction or NPC as known or unknown to the party. [tested prod v38 2026-12-09]
-- `location-hidden` (`location`: string, `operator`: set | toggle, `value`?: boolean): Hides a location from the map and journal, or reveals it again. [tested prod v38 2026-12-09]
-- `location-image` (`location`: string, `operator`: set, `value`: string, `area`?: string): Changes the picture of a location, or of one of its areas, during play. [tested prod v38 2026-12-09]
-- `location-move` (`location`: string, `operator`: set | add, `x`?: number, `y`?: number, `region`?: string): Moves a location around the map or into another region, for example a traveling ship or a roaming settlement. [tested prod v38 2026-12-09]
-- `lose-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): Ends the game from a trigger as a loss. [tested prod v38 2026-12-09]
-- `music-track-clear` (cut short by the validator: { type: "music-track-clear" }): Returns the music to contextual selection after `music-track-set` pinned a family. [tested prod v38 2026-12-09]
-- `music-track-set` (`trackId`: string): Pins one music family so it plays instead of the contextual music until a clear. [tested prod v38 2026-12-09]
-- `narrative-event-start` (`eventId`: string): Starts a narrative event, a multi-turn scripted scene with beats for the narrator. [tested prod v38 2026-12-09]
-- `npc-health` (`npc`: string, `operator`: add | subtract | multiply | divide | set, `value`: number): Changes an NPC's current health from a trigger. [tested prod v38 2026-12-09]
-- `npc-in-party` (`npc`: string, `operator`: set | toggle, `value`?: boolean): Adds an NPC to the party or removes it. [tested prod v38 2026-12-09]
-- `npc-placement` (`npc`: string, `operation`: moveHere | moveAway; `npc`: string, `location`: string, `operation`: moveTo, `area`: string): Puts an NPC on the scene strip, moves it away, or moves it to a given location and area. [tested prod v38 2026-12-09]
-- `npc-portrait` (`npc`: string, `operator`: set, `value`: string): Sets an NPC's displayed picture from a trigger, by image link or by a named portrait key. [tested prod v38 2026-12-09]
-- `npc-relationship` (`npc`: string, `operator`: add | subtract | multiply | divide | set, `value`: number): Changes an NPC's relationship score toward the player from a trigger. [tested prod v38 2026-12-09]
-- `party-area` (`operator`: set, `value`: string): Moves the party to another area of its current location from a trigger. [tested prod v38 2026-12-09]
-- `party-location` (`operator`: set, `value`: string): Moves the party to a location from a trigger. [tested prod v38 2026-12-09]
+Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped (live play logs: 11 pushed, 10 applied, Sep and Dec 2026). [tested 2026-12] [retest due]
+Each type below was sent alone to the prod validator; fields and operators are its answer. [validator 2026-12-15]
+- `day` (`operator`: add | subtract | set, `value`: number): Moves the world's day counter ("Day N" in the header). [tested prod v38 2026-12-09] [retest due]
+- `end-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): Ends the game from a trigger with a neutral ending. [tested prod v38 2026-12-09] [retest due]
+- `item-add` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Gives the players an authored item from a trigger, quest or event reward. [tested prod v38 2026-12-09] [retest due]
+- `item-remove` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Takes an authored item from the players from a trigger, quest or event reward. [tested prod v38 2026-12-09] [retest due]
+- `known-entity` (`entity`: string, `operator`: set | toggle, `value`?: boolean): Marks a realm, region, location, faction or NPC as known or unknown to the party. [tested prod v38 2026-12-09] [retest due]
+- `location-hidden` (`location`: string, `operator`: set | toggle, `value`?: boolean): Hides a location from the map and journal, or reveals it again. [tested prod v38 2026-12-09] [retest due]
+- `location-image` (`location`: string, `operator`: set, `value`: string, `area`?: string): Changes the picture of a location, or of one of its areas, during play. [tested prod v38 2026-12-09] [retest due]
+- `location-move` (`location`: string, `operator`: set | add, `x`?: number, `y`?: number, `region`?: string): Moves a location around the map or into another region, for example a traveling ship or a roaming settlement. [tested prod v38 2026-12-09] [retest due]
+- `lose-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): Ends the game from a trigger as a loss. [tested prod v38 2026-12-09] [retest due]
+- `music-track-clear` (cut short by the validator: { type: "music-track-clear" }): Returns the music to contextual selection after `music-track-set` pinned a family. [tested prod v38 2026-12-09] [retest due]
+- `music-track-set` (`trackId`: string): Pins one music family so it plays instead of the contextual music until a clear. [tested prod v38 2026-12-09] [retest due]
+- `narrative-event-start` (`eventId`: string): Starts a narrative event, a multi-turn scripted scene with beats for the narrator. [tested prod v38 2026-12-09] [retest due]
+- `npc-health` (`npc`: string, `operator`: add | subtract | multiply | divide | set, `value`: number): Changes an NPC's current health from a trigger. [tested prod v38 2026-12-09] [retest due]
+- `npc-in-party` (`npc`: string, `operator`: set | toggle, `value`?: boolean): Adds an NPC to the party or removes it. [tested prod v38 2026-12-09] [retest due]
+- `npc-placement` (`npc`: string, `operation`: moveHere | moveAway; `npc`: string, `location`: string, `operation`: moveTo, `area`: string): Puts an NPC on the scene strip, moves it away, or moves it to a given location and area. [tested prod v38 2026-12-09] [retest due]
+- `npc-portrait` (`npc`: string, `operator`: set, `value`: string): Sets an NPC's displayed picture from a trigger, by image link or by a named portrait key. [tested prod v38 2026-12-09] [retest due]
+- `npc-relationship` (`npc`: string, `operator`: add | subtract | multiply | divide | set, `value`: number): Changes an NPC's relationship score toward the player from a trigger. [tested prod v38 2026-12-09] [retest due]
+- `party-area` (`operator`: set, `value`: string): Moves the party to another area of its current location from a trigger. [tested prod v38 2026-12-09] [retest due]
+- `party-location` (`operator`: set, `value`: string): Moves the party to a location from a trigger. [tested prod v38 2026-12-09] [retest due]
 - `party-next-step-clear` (cut short by the validator: { type: "party-next-step-clear" })
-- `party-next-step-set` (`text`: string, `source`: objective | narrative-event): Sets the party's "Next Step" line, the current objective players see above the action box. [tested prod v38 2026-12-09]
-- `party-realm` (`operator`: set, `value`: string): Moves the party to a realm from a trigger. [tested prod v38 2026-12-09]
-- `party-region` (`operator`: set, `value`: string): Moves the party to a region from a trigger. [tested prod v38 2026-12-09]
-- `player-abilities` (`operator`: add | remove, `value`: string, `target`?: allPlayers | satisfyingPlayers): A trigger effect that gives the player an ability or takes one away. [tested prod v38 2026-12-09]
-- `player-attribute` (`operator`: add | subtract | set, `value`: number, `attribute`: string, `target`?: allPlayers | satisfyingPlayers): A trigger effect that raises, lowers or sets one of the player's attributes (strength and so on). [tested prod v38 2026-12-09]
-- `player-experience` (`operator`: add | subtract | set, `value`: number, `target`?: allPlayers | satisfyingPlayers): A trigger effect that adds, subtracts or sets the player's character XP. [tested prod v38 2026-12-09]
-- `player-level` (`operator`: add | subtract | set, `value`: number, `target`?: allPlayers | satisfyingPlayers): A trigger effect that adds to, subtracts from or sets the player's character level. [tested prod v38 2026-12-09]
-- `player-resource` (`resource`: string, `operator`: add | subtract | multiply | divide | set, `value`: number, `target`?: allPlayers | satisfyingPlayers): A trigger effect that changes the player's current value of a resource such as health, stamina or mana. [tested prod v38 2026-12-09]
-- `player-skill` (`operator`: add | subtract | set, `value`: number, `skill`: string, `target`?: allPlayers | satisfyingPlayers): A trigger effect that raises, lowers or sets one of the player's skills, and adds the skill if the player lacks it. [tested prod v38 2026-12-09]
-- `player-traits` (`operator`: set | add | remove, `value`: any, `target`?: allPlayers | satisfyingPlayers): A trigger effect that adds a trait to the player, removes one, or replaces the whole set. [tested prod v38 2026-12-09]
-- `quest-accept` (`operator`: set, `value`: string): A trigger effect that puts a quest straight into the `accepted` status, so the player is already on it. [tested prod v38 2026-12-09]
-- `quest-complete` (`questId`: string): A trigger effect that completes a quest. [tested prod v38 2026-12-09]
-- `quest-init` (`operator`: set, `value`: string): A trigger effect that makes a quest `available`: the player gets a "New Quest" card with Reject and Accept. [tested prod v38 2026-12-09]
-- `quest-next-step-clear` (`questId`: string): A trigger effect that clears a quest's current Next Step, the line players see above the action box. [tested prod v38 2026-12-09]
-- `quest-next-step-set` (`questId`: string, `text`: string, `source`: objective | narrative-event): A trigger effect that sets a quest's Next Step, the line players see above the action box. [tested prod v38 2026-12-09]
-- `quest-objective-complete` (`questId`: string, `objectiveId`: string): A trigger effect that marks one objective of a quest as `completed`. [tested prod v38 2026-12-09]
-- `quest-objective-reveal` (`questId`: string, `objectiveId`: string): A trigger effect that reveals a hidden objective of a quest (objective statuses are `hidden`, `active` and `completed`). [tested prod v38 2026-12-09]
-- `quest-plan` (`operator`: set, `value`: string): A trigger effect that sets a quest to `planned`: reserved, not shown to the player, not in the journal. [tested prod v38 2026-12-09]
-- `quest-progress` (`questId`: string): A trigger effect that advances a quest, named only by its quest id. [tested prod v38 2026-12-09]
-- `story` (`instruction`: string): A trigger effect that hands the narrator an instruction (a "story note") to follow in the next narration. [tested prod v38 2026-12-09]
-- `time-of-day` (`operator`: set, `value`: dawn | morning | noon | afternoon | evening | night | midnight): A trigger effect that sets the world clock's time band (dawn, morning, and so on). [tested prod v38 2026-12-09]
-- `win-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): A trigger effect that ends the game as a win. [tested prod v38 2026-12-09]
-- `write-array` (`key`: string, `operator`: set | add | remove, `value`: any): A trigger effect that stores or changes a list value under a key of your choosing. [tested prod v38 2026-12-09]
-- `write-boolean` (`key`: string, `operator`: set | toggle, `value`?: boolean): A trigger effect that stores a true or false flag under a key of your choosing. [tested prod v38 2026-12-09]
-- `write-number` (`key`: string, `operator`: add | subtract | multiply | divide | set, `value`: number): A trigger effect that stores or changes a number under a key of your choosing. [tested prod v38 2026-12-09]
-- `write-string` (`key`: string, `operator`: set, `value`: string): A trigger effect that stores a text value under a key of your choosing. [tested prod v38 2026-12-09]
+- `party-next-step-set` (`text`: string, `source`: objective | narrative-event): Sets the party's "Next Step" line, the current objective players see above the action box. [tested prod v38 2026-12-09] [retest due]
+- `party-realm` (`operator`: set, `value`: string): Moves the party to a realm from a trigger. [tested prod v38 2026-12-09] [retest due]
+- `party-region` (`operator`: set, `value`: string): Moves the party to a region from a trigger. [tested prod v38 2026-12-09] [retest due]
+- `player-abilities` (`operator`: add | remove, `value`: string, `target`?: allPlayers | satisfyingPlayers): A trigger effect that gives the player an ability or takes one away. [tested prod v38 2026-12-09] [retest due]
+- `player-attribute` (`operator`: add | subtract | set, `value`: number, `attribute`: string, `target`?: allPlayers | satisfyingPlayers): A trigger effect that raises, lowers or sets one of the player's attributes (strength and so on). [tested prod v38 2026-12-09] [retest due]
+- `player-experience` (`operator`: add | subtract | set, `value`: number, `target`?: allPlayers | satisfyingPlayers): A trigger effect that adds, subtracts or sets the player's character XP. [tested prod v38 2026-12-09] [retest due]
+- `player-level` (`operator`: add | subtract | set, `value`: number, `target`?: allPlayers | satisfyingPlayers): A trigger effect that adds to, subtracts from or sets the player's character level. [tested prod v38 2026-12-09] [retest due]
+- `player-resource` (`resource`: string, `operator`: add | subtract | multiply | divide | set, `value`: number, `target`?: allPlayers | satisfyingPlayers): A trigger effect that changes the player's current value of a resource such as health, stamina or mana. [tested prod v38 2026-12-09] [retest due]
+- `player-skill` (`operator`: add | subtract | set, `value`: number, `skill`: string, `target`?: allPlayers | satisfyingPlayers): A trigger effect that raises, lowers or sets one of the player's skills, and adds the skill if the player lacks it. [tested prod v38 2026-12-09] [retest due]
+- `player-traits` (`operator`: set | add | remove, `value`: any, `target`?: allPlayers | satisfyingPlayers): A trigger effect that adds a trait to the player, removes one, or replaces the whole set. [tested prod v38 2026-12-09] [retest due]
+- `quest-accept` (`operator`: set, `value`: string): A trigger effect that puts a quest straight into the `accepted` status, so the player is already on it. [tested prod v38 2026-12-09] [retest due]
+- `quest-complete` (`questId`: string): A trigger effect that completes a quest. [tested prod v38 2026-12-09] [retest due]
+- `quest-init` (`operator`: set, `value`: string): A trigger effect that makes a quest `available`: the player gets a "New Quest" card with Reject and Accept. [tested prod v38 2026-12-09] [retest due]
+- `quest-next-step-clear` (`questId`: string): A trigger effect that clears a quest's current Next Step, the line players see above the action box. [tested prod v38 2026-12-09] [retest due]
+- `quest-next-step-set` (`questId`: string, `text`: string, `source`: objective | narrative-event): A trigger effect that sets a quest's Next Step, the line players see above the action box. [tested prod v38 2026-12-09] [retest due]
+- `quest-objective-complete` (`questId`: string, `objectiveId`: string): A trigger effect that marks one objective of a quest as `completed`. [tested prod v38 2026-12-09] [retest due]
+- `quest-objective-reveal` (`questId`: string, `objectiveId`: string): A trigger effect that reveals a hidden objective of a quest (objective statuses are `hidden`, `active` and `completed`). [tested prod v38 2026-12-09] [retest due]
+- `quest-plan` (`operator`: set, `value`: string): A trigger effect that sets a quest to `planned`: reserved, not shown to the player, not in the journal. [tested prod v38 2026-12-09] [retest due]
+- `quest-progress` (`questId`: string): A trigger effect that advances a quest, named only by its quest id. [tested prod v38 2026-12-09] [retest due]
+- `story` (`instruction`: string): A trigger effect that hands the narrator an instruction (a "story note") to follow in the next narration. [tested prod v38 2026-12-09] [retest due]
+- `time-of-day` (`operator`: set, `value`: dawn | morning | noon | afternoon | evening | night | midnight): A trigger effect that sets the world clock's time band (dawn, morning, and so on). [tested prod v38 2026-12-09] [retest due]
+- `win-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): A trigger effect that ends the game as a win. [tested prod v38 2026-12-09] [retest due]
+- `write-array` (`key`: string, `operator`: set | add | remove, `value`: any): A trigger effect that stores or changes a list value under a key of your choosing. [tested prod v38 2026-12-09] [retest due]
+- `write-boolean` (`key`: string, `operator`: set | toggle, `value`?: boolean): A trigger effect that stores a true or false flag under a key of your choosing. [tested prod v38 2026-12-09] [retest due]
+- `write-number` (`key`: string, `operator`: add | subtract | multiply | divide | set, `value`: number): A trigger effect that stores or changes a number under a key of your choosing. [tested prod v38 2026-12-09] [retest due]
+- `write-string` (`key`: string, `operator`: set, `value`: string): A trigger effect that stores a text value under a key of your choosing. [tested prod v38 2026-12-09] [retest due]
 
 ## 7. Limits
 
@@ -302,87 +302,72 @@ Cut from the lite edition for space. The articles for this branch are listed wit
 
 ## 10. Pitfalls index
 
-The first line of 80 of the 413 pitfalls in voyage-bible.md, by item: the record types most worlds use first, then every other item. 333 more are in the Pitfalls index of voyage-bible.md.
+The first line of 65 of the 413 pitfalls in voyage-bible.md, by item: the record types most worlds use first, then every other item. 348 more are in the Pitfalls index of voyage-bible.md.
 
-- `Location`: If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... [validator 2026-12-14]
-- `Area`: Do not put anything a player must see only in area art. [tested prod v38 2026-12-09]
-- `NPC`: Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09]
-- `StoryStart`: Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09]
-- `PremadeCharacter`: Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". [tested prod v38 2026-12-09]
-- `Quest`: Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-14]
-- `QuestTrigger`: Missing `Template` fails as an unowned entity. [validator 2026-12-14]
-- `TriggerDefinition`: `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-14]
-- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-14]
-- `Realm`: No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09]
-- `Trait`: Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-14]
-- `TraitCategory`: Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-14]
-- `ItemDefinition`: `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. [validator 2026-12-14]
-- `Faction`: Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-14]
-- `NPCType`: `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. [validator 2026-12-14]
-- `WorldLore`: Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-14]
-- `Resource`: Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-14]
-- `Skill`: `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09]
-- `Ability`: Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09]
-- `GameMode`: Write to the publish limits; drafts accept 1.5 times more. [tested prod v38 2026-12-09]
-- `NarrativeEvent`: Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-14]
+- `Location`: If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... [validator 2026-12-15]
+- `Area`: Do not put anything a player must see only in area art. [tested prod v38 2026-12-09] [retest due]
+- `NPC`: Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09] [retest due]
+- `StoryStart`: Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09] [retest due]
+- `PremadeCharacter`: Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". [tested prod v38 2026-12-09] [retest due]
+- `Quest`: Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-15]
+- `QuestTrigger`: Missing `Template` fails as an unowned entity. [validator 2026-12-15]
+- `TriggerDefinition`: `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-15]
+- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-15]
+- `Realm`: No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09] [retest due]
+- `Trait`: Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-15]
+- `TraitCategory`: Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-15]
+- `ItemDefinition`: `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. [validator 2026-12-15]
+- `Faction`: Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-15]
+- `NPCType`: `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. [validator 2026-12-15]
+- `WorldLore`: Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-15]
+- `Resource`: Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-15]
+- `Skill`: `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09] [retest due]
+- `Ability`: Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09] [retest due]
+- `GameMode`: Write to the publish limits; drafts accept 1.5 times more. [tested prod v38 2026-12-09] [retest due]
+- `NarrativeEvent`: Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-15]
 - `WorldVoice`: Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37). [tested v37] [retest due]
-- `successLevelSettings`: Renaming a tier leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-14]
-- `death`: Expecting a player-facing permadeath toggle. [validator 2026-12-14]
-- `endGame`: Dropping a block or changing an `endCondition`. [validator 2026-12-14]
-- `locationSettings`: Feathering on in old worlds. [tested prod v38 2026-12-09]
-- `itemSettings`: No `tiers` fails validation. [validator 2026-12-14]
-- `combatSettings`: Changing one tier reward only. [tested prod v38 2026-12-09]
-- `otherSettings`: Raising NPC health for one boss by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested prod v38 2026-12-09]
-- `progressionSettings`: Pool with unknown trait ids is an error (code above). [validator 2026-12-14]
-- `skillSettings`: Wrong types (string numbers) are errors; keep numbers numeric. [tested prod v38 2026-12-09]
-- `storySettings`: Over the limit. [validator 2026-12-14]
-- `gameplayMusicSettings`: Replacing the catalog deletes the stock families; keep any you reference. [tested prod v38 2026-12-09]
-- `attributeSettings`: Renaming attributes without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-14]
-- `nameFilterSettings`: A string where an object belongs (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-14]
+- `successLevelSettings`: Renaming a tier leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-15]
+- `death`: Expecting a player-facing permadeath toggle. [validator 2026-12-15]
+- `endGame`: Dropping a block or changing an `endCondition`. [validator 2026-12-15]
+- `locationSettings`: Feathering on in old worlds. [tested prod v38 2026-12-09] [retest due]
+- `itemSettings`: No `tiers` fails validation. [validator 2026-12-15]
+- `combatSettings`: Changing one tier reward only. [tested prod v38 2026-12-09] [retest due]
+- `otherSettings`: Raising NPC health for one boss by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested prod v38 2026-12-09] [retest due]
+- `progressionSettings`: Pool with unknown trait ids is an error (code above). [validator 2026-12-15]
+- `skillSettings`: Wrong types (string numbers) are errors; keep numbers numeric. [tested prod v38 2026-12-09] [retest due]
+- `storySettings`: Over the limit. [validator 2026-12-15]
+- `gameplayMusicSettings`: Replacing the catalog deletes the stock families; keep any you reference. [tested prod v38 2026-12-09] [retest due]
+- `attributeSettings`: Renaming attributes without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-15]
+- `nameFilterSettings`: A string where an object belongs (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-15]
 - `tipSettings`: Tips never show: `tipDisplayEnabled` is `false` by default, and a player may also have tips off. [not yet tested]
-- `characterCreationSettings`: `customizationEnabled: false` with no premades leaves players nothing to pick (inferred, not tested). [tested prod v38 2026-12-09]
+- `characterCreationSettings`: `customizationEnabled: false` with no premades leaves players nothing to pick (inferred, not tested). [tested prod v38 2026-12-09] [retest due]
 - `authorSeeds`: Assuming a seed is picked by name. [not yet tested]
 - `characterArchetypes`: Using the name `archetypes`. [not yet tested]
-- `locationArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-14]
-- `regionArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-14]
+- `locationArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-15]
+- `regionArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-15]
 - `encounterElements`: There is no `encounters` key. [not yet tested]
-- `randomNames`: Adding a `neutral` or other list only warns and has no known effect. [tested prod v38 2026-12-09]
-- `aiInstructions`: Counting characters as plain text. [tested prod v38 2026-12-09]
-- `action`: Using `action` to catch exact commands misses variants. [tested prod v38 2026-12-09]
-- `action-success-level`: Value is the tier name, not the id. [validator 2026-12-14]
+- `randomNames`: Adding a `neutral` or other list only warns and has no known effect. [tested prod v38 2026-12-09] [retest due]
+- `aiInstructions`: Counting characters as plain text. [tested prod v38 2026-12-09] [retest due]
+- `action`: Using `action` to catch exact commands misses variants. [tested prod v38 2026-12-09] [retest due]
+- `action-success-level`: Value is the tier name, not the id. [validator 2026-12-15]
 - `action-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [tested prod v37 2026-10-19] [retest due]
-- `day`: The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. [tested prod v38 2026-12-09]
-- `game-tick`: `equals 0` fires at the opening only in the state phase; a planning-phase trigger (action, action-text or action-success-level condition, or `phase: planning`) misses it. [tested prod v38 2026-12-09]
-- `known-entity`: An area id is invalid. [tested prod v38 2026-12-09]
-- `narrative-event-status`: A typo in `value` never matches and gives no warning. [validator 2026-12-14]
-- `npc-area`: A name value draws `invalid-reference`. [validator 2026-12-14]
-- `npc-health`: `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select… [validator 2026-12-14]
-- `npc-health-percent`: A percent versus fraction mistake would make the condition never or always match. [tested prod v38 2026-12-09]
-- `npc-in-combat`: Treating the flag as a steady fight state; it flickers. [tested prod v38 2026-12-09]
-- `npc-in-party`: Party membership, location and scene strip are separate facts; a true here does not mean the NPC is on screen. [tested prod v38 2026-12-09]
-- `npc-in-scene`: Checking an NPC by name in a script on v38: keys are ids. [tested prod v38 2026-12-09]
-- `npc-location`: On v38 location values are ids; comparing to a location name never matches. [tested prod v38 2026-12-09]
-- `npc-realm`: A name value never matches and draws `invalid-reference`. [validator 2026-12-14]
-- `npc-region`: A name value never matches and draws `invalid-reference`. [validator 2026-12-14]
-- `npc-relationship`: Reading stage names with this condition; use `npc-relationship-stage` condition for names. [tested prod v38 2026-12-09]
-- `npc-relationship-stage`: Renaming a stage leaves the trigger inactive with only a warning. [validator 2026-12-14]
+- `day`: The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. [tested prod v38 2026-12-09] [retest due]
+- `game-tick`: `equals 0` fires at the opening only in the state phase; a planning-phase trigger (action, action-text or action-success-level condition, or `phase: planning`) misses it. [tested prod v38 2026-12-09] [retest due]
+- `known-entity`: An area id is invalid. [tested prod v38 2026-12-09] [retest due]
+- `narrative-event-status`: A typo in `value` never matches and gives no warning. [validator 2026-12-15]
+- `npc-area`: A name value draws `invalid-reference`. [validator 2026-12-15]
+- `npc-health`: `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select… [validator 2026-12-15]
+- `npc-health-percent`: A percent versus fraction mistake would make the condition never or always match. [tested prod v38 2026-12-09] [retest due]
+- `npc-in-combat`: Treating the flag as a steady fight state; it flickers. [tested prod v38 2026-12-09] [retest due]
+- `npc-in-party`: Party membership, location and scene strip are separate facts; a true here does not mean the NPC is on screen. [tested prod v38 2026-12-09] [retest due]
+- `npc-in-scene`: Checking an NPC by name in a script on v38: keys are ids. [tested prod v38 2026-12-09] [retest due]
+- `npc-location`: On v38 location values are ids; comparing to a location name never matches. [tested prod v38 2026-12-09] [retest due]
+- `npc-realm`: A name value never matches and draws `invalid-reference`. [validator 2026-12-15]
+- `npc-region`: A name value never matches and draws `invalid-reference`. [validator 2026-12-15]
+- `npc-relationship`: Reading stage names with this condition; use `npc-relationship-stage` condition for names. [tested prod v38 2026-12-09] [retest due]
+- `npc-relationship-stage`: Renaming a stage leaves the trigger inactive with only a warning. [validator 2026-12-15]
 - `npc-type`: A type name draws `references missing npc-types "Townsfolk"` and never matches. [patch note, untested]
-- `party-area`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v38 2026-12-09]
-- `party-location`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v38 2026-12-09]
-- `party-realm`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v38 2026-12-09]
-- `party-region`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v38 2026-12-09]
-- `player-item`: Comparing a per-character map as if it were a number. [tested prod v38 2026-12-09]
-- `player-level`: In multiplayer, which character's level is read is not tested. [tested prod v38 2026-12-09]
-- `player-resource`: Case matters: `"Health"` validates but warns `invalid-reference`; `"health"` is clean. [validator 2026-12-14]
-- `player-traits`: Naming a trait by name in a script on v38 does nothing. [tested prod v38 2026-12-09]
-- `quest-status`: `quest-complete` on an `available` quest leaves it `available`. [tested prod v38 2026-12-09]
-- `quests-completed`: Using an operator other than `contains` or `notContains` is a validator error. [validator 2026-12-14]
-- `read-array`: Large storage arrays make scripts die mid-turn in big worlds. [tested prod v38 2026-12-09]
-- `read-boolean`: Gating a follow-up on a flag written by a typed effect in the same turn sees false. [tested prod v38 2026-12-09]
-- `read-number`: The narrator cannot keep a tally over many turns. [tested prod v38 2026-12-09]
-- `read-string`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [tested v37 2026-10-19] [retest due]
-- `skill-value`: Using the skill name: warns and never matches. [tested prod v38 2026-12-09]
-- `story`: A `story` condition on the same trigger as `action-success-level` is an error: `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). [validator 2026-12-14]
-- `story-start`: Using the start's name instead of its id: the probe example uses the id. [tested prod v38 2026-12-09]
+- `party-area`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v38 2026-12-09] [retest due]
+- `player-item`: Comparing a per-character map as if it were a number. [tested prod v38 2026-12-09] [retest due]
 
-… 333 more pitfalls in voyage-bible.md (search it for "Pitfalls index").
+… 348 more pitfalls in voyage-bible.md (search it for "Pitfalls index").

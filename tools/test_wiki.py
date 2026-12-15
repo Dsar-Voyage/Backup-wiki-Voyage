@@ -12,6 +12,41 @@ from build_site import relative, Site, Page
 from check_links import check
 
 
+class NamedComponentTests(unittest.TestCase):
+    """Voyage 2.67: record names and text in the shared Name / Description components (wiki_common.split_named)."""
+    def test_split_named_moves_listed_types_only(self):
+        from wiki_common import split_named
+        ents = {'lore0001': {'id': 'lore0001', 'components': {'WorldLore': {'name': 'Tide', 'text': 'Grey.'}, 'Template': {}}},
+                'voic0001': {'id': 'voic0001', 'components': {'WorldVoice': {'label': 'Keeper', 'voiceTag': 'calm'}}},
+                'strt0001': {'id': 'strt0001', 'components': {'StoryStart': {'name': 'Go', 'description': 'D', 'storyStart': 'S',
+                                                                             'startingItems': []}}}}
+        out = split_named(ents, ['WorldLore', 'WorldVoice', 'StoryStart'])
+        self.assertEqual(out['lore0001']['components']['Name'], {'name': 'Tide'})
+        self.assertEqual(out['lore0001']['components']['Description'], {'text': 'Grey.'})
+        self.assertEqual(out['lore0001']['components']['WorldLore'], {})
+        self.assertEqual(out['voic0001']['components']['WorldVoice'], {'voiceTag': 'calm'})
+        self.assertNotIn('StartingItems', out['strt0001']['components'])  # an empty list is dropped, not moved
+        self.assertEqual(split_named(ents, [])['lore0001'], ents['lore0001'])
+        self.assertIn('name', ents['lore0001']['components']['WorldLore'])  # the input is not changed
+
+    def test_guide_named_roles_reads_the_component_list(self):
+        from wiki_common import guide_named_roles
+        guide = ("   - `Realm`: required `Name`, `Description`; optional `Discovery`\n"
+                 "   - `NPCType`: required `Name`, `Description`; optional `DamageAffinities`\n"
+                 "   - `WorldVoice`: required `Name`\n")
+        self.assertEqual(guide_named_roles(guide), ['NPCType', 'WorldVoice'])
+
+    def test_starters_record_their_named_types(self):
+        for b in ('prod', 'beta', 'alpha'):
+            st = json.loads((ROOT / 'sources' / b / 'examples' / 'starter.json').read_text(encoding='utf-8'))
+            if str(st.get('layout', '')).endswith('-named-components'):
+                self.assertTrue(st.get('named_components'), b)
+                for role in st['named_components']:
+                    for eid, ent in st['entities'].items():
+                        if role in ent['components']:
+                            self.assertNotIn('name', ent['components'][role], (b, eid))
+
+
 class ComparisonTests(unittest.TestCase):
     def test_missing_is_not_null_and_bool_is_not_number(self):
         result = changes({'n': None, 'b': True}, {'b': 1, 'added': None})

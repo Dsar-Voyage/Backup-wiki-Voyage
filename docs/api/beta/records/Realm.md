@@ -63,23 +63,23 @@ Alpha shape of the same realm, revision 3: `{"Realm": {}, "Place": {}, "Name": {
 
 ### How it works in play
 
-Live play on a private production test world (v38, Dec 8-9, 2026): one story mention of an undiscovered region and its realm discovered both; the realm list then showed the realm as "Known, Heard of, not visited". `known-entity` gave no XP (`locationDiscoveryXP` applies to locations). [tested prod v38 2026-12-09]
+Live play on a private production test world (v38, Dec 8-9, 2026): one story mention of an undiscovered region and its realm discovered both; the realm list then showed the realm as "Known, Heard of, not visited". `known-entity` gave no XP (`locationDiscoveryXP` applies to locations). [tested prod v38 2026-12-09] [retest due]
 
 Patch notes (not tested by us): undiscovered realms and their maps stay hidden until players find them (Prod Oct 26, Beta Oct 23, Alpha Oct 21, 2026); a realm is discovered when the narrator mentions it in the latest story message even if its region was already known (Alpha Oct 28). [patch note, untested]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): `party-realm` set to another realm changed the party's realm but not its region: the party stayed in a region of the old realm, at a location of that region ("Sea-gate" area). The `party-realm` condition matched the new realm's id, never its name. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `party-realm` set to another realm changed the party's realm but not its region: the party stayed in a region of the old realm, at a location of that region ("Sea-gate" area). The `party-realm` condition matched the new realm's id, never its name. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: realm-level travel points, realm art, moving into an unknown realm. [not yet tested]
 
 ### Pitfalls
 
-- No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09]
+- No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09] [retest due]
 - On alpha, new realms start with Known off in Studio (Alpha Oct 28). Set `Discovery.initialKnown` deliberately. [tested alpha]
-- A realm without a region has nothing to explore; check the world map after adding one. [tested prod v38 2026-12-09]
+- A realm without a region has nothing to explore; check the world map after adding one. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-14]
+- prod and beta (v38): `Realm` record with `name`, `basicInfo`, `initialKnown`. [validator 2026-12-15]
 - alpha (v39): place entity, see Shape. Same trigger shapes and results. Live play on alpha (Dec 9, 2026) showed the realm name in the map's realm selector ("Choose realm, currently viewing ..."). [tested alpha v39 2026-12-09] [retest due]
 
 Evidence:

@@ -31,8 +31,10 @@ For a world that already requires a newer environment, explain the incompatibili
    - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`
    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`
    - `WorldLore`: required `Description`; optional `Name`
+   - `NPCType`: required `Name`, `Description`; optional `DamageAffinities`
    - `Resource`: required `Name`; optional `Description`
    - `Skill`: required `Name`, `Description`; optional `StartingItems`
+   - `StoryStart`: required `Name`, `Description`; optional `StartingItems`
    - `TraitCategory`: required `Name`; optional `Description`
    - `NarrativeEvent`: required `Name`
    - `WorldVoice`: required `Name`

@@ -31,16 +31,16 @@ Validated at the draft stage on prod, beta and alpha (2026-12-08). The probe exa
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): a card "Quest Update: New objective ..." appeared; the journal then listed only the revealed objective (hidden ones are not listed), and the Next Step line switched to it. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): a card "Quest Update: New objective ..." appeared; the journal then listed only the revealed objective (hidden ones are not listed), and the Next Step line switched to it. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- The objective must be listed in the quest's `objectives` map as `{ "<objectiveId>": true }`. [tested prod v38 2026-12-09]
-- A missing id is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-14]
+- The objective must be listed in the quest's `objectives` map as `{ "<objectiveId>": true }`. [tested prod v38 2026-12-09] [retest due]
+- A missing id is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-15]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-14]
+Same shape on prod, beta and alpha. [validator 2026-12-15]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (including the warning).

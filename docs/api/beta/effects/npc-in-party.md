@@ -28,17 +28,17 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Live prod v38 test, Dec 8-9, 2026: `set` true added three NPCs to the party's member list even though the story had them refuse. They followed to the next area and showed on the strip, but two turns later they were gone from it. After the party boarded a ship, one had no location or area at all while still listed as a member. So membership alone did not keep them in the scene; pair it with `npc-placement` `moveHere`. [tested prod v38 2026-12-09]
+- Live prod v38 test, Dec 8-9, 2026: `set` true added three NPCs to the party's member list even though the story had them refuse. They followed to the next area and showed on the strip, but two turns later they were gone from it. After the party boarded a ship, one had no location or area at all while still listed as a member. So membership alone did not keep them in the scene; pair it with `npc-placement` `moveHere`. [tested prod v38 2026-12-09] [retest due]
 - Party NPCs level with the party, and a party NPC below elite is promoted to elite when it levels (v37 note). [tested v37] [retest due]
 - A clear party-only removal leaves the NPC nearby (Prod Sep 28 note); that does not put them on the strip. [tested prod]
 - v37 note: party members cannot damage each other; a sparring partner must leave the party (`set` false) for their hits to land. [tested v37] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` took a party member from true to false; a same-turn reader still saw true; next turn false. The NPC was then left out of an `allPartyNPCs` `moveHere`. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` took a party member from true to false; a same-turn reader still saw true; next turn false. The NPC was then left out of an `allPartyNPCs` `moveHere`. [tested prod v38 2026-12-09] [retest due]
 - Not tested yet: a story-driven removal. [not yet tested]
 
 ### Pitfalls
 
-- **Not enough on its own** to keep an NPC in the scene (see above). [tested prod v38 2026-12-09]
-- **Large casts:** party NPCs level with the party, which may not suit them. [tested prod v38 2026-12-09]
+- **Not enough on its own** to keep an NPC in the scene (see above). [tested prod v38 2026-12-09] [retest due]
+- **Large casts:** party NPCs level with the party, which may not suit them. [tested prod v38 2026-12-09] [retest due]
 - **Removal leaves the NPC nearby** (prod note Sep 28), so `set` false does not send them away; use `npc-placement` `moveAway` for that. [tested prod]
 
 ### Branch notes

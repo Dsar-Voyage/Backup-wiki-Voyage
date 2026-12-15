@@ -49,7 +49,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-14]
+`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-15]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -70,25 +70,25 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
-Live play on a private production test world (v38, Dec 8-9, 2026): playing a premade with `replacesNpc` left no NPC record of that name in the game, so the player was the only one with that name. A premade added through a full-document save in Dec 2026 needed its traits saved first (see Pitfalls). Oct 2026 creator test: the Character step offers premades or Custom. [tested prod v38 2026-12-09]
+Live play on a private production test world (v38, Dec 8-9, 2026): playing a premade with `replacesNpc` left no NPC record of that name in the game, so the player was the only one with that name. A premade added through a full-document save in Dec 2026 needed its traits saved first (see Pitfalls). Oct 2026 creator test: the Character step offers premades or Custom. [tested prod v38 2026-12-09] [retest due]
 
 Patch notes (not tested): with `premadeCustomizationEnabled` false, a custom character cannot reuse a premade's name (Prod Oct 26); customizing a premade lost its traits until Prod Dec 2; changing a premade's traits blocked start until Prod Dec 5. [patch note, untested]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): with `premadeCustomizationEnabled` false, the premade's details offered only "Choose", with no Customize or Edit. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `premadeCustomizationEnabled` false, the premade's details offered only "Choose", with no Customize or Edit. [tested prod v38 2026-12-09] [retest due]
 - Probe (POST /validate, prod, round 6, Dec 9, 2026): premade attributes are capped at `maxStartingAttribute` (16): 17, 20 and 21 fail with `premade-attribute-cap` at draft and publish (not `maxAttributeValue` 20). So no premade can start above the cap. [validator 2026-12-09]
 
 Not tested yet: voices on premades. [not yet tested]
 
 ### Pitfalls
 
-- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case. [tested prod v38 2026-12-09]
-- `traits` and `replacesNpc` links are unchecked; verify by hand. [tested prod v38 2026-12-09]
-- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-14]
-- Give a premade its skills through its traits. [tested prod v38 2026-12-09]
+- Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case. [tested prod v38 2026-12-09] [retest due]
+- `traits` and `replacesNpc` links are unchecked; verify by hand. [tested prod v38 2026-12-09] [retest due]
+- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-15]
+- Give a premade its skills through its traits. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-14]
+- Same on all branches. [validator 2026-12-15]
 
 Evidence:
 - Validator: empty PremadeCharacter, `replacesNpc` and attribute-cap probes, Dec 8, 2026; survey 103 records.

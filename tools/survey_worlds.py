@@ -1,8 +1,9 @@
 """Field survey for every branch: read the same test-account worlds through each branch's host (GET only; a read
-converts to that branch's current format and saves nothing), then run field_inventory on the reads.
+converts to that branch's current format and saves nothing), then run field_inventory on the reads. A v39 read whose
+place entities lack Place is a sparse export (seen on production, 2026-12-15) and is read again (fetch_sources.read_world).
 
-The world ids live in local/survey_worlds.json ({"worlds": [...]}), which is git-ignored, and the reads stay in
-local/survey/. Only field names, types, counts and enum-like values reach data/fields/<branch>.json.
+The world ids live in survey_worlds.json ({"worlds": [...]}) in the git-ignored local folder, and the reads stay in
+its survey subfolder. Only field names, types, counts and enum-like values reach data/fields/<branch>.json.
 
 Usage: VOYAGE_KEY_FILE=<key file> python -X utf8 tools/survey_worlds.py
 """
@@ -13,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fetch_sources import BRANCHES, ROOT, call  # noqa: E402
+from fetch_sources import BRANCHES, ROOT, read_world  # noqa: E402
 
 
 def main():
@@ -24,7 +25,9 @@ def main():
     for branch, base in BRANCHES.items():
         files = []
         for n, sid in enumerate(ids):
-            res = json.loads(call(base + "/worlds/" + sid, key))
+            res, reads = read_world(base, sid, key)  # production sometimes answers with a sparse export; read again
+            if reads > 1:
+                print(branch, "world", n, "complete after", reads, "reads")
             f = out / ("%s_%d.json" % (branch, n))
             f.write_text(json.dumps(res), encoding="utf-8")
             files.append(str(f))

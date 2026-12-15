@@ -1,8 +1,16 @@
 {
   "branch": "beta",
   "heroesVersion": 39,
-  "compatibilityRevision": 4,
-  "layout": "v39-split-places",
+  "compatibilityRevision": 9,
+  "layout": "v39-split-places-named-components",
+  "named_components": [
+    "NarrativeEvent",
+    "Resource",
+    "Skill",
+    "TraitCategory",
+    "WorldLore",
+    "WorldVoice"
+  ],
   "note": "Starter entities added to this branch's blank world and sent to POST /validate. Nothing was saved.",
   "entities": {
     "realm001": {
@@ -151,8 +159,11 @@
     "lore0001": {
       "id": "lore0001",
       "components": {
-        "WorldLore": {
-          "name": "The Grey Tide",
+        "WorldLore": {},
+        "Name": {
+          "name": "The Grey Tide"
+        },
+        "Description": {
           "text": "Once a year the sea turns grey and the fish vanish for a week."
         }
       }
@@ -194,10 +205,12 @@
       "id": "voic0001",
       "components": {
         "WorldVoice": {
-          "label": "Innkeeper",
           "voiceTag": "warm older woman, coastal accent"
         },
-        "Template": {}
+        "Template": {},
+        "Name": {
+          "name": "Innkeeper"
+        }
       }
     },
     "ntyp0001": {
@@ -256,13 +269,15 @@
       "id": "tcat0001",
       "components": {
         "TraitCategory": {
-          "name": "Upbringing",
           "maxSelections": 1,
           "traits": [
             "trat0001"
           ]
         },
-        "Template": {}
+        "Template": {},
+        "Name": {
+          "name": "Upbringing"
+        }
       }
     },
     "prem0001": {

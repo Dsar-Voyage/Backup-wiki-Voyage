@@ -20,25 +20,25 @@ Compares an NPC's health as a percent of its maximum. Use it for "below half hea
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"npc-health-percent"`. [validator 2026-12-14]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-14]
-- `value`: number, required. The probed example uses 50. Whether the scale is 0-100 is inferred from that example; it is not verified. [validator 2026-12-14]
+- `type`: `"npc-health-percent"`. [validator 2026-12-15]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-15]
+- `value`: number, required. The probed example uses 50. Whether the scale is 0-100 is inferred from that example; it is not verified. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Not tested yet. Test: damage an NPC to a known fraction and check `lessThan 50` fires, and whether 0.5 or 50 is the right scale. [not yet tested]
-- Tested (v38, prod, round 6, Dec 9, 2026): the scale is 0-100: `equals` 100 at full health, `<= 50` at half, `> 1` in both; `<= 0.5` and `equals 1` never matched. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): the scale is 0-100: `equals` 100 at full health, `<= 50` at half, `> 1` in both; `<= 0.5` and `equals 1` never matched. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- A percent versus fraction mistake would make the condition never or always match. Fix: test the scale before relying on it. [tested prod v38 2026-12-09]
+- A percent versus fraction mistake would make the condition never or always match. Fix: test the scale before relying on it. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

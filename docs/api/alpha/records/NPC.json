@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:09Z",
+  "last_checked": "2026-12-15T03:56:40Z",
   "required_fields": [],
   "required_companions": [],
   "other_findings": [],
@@ -298,7 +298,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.startingPartyNPCs",
-          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001)."
+          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001)."
         }
       ],
       "verdict": {

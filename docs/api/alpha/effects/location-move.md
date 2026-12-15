@@ -30,7 +30,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Live prod v38 test, Dec 8-9, 2026: `add` 5 to `x` moved a ship from x 40 to 45, and again to 50, with the party aboard; the party stayed aboard. [tested prod v38 2026-12-09]
+- Live prod v38 test, Dec 8-9, 2026: `add` 5 to `x` moved a ship from x 40 to 45, and again to 50, with the party aboard; the party stayed aboard. [tested prod v38 2026-12-09] [retest due]
 - A `set` with another `region` and new `x` and `y` moved the ship into that region with the party aboard, and the map showed the new region. Moving a location into an undiscovered region (party aboard) made the region known. [tested alpha v39 2026-12-09] [retest due]
 - The patch note says parties and NPCs inside move with it. Coordinates are local to the region. [patch note, untested]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026, a barge location:
@@ -38,15 +38,15 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
   - `set` with `region` (an undiscovered region), `x` 10, `y` 10 wrote position (10, 10, 0) and changed `Location.parentRegion` to that region. `entryAreaId` stayed.
   - The party was not carried in either case, but this does not test the patch note: the action text ("The barge drifts a little way downstream while I watch the banks.") made the engine travel the party itself ("Traveled South"; header "Wilderness") before the trigger ran. The party ended in the region's wilderness (Party `Transform.parentId` = the region id) with the Party's `ridingVehicle` flag still true.
   - With the party not aboard, moving the barge into the undiscovered region did not discover it (known condition stayed false, no map entry), and the map panel of the old region still listed the barge after the move. [tested alpha v39 2026-12-09] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): `add` x 7, y -3 moved a ship from 40, 40 to 47, 37 (region unchanged); a non-party NPC assigned to the ship stayed assigned to its location and area. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` x 7, y -3 moved a ship from 40, 40 to 47, 37 (region unchanged); a non-party NPC assigned to the ship stayed assigned to its location and area. [tested prod v38 2026-12-09] [retest due]
 - Not tested yet: on alpha, a move with the party truly aboard (use an action text that does not travel, such as "I wait on deck"). [not yet tested]
 
 ### Pitfalls
 
-- **Far from the region center:** the validator warns `invalid-map` when a location is more than 50 units from the region's center. [validator 2026-12-14]
-- **A name instead of an id** (the alpha note's example uses a display name): warning "references missing locations". Use the id. [validator 2026-12-14]
-- **Missing region id:** warning "references missing regions". [validator 2026-12-14]
-- There is no `region-move` or `area-move`; both fail as unknown types. [validator 2026-12-14]
+- **Far from the region center:** the validator warns `invalid-map` when a location is more than 50 units from the region's center. [validator 2026-12-15]
+- **A name instead of an id** (the alpha note's example uses a display name): warning "references missing locations". Use the id. [validator 2026-12-15]
+- **Missing region id:** warning "references missing regions". [validator 2026-12-15]
+- There is no `region-move` or `area-move`; both fail as unknown types. [validator 2026-12-15]
 - A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested alpha v39 2026-12-09] [retest due]
 - **Action text that sounds like travel** ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat. [tested alpha v39 2026-12-09] [retest due]
 - **Moving a location alone does not discover its new region** (alpha, party not aboard). Add a `known-entity` effect for the region if the player should see it. [tested alpha]

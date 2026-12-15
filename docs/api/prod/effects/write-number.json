@@ -75,7 +75,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-14",
+  "probe_date": "2026-12-15",
   "notes_markdown": "data/reference/effects/write-number.md",
   "claims": [
     {
@@ -84,7 +84,7 @@
       "section": "What it is",
       "text": "A trigger effect that stores or changes a number under a key of your choosing. A creator uses it for counters (rounds, days, steps) that other triggers read with a `read-number` condition.",
       "evidence": "official",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -95,7 +95,7 @@
       "section": "Where it lives",
       "text": "An entry in the `effects` list of a `TriggerDefinition`, or pushed by a script. The matching condition is `read-number`.",
       "evidence": "official",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -106,7 +106,7 @@
       "section": "Fields",
       "text": "The prod validator accepts write-number with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -117,7 +117,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -142,7 +142,7 @@
       "date": "2026-12",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false
+      "retest_due": true
     },
     {
       "page": null,
@@ -153,7 +153,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false
+      "retest_due": true
     },
     {
       "page": null,
@@ -175,7 +175,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false,
+      "retest_due": true,
       "item_last_tested": "2026-12-09 prod v38"
     },
     {
@@ -187,7 +187,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false,
+      "retest_due": true,
       "item_last_tested": "2026-12-09 prod v38"
     },
     {
@@ -199,7 +199,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false,
+      "retest_due": true,
       "item_last_tested": "2026-12-09 prod v38"
     },
     {
@@ -208,7 +208,7 @@
       "section": "Branch notes",
       "text": "Same shape on prod, beta and alpha.",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false

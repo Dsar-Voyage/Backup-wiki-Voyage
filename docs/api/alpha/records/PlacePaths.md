@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<areaId>.components.PlacePaths`, on Area entities (not on locations). [official]
 - Survey: 1,976 records, one per area (prod has 1,977 `paths` lists; the counts are close, not identical). [survey]
-- The starter world's two areas point at each other. [validator 2026-12-14]
+- The starter world's two areas point at each other. [validator 2026-12-15]
 - In play the Party entity carries a `nearbyPaths` list built from the current area's paths (see How it works in play). [tested alpha v39 2026-12-09] [retest due]
 
 ## Shape
@@ -21,7 +21,7 @@ Example (a market square with paths to two areas of its own town and to the land
 "PlacePaths": { "placeIds": ["zqare012", "zqare013", "zqare021"] }
 ```
 
-A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-14]
+A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-15]
 
 ## How it works in play
 
@@ -36,13 +36,13 @@ Not tested yet: a path to a non-entry area of another location; whether the part
 
 ## Pitfalls
 
-- A wrong id is an error on alpha. On prod a bad area id in `paths` is not covered by the stored probes. [validator 2026-12-14]
+- A wrong id is an error on alpha. On prod a bad area id in `paths` is not covered by the stored probes. [validator 2026-12-15]
 - Paths are not walls: the narrator traveled to places no path listed. Use `location-hidden` or story rules to block a place. [tested alpha v39 2026-12-09] [retest due]
 - Same-name areas: on alpha v39 "I walk to The Old Well." went to the well inside the party's current location (2 of 2). An older v37 note saw a trip land in another location's same-name area; keep area names distinct when they could be confused from elsewhere. [tested alpha v39]
 
 ## Branch notes
 
-- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `PlacePaths.placeIds` on Area entities, as on alpha; the beta starter world's two areas link each other this way and validate. The beta note also says paths to a specific area take the party straight there (alpha Dec 7 note; untested on beta). beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `PlacePaths.placeIds` on Area entities, as on alpha; the beta starter world's two areas link each other this way and validate. The beta note also says paths to a specific area take the party straight there (alpha Dec 7 note; untested on beta). beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
 - alpha: `PlacePaths.placeIds` on Area entities (revisions 2 and 3). prod, and beta before 2026-12-09: `Area.paths` (array of area ids, required). `paths` is required by the prod validator ("Expecting Array<string> ... paths"). [validator 2026-12-09]
 
 Evidence:

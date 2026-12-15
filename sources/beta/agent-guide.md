@@ -30,6 +30,12 @@ For a world that already requires a newer environment, explain the incompatibili
    - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`
    - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`
    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`
+   - `WorldLore`: required `Description`; optional `Name`
+   - `Resource`: required `Name`; optional `Description`
+   - `Skill`: required `Name`, `Description`; optional `StartingItems`
+   - `TraitCategory`: required `Name`; optional `Description`
+   - `NarrativeEvent`: required `Name`
+   - `WorldVoice`: required `Name`
 
    For an Area, set `data.parentLocation` to the owning Location's entity ID. The `locationId` request field is also accepted.
 
@@ -108,10 +114,10 @@ To rearrange object keys, send `path` and `keys`. The path starts inside initial
 
 ## Game modes and world voices
 
-In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`. Use the entity ID in references.
+In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same entity. Use the entity ID in references.
 
 - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while it is active. Use `npcIntentInstructions` for NPC behavior planning and `askTheNarratorPrompt` to guide the narrator's answers.
-- **World voices** are reusable voices for spoken character dialogue. A voice has a display `label` and a `voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and playback. Assign the voice by setting an NPC or premade character's `worldVoiceId` to the WorldVoice entity ID. Set `exposeInCharacterCreation: true` to offer it in the player voice picker.
+- **World voices** are reusable voices for spoken character dialogue. A voice has a display `Name.name` and a `WorldVoice.voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and playback. Assign the voice by setting an NPC or premade character's `worldVoiceId` to the WorldVoice entity ID. Set `exposeInCharacterCreation: true` to offer it in the player voice picker.
 
 ## Revision history and restore
 
@@ -164,7 +170,7 @@ Runs support 1–4 testers, starting levels 1–100 within the world's level cap
 
 Analytics are read-only and cover only worlds you own. They count completed UTC days, exclude the creator's own play, and never include individual players.
 
-Dashboard parity: `GET /analytics?view=overview` returns your dashboard across owned published worlds and mods; `view=score` returns creator scores and source-hour breakdowns, and `view=referral-credits` returns eligible referral credits. `GET /worlds/{shortId}/analytics/dashboard` returns the exact dashboard world detail (or the mod's adoption/host-hours card); `/analytics/series?chartDays=30` returns the dashboard chart and comparison bands (30, 60 or 90 days). These share the dashboard service, schemas and section gates. Preserve nulls and `unavailableSections`; an unpublished dashboard is explicitly `not_published`. Ranking snapshots, score months and completed-day series have different freshness semantics. The API can work across owned worlds; Studio chat is restricted to its current world/mod.
+Dashboard parity: `GET /analytics?view=overview` returns your dashboard across owned published worlds and mods; `view=score` returns creator scores and source-hour breakdowns, and `view=referral-credits` returns eligible referral credits. `GET /worlds/{shortId}/analytics/dashboard` returns the exact dashboard world detail (or the mod's adoption/host-hours card); `/analytics/series?chartDays=30` returns the dashboard chart and comparison bands (30, 60 or 90 days), `/analytics/ai-cost-series?chartDays=30` the AI cost share series, and `/analytics/ai-tasks` the AI cost by task with `asOf`, the rolling month's last day (share, average, prompt sections). These share the dashboard service, schemas and section gates. Preserve nulls and `unavailableSections`; an unpublished dashboard is explicitly `not_published`. Ranking snapshots, score months and completed-day series have different freshness semantics. The API can work across owned worlds; Studio chat is restricted to its current world/mod.
 
 1. `GET /worlds/{shortId}/analytics` returns `publishes` (dated publishes, oldest first), retention cohorts and `dataThrough`, the last day the analytics store has finished. Days after it are never returned, so don't treat them as zero.
 2. `GET /worlds/{shortId}/analytics/daily?from=YYYY-MM-DD&to=YYYY-MM-DD` returns one entry per day (at most 365, clamped to the first publish and to `dataThrough`; the response echoes the range it used). Days without plays are zeros, except `cappedPlaytimeSeconds`, which is `null` on days before it was measured.

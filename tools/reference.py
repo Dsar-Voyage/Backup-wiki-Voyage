@@ -769,10 +769,10 @@ class Reference:
                 for title, md, default in self._alpha:
                     part, _ = self.claim_blocks(page, name, title + ' (alpha)', md, b, doc, default=default)
                     inner += '<h3>' + esc(title) + '</h3>' + part
-                split = b != 'prod' and uses_split_places(b)
-                page.h('On alpha and beta (v39)' if split else 'On alpha (v39)', 'on-alpha')
-                page.add((('<details class="disclosure" open><summary>This branch stores places in the v39 split layout (alpha since December 9, 2026; beta since 2.65.0 the same day). '
-                           'These notes apply here; prod still uses the layout above</summary>') if split else
+                split = uses_split_places(b)
+                page.h('On the v39 layout' if split else 'On alpha (v39)', 'on-alpha')
+                page.add((('<details class="disclosure" open><summary>This branch stores places in the v39 split layout (alpha and beta since December 9, 2026; production since December 15, 2026). '
+                           'These notes apply here; notes above that describe the v38 layout apply to worlds not yet upgraded</summary>') if split else
                           '<details class="disclosure"><summary>Alpha stores places differently (the v39 split layout). Show what applies only there</summary>') +
                          inner + ('<p>' + self.H.link('alpha/records/' + name + '.html', 'The alpha page for ' + name, page.path) + ' has all of it in place.</p>' if 'alpha/records/' + name + '.html' in self.site.planned else '') + '</details>')
         related = doc['parts'].get('Related', '')

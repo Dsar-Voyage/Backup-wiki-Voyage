@@ -6,16 +6,28 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:05Z",
+  "last_checked": "2026-12-15T03:56:36Z",
   "required_fields": [],
-  "required_companions": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "WorldLore requires Description.",
+      "path": "$.entities.PrObE001.components.WorldLore"
+    }
+  ],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty WorldLore component",
-    "valid": true,
-    "errors": [],
+    "valid": false,
+    "errors": [
+      {
+        "code": "game-state.entity.invariant",
+        "message": "WorldLore requires Description.",
+        "path": "$.entities.PrObE001.components.WorldLore"
+      }
+    ],
     "warnings": []
   },
   "blank_world_records": {},
@@ -24,8 +36,11 @@
     "lore0001": {
       "id": "lore0001",
       "components": {
-        "WorldLore": {
-          "name": "The Grey Tide",
+        "WorldLore": {},
+        "Name": {
+          "name": "The Grey Tide"
+        },
+        "Description": {
           "text": "Once a year the sea turns grey and the fish vanish for a week."
         }
       }
@@ -42,20 +57,7 @@
     "available_for_this_branch": true,
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
-    "fields": {
-      "name": {
-        "count": 555,
-        "types": {
-          "string": 555
-        }
-      },
-      "text": {
-        "count": 555,
-        "types": {
-          "string": 555
-        }
-      }
-    },
+    "fields": {},
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
     "record_count": 555
   },
@@ -69,25 +71,7 @@
       }
     },
     "prod->alpha": {
-      "probes": [
-        {
-          "component": "WorldLore",
-          "errors": {
-            "only_before": [],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "WorldLore requires Description.",
-                "path": "$.entities.PrObE001.components.WorldLore"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

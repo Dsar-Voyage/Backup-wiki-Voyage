@@ -34,7 +34,7 @@ Image links: record image fields are stored as short `uploads/<uid>/<file>` link
 
 Not tested yet on alpha. The alpha test world of Dec 9, 2026 had no approved images (image approval is per world), so its run did not use this component. In that run's save the start location carried a `SceneImages.establishingShot` entry that the world file did not author; what the server put in it was not read. [not yet tested]
 
-Live observations on prod (the same art fields): in tester runs on default display settings (Nov 2026) players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. In October 2026 play, region maps with feathering on showed blurred edges; with `regionMapBorderFeatheringEnabled` false neighboring maps lined up. Undiscovered regions and locations hide their images in play (alpha notes Oct 28). Not tested: any of these through `SceneImages`. [tested 2026-11]
+Live observations on prod (the same art fields): in tester runs on default display settings (Nov 2026) players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. In October 2026 play, region maps with feathering on showed blurred edges; with `regionMapBorderFeatheringEnabled` false neighboring maps lined up. Undiscovered regions and locations hide their images in play (alpha notes Oct 28). Not tested: any of these through `SceneImages`. [tested 2026-11] [retest due]
 
 ## Pitfalls
 
@@ -44,7 +44,7 @@ Live observations on prod (the same art fields): in tester runs on default displ
 
 ## Branch notes
 
-- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `SceneImages` component, as on alpha (survey: `establishingShot` 2,213, `map` 764 on both branches). beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10]
+- beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `SceneImages` component, as on alpha (survey: `establishingShot` 2,213, `map` 764 on both branches). beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
 - alpha: `SceneImages` component (revisions 2 and 3). prod, and beta before 2026-12-09: `images` object on Region (`map`), Location and Area (`establishingShot`). [validator 2026-12-09]
 
 Evidence:

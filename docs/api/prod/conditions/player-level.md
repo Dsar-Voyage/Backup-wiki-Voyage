@@ -19,27 +19,27 @@ Compares the player's character level. Use it to unlock content, change systems 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-level effect changes the level. [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The matching player-level effect changes the level. [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"player-level"`. [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-14]
-- `value`: number, required. [validator 2026-12-14]
+- `type`: `"player-level"`. [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-15]
+- `value`: number, required. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Not tested as a condition. Test: raise the level with the effect and read `greaterThanOrEqual` the next turn. [not yet tested]
-- Related live facts about the effect: v38, prod, Dec 8-9, 2026: `player-level` add 4 and set 25 each showed one Level Up card; lowering the level by trigger kept attributes and spent points (v37, 2026-11-12). [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `greaterThanOrEqual` 2 matched at level 3; `equals` 30 and `>= 2` at level 30. [tested prod v38 2026-12-09]
+- Related live facts about the effect: v38, prod, Dec 8-9, 2026: `player-level` add 4 and set 25 each showed one Level Up card; lowering the level by trigger kept attributes and spent points (v37, 2026-11-12). [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `greaterThanOrEqual` 2 matched at level 3; `equals` 30 and `>= 2` at level 30. [tested prod v38 2026-12-09] [retest due]
 
 Still needs a live test: multiplayer target. [not yet tested]
 
 ### Pitfalls
 
-- In multiplayer, which character's level is read is not tested. [tested prod v38 2026-12-09]
+- In multiplayer, which character's level is read is not tested. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

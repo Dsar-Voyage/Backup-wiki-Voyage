@@ -2,7 +2,7 @@
 title: "Your first world in 30 minutes"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-10
+verified: 2026-12-15
 order: 6
 evidence:
   - "POST /validate of the world after every step (the blank world, then steps 2 to 7 added one at a time) and of the final world, draft and publish stages, prod, beta and alpha, 2026-12-09: all valid with 0 errors and 0 warnings; nothing was saved"
@@ -20,16 +20,19 @@ evidence:
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3); the final world with the v39 place records validated on beta at draft and publish with 0 errors and 0 warnings (Example worlds); Beta patch notes of December 9, 2026 (2.65.0): the v39 layout reached beta"
   - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
   - "POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation"
+  - "Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 and its agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha only with lore, voice and trait-category names and text in Name and Description (otherwise \"WorldLore requires Description.\", \"WorldVoice requires Name.\", \"TraitCategory requires Name.\", game-state.entity.invariant, plus game-state.schema.unknown-field warnings for the old fields); alpha (revision 11) also required Name and Description on NPCType and StoryStart, with DamageAffinities and StartingItems components; Beta patch notes of December 14, 2026 (2.67.0)"
 summary: "A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns."
 ---
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
 
-Each step's world, and the final world, went to the official validator at the draft and publish stages on prod, beta and alpha on December 9, 2026. Every result was valid, with 0 errors and 0 warnings. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
+Each step's world, and the final world, went to the official validator at the draft and publish stages on prod, beta and alpha on December 9, 2026. Every result was valid, with 0 errors and 0 warnings.
+
+> **Note** Production moved to the v39 layout (version 39, compatibility revision 9) on December 15, 2026. The v38 place records in step 3 now fail there, so on every branch use the v39 places from the collapsed section under step 3. With those places, the final world validated on prod, beta and alpha at the draft and publish stages with 0 errors and 0 warnings in the daily refresh of December 15, 2026 ([Example worlds](../examples.html)). On alpha that day, the story start of step 5 also kept its name and description in `Name` and `Description`; the downloadable alpha world has it in that shape. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
 
 ## Before you start
 
 - **A Voyage account with Creator Studio**, and for the API route a Creator API key. Keys are made in Studio, and the key belongs in a file, never in a chat or a script. See [Building a world with an AI agent](../guides/building-with-an-ai-agent.md#keep-the-key-out-of-the-conversation).
-- **Production.** Build on production unless you have a reason not to. Alpha, and beta since its December 9, 2026 update, store places differently (the v39 layout). Their version of step 3 is in a collapsed section under that step. Everything else below is the same there.
+- **Production.** Build on production unless you have a reason not to. All three branches now store places in the v39 layout (alpha and beta since December 9, 2026, production since December 15). That version of step 3 is in a collapsed section under the step. Everything else below is the same there, except the alpha story start noted in step 5.
 - **A text editor**, and Python 3 or `curl` if you use the API.
 
 Each step ends with evidence pills. They mean the same as the badges in every article's evidence list:
@@ -186,8 +189,8 @@ The map has four levels, and each level points at the one above by id:
 
 **Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod, and on beta before it moved to v39, with [`game-state.invariant.area-location-required`](../messages.html#game-state-invariant-area-location-required): "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning [`game-state.invariant.invalid-map`](../messages.html#game-state-invariant-invalid-map) ("outside the local region bounds"); the world still validated.
 
-:::details On alpha and beta: the same four places in the v39 layout
-Alpha and beta store every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026; beta moved to this layout the same day, [Beta, December 9](../beta/changelog.html#r-1580385377896636456)), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See [Region maps: on alpha and beta](../guides/region-maps.md#on-alpha-v39). Production still uses the v38 records above.
+:::details On alpha, beta and (since December 15) production: the same four places in the v39 layout
+Alpha and beta store every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026; beta moved to this layout the same day, [Beta, December 9](../beta/changelog.html#r-1580385377896636456)), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See [Region maps: on alpha and beta](../guides/region-maps.md#on-alpha-v39). Production used the v38 records above until December 15, 2026.
 
 ```json
 "fwRealm1": { "id": "fwRealm1", "components": {
@@ -275,6 +278,8 @@ A [StoryStart](../prod/records/StoryStart.html) needs `name`, `description`, `st
 **In play:** in a December 2026 prod test, a new single-player game showed five setup screens: Singleplayer or Multiplayer, Game Settings, Story Start, Character and Review. The opening scene was turn 0 and the first action was turn 1 ([Story starts](../guides/story-starts.md#before-the-first-turn)). In our v37 test worlds, people named in a start's text were placed in the start area before any trigger ran. We have not rechecked that on v38. What `isDefault` changes on the setup screen is not yet tested.
 
 **Evidence:** [[Validator · prod, beta, alpha · 2026-12-09]] [[Tested in play · prod v38 · 2026-12-09]] [[Tested in play · v37 · Oct 2026]] [[Not yet tested · isDefault]]
+
+**On alpha (December 15, 2026):** the validator wanted the start's `name` and `description` in `Name` `{"name"}` and `Description` `{"text"}` ("StoryStart requires Name."), and starting items in `StartingItems` `{"items"}`; `storyStart`, `locations`, `locationAreas` and the other fields stay on `StoryStart`. See [Record names live in Name and Description](../guides/save-a-world.md#record-names-live-in-name-and-description).
 
 **Most common mistake: leaving out `"Template": {}`.** Every world definition (story starts, premades, triggers, traits, quests and the rest) carries `"Template": {}` in a download. {{template-rule}} The error reads "Entity ... is not a world record or listed by any owner" ([Building and saving a world](../guides/save-a-world.md#validate-before-saving)). This start and the step 7 trigger are among the types that pass without it, so the validator will not always catch the slip. Add it every time.
 

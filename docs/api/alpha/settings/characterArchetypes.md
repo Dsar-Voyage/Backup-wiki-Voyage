@@ -69,7 +69,7 @@ Official default [official]:
 
 ### Shape
 
-An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-14]
+An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-15]
 
 Rules shared by the seed, archetype and encounter maps (validator, all branches, 2026-12-08): every value must be a string (a number or object value, or a list instead of a map, is `game-state.schema.invalid-value`); `{}` validates; removing the key is an error; new entry names validate; a single 60,000-character entry validated at draft and publish, so no per-entry limit was found. [validator 2026-12-08]
 
@@ -87,14 +87,14 @@ Shortened sample of the blank-world shape; not validated as written. The full bl
 
 Not tested yet. The patch notes link archetype sections to generating NPC details (Beta May 7); none of the sources shows the player's character creator reading them. Test: add an archetype with unmistakable traits, generate NPCs in a new game and read their personality text. [not yet tested]
 
-- Round 6 (Dec 9, 2026) did not settle it: one generated NPC (a faction member) showed no archetype field and no brass hand-lamp; new places were not checked for the archetype motif. [tested 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: one generated NPC (a faction member) showed no archetype field and no brass hand-lamp; new places were not checked for the archetype motif. [tested 2026-12-09] [retest due]
 
 ### Pitfalls
 
 - **Using the name `archetypes`.** There is no such key; the three keys are `characterArchetypes`, `locationArchetypes`, `regionArchetypes`. [not yet tested]
-- **Wrong value type** is an error; use strings. [validator 2026-12-14]
-- **Removing the key** is an error; use `{}`. [validator 2026-12-14]
-- **Expecting authored NPCs to use them.** Not shown anywhere; they are for generated NPCs. [validator 2026-12-14]
+- **Wrong value type** is an error; use strings. [validator 2026-12-15]
+- **Removing the key** is an error; use `{}`. [validator 2026-12-15]
+- **Expecting authored NPCs to use them.** Not shown anywhere; they are for generated NPCs. [validator 2026-12-15]
 
 ### Branch notes
 

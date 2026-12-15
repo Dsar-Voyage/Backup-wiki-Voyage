@@ -265,7 +265,14 @@
     for (const [name, fields, limit] of fieldLimits) {
       for (const id of byComponent[name] || []) {
         const r = comp(id, name);
-        if (isObject(r)) for (const f of fields) measure(label(id) + ' ' + code(f), textLen(r[f]), limit);
+        // v39 since 2.67 (and alpha's NPCType): the name and text sit in Name / Description; the limits stayed the same
+        // (POST /validate, 2026-12-15: lore Description.text 4,001 and NPC type Description.text 8,001 fail at publish)
+        const moved = f => f === 'name' ? ['Name', 'name'] : (f === 'text' || f === 'description' ? ['Description', 'text'] : null);
+        if (isObject(r)) for (const f of fields) {
+          const m = moved(f);
+          if (r[f] === undefined && m && isObject(comp(id, m[0]))) measure(label(id) + ' ' + code(m.join('.')), textLen(comp(id, m[0])[m[1]]), limit);
+          else measure(label(id) + ' ' + code(f), textLen(r[f]), limit);
+        }
       }
     }
     for (const [name, limit] of [['StoryStart', 8000], ['NPC', 8000]]) {
@@ -418,7 +425,7 @@
       defaults.map(label), 'Keep ' + code('isDefault: true') + ' on exactly one start.');
     // The blank world's own `Random` start is meant to open anywhere, so it is left out.
     const openStarts = starts.filter(id => isObject(comp(id, 'StoryStart')) && !(Array.isArray(comp(id, 'StoryStart').locations) && comp(id, 'StoryStart').locations.length) &&
-      String(comp(id, 'StoryStart').name || '').trim().toLowerCase() !== 'random');
+      String(comp(id, 'StoryStart').name || (comp(id, 'Name') || {}).name || '').trim().toLowerCase() !== 'random');
     if (openStarts.length) add('recommendation', 'start-locations', plural(openStarts.length, 'story start') + ' with no locations',
       'In a test world, a start with an empty ' + code('locations') + ' list, like the blank world’s ' + code('Random') + ' start, opened in an arbitrary region.',
       openStarts.map(label), 'If the start should open somewhere in particular, give it a curated ' + code('locations') + ' list.');

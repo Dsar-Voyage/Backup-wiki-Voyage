@@ -28,17 +28,17 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). [valida
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): `add` "Salt" and 7 kept separate entries; `remove` "salt" removed only the lowercase entry; `set` ["rope","tar"] replaced the list. Reads are case-sensitive and type-sensitive (7 is not "7"). Same-turn readers did not see the write. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` "Salt" and 7 kept separate entries; `remove` "salt" removed only the lowercase entry; `set` ["rope","tar"] replaced the list. Reads are case-sensitive and type-sensitive (7 is not "7"). Same-turn readers did not see the write. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- A typed `write-boolean` is not visible to other triggers' conditions in the same turn; this has not been tested for arrays, so assume the same until a test says otherwise. [tested prod v38 2026-12-09]
-- Script `storage` arrays count toward the script isolate's object budget; many small arrays raised script kills (0.94 per turn at about 470 KB as small arrays vs 0.24 at about 600 KB as long strings). Pack storage into few objects. [tested prod v38 2026-12-09]
-- A script's direct `storage` write can be lost when a later script in the same phase is killed; a typed effect is not. [tested prod v38 2026-12-09]
+- A typed `write-boolean` is not visible to other triggers' conditions in the same turn; this has not been tested for arrays, so assume the same until a test says otherwise. [tested prod v38 2026-12-09] [retest due]
+- Script `storage` arrays count toward the script isolate's object budget; many small arrays raised script kills (0.94 per turn at about 470 KB as small arrays vs 0.24 at about 600 KB as long strings). Pack storage into few objects. [tested prod v38 2026-12-09] [retest due]
+- A script's direct `storage` write can be lost when a later script in the same phase is killed; a typed effect is not. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-14]
+Same shape on prod, beta and alpha. [validator 2026-12-15]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

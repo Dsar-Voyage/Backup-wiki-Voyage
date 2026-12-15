@@ -20,26 +20,26 @@ Checks whether an array in world storage contains a value. Use it for sets such 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-array` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-array` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"read-array"`. [validator 2026-12-14]
-- `key`: string, required. [validator 2026-12-14]
-- `operator`: `contains`, `notContains`. Required. [validator 2026-12-14]
-- `value`: any, required (the validator lists type `any`). [validator 2026-12-14]
+- `type`: `"read-array"`. [validator 2026-12-15]
+- `key`: string, required. [validator 2026-12-15]
+- `operator`: `contains`, `notContains`. Required. [validator 2026-12-15]
+- `value`: any, required (the validator lists type `any`). [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Not tested yet. Test: add a value with `write-array`, then check `contains` and `notContains` the same turn and the next; try a number, a string and an id as the value; check an unwritten key. [not yet tested]
-- Objects (storage rows and array elements) cost isolate memory; many arrays raise the script-kill risk (see script-kills). [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `contains` is case-sensitive ("salt" and "Salt" are separate entries; "SALT" no match). A number 7 matched a number value but not the string "7". A never-written key matched `notContains`. Same-turn readers did not see that turn's write. [tested prod v38 2026-12-09]
+- Objects (storage rows and array elements) cost isolate memory; many arrays raise the script-kill risk (see script-kills). [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `contains` is case-sensitive ("salt" and "Salt" are separate entries; "SALT" no match). A number 7 matched a number value but not the string "7". A never-written key matched `notContains`. Same-turn readers did not see that turn's write. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- Large storage arrays make scripts die mid-turn in big worlds. Fix: pack data into strings (wiki trigger recipe 9). [tested prod v38 2026-12-09]
+- Large storage arrays make scripts die mid-turn in big worlds. Fix: pack data into strings (wiki trigger recipe 9). [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

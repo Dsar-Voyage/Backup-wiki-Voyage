@@ -6,7 +6,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-15 UT
 
 ### What it is
 
-An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI. [tested prod v38 2026-12-09]
+An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI. [tested prod v38 2026-12-09] [retest due]
 
 ### Where it lives
 
@@ -43,7 +43,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-14]
+`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-15]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -66,19 +66,19 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 ### How it works in play
 
 - Round 5 (2026-12-09, prod v38): with `abilityLearningInterval` 3 and 24 ability points at once, Learn Abilities showed "1 ready". The learn screen said "New discoveries are at least 3 turns apart". After one unlock it stayed at "0 ready" for 5 turns with no countdown. The world had no other eligible ability, so interval vs empty list is unresolved. Points do not equal learn chances.
-Live play, Sep 2026 and Nov 2026 test worlds: every requirement is enforced together (trait, character level, skill); the character panel listed eligible abilities under "Unlockable Abilities" even with 0 ability points; the bonus showed on checks (+8 on one) and was withheld during cooldown. Ability bonuses move the check tier, not the size of a heal (field notes note, v37: "+9999 power" heals the same). [tested prod v38 2026-12-09]
+Live play, Sep 2026 and Nov 2026 test worlds: every requirement is enforced together (trait, character level, skill); the character panel listed eligible abilities under "Unlockable Abilities" even with 0 ability points; the bonus showed on checks (+8 on one) and was withheld during cooldown. Ability bonuses move the check tier, not the size of a heal (field notes note, v37: "+9999 power" heals the same). [tested prod v38 2026-12-09] [retest due]
 
-Live play on a private production test world (v38, Dec 8-9, 2026, round 3): with `abilityLearningInterval` 3, seven ordinary turns gave no learn chance ("Learn Abilities" stayed at 0 ready, 0 ability points); the "Learn Ability" button appears only with an ability point to spend (Prod Dec 5 notes). [tested prod v38 2026-12-09]
+Live play on a private production test world (v38, Dec 8-9, 2026, round 3): with `abilityLearningInterval` 3, seven ordinary turns gave no learn chance ("Learn Abilities" stayed at 0 ready, 0 ability points); the "Learn Ability" button appears only with an ability point to spend (Prod Dec 5 notes). [tested prod v38 2026-12-09] [retest due]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): abilities added by `player-abilities` showed unlocked with a Use button and no tier label. Use applied the ability's own `bonus` (Brace +2), not its tier's bonus (4) or the flat `abilityBonus` (10); right after use the card read "2 turns remaining". A `characterLevel` 10 requirement did not lock an ability added at level 1. `remove` took it off. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): abilities added by `player-abilities` showed unlocked with a Use button and no tier label. Use applied the ability's own `bonus` (Brace +2), not its tier's bonus (4) or the flat `abilityBonus` (10); right after use the card read "2 turns remaining". A `characterLevel` 10 requirement did not lock an ability added at level 1. `remove` took it off. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: tier assignment of AI-learned abilities, `player-abilities` through `satisfyingPlayers`, whether requirements apply to abilities learned in play. [not yet tested]
 
 ### Pitfalls
 
-- Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09]
+- Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09] [retest due]
 - Remove obsolete cost fields from generated abilities (Prod Aug 20 fix). [tested prod]
-- `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested prod v38 2026-12-09]
+- `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

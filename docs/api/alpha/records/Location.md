@@ -75,7 +75,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Alpha: `entryAreaId` (string, area id; survey 316 of 340). A wrong id is an error: `game-state.invariant.location-entry-area` "Entry area ... must be a direct Area child of ...". [validator 2026-12-14]
+Alpha: `entryAreaId` (string, area id; survey 316 of 340). A wrong id is an error: `game-state.invariant.location-entry-area` "Entry area ... must be a direct Area child of ...". [validator 2026-12-15]
 
 Example (the starter location, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -100,39 +100,39 @@ The alpha equivalent, revision 3: `Location: {"entryAreaId": "area0001", "parent
 
 ### How it works in play
 
-Live play on a private production test world (v38, Dec 8-9, 2026): [tested prod v38 2026-12-09]
+Live play on a private production test world (v38, Dec 8-9, 2026): [tested prod v38 2026-12-09] [retest due]
 
-- A location that was known but `hidden` did not appear on the map or in the journal; `location-hidden` set false put it in the journal. Hidden wins over known. [tested prod v38 2026-12-09]
-- One story mention ("whether they know ...") discovered an undiscovered location; the map and journal then showed it. [tested prod v38 2026-12-09]
-- `known-entity` set false on a location the party had already seen changed nothing visible. Use `location-hidden` to take a place away. [tested prod v38 2026-12-09]
-- `location-move` `add` 5 to `x` moved a ship from 40 to 45 and then 50 with the party aboard; a `set` with another `region` plus new `x`, `y` moved it into that region, the party still aboard, and the map showed the new region. [tested prod v38 2026-12-09]
-- `locationDiscoveryXP` (37 in the test) gave 37 XP at the opening (starting location); `known-entity` gave none. [tested prod v38 2026-12-09]
+- A location that was known but `hidden` did not appear on the map or in the journal; `location-hidden` set false put it in the journal. Hidden wins over known. [tested prod v38 2026-12-09] [retest due]
+- One story mention ("whether they know ...") discovered an undiscovered location; the map and journal then showed it. [tested prod v38 2026-12-09] [retest due]
+- `known-entity` set false on a location the party had already seen changed nothing visible. Use `location-hidden` to take a place away. [tested prod v38 2026-12-09] [retest due]
+- `location-move` `add` 5 to `x` moved a ship from 40 to 45 and then 50 with the party aboard; a `set` with another `region` plus new `x`, `y` moved it into that region, the party still aboard, and the map showed the new region. [tested prod v38 2026-12-09] [retest due]
+- `locationDiscoveryXP` (37 in the test) gave 37 XP at the opening (starting location); `known-entity` gave none. [tested prod v38 2026-12-09] [retest due]
 
 Field notes (v37, 2026-10-19): a hidden place could not be reached by name; the engine moves the party only on an exact location name; set hidden state with typed triggers on the first turn rather than in the location data so a start there never begins hidden. [tested v37 2026-10-19] [retest due]
 
-Tester runs (Nov 2026, default display): players saw the location's image, not the area's. [tested 2026-11]
+Tester runs (Nov 2026, default display): players saw the location's image, not the area's. [tested 2026-11] [retest due]
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (alpha place components, see `Place` record, `Discovery` record): [tested alpha v39 2026-12-09] [retest due]
 
 - The same rules held on alpha: an unknown location and a known-but-hidden one were off the map; `known-entity` and `location-hidden` revealed them after the turn; a hide set while the party stood in the location showed only after the party left. [tested alpha]
-- A trip by location name ("I travel to Saltglass Cave.") ended in that location's entry area. Both such trips went to one-area locations, so this does not yet show `entryAreaId` winning over other areas. [tested prod v38 2026-12-09]
-- `location-move` wrote the location's `Transform.position` and `Location.parentRegion` in the save. [tested prod v38 2026-12-09]
-- `CircleCollider2D` radius 1 and 3 drew the same dot; the location's `NPCLevelRange` set the level of NPCs created there; its `Description` reached the narrator and its `Secrets` surfaced as clues. [tested prod v38 2026-12-09]
-- The server added `Order` and an empty `MemoryEmbedding` component to each location in the save. [tested prod v38 2026-12-09]
+- A trip by location name ("I travel to Saltglass Cave.") ended in that location's entry area. Both such trips went to one-area locations, so this does not yet show `entryAreaId` winning over other areas. [tested prod v38 2026-12-09] [retest due]
+- `location-move` wrote the location's `Transform.position` and `Location.parentRegion` in the save. [tested prod v38 2026-12-09] [retest due]
+- `CircleCollider2D` radius 1 and 3 drew the same dot; the location's `NPCLevelRange` set the level of NPCs created there; its `Description` reached the narrator and its `Secrets` surfaced as clues. [tested prod v38 2026-12-09] [retest due]
+- The server added `Order` and an empty `MemoryEmbedding` component to each location in the save. [tested prod v38 2026-12-09] [retest due]
 - Probe (POST /validate, prod, round 6, Dec 9, 2026): `radius` 2.5 is valid; 0 and -1 are valid with warning `game-state.invariant.invalid-map` ("radius must be a positive finite number"); "5" and null are errors. `complexityType` is one of `simple`, `complex`, `wilderness`; `detailType` one of `basic`, `detailed`; `entryAreaId` on prod draws `schema.unknown-field` (alpha only). [validator 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `Location.factions` discovered its faction when the party arrived (card "Faction Update: You've discovered the faction"). [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `location-image` with a short `uploads/<uid>/<file>` value showed as the location's card and background (stored as the full link). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `Location.factions` discovered its faction when the party arrived (card "Faction Update: You've discovered the faction"). [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `location-image` with a short `uploads/<uid>/<file>` value showed as the location's card and background (stored as the full link). [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: `Location.radius` in play, what `complexityType` and `detailType` change (one indirect alpha observation in `DetailGeneration` record), travel into a non-entry area of another location. [not yet tested]
 
 ### Pitfalls
 
-- If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."): the start becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-14]
-- `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. Use the id, not the name. `z` is unknown. [validator 2026-12-14]
-- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-14]
+- If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... is hidden ..."): the start becomes hidden after the party leaves unless a trigger reveals it. [validator 2026-12-15]
+- `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y`, `region`; with none it fails `game-state.schema.invalid-value`. Use the id, not the name. `z` is unknown. [validator 2026-12-15]
+- Wrong ids in `location-hidden`, `known-entity`, `location-move` are warnings (`invalid-reference`), so check warnings. [validator 2026-12-15]
 - Area names must be unique across the world (field notes v37). [tested v37] [retest due]
-- Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-14]
-- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See `Transform` record. [validator 2026-12-14]
+- Prod `region` required: a missing one fails at the schema level; on alpha (revision 2) a missing parent is a warning ("needs a containing Region"). [validator 2026-12-15]
+- Alpha revision 3: a read-back location with a `Transform` position fails `POST /validate` with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). See `Transform` record. [validator 2026-12-15]
 
 ### Branch notes
 

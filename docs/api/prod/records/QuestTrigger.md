@@ -21,7 +21,7 @@ A quest trigger is a rule that moves a quest forward: conditions on one side, ef
 
 ### Shape
 
-The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-14]
+The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-15]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -48,20 +48,20 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
-Tested as a record once (round 6, below). The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see `Quest` record. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [tested prod v38 2026-12-09]
+Tested as a record once (round 6, below). The effects it carries (`quest-accept`, `quest-init`, `quest-plan`, `quest-complete`) were tested through `TriggerDefinition` on a private prod world (v38, Dec 8-9, 2026); see `Quest` record. Test next: a quest trigger with `quest-objective-complete` firing on a `story` condition, and whether a server-regenerated trigger duplicates it. [tested prod v38 2026-12-09] [retest due]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): a `QuestTrigger` whose only condition was an action keyword fired `lose-game` and ended the game the same turn ("You Lost" banner, the `lose` text's closing sentence as the last line); the State Editor named the quest trigger under the party's End Game State. A second quest trigger (QT-FIRE, gated on `quest-status` accepted) did not fire because its quest was already completed, which settles nothing. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): a `QuestTrigger` whose only condition was an action keyword fired `lose-game` and ended the game the same turn ("You Lost" banner, the `lose` text's closing sentence as the last line); the State Editor named the quest trigger under the party's End Game State. A second quest trigger (QT-FIRE, gated on `quest-status` accepted) did not fire because its quest was already completed, which settles nothing. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- Missing `Template` fails as an unowned entity. [validator 2026-12-14]
-- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-14]
-- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested prod v38 2026-12-09]
-- Saving from an older layout once stored quest triggers empty. [tested prod v38 2026-12-09]
+- Missing `Template` fails as an unowned entity. [validator 2026-12-15]
+- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-15]
+- Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested prod v38 2026-12-09] [retest due]
+- Saving from an older layout once stored quest triggers empty. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-14]
+- Same on all branches. [validator 2026-12-15]
 
 Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.

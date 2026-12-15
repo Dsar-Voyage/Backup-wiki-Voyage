@@ -180,6 +180,9 @@
       "creator_studio_read_files": {
         "api": "GET /worlds/{shortId}"
       },
+      "creator_studio_respond_to_playtest_confirmation": {
+        "excluded": "studio_only"
+      },
       "creator_studio_stream": {
         "excluded": "server_event"
       },
@@ -214,6 +217,14 @@
     "voyageCreatorWorldSeries": {
       "api": "/worlds/{shortId}/analytics/series",
       "studio": "series"
+    },
+    "voyageCreatorWorldAiCostSeries": {
+      "api": "/worlds/{shortId}/analytics/ai-cost-series",
+      "studio": "ai-cost-series"
+    },
+    "voyageCreatorWorldAiTasks": {
+      "api": "/worlds/{shortId}/analytics/ai-tasks",
+      "studio": "ai-tasks"
     }
   },
   "info": {
@@ -372,6 +383,29 @@
             "minLength": 1,
             "maxLength": 200
           },
+          "fromFeedback": {
+            "type": "object",
+            "required": [
+              "feedbackId"
+            ],
+            "properties": {
+              "feedbackId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "after",
+                  "before"
+                ],
+                "default": "after"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Continue a single-player feedback snapshot. Omit storyStartName and pass empty traitNames. Tester entries choose the number of independent copies."
+          },
           "traitNames": {
             "type": "array",
             "maxItems": 48,
@@ -379,7 +413,18 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 200
-            }
+            },
+            "description": "Traits the tester starts with. A trait category holding one of these keeps exactly the named traits; other categories get the first traits that fit, up to their limit."
+          },
+          "emptyTraitCategories": {
+            "type": "array",
+            "maxItems": 48,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Trait categories the tester's character leaves empty, by name, or by ID when another category shares the name."
           },
           "testers": {
             "type": "array",
@@ -833,7 +878,15 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "description": "testerIndex, turn, level, action, story, and optional testerNote."
+                  "description": "testerIndex, turn, level, action, story, and optional testerNote and location (where the party was when the turn ended, broadest first, like \"Realm › Region › Location › Area\")."
+                }
+              },
+              "testerStates": {
+                "type": "array",
+                "description": "Each tester's character at the end of the run. Absent on runs from before it was kept.",
+                "items": {
+                  "type": "object",
+                  "description": "testerIndex, level, optional location, traits, resources (name, current, optional max), attributes (name, value), trained skills (name, level), items (name, quantity), and quests (name, status, optional step while accepted)."
                 }
               },
               "averageStoryWords": {
@@ -1139,6 +1192,17 @@
                 "type": "null"
               }
             ]
+          },
+          "aiCost": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VoyageCreatorAiCost"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its paying players' Voyage AI cost over the calendar month ending on the newest closed day, as\na share of the Voyage revenue they brought in, against worlds with 20+ paying players over\nthat month. Lower is cheaper: percentile is still higher-is-better (1 = the cheapest). Null while\nthe aiCost section is off."
           }
         }
       },
@@ -1284,6 +1348,65 @@
           },
           "days8To28": {
             "$ref": "#/components/schemas/VoyageCreatorRankedValue"
+          }
+        }
+      },
+      "VoyageCreatorAiCost": {
+        "type": "object",
+        "description": "A world's rolling-month AI cost share and its standing, read from one day of the mart.",
+        "required": [],
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "percent_rank within the pool, 0 to 1, higher is better (1 = the cheapest)."
+          },
+          "poolP25": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "poolP75": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asOf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The last day (UTC) of the rolling month; null before the mart has a day."
           }
         }
       },
@@ -1788,7 +1911,7 @@
                 "type": "null"
               }
             ],
-            "description": "Other players' hours the score did not count: public-server rooms, players on the paid-plan\ndemo and play past each player's monthly cap (raw minus credited hours)."
+            "description": "Other players' hours the score did not count: public-server rooms, players on the paid-plan\ndemo or a trial, and play past each player's monthly cap (raw minus credited hours)."
           }
         }
       },
@@ -1840,7 +1963,8 @@
           "NewAccounts",
           "DailyPlayers",
           "DailyHours",
-          "Starts"
+          "Starts",
+          "AiCost"
         ]
       },
       "VoyageCreatorSeriesPoint": {
@@ -1872,7 +1996,7 @@
                 "type": "null"
               }
             ],
-            "description": "The quartiles of that day's pool (published worlds with 20+ weekly players that day), the\n\"Average range\". Null for weekly players and new accounts, which are not ranked."
+            "description": "The quartiles of that day's pool (published worlds with 20+ weekly players that day; for\nAiCost, worlds with 20+ paying players over the rolling month ending that day), the \"Average\nrange\". Null for weekly players and new accounts, which are not ranked."
           },
           "poolP75": {
             "anyOf": [
@@ -1883,6 +2007,105 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "VoyageCreatorAiTasks": {
+        "type": "object",
+        "description": "A world's paid AI cost by AI task over the rolling month ending on asOf.",
+        "required": [
+          "asOf",
+          "tasks"
+        ],
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "description": "The last day (UTC) of the rolling month, the newest day the task mart has built."
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoyageCreatorAiTask"
+            }
+          }
+        }
+      },
+      "VoyageCreatorAiTask": {
+        "type": "object",
+        "description": "One AI task's part of a world's paid AI cost over the rolling month.",
+        "required": [
+          "task",
+          "share",
+          "sections"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "The engine task name (generateStory, TTS, …)."
+          },
+          "share": {
+            "type": "number",
+            "description": "Its share of the world's paid AI cost, 0 to 1."
+          },
+          "averageShare": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The average share of this task across worlds with 20+ paying players over the same month,\ncounting a world without it as 0. Null when there is no such world."
+          },
+          "sections": {
+            "$ref": "#/components/schemas/VoyageCreatorAiTaskSections"
+          }
+        }
+      },
+      "VoyageCreatorAiTaskSections": {
+        "type": "object",
+        "description": "Prompt tokens the task sent over the month, by section.",
+        "required": [
+          "creatorInstructions",
+          "baseInstructions",
+          "state",
+          "config",
+          "memory",
+          "summary",
+          "story",
+          "other"
+        ],
+        "properties": {
+          "creatorInstructions": {
+            "type": "number",
+            "description": "The world's own AI instructions for the task."
+          },
+          "baseInstructions": {
+            "type": "number",
+            "description": "The engine's instructions for the task."
+          },
+          "state": {
+            "type": "number",
+            "description": "Game and world state: characters, places, items."
+          },
+          "config": {
+            "type": "number",
+            "description": "Settings: world settings and guidance sent as config messages, such as game mode and damage types. Safety text inside a task's own instructions counts as base instructions."
+          },
+          "memory": {
+            "type": "number",
+            "description": "Memories picked for the turn."
+          },
+          "summary": {
+            "type": "number"
+          },
+          "story": {
+            "type": "number",
+            "description": "Recent story turns."
+          },
+          "other": {
+            "type": "number"
           }
         }
       },
@@ -2042,7 +2265,7 @@
           "initialGameState": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+            "description": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
           }
         }
       },
@@ -2081,7 +2304,7 @@
           "initialGameState": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+            "description": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
           },
           "isLocked": {
             "type": "boolean",
@@ -2158,7 +2381,7 @@
               "initialGameState": {
                 "type": "object",
                 "additionalProperties": true,
-                "description": "Creator-editable V38 state. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with the authored fields inside its type component. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to exactly one Location through Location.areas ({ \"<areaId>\": true }). An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
+                "description": "Creator-editable GameState. Use createWorldEntity for new records. Display names may repeat. In a full document, store each record as entities[id] = { id, components: { <Type>: data } }, with authored fields in their owning components. Place roles carry only type-specific fields, while Name, Description, and Transform hold shared data. Use the store key for references. The server fills an omitted id from its key. Preserve existing IDs. In a replacement, a new entity may use any unused key. A key matching ^[A-Za-z0-9_-]{8}$ is kept; the server replaces any other with a generated ID, updates the references sent with it, and returns the mapping as data.entityIds. Each Area belongs to a Location through Area.parentLocation. An optional Order component ({ \"order\": number }) sets list position. Omitting it preserves the stored position. The server manages Template and Archived markers. Downloads use the current format. For historical uploads, keep the original heroesVersion and compatibilityRevision so the server can convert them. Game mode presets live at initialGameState.entities[id].components.GameMode and can set difficulty and guide story generation, NPC behavior, and Ask the Narrator. Custom dialogue voices live at initialGameState.entities[id].components.WorldVoice, with their display name in components.Name on the same entity. Assign one to an NPC or premade character by setting worldVoiceId to the WorldVoice entity ID. A voice with exposeInCharacterCreation enabled appears in the player voice picker."
               }
             }
           }
@@ -3474,7 +3697,7 @@
         ],
         "summary": "Create a world entity with a server-assigned ID",
         "operationId": "createWorldEntity",
-        "description": "Create one record from its authored fields. Display names may repeat within or across types. The server builds the entity, links an Area to its Location, and returns a unique data.id for references. Use the returned ETag for the next create.",
+        "description": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `TraitCategory`: required `Name`; optional `Description`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create.",
         "parameters": [
           {
             "name": "shortId",
@@ -3520,8 +3743,21 @@
                         "const": "Area"
                       }
                     },
-                    "required": [
-                      "locationId"
+                    "anyOf": [
+                      {
+                        "required": [
+                          "locationId"
+                        ]
+                      },
+                      {
+                        "properties": {
+                          "data": {
+                            "required": [
+                              "parentLocation"
+                            ]
+                          }
+                        }
+                      }
                     ]
                   },
                   {
@@ -3568,7 +3804,7 @@
                   "locationId": {
                     "type": "string",
                     "minLength": 1,
-                    "description": "For Area, the entity ID of its owning Location."
+                    "description": "For Area, an alternative to data.parentLocation."
                   },
                   "data": {
                     "type": "object",
@@ -3583,6 +3819,16 @@
                       "vulnerabilities": [],
                       "resistances": [],
                       "immunities": []
+                    }
+                  },
+                  "components": {
+                    "type": "object",
+                    "description": "The type’s other components, keyed by component name, each holding that component’s fields without id. The type component itself goes in data.",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "id": false
+                      }
                     }
                   }
                 }
@@ -3634,7 +3880,7 @@
             }
           },
           "400": {
-            "description": "invalid_request: unknown component (the message lists valid names), an entity-shaped body, an id in data, an unexpected field, or a missing or unknown Area locationId. invalid_game_state: the record fails the schema check; the message names the failing paths. invalid_revision: If-Match is not a quoted revision."
+            "description": "invalid_request: unknown component (the message lists valid names), an id in the body or data, a components entry that is the type component or not a component a creator can add, an unexpected field, or a missing or unknown Area locationId. invalid_game_state: the record fails the schema check; the message names the failing paths. invalid_revision: If-Match is not a quoted revision."
           },
           "409": {
             "$ref": "#/components/responses/StudioVersionMismatch"
@@ -3692,12 +3938,63 @@
                   {
                     "required": [
                       "path"
-                    ]
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "component"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "locationId"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "required": [
+                      "component",
+                      "locationId"
+                    ],
+                    "properties": {
+                      "component": {
+                        "const": "Area"
+                      }
+                    },
+                    "not": {
+                      "required": [
+                        "path"
+                      ]
+                    }
                   },
                   {
                     "required": [
                       "component"
-                    ]
+                    ],
+                    "properties": {
+                      "component": {
+                        "not": {
+                          "const": "Area"
+                        }
+                      }
+                    },
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "path"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "locationId"
+                          ]
+                        }
+                      ]
+                    }
                   }
                 ],
                 "properties": {
@@ -3708,7 +4005,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Object path within initialGameState, for example [\"entities\", \"V9gMc4Qr\", \"components\", \"Location\", \"areas\"]."
+                    "description": "Object path within initialGameState, such as a visible settings object."
                   },
                   "component": {
                     "type": "string",
@@ -3734,9 +4031,14 @@
                       "QuestTrigger",
                       "TriggerDefinition",
                       "NarrativeEvent",
-                      "WorldVoice"
+                      "WorldVoice",
+                      "Area"
                     ],
-                    "description": "Component name of a world list, for example NPC or Location. Quest, Trait, Arc, QuestTrigger and NarrativeEvent order the world definitions (entities with Template). Areas belong to locations: reorder them with path [\"entities\", \"<locationId>\", \"components\", \"Location\", \"areas\"]."
+                    "description": "Component name of a world list, for example NPC or Location. Quest, Trait, Arc, QuestTrigger and NarrativeEvent order the world definitions (entities with Template). For Area, also send locationId."
+                  },
+                  "locationId": {
+                    "type": "string",
+                    "description": "Parent Location ID when component is Area."
                   },
                   "keys": {
                     "type": "array",
@@ -3995,6 +4297,178 @@
                           "items": {
                             "$ref": "#/components/schemas/VoyageCreatorSeries"
                           }
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "shortId": {
+                              "type": "string"
+                            },
+                            "published": {
+                              "const": false
+                            },
+                            "unavailableReason": {
+                              "const": "not_published"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_range: malformed or excessive date range; invalid_analytics_view: unknown view or invalid chartDays"
+          },
+          "403": {
+            "description": "analytics_not_enabled: Creator Analytics is not available for this account yet"
+          },
+          "404": {
+            "description": "World not found or not owned by the caller"
+          },
+          "429": {
+            "description": "Rate limited; analytics reads share the per-account costly limit"
+          },
+          "503": {
+            "description": "analytics_unavailable: the analytics store could not be read. Nothing is returned as zeros; retry after Retry-After."
+          }
+        }
+      }
+    },
+    "/worlds/{shortId}/analytics/ai-cost-series": {
+      "get": {
+        "operationId": "getCreatorWorldDashboardAiCostSeries",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "summary": "Dashboard AI cost series for an owned world",
+        "description": "The dashboard chart's AI cost series (metric AiCost): per completed UTC day, the world's AI cost over the calendar month ending that day as a share of the Voyage revenue its paying players brought in, with the quartiles of worlds with 20+ paying players over that month. chartDays is 30, 60 or 90; defaults to 30. Null while kpiChart or the aiCost section is off or the lake is absent. Unpublished worlds return the not_published state documented on /analytics/dashboard.",
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chartDays",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                30,
+                60,
+                90
+              ],
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dashboard AI cost series",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/VoyageCreatorSeries"
+                          }
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "shortId": {
+                              "type": "string"
+                            },
+                            "published": {
+                              "const": false
+                            },
+                            "unavailableReason": {
+                              "const": "not_published"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_range: malformed or excessive date range; invalid_analytics_view: unknown view or invalid chartDays"
+          },
+          "403": {
+            "description": "analytics_not_enabled: Creator Analytics is not available for this account yet"
+          },
+          "404": {
+            "description": "World not found or not owned by the caller"
+          },
+          "429": {
+            "description": "Rate limited; analytics reads share the per-account costly limit"
+          },
+          "503": {
+            "description": "analytics_unavailable: the analytics store could not be read. Nothing is returned as zeros; retry after Retry-After."
+          }
+        }
+      }
+    },
+    "/worlds/{shortId}/analytics/ai-tasks": {
+      "get": {
+        "operationId": "getCreatorWorldDashboardAiTasks",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "summary": "Dashboard AI cost by task for an owned world",
+        "description": "The dashboard's AI cost breakdown: asOf, the last day of the rolling month it covers, and per AI task, largest first, its share of the world's paid AI cost over that month, the average share across worlds with 20+ paying players, and the prompt tokens it sent by section. Null while the aiCost section is off or the lake is absent. Unpublished worlds return the not_published state documented on /analytics/dashboard.",
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dashboard AI tasks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/VoyageCreatorAiTasks"
                         },
                         {
                           "type": "null"

@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_sources import BRANCHES, ROOT, call, write  # noqa: E402
-from wiki_common import article_example, example_document  # noqa: E402
+from wiki_common import article_example, example_document, named_roles  # noqa: E402
 
 
 def trigger(name, conditions, effects, recurring=False, script=None):
@@ -142,10 +142,11 @@ def validate(base, key, igs, stage):
 
 
 def document(branch, feature):
-    """The exact document validated: blank world (+ starter records unless base is "blank") + settings + the example's records."""
+    """The exact document validated: blank world (+ starter records unless base is "blank") + settings + the example's records,
+    converted to the branch's Name / Description layout (the starter's named_components)."""
     world = json.loads((ROOT / "skeleton" / branch / "world.json").read_text(encoding="utf-8"))
     starter = json.loads((ROOT / "sources" / branch / "examples" / "starter.json").read_text(encoding="utf-8"))
-    return example_document(world["initialGameState"], starter["entities"], feature)
+    return example_document(world["initialGameState"], starter["entities"], feature, named_roles(starter))
 
 
 def main():

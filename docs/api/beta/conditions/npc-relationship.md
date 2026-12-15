@@ -20,29 +20,29 @@ Compares an NPC's relationship score toward the player (range -100 to 100). Use 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"npc-relationship"`. [validator 2026-12-14]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-14]
-- `value`: number, required. Scores run from -100 to 100. [validator 2026-12-14]
+- `type`: `"npc-relationship"`. [validator 2026-12-15]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-15]
+- `value`: number, required. Scores run from -100 to 100. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
-- Live facts about the score (v38, prod, Dec 8-9, 2026, effect side): `npc-relationship` set 150 stored 100 and set -150 stored -100. [tested prod v38 2026-12-09]
-- Sep 2026 play: a trigger's `npc-relationship` effect and the engine's own update can land on the same turn; the turn summary lists a relationship line only when the engine moves the score. [tested 2026-09]
-- A trigger that targeted an NPC by id still worked after the player renamed the NPC (`npc-relationship` +5 applied). [tested prod v38 2026-12-09]
+- Live facts about the score (v38, prod, Dec 8-9, 2026, effect side): `npc-relationship` set 150 stored 100 and set -150 stored -100. [tested prod v38 2026-12-09] [retest due]
+- Sep 2026 play: a trigger's `npc-relationship` effect and the engine's own update can land on the same turn; the turn summary lists a relationship line only when the engine moves the score. [tested 2026-09] [retest due]
+- A trigger that targeted an NPC by id still worked after the player renamed the NPC (`npc-relationship` +5 applied). [tested prod v38 2026-12-09] [retest due]
 - Not tested: the typed condition itself. Test: set a score by effect and read the condition on the same and the next turn. [not yet tested]
-- Tested (v38, prod, round 6, Dec 9, 2026): after `npc-relationship` `set` 33, a same-turn reader did not see 33; next-turn readers matched the stored values (50, 13). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): after `npc-relationship` `set` 33, a same-turn reader did not see 33; next-turn readers matched the stored values (50, 13). [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- Reading stage names with this condition; use `npc-relationship-stage` condition for names. [tested prod v38 2026-12-09]
-- The old `relationship` field fails as `runtime-only-field`; use `initialRelationship` for the start and this condition to read. [validator 2026-12-14]
+- Reading stage names with this condition; use `npc-relationship-stage` condition for names. [tested prod v38 2026-12-09] [retest due]
+- The old `relationship` field fails as `runtime-only-field`; use `initialRelationship` for the start and this condition to read. [validator 2026-12-15]
 
 ### Branch notes
 

@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/schema.json",
-  "title": "Voyage world document, alpha (V39 rev 9)",
+  "title": "Voyage world document, alpha (V39 rev 11)",
   "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-alpha.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-14). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
-    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-14)",
+    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-15)",
     "settings and their defaults": "The official blank world for this branch",
-    "record required fields and types in required": "Empty-record validator probes, 2026-12-14",
-    "enum": "Validator answers (allowed values), 2026-12-14",
+    "record required fields and types in required": "Empty-record validator probes, 2026-12-15",
+    "enum": "Validator answers (allowed values), 2026-12-15",
     "record field types, examples and x-seen-in": "Field survey of 2 real worlds read through this branch’s host; examples are values seen, not a complete list",
-    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-14",
+    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-15",
     "Template rule and x-template-required": "POST /validate with Template dropped from one record per type, draft and publish (sources/alpha/examples/template.json)",
     "id": "Official OpenAPI (8-character keys are kept) and the official blank world (stock ids)",
     "descriptions": "The wiki’s reference notes (see each page’s evidence)"
@@ -460,38 +460,11 @@
       },
       "NPCType": {
         "type": "object",
-        "properties": {
-          "description": {
-            "type": "string",
-            "x-seen-in": 99,
-            "description": "An empty string validated. 8,000 characters at publish (`game-state.limit.npc-type-description`)."
-          },
-          "immunities": {
-            "type": "array",
-            "x-seen-in": 99
-          },
-          "name": {
-            "type": "string",
-            "x-seen-in": 99
-          },
-          "resistances": {
-            "type": "array",
-            "x-seen-in": 99
-          },
-          "vulnerabilities": {
-            "type": "array",
-            "x-seen-in": 99,
-            "description": "Damage types, lowercase (`\"Fire\"` drew a warning listing `arcane`, `bludgeoning`, `dark`, `fire` ...)."
-          }
-        },
-        "required": [
-          "description",
-          "immunities",
-          "name",
-          "resistances",
-          "vulnerabilities"
-        ],
         "description": "An NPC type is a kind of character (Townsfolk, Sea Wraith). It gives every NPC of that kind a damage profile (vulnerabilities, resistances, immunities) and a default `successBonus`. Everything else about a character belongs on the NPC.",
+        "x-required-companions": [
+          "NPCType requires Name.",
+          "NPCType requires Description."
+        ],
         "additionalProperties": true
       },
       "Resource": {
@@ -636,17 +609,13 @@
       "StoryStart": {
         "type": "object",
         "properties": {
-          "description": {
-            "type": "string",
-            "x-seen-in": 112
-          },
           "isDefault": {
             "type": "boolean",
-            "x-seen-in": 112
+            "x-seen-in": 115
           },
           "locationAreas": {
             "type": "array",
-            "x-seen-in": 112,
+            "x-seen-in": 115,
             "items": {
               "type": "string",
               "description": "A record id (Area)."
@@ -654,24 +623,20 @@
           },
           "locations": {
             "type": "array",
-            "x-seen-in": 112,
+            "x-seen-in": 115,
             "description": "Empty = chance (the `Random` start opened in an arbitrary region).",
             "items": {
               "type": "string",
               "description": "A record id (Location)."
             }
           },
-          "name": {
-            "type": "string",
-            "x-seen-in": 112
-          },
           "questGenerationGuidance": {
             "type": "string",
-            "x-seen-in": 111
+            "x-seen-in": 114
           },
           "startingPartyNPCs": {
             "type": "array",
-            "x-seen-in": 109,
+            "x-seen-in": 112,
             "items": {
               "type": "string",
               "description": "A record id (NPC)."
@@ -679,7 +644,7 @@
           },
           "startingQuests": {
             "type": "array",
-            "x-seen-in": 110,
+            "x-seen-in": 113,
             "items": {
               "type": "string",
               "description": "A record id (Quest)."
@@ -687,18 +652,20 @@
           },
           "storyStart": {
             "type": "string",
-            "x-seen-in": 112,
+            "x-seen-in": 115,
             "description": "Guidance for the opening the AI writes."
           }
         },
         "required": [
-          "description",
           "locationAreas",
           "locations",
-          "name",
           "storyStart"
         ],
         "description": "A story start is an opening a player picks when a game begins. It names the starting locations and areas, the guidance for the opening scene, and can add starting quests, party NPCs and items. It can also carry a fixed written opening.",
+        "x-required-companions": [
+          "StoryStart requires Name.",
+          "StoryStart requires Description."
+        ],
         "additionalProperties": true
       },
       "GameMode": {
@@ -1154,7 +1121,7 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 2129
+            "x-seen-in": 2133
           },
           "phase": {
             "type": "string",
@@ -1163,7 +1130,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2129
+            "x-seen-in": 2133
           },
           "scope": {
             "type": "string",
@@ -1175,7 +1142,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1194,
+            "x-seen-in": 1198,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },
@@ -3395,12 +3362,12 @@
       },
       "compatibilityRevision": {
         "type": "number",
-        "default": 9,
+        "default": 11,
         "description": "Document version field. Never edit it by hand."
       }
     },
     "condition": {
-      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-14).",
+      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-15).",
       "type": "object",
       "required": [
         "type"
@@ -4407,7 +4374,7 @@
       ]
     },
     "effect": {
-      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-14).",
+      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-15).",
       "type": "object",
       "required": [
         "type"

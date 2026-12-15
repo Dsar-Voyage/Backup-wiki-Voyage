@@ -27,15 +27,15 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): the line above the action box reads "Objective: ..."; only one line shows, and the party step replaced the quest's step. With `source: "narrative-event"` it showed an "Open active quest" button, was stored under Party > Next Step > Text, and stayed after the event ended. `quest-next-step-clear` also removed it. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): the line above the action box reads "Objective: ..."; only one line shows, and the party step replaced the quest's step. With `source: "narrative-event"` it showed an "Open active quest" button, was stored under Party > Next Step > Text, and stayed after the event ended. `quest-next-step-clear` also removed it. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: length limits in play. [not yet tested]
 
 ### Pitfalls
 
-- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-14]
-- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-14]
-- **No quest link.** It does not tie to a quest; a quest's own next step needs `quest-next-step-set` with a `questId`. [tested prod v38 2026-12-09]
+- **Both fields are required;** leaving out `source` or `text` fails the shape. [validator 2026-12-15]
+- **No text length limit was probed** for this field; keep the line short and test long text before relying on it. [validator 2026-12-15]
+- **No quest link.** It does not tie to a quest; a quest's own next step needs `quest-next-step-set` with a `questId`. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

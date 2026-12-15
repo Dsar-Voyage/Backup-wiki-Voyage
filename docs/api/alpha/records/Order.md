@@ -26,20 +26,20 @@ Reorder call (from the agent guide; not called by the wiki): `PATCH /worlds/{sho
 
 ## How it works in play
 
-Live play on a private production test world (v38, Dec 8-9, 2026): three planning-phase triggers given `Order` 1, 2 and 3 (placed in the file in reverse) ran 1, 2, 3 on two turns. The full-document save renumbered `Order` and stored the records in that order. Player setup lists game modes and trait categories in the order set in Studio (Prod Sep 28 notes). [tested prod v38 2026-12-09]
+Live play on a private production test world (v38, Dec 8-9, 2026): three planning-phase triggers given `Order` 1, 2 and 3 (placed in the file in reverse) ran 1, 2, 3 on two turns. The full-document save renumbered `Order` and stored the records in that order. Player setup lists game modes and trait categories in the order set in Studio (Prod Sep 28 notes). [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: the PATCH order endpoint and area ordering. [not yet tested]
 
 ## Pitfalls
 
-- Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested prod v38 2026-12-09]
-- Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested prod v38 2026-12-09]
+- Omitting `Order` from an existing record keeps its position; omitting it from a new one puts it after the sorted records. [tested prod v38 2026-12-09] [retest due]
+- Before v38, a trigger listed before the trigger that changed its source value lagged one tick; list sources first. [tested prod v38 2026-12-09] [retest due]
 - Previously published worlds need a republish to use new game-mode ordering (Alpha Sep 23 note). [tested alpha]
-- Arrays are not reorder targets; integer-key objects must stay ascending. [tested prod v38 2026-12-09]
+- Arrays are not reorder targets; integer-key objects must stay ascending. [tested prod v38 2026-12-09] [retest due]
 
 ## Branch notes
 
-- Same marker on all branches; area ordering differs (see Shape). [validator 2026-12-14]
+- Same marker on all branches; area ordering differs (see Shape). [validator 2026-12-15]
 
 Evidence:
 - Official agent guide "JSON key order" and OpenAPI `PATCH /worlds/{shortId}/order`, all branches, fetched Dec 8, 2026.

@@ -16,10 +16,11 @@ A skill is something a character can be trained in (athletics, persuasion). It i
 ### Fields
 
 - <a id="f-record-Skill-attribute"></a>`attribute` (string; required [validator]; seen in 250 surveyed records [survey]): Must be one of `attributeSettings.attributeNames`, exact case; `"Dexterity"` or `"luck"` -> `game-state.invariant.invalid-choice`.
-- <a id="f-record-Skill-description"></a>`description` (string; required [validator]; seen in 250 surveyed records [survey])
-- <a id="f-record-Skill-name"></a>`name` (string; required [validator]; seen in 250 surveyed records [survey]): An empty string validated.
-- <a id="f-record-Skill-startingItems"></a>`startingItems` (array; required [validator]; seen in 250 surveyed records [survey]): Bad id = warning.
 - <a id="f-record-Skill-type"></a>`type` (string; required [validator]; seen in 250 surveyed records [survey]): Any string validated. Blank world uses `utility`; `skillSettings.skillTypeDifficultyBonus` has keys `none`, `magic`, `combat`, `utility`.
+- <a id="f-record-Skill-name"></a>`name` (string; optional): An empty string validated.
+- <a id="f-record-Skill-description"></a>`description` (string; optional)
+- <a id="f-record-Skill-startingItems"></a>`startingItems` (`[{ item, quantity }]`; optional): Bad id = warning.
+- Required companion components: Skill requires Name.; Skill requires Description. [validator]
 
 ### Shape
 
@@ -45,28 +46,28 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
-Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1-4): [tested prod v38 2026-12-09]
+Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1-4): [tested prod v38 2026-12-09] [retest due]
 
-- The check record held only the skill, difficulty, tier reached and modifiers ("athletics 6", "strength -5" for an attribute of 8); no roll or score was shown. [tested prod v38 2026-12-09]
-- A skill level-up gave character XP equal to `charXPPerSkillLevel` x new skill level + 125 (7 x 7 + 125 = 174; 500 x 7 + 125 = 3,625; 500 x 8 + 125 = 4,125); a skill raised by a `player-skill` trigger gave none. [tested prod v38 2026-12-09]
-- A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); Learn gave 200 XP and started it at 0 of 100 skill XP; level 7 then needed 140. When the card appears is not settled (10 turns at level 1 never brought it; at level 25 it came on the second athletics turn). [tested prod v38 2026-12-09]
-- `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not. [tested prod v38 2026-12-09]
-- An equipped item's skill bonus counted toward the skill level. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): a skill raised by a trigger counted as trained (Trained Skills, "0/100 XP", "+5 from Climbing Gloves"). Skill XP to the next level read 100 at level 1 and 180 at level 3. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): with `newSkillGenerationEnabled` false, only authored skills were offered in "New skill unlocked" cards across games (a light check). [tested prod v38 2026-12-09]
-- Round 6 (Dec 9, 2026) did not settle it: a Tide Magic check (type magic, `skillTypeDifficultyBonus.magic` 30) showed wisdom -5 and tide magic 3, Mixed Results; no +30 and no score were visible. [tested prod v38 2026-12-09]
+- The check record held only the skill, difficulty, tier reached and modifiers ("athletics 6", "strength -5" for an attribute of 8); no roll or score was shown. [tested prod v38 2026-12-09] [retest due]
+- A skill level-up gave character XP equal to `charXPPerSkillLevel` x new skill level + 125 (7 x 7 + 125 = 174; 500 x 7 + 125 = 3,625; 500 x 8 + 125 = 4,125); a skill raised by a `player-skill` trigger gave none. [tested prod v38 2026-12-09] [retest due]
+- A skill must be learned from a "New skill unlocked" card (Dismiss or Learn); Learn gave 200 XP and started it at 0 of 100 skill XP; level 7 then needed 140. When the card appears is not settled (10 turns at level 1 never brought it; at level 25 it came on the second athletics turn). [tested prod v38 2026-12-09] [retest due]
+- `skill-value` `greaterThanOrEqual` 0 matched an untrained skill; 99 did not. [tested prod v38 2026-12-09] [retest due]
+- An equipped item's skill bonus counted toward the skill level. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): a skill raised by a trigger counted as trained (Trained Skills, "0/100 XP", "+5 from Climbing Gloves"). Skill XP to the next level read 100 at level 1 and 180 at level 3. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `newSkillGenerationEnabled` false, only authored skills were offered in "New skill unlocked" cards across games (a light check). [tested prod v38 2026-12-09] [retest due]
+- Round 6 (Dec 9, 2026) did not settle it: a Tide Magic check (type magic, `skillTypeDifficultyBonus.magic` 30) showed wisdom -5 and tide magic 3, Mixed Results; no +30 and no score were visible. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled` false over longer play. [not yet tested]
 
 ### Pitfalls
 
-- `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09]
-- A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested prod v38 2026-12-09]
-- The effect and condition take the skill **id**. [tested prod v38 2026-12-09]
+- `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09] [retest due]
+- A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested prod v38 2026-12-09] [retest due]
+- The effect and condition take the skill **id**. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-14]
+- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-15]
 
 Evidence:
 - Validator: empty Skill and 107 skill-check cases, Dec 8, 2026, all branches; blank-world skeleton; survey 250 records.

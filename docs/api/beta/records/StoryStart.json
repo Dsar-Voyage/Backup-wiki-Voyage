@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:07Z",
+  "last_checked": "2026-12-15T03:56:38Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -346,62 +346,62 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "description": {
-        "count": 112,
+        "count": 115,
         "types": {
-          "string": 112
+          "string": 115
         }
       },
       "isDefault": {
-        "count": 112,
+        "count": 115,
         "types": {
-          "boolean": 112
+          "boolean": 115
         }
       },
       "locationAreas": {
-        "count": 112,
+        "count": 115,
         "types": {
-          "array": 112
+          "array": 115
         }
       },
       "locations": {
+        "count": 115,
+        "types": {
+          "array": 115
+        }
+      },
+      "name": {
+        "count": 115,
+        "types": {
+          "string": 115
+        }
+      },
+      "questGenerationGuidance": {
+        "count": 114,
+        "types": {
+          "string": 114
+        }
+      },
+      "startingPartyNPCs": {
         "count": 112,
         "types": {
           "array": 112
         }
       },
-      "name": {
-        "count": 112,
-        "types": {
-          "string": 112
-        }
-      },
-      "questGenerationGuidance": {
-        "count": 111,
-        "types": {
-          "string": 111
-        }
-      },
-      "startingPartyNPCs": {
-        "count": 109,
-        "types": {
-          "array": 109
-        }
-      },
       "startingQuests": {
-        "count": 110,
+        "count": 113,
         "types": {
-          "array": 110
+          "array": 113
         }
       },
       "storyStart": {
-        "count": 112,
+        "count": 115,
         "types": {
-          "string": 112
+          "string": 115
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 112
+    "record_count": 115
   },
   "differences": {
     "prod->beta": {
@@ -413,7 +413,71 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "StoryStart",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locationAreas but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.locationAreas"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locations but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.locations"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.storyStart but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.storyStart"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "StoryStart requires Description.",
+                "path": "$.entities.PrObE001.components.StoryStart"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "StoryStart requires Name.",
+                "path": "$.entities.PrObE001.components.StoryStart"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locationAreas but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.locationAreas"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locations but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.locations"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.StoryStart.0.storyStart but instead got: undefined",
+                "path": "$.entities.PrObE001.components.StoryStart.storyStart"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

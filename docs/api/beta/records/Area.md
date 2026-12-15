@@ -10,7 +10,7 @@ An area is a spot inside a location, such as a dock, an inn or a cellar. Areas c
 
 ### Where it lives
 
-- Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error. [validator 2026-12-14]
+- Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error. [validator 2026-12-15]
 - Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); `PlacePaths` record lists connections; text in `Name` record and `Description` record; art in `SceneImages` record. [official]
 - Referenced by `NPC.currentArea`, `StoryStart.locationAreas`, `Location.entryAreaId` (alpha), `location-image` (`area`), `party-area`, `npc-placement` `moveTo`. [official]
 ### Fields
@@ -70,7 +70,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`initialKnown`, `hidden` and `factions` on an Area draw unknown-field warnings on prod and beta. An Area with no Location fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-14]
+`initialKnown`, `hidden` and `factions` on an Area draw unknown-field warnings on prod and beta. An Area with no Location fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-15]
 
 Example (the starter areas, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
 
@@ -97,19 +97,19 @@ Field notes (v37): a trip to an area by name landed in another location's area w
 
 Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: [tested alpha v39 2026-12-09] [retest due]
 
-- Area text reached the narrator on arrival (almost word for word). [tested prod v38 2026-12-09]
-- Two same-name areas in two locations: "I walk to The Old Well." went to the one in the party's current location, both times. [tested prod v38 2026-12-09]
-- A walk along a path inside one location took one turn; a path to another location's area also took one turn (that area was the other location's entry area). Trips no path listed worked too. [tested prod v38 2026-12-09]
-- The engine created an area during play under a location with `complexityType` `complex`: random 8-character id, a name borrowed from a nearby place, parent that location. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): a walk from the Hall Foyer to the Hall Gallery (listed in its paths) worked; a walk to the Hall Vault (no path from any area) left the party in the Gallery and the story said the door was locked. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `npc-placement` `moveTo` with a location and an `area` put the NPC in the party's scene (the party was in another area of that location); `npc-location` matched the location but `npc-area` for the target area did not. [tested prod v38 2026-12-09]
+- Area text reached the narrator on arrival (almost word for word). [tested prod v38 2026-12-09] [retest due]
+- Two same-name areas in two locations: "I walk to The Old Well." went to the one in the party's current location, both times. [tested prod v38 2026-12-09] [retest due]
+- A walk along a path inside one location took one turn; a path to another location's area also took one turn (that area was the other location's entry area). Trips no path listed worked too. [tested prod v38 2026-12-09] [retest due]
+- The engine created an area during play under a location with `complexityType` `complex`: random 8-character id, a name borrowed from a nearby place, parent that location. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): a walk from the Hall Foyer to the Hall Gallery (listed in its paths) worked; a walk to the Hall Vault (no path from any area) left the party in the Gallery and the story said the door was locked. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `npc-placement` `moveTo` with a location and an `area` put the NPC in the party's scene (the party was in another area of that location); `npc-location` matched the location but `npc-area` for the target area did not. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: a path to a non-entry area of another location (alpha notes, Dec 7), an area image set by `location-image` with `area`, area art on alpha. [not yet tested]
 
 ### Pitfalls
 
-- Do not put anything a player must see only in area art. [tested prod v38 2026-12-09]
-- A `location-image` `area` that is not in that location fails with `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). [validator 2026-12-14]
+- Do not put anything a player must see only in area art. [tested prod v38 2026-12-09] [retest due]
+- A `location-image` `area` that is not in that location fails with `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). [validator 2026-12-15]
 - the field notes' v37 same-name trap did not show on alpha v39 (the current location's area won), but keep area names distinct when a player could name one from another location. [tested alpha v39]
 - Alpha reorders areas per location with `{"component": "Area", "locationId": ..., "keys": [...]}`; prod and beta use the `Location.areas` path form (agent guide; not called by us). [official]
 

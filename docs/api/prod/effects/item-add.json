@@ -68,7 +68,7 @@
     "alpha"
   ],
   "differs_on": [],
-  "probe_date": "2026-12-14",
+  "probe_date": "2026-12-15",
   "notes_markdown": "data/reference/effects/item-add.md",
   "claims": [
     {
@@ -77,7 +77,7 @@
       "section": "What it is",
       "text": "Gives the players an authored item from a trigger, quest or event reward. Use it for rewards, deliveries and shops that you control.",
       "evidence": "official",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -88,7 +88,7 @@
       "section": "Where it lives",
       "text": "A trigger effect: valid in `TriggerDefinition.effects`, `QuestTrigger` effects, and a `Quest` or `NarrativeEvent` `onCompleteEffects`. `item` is the id of an `ItemDefinition`. The matching condition is `player-item`.",
       "evidence": "official",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -99,7 +99,7 @@
       "section": "Fields",
       "text": "The prod validator accepts item-add with these fields and operators.",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -110,7 +110,7 @@
       "section": "Example",
       "text": "This example was validated on its own on the prod starter world at the draft stage: valid.",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -121,7 +121,7 @@
       "section": "Shape",
       "text": "`quantity` of `0`, `-3` and `1.5` failed with `game-state.schema.invalid-value`.",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -157,7 +157,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false,
+      "retest_due": true,
       "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)"
     },
     {
@@ -169,7 +169,7 @@
       "date": "2026-12-05",
       "branch": null,
       "engine": null,
-      "retest_due": false
+      "retest_due": true
     },
     {
       "page": null,
@@ -180,7 +180,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false
+      "retest_due": true
     },
     {
       "page": null,
@@ -199,7 +199,7 @@
       "section": "Pitfalls",
       "text": "- Missing item id (or the item's name instead of its id): only a warning at draft and publish, `triggerDefinitions.<id> references missing items \"zzZZ9999\"`. Read your warnings.",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -213,7 +213,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false,
+      "retest_due": true,
       "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)"
     },
     {
@@ -225,7 +225,7 @@
       "date": "2026-12-09",
       "branch": "prod",
       "engine": "v38",
-      "retest_due": false,
+      "retest_due": true,
       "item_last_tested": "2026-12-09 prod v38; 2026-10-24 prod v37 (trigger use)"
     },
     {
@@ -234,7 +234,7 @@
       "section": "Pitfalls",
       "text": "- There is no `item-tier` effect (it failed validation).",
       "evidence": "validator",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false

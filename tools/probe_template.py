@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from fetch_sources import BRANCHES, call  # noqa
+from wiki_common import named_roles, split_named  # noqa
 
 KEY = Path(os.environ['VOYAGE_KEY_FILE']).read_text().strip()
 
@@ -59,11 +60,10 @@ def main():
                 if main_ and main_[0] not in targets:
                     targets[main_[0]] = k
         rb = results[b] = {'targets': targets, 'baseline': {}, 'without': {}}
-        if (starter.get('layout') or '').endswith('-named-components'):
-            # the branch keeps record names in the Name and Description components (see build_examples.split_named);
-            # the articles' examples use the older fields, so convert them the same way
-            from build_examples import split_named
-            igs['entities'] = split_named(igs['entities'])
+        if named_roles(starter):
+            # the branch keeps these record types' names and text in the Name and Description components (see
+            # build_examples.starter_for); the articles' examples use the older fields, so convert them the same way
+            igs['entities'] = split_named(igs['entities'], named_roles(starter))
         for stage in ('draft', 'publish'):
             d = validate(base, igs, stage)
             rb['baseline'][stage] = {'valid': d.get('valid'), 'errors': len(d.get('errors') or []), 'warnings': len(d.get('warnings') or []),

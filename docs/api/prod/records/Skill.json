@@ -6,35 +6,31 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:05Z",
+  "last_checked": "2026-12-15T03:56:36Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Skill.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+      "message": "Expecting string at entities.PrObE001.components.Skill.0.attribute but instead got: undefined",
       "path": "$.entities.PrObE001.components.Skill.attribute"
     },
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+      "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
       "path": "$.entities.PrObE001.components.Skill.type"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Skill.description"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Skill.startingItems"
     }
   ],
-  "required_companions": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Skill requires Name.",
+      "path": "$.entities.PrObE001.components.Skill"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "Skill requires Description.",
+      "path": "$.entities.PrObE001.components.Skill"
+    }
+  ],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
@@ -44,28 +40,23 @@
     "errors": [
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Skill.name"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
+        "message": "Expecting string at entities.PrObE001.components.Skill.0.attribute but instead got: undefined",
         "path": "$.entities.PrObE001.components.Skill.attribute"
       },
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
+        "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
         "path": "$.entities.PrObE001.components.Skill.type"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Skill.description"
+        "code": "game-state.entity.invariant",
+        "message": "Skill requires Name.",
+        "path": "$.entities.PrObE001.components.Skill"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
-        "path": "$.entities.PrObE001.components.Skill.startingItems"
+        "code": "game-state.entity.invariant",
+        "message": "Skill requires Description.",
+        "path": "$.entities.PrObE001.components.Skill"
       }
     ],
     "warnings": []
@@ -75,11 +66,14 @@
       "id": "acrobatics",
       "components": {
         "Skill": {
-          "name": "acrobatics",
           "type": "utility",
-          "attribute": "dexterity",
-          "description": "Improves the player's agility and balance, enabling them to perform acrobatic maneuvers.",
-          "startingItems": []
+          "attribute": "dexterity"
+        },
+        "Name": {
+          "name": "acrobatics"
+        },
+        "Description": {
+          "text": "Improves the player's agility and balance, enabling them to perform acrobatic maneuvers."
         },
         "Template": {},
         "Order": {
@@ -91,11 +85,14 @@
       "id": "athletics",
       "components": {
         "Skill": {
-          "name": "athletics",
           "type": "utility",
-          "attribute": "strength",
-          "description": "Improves overall physical performance, enhancing running, jumping, climbing, and other physical feats.",
-          "startingItems": []
+          "attribute": "strength"
+        },
+        "Name": {
+          "name": "athletics"
+        },
+        "Description": {
+          "text": "Improves overall physical performance, enhancing running, jumping, climbing, and other physical feats."
         },
         "Template": {},
         "Order": {
@@ -107,11 +104,14 @@
       "id": "intimidation",
       "components": {
         "Skill": {
-          "name": "intimidation",
           "type": "utility",
-          "attribute": "charisma",
-          "description": "Allows the player to use fear as a tool, potentially allowing them to scare off enemies or influence confrontations.",
-          "startingItems": []
+          "attribute": "charisma"
+        },
+        "Name": {
+          "name": "intimidation"
+        },
+        "Description": {
+          "text": "Allows the player to use fear as a tool, potentially allowing them to scare off enemies or influence confrontations."
         },
         "Template": {},
         "Order": {
@@ -123,11 +123,14 @@
       "id": "investigation",
       "components": {
         "Skill": {
-          "name": "investigation",
           "type": "utility",
-          "attribute": "intelligence",
-          "description": "Enables careful examination and analysis of surroundings, helping the player uncover clues and secrets.",
-          "startingItems": []
+          "attribute": "intelligence"
+        },
+        "Name": {
+          "name": "investigation"
+        },
+        "Description": {
+          "text": "Enables careful examination and analysis of surroundings, helping the player uncover clues and secrets."
         },
         "Template": {},
         "Order": {
@@ -139,11 +142,14 @@
       "id": "performance",
       "components": {
         "Skill": {
-          "name": "performance",
           "type": "utility",
-          "attribute": "charisma",
-          "description": "Enables the player to entertain others through acts such as dancing, singing, or acting.",
-          "startingItems": []
+          "attribute": "charisma"
+        },
+        "Name": {
+          "name": "performance"
+        },
+        "Description": {
+          "text": "Enables the player to entertain others through acts such as dancing, singing, or acting."
         },
         "Template": {},
         "Order": {
@@ -155,11 +161,14 @@
       "id": "persuasion",
       "components": {
         "Skill": {
-          "name": "persuasion",
           "type": "utility",
-          "attribute": "charisma",
-          "description": "Enhances the player's ability to influence others through dialogue.",
-          "startingItems": []
+          "attribute": "charisma"
+        },
+        "Name": {
+          "name": "persuasion"
+        },
+        "Description": {
+          "text": "Enhances the player's ability to influence others through dialogue."
         },
         "Template": {},
         "Order": {
@@ -171,11 +180,14 @@
       "id": "survival",
       "components": {
         "Skill": {
-          "name": "survival",
           "type": "utility",
-          "attribute": "constitution",
-          "description": "Improves the player's ability to endure harsh environments, find food and water, and build shelters.",
-          "startingItems": []
+          "attribute": "constitution"
+        },
+        "Name": {
+          "name": "survival"
+        },
+        "Description": {
+          "text": "Improves the player's ability to endure harsh environments, find food and water, and build shelters."
         },
         "Template": {},
         "Order": {
@@ -204,24 +216,6 @@
           "string": 250
         }
       },
-      "description": {
-        "count": 250,
-        "types": {
-          "string": 250
-        }
-      },
-      "name": {
-        "count": 250,
-        "types": {
-          "string": 250
-        }
-      },
-      "startingItems": {
-        "count": 250,
-        "types": {
-          "array": 250
-        }
-      },
       "type": {
         "count": 250,
         "types": {
@@ -242,66 +236,7 @@
       }
     },
     "prod->alpha": {
-      "probes": [
-        {
-          "component": "Skill",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Skill.0.0.startingItems but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Skill.startingItems"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.attribute but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Skill.attribute"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.description but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Skill.description"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Skill.name"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Skill.0.0.type but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Skill.type"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Skill requires Description.",
-                "path": "$.entities.PrObE001.components.Skill"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Skill requires Name.",
-                "path": "$.entities.PrObE001.components.Skill"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Skill.0.attribute but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Skill.attribute"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Skill.type"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

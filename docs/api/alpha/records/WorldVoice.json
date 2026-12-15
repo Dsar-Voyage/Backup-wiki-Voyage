@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:09Z",
+  "last_checked": "2026-12-15T03:56:40Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -412,25 +412,7 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [
-        {
-          "component": "WorldVoice",
-          "errors": {
-            "only_before": [],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "WorldVoice requires Name.",
-                "path": "$.entities.PrObE001.components.WorldVoice"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],
@@ -438,25 +420,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "WorldVoice",
-          "errors": {
-            "only_before": [],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "WorldVoice requires Name.",
-                "path": "$.entities.PrObE001.components.WorldVoice"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

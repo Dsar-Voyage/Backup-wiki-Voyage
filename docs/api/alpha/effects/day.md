@@ -27,19 +27,19 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Tick versus day: on a prod v38 test world the game tick rose by 1 on each of 15 turns, including travel, "I sleep until morning" (day 1 to day 2 happened on its own) and "I wait for one hour". The tick counts turns; `day` is a separate counter that moves with the narration. [tested prod v38]
-- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2. [tested prod v38 2026-12-09]
+- Tick versus day: on a prod v38 test world the game tick rose by 1 on each of 15 turns, including travel, "I sleep until morning" (day 1 to day 2 happened on its own) and "I wait for one hour". The tick counts turns; `day` is a separate counter that moves with the narration. [tested prod v38] [retest due]
+- Phases: a planning-phase script saw the day from before the turn's time change; a state-phase script saw it after. On the sleep turn the planning line read day 1 and the state line day 2. [tested prod v38 2026-12-09] [retest due]
 - Clock push (v37, prod, 2026-10-26/27): the engine keeps its own clock and moves it by itself. A world that pushed `day` and `time-of-day` every turn kept the header equal to its stored clock; a header that disagreed with the narration meant the stored band moved, not the engine. [tested prod v37 2026-10-26] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): `subtract` 1 took Day 2 to Day 1; `subtract` 5 on Day 1 left Day 1 (no 0, no negative). A script that pushed a `day` effect with a function `value` changed nothing and logged no error. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `subtract` 1 took Day 2 to Day 1; `subtract` 5 on Day 1 left Day 1 (no 0, no negative). A script that pushed a `day` effect with a function `value` changed nothing and logged no error. [tested prod v38 2026-12-09] [retest due]
 - Probe (POST /validate, prod, round 6, Dec 9, 2026): `set` 0 and `subtract` 5 are valid; `set` -2, `add` -1, `add` 1.5 and `multiply` are schema errors. Values are non-negative whole numbers; operators add, subtract, set. [validator 2026-12-09]
 - Not tested yet: `set` 0 in play. [not yet tested]
 
 ### Pitfalls
 
-- **The narration moves the clock too.** Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed). [tested prod v38 2026-12-09]
-- **Timing.** A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only. [tested prod v38 2026-12-09]
-- **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1. [tested prod v38 2026-12-09]
-- **Function values.** The validator lists a function as a value; a world file cannot send one. A script that pushed one (round 6) changed nothing, with no error. [tested prod v38 2026-12-09]
+- **The narration moves the clock too.** Time does not follow travel distance and lags the story. Give any clock a catch-up path (a state-phase script that pushes `day` when the narration says days passed). [tested prod v38 2026-12-09] [retest due]
+- **Timing.** A trigger's story note is picked before a sleep turn moves the clock, so write date notes for the eve of an event with the date only. [tested prod v38 2026-12-09] [retest due]
+- **Startup.** A trigger gated on `game-tick` = 0 once failed to fire in a fresh game; check start triggers on turn 1. [tested prod v38 2026-12-09] [retest due]
+- **Function values.** The validator lists a function as a value; a world file cannot send one. A script that pushed one (round 6) changed nothing, with no error. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

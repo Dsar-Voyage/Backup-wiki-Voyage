@@ -27,12 +27,12 @@ Validated alone at the draft stage on prod, beta and alpha (2026-12-08). [valida
 
 ### How it works in play
 
-Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidden quest: the quest became `planned` and the player saw nothing; planned quests are not in the journal. `quest-plan` on a quest that was already accepted changed nothing. [tested prod v38 2026-12-09]
+Tested on a private production test world, engine v38 (Dec 8-9, 2026), on a hidden quest: the quest became `planned` and the player saw nothing; planned quests are not in the journal. `quest-plan` on a quest that was already accepted changed nothing. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-14]
-- Planned does not mean offered; use `quest-init` to put it on offer. [tested prod v38 2026-12-09]
+- A Quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-15]
+- Planned does not mean offered; use `quest-init` to put it on offer. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

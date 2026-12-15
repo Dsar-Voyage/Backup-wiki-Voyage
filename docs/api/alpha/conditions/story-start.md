@@ -19,27 +19,27 @@ Checks which Story Start the game began from, so a trigger can give one start it
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"story-start"`. [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-14]
-- `value`: string, required. The Story Start id (probed example `strt0001`). References `StoryStart` entities (see `StoryStart` record). [validator 2026-12-14]
+- `type`: `"story-start"`. [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-15]
+- `value`: string, required. The Story Start id (probed example `strt0001`). References `StoryStart` entities (see `StoryStart` record). [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
 - Not tested yet. Test: two Story Starts, one trigger per start that adds a distinct item, and check each start gets only its own item. [not yet tested]
-- A related live fact: a trigger gated on `game-tick` = 0 once failed to fire in a fresh game; start loaders at `game-tick >= 1` (see `game-tick` condition). Whether a `story-start` trigger fires on tick 0 is not tested. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): the start's id fired at tick 0 (the opening) in the state phase, in two starts; the start's name never fired. [tested prod v38 2026-12-09]
+- A related live fact: a trigger gated on `game-tick` = 0 once failed to fire in a fresh game; start loaders at `game-tick >= 1` (see `game-tick` condition). Whether a `story-start` trigger fires on tick 0 is not tested. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): the start's id fired at tick 0 (the opening) in the state phase, in two starts; the start's name never fired. [tested prod v38 2026-12-09] [retest due]
 
 Still needs a live test: regex over start ids. [not yet tested]
 
 ### Pitfalls
 
-- Using the start's name instead of its id: the probe example uses the id. Whether a name is accepted or warned is not tested; use the id. [tested prod v38 2026-12-09]
+- Using the start's name instead of its id: the probe example uses the id. Whether a name is accepted or warned is not tested; use the id. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

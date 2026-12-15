@@ -21,30 +21,30 @@ A trigger effect that raises, lowers or sets one of the player's skills, and add
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `skill` names a `Skill` of the world. [validator 2026-12-14]
+An entry in the `effects` list of a `TriggerDefinition`; the validator gives `QuestTrigger` the same list, and a quest's `onCompleteEffects` takes the same shapes. `skill` names a `Skill` of the world. [validator 2026-12-15]
 
 ### Shape
 
-The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-14]
+The validator's type also lists a function (`<function1>`) as `value`; a world file can only send a number. No source says which players an effect reaches when `target` is left out. [validator 2026-12-15]
 
 Validated alone at the draft stage on prod, beta and alpha; a starter-world trigger with `"skill": "survival"` and `satisfyingPlayers` validated at draft and publish on all three (2026-12-08). [validator 2026-12-08]
 
 ### How it works in play
 
-Tested: [tested prod v38 2026-12-09]
+Tested: [tested prod v38 2026-12-09] [retest due]
 
 - `add` raises the skill level and adds the skill if the player lacks it (v37, 2026-11-17; Prod 2026-11-17 note: a trigger can grant a skill the character did not have). [tested prod v37 2026-11-17] [retest due]
-- On prod v38 (Dec 2026) a skill raised by `player-skill` gave no character XP and showed no "New skill unlocked" card. A level-up earned in play does give character XP (`charXPPerSkillLevel` x new level + 125 in four tests); the trigger path does not. [tested prod v38 2026-12]
+- On prod v38 (Dec 2026) a skill raised by `player-skill` gave no character XP and showed no "New skill unlocked" card. A level-up earned in play does give character XP (`charXPPerSkillLevel` x new level + 125 in four tests); the trigger path does not. [tested prod v38 2026-12] [retest due]
 - the field notes' patterns file uses `player-skill +1` every third counted day on the same skill (v37 worlds). [tested v37] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): `add` 1 on an untrained skill made it trained (Trained Skills); `set` 40 gave 25 (`maxSkillLevel`); `subtract` 3 gave 22. Level-ups after a trigger raise gave character XP (500 x new level + `baseXPFromSkillUpgrade`). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` 1 on an untrained skill made it trained (Trained Skills); `set` 40 gave 25 (`maxSkillLevel`); `subtract` 3 gave 22. Level-ups after a trigger raise gave character XP (500 x new level + `baseXPFromSkillUpgrade`). [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: `target`. [not yet tested]
 
 ### Pitfalls
 
-- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition. [tested prod v38 2026-12-09]
-- A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested). [tested prod v38 2026-12-09]
-- A string or object `value` fails with `game-state.schema.invalid-value`. [validator 2026-12-14]
+- `player-skill` is not a condition type. Read skill levels with the `skill-value` condition. [tested prod v38 2026-12-09] [retest due]
+- A skill raised by trigger does not trigger the learning card, so the skill may not show as "learned" in the Trained Skills tab the way a play-earned one does. Check this in a new game before relying on it (not tested). [tested prod v38 2026-12-09] [retest due]
+- A string or object `value` fails with `game-state.schema.invalid-value`. [validator 2026-12-15]
 
 ### Branch notes
 

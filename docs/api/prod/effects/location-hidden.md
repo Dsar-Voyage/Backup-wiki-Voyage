@@ -28,21 +28,21 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Live prod v38 test, Dec 8-9, 2026: a location that was known but hidden did not appear on the map or in the journal. `location-hidden` `set` false put it in the journal. Hidden wins over known. [tested prod v38 2026-12-09]
+- Live prod v38 test, Dec 8-9, 2026: a location that was known but hidden did not appear on the map or in the journal. `location-hidden` `set` false put it in the journal. Hidden wins over known. [tested prod v38 2026-12-09] [retest due]
 - v37 production play (2026-10-19): a hidden place could not be reached by name; the party stayed where it was. Hide and reveal with typed triggers on the first turn rather than in the location data, so a story start at that place never begins hidden. A hide trigger waits while the party is in the place. [tested prod v37 2026-10-19] [retest due]
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026:
   - `set` false on a known, hidden location (it was off the map while its `known-entity` condition read true): the map named it after the turn, with no card or notice, and the party traveled there by name in one turn. The save then showed `Discovery.hidden` false.
   - `set` true on a known location while the party stood in it: the header did not change, the map still listed it after that turn and in the middle of the next one, and it was gone from the map after the party had traveled away. Its `known-entity` condition stayed true. The save never showed `Discovery.hidden` true for it, before or after the party left. [tested alpha v39 2026-12-09] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` on the location the party stood in was skipped, log line "location-hidden: skipped hiding the party's current location"; the party stayed. Whether it applies after the party leaves was not checked on prod. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `toggle` on the location the party stood in was skipped, log line "location-hidden: skipped hiding the party's current location"; the party stayed. Whether it applies after the party leaves was not checked on prod. [tested prod v38 2026-12-09] [retest due]
 - Not tested yet: `toggle` on a place the party is not in; whether the party can travel back by name to a place hidden behind it on alpha; the journal entry of a place hidden after a visit. [not yet tested]
 
 ### Pitfalls
 
-- **A region or area id** draws the warning `game-state.invariant.invalid-reference` ("references missing locations"). Warning only; the world validates and the effect does nothing. [validator 2026-12-14]
-- **A story start whose only location is hidden** draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it. [validator 2026-12-14]
-- **No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition**; all fail as unknown types on every branch. [validator 2026-12-14]
+- **A region or area id** draws the warning `game-state.invariant.invalid-reference` ("references missing locations"). Warning only; the world validates and the effect does nothing. [validator 2026-12-15]
+- **A story start whose only location is hidden** draws an `invalid-choice` warning; the start place becomes hidden once the party leaves unless a trigger reveals it. [validator 2026-12-15]
+- **No `region-hidden`, `realm-hidden` or `area-hidden` effect and no `location-hidden` condition**; all fail as unknown types on every branch. [validator 2026-12-15]
 - **Hiding the place the party is in** shows no change until the party leaves (alpha v39, v37 notes agree). Do not expect the map to update that turn. [tested alpha v39]
-- **Hidden is not unknown:** the `known-entity` condition stays true for a hidden place. Track "hidden now" with your own flag if a trigger needs it, since no condition reads hidden. [tested prod v38 2026-12-09]
+- **Hidden is not unknown:** the `known-entity` condition stays true for a hidden place. Track "hidden now" with your own flag if a trigger needs it, since no condition reads hidden. [tested prod v38 2026-12-09] [retest due]
 - **Do not check the save** (`Discovery.hidden`) to see whether a place is hidden on alpha: it did not show a hide set during play. [tested alpha]
 
 ### Branch notes

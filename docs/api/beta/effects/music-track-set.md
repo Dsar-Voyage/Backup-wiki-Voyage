@@ -26,17 +26,17 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) `trackId` "Calm" set Party Music Track Calm and a Music Track Override Calm; both survived a reload. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) `trackId` "Calm" set Party Music Track Calm and a Music Track Override Calm; both survived a reload. [tested prod v38 2026-12-09] [retest due]
 - Probe (POST /validate, prod, round 6, Dec 9, 2026): `trackId` "" is valid; an unknown family or wrong case ("calm") fails with `gameplay-music.trigger-track-missing`. [validator 2026-12-09]
 
 Not tested yet: playback (audio was muted), a combat cue against a set family, an empty `trackId` in play, how `matchTags` and `cues` interact with a set family. [not yet tested]
 
 ### Pitfalls
 
-- **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-14]
-- **Case matters:** `"calm"` failed, `"Calm"` passed. [tested prod v38 2026-12-09]
-- **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-14]
-- Note the stock spelling "Travelling" (field notes note). [tested prod v38 2026-12-09]
+- **Unknown family:** error `gameplay-music.trigger-track-missing`: `Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.` Add the family or use a stock one. [validator 2026-12-15]
+- **Case matters:** `"calm"` failed, `"Calm"` passed. [tested prod v38 2026-12-09] [retest due]
+- **Replacing the catalog removes the stock families**, so `"Fighting"` then fails with the same error. [validator 2026-12-15]
+- Note the stock spelling "Travelling" (field notes note). [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

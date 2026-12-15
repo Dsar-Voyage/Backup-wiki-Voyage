@@ -39,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_sources import BRANCHES, ROOT, call, write  # noqa: E402
 from build_feature_examples import document  # noqa: E402
+from wiki_common import NAMED_MOVES  # noqa: E402
 
 TODAY = time.strftime("%Y-%m-%d", time.gmtime())
 SOURCE = "validator probe " + TODAY
@@ -274,6 +275,19 @@ class Base:
         self.branch = branch
         self.doc = document(branch, {})
         self.alpha = "Name" in self.doc["entities"]["realm001"]["components"]
+        starter = json.loads((ROOT / "sources" / branch / "examples" / "starter.json").read_text(encoding="utf-8"))
+        self.named = set(starter.get("named_components") or [])  # types kept in Name / Description (Voyage 2.67)
+
+    def field(self, eid, parts):
+        """parts ([Type, field, ...]) as this branch stores it: a field NAMED_MOVES moved out of a type the starter
+        keeps in Name / Description becomes [Component, field, ...] (WorldLore.text -> Description.text)."""
+        parts = list(parts)
+        role = parts[0]
+        body = ((self.doc["entities"].get(eid) or {}).get("components") or {}).get(role) or {}
+        for old, comp, new in NAMED_MOVES.get(role, ()):
+            if role in self.named and len(parts) >= 2 and parts[1] == old and old not in body:
+                return [comp, new] + parts[2:]
+        return parts
 
     def igs(self):
         return copy.deepcopy(self.doc)
@@ -329,8 +343,8 @@ def get_in(node, parts):
 
 
 def set_in(node, parts, value):
-    for p in parts[:-1]:
-        node = node[p]
+    for p in parts[:-1]:  # a missing component (StartingItems when the starter's list was empty) is created
+        node = node.setdefault(p, {}) if isinstance(node, dict) and isinstance(p, str) else node[p]
     node[parts[-1]] = value
 
 
@@ -543,8 +557,8 @@ SECTION_FIELDS = {
 def section_probes(b, field_limits):
     out = []
     for kind, fields in SECTION_FIELDS.items():
-        field = list(fields[1] if b.alpha else fields[0])
         prim = kind.split(" ")[0]
+        field = b.field(dict(RECORD_TYPES)[kind], fields[1] if b.alpha else fields[0])
         fkey = entity_key(prim, field[0], field[1:])
         lim = field_limits.get(fkey)
         chunk = 3000 if kind != "TriggerDefinition (mechanical)" else 9000
@@ -699,6 +713,8 @@ def list_probes(b):
 
     # lists inside records; referenced records are added as needed
     def rec_list(key, what, eid, parts, kind=None, item=None, unit="items", start=1, as_map=False):
+        parts = b.field(eid, parts)
+
         def make(stage, n):
             d = b.igs()
             vals = []

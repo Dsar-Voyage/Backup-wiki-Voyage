@@ -26,14 +26,14 @@ Validated bare on prod, beta and alpha (probe 2026-12-08, draft and publish for 
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) the clear removed the Music Track Override row; the party track still read Calm next turn. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) the clear removed the Music Track Override row; the party track still read Calm next turn. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: whether contextual music returns (audio not heard). The field notes advice stands: one release per pinned track, behind a flag. [not yet tested]
 
 ### Pitfalls
 
-- **Stray clears** release other events' pinned tracks. Guard each clear with its own flag. [tested prod v38 2026-12-09]
-- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-14]
+- **Stray clears** release other events' pinned tracks. Guard each clear with its own flag. [tested prod v38 2026-12-09] [retest due]
+- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-15]
 
 ### Branch notes
 

@@ -27,15 +27,15 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): the party landed in the region with location and area both the string "Wilderness" and a "Traveled North" card. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): the party landed in the region with location and area both the string "Wilderness" and a "Traveled North" card. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: which NPCs stay in scene, and the map view after the move. [not yet tested]
 
 ### Pitfalls
 
-- **What location and area result** is not documented; test it, and pair it with `party-location` if you need a definite place. [tested prod v38 2026-12-09]
-- **Unknown id:** not probed for the effect. [validator 2026-12-14]
-- **Do not confuse with `location-move`,** which moves a place into a region. [tested prod v38 2026-12-09]
+- **What location and area result** is not documented; test it, and pair it with `party-location` if you need a definite place. [tested prod v38 2026-12-09] [retest due]
+- **Unknown id:** not probed for the effect. [validator 2026-12-15]
+- **Do not confuse with `location-move`,** which moves a place into a region. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

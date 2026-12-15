@@ -156,8 +156,8 @@ Official default [official]:
 
 ### Shape
 
-- Empty lists validate; a list of 5,000 names validated. [validator 2026-12-14]
-- A third list (for example `neutral`) draws the warning `game-state.schema.unknown-field` ("may have no effect"). [validator 2026-12-14]
+- Empty lists validate; a list of 5,000 names validated. [validator 2026-12-15]
+- A third list (for example `neutral`) draws the warning `game-state.schema.unknown-field` ("may have no effect"). [validator 2026-12-15]
 - Survey: both worlds per branch carry both lists. [survey]
 
 ```json
@@ -168,15 +168,15 @@ Shortened blank-world shape; not validated as written. The full blank-world valu
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): the character creator's random-name button gave three names (Persimmon, Quillon, Wilhelmina), all from the world's lists. One generated NPC (Beryl Stone) was not from the lists. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): the character creator's random-name button gave three names (Persimmon, Quillon, Wilhelmina), all from the world's lists. One generated NPC (Beryl Stone) was not from the lists. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: whether generated NPCs draw from the lists (one sample did not). [not yet tested]
 
 ### Pitfalls
 
-- **Adding a `neutral` or other list** only warns and has no known effect. [tested prod v38 2026-12-09]
-- **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-14]
-- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see `nameFilterSettings` setting. [tested prod v38 2026-12-09]
+- **Adding a `neutral` or other list** only warns and has no known effect. [tested prod v38 2026-12-09] [retest due]
+- **Removing a list** is a `game-state.schema.invalid-value` error; send `[]`. [validator 2026-12-15]
+- **Overlap with `nameFilterSettings`**: banned names are replaced by the filter, see `nameFilterSettings` setting. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

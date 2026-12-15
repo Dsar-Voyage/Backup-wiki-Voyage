@@ -127,7 +127,7 @@ Official default [official]:
 
 ### Shape
 
-Tier fields (probed limits): `displayName` string 0-48 characters; `color` six-digit hex; `description` 1-2000 characters; `rarityGuidance` 1-2000 characters; `generationAllowed` boolean; `valueRange` `{ min, max }` in world currency; `bonusPolicy.initialMaximumPicks` optional number. [validator 2026-12-14]
+Tier fields (probed limits): `displayName` string 0-48 characters; `color` six-digit hex; `description` 1-2000 characters; `rarityGuidance` 1-2000 characters; `generationAllowed` boolean; `valueRange` `{ min, max }` in world currency; `bonusPolicy.initialMaximumPicks` optional number. [validator 2026-12-15]
 
 Validator answers (2026-12-08, prod/beta/alpha, draft and publish): `itemSettings` without `tiers` is an `item-tier` error "Item tiers must be an object."; `"tiers": {}` is an `item-tier` error "Configure between 1 and 10 item tiers."; no `itemSettings` at all is two `game-state.schema.invalid-value` errors on `$.itemSettings`. An item whose `tier` is not configured is only a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."). Adding a category (`"Relic"`) and a slot (`{ "slot": "ring", "category": "Armor", "quantity": 2 }`) validated. `itemValueVariation`, `lootValueMultiplier` and `lootValueVariability` are retired and draw `game-state.schema.unknown-field`. [validator 2026-12-08]
 
@@ -149,24 +149,24 @@ Not validated as one block. The pieces validated: the blank-world value, and `st
 
 ### How it works in play
 
-Tested on a private production test world, engine v38, 2026-12-08/09. [tested prod v38 2026-12-08]
+Tested on a private production test world, engine v38, 2026-12-08/09. [tested prod v38 2026-12-08] [retest due]
 
-- `startingItems` listed in a story start arrived equipped (gloves went into the Hands slot); inventory offered Equip and Unequip. An equipped item's skill bonus showed in the skill level; unequipping removed it (athletics 7 to 2) and re-equipping restored it. [tested prod v38 2026-12-09]
-- `imageGenerationEnabled: false`: an item the story made had no image. `tierGenerationEnabled: false`: a story-made item had no tier; its record held only name, category, bonuses and description. [tested prod v38 2026-12-09]
-- A coin item in category `Currency` showed in a Currencies section; a purchase narrated in the story took 2 of them. No separate money counter appeared: the item is the money. [tested prod v38 2026-12-09]
-- Earlier shop tests (Oct 2026, trigger-run shops) used the same pattern. [tested 2026-10]
-- Tested (v38, prod, round 6, Dec 9, 2026): the inventory's Currencies section showed the currency item's name ("Gull Mark x10"), not `currencyName` "mark". A custom `neck` slot for a custom Trinket category showed in a "Trinkets" group. [tested prod v38 2026-12-09]
+- `startingItems` listed in a story start arrived equipped (gloves went into the Hands slot); inventory offered Equip and Unequip. An equipped item's skill bonus showed in the skill level; unequipping removed it (athletics 7 to 2) and re-equipping restored it. [tested prod v38 2026-12-09] [retest due]
+- `imageGenerationEnabled: false`: an item the story made had no image. `tierGenerationEnabled: false`: a story-made item had no tier; its record held only name, category, bonuses and description. [tested prod v38 2026-12-09] [retest due]
+- A coin item in category `Currency` showed in a Currencies section; a purchase narrated in the story took 2 of them. No separate money counter appeared: the item is the money. [tested prod v38 2026-12-09] [retest due]
+- Earlier shop tests (Oct 2026, trigger-run shops) used the same pattern. [tested 2026-10] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): the inventory's Currencies section showed the currency item's name ("Gull Mark x10"), not `currencyName` "mark". A custom `neck` slot for a custom Trinket category showed in a "Trinkets" group. [tested prod v38 2026-12-09] [retest due]
 - Probe (POST /validate, prod, round 6, Dec 9, 2026): `generationAllowed: false` on a tier is valid. [validator 2026-12-09]
 
 Not tested yet: where `currencyName` shows (not in the inventory), `valueRange` and `generationAllowed` on AI-made items, `bonusPolicy.initialMaximumPicks`, and world-level `startingItems` in the creator. [not yet tested]
 
 ### Pitfalls
 
-- **No `tiers`** fails validation. A world rebuilt from an older download lacks the migrated tiers; copy in the four default tiers. [validator 2026-12-14]
-- **Empty `currencyName`** validates but earlier bugs gave blank new items and placeholder descriptions (Prod Nov 13, Alpha Nov 13). Keep it filled. [validator 2026-12-14]
-- **An item's `category` or `slot`** must match these lists exactly. [tested prod v38 2026-12-09]
-- **Unknown tier on an item** only warns and the item becomes "unclassified"; fix the key. [tested prod v38 2026-12-09]
-- **Retired fields** (`itemValueVariation` and the two loot fields) are warnings only. [tested prod v38 2026-12-09]
+- **No `tiers`** fails validation. A world rebuilt from an older download lacks the migrated tiers; copy in the four default tiers. [validator 2026-12-15]
+- **Empty `currencyName`** validates but earlier bugs gave blank new items and placeholder descriptions (Prod Nov 13, Alpha Nov 13). Keep it filled. [validator 2026-12-15]
+- **An item's `category` or `slot`** must match these lists exactly. [tested prod v38 2026-12-09] [retest due]
+- **Unknown tier on an item** only warns and the item becomes "unclassified"; fix the key. [tested prod v38 2026-12-09] [retest due]
+- **Retired fields** (`itemValueVariation` and the two loot fields) are warnings only. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

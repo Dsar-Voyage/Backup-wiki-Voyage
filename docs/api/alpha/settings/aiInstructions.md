@@ -77,15 +77,15 @@ Official default [official]:
 
 ### Shape
 
-`{ [task]: { [section]: string } }`. Required (removing the whole setting is an error), but any task, section or default section may be removed. [validator 2026-12-14]
+`{ [task]: { [section]: string } }`. Required (removing the whole setting is an error), but any task, section or default section may be removed. [validator 2026-12-15]
 
 Limits (validator, all branches, 2026-12-08): [validator 2026-12-08]
 
-- One section: 5,000 characters at publish (7,500 draft); in `generateNPCIntents` 8,000 (12,000). Code `game-state.limit.ai-instruction`. [validator 2026-12-14]
-- One task total: table above; code `game-state.limit.ai-task-instructions`. Unknown tasks get 5,000 per section and 20,000 total. [validator 2026-12-14]
-- Counted as compact JSON: a line break or `"` counts as 2; a task total includes section names. A 4,998-character section passed at publish, 4,999 failed. Blank `generateStory` measures 12,119. [validator 2026-12-14]
-- Wrong types (a number, `null` or object as a section; a string as a task) are `game-state.schema.invalid-value`. [validator 2026-12-14]
-- Task and section names are not checked: typos and new sections validate silently. `aiInstructions: {}`, an empty task and a missing default section all validate. [validator 2026-12-14]
+- One section: 5,000 characters at publish (7,500 draft); in `generateNPCIntents` 8,000 (12,000). Code `game-state.limit.ai-instruction`. [validator 2026-12-15]
+- One task total: table above; code `game-state.limit.ai-task-instructions`. Unknown tasks get 5,000 per section and 20,000 total. [validator 2026-12-15]
+- Counted as compact JSON: a line break or `"` counts as 2; a task total includes section names. A 4,998-character section passed at publish, 4,999 failed. Blank `generateStory` measures 12,119. [validator 2026-12-15]
+- Wrong types (a number, `null` or object as a section; a string as a task) are `game-state.schema.invalid-value`. [validator 2026-12-15]
+- Task and section names are not checked: typos and new sections validate silently. `aiInstructions: {}`, an empty task and a missing default section all validate. [validator 2026-12-15]
 
 ```json
 "aiInstructions": {
@@ -103,15 +103,15 @@ Validated at draft and publish on prod, beta and alpha, merged into the blank wo
 
 ### How it works in play
 
-Tested on private test worlds (Sept 2026 and prod v38 Dec 2026). [tested prod v38 2026-12]
+Tested on private test worlds (Sept 2026 and prod v38 Dec 2026). [tested prod v38 2026-12] [retest due]
 
-- **A new section added to `generateStory` is read**: a marker it asked for appeared in 5 of 13 replies (prod v38, 2026-12-09). **An unknown task is ignored**: a marker in `zqUnknownTask` never appeared in 13 replies. [tested prod v38 2026-12-09]
-- **`generateEncounters` `custom`** text reached the encounter writer: a marker at its top showed up in the story (Sept 2026). A region whose `basicInfo` called it dangerous got local trouble even when an encounter rule said otherwise. [tested 2026-09]
-- **`generateNPCUpdates`** output could only record a death, a relationship change or starting score, a rename, damage, healing, or a party join or leave; custom text could not make it change an NPC's text. [tested prod v38 2026-12-09]
-- **`generateCharacterBackground`**: the Generate button on the creator's Backstory step runs it; the stock prompt gave about two paragraphs; each creator draft allowed 10 generations. [tested prod v38 2026-12-09]
-- **`generateActionInfo`**: health deducted per turn followed the health resource's `usageInstructions`, not this task's wording. [tested prod v38 2026-12-09]
-- **Standing rules beat trigger notes** when they disagreed; put the exception into the standing rule. [tested prod v38 2026-12-09]
-- **Running games keep their original world text**; test changes in a new game. [tested prod v38 2026-12-09]
+- **A new section added to `generateStory` is read**: a marker it asked for appeared in 5 of 13 replies (prod v38, 2026-12-09). **An unknown task is ignored**: a marker in `zqUnknownTask` never appeared in 13 replies. [tested prod v38 2026-12-09] [retest due]
+- **`generateEncounters` `custom`** text reached the encounter writer: a marker at its top showed up in the story (Sept 2026). A region whose `basicInfo` called it dangerous got local trouble even when an encounter rule said otherwise. [tested 2026-09] [retest due]
+- **`generateNPCUpdates`** output could only record a death, a relationship change or starting score, a rename, damage, healing, or a party join or leave; custom text could not make it change an NPC's text. [tested prod v38 2026-12-09] [retest due]
+- **`generateCharacterBackground`**: the Generate button on the creator's Backstory step runs it; the stock prompt gave about two paragraphs; each creator draft allowed 10 generations. [tested prod v38 2026-12-09] [retest due]
+- **`generateActionInfo`**: health deducted per turn followed the health resource's `usageInstructions`, not this task's wording. [tested prod v38 2026-12-09] [retest due]
+- **Standing rules beat trigger notes** when they disagreed; put the exception into the standing rule. [tested prod v38 2026-12-09] [retest due]
+- **Running games keep their original world text**; test changes in a new game. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: what the engine does when a default section is removed; each task's custom section in play except those above; `summarization`, `ItemGenerationAndUsage`, `generateLocationDetails` and `generateRegionDetails` effects. [not yet tested]
 
@@ -119,11 +119,11 @@ Not tested yet: what the engine does when a default section is removed; each tas
 
 ### Pitfalls
 
-- **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested prod v38 2026-12-09]
-- **Draft passes, publish fails.** Draft limits are 1.5 times publish; write to publish limits. [validator 2026-12-14]
-- **Typos in task names** do nothing and give no warning. [validator 2026-12-14]
-- **Removing `aiInstructions`** is an error; emptying it is not. [validator 2026-12-14]
-- **Trait narrative text** is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not measured by the wiki). [tested prod v38 2026-12-09]
+- **Counting characters as plain text.** Quotes and line breaks count twice; leave margin under 5,000 per section. [tested prod v38 2026-12-09] [retest due]
+- **Draft passes, publish fails.** Draft limits are 1.5 times publish; write to publish limits. [validator 2026-12-15]
+- **Typos in task names** do nothing and give no warning. [validator 2026-12-15]
+- **Removing `aiInstructions`** is an error; emptying it is not. [validator 2026-12-15]
+- **Trait narrative text** is a separate limit (6,000 total with the trait description); the narrator reportedly reads only the first 1,000 characters of `traitNarrativeEffects` (platform guidance, not measured by the wiki). [tested prod v38 2026-12-09] [retest due]
 - **Leaks.** Prod fixed instructions leaking into story text on Dec 5. [tested prod]
 
 ### Branch notes

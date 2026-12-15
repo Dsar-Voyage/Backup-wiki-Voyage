@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:05Z",
+  "last_checked": "2026-12-15T03:56:36Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -278,7 +278,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.tcat0001.components.TraitCategory.traits",
-          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > traits. Allowed IDs: Sea-Born (trat0001)."
+          "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > components > TraitCategory > traits. Allowed IDs: Sea-Born (trat0001)."
         }
       ],
       "verdict": {

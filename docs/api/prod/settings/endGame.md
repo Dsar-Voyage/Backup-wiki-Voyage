@@ -39,7 +39,7 @@ Official default [official]:
 
 ### Shape
 
-`endGame` is an object with exactly three required keys. Each value is an object with two required fields. [validator 2026-12-14]
+`endGame` is an object with exactly three required keys. Each value is an object with two required fields. [validator 2026-12-15]
 
 Both surveyed worlds per branch carry all three blocks. No length limit for `instructions` appears in any source. [survey]
 
@@ -51,31 +51,31 @@ Both surveyed worlds per branch carry all three blocks. No length limit for `ins
 }
 ```
 
-Not validated as written; it follows the shape that validated. The blank-world default validated at draft and publish on all three branches. [validator 2026-12-14]
+Not validated as written; it follows the shape that validated. The blank-world default validated at draft and publish on all three branches. [validator 2026-12-15]
 
 ### How it works in play
 
-Tested on a private production test world, engine v38, 2026-12-08 to 2026-12-09. [tested prod v38 2026-12-09]
+Tested on a private production test world, engine v38, 2026-12-08 to 2026-12-09. [tested prod v38 2026-12-09] [retest due]
 
-- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and in that round the sentence was the last line of the final story text. Round 6 broke this once (below), so the closing line is likely, not guaranteed. [tested prod v38 2026-12-09]
-- Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending. [tested prod v38 2026-12-09]
-- With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines. [tested prod v38 2026-12-09]
-- A permadeath death (see `death` setting) ended with a "You Lost" banner and a final line taken from the `lose` instructions. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): a `win-game` in a quest's `onCompleteEffects` ended the game but closed on a generic line ("The adventure reaches its victorious end."), not the `win` text's required sentence. A `lose-game` from a `QuestTrigger` ended on the `lose` sentence. [tested prod v38 2026-12-09]
+- `win-game`, `lose-game` and `end-game` each used their own block. Each test text asked for a different closing sentence, and in that round the sentence was the last line of the final story text. Round 6 broke this once (below), so the closing line is likely, not guaranteed. [tested prod v38 2026-12-09] [retest due]
+- Each ending showed a banner with Play Again and left the text box enabled at first. In a later round the send button was disabled after any ending. [tested prod v38 2026-12-09] [retest due]
+- With `end.instructions` empty (`""`), the ending still happened: the narrator closed with a short generic ending paragraph and the same banner followed. An empty text works but gives you no say over the last lines. [tested prod v38 2026-12-09] [retest due]
+- A permadeath death (see `death` setting) ended with a "You Lost" banner and a final line taken from the `lose` instructions. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): a `win-game` in a quest's `onCompleteEffects` ended the game but closed on a generic line ("The adventure reaches its victorious end."), not the `win` text's required sentence. A `lose-game` from a `QuestTrigger` ended on the `lose` sentence. [tested prod v38 2026-12-09] [retest due]
 - Probe (POST /validate, prod, round 6, Dec 9, 2026): `win.instructions` of 1,000 to 20,001 characters all validate at draft and publish: no limit found. [validator 2026-12-09]
 
 Not tested yet: `endScope: "players"` and `othersOutcome` (multiplayer, not tested by policy). [not yet tested]
 
 ### Pitfalls
 
-- **Dropping a block or changing an `endCondition`.** Each is a `game-state.schema.invalid-value` error (messages above). Keep all three and keep `endCondition` equal to its key. [validator 2026-12-14]
-- **Empty text is accepted** but the narrator then writes a generic closer. [tested prod v38 2026-12-09]
-- **There is no `game-over` effect.** The effects are `win-game`, `lose-game`, `end-game`. [tested prod v38 2026-12-09]
-- **Expecting the lose block to fire on defeat in non-permadeath worlds.** There, 0 health leads to the knock-out and recovery flow instead; write a trigger with `lose-game` if you want a defeat rule. [validator 2026-12-14]
+- **Dropping a block or changing an `endCondition`.** Each is a `game-state.schema.invalid-value` error (messages above). Keep all three and keep `endCondition` equal to its key. [validator 2026-12-15]
+- **Empty text is accepted** but the narrator then writes a generic closer. [tested prod v38 2026-12-09] [retest due]
+- **There is no `game-over` effect.** The effects are `win-game`, `lose-game`, `end-game`. [tested prod v38 2026-12-09] [retest due]
+- **Expecting the lose block to fire on defeat in non-permadeath worlds.** There, 0 health leads to the knock-out and recovery flow instead; write a trigger with `lose-game` if you want a defeat rule. [validator 2026-12-15]
 
 ### Branch notes
 
-Same defaults, shape and validator answers on prod, beta and alpha (wiki field diff, 2026-12-08). The ending effects came with Studio's "End of Game Rules": Beta July 20 and Alpha July 15 patch notes; the stored prod notes start in August but prod's validator accepts all three effects. Live play is prod v38 only. [tested prod v38 2026-12-08]
+Same defaults, shape and validator answers on prod, beta and alpha (wiki field diff, 2026-12-08). The ending effects came with Studio's "End of Game Rules": Beta July 20 and Alpha July 15 patch notes; the stored prod notes start in August but prod's validator accepts all three effects. Live play is prod v38 only. [tested prod v38 2026-12-08] [retest due]
 
 Evidence:
 - Blank-world defaults for `initialGameState.endGame`, prod/beta/alpha, fetched Dec 8, 2026 (wiki `docs/api/prod/settings/endGame.json`).

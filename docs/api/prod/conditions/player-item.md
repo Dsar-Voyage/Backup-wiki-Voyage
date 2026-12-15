@@ -20,14 +20,14 @@ Compares how many of an item the player holds. Use it for shops, key-item gates 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are `item-add` effect and `item-remove` effect; there is no `player-item` effect. [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). The item effects are `item-add` effect and `item-remove` effect; there is no `player-item` effect. [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"player-item"`. [validator 2026-12-14]
-- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see `ItemDefinition` record). [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-14]
-- `value`: number, required. The quantity to compare. [validator 2026-12-14]
+- `type`: `"player-item"`. [validator 2026-12-15]
+- `item`: string, required. An item id (probed example `item0001`). References `ItemDefinition` entities (see `ItemDefinition` record). [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-15]
+- `value`: number, required. The quantity to compare. [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -35,17 +35,17 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
 
 - Tested (Oct 2026 test worlds): a shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. Watch for double-settled purchases. [tested prod v37 2026-10] [retest due]
 - Tested (field notes, v37): one typed trigger per item, gated on the event's done flag and `player-item < 1`, gives each item once; a trigger's `player-item < 1` guard held. [tested v37] [retest due]
-- Tested (v38, prod, Dec 2026): a Currency-category item counts as money; a purchase in the story took 2 coins (effect side). [tested prod v38 2026-12]
-- In a script, `check({type:'player-item', item})` can return a map per character instead of a number. Turn it into a number before comparing, or an "enough coins?" test silently passes. [tested prod v38 2026-12-09]
+- Tested (v38, prod, Dec 2026): a Currency-category item counts as money; a purchase in the story took 2 coins (effect side). [tested prod v38 2026-12] [retest due]
+- In a script, `check({type:'player-item', item})` can return a map per character instead of a number. Turn it into a number before comparing, or an "enough coins?" test silently passes. [tested prod v38 2026-12-09] [retest due]
 
 Still needs a live test: v38 typed condition with a per-character map in multiplayer. [not yet tested]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): by id on v38: `equals` 0, `greaterThanOrEqual` 1 and `equals` 10 (coins) matched; after a shop trigger, `equals` 8 matched. A name variant correctly stayed silent (it warns at validation). [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): by id on v38: `equals` 0, `greaterThanOrEqual` 1 and `equals` 10 (coins) matched; after a shop trigger, `equals` 8 matched. A name variant correctly stayed silent (it warns at validation). [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- Comparing a per-character map as if it were a number. Fix: sum or pick the character. [tested prod v38 2026-12-09]
-- Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). Use ids on v38. [tested prod v38 2026-12-09]
+- Comparing a per-character map as if it were a number. Fix: sum or pick the character. [tested prod v38 2026-12-09] [retest due]
+- Using item names (field notes, v37, say the condition took an item name; the probed example uses an id). Use ids on v38. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

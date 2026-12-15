@@ -27,24 +27,24 @@ Validated alone at the draft stage on prod, beta and alpha. The wiki's example t
 
 ### How it works in play
 
-Tested on a private production test world, engine v38 (Dec 8-9, 2026): a `time-of-day` set to `night` held on the next turn. The game tick rises by exactly 1 on every turn (15 turns, opening as tick 0, including travel, sleep and a one-hour wait), so the tick counts turns, not time; day and band change on their own. A planning-phase script saw the clock from before the turn's change, a state-phase script after it. [tested prod v38 2026-12-09]
+Tested on a private production test world, engine v38 (Dec 8-9, 2026): a `time-of-day` set to `night` held on the next turn. The game tick rises by exactly 1 on every turn (15 turns, opening as tick 0, including travel, sleep and a one-hour wait), so the tick counts turns, not time; day and band change on their own. A planning-phase script saw the clock from before the turn's change, a state-phase script after it. [tested prod v38 2026-12-09] [retest due]
 
 Also seen: a world that pushes `day` and `time-of-day` every turn kept the header equal to its own calendar (field notes, v37). In Sep 2026 play the clock held at Day 1 Morning across about 800 km of flight. [tested v37 2026-09] [retest due]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): `set` midnight showed in the header ("Day 1 - Midnight") at the end of the turn, and that turn's narration already described midnight. A same-turn reader did not see it; next turn it read midnight. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `set` midnight showed in the header ("Day 1 - Midnight") at the end of the turn, and that turn's narration already described midnight. A same-turn reader did not see it; next turn it read midnight. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: how it interacts with narrated time passing later. [not yet tested]
 
 ### Pitfalls
 
-- The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested prod v38 2026-12-09]
-- There are only seven values; `season` and `weather` are not accepted. [tested prod v38 2026-12-09]
-- Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09]
-- The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-14]
+- The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested prod v38 2026-12-09] [retest due]
+- There are only seven values; `season` and `weather` are not accepted. [tested prod v38 2026-12-09] [retest due]
+- Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09] [retest due]
+- The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-15]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. Conflict between sources: the field notes' v36/v37 field note says "No effect sets" the time-of-day word. The validator probe of 2026-12-08 (all three branches) accepts the effect, and the v38 prod test shows it holding on the next turn, so the effect exists and works there; the field note most likely predates it. [tested prod v38 2026-12-08]
+Same shape on prod, beta and alpha. Conflict between sources: the field notes' v36/v37 field note says "No effect sets" the time-of-day word. The validator probe of 2026-12-08 (all three branches) accepts the effect, and the v38 prod test shows it holding on the next turn, so the effect exists and works there; the field note most likely predates it. [tested prod v38 2026-12-08] [retest due]
 
 Evidence:
 - Validator probe and starter-world example triggers, prod/beta/alpha, Dec 8, 2026 (draft and publish).

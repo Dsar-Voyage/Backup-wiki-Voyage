@@ -20,25 +20,25 @@ A trigger effect that gives the player an ability or takes one away. A creator u
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record. [validator 2026-12-14]
+An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record. [validator 2026-12-15]
 
 ### Shape
 
-No source says which players an effect reaches when `target` is left out. It only matters with more than one player. [validator 2026-12-14]
+No source says which players an effect reaches when `target` is left out. It only matters with more than one player. [validator 2026-12-15]
 
 Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08). A starter-world trigger with `"target": "satisfyingPlayers"` and a `player-level` condition validated at draft and publish on all three branches (2026-12-08). [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): `add` showed the ability unlocked with a Use button even with a `characterLevel` 10 requirement at level 1; no tier label. Use applied the ability's own bonus and showed its cooldown. `remove` took it off. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `add` showed the ability unlocked with a Use button even with a `characterLevel` 10 requirement at level 1; no tier label. Use applied the ability's own bonus and showed its cooldown. `remove` took it off. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: `satisfyingPlayers` against `allPlayers` (multiplayer). [not yet tested]
 
 ### Pitfalls
 
-- A `value` that is not an Ability id is not an error. The validator warns `game-state.invariant.invalid-reference`; check the id yourself. [validator 2026-12-14]
-- `player-abilities` is not a condition type. The validator rejects it there (conditions for the player side are `player-level`, `skill-value`, `player-resource`, `player-traits`). [validator 2026-12-14]
-- JSON has no function type, so the `<function1>` value the validator lists for other `player-*` effects does not apply here (`value` is a plain string). [validator 2026-12-14]
+- A `value` that is not an Ability id is not an error. The validator warns `game-state.invariant.invalid-reference`; check the id yourself. [validator 2026-12-15]
+- `player-abilities` is not a condition type. The validator rejects it there (conditions for the player side are `player-level`, `skill-value`, `player-resource`, `player-traits`). [validator 2026-12-15]
+- JSON has no function type, so the `<function1>` value the validator lists for other `player-*` effects does not apply here (`value` is a plain string). [validator 2026-12-15]
 
 ### Branch notes
 

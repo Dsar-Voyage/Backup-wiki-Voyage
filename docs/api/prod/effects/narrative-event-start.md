@@ -26,18 +26,18 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Live prod v38 test, Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not. An event with a story completion check started and completed on the same turn (`turnsActive` 1 of 2). [tested prod v38 2026-12-09]
-- Large test worlds (Oct-Nov 2026): when the engine resumed events it re-ran only triggers whose typed effects held `narrative-event-start`; starts pushed by a trigger script were invisible to it. Give every scripted start a typed resume twin. [tested 2026-11]
-- A stopped event skipped its `onCompleteEffects`. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): two `narrative-event-start` effects in one trigger, fired while another event was running and completing, started neither (turnsActive 0, no card). [tested prod v38 2026-12-09]
+- Live prod v38 test, Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not. An event with a story completion check started and completed on the same turn (`turnsActive` 1 of 2). [tested prod v38 2026-12-09] [retest due]
+- Large test worlds (Oct-Nov 2026): when the engine resumed events it re-ran only triggers whose typed effects held `narrative-event-start`; starts pushed by a trigger script were invisible to it. Give every scripted start a typed resume twin. [tested 2026-11] [retest due]
+- A stopped event skipped its `onCompleteEffects`. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): two `narrative-event-start` effects in one trigger, fired while another event was running and completing, started neither (turnsActive 0, no card). [tested prod v38 2026-12-09] [retest due]
 - Not tested yet: starting an event that is already running (the test event had completed on its start turn). [not yet tested]
 
 ### Pitfalls
 
-- **Missing event id:** warning `game-state.invariant.invalid-reference`, `references missing narrative-events "evnt0001"`. Check ids yourself. [validator 2026-12-14]
-- **Script-pushed starts** are not resumed by Voyage's auto-resume; use the typed effect. [tested prod v38 2026-12-09]
-- **A start that needs the party on site** misses players who are elsewhere; start the event wherever the player is for events they must attend. [tested prod v38 2026-12-09]
-- **No stop effect:** plan for a live event to finish. [tested prod v38 2026-12-09]
+- **Missing event id:** warning `game-state.invariant.invalid-reference`, `references missing narrative-events "evnt0001"`. Check ids yourself. [validator 2026-12-15]
+- **Script-pushed starts** are not resumed by Voyage's auto-resume; use the typed effect. [tested prod v38 2026-12-09] [retest due]
+- **A start that needs the party on site** misses players who are elsewhere; start the event wherever the player is for events they must attend. [tested prod v38 2026-12-09] [retest due]
+- **No stop effect:** plan for a live event to finish. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

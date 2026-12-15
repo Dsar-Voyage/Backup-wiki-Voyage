@@ -30,7 +30,7 @@ Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026 (random
 
 Not tested yet: NPCs from random encounters; whether generated levels spread over the range or sit at `min` (both cases landed on `min`); a location range shown anywhere on the map; a region range outside the party's level band. [not yet tested]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): a region with `npcLevelRange` 40-45: the first NPC generated there (a shepherd) was level 40, tier weak, 273 health. Again the minimum. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): a region with `npcLevelRange` 40-45: the first NPC generated there (a shepherd) was level 40, tier weak, 273 health. Again the minimum. [tested prod v38 2026-12-09] [retest due]
 
 ## Pitfalls
 

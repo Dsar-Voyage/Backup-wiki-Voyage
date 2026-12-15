@@ -10,7 +10,7 @@ From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-15 UT
 
 ### Where it lives
 
-`initialGameState.gameplayMusicSettings`, a top-level world setting (Studio shows it as `settings/audio.json`, and validator messages name that file). `characterCreationMusic` (`"fantasy"` or `"nonfantasy"`) is a separate top-level setting. Effects `music-track-set` and `music-track-clear` refer to family ids. [validator 2026-12-14]
+`initialGameState.gameplayMusicSettings`, a top-level world setting (Studio shows it as `settings/audio.json`, and validator messages name that file). `characterCreationMusic` (`"fantasy"` or `"nonfantasy"`) is a separate top-level setting. Effects `music-track-set` and `music-track-clear` refer to family ids. [validator 2026-12-15]
 
 ### Fields
 
@@ -29,10 +29,10 @@ Official default [official]:
 
 ### Shape
 
-- Each variant needs at least one HTTPS link (`gameplay-music.variant-without-url`); `http://` links and bare file names fail with `gameplay-music.non-https-url`. Any HTTPS link passed, including other hosts and `.flac`; whether the game plays other hosts or formats is untested. [validator 2026-12-14]
+- Each variant needs at least one HTTPS link (`gameplay-music.variant-without-url`); `http://` links and bare file names fail with `gameplay-music.non-https-url`. Any HTTPS link passed, including other hosts and `.flac`; whether the game plays other hosts or formats is untested. [validator 2026-12-15]
 - Blank world: 21 families: `CharacterCreationFantasy`, `CharacterCreationFuturistic`, `Investigatory`, `Apprehensive`, `Awestruck`, `Calm`, `Dead`, `Distraught`, `Eulogizing`, `Exuberant`, `Fighting`, `Happy`, `Morose`, `Pursued`, `Spooked`, `Triumphant`, `Unconscious`, `Travelling`, `Near_Dead`, `Dying`, `Recover`. Cue owners: `combat` Fighting, `travel` Travelling, `near-death` Near_Dead, `dying` Dying, `dead` Dead, `recovery` Recover, `character-creation` the two CharacterCreation families. Other families have `matchTags` only. [official]
-- About 70 guessed field names at family, variant and setting level (lyrics, loop, volume, ...) all drew `game-state.schema.unknown-field`. The catalog.py stub lists only `variants[].url`; the other URL fields come from the blank world and the wiki. [validator 2026-12-14]
-- Music uploads and generation return a link only; you place it in a variant and save with the safe edit flow. The server shortens image links but keeps music links in full. [validator 2026-12-14]
+- About 70 guessed field names at family, variant and setting level (lyrics, loop, volume, ...) all drew `game-state.schema.unknown-field`. The catalog.py stub lists only `variants[].url`; the other URL fields come from the blank world and the wiki. [validator 2026-12-15]
+- Music uploads and generation return a link only; you place it in a variant and save with the safe edit flow. The server shortens image links but keeps music links in full. [validator 2026-12-15]
 
 ```json
 "gameplayMusicSettings": {
@@ -50,7 +50,7 @@ Validated at draft and publish on prod, beta and alpha on the starter world, wit
 
 ### How it works in play
 
-Mostly not tested. [tested prod v38 2026-12-09]
+Mostly not tested. [tested prod v38 2026-12-09] [retest due]
 
 - Field notes: the 0 HP flow plays the cues `near-death`, `dying`, `dead` and `recovery`; `music-track-set` overrides contextual music until `music-track-clear`; one pinned track per release is wise, with a flag so the release fires once (v37). [tested v37] [retest due]
 - A `music-track-set` for a grief theme validated on production (field notes). [tested prod]
@@ -58,15 +58,15 @@ Mostly not tested. [tested prod v38 2026-12-09]
 
 Not tested yet: how `matchTags` and `cues` pick music, how a pinned family interacts with them, whether files on other hosts or formats play, how `characterCreationMusic` relates to `characterCreationTrackId`, and whether a pinned track survives a save reload. [not yet tested]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) a `music-track-set` family persisted across a reload; `music-track-clear` removed the override and left the party track. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): (state only, audio muted) a `music-track-set` family persisted across a reload; `music-track-clear` removed the override and left the party track. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- **Replacing the catalog** deletes the stock families; keep any you reference. [tested prod v38 2026-12-09]
-- **Case matters** in family ids (`"calm"` failed where `"Calm"` passed). [tested prod v38 2026-12-09]
-- **A family needs one variant with a link**; an empty variant fails. [validator 2026-12-14]
-- **Leaving `characterCreationTrackId` pointing at a removed family** is an error. [validator 2026-12-14]
-- **Music links are not rehosted automatically.** Upload through the API and use the returned `musicUrl` within 24 hours. [tested prod v38 2026-12-09]
+- **Replacing the catalog** deletes the stock families; keep any you reference. [tested prod v38 2026-12-09] [retest due]
+- **Case matters** in family ids (`"calm"` failed where `"Calm"` passed). [tested prod v38 2026-12-09] [retest due]
+- **A family needs one variant with a link**; an empty variant fails. [validator 2026-12-15]
+- **Leaving `characterCreationTrackId` pointing at a removed family** is an error. [validator 2026-12-15]
+- **Music links are not rehosted automatically.** Upload through the API and use the returned `musicUrl` within 24 hours. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

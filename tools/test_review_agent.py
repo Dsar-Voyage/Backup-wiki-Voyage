@@ -5,7 +5,7 @@ python -m unittest test_review_agent   (from tools/, after a build)
 
 - schema.json accepts each branch's blank world (skeleton.json) and its validated starter world;
 - the lite bible stays under 60,000 characters with its sections numbered 1..N without gaps;
-- no evidence tag pairs prod with v39;
+- no evidence tag pairs prod with v39 before production moved to v39 (2026-12-15);
 - every relative link in docs/api/**/*.md resolves;
 - index.json lists limits, the full starter world, Order and Template;
 - each llms.txt has step 0 and file sizes."""
@@ -125,8 +125,10 @@ class LiteBibleTests(unittest.TestCase):
 @unittest.skipUnless(API.is_dir(), 'build the site first')
 class EvidenceTagTests(unittest.TestCase):
     def test_no_prod_v39_anywhere(self):
-        bad = re.compile(r'\b(?:prod|production|beta) v39\b', re.I)
-        hits = [str(p.relative_to(DOCS)) for p in API.rglob('*') if p.suffix in ('.md', '.json', '.txt') and bad.search(read(p))]
+        # beta has been v39 since 2026-12-09 and production since 2026-12-15: a dated prod tag can say v39 only from then on
+        bad = re.compile(r'\b(?:prod|production) v39 (\d{4}-\d\d-\d\d)\b', re.I)
+        hits = [str(p.relative_to(DOCS)) for p in API.rglob('*') if p.suffix in ('.md', '.json', '.txt')
+                and any(d < '2026-12-15' for d in bad.findall(read(p)))]
         self.assertEqual(hits, [])
 
 

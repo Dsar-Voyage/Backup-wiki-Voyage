@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-14T08:00:09Z",
+  "last_checked": "2026-12-15T03:56:40Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -147,61 +147,7 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [
-        {
-          "component": "NarrativeEvent",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.title"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "NarrativeEvent requires Name.",
-                "path": "$.entities.PrObE001.components.NarrativeEvent"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.status but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.beats but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],
@@ -209,61 +155,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "NarrativeEvent",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.0.1.turnsActive but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.0.1.status but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.beats but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.0.0.0.title but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.title"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "NarrativeEvent requires Name.",
-                "path": "$.entities.PrObE001.components.NarrativeEvent"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.turnsActive"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.status but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.status"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NarrativeEvent.0.beats but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NarrativeEvent.beats"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

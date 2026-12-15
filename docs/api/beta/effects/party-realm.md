@@ -27,14 +27,14 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): set to another realm, the realm changed but the region did not: the party stayed in a region of the old realm, at one of its locations, area shown by server id. The map did not move to the new realm's region. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): set to another realm, the realm changed but the region did not: the party stayed in a region of the old realm, at one of its locations, area shown by server id. The map did not move to the new realm's region. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: the effect with an unknown realm (discovery). Set region, location and area as well. [not yet tested]
 
 ### Pitfalls
 
-- **Resulting region, location and area** are undocumented; test it and pair it with a more specific party effect. [tested prod v38 2026-12-09]
-- **Unknown id:** not probed for the effect. [validator 2026-12-14]
+- **Resulting region, location and area** are undocumented; test it and pair it with a more specific party effect. [tested prod v38 2026-12-09] [retest due]
+- **Unknown id:** not probed for the effect. [validator 2026-12-15]
 - **Undiscovered realms** stay hidden until discovered (prod Oct 26 note), which may matter if the effect moves the party into one. [tested prod]
 
 ### Branch notes

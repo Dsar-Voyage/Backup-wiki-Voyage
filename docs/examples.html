@@ -222,9 +222,15 @@
   &quot;fwRealm1&quot;: {
     &quot;id&quot;: &quot;fwRealm1&quot;,
     &quot;components&quot;: {
-      &quot;Realm&quot;: {
-        &quot;name&quot;: &quot;The Northern Strait&quot;,
-        &quot;basicInfo&quot;: &quot;A cold strait dotted with small islands.&quot;,
+      &quot;Realm&quot;: {},
+      &quot;Place&quot;: {},
+      &quot;Name&quot;: {
+        &quot;name&quot;: &quot;The Northern Strait&quot;
+      },
+      &quot;Description&quot;: {
+        &quot;text&quot;: &quot;A cold strait dotted with small islands.&quot;
+      },
+      &quot;Discovery&quot;: {
         &quot;initialKnown&quot;: true
       }
     }
@@ -233,11 +239,20 @@
     &quot;id&quot;: &quot;fwRegn01&quot;,
     &quot;components&quot;: {
       &quot;Region&quot;: {
-        &quot;name&quot;: &quot;Gray Isle&quot;,
-        &quot;basicInfo&quot;: &quot;A rocky island of cliffs, sheep fields and one small harbor.&quot;,
-        &quot;x&quot;: 0,
-        &quot;y&quot;: 0,
-        &quot;realm&quot;: &quot;fwRealm1&quot;,
+        &quot;parentRealm&quot;: &quot;fwRealm1&quot;,
+        &quot;gridPosition&quot;: {
+          &quot;x&quot;: 0,
+          &quot;y&quot;: 0
+        }
+      },
+      &quot;Place&quot;: {},
+      &quot;Name&quot;: {
+        &quot;name&quot;: &quot;Gray Isle&quot;
+      },
+      &quot;Description&quot;: {
+        &quot;text&quot;: &quot;A rocky island of cliffs, sheep fields and one small harbor.&quot;
+      },
+      &quot;Discovery&quot;: {
         &quot;initialKnown&quot;: true
       }
     }
@@ -246,15 +261,20 @@
     &quot;id&quot;: &quot;fwLoc001&quot;,
     &quot;components&quot;: {
       &quot;Location&quot;: {
-        &quot;name&quot;: &quot;Gray Point Lighthouse&quot;,
-        &quot;basicInfo&quot;: &quot;A whitewashed lighthouse on the island&#x27;s northern cliff.&quot;,
-        &quot;hiddenInfo&quot;: &quot;The great lens is cracked. One more bad storm could shatter it.&quot;,
-        &quot;x&quot;: 10,
-        &quot;y&quot;: 10,
-        &quot;region&quot;: &quot;fwRegn01&quot;,
-        &quot;areas&quot;: {
-          &quot;fwArea01&quot;: true
-        },
+        &quot;parentRegion&quot;: &quot;fwRegn01&quot;,
+        &quot;entryAreaId&quot;: &quot;fwArea01&quot;
+      },
+      &quot;Place&quot;: {},
+      &quot;Name&quot;: {
+        &quot;name&quot;: &quot;Gray Point Lighthouse&quot;
+      },
+      &quot;Description&quot;: {
+        &quot;text&quot;: &quot;A whitewashed lighthouse on the island&#x27;s northern cliff.&quot;
+      },
+      &quot;Secrets&quot;: {
+        &quot;text&quot;: &quot;The great lens is cracked. One more bad storm could shatter it.&quot;
+      },
+      &quot;Discovery&quot;: {
         &quot;initialKnown&quot;: true
       }
     }
@@ -263,9 +283,17 @@
     &quot;id&quot;: &quot;fwArea01&quot;,
     &quot;components&quot;: {
       &quot;Area&quot;: {
-        &quot;name&quot;: &quot;The Lamp Room&quot;,
-        &quot;description&quot;: &quot;A round glass room at the top of the tower that smells of lamp oil and salt.&quot;,
-        &quot;paths&quot;: []
+        &quot;parentLocation&quot;: &quot;fwLoc001&quot;
+      },
+      &quot;Place&quot;: {},
+      &quot;Name&quot;: {
+        &quot;name&quot;: &quot;The Lamp Room&quot;
+      },
+      &quot;Description&quot;: {
+        &quot;text&quot;: &quot;A round glass room at the top of the tower that smells of lamp oil and salt.&quot;
+      },
+      &quot;PlacePaths&quot;: {
+        &quot;placeIds&quot;: []
       }
     }
   },

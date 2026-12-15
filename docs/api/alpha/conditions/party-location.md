@@ -19,13 +19,13 @@ Compares the location the party is in, as a string. Use it to start events on ar
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-location effect that moves the party. [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). There is a matching party-location effect that moves the party. [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"party-location"`. [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-14]
-- `value`: string, required. A location id on v38 (probed example `loc00001`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-14]
+- `type`: `"party-location"`. [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `contains`, `notContains`, `regex`. Required. [validator 2026-12-15]
+- `value`: string, required. A location id on v38 (probed example `loc00001`). The validator warns `invalid-reference` when the value matches no record of that kind (including a regex or a name). [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -41,13 +41,13 @@ Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No 
   - On the arrival turn of a trip to a place no path listed, planning-phase scripts and state-phase conditions both read "Wilderness" while the header showed the destination; the next turn read the destination. A trip along a path read the destination on the same turn.
   - When a trigger moved the party and the narration kept it in place, state-phase conditions read the trigger's place for that turn while the header and the saved position did not.
   - On a turn whose narration left an area and came back to a different one without a travel card, the header showed the new area while the state-phase `party-area` condition read the old one. [tested alpha v39 2026-12-09] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): the location id matched; the name never did, across four places. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): the location id matched; the name never did, across four places. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
 - A `party-area` condition equal to the old area misses when the player's action walks elsewhere. Fix: key one-shot moves on `party-location`. [tested alpha v39 2026-12-09] [retest due]
 - When the player says "I leave", Voyage's travel intent may pick a different neighboring area than expected. [tested alpha v39 2026-12-09] [retest due]
-- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested v38]
+- Using a name on v38: values are ids, and a script's `check({type:'party-location'})` returns the id. Fix: compare ids. [tested v38] [retest due]
 - A script that expects an id gets `"Wilderness"` outside locations, and on the arrival turn of some trips. Handle that value. [tested alpha v39 2026-12-09] [retest due]
 
 ### Branch notes

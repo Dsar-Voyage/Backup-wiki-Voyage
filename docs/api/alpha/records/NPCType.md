@@ -15,12 +15,13 @@ An NPC type is a kind of character (Townsfolk, Sea Wraith). It gives every NPC o
 - Damage types come from `combatSettings.damageTypes`. [official]
 ### Fields
 
-- <a id="f-record-NPCType-description"></a>`description` (string; required [validator]; seen in 99 surveyed records [survey]): An empty string validated. 8,000 characters at publish (`game-state.limit.npc-type-description`).
-- <a id="f-record-NPCType-immunities"></a>`immunities` (array; required [validator]; seen in 99 surveyed records [survey])
-- <a id="f-record-NPCType-name"></a>`name` (string; required [validator]; seen in 99 surveyed records [survey])
-- <a id="f-record-NPCType-resistances"></a>`resistances` (array; required [validator]; seen in 99 surveyed records [survey])
-- <a id="f-record-NPCType-vulnerabilities"></a>`vulnerabilities` (array; required [validator]; seen in 99 surveyed records [survey]): Damage types, lowercase (`"Fire"` drew a warning listing `arcane`, `bludgeoning`, `dark`, `fire` ...).
+- <a id="f-record-NPCType-name"></a>`name` (string; optional)
+- <a id="f-record-NPCType-description"></a>`description` (string; optional): An empty string validated. 8,000 characters at publish (`game-state.limit.npc-type-description`).
+- <a id="f-record-NPCType-vulnerabilities"></a>`vulnerabilities` (array of strings; optional): Damage types, lowercase (`"Fire"` drew a warning listing `arcane`, `bludgeoning`, `dark`, `fire` ...).
+- <a id="f-record-NPCType-resistances"></a>`resistances` (array of strings; optional)
+- <a id="f-record-NPCType-immunities"></a>`immunities` (array of strings; optional)
 - <a id="f-record-NPCType-successBonus"></a>`successBonus` (number; optional): Default for NPCs of this type; an NPC's own value overrides it (Prod Oct 19).
+- Required companion components: NPCType requires Name.; NPCType requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -29,14 +30,14 @@ Starter example (validated with the starter world) [validator]:
  "ntyp0001": {
   "id": "ntyp0001",
   "components": {
-   "NPCType": {
-    "name": "Townsfolk",
-    "description": "Ordinary people of the coast.",
-    "vulnerabilities": [],
-    "resistances": [],
-    "immunities": []
+   "NPCType": {},
+   "Template": {},
+   "Name": {
+    "name": "Townsfolk"
    },
-   "Template": {}
+   "Description": {
+    "text": "Ordinary people of the coast."
+   }
   }
  }
 }
@@ -44,7 +45,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`tier`, `level`, `faction`, `initialRelationship`, `basicInfo`, `hiddenInfo`, `gender`, `visualDescription`, `personality`, `damageModifier`, `damageReductionModifier` on `NPCType` all drew `game-state.schema.unknown-field` on every branch. [validator 2026-12-14]
+`tier`, `level`, `faction`, `initialRelationship`, `basicInfo`, `hiddenInfo`, `gender`, `visualDescription`, `personality`, `damageModifier`, `damageReductionModifier` on `NPCType` all drew `game-state.schema.unknown-field` on every branch. [validator 2026-12-15]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -71,11 +72,11 @@ Only partial live evidence: NPCs inherit their type's damage arrays at runtime (
 
 Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` values on a hit; `successBonus` default vs NPC override in a skill check. [not yet tested]
 
-- Round 6 (Dec 9, 2026) did not settle it: no fire or club hit landed on the golems, so vulnerability, resistance and `successBonus` were not seen. The NPC details panel shows no resistances or vulnerabilities. [tested 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: no fire or club hit landed on the golems, so vulnerability, resistance and `successBonus` were not seen. The NPC details panel shows no resistances or vulnerabilities. [tested 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id. [validator 2026-12-14]
+- `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id. [validator 2026-12-15]
 - `npc-type` condition with a name warns `references missing npc-types`; use the id. [not yet tested]
 - No effect changes an NPC's type. [not yet tested]
 - On converted v38 worlds an NPC and an NPC type with the same name got generated ids; link by id. [not yet tested]

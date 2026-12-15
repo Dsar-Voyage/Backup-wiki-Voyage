@@ -19,31 +19,31 @@ Reacts to the tier of the player's current skill check (for example Great Succes
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). Tier names come from `successLevelSettings` (see skill-checks). [validator 2026-12-14]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with this condition runs in the planning phase, so its `story` effects reach the narrator the same turn (see trigger phases). Tier names come from `successLevelSettings` (see skill-checks). [validator 2026-12-15]
 
 ### Shape
 
-- `type`: `"action-success-level"`. [validator 2026-12-14]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-14]
-- `value`: string, optional. A tier name from `successLevelSettings.tiers`, matched by name, not id. A number or `true` is a schema error. A missing value or an unknown name draws the warning `inactive-success-level-condition` ("No matching tier; this condition is inactive until a tier with this name exists."). [validator 2026-12-14]
+- `type`: `"action-success-level"`. [validator 2026-12-15]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-15]
+- `value`: string, optional. A tier name from `successLevelSettings.tiers`, matched by name, not id. A number or `true` is a schema error. A missing value or an unknown name draws the warning `inactive-success-level-condition` ("No matching tier; this condition is inactive until a tier with this name exists."). [validator 2026-12-15]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
 ### How it works in play
 
-- Tested (v38, prod, 2026-12-09): `lessThan` `"success"` matched Failure, Mixed Results and Basic Success, so tiers are ordered by rank (Basic Success is rank 3 of 7, below Success). `equals` `"Mixed Results"` matched that tier. [tested prod v38 2026-12-09]
-- Tested (v38, prod, 2026-12-09): `firstSuccessfulTierId` decides which tiers count as a success in the check record (`isSuccess`), separate from how the condition orders them. [tested prod v38 2026-12-09]
-- Tested (Nov 2026 test world): with a custom tier whose id differs from its name, only the name matched. [tested 2026-11]
+- Tested (v38, prod, 2026-12-09): `lessThan` `"success"` matched Failure, Mixed Results and Basic Success, so tiers are ordered by rank (Basic Success is rank 3 of 7, below Success). `equals` `"Mixed Results"` matched that tier. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, 2026-12-09): `firstSuccessfulTierId` decides which tiers count as a success in the check record (`isSuccess`), separate from how the condition orders them. [tested prod v38 2026-12-09] [retest due]
+- Tested (Nov 2026 test world): with a custom tier whose id differs from its name, only the name matched. [tested 2026-11] [retest due]
 
 Still needs a live test: greaterThan ordering on custom tier sets; multiplayer: per-player targeting. [not yet tested]
 
-- Round 6 (Dec 9, 2026) did not settle it: custom tier sets were not played. The stock ordering held: `lessThan` success matched Basic Success, `greaterThanOrEqual` success matched Success. [tested prod v38 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: custom tier sets were not played. The stock ordering held: `lessThan` success matched Basic Success, `greaterThanOrEqual` success matched Success. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- Value is the tier name, not the id. `"great-success"` (the id) validated with warning `inactive-success-level-condition`; `"Great Success"` and `"great success"` both matched cleanly. Fix: use the name. [validator 2026-12-14]
-- Combining with `story` or `story-text` is the error `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). `action` and `action-text` on the same trigger validated. [validator 2026-12-14]
-- Renaming a tier leaves triggers inactive with only a warning. Fix: update every trigger that names it. [validator 2026-12-14]
+- Value is the tier name, not the id. `"great-success"` (the id) validated with warning `inactive-success-level-condition`; `"Great Success"` and `"great success"` both matched cleanly. Fix: use the name. [validator 2026-12-15]
+- Combining with `story` or `story-text` is the error `game-state.invariant.trigger-action-success-level-story` ("Put the story check on a separate trigger."). `action` and `action-text` on the same trigger validated. [validator 2026-12-15]
+- Renaming a tier leaves triggers inactive with only a warning. Fix: update every trigger that names it. [validator 2026-12-15]
 
 ### Branch notes
 

@@ -14,7 +14,7 @@ An objective is one step of a quest. It is its own entity, owned by the quest th
 
 ## Shape
 
-The field survey recorded the component but no field paths (67 records), so the shape above comes from the wiki's validator probes, not from the survey. [validator 2026-12-14]
+The field survey recorded the component but no field paths (67 records), so the shape above comes from the wiki's validator probes, not from the survey. [validator 2026-12-15]
 
 Example (part of a chain validated on prod, beta and alpha at draft and publish, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -25,24 +25,24 @@ Example (part of a chain validated on prod, beta and alpha at draft and publish,
 }
 ```
 
-and in the quest: `"objectives": { "obj00001": true }`. [validator 2026-12-14]
+and in the quest: `"objectives": { "obj00001": true }`. [validator 2026-12-15]
 
 ## How it works in play
 
-- Tested (v38, prod, round 6, Dec 9, 2026): `quest-objective-reveal` on a hidden objective showed a card "Quest Update: New objective ..."; the journal then listed only the revealed objective (hidden ones were not listed before), and the Next Step line switched to it. [tested prod v38 2026-12-09]
-- Tested (v38, prod, round 6, Dec 9, 2026): `quest-objective-complete` on an already-completed quest showed a card listing both objectives as completed, including one never revealed. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): `quest-objective-reveal` on a hidden objective showed a card "Quest Update: New objective ..."; the journal then listed only the revealed objective (hidden ones were not listed before), and the Next Step line switched to it. [tested prod v38 2026-12-09] [retest due]
+- Tested (v38, prod, round 6, Dec 9, 2026): `quest-objective-complete` on an already-completed quest showed a card listing both objectives as completed, including one never revealed. [tested prod v38 2026-12-09] [retest due]
 
 Not tested yet: whether completing every objective completes an open quest by itself (the test quest was already complete). [not yet tested]
 
 ## Pitfalls
 
-- `["obj00001"]` (array) fails validation. [validator 2026-12-14]
-- An objective that no quest lists fails as "not a world record or listed by any owner". [validator 2026-12-14]
-- The validator has no `objective-status` condition. [validator 2026-12-14]
+- `["obj00001"]` (array) fails validation. [validator 2026-12-15]
+- An objective that no quest lists fails as "not a world record or listed by any owner". [validator 2026-12-15]
+- The validator has no `objective-status` condition. [validator 2026-12-15]
 
 ## Branch notes
 
-- Same on prod, beta, alpha (the guide's component table lists no `Objective` row; it appears in the wiki's probes and the survey). [validator 2026-12-14]
+- Same on prod, beta, alpha (the guide's component table lists no `Objective` row; it appears in the wiki's probes and the survey). [validator 2026-12-15]
 
 Evidence:
 - Wiki quests-and-arcs ("Objectives", validator probes, Dec 8, 2026); field survey: 67 `Objective` records, no field paths.

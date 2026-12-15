@@ -66,7 +66,7 @@ Official default [official]:
 
 ### Shape
 
-An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-14]
+An object (a map) from an entry name to one string. The key is a free name; the value is plain text. [validator 2026-12-15]
 
 Rules shared by the seed, archetype and encounter maps (validator, all branches, 2026-12-08): every value must be a string (a number or object value, or a list instead of a map, is `game-state.schema.invalid-value`); `{}` validates; removing the key is an error; new entry names validate; a single 60,000-character entry validated at draft and publish, so no per-entry limit was found. [validator 2026-12-08]
 
@@ -86,13 +86,13 @@ From Sept 2026 tests: the engine decides when travel is interrupted and the worl
 
 Not tested yet: whether a custom entry shows up in encounters; test by setting `encountersEnabled` true, replacing the map with one distinctive entry, and traveling several legs in a new game. [not yet tested]
 
-- Round 6 (Dec 9, 2026) did not settle it: with `encountersEnabled` true, two travel encounters happened, but neither used the single custom entry. [tested 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: with `encountersEnabled` true, two travel encounters happened, but neither used the single custom entry. [tested 2026-12-09] [retest due]
 
 ### Pitfalls
 
 - **There is no `encounters` key.** The keys are `encounterElements`, the `generateEncounters` task and `locationSettings.encountersEnabled`. [not yet tested]
 - **Turning encounters off by editing this map.** Use `encountersEnabled`. [not yet tested]
-- **Wrong value type** (list or object) is an error; use strings. [validator 2026-12-14]
+- **Wrong value type** (list or object) is an error; use strings. [validator 2026-12-15]
 - **A region described as dangerous** got local trouble even when an encounter rule said otherwise. [not yet tested]
 
 ### Branch notes

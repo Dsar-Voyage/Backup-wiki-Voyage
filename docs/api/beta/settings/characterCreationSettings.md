@@ -39,20 +39,20 @@ Blank-world value; validated at draft and publish on prod, beta and alpha (2026-
 
 ### How it works in play
 
-Tested in round 6 for `premadeCustomizationEnabled` only (see the end of this section). Patch notes: [tested prod v38 2026-12-09]
+Tested in round 6 for `premadeCustomizationEnabled` only (see the end of this section). Patch notes: [tested prod v38 2026-12-09] [retest due]
 
 - `customizationEnabled: false` turns off custom characters, so players can only pick your premades (Beta Jul 22). [tested beta]
 - `premadeCustomizationEnabled: false` stops players from changing premades. In those worlds a custom character cannot reuse a premade's name (Prod Oct 26). [tested prod]
 
-Test: set each to `false` on a test world and open the creator; check that custom creation is hidden, that premade fields are locked, and that a custom character cannot take a premade's name. With `customizationEnabled: false`, confirm at least one premade exists or players cannot start. [tested prod v38 2026-12-09]
+Test: set each to `false` on a test world and open the creator; check that custom creation is hidden, that premade fields are locked, and that a custom character cannot take a premade's name. With `customizationEnabled: false`, confirm at least one premade exists or players cannot start. [tested prod v38 2026-12-09] [retest due]
 
-- Tested (v38, prod, round 6, Dec 9, 2026): with `premadeCustomizationEnabled` false, the premade's details offered only "Choose", with no Customize or Edit. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `premadeCustomizationEnabled` false, the premade's details offered only "Choose", with no Customize or Edit. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- **`customizationEnabled: false` with no premades** leaves players nothing to pick (inferred, not tested). Add a premade first. [tested prod v38 2026-12-09]
-- **Premade attributes** must stay at or below `attributeSettings.maxStartingAttribute`. [tested prod v38 2026-12-09]
-- A premade has no `skills` field; give skills through its traits. [tested prod v38 2026-12-09]
+- **`customizationEnabled: false` with no premades** leaves players nothing to pick (inferred, not tested). Add a premade first. [tested prod v38 2026-12-09] [retest due]
+- **Premade attributes** must stay at or below `attributeSettings.maxStartingAttribute`. [tested prod v38 2026-12-09] [retest due]
+- A premade has no `skills` field; give skills through its traits. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 

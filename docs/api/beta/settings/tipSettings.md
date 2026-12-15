@@ -94,8 +94,8 @@ Official default [official]:
 
 ### Shape
 
-- The validator checks types only. An empty list, 500 tips, a single 60,000-character tip, an interval of 0 or -1, and a minimum above the maximum all validated. [validator 2026-12-14]
-- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-14]
+- The validator checks types only. An empty list, 500 tips, a single 60,000-character tip, an interval of 0 or -1, and a minimum above the maximum all validated. [validator 2026-12-15]
+- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-15]
 - Survey: both worlds per branch carry every field. [survey]
 
 ```json
@@ -114,13 +114,13 @@ Not validated as written (shortened tip list, display switched on). The blank-wo
 
 Not tested yet. Patch notes only: tips stay off unless enabled (Prod Oct 19); turn tips follow these settings for whether they show, when they appear and how often they repeat, and skipped turns do not use up a tip (Alpha Oct 14); players who turn off Show New Player Tips also hide tips during turn loading (Prod Sep 28). No source defines what `tipMinimumTurns` and `tipMaximumTurns` bound exactly. Test: enable tips with a unique tip, interval 2, and watch loading screens across 10 turns in a new game; then vary the minimum and maximum. [not yet tested]
 
-- Round 6 (Dec 9, 2026) did not settle it: tips never showed, though the game state's Remaining Tips rotated (ONE,TWO,THREE to TWO,THREE,ONE). The a test account had New Player Tips off in Settings > User Interface, which may hide them. [tested 2026-12-09]
+- Round 6 (Dec 9, 2026) did not settle it: tips never showed, though the game state's Remaining Tips rotated (ONE,TWO,THREE to TWO,THREE,ONE). The a test account had New Player Tips off in Settings > User Interface, which may hide them. [tested 2026-12-09] [retest due]
 
 ### Pitfalls
 
 - **Tips never show**: `tipDisplayEnabled` is `false` by default, and a player may also have tips off. [not yet tested]
-- **Impossible values** (minimum above maximum, interval 0) validate; the engine's reaction is unknown. [validator 2026-12-14]
-- **Removing a field** is an error; send all five. [validator 2026-12-14]
+- **Impossible values** (minimum above maximum, interval 0) validate; the engine's reaction is unknown. [validator 2026-12-15]
+- **Removing a field** is an error; send all five. [validator 2026-12-15]
 
 ### Branch notes
 

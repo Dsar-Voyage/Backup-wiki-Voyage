@@ -38,15 +38,15 @@ Related facts from the wiki and field notes: [tested alpha v39 2026-12-09] [rete
 - The engine applies the player's own movement before triggers run. Key one-shot moves on the `party-location` condition, not on the old area. [tested alpha v39 2026-12-09] [retest due]
 - In v38, location values are ids: a script's `check({ type: "party-location" })` returned the location id, not its name. (A v37 field notes note says the condition took names only, and a `regex` value was treated as a name and drew a validator warning; compare ids on v38 and re-test.) [tested alpha v39 2026-12-09] [retest due]
 - Test plan: set the effect from a typed trigger whose action text does not travel ("I wait"), confirm the location, the area and the scene strip afterward, and whether NPCs outside the party stay behind. [tested alpha v39 2026-12-09] [retest due]
-- Tested (v38, prod, round 6, Dec 9, 2026): with `party-area`, the header switched to the target at once, even during a travel encounter while the story stayed on the road. A party member followed; a non-party NPC stayed behind. [tested prod v38 2026-12-09]
+- Tested (v38, prod, round 6, Dec 9, 2026): with `party-area`, the header switched to the target at once, even during a travel encounter while the story stayed on the road. A party member followed; a non-party NPC stayed behind. [tested prod v38 2026-12-09] [retest due]
 
 ### Pitfalls
 
-- **Names versus ids.** v38 values are ids. A script that compares to a name never matches. [tested v38]
+- **Names versus ids.** v38 values are ids. A script that compares to a name never matches. [tested v38] [retest due]
 - **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested alpha v39 2026-12-09] [retest due]
 - **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested alpha v39 2026-12-09] [retest due]
 - **The narrator can undo it** (alpha v39): when the turn's narration keeps the party where it was, the move does not stick, although same-turn state-phase conditions see the new place. Pair the move with a story note or an action that agrees with it. [tested alpha v39]
-- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-14]
+- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-15]
 
 ### Branch notes
 
