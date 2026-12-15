@@ -10,7 +10,7 @@
     "tested": 2693,
     "validator": 3074,
     "official": 935,
-    "patch": 282,
+    "patch": 300,
     "survey": 186,
     "untested": 475
   },
@@ -26833,6 +26833,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/save-a-world.html",
+      "item": "save-a-world",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/safe-saves.html",
       "item": "safe-saves",
       "section": "Evidence",
@@ -26949,6 +26960,17 @@
       "text": "Refresh of 2026-12-11 (UTC), after the Alpha December 10, 2026 notes: alpha's blank world is version 39, compatibility revision 4 (was 3), like beta; the agent guide did not change; the v39 starter world validated on alpha at draft and publish with 0 errors and 0 warnings; feature examples, link probes and trigger probes gave the same results as at revision 3",
       "evidence": "validator",
       "date": "2026-12-11",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/safe-saves.html",
+      "item": "safe-saves",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout",
+      "evidence": "patch",
+      "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -27082,6 +27104,17 @@
       "evidence": "patch",
       "date": "2026-12-15",
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/v38-entities.html",
+      "item": "v38-entities",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },
@@ -27223,6 +27256,17 @@
       "section": "Evidence",
       "text": "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)",
       "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/publish-checklist.html",
+      "item": "publish-checklist",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), NPC Intents in existing games, starter social triggers fix, community guidelines update, Mature worlds not listed by search engines",
+      "evidence": "patch",
       "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
@@ -27579,6 +27623,17 @@
       "branch": "prod",
       "engine": "v38",
       "retest_due": true
+    },
+    {
+      "page": "articles/advanced-narrator-techniques.html",
+      "item": "advanced-narrator-techniques",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), long world instructions no longer lose middle sections",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "articles/building-with-an-ai-agent.html",
@@ -28428,6 +28483,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/game-modes.html",
+      "item": "game-modes",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), Game Modes editor offers the five supported difficulty levels; Beta (Dec 9, 2026) lists the same fix",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/items.html",
       "item": "items",
       "section": "Evidence",
@@ -29055,6 +29121,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/narrator-and-intents.html",
+      "item": "narrator-and-intents",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), NPC Intents setting followed in existing games, long world instructions, starter social triggers fix",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/places.html",
       "item": "places",
       "section": "Evidence",
@@ -29242,6 +29319,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), area records in Studio (first area is the arrival point, deleting a location deletes its areas), paths to a specific area, starting elevation, moving places on the Studio map; Beta (Dec 9) and Alpha (Dec 7 and Dec 9) list the same",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/quests-and-arcs.html",
       "item": "quests-and-arcs",
       "section": "Evidence",
@@ -29374,6 +29462,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/quests-and-arcs.html",
+      "item": "quests-and-arcs",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), story-based quest checks wait for acceptance and run at most once per turn; Beta (Dec 9, 2026) lists the same fix",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/world-analytics.html",
       "item": "world-analytics",
       "section": "Evidence",
@@ -29456,6 +29555,17 @@
       "section": "Evidence",
       "text": "One read-only GET of each AI cost endpoint on prod, 2026-12-15, with a test account without Creator Analytics access: both answered with the analytics_not_enabled error, so no filled response was seen",
       "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/world-analytics.html",
+      "item": "world-analytics",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), feedback in the Creator Dashboard, Feedback Viewer snapshots in a new tab",
+      "evidence": "patch",
       "date": "2026-12-15",
       "branch": "prod",
       "engine": null,
@@ -29836,6 +29946,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/region-maps.html",
+      "item": "region-maps",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), paths to a specific area and the starting area's elevation",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/story-starts.html",
       "item": "story-starts",
       "section": "Evidence",
@@ -29973,6 +30094,17 @@
       "section": "Evidence",
       "text": "Field history (daily refresh): PlaytestConfig.emptyTraitCategories, PlaytestConfig.fromFeedback and PlaytestRun.report.testerStates added to the beta OpenAPI contract on 2026-12-10 and to production's on 2026-12-15; production and beta agent guides and OpenAPI identical on 2026-12-15",
       "evidence": "tested",
+      "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/ai-playtests.html",
+      "item": "ai-playtests",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), feedback-report playtests, trait and story start search, confirmation step, debrief additions, playtests that wait over an hour stop without a charge; Alpha (Dec 9, 2026) for the one-hour stop",
+      "evidence": "patch",
       "date": "2026-12-15",
       "branch": null,
       "engine": null,
@@ -30261,6 +30393,17 @@
       "evidence": "patch",
       "date": "2026-12-10",
       "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/player-settings.html",
+      "item": "player-settings",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), narration button, Use any AI provider and image models, gameplay safety rating and blocked-response messages; Beta (Dec 9 and Dec 14, 2026) for the narration button and image models",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": null,
       "engine": null,
       "retest_due": false
     },
@@ -30558,6 +30701,17 @@
       "evidence": "patch",
       "date": "2026-12-11",
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/endings-and-death.html",
+      "item": "endings-and-death",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), revived NPCs no longer stay dead",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },
@@ -31618,6 +31772,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/trigger-scripts.html",
+      "item": "trigger-scripts",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), satisfyingPlayers in Studio scripts; Alpha and Beta (Dec 9, 2026) list the same",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/ai-instructions.html",
       "item": "ai-instructions",
       "section": "Evidence",
@@ -32223,6 +32388,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/glossary.html",
+      "item": "glossary",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), State Editor reorganized like Studio, feedback in the Creator Dashboard",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/image-settings.html",
       "item": "image-settings",
       "section": "Evidence",
@@ -32487,6 +32663,17 @@
       "retest_due": true
     },
     {
+      "page": "articles/progression.html",
+      "item": "progression",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), a very high character level cap no longer stops a world from starting; Alpha and Beta (Dec 9, 2026) list the same",
+      "evidence": "patch",
+      "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/limits.html",
       "item": "limits",
       "section": "Evidence",
@@ -32679,6 +32866,17 @@
       "section": "Evidence",
       "text": "POST /validate, publish, prod, 2026-12-15: a real test world of 1,829 traits (ids longer than 8 characters, 257 emoji-range characters, 4,839 non-ASCII characters in all) padded by 1,750,000 characters gave the total 1,627,105, exactly the count by the rule; the summed compact JSON of its Trait components was 1,582,587 (1,608,324 with Python's default ASCII escaping)",
       "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout",
+      "evidence": "patch",
       "date": "2026-12-15",
       "branch": "prod",
       "engine": null,

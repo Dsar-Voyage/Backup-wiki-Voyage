@@ -64,6 +64,7 @@ Evidence:
 - POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation [validator 2026-12-10]
 - Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 and its agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha only with lore, voice and trait-category names and text in Name and Description (otherwise "WorldLore requires Description.", "WorldVoice requires Name.", "TraitCategory requires Name.", game-state.entity.invariant, plus game-state.schema.unknown-field warnings for the old fields); alpha (revision 11) also required Name and Description on NPCType and StoryStart, with DamageAffinities and StartingItems components; Beta patch notes of December 14, 2026 (2.67.0) [patch note, untested]
 - GET /worlds/{shortId} on production, 2026-12-15: a test world read twice about a minute apart came back once complete and once without Place, Transform, CircleCollider2D, PlacePaths, FactionPresence, NPCLevelRange and WorldLore; the sparse copy failed POST /validate (Region requires Place), the complete one passed 0/0. A later run of 12 reads of two test worlds about 30 seconds apart was complete every time and validated 0/0 [validator 2026-12-15]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout [patch note, untested]
 
 The Creator API lets you create, edit, validate, and save Voyage worlds. Following its host, `ETag`, and validation rules helps you avoid errors and accidental upgrades.
 
@@ -120,11 +121,11 @@ The full list of status codes, rate limits and retry rules is in API errors, ret
 - **`409 world_changed`:** The world changed since it opened and nothing was written. Read it again and confirm the current version pair with the creator before retrying.
 - **`409 studio_version_mismatch`:** The world was saved with a different Voyage version than this environment. It is not retryable. An older world must be opened once in this environment's Creator Studio so the creator can confirm the upgrade; a newer draft needs a compatible environment that the creator chooses. Tell the creator rather than retrying.
 
-In v38, a `Location` listed areas as `"areas": {"<areaId>": true}`, and an unlisted `Area` was an error. Production used that layout until December 15, 2026, and beta until December 9. In v39 (alpha and beta since December 9, compatibility revision 3 on alpha and 4 on beta: Alpha, Beta; production since December 15 at revision 9, where its blank world, agent guide and OpenAPI contract now match beta's), each place is one entity with a role component, an empty `Place`, `Name` `{"name"}` and `Description` `{"text"}`, and it names its parent on the role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation` (the top `Realm` has no parent). A Region also holds its map cell in `gridPosition`, and a Location its first Area in `entryAreaId`. The server manages `Transform`: leave it out. A realm without `Place` failed with "Realm requires Place." (`game-state.entity.invariant`), a new Location with `Transform.position` failed with `game-state.invariant.spatial-edit`, and a `Transform` on any other entity was refused before validation with 400 `invalid_game_state`. Beta (revision 4) gave the same answers on December 10. On December 15 the v39 starter world validated on production at draft and publish with 0 errors and 0 warnings, and the v38 starter failed there (38 errors, among them "Expecting RegionRole" and "Realm requires Place."); we have not yet repeated the place mistake probes on production. When the world lists any mod, the validator skips the Location position checks, so test your places with `mods` emptied; see Region maps. On revision 2 (December 8), places named their parent in `Transform.parentId` instead. A full example is in Your first world, and the field rules are in Region maps: on alpha and beta.
+In v38, a `Location` listed areas as `"areas": {"<areaId>": true}`, and an unlisted `Area` was an error. Production used that layout until December 15, 2026, and beta until December 9. In v39 (alpha and beta since December 9, compatibility revision 3 on alpha and 4 on beta: Alpha, Beta; production since December 15 at revision 9, where its blank world, agent guide and OpenAPI contract now match beta's; production's release post of that day announced the new world file layout (version 39), said existing worlds, saves and Character Passports convert automatically and Creator API downloads use it, and warned that scripts and tools written for the old layout need updating (Prod, December 15)), each place is one entity with a role component, an empty `Place`, `Name` `{"name"}` and `Description` `{"text"}`, and it names its parent on the role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation` (the top `Realm` has no parent). A Region also holds its map cell in `gridPosition`, and a Location its first Area in `entryAreaId`. The server manages `Transform`: leave it out. A realm without `Place` failed with "Realm requires Place." (`game-state.entity.invariant`), a new Location with `Transform.position` failed with `game-state.invariant.spatial-edit`, and a `Transform` on any other entity was refused before validation with 400 `invalid_game_state`. Beta (revision 4) gave the same answers on December 10. On December 15 the v39 starter world validated on production at draft and publish with 0 errors and 0 warnings, and the v38 starter failed there (38 errors, among them "Expecting RegionRole" and "Realm requires Place."); we have not yet repeated the place mistake probes on production. When the world lists any mod, the validator skips the Location position checks, so test your places with `mods` emptied; see Region maps. On revision 2 (December 8), places named their parent in `Transform.parentId` instead. A full example is in Your first world, and the field rules are in Region maps: on alpha and beta.
 
 ##### Record names live in Name and Description
 
-Voyage 2.67 moved world lore, narrative events, voices, trait categories, skills and resources to "the same file format as places and factions" (Beta, December 14). On December 15, 2026 the agent guides of all three branches list the components each type uses, and the validator agreed on our starter world:
+Voyage 2.67 moved world lore, narrative events, voices, trait categories, skills and resources to "the same file format as places and factions" (Beta, December 14). Production's notes for 2.67.3 put the same records in the version 39 layout (Prod, December 15). On December 15, 2026 the agent guides of all three branches list the components each type uses, and the validator agreed on our starter world:
 
 | Record | Moves out of the type component | Where it goes | Branches (2026-12-15) |
 | --- | --- | --- | --- |
@@ -173,6 +174,7 @@ Evidence:
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), Studio applies updates by each draft's saved version and revision [patch note, untested]
 - Refresh of 2026-12-11 (UTC), after the Alpha December 10, 2026 notes: alpha's blank world is version 39, compatibility revision 4 (was 3), like beta; the agent guide did not change; the v39 starter world validated on alpha at draft and publish with 0 errors and 0 warnings; feature examples, link probes and trigger probes gave the same results as at revision 3 [validator 2026-12-11]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout [patch note, untested]
 
 Saving and publishing a Voyage world through the API takes a few extra checks to keep your data intact. Validation passing does not prove that a save kept your content, and drafts can change on the server without an edit from you. Following the steps below helps you catch missing data, avoid branch upgrades you cannot undo, and prevent publish failures.
 
@@ -217,7 +219,7 @@ Branches do not always run the same version. A blank world on each branch had th
 | beta | v38 | v39, compatibility revision 9 |
 | alpha | v39 | v39, compatibility revision 11 |
 
-Beta's blank world became v39 on December 9, 2026: compatibility revision 3 at first and revision 4 by our later December 10 refresh (Beta, December 9). Alpha's reached revision 4 in our refresh of December 11 (UTC), after the Alpha, December 10 update. Production moved to v39 on December 15, 2026, at the same revision as beta, and its agent guide and OpenAPI contract now match beta's. That day alpha was two compatibility revisions ahead, and only alpha wanted `NPCType` and `StoryStart` names in `Name` and `Description` (Record names live in Name and Description).
+Beta's blank world became v39 on December 9, 2026: compatibility revision 3 at first and revision 4 by our later December 10 refresh (Beta, December 9). Alpha's reached revision 4 in our refresh of December 11 (UTC), after the Alpha, December 10 update. Production moved to v39 on December 15, 2026, at the same revision as beta, and its agent guide and OpenAPI contract now match beta's. Production's release post of that day announced the layout and says existing worlds and saves convert automatically (Prod, December 15). That day alpha was two compatibility revisions ahead, and only alpha wanted `NPCType` and `StoryStart` names in `Name` and `Description` (Record names live in Name and Description).
 
 Keep each world on its own branch so a save through alpha or beta does not upgrade your draft past what production supports.
 
@@ -10903,6 +10905,7 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: new records with 8-character keys kept them and 9-character keys got generated ids; the save renumbered Order and stored records in Order order [tested prod v38 2026-12-09] [retest due]
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 and its agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha only with lore, voice and trait-category names and text in Name and Description (otherwise "WorldLore requires Description.", "WorldVoice requires Name.", "TraitCategory requires Name.", game-state.entity.invariant, plus game-state.schema.unknown-field warnings for the old fields); alpha (revision 11) also required Name and Description on NPCType and StoryStart, with DamageAffinities and StartingItems components; Beta patch notes of December 14, 2026 (2.67.0) [patch note, untested]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout [patch note, untested]
 
 In v38, every record is stored as an entity in `initialGameState.entities`, keyed by an id. Ids the server generates are 8 characters; records converted from older worlds mostly kept their names as ids. Knowing how v38 structures entities and assigns ids matters when you edit worlds or write scripts, because generated ids differ per world and script text is not converted to match them.
 
@@ -10982,7 +10985,7 @@ In v38 a Location lists its areas as `"areas": {"<areaId>": true}`. In v39 (alph
 
 Production moved to v38 on 2026-12-02, and the December 2 patch notes announced it: every record gets its own stable id, renames no longer break references, two records can share a name, and Studio shows a copyable id next to each record's title (Prod, December 2). Older worlds were upgraded when they were opened. For a short time, the production API returned v38 worlds with settings only and no records. Because of this, an old download-edit-save script could have saved a world with no records.
 
-Production moved again, to v39 revision 9, on December 15, 2026: places became split place entities, and lore, voices, trait categories, narrative events, skills and resources keep their names and text in `Name` and `Description` (Building and saving a world). During that switch one of our tests got a sparse download without the place components; see Check that a download is complete.
+Production moved again, to v39 revision 9, on December 15, 2026: places became split place entities, and lore, voices, trait categories, narrative events, skills and resources keep their names and text in `Name` and `Description` (Building and saving a world). The production release post of that day names the change: realms, regions, locations, areas and factions group their settings under `components`, the other record types use the same format, existing worlds, saves and Character Passports convert automatically, and scripts and tools written for the old layout need updating (Prod, December 15). During that switch one of our tests got a sparse download without the place components; see Check that a download is complete.
 
 > **Warning**
 > Always download first, check `heroesVersion`, and compare record counts after any save.
@@ -11017,6 +11020,7 @@ Evidence:
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - Latitude Guidebook page Series Built on Sexualizing Minors (help.voyage.io), updated November 25, 2026, read 2026-12-13 [official]
 - POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits ("Traits exceeds the 1,750,000 character limit by 1 character", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits) [validator 2026-12-15]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), NPC Intents in existing games, starter social triggers fix, community guidelines update, Mature worlds not listed by search engines [patch note, untested]
 
 Work through this list before every publish. Each item is one check, with a link to the article or source that explains it. The list is long because each item comes from a real failure; skip the ones that don't apply to your world.
 
@@ -11060,10 +11064,10 @@ Work through this list before every publish. Each item is one check, with a link
 
 #### Settings
 
-26. Decide on `otherSettings.alwaysRunNPCIntents`. It is `false` in the blank world, may be on in older worlds, and can't change during play. See Narrator instructions and NPC intents.
+26. Decide on `otherSettings.alwaysRunNPCIntents`. It is `false` in the blank world, may be on in older worlds, and can't change during play. Since December 15, 2026, existing games on every branch follow it too (Prod, December 15). See Narrator instructions and NPC intents.
 27. Set `locationSettings.regionMapBorderFeatheringEnabled` to `false` if your region art is painted to join up. Check older worlds too. See Region maps and world maps.
 28. Replace any draft mod or draft remix source with a published one. Publishing fails with a message naming each one (Prod, December 2). See Mods and remixes.
-29. Decide what to do with the nine starter social triggers (`social_npc_*`) that new Studio worlds include. Every blank world on all three branches has them (Prod, October 19). Alpha's December 7 notes fixed these triggers losing their names and effects after a save and reopen, and blocking saves and Check Rating in new blank worlds (Alpha, December 7). Keep, edit or remove them on purpose.
+29. Decide what to do with the nine starter social triggers (`social_npc_*`) that new Studio worlds include. Every blank world on all three branches has them (Prod, October 19). In new blank worlds these triggers used to lose their names and effects after a save and reopen, which could block saves and Check Rating; that is fixed on all three branches (Alpha, December 7; Beta, December 9; Prod, December 15). Keep, edit or remove them on purpose.
 30. If your world has music, use HTTPS links only, and match each `trackId` to a key in `tracks` exactly, including case. See Music and audio.
 
 #### Test
@@ -11077,7 +11081,7 @@ Work through this list before every publish. Each item is one check, with a link
 
 #### Publish and review
 
-37. If your world is based on an existing series, read Latitude's guide Series Built on Sexualizing Minors (updated November 25, 2026), an addendum to the community guidelines. It lists the series that can't be published in any version, the characters from other series who can't appear in sexual, romantic or suggestive content, and well-known series that are allowed. Aging characters up or moving the story to an adult setting doesn't make an excluded series publishable. If you're unsure, ask Voyage support before you publish.
+37. If your world is based on an existing series, read Latitude's guide Series Built on Sexualizing Minors (updated November 25, 2026), an addendum to the community guidelines. It lists the series that can't be published in any version, the characters from other series who can't appear in sexual, romantic or suggestive content, and well-known series that are allowed. Aging characters up or moving the story to an adult setting doesn't make an excluded series publishable. If you're unsure, ask Voyage support before you publish. The guidelines were updated in December 2026 with examples of how romance, violence and sexual content are rated, and link to a Guidebook article on how enforcement works (Beta, December 9; Prod, December 15). Search engines no longer list Mature-rated worlds (Prod, December 15).
 38. Count quests, quest triggers, narrative events, NPCs, locations, and triggers in your file. Save, download again, and count again. Stop if any is empty or smaller. See Saving and publishing safely.
 39. Save with `PUT /worlds/{shortId}` and `If-Match`. On `412 revision_conflict`, read again and redo the change. See Building and saving a world and API errors.
 40. Publish only when you mean to. A publish response always shows `visibility: private`, and that is normal. See Saving and publishing safely.
@@ -11969,7 +11973,7 @@ with open("world.json", "w", encoding="utf-8") as f:
 
 ### Advanced narrator techniques
 
-_Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested._ Verified 2026-12-09.
+_Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested._ Verified 2026-12-15.
 
 Evidence:
 
@@ -11981,6 +11985,7 @@ Evidence:
 - Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: the routing triggers on this page [validator 2026-12-09]
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the party-realm condition matched ids; with newSkillGenerationEnabled false only authored skills were offered [tested prod v38 2026-12-09] [retest due]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), long world instructions no longer lose middle sections [patch note, untested]
 
 The basic guides cover where instructions go and how to word them. This page is about the harder cases: two instructions that disagree, rules that should apply only in one place, and keeping the game from inventing things your world doesn't allow. Each technique is marked with how much evidence it has. Where we have none, the page says so instead of guessing.
 
@@ -12006,7 +12011,7 @@ What this means in practice:
 
 ##### Position and headers
 
-In one December 2026 run series, a rule at the end of the story instructions held better than the same rule in the middle. That is one observation, not a law. Alpha, December 7 says longer world instructions now reach the AI without losing middle sections as often, but very long text can still be shortened.
+In one December 2026 run series, a rule at the end of the story instructions held better than the same rule in the middle. That is one observation, not a law. Voyage fixed long world instructions losing middle sections before they reach the AI on alpha (Alpha, December 7), beta (Beta, December 9) and production (Prod, December 15), but very long text can still be shortened.
 
 **Override headers are not yet tested.** Some creators open a section with a header such as "PRIORITY" or "OVERRIDE" so the model treats it as more important. We have no test showing that a header changes how often a rule is followed. Section names in `aiInstructions` are free text, and a new `generateStory` section was read (its marker showed in 5 of 13 replies), but we did not compare header wording. If you try one, use the marker method with and without the header, and count.
 
@@ -13389,7 +13394,7 @@ On December 15, 2026 prod, beta and alpha gave the same answer to every faction,
 
 ### Game modes and difficulty
 
-_Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts._ Verified 2026-12-09.
+_Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts._ Verified 2026-12-15.
 
 Evidence:
 
@@ -13402,6 +13407,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Prod (Aug 12, Sep 14, Sep 28, Nov 9, Nov 13, Nov 19), Beta (Apr 26, Jun 4, Jun 12, Jun 29, Aug 13), Alpha (May 1, Jun 2, Sep 2, Sep 21, Sep 23, Nov 7, Nov 13, Nov 18, Dec 7) [patch note, untested]
 - One test world, Nov 2026: a game mode's npcIntentInstructions turned out to be why NPCs ignored a world-wide attack rule [tested 2026-11] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: five difficulty choices at setup, Medium default; difficulty changeable mid-game under Settings > Gameplay > Story Rules; no numbers observed [tested prod v38 2026-12-09] [retest due]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), Game Modes editor offers the five supported difficulty levels; Beta (Dec 9, 2026) lists the same fix [patch note, untested]
 
 A world offers play modes through one record type, `GameMode`. Players pick a mode when they start a game. A mode can set the difficulty and add its own instructions for the narrator, for NPC planning and for Ask the Narrator. Everything else people call a "mode" is chosen by players or hosts, not stored in your world: solo or multiplayer, Creative or Voyage mode, turn timers and player limits.
 
@@ -13493,7 +13499,7 @@ What the evidence says:
 
 - A mode's `difficulty` sets the difficulty when a player picks that mode (agent guide). The notes put it as "Narration modes can also set mechanical difficulty" (Beta, June 4).
 - **The validator does not check the value.** `easy`, `medium`, `hard`, `Easy`, `very-easy`, `very_easy`, `veryEasy`, `very-hard`, `normal`, `nightmare`, `custom` and an empty string all validated at both stages on all three branches. A number or `null` fails with `game-state.schema.invalid-value` ("Expecting string at ... difficulty but instead got: 3").
-- On alpha, Studio's Game Modes editor offers five supported difficulty levels, and "Use default (Medium)" resets a mode to Medium (Alpha, December 7).
+- Studio's Game Modes editor offers five supported difficulty levels plus "Use default (Medium)", which resets a mode to Medium (Alpha, December 7). Beta and production list it as a fix: Studio had let creators save unsupported difficulty values (Beta, December 9; Prod, December 15). That is Studio's editor; the validator itself still accepted any string in our December 8 probes above.
 - **The stored spellings.** The 16 surveyed GameMode records use exactly five values, the same on every branch: `very easy`, `easy`, `medium`, `hard` and `very hard`, lowercase, with a space in the two-word levels (field survey, December 8, 2026). Five matches the alpha note's count. Hyphen, underscore and camelCase spellings such as `very-easy` validate too, but no surveyed world uses them, so use the spaced form. Because the validator accepts anything, a typo saves without complaint.
 - None of the notes say which numbers difficulty changes. Damage, XP and check rules are in How damage and healing are calculated, Levels, XP, abilities and resources and Skill checks, success tiers and skills. A skill check's own difficulty, such as the medium-difficulty fallback check on alpha, is a separate thing from the game's difficulty level.
 
@@ -14408,7 +14414,7 @@ The validator answered every probe in this guide the same way on prod, beta and 
 
 ### Narrator instructions and NPC intents
 
-_Where Voyage's AI instructions live, what NPC intents handle since the late-2026 changes, and how to word rules and NPC records so the narrator follows them._ Verified 2026-12-12.
+_Where Voyage's AI instructions live, what NPC intents handle since the late-2026 changes, and how to word rules and NPC records so the narrator follows them._ Verified 2026-12-15.
 
 Evidence:
 
@@ -14424,6 +14430,7 @@ Evidence:
 - One run series comparing the same rule at the end and in the middle of the story instructions, Dec 2026 [tested 2026-12] [retest due]
 - Story instructions reaching the 30,000-character save limit in testing, Dec 2026 [tested 2026-12] [retest due]
 - Cross-checked 2026-12-08 against AI task instructions (section and task limits counted as JSON), Game modes (mode text overriding world rules) and Narrative events (Beta, July 7 notes: beats guide the storyteller and NPC intents) [tested beta 2026-12-08] [retest due]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), NPC Intents setting followed in existing games, long world instructions, starter social triggers fix [patch note, untested]
 
 Voyage runs several AI tasks each turn, and each one has its own instructions. The narrator writes the story. NPC intents plan what NPCs try to do. Private chat writes an NPC's replies. Knowing which task reads which text tells you where a rule belongs.
 
@@ -14454,6 +14461,7 @@ Through late 2026, Voyage moved ordinary NPC behavior from intents to the narrat
 - **November 17, 2026 (production):** in newly created worlds, the narrator guides NPCs outside combat instead of a separate intents pass each turn, which makes turns faster. An "Always Run NPC Intents" setting in Studio's Other Settings changes this.
 - **December 9, 2026 (beta):** new and existing games follow the world's NPC Intents setting for whether NPCs plan their actions every turn or only in combat (Beta, December 9).
 - **December 11, 2026 (beta):** in existing games, NPCs outside combat no longer get their own planned actions each turn. The narrator decides what they do, as in new games (Beta, December 11).
+- **December 15, 2026 (production):** both beta changes reached production in one release. Games follow the world's NPC Intents setting, and in existing games NPCs outside combat stop planning their own actions each turn; the narrator handles them, as in new games (Prod, December 15).
 
 That setting is `otherSettings.alwaysRunNPCIntents`, and it is `false` in the blank world. Alpha's notes say it starts off in new worlds and remixes but on in existing worlds. You can change it before a game starts, not during play. If your world is older, check it.
 
@@ -14471,7 +14479,7 @@ Put how NPCs talk, flirt, hold grudges, or warm up to the player in `generateSto
 
 New Studio worlds come with ready-made triggers for social moments such as celebrations, banter, apologies, greetings and heartfelt conversations (Prod, October 19). The blank world on prod, beta and alpha has nine of them, with ids such as `social_npc_greeting_or_introduction` and `social_npc_apology_and_repair`. Each is recurring, has one `action` condition that describes the player's social move, and one `story` effect that tells the narrator how friendly NPCs respond. Existing worlds keep their own triggers (Alpha, October 14).
 
-They are ordinary triggers, so you can edit or remove them. On alpha, new blank worlds keep their names and effects when you save and reopen the draft, and they no longer block saving or Check Rating (Alpha, December 7). Because they use an `action` condition, they run in the planning phase; see Trigger phases.
+They are ordinary triggers, so you can edit or remove them. In new blank worlds they used to lose their names and effects after a save and reopen, which could block saving or Check Rating. That is fixed on all three branches (Alpha, December 7; Beta, December 9; Prod, December 15). Because they use an `action` condition, they run in the planning phase; see Trigger phases.
 
 #### Record wording beats narrator rules
 
@@ -14491,7 +14499,7 @@ The same rule holds the other way. Fixed record text beats a contradicting per-t
 #### Length and placement
 
 - **Size caps.** Patch notes from July and August 2026 allow story instructions up to 30,000 serialized characters. Our story instructions hit that cap in testing, so budget for it. `npcIntentInstructions` is capped at 5,000 characters. Each section is also capped, and text is counted as JSON (line breaks and quotes count twice); see AI task instructions.
-- **Long text.** Alpha's December 7, 2026 notes say longer world instructions now reach the AI without losing middle sections as often, but very long instructions can still be shortened. Keep critical rules short and easy to find.
+- **Long text.** Long world instructions could lose sections from the middle before they reached the AI. The fix is listed for alpha (Alpha, December 7), beta (Beta, December 9) and production (Prod, December 15), but all three notes add that very long instructions can still be shortened. Keep critical rules short and easy to find.
 - **Position.** In one run series in December 2026, a rule placed at the end of the story instructions held better than the same rule in the middle. That is one observation, not a law, but it costs nothing to try.
 
 Rules can also leak into the story. Phrase them as background facts, and never put example values in them. See Getting reliable behavior from the narrator.
@@ -14499,7 +14507,7 @@ Rules can also leak into the story. Phrase them as background facts, and never p
 #### Summary
 
 - Instructions live in `initialGameState.aiInstructions`: `generateStory` for the narrator, `generateDialogue` for private chat, `generateNPCIntents` for NPC action plans. Game modes add `instructions` and `npcIntentInstructions`.
-- Since late 2026, intents handle combat. `otherSettings.alwaysRunNPCIntents` is off in new worlds and may be on in older ones. Empty intents after a fight are expected.
+- Since late 2026, intents handle combat. `otherSettings.alwaysRunNPCIntents` is off in new worlds and may be on in older ones; since December 15, 2026, existing games on every branch follow it too. Empty intents after a fight are expected.
 - In our December 2026 tests, social and relationship rules worked better in the story and dialogue instructions than in intents.
 - The model repeats words a record names. Describe speaking habits in Speaking Style; do not quote catchphrases, pet names, or frequency words.
 - Story instructions save up to 30,000 characters. Keep key rules short, and try placing them at the end.
@@ -14531,6 +14539,7 @@ Evidence:
 - POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform [validator 2026-12-10]
 - POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation [validator 2026-12-10]
 - Refresh of 2026-12-11 (UTC), after the Alpha December 10, 2026 notes: alpha's blank world is version 39, compatibility revision 4 (was 3), like beta; the agent guide did not change; the v39 starter world validated on alpha at draft and publish with 0 errors and 0 warnings; feature examples, link probes and trigger probes gave the same results as at revision 3 [validator 2026-12-11]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), area records in Studio (first area is the arrival point, deleting a location deletes its areas), paths to a specific area, starting elevation, moving places on the Studio map; Beta (Dec 9) and Alpha (Dec 7 and Dec 9) list the same [patch note, untested]
 
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: `known-entity` (effect and condition), `location-hidden` and `location-move`. Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
@@ -14752,6 +14761,8 @@ The reveal example at the top of the page is in this shape. Leave `Transform` ou
 
 Per the Alpha, December 11 notes (not tested by us yet), the order of a location's areas decides where players enter it, and the Studio JSON editor no longer has a separate entry area field. A world needs a Location before you can add an Area, in Studio and in the live State Editor.
 
+Studio now gives areas their own records. The notes say the first area of a location is where the party arrives, so put that area first, and that deleting a location also deletes its areas (Alpha, December 9; Beta, December 9; Prod, December 15). Paths that lead to a specific area take the party straight there, and a new game starts at the elevation set for its starting area (Alpha, December 7; Beta, December 9; Prod, December 15). We have not tested these in play.
+
 What the validator said about the flags on December 15, 2026, the same on prod, beta and alpha at the draft stage:
 
 - `Discovery.hidden` on a region, realm or faction failed with `game-state.invariant.spatial-edit` ("Discovery.hidden is managed by the game for this entity.") at draft and publish; the value `false` failed too. On alpha's revision 2 (December 8) it had validated with no warning.
@@ -14761,7 +14772,7 @@ What the validator said about the flags on December 15, 2026, the same on prod, 
 - Putting the old `initialKnown` inside `Location` failed: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`.
 - There is no `Hidden` component ("Unknown component: Hidden"), and `hidden` on `Place` is an unknown field (a warning).
 
-On December 15, the trigger effects and the condition had the same shapes, the same warnings and the same errors on all three branches. The agent guide says locations expose `Transform.position.x` and `.y`, and the December 9 notes say moving a location on the Studio map updates its settings. Neither says whether `location-move` in v39 writes `Transform.position` or `Location.parentRegion`; we have not checked a save.
+On December 15, the trigger effects and the condition had the same shapes, the same warnings and the same errors on all three branches. The agent guide says locations expose `Transform.position.x` and `.y`, and the notes say moving a location on the Studio map updates its settings (Alpha, December 9; Beta, December 9; Prod, December 15). Neither says whether `location-move` in v39 writes `Transform.position` or `Location.parentRegion`; we have not checked a save.
 
 #### Branch differences
 
@@ -14784,6 +14795,8 @@ The announcements reached each branch on different days:
 | Regions discovered by mention | November 2 | October 29 | October 28 |
 | `location-move` announced | November 13 | November 9 | November 7 |
 | Studio reveals a region | December 2 | November 30 | November 20 |
+| Paths to a specific area; start at the area's elevation | December 15 | December 9 | December 7 |
+| Studio area records; first area is the arrival point | December 15 | December 9 | December 9 |
 | New realms and regions start unknown | no note | no note | October 28 |
 
 #### Don't confuse these
@@ -14806,7 +14819,7 @@ The announcements reached each branch on different days:
 
 ### Quests and story arcs
 
-_How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests._ Verified 2026-12-09.
+_How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests._ Verified 2026-12-15.
 
 Evidence:
 
@@ -14822,6 +14835,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: a hidden quest listed in startingQuests was offered at the opening; an 'I offer to help' action accepted an open offer along with a quest-accept, an asking action did not [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 3, Dec 9, 2026: an authored arc got a new id, gained an engine quest and stayed active after all its quests completed; quest-complete did nothing on an offered quest until it was accepted [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the Next Step line showed the authored nextStep and one line at a time; quest-objective-reveal showed a New objective card; one quest-progress completed the whole quest; quest-accept on a hidden quest went straight to In Progress; quest-status and quests-completed matched ids, never names; onCompleteEffects quest-init and narrative-event-completed completion worked; an Arc probe without escalationLevel and creationTick named only four missing fields [tested prod v38 2026-12-09] [retest due]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), story-based quest checks wait for acceptance and run at most once per turn; Beta (Dec 9, 2026) lists the same fix [patch note, untested]
 
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
 
@@ -15018,7 +15032,7 @@ Validation shows the records are well formed. It does not show how the chain pla
 
 #### Branch differences
 
-The validator answered every probe in this guide the same way on prod, beta and alpha. Alpha's newest release changes timing: story-based quest checks wait until the player accepts the quest, and run at most once per turn (Alpha, December 7). Prod and beta notes don't list this yet.
+The validator answered every probe in this guide the same way on prod, beta and alpha. A December release changed the timing on every branch: story-based quest checks wait until the player accepts the quest and run at most once per turn, so a quest can no longer complete before it was offered (Alpha, December 7; Beta, December 9; Prod, December 15). Production's note adds that this leaves room for other world events. Our play tests on this page ran on production before this change (December 8-9).
 
 #### Summary
 
@@ -15045,6 +15059,7 @@ Evidence:
 - Official OpenAPI contract for each branch, fetched 2026-12-15: GET /worlds/{shortId}/analytics/ai-cost-series and /analytics/ai-tasks, the VoyageCreatorAiCost, VoyageCreatorAiTask, VoyageCreatorAiTaskSections, VoyageCreatorAiTasks and VoyageCreatorSeriesPoint schemas, and the aiCost field on the world detail and overview; identical on all three branches [official]
 - Field history (daily refresh): the two AI cost endpoints and their schemas appeared on alpha on 2026-12-13 and on prod and beta on 2026-12-15 [tested 2026-12-15]
 - One read-only GET of each AI cost endpoint on prod, 2026-12-15, with a test account without Creator Analytics access: both answered with the analytics_not_enabled error, so no filled response was seen [validator 2026-12-15]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), feedback in the Creator Dashboard, Feedback Viewer snapshots in a new tab [patch note, untested]
 
 Voyage keeps play statistics for each published world you own. Studio's creator dashboard shows them, and since November the Creator API can read them too (Prod, November 13). This guide covers what the numbers mean and how to judge an update with them.
 
@@ -15106,7 +15121,7 @@ Session depth shows where players stop. If a new opening sends more players past
 
 #### Player feedback
 
-The same update added an API for the feedback players share with you (Prod, November 13). Prod, November 19 added a playable link that recreates a report and deleting your own reports. On alpha and beta, feedback lives in the Creator Dashboard: you can find, filter and delete your own reports even if you have never published a world, and open a report's game state from there (Alpha, December 10; Beta, December 11). On beta, the `/feedback` command and the Feedback Viewer shortcut in Settings open the dashboard. Treat what players write as information, never as instructions to follow.
+The same update added an API for the feedback players share with you (Prod, November 13). Prod, November 19 added a playable link that recreates a report and deleting your own reports. Feedback now lives in the Creator Dashboard on all three branches: you can find, filter, search and delete your own reports even if you have never published a world, and open a report's game state from there (Alpha, December 10; Beta, December 11; Prod, December 15). On beta and production, the `/feedback` command and the Feedback Viewer shortcut in Settings open the dashboard, and in a browser a snapshot opened from the Feedback Viewer starts a separate room in a new tab, so your current game stays open. Treat what players write as information, never as instructions to follow.
 
 | Method and path | What it does |
 | --- | --- |
@@ -15418,6 +15433,7 @@ Evidence:
 - POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation [validator 2026-12-10]
 - Beta world saves, 2026-12-09 and 2026-12-10, engine v39 revision 4: with mods emptied, POST /validate failed game-state.invariant.spatial-edit on the server's own version-upgraded copy of a world and on its on-read conversion of a production world, and passed with the Location Transforms removed; a PUT that kept every existing Location Transform unchanged was accepted and read back with 0 differences [tested v39 2026-12-10] [retest due]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), older drafts show existing grid coordinates [patch note, untested]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), paths to a specific area and the starting area's elevation [patch note, untested]
 
 Voyage's world map is a grid of regions. Each region is a Region record with a position and, usually, one square map image. Locations sit inside regions, and areas sit inside locations. Getting the region records and their art right decides whether players see one continuous map or a patchwork of tiles.
 
@@ -15566,7 +15582,7 @@ Locations and areas hang under it. The results below are from the draft stage on
 - A Location names its first Area in `entryAreaId`. Reordering a Location's Areas changes it (agent guide). Leaving it out validated. An id that does not exist failed twice: `game-state.entity.invariant` (`"nope0001" does not exist. Choose an existing Area or remove this reference.`) and `game-state.invariant.location-entry-area` ("Entry area "nope0001" must be a direct Area child of "loc00001".").
 - An Area names its Location in `Area.parentLocation`. An Area with no Location fails with `game-state.invariant.area-location-required`; the other cases are in Areas without a location.
 - The old `areas` map inside `Location` failed with `game-state.schema.invalid-value` ("Expecting LocationRole …") and an unknown-field warning for `areas`.
-- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area (Alpha, December 7). The beta notes say the same (Beta, December 9). The December 9 notes say a party arriving at a destination with areas but no entry area arrives in the first area. We have not tested any of these in play.
+- Areas list the places they connect to in `PlacePaths.placeIds`. Alpha's December 7 notes say paths that lead to a specific Area take the party directly there, and new games start at the elevation set for the starting Area (Alpha, December 7). The beta and production notes say the same (Beta, December 9; Prod, December 15). The December 9 notes say a party arriving at a destination with areas but no entry area arrives in the first area. We have not tested any of these in play.
 
 To reorder areas within a location in v39, see Working with the v38 entity format.
 
@@ -15872,12 +15888,13 @@ Evidence:
 - Official agent guide for each branch, Playtests and Endpoint families sections, fetched 2026-12-08 [official]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Beta (Nov 30 and Dec 9, 2026), Alpha (Nov 30, Dec 1, Dec 3 and Dec 7, 2026) [patch note, untested]
 - Field history (daily refresh): PlaytestConfig.emptyTraitCategories, PlaytestConfig.fromFeedback and PlaytestRun.report.testerStates added to the beta OpenAPI contract on 2026-12-10 and to production's on 2026-12-15; production and beta agent guides and OpenAPI identical on 2026-12-15 [tested 2026-12-15]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), feedback-report playtests, trait and story start search, confirmation step, debrief additions, playtests that wait over an hour stop without a charge; Alpha (Dec 9, 2026) for the one-hour stop [patch note, untested]
 
 An AI Playtest sends hosted AI testers into a frozen copy of your saved draft. They choose every action, and you read a debrief before you publish.
 
 Playtests are a pilot. Your account must be on the playtest allowlist; other accounts get a 403. You can only test worlds you own; other worlds return a 404.
 
-The feature is on all three branches. Options marked **(newer)** came to alpha first (Dec 7 notes), to beta with 2.65.0 (Beta, December 9) and into production's API contract on December 15, 2026, when production's contract became identical to beta's (Field history). No production release post has announced them yet. Save and Play in Studio is different: you play that game yourself.
+The feature is on all three branches. Options marked **(newer)** came to alpha first (Dec 7 notes), to beta with 2.65.0 (Beta, December 9) and to production on December 15, 2026. That day production's API contract became identical to beta's (Field history), and production's release post of the same day (2.67.3) announced feedback-report starts and the Studio changes below (Prod, December 15). Save and Play in Studio is different: you play that game yourself.
 
 #### Starting from Studio
 
@@ -15887,6 +15904,8 @@ Per the Production (Dec 2), Beta (Nov 30) and Alpha (Nov 30) patch notes, you ch
 - **Dec 3:** Studio estimates Usage, accepts up to 48 selected classes (up from 32), and says why when an estimate fails.
 - **Dec 7:** You can search traits and story starts and pick exact starting traits. A story start can be given by name or ID; if it isn't found, Studio lists the choices.
 - **Dec 7, confirmation step:** Studio asks before starting, showing the goal, tester count and turns per tester. If you decline or don't answer within 15 minutes, Studio ends that chat turn without starting the test.
+
+Beta (Beta, December 9) and production (Prod, December 15) list the trait and story start search with exact starting traits, the confirmation step and the debrief additions below. All three branches also stop a playtest that waits more than an hour to start, without a charge; its stop message asks you to start a new one (Alpha, December 9; Beta, December 9; Prod, December 15).
 
 #### Starting from the Creator API
 
@@ -15939,7 +15958,7 @@ Errors: 400 `invalid-config`, 403 `not-allowed`, 404 `world-not-found` or `run-n
 
 #### Starting from a feedback report (newer)
 
-The Alpha patch notes for Dec 7 and the Beta notes for Dec 9 add playtests that start from a single-player feedback report. The testers play as the reporting character, in the world as it was then. The original save does not change.
+The Alpha patch notes for Dec 7, the Beta notes for Dec 9 and the Production notes for Dec 15 (Prod, December 15) add playtests that start from a single-player feedback report, in Studio or through the Creator API. The testers play as the reporting character, in the world as it was then. The original save does not change.
 
 In the API, add `fromFeedback` with a `feedbackId` (up to 64 characters). Its `state` is `after` by default, which starts after the reported turn. Set it to `before` to start just before that turn. Omit `storyStartName` and send `traitNames: []`. The snapshot supplies the character, level, world and opening story. The number of tester entries sets how many independent copies run.
 
@@ -15963,7 +15982,7 @@ The `report` appears on completed, stopped and failed runs. It holds:
 - `averageStoryWords` and `coverageTips`.
 - `testerStates` **(newer)**: each tester's level, traits, resources, attributes, skills, items and quests at the end.
 
-On alpha, key turns can also carry the party's location. The Dec 7 Alpha and Dec 9 Beta notes add Studio debrief filters for trigger results, jumps from marked turns to journal entries, and where each tester finishes.
+On alpha, key turns can also carry the party's location. The Dec 7 Alpha, Dec 9 Beta and Dec 15 Production notes add Studio debrief filters for trigger results, jumps from marked turns to journal entries, and where each tester finished; the beta and production notes add what each tester had at the end.
 
 #### Using playtests well
 
@@ -15979,7 +15998,7 @@ These points restate the official guide:
 - 1 to 4 hosted testers play a frozen copy of your own draft, on pilot accounts only.
 - The API (estimate, start, poll, list, stop) is on all three branches.
 - Only played turns are charged, from a Usage or Credits source fixed at start.
-- Feedback-report starts, `emptyTraitCategories` and `testerStates` are in the API contract on all three branches since December 15, 2026; the Studio side was announced for alpha and beta only.
+- Feedback-report starts, `emptyTraitCategories` and `testerStates` are in the API contract on all three branches since December 15, 2026; the Studio side was announced on alpha (Dec 7), beta (Dec 9) and production (Dec 15).
 
 **Read more:** Building and saving a world, Saving and publishing safely through the API, Drafts, publishing and updating a live world, Endings, death and permadeath, Trigger recipes.
 
@@ -16460,7 +16479,7 @@ Triggers can give, take and check items (Prod, October 23). A validated shop and
 
 ### What players control
 
-_Display, audio, model and safety settings that players choose for themselves, and what they change about how your world looks and sounds._ Verified 2026-12-08.
+_Display, audio, model and safety settings that players choose for themselves, and what they change about how your world looks and sounds._ Verified 2026-12-15.
 
 Evidence:
 
@@ -16469,6 +16488,7 @@ Evidence:
 - Tester runs on default display settings, Nov 2026 (area art), described in Region maps [tested 2026-11] [retest due]
 - World Voice notes in Voices and voice tags [not yet tested]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), Imagination Cloud suggestions [patch note, untested]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), narration button, Use any AI provider and image models, gameplay safety rating and blocked-response messages; Beta (Dec 9 and Dec 14, 2026) for the narration button and image models [patch note, untested]
 
 Players choose a lot about how your world looks and sounds. Two players in the same world can see different pictures, hear different voices or none, and play on a different AI model than the one you tested with. None of these settings are in your world file, so you can't turn them on for a player.
 
@@ -16488,7 +16508,7 @@ This page lists the player settings that change how your world comes across, wit
 
 #### Audio
 
-**Voices.** Since December 2, new players start with narration voices off. They can turn them on from a button in the dialogue box or in Audio settings. Muting narration from the game screen stops it fully (October 27), and turning voices off simply mutes narration (December 5). Many players will never hear your World Voices, so put anything that matters in the text.
+**Voices.** Since December 2, new players start with narration voices off. They can turn them on in Audio settings; the separate narration button in the dialogue box was removed, and the main audio button shows when sound is muted (on production, a speaker with an X) (Beta, December 9; Prod, December 15). Muting narration from the game screen stops it fully (October 27), and turning voices off simply mutes narration (December 5). Many players will never hear your World Voices, so put anything that matters in the text.
 
 **Audio engine.** Audio settings let a player pick the text-to-speech engine (August 15). Your World Voice tuning does not apply when a player uses Gemini voices. See Voices and voice tags.
 
@@ -16500,11 +16520,11 @@ This page lists the player settings that change how your world comes across, wit
 
 **Memory Depth.** The beta notes of May 21 added a Memory Depth control to Usage settings. Standard is the usual cost, and Enhanced and Deep remember more context for more Usage per turn. A player on Standard may lose track of details sooner than you did in testing.
 
-**Image model.** Image generation in play uses the image model in the player's settings. The default became GPT Image 2 Low on August 15. On October 26, GPT Image 2 was retired: players and worlds that used it now get GPT Image 2.5 Flare Low images. On November 9, the retired GPT Image 2 Low and Medium options were removed from the picker. Players can pick other models, so generated pictures can look different from the ones you saw while testing.
+**Image model.** Image generation in play uses the image model in the player's settings. The default became GPT Image 2 Low on August 15. On October 26, GPT Image 2 was retired: players and worlds that used it now get GPT Image 2.5 Flare Low images. On November 9, the retired GPT Image 2 Low and Medium options were removed from the picker. Players can pick other models, so generated pictures can look different from the ones you saw while testing. With the "Use any AI provider" privacy setting off, the image model list offers only models that don't keep the player's data, and images set to use another model are drawn by a different one (Beta, December 14; Prod, December 15).
 
 #### Safety and branch
 
-**AI safe mode.** Accounts without a saved setting default to Safe (August 25). A world written for mature play will read differently under Safe.
+**AI safe mode.** Accounts without a saved setting default to Safe (August 25). A world written for mature play will read differently under Safe. Since December 2026, mild swearing and nonsexual undressing no longer raise a gameplay safety rating on their own, and checks on sexual content involving minors are stricter; when a response is blocked whatever the safety settings, the message names the guideline it broke (Prod, December 15).
 
 **Release channel.** Players choose Production or Beta in their settings, and a beta player gets beta features first. If a report doesn't match what you see, ask which branch they play on. See Branch comparison.
 
@@ -16784,7 +16804,7 @@ In a full-document save, a task you send with only `custom` replaces the whole t
 
 ### Endings, death and permadeath
 
-_How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs._ Verified 2026-12-09.
+_How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs._ Verified 2026-12-15.
 
 Evidence:
 
@@ -16800,6 +16820,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: permadeath true: Near Death, Dying, Dead with only Continue buttons, a past-tense epilogue ending on the lose instructions' closing line, a 'You Lost' banner and a disabled text box [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: win-game in a quest's onCompleteEffects ended the game but closed on a generic line, not the win text's sentence; lose-game from a QuestTrigger ended the game on the lose sentence; a companion at 0 with no revive went Near Death then Dying and stayed behind when the party moved; an off-scene NPC set to 0 got no card; win instructions of 20,001 characters validated [tested prod v38 2026-12-09] [retest due]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), NPCs brought back to life by the story return with at least 35% health; Beta (Dec 11, 2026), revived NPCs no longer stay dead [patch note, untested]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), revived NPCs no longer stay dead [patch note, untested]
 
 A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
 
@@ -16993,7 +17014,7 @@ The engine tracks NPC health and death on its own; see NPC records for what the 
 - Triggers can affect only the NPCs that met their conditions, for example to revive just the companion who went down (Prod, October 23).
 - On alpha, dead characters' portraits turn grayscale and return to color when revived (Alpha, October 21).
 - On alpha, when the story brings an NPC in the scene back to life, they return with at least 35% of their maximum health before any later damage or healing that turn. Turns saved earlier do not change (Alpha, December 10).
-- On beta, NPCs the story clearly brings back to life no longer stay dead: they return with some health restored, and earlier turns are not corrected (Beta, December 11).
+- On beta and production, NPCs the story clearly brings back to life no longer stay dead: they return with some health restored, and earlier turns are not corrected (Beta, December 11; Prod, December 15).
 
 **From our own tests on test worlds:**
 
@@ -18333,7 +18354,7 @@ If an NPC is placed but missing from the scene, see When a party member or compa
 
 ### Trigger scripts: how they run and how they fail
 
-_Voyage runs trigger scripts at the top level of a sandboxed JavaScript isolate with a shared time budget and a per-trigger effect cap._ Verified 2026-12-09.
+_Voyage runs trigger scripts at the top level of a sandboxed JavaScript isolate with a shared time budget and a per-trigger effect cap._ Verified 2026-12-15.
 
 Evidence:
 
@@ -18345,6 +18366,7 @@ Evidence:
 - Test rounds, Nov-Dec 2026: a flag set by a script-based dispatcher chained to other triggers within the turn; a value a state-phase script saved in storage was read by planning-phase triggers the next turn; a planning-phase script read story-text as empty [tested 2026-12] [retest due]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 21, Nov 13, Nov 18), Beta (Oct 23, Nov 18), Production (Oct 26, Nov 19, 2026) [patch note, untested]
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: five 150 ms planning-phase scripts on one turn: 3 finished, the 4th timed out, the 5th was skipped with a 'Trigger scripts (planning): 1 failed, 1 skipped (timeout)' warning; typed effects of all five applied [tested prod v38 2026-12-09] [retest due]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), satisfyingPlayers in Studio scripts; Alpha and Beta (Dec 9, 2026) list the same [patch note, untested]
 
 Voyage runs trigger scripts at the top level of a sandboxed JavaScript isolate with a shared time budget and a per-trigger effect cap. When a script cannot run or is skipped, the trigger's typed effects still apply, and extra effects can be dropped or slip to a later tick. Understanding these rules helps you avoid applying half the work or losing effects.
 
@@ -18399,6 +18421,8 @@ One trigger applies at most 10 effects in a turn, and that cap includes effects 
 #### Reading each character's action (multiplayer)
 
 On alpha, multiplayer trigger scripts can call `check()` for `action` or `action-text` with `perCharacter: true` to read each character's action. Characters who submit nothing return a blank entry (Alpha, November 18). Prod's and beta's notes say multiplayer scripts can now tell which player typed each action (Prod, November 19; Beta, November 18). The notes do not show the full call or what it returns, and we do not test multiplayer, so this is untested here.
+
+Scripts can also read `satisfyingPlayers`, which names the characters who met the trigger's conditions. The notes say to use their character keys to look up each one's own `check()` results, such as traits or rank (Alpha, December 9; Beta, December 9; Prod, December 15). They do not show its shape, and we have not tried it. It is a different thing from the effect `target` value `satisfyingPlayers` (Levels, XP, abilities and resources).
 
 #### Trigger names and fire counts
 
@@ -19420,6 +19444,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), the in-game State Editor overview [patch note, untested]
 - Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 and its agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha only with lore, voice and trait-category names and text in Name and Description (otherwise "WorldLore requires Description.", "WorldVoice requires Name.", "TraitCategory requires Name.", game-state.entity.invariant, plus game-state.schema.unknown-field warnings for the old fields); alpha (revision 11) also required Name and Description on NPCType and StoryStart, with DamageAffinities and StartingItems components; Beta patch notes of December 14, 2026 (2.67.0) [patch note, untested]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15: a narrative event with its title in Name.name validated and one with the old title field failed ("NarrativeEvent requires Name."); lore without the empty WorldLore component failed (spatial-edit) unless the world listed a mod [validator 2026-12-15]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), State Editor reorganized like Studio, feedback in the Creator Dashboard [patch note, untested]
 
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
 
@@ -19492,7 +19517,7 @@ The key of an entity. A valid id is eight ASCII letters, digits, underscores, or
 A `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs link to it in `faction`, and regions and locations in `factions`, by id; no trigger reads or changes factions. See Faction and Factions, NPC types, lore and relationships.
 
 **Feedback report**:
-A rating and comment a player sends from a turn. `GET /feedback` lists reports, and each one records the turn's game mode, difficulty, models and the `environment` (branch) it came from. See Reading your world's analytics.
+A rating and comment a player sends from a turn. `GET /feedback` lists reports, and each one records the turn's game mode, difficulty, models and the `environment` (branch) it came from. Reports live in the Creator Dashboard on all three branches, on production since December 15, 2026 (Prod, December 15). See Reading your world's analytics.
 
 **Field notes**:
 The community notes this wiki's reference pages are built from: what a record, setting, condition or effect does, with the live tests and validator runs behind each line. A line marked "field notes, v37" was seen on an older engine version. See How we verify.
@@ -19625,7 +19650,7 @@ When a player acts, Voyage may call a skill check. The result lands in one of th
 Our name for a separate NPC record for a later stage of a character, with its own text and portrait, swapped in by triggers because an NPC's authored text can't change in play. See NPC records and Portrait swaps.
 
 **State Editor**:
-A tool for editing the entities of a running game. Production's December 2, 2026 notes say it groups entities by type and no longer fails on one entity in a large game. See Prod, December 2. On alpha it opens to a searchable overview with Room Settings one click away, lets you pick areas and characters by name and move them in place, and shows when a save applies no changes (Alpha, December 10).
+A tool for editing the entities of a running game. Production's December 2, 2026 notes say it groups entities by type and no longer fails on one entity in a large game. See Prod, December 2. On alpha it opens to a searchable overview with Room Settings one click away, lets you pick areas and characters by name and move them in place, and shows when a save applies no changes (Alpha, December 10). On beta and production it now looks and works like Studio: game state is grouped into Story, Map, Characters, Items, Mechanics, AI and Audio, with a file tree, breadcrumbs, search, and dropdowns of named records in place of raw ids (Beta, December 11; Prod, December 15). Hosts can create an Area from the State Editor's Areas page (Beta, December 14; Prod, December 15).
 
 **Storage**:
 Script data under `storage`, shared across triggers: in testing, a value a state-phase script saved was read by planning-phase triggers on the next turn. Store each value as one JSON string per key, and clear one by setting it to `""`. See Trigger phases and Trigger recipes.
@@ -19663,7 +19688,7 @@ A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `e
 The allowance that paid AI features draw on. AI-generated media, such as a generated region map, needs a paid plan and uses its Usage, and AI Playtests use weekly Usage or bought Credits; uploading your own image uses none. See Region maps and world maps and Studio AI Playtests.
 
 **v39**:
-The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity and splits factions into components. Beta moved to v39 on December 9, 2026, and production on December 15, 2026 (revision 9). Since compatibility revision 3 (December 9, 2026), places name their parent on their role component, and the server manages `Transform`. A save through alpha can upgrade a world beyond production (alpha was revision 11 on December 15, 2026, production and beta revision 9). See Saving and publishing safely.
+The document version a blank world had on alpha on 2026-12-08, when production and beta were v38. It stores every place as a `Place` entity and splits factions into components. Beta moved to v39 on December 9, 2026, and production on December 15, 2026 (revision 9; Prod, December 15). Since compatibility revision 3 (December 9, 2026), places name their parent on their role component, and the server manages `Transform`. A save through alpha can upgrade a world beyond production (alpha was revision 11 on December 15, 2026, production and beta revision 9). See Saving and publishing safely.
 
 **Validation**:
 `POST /validate` checks a world at the `draft` stage or the stronger `publish` stage. It never saves, and passing it does not prove a save kept your content. See Building and saving a world and Validator messages.
@@ -19974,6 +19999,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a skill level-up at character level 25 gave 500 x 7 + 125 XP; skills must be learned from a 'New skill unlocked' card, which gave 200 XP; skill XP needed rose from 100 to 140 [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 5, Dec 9, 2026: with abilityLearningInterval 3 and 24 ability points, Learn Abilities showed 1 ready; the learn screen said discoveries are at least 3 turns apart; after one unlock it stayed at 0 ready for 5 turns with no countdown (only one eligible ability existed) [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-experience add, subtract (stops at 0) and set; player-level subtract kept max health; trigger-added abilities used their own bonus and ignored a level requirement; maxCharacterLevel 30 capped a set of 99; the level-up pool's traits were offered at 10 and 20, not 30; baseXPFromSkillUpgrade is the fixed part of skill level-up XP; a second resource recharged by its rechargeRate [tested prod v38 2026-12-09] [retest due]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), a very high character level cap no longer stops a world from starting; Alpha and Beta (Dec 9, 2026) list the same [patch note, untested]
 
 Character growth in a Voyage world comes from two settings blocks and two record types. `progressionSettings` sets the XP curve and what each level grants. `combatSettings` sets combat XP and ability tiers. `Ability` and `Resource` records define what characters can use and spend. Triggers can read and change all of it.
 
@@ -19985,7 +20011,7 @@ Both settings blocks sit at the top of `initialGameState`, outside `entities`. A
 | --- | --- | --- |
 | `startingCharacterLevelUpRequirement` | `1000` | XP needed to reach level 2. See the curve below. |
 | `extraRequiredXPPerCharacterLevel` | `400` | How much more XP each later level needs than the one before. |
-| `maxCharacterLevel` | `100` | The level cap. The official agent guide says AI playtests can start testers at levels 1 to 100 "within the world's level cap". In a round 6 test with it at 30, `player-level` `set` 99 gave level 30. |
+| `maxCharacterLevel` | `100` | The level cap. The official agent guide says AI playtests can start testers at levels 1 to 100 "within the world's level cap". In a round 6 test with it at 30, `player-level` `set` 99 gave level 30. A world with a very high cap could fail to start and stall other games; that is fixed on all three branches (Alpha, December 9; Beta, December 9; Prod, December 15). The notes do not say how high "very high" is. |
 | `abilityPointEveryLevels`, `abilityPointsPerGrant` | `1`, `1` | How often a level grants ability points, and how many. |
 | `attributePointEveryLevels`, `attributePointsPerGrant` | `5`, `1` | The same for attribute points. |
 | `maxAttributeValue` | `999` | The highest an attribute can go. In a December 2026 prod test with it set to 20, a `player-attribute` `set` of 40 gave 20. It is a separate field from `attributeSettings.maxStartingAttribute` (default 16), the cap on premade characters' starting attributes; see Character creation. |
@@ -20296,6 +20322,7 @@ Evidence:
 - POST /validate on the starter world, publish, 2026-12-15: lore Description.text 4,000 passes and 4,001 fails (game-state.limit.world-lore-text) on prod and alpha; NPC type Description.text 8,000 passes and 8,001 fails on alpha (game-state.limit.npc-type-description); a trait category Name.name of 501 characters passes on prod [validator 2026-12-15]
 - POST /validate on the starter world plus 180 to 1,000 generated traits, prod, beta and alpha, draft and publish, 2026-12-15: the trait total counted 1,750,000 passes and 1,750,001 fails at publish ("Traits exceeds the 1,750,000 character limit by 1 character", game-state.limit.traits, path $.traits); at draft 1,750,001 and 2,625,000 pass and 2,625,001 fails; the overrun matched the JSON of all Trait components keyed by trait id, in JavaScript string length, in every probe (name, description, unknown fields, list items, reordering, emoji, escapes, a missing requirements list, Name, Description and Template components each varied alone); padding one trait by 1,000,000 characters recovered the unpadded total exactly [validator 2026-12-15]
 - POST /validate, publish, prod, 2026-12-15: a real test world of 1,829 traits (ids longer than 8 characters, 257 emoji-range characters, 4,839 non-ASCII characters in all) padded by 1,750,000 characters gave the total 1,627,105, exactly the count by the rule; the summed compact JSON of its Trait components was 1,582,587 (1,608,324 with Python's default ASCII escaping) [validator 2026-12-15]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout [patch note, untested]
 
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
 
@@ -20377,7 +20404,7 @@ On a real test world of 1,829 traits, with long ids and some emoji, the pad prob
 
 Image links do not count against these character limits since November 17.
 
-Since 2.67 a lore entry's text sits in `Description.text` (and on alpha an NPC type's description too), and the limits did not move: on December 15, 2026, 4,001 characters of lore `Description.text` failed at publish on prod and alpha with `game-state.limit.world-lore-text`, and 8,001 characters of an NPC type's `Description.text` failed on alpha with `game-state.limit.npc-type-description`; 4,000 and 8,000 passed.
+Since 2.67 (Beta, December 14; Prod, December 15) a lore entry's text sits in `Description.text` (and on alpha an NPC type's description too), and the limits did not move: on December 15, 2026, 4,001 characters of lore `Description.text` failed at publish on prod and alpha with `game-state.limit.world-lore-text`, and 8,001 characters of an NPC type's `Description.text` failed on alpha with `game-state.limit.npc-type-description`; 4,000 and 8,000 passed.
 
 During play, lore, items, factions, NPC types, NPCs, realms, regions, locations, areas and abilities can grow to 1.5 times their authored limits. What you publish still has to fit the normal limits (Prod, September 9).
 

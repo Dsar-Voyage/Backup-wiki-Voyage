@@ -2,7 +2,7 @@
 title: "Advanced narrator techniques"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-15
 evidence:
   - "Marker tests on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared"
   - "Test worlds, Sep-Dec 2026: game-mode text overriding a world-wide rule; a standing story rule beating a contradicting trigger note; record wording beating a narrator rule (a pet name on 12 of 14 turns, then 0 of 14 after it was removed from about 165 records); region text beating an encounter rule; a rule at the end of the story instructions holding better than the same rule in the middle"
@@ -12,6 +12,7 @@ evidence:
   - "Our own POST /validate runs on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: the routing triggers on this page"
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the party-realm condition matched ids; with newSkillGenerationEnabled false only authored skills were offered"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), long world instructions no longer lose middle sections"
 summary: "Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested."
 ---
 The basic guides cover where instructions go and how to word them. This page is about the harder cases: two instructions that disagree, rules that should apply only in one place, and keeping the game from inventing things your world doesn't allow. Each technique is marked with how much evidence it has. Where we have none, the page says so instead of guessing.
@@ -38,7 +39,7 @@ What this means in practice:
 
 ### Position and headers
 
-In one December 2026 run series, a rule at the end of the story instructions held better than the same rule in the middle. That is one observation, not a law. [Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462) says longer world instructions now reach the AI without losing middle sections as often, but very long text can still be shortened.
+In one December 2026 run series, a rule at the end of the story instructions held better than the same rule in the middle. That is one observation, not a law. Voyage fixed long world instructions losing middle sections before they reach the AI on alpha ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)), beta ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)) and production ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)), but very long text can still be shortened.
 
 **Override headers are not yet tested.** Some creators open a section with a header such as "PRIORITY" or "OVERRIDE" so the model treats it as more important. We have no test showing that a header changes how often a rule is followed. Section names in `aiInstructions` are free text, and a new `generateStory` section was read (its marker showed in 5 of 13 replies), but we did not compare header wording. If you try one, use the [marker method](writing-ai-instructions.md#how-to-test-one-of-your-sections) with and without the header, and count.
 

@@ -2,7 +2,7 @@
 title: "Narrator instructions and NPC intents"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-12
+verified: 2026-12-15
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Beta (Dec 9 and Dec 11, 2026), NPC Intents in new and existing games"
   - "Official agent guide for each branch, game modes section, fetched 2026-12-08"
@@ -16,6 +16,7 @@ evidence:
   - "One run series comparing the same rule at the end and in the middle of the story instructions, Dec 2026"
   - "Story instructions reaching the 30,000-character save limit in testing, Dec 2026"
   - "Cross-checked 2026-12-08 against AI task instructions (section and task limits counted as JSON), Game modes (mode text overriding world rules) and Narrative events (Beta, July 7 notes: beats guide the storyteller and NPC intents)"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), NPC Intents setting followed in existing games, long world instructions, starter social triggers fix"
 summary: "Where Voyage's AI instructions live, what NPC intents handle since the late-2026 changes, and how to word rules and NPC records so the narrator follows them."
 ---
 Voyage runs several AI tasks each turn, and each one has its own instructions. The narrator writes the story. NPC intents plan what NPCs try to do. Private chat writes an NPC's replies. Knowing which task reads which text tells you where a rule belongs.
@@ -47,6 +48,7 @@ Through late 2026, Voyage moved ordinary NPC behavior from intents to the narrat
 - **November 17, 2026 (production):** in newly created worlds, the narrator guides NPCs outside combat instead of a separate intents pass each turn, which makes turns faster. An "Always Run NPC Intents" setting in Studio's Other Settings changes this.
 - **December 9, 2026 (beta):** new and existing games follow the world's NPC Intents setting for whether NPCs plan their actions every turn or only in combat ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)).
 - **December 11, 2026 (beta):** in existing games, NPCs outside combat no longer get their own planned actions each turn. The narrator decides what they do, as in new games ([Beta, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1581102741907050588)).
+- **December 15, 2026 (production):** both beta changes reached production in one release. Games follow the world's NPC Intents setting, and in existing games NPCs outside combat stop planning their own actions each turn; the narrator handles them, as in new games ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)).
 
 That setting is `otherSettings.alwaysRunNPCIntents`, and it is `false` in the blank world. Alpha's notes say it starts off in new worlds and [remixes](mods-and-remixes.md#remixes) but on in existing worlds. You can change it before a game starts, not during play. If your world is older, check it.
 
@@ -64,7 +66,7 @@ Put how NPCs talk, flirt, hold grudges, or warm up to the player in `generateSto
 
 New Studio worlds come with ready-made triggers for social moments such as celebrations, banter, apologies, greetings and heartfelt conversations ([Prod, October 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1561835820418338956)). The blank world on prod, beta and alpha has nine of them, with ids such as `social_npc_greeting_or_introduction` and `social_npc_apology_and_repair`. Each is recurring, has one `action` condition that describes the player's social move, and one `story` effect that tells the narrator how friendly NPCs respond. Existing worlds keep their own triggers ([Alpha, October 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1560070156540190803)).
 
-They are ordinary triggers, so you can edit or remove them. On alpha, new blank worlds keep their names and effects when you save and reopen the draft, and they no longer block saving or Check Rating ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)). Because they use an `action` condition, they run in the planning phase; see [Trigger phases](trigger-phases.md).
+They are ordinary triggers, so you can edit or remove them. In new blank worlds they used to lose their names and effects after a save and reopen, which could block saving or Check Rating. That is fixed on all three branches ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462); [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); [Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)). Because they use an `action` condition, they run in the planning phase; see [Trigger phases](trigger-phases.md).
 
 ## Record wording beats narrator rules
 
@@ -84,7 +86,7 @@ The same rule holds the other way. Fixed record text beats a contradicting per-t
 ## Length and placement
 
 - **Size caps.** Patch notes from July and August 2026 allow story instructions up to 30,000 serialized characters. Our story instructions hit that cap in testing, so budget for it. `npcIntentInstructions` is capped at 5,000 characters. Each section is also capped, and text is counted as JSON (line breaks and quotes count twice); see [AI task instructions](ai-instructions.md#how-instruction-text-is-shaped-and-measured).
-- **Long text.** [Alpha's December 7, 2026 notes](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462) say longer world instructions now reach the AI without losing middle sections as often, but very long instructions can still be shortened. Keep critical rules short and easy to find.
+- **Long text.** Long world instructions could lose sections from the middle before they reached the AI. The fix is listed for alpha ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462)), beta ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456)) and production ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)), but all three notes add that very long instructions can still be shortened. Keep critical rules short and easy to find.
 - **Position.** In one run series in December 2026, a rule placed at the end of the story instructions held better than the same rule in the middle. That is one observation, not a law, but it costs nothing to try.
 
 Rules can also leak into the story. Phrase them as background facts, and never put example values in them. See [Getting reliable behavior from the narrator](narrator-reliability.md).
@@ -92,7 +94,7 @@ Rules can also leak into the story. Phrase them as background facts, and never p
 ## Summary
 
 - Instructions live in `initialGameState.aiInstructions`: `generateStory` for the narrator, `generateDialogue` for private chat, `generateNPCIntents` for NPC action plans. Game modes add `instructions` and `npcIntentInstructions`.
-- Since late 2026, intents handle combat. `otherSettings.alwaysRunNPCIntents` is off in new worlds and may be on in older ones. Empty intents after a fight are expected.
+- Since late 2026, intents handle combat. `otherSettings.alwaysRunNPCIntents` is off in new worlds and may be on in older ones; since December 15, 2026, existing games on every branch follow it too. Empty intents after a fight are expected.
 - In our December 2026 tests, social and relationship rules worked better in the story and dialogue instructions than in intents.
 - The model repeats words a record names. Describe speaking habits in Speaking Style; do not quote catchphrases, pet names, or frequency words.
 - Story instructions save up to 30,000 characters. Keep key rules short, and try placing them at the end.

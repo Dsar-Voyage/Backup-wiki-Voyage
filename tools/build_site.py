@@ -235,13 +235,11 @@ SITE_URL = 'https://dsar-voyage.github.io/Backup-wiki-Voyage/'
 
 # Branch rollouts that happened without a release post for that branch. Each shows as a callout on the branch's changelog and on the
 # merged changelog until a post for that branch dated on or after `switched` is in data/changelog/<branch>.json (then the post says it).
-# Evidence for the 2026-12-15 entry: data/history.json (prod blank world V38 rev 7 -> V39 rev 9), the prod and beta blank worlds and
-# OpenAPI files fetched that day (identical apart from ids and dates; OpenAPI byte-identical), and the #voyage-patch-notes forum read
-# with the Production tag on 2026-12-15 ~11:40Z (no Production post after December 5th, 2026).
-ROLLOUT_NOTES = [
-    {'branch': 'prod', 'switched': '2026-12-15', 'checked': '2026-12-15', 'version': 'V39 rev 9',
-     'described_by': ('beta', 'manual-4e83a4980a46'), 'opening_deleted': True, 'imported': '2026-12-14'},
-]
+# Entry shape: {'branch', 'switched', 'checked', 'version', 'described_by': (branch, post id), 'opening_deleted', 'imported'}.
+# Past entries (kept in git, not here, because a replaced entry never shows again):
+# - prod, V39 rev 9, switched 2026-12-15 (data/history.json, history.html#d-2026-12-15); described by the beta December 14th, 2026
+#   post (2.67.0). Added in commit 805ad397; replaced the same day by the production "December 15th, 2026 Patch Notes" (2.67.3).
+ROLLOUT_NOTES = []
 
 # Rules the browser checker (site_assets/checker.js) runs beyond the core checks, for the "What it checks" table.
 # Rule id, what it flags, level. The evidence link of each comes from checker.js RULE_LINKS, so the two never drift.

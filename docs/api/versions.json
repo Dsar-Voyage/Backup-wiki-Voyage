@@ -3,6 +3,13 @@
   "versions": [
     {
       "version": "2.67",
+      "prod": {
+        "posted": "2026-12-15T00:00:00Z",
+        "id": "manual-515875344388",
+        "versions": [
+          "2.67.3"
+        ]
+      },
       "beta": {
         "posted": "2026-12-14T00:00:00Z",
         "id": "manual-4e83a4980a46",

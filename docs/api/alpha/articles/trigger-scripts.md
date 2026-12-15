@@ -2,7 +2,7 @@
 title: "Trigger scripts: how they run and how they fail"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-15
 evidence:
   - "Live play logs: scripts with a bare top-level return never ran (431 of 436 scripts in one large world), Oct 2026"
   - "Live play logs: a trigger that pushed 11 effects applied 10; the 11th was lost (same turn) or applied a tick later, Sep and Dec 2026"
@@ -12,6 +12,7 @@ evidence:
   - "Test rounds, Nov-Dec 2026: a flag set by a script-based dispatcher chained to other triggers within the turn; a value a state-phase script saved in storage was read by planning-phase triggers the next turn; a planning-phase script read story-text as empty"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Oct 21, Nov 13, Nov 18), Beta (Oct 23, Nov 18), Production (Oct 26, Nov 19, 2026)"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: five 150 ms planning-phase scripts on one turn: 3 finished, the 4th timed out, the 5th was skipped with a 'Trigger scripts (planning): 1 failed, 1 skipped (timeout)' warning; typed effects of all five applied"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), satisfyingPlayers in Studio scripts; Alpha and Beta (Dec 9, 2026) list the same"
 summary: "Voyage runs trigger scripts at the top level of a sandboxed JavaScript isolate with a shared time budget and a per-trigger effect cap."
 ---
 Voyage runs trigger scripts at the top level of a sandboxed JavaScript isolate with a shared time budget and a per-trigger effect cap. When a script cannot run or is skipped, the trigger's typed effects still apply, and extra effects can be dropped or slip to a later tick. Understanding these rules helps you avoid applying half the work or losing effects.
@@ -67,6 +68,8 @@ One trigger applies at most 10 effects in a turn, and that cap includes effects 
 ## Reading each character's action (multiplayer)
 
 On alpha, multiplayer trigger scripts can call `check()` for `action` or `action-text` with `perCharacter: true` to read each character's action. Characters who submit nothing return a blank entry ([Alpha, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572762184855986176)). Prod's and beta's notes say multiplayer scripts can now tell which player typed each action ([Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577); [Beta, November 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1572725830927392818)). The notes do not show the full call or what it returns, and we do not test multiplayer, so this is untested here.
+
+Scripts can also read `satisfyingPlayers`, which names the characters who met the trigger's conditions. The notes say to use their character keys to look up each one's own `check()` results, such as traits or rank ([Alpha, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580281385711702219); [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); [Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)). They do not show its shape, and we have not tried it. It is a different thing from the effect `target` value `satisfyingPlayers` ([Levels, XP, abilities and resources](progression.md)).
 
 ## Trigger names and fire counts
 

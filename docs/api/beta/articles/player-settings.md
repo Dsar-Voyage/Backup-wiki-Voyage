@@ -2,13 +2,14 @@
 title: "What players control"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-15
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 15, Aug 25, Sep 3, Sep 28, Oct 12, Oct 26, Oct 27, Nov 9, Dec 2 and Dec 5, 2026), Beta (May 21 and Jun 29, 2026)"
   - "Blank-world snapshot for each branch: otherSettings.visualNovelModeByDefault, 2026-12-08"
   - "Tester runs on default display settings, Nov 2026 (area art), described in Region maps"
   - "World Voice notes in Voices and voice tags"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), Imagination Cloud suggestions"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), narration button, Use any AI provider and image models, gameplay safety rating and blocked-response messages; Beta (Dec 9 and Dec 14, 2026) for the narration button and image models"
 summary: "Display, audio, model and safety settings that players choose for themselves, and what they change about how your world looks and sounds."
 ---
 Players choose a lot about how your world looks and sounds. Two players in the same world can see different pictures, hear different voices or none, and play on a different AI model than the one you tested with. None of these settings are in your world file, so you can't turn them on for a player.
@@ -29,7 +30,7 @@ This page lists the player settings that change how your world comes across, wit
 
 ## Audio
 
-**Voices.** [Since December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964), new players start with narration voices off. They can turn them on from a button in the dialogue box or in Audio settings. Muting narration from the game screen stops it fully ([October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)), and turning voices off simply mutes narration ([December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)). Many players will never hear your World Voices, so put anything that matters in the text.
+**Voices.** [Since December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964), new players start with narration voices off. They can turn them on in Audio settings; the separate narration button in the dialogue box was removed, and the main audio button shows when sound is muted (on production, a speaker with an X) ([Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); [Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)). Muting narration from the game screen stops it fully ([October 27](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564707022249795635)), and turning voices off simply mutes narration ([December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)). Many players will never hear your World Voices, so put anything that matters in the text.
 
 **Audio engine.** Audio settings let a player pick the text-to-speech engine ([August 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1538399754801905674)). Your World Voice tuning does not apply when a player uses Gemini voices. See [Voices and voice tags](voices.md).
 
@@ -41,11 +42,11 @@ This page lists the player settings that change how your world comes across, wit
 
 **Memory Depth.** The beta notes of [May 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1507098036038402221) added a Memory Depth control to Usage settings. Standard is the usual cost, and Enhanced and Deep remember more context for more Usage per turn. A player on Standard may lose track of details sooner than you did in testing.
 
-**Image model.** Image generation in play uses the image model in the player's settings. The default became GPT Image 2 Low [on August 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1538399754801905674). [On October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067), GPT Image 2 was retired: players and worlds that used it now get GPT Image 2.5 Flare Low images. [On November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084), the retired GPT Image 2 Low and Medium options were removed from the picker. Players can pick other models, so generated pictures can look different from the ones you saw while testing.
+**Image model.** Image generation in play uses the image model in the player's settings. The default became GPT Image 2 Low [on August 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1538399754801905674). [On October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067), GPT Image 2 was retired: players and worlds that used it now get GPT Image 2.5 Flare Low images. [On November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084), the retired GPT Image 2 Low and Medium options were removed from the picker. Players can pick other models, so generated pictures can look different from the ones you saw while testing. With the "Use any AI provider" privacy setting off, the image model list offers only models that don't keep the player's data, and images set to use another model are drawn by a different one ([Beta, December 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-4e83a4980a46); [Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)).
 
 ## Safety and branch
 
-**AI safe mode.** Accounts without a saved setting default to Safe ([August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). A world written for mature play will read differently under Safe.
+**AI safe mode.** Accounts without a saved setting default to Safe ([August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). A world written for mature play will read differently under Safe. Since December 2026, mild swearing and nonsexual undressing no longer raise a gameplay safety rating on their own, and checks on sexual content involving minors are stricter; when a response is blocked whatever the safety settings, the message names the guideline it broke ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)).
 
 **Release channel.** Players choose Production or Beta in their settings, and a beta player gets beta features first. If a report doesn't match what you see, ask which branch they play on. See [Branch comparison](https://dsar-voyage.github.io/Backup-wiki-Voyage/changes.html).
 
