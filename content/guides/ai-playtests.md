@@ -2,18 +2,19 @@
 title: "Studio AI Playtests"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-15
 evidence:
   - "Official OpenAPI contract for each branch, playtest paths and PlaytestConfig, PlaytestRun and PlaytestEstimate schemas, fetched 2026-12-08"
   - "Official agent guide for each branch, Playtests and Endpoint families sections, fetched 2026-12-08"
-  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Beta (Nov 30, 2026), Alpha (Nov 30, Dec 1, Dec 3 and Dec 7, 2026)"
-summary: "How hosted AI testers play a frozen copy of your world draft, how to start and read a run from Studio or the Creator API, what it costs, and which options are alpha only."
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Beta (Nov 30 and Dec 9, 2026), Alpha (Nov 30, Dec 1, Dec 3 and Dec 7, 2026)"
+  - "Field history (daily refresh): PlaytestConfig.emptyTraitCategories, PlaytestConfig.fromFeedback and PlaytestRun.report.testerStates added to the beta OpenAPI contract on 2026-12-10 and to production's on 2026-12-15; production and beta agent guides and OpenAPI identical on 2026-12-15"
+summary: "How hosted AI testers play a frozen copy of your world draft, how to start and read a run from Studio or the Creator API, what it costs, and which options are newer than others."
 ---
 An AI Playtest sends hosted AI testers into a frozen copy of your saved draft. They choose every action, and you read a debrief before you publish.
 
 Playtests are a pilot. Your account must be on the playtest allowlist; other accounts get a 403. You can only test worlds you own; other worlds return a 404.
 
-The feature is on all three branches. Options marked **(alpha only)** are not on prod or beta yet. Save and Play in Studio is different: you play that game yourself.
+The feature is on all three branches. Options marked **(newer)** came to alpha first (Dec 7 notes), to beta with 2.65.0 ([Beta, December 9](../beta/changelog.html#r-1580385377896636456)) and into production's API contract on December 15, 2026, when production's contract became identical to beta's ([Field history](../history.html#d-2026-12-15)). No production release post has announced them yet. Save and Play in Studio is different: you play that game yourself.
 
 ## Starting from Studio
 
@@ -55,7 +56,7 @@ Optional fields:
 - `storyStartName`: picks an authored story start.
 - `testerModel`: `glm-5.3-flash` (default), `glm-5.3` (higher cost) or `deepseek-v4.1-flash`.
 - `testerGender`: `female` (default), `male` or `non-binary`.
-- `emptyTraitCategories` **(alpha only)**: up to 48 trait categories the tester leaves empty.
+- `emptyTraitCategories` **(newer)**: up to 48 trait categories the tester leaves empty.
 
 A minimal body looks like this:
 
@@ -73,9 +74,9 @@ A minimal body looks like this:
 
 Errors: 400 `invalid-config`, 403 `not-allowed`, 404 `world-not-found` or `run-not-found`, and 409 `run-already-active`, `limit-reached` or `draft-unavailable`. Only one run can be active per world.
 
-## Starting from a feedback report (alpha only)
+## Starting from a feedback report (newer)
 
-The Alpha patch notes for Dec 7 add playtests that start from a single-player feedback report. The testers play as the reporting character, in the world as it was then. The original save does not change.
+The Alpha patch notes for Dec 7 and the Beta notes for Dec 9 add playtests that start from a single-player feedback report. The testers play as the reporting character, in the world as it was then. The original save does not change.
 
 In the API, add `fromFeedback` with a `feedbackId` (up to 64 characters). Its `state` is `after` by default, which starts after the reported turn. Set it to `before` to start just before that turn. Omit `storyStartName` and send `traitNames: []`. The snapshot supplies the character, level, world and opening story. The number of tester entries sets how many independent copies run.
 
@@ -97,9 +98,9 @@ The `report` appears on completed, stopped and failed runs. It holds:
 - `triggers`: a grid of each trigger's outcome per tester. The contract lists `fired` (with turn), `never-fired` and `skipped-start-level`. The guides also name `not-applicable`, for a trigger that needs a trait the tester lacks.
 - `keyTurns`: the action and story at turns that matter. Turn 0 is the starting point.
 - `averageStoryWords` and `coverageTips`.
-- `testerStates` **(alpha only)**: each tester's level, traits, resources, attributes, skills, items and quests at the end.
+- `testerStates` **(newer)**: each tester's level, traits, resources, attributes, skills, items and quests at the end.
 
-On alpha, key turns can also carry the party's location. The Dec 7 Alpha notes add Studio debrief filters for trigger results, jumps from marked turns to journal entries, and where each tester finishes.
+On alpha, key turns can also carry the party's location. The Dec 7 Alpha and Dec 9 Beta notes add Studio debrief filters for trigger results, jumps from marked turns to journal entries, and where each tester finishes.
 
 ## Using playtests well
 
@@ -115,6 +116,6 @@ These points restate the official guide:
 - 1 to 4 hosted testers play a frozen copy of your own draft, on pilot accounts only.
 - The API (estimate, start, poll, list, stop) is on all three branches.
 - Only played turns are charged, from a Usage or Credits source fixed at start.
-- Feedback-report starts, `emptyTraitCategories`, `testerStates` and the Studio confirmation step are alpha only.
+- Feedback-report starts, `emptyTraitCategories` and `testerStates` are in the API contract on all three branches since December 15, 2026; the Studio side was announced for alpha and beta only.
 
 **Read more:** [Building and saving a world](../guides/save-a-world.md), [Saving and publishing safely through the API](../guides/safe-saves.md), [Drafts, publishing and updating a live world](../guides/revisions-and-trash.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Trigger recipes](../guides/trigger-recipes.md).

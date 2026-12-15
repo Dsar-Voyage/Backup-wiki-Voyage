@@ -7,9 +7,9 @@
     "alpha": "V39 rev 11"
   },
   "counts": {
-    "tested": 2691,
-    "validator": 3073,
-    "official": 934,
+    "tested": 2693,
+    "validator": 3074,
+    "official": 935,
     "patch": 282,
     "survey": 186,
     "untested": 475
@@ -29429,6 +29429,39 @@
       "retest_due": false
     },
     {
+      "page": "articles/world-analytics.html",
+      "item": "world-analytics",
+      "section": "Evidence",
+      "text": "Official OpenAPI contract for each branch, fetched 2026-12-15: GET /worlds/{shortId}/analytics/ai-cost-series and /analytics/ai-tasks, the VoyageCreatorAiCost, VoyageCreatorAiTask, VoyageCreatorAiTaskSections, VoyageCreatorAiTasks and VoyageCreatorSeriesPoint schemas, and the aiCost field on the world detail and overview; identical on all three branches",
+      "evidence": "official",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/world-analytics.html",
+      "item": "world-analytics",
+      "section": "Evidence",
+      "text": "Field history (daily refresh): the two AI cost endpoints and their schemas appeared on alpha on 2026-12-13 and on prod and beta on 2026-12-15",
+      "evidence": "tested",
+      "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/world-analytics.html",
+      "item": "world-analytics",
+      "section": "Evidence",
+      "text": "One read-only GET of each AI cost endpoint on prod, 2026-12-15, with a test account without Creator Analytics access: both answered with the analytics_not_enabled error, so no filled response was seen",
+      "evidence": "validator",
+      "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/realms.html",
       "item": "realms",
       "section": "Evidence",
@@ -29927,9 +29960,20 @@
       "page": "articles/ai-playtests.html",
       "item": "ai-playtests",
       "section": "Evidence",
-      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Beta (Nov 30, 2026), Alpha (Nov 30, Dec 1, Dec 3 and Dec 7, 2026)",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Beta (Nov 30 and Dec 9, 2026), Alpha (Nov 30, Dec 1, Dec 3 and Dec 7, 2026)",
       "evidence": "patch",
-      "date": "2026-12-07",
+      "date": "2026-12-09",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/ai-playtests.html",
+      "item": "ai-playtests",
+      "section": "Evidence",
+      "text": "Field history (daily refresh): PlaytestConfig.emptyTraitCategories, PlaytestConfig.fromFeedback and PlaytestRun.report.testerStates added to the beta OpenAPI contract on 2026-12-10 and to production's on 2026-12-15; production and beta agent guides and OpenAPI identical on 2026-12-15",
+      "evidence": "tested",
+      "date": "2026-12-15",
       "branch": null,
       "engine": null,
       "retest_due": false

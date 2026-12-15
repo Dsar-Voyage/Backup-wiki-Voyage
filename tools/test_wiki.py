@@ -348,6 +348,50 @@ class OutputTests(unittest.TestCase):
         self.assertEqual(len(entries), len([e for e in events if e['kind'] == 'change'][:40]))
         self.assertIn('history.xml', outputs['history.html'])
 
+    def test_rollout_note_shows_until_a_post_for_that_branch_replaces_it(self):
+        import build_site
+        site = Site()
+        outputs = {}
+        site.write = lambda path, value: outputs.__setitem__(path, value)
+        note = {'branch': 'prod', 'switched': '2026-12-15', 'checked': '2026-12-15', 'version': 'V39 rev 9',
+                'described_by': ('beta', 'b14'), 'opening_deleted': True, 'imported': '2026-12-14'}
+        post = lambda i, day, title: {'id': i, 'posted': day + 'T12:00:00Z', 'edited': '', 'title': title, 'source_url': '',
+                                       'body': '-# 2.67.0\n**Bug Fixes**\n- Fixed a thing.'}
+        site.changelog = {'prod': {'branch': 'prod', 'entries': [post('p5', '2026-12-05', 'December 5th Notes')]},
+                          'beta': {'branch': 'beta', 'entries': [post('b14', '2026-12-14', 'December 14th Notes')]},
+                          'alpha': {'branch': 'alpha', 'entries': []}}
+        saved = build_site.ROLLOUT_NOTES
+        build_site.ROLLOUT_NOTES = [note]
+        try:
+            site.changelog_pages()
+            for path in ('prod/changelog.html', 'changelog.html'):
+                page = outputs[path]
+                self.assertEqual(page.count('class="callout rollout-note"'), 1, path)
+                self.assertIn('beta/changelog.html#r-b14', page)  # the beta post that describes the build
+                self.assertIn('history.html#d-2026-12-15', page)
+                self.assertIn('(2.67.0)', page)
+                self.assertIn('deleted on Discord', page)
+            self.assertNotIn('rollout-note', outputs['beta/changelog.html'])
+            self.assertNotIn('rollout-note', outputs['alpha/changelog.html'])
+            self.assertEqual(outputs['api/changelog.json']['rollout_notes'][0]['branch'], 'prod')
+            # A production post dated on or after the switch replaces the note everywhere.
+            site.changelog['prod']['entries'].insert(0, post('p15', '2026-12-15', 'December 15th Notes'))
+            outputs.clear()
+            site.changelog_pages()
+            self.assertNotIn('rollout-note', outputs['prod/changelog.html'])
+            self.assertNotIn('rollout-note', outputs['changelog.html'])
+            self.assertEqual(outputs['api/changelog.json']['rollout_notes'], [])
+        finally:
+            build_site.ROLLOUT_NOTES = saved
+
+    def test_rollout_notes_point_at_real_posts(self):
+        import build_site
+        site = Site()
+        for n in build_site.ROLLOUT_NOTES:
+            src_branch, src_id = n['described_by']
+            self.assertTrue(any(e['id'] == src_id for e in site.changelog[src_branch]['entries']), n)
+            self.assertIn(n['branch'], ('prod', 'beta', 'alpha'))
+
     def test_changelog_history_newest_first_and_grouped(self):
         site = Site()
         outputs = {}

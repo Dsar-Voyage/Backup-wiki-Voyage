@@ -81,8 +81,8 @@ data
       narratorStyle       ""
       storySettings       { worldBackground: "", questGenerationGuidance: "" }
       ... other settings ...
-      heroesVersion       38
-      compatibilityRevision 7
+      heroesVersion       39
+      compatibilityRevision 9
 ```
 
 Keys such as `Random` and `health` are older, name-like ids. Keep them as they are. If you have no world yet, this wiki's copy of the official [blank world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/skeleton.html) ([download](../../prod/skeleton.json)) is fine for validator experiments. Saving needs a world of your own.

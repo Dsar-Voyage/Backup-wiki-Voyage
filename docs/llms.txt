@@ -27,9 +27,9 @@ Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible-lite.md
 
 ## One file per branch: the Voyage creation bible
 Everything on this wiki for one branch, in one ordered Markdown file, with an evidence tag on every fact. Read the lite edition first (under 60,000 characters); search the full edition, do not load it whole.
-- prod: lite api/prod/voyage-bible-lite.md (59,637 bytes, 60 KB); full api/prod/voyage-bible.md (1,739,898 bytes, 1,740 KB); schema api/prod/schema.json (163,316 bytes, 163 KB)
-- beta: lite api/beta/voyage-bible-lite.md (59,647 bytes, 60 KB); full api/beta/voyage-bible.md (1,740,065 bytes, 1,740 KB); schema api/beta/schema.json (163,321 bytes, 163 KB)
-- alpha: lite api/alpha/voyage-bible-lite.md (59,653 bytes, 60 KB); full api/alpha/voyage-bible.md (1,725,804 bytes, 1,726 KB); schema api/alpha/schema.json (162,420 bytes, 162 KB)
+- prod: lite api/prod/voyage-bible-lite.md (59,637 bytes, 60 KB); full api/prod/voyage-bible.md (1,744,174 bytes, 1,744 KB); schema api/prod/schema.json (163,316 bytes, 163 KB)
+- beta: lite api/beta/voyage-bible-lite.md (59,647 bytes, 60 KB); full api/beta/voyage-bible.md (1,744,341 bytes, 1,744 KB); schema api/beta/schema.json (163,321 bytes, 163 KB)
+- alpha: lite api/alpha/voyage-bible-lite.md (59,653 bytes, 60 KB); full api/alpha/voyage-bible.md (1,730,080 bytes, 1,730 KB); schema api/alpha/schema.json (162,420 bytes, 162 KB)
 
 ## Pick a branch (each folder is self-contained; start with its llms.txt)
 - prod: api/prod/llms.txt (V39, revision 9, host https://api.aidungeon.com/creator/v1)

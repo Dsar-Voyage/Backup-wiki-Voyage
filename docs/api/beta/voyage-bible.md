@@ -11511,8 +11511,8 @@ data
       narratorStyle       ""
       storySettings       { worldBackground: "", questGenerationGuidance: "" }
       ... other settings ...
-      heroesVersion       38
-      compatibilityRevision 7
+      heroesVersion       39
+      compatibilityRevision 9
 ```
 
 Keys such as `Random` and `health` are older, name-like ids. Keep them as they are. If you have no world yet, this wiki's copy of the official blank world (download) is fine for validator experiments. Saving needs a world of your own.
@@ -15033,7 +15033,7 @@ The validator answered every probe in this guide the same way on prod, beta and 
 
 ### Reading your world's analytics
 
-_What Voyage's world analytics measure, how to read them through the Creator API, and how to tell whether an update helped._ Verified 2026-12-12.
+_What Voyage's world analytics measure, how to read them through the Creator API, and how to tell whether an update helped._ Verified 2026-12-15.
 
 Evidence:
 
@@ -15042,6 +15042,9 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Prod (Nov 13, Nov 19, Dec 2), Beta (Nov 9, Nov 13, Nov 18, Nov 20), Alpha (Nov 9, Nov 10) [patch note, untested]
 - OpenAPI feedback paths and the feedback item schema (environment field) on each branch, fetched 2026-12-08 (identical on all three) [official]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026) and Beta (Dec 11, 2026), feedback in the Creator Dashboard [patch note, untested]
+- Official OpenAPI contract for each branch, fetched 2026-12-15: GET /worlds/{shortId}/analytics/ai-cost-series and /analytics/ai-tasks, the VoyageCreatorAiCost, VoyageCreatorAiTask, VoyageCreatorAiTaskSections, VoyageCreatorAiTasks and VoyageCreatorSeriesPoint schemas, and the aiCost field on the world detail and overview; identical on all three branches [official]
+- Field history (daily refresh): the two AI cost endpoints and their schemas appeared on alpha on 2026-12-13 and on prod and beta on 2026-12-15 [tested 2026-12-15]
+- One read-only GET of each AI cost endpoint on prod, 2026-12-15, with a test account without Creator Analytics access: both answered with the analytics_not_enabled error, so no filled response was seen [validator 2026-12-15]
 
 Voyage keeps play statistics for each published world you own. Studio's creator dashboard shows them, and since November the Creator API can read them too (Prod, November 13). This guide covers what the numbers mean and how to judge an update with them.
 
@@ -15049,7 +15052,7 @@ Analytics are read-only and cover only worlds you own. They count whole days in 
 
 #### The endpoints
 
-All of these exist on prod, beta and alpha.
+All of these exist on prod, beta and alpha. The two AI cost endpoints are the newest: they reached alpha on December 13 and prod and beta on December 15, 2026 (Field history).
 
 | Method and path | What it returns |
 | --- | --- |
@@ -15059,6 +15062,8 @@ All of these exist on prod, beta and alpha.
 | `GET /worlds/{shortId}/analytics/sources?from=&to=` | Clicks by where players came from |
 | `GET /worlds/{shortId}/analytics/dashboard` | The same world detail the Studio dashboard shows |
 | `GET /worlds/{shortId}/analytics/series?chartDays=` | The dashboard chart, for 30, 60 or 90 days |
+| `GET /worlds/{shortId}/analytics/ai-cost-series?chartDays=` | The dashboard's AI cost chart, for 30, 60 or 90 days |
+| `GET /worlds/{shortId}/analytics/ai-tasks` | AI cost split by AI task over the latest rolling month, with prompt tokens by section |
 | `GET /analytics?view=` | Your dashboard across all your published worlds and mods (`overview`, `score` or `referral-credits`); remixes and mod use add to the score (Credit) |
 
 Dates are `YYYY-MM-DD`. A daily range holds at most 365 days and is cut to the first publish and to `dataThrough`; the response says which range it used.
@@ -15069,6 +15074,17 @@ Dates are `YYYY-MM-DD`. A daily range holds at most 365 days and is cut to the f
 - **Retention:** the share of first-time players who came back on day 1, on days 2 to 7, and on days 8 to 28. Each window is empty (`null`) until enough time has passed to measure it.
 - **Session depth:** for each step, how many sessions reached at least that many turns (or minutes). Divide by all sessions to get the share.
 - **Sources:** clicks from Home, Discover, search, links and shares, your profile, or elsewhere. A click is not a start.
+
+#### AI cost
+
+AI cost puts what your world's paying players cost Voyage in AI next to the Voyage revenue those same players brought in, over a rolling calendar month. A lower share is cheaper. Each figure is compared with a pool: worlds with 20 or more paying players over that month. (The other dashboard charts compare with published worlds that had 20 or more weekly players.)
+
+- **The chart.** `ai-cost-series` returns the `AiCost` series: one point per finished UTC day, whose `value` is the share for the month ending that day, plus `poolP25` and `poolP75`, the pool's quartiles, which the dashboard draws as its average range. `chartDays` is 30, 60 or 90 and defaults to 30.
+- **By task.** `ai-tasks` returns `asOf`, the last day of the month it covers, and `tasks`, largest first. Each entry names an engine task (such as `generateStory` or `TTS`) and gives its `share` of the world's paid AI cost (0 to 1) and `averageShare`, the same task's average across the pool, where a world without the task counts as 0 (`null` when the pool is empty). Its `sections` count the prompt tokens the task sent that month, by part of the prompt: `creatorInstructions` (your world's own AI instructions for the task), `baseInstructions`, `state`, `config`, `memory`, `summary`, `story` and `other`.
+- **On the dashboard.** The world detail and the overview also carry an `aiCost` object: `value`, `percentile`, `poolP25`, `poolP75` and `asOf`. `percentile` runs from 0 to 1 and higher is better: 1 is the cheapest world in the pool, even though a lower `value` is cheaper.
+- **Empty answers.** Both endpoints answer `data: null` while the dashboard's AI cost section is switched off or the analytics data is not there; the chart is also `null` while the dashboard chart is switched off. The contract does not say when these are switched on. An unpublished world answers `published: false` with `unavailableReason: "not_published"`, as the dashboard endpoint does. Treat `null` as unknown, never as zero.
+
+We called both endpoints once on prod on December 15, 2026, with a test account that has no Creator Analytics access. Both answered with the `analytics_not_enabled` error, so we have not seen a filled response; the shapes above come from the contract.
 
 #### Traps
 
@@ -15115,6 +15131,7 @@ We have not called the reproduction or delete endpoints for this page. To test a
 - Never sum `players` across days, and never read missing days as zero.
 - To judge an update, compare the days before and after the publish day, skip that day, and compare rates as well as totals.
 - Session depth shows where players stop; sources show where they came from.
+- AI cost compares your paying players' AI cost with the revenue they brought in, against worlds with 20+ paying players; a lower share is cheaper, and `ai-tasks` splits it by AI task, with each task's prompt tokens by section.
 - Feedback reports can be listed, downloaded as state, replayed through a short-lived `playUrl`, and (your own) deleted. Check each report's `environment` first.
 
 **Read more:** Studio AI Playtests, Drafts, publishing and updating a live world, Mods and remixes, API errors, retries and access, Troubleshooting.
@@ -15847,19 +15864,20 @@ The fields, the required list and every validator answer on this page were the s
 
 ### Studio AI Playtests
 
-_How hosted AI testers play a frozen copy of your world draft, how to start and read a run from Studio or the Creator API, what it costs, and which options are alpha only._ Verified 2026-12-08.
+_How hosted AI testers play a frozen copy of your world draft, how to start and read a run from Studio or the Creator API, what it costs, and which options are newer than others._ Verified 2026-12-15.
 
 Evidence:
 
 - Official OpenAPI contract for each branch, playtest paths and PlaytestConfig, PlaytestRun and PlaytestEstimate schemas, fetched 2026-12-08 [official]
 - Official agent guide for each branch, Playtests and Endpoint families sections, fetched 2026-12-08 [official]
-- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Beta (Nov 30, 2026), Alpha (Nov 30, Dec 1, Dec 3 and Dec 7, 2026) [patch note, untested]
+- Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 2, 2026), Beta (Nov 30 and Dec 9, 2026), Alpha (Nov 30, Dec 1, Dec 3 and Dec 7, 2026) [patch note, untested]
+- Field history (daily refresh): PlaytestConfig.emptyTraitCategories, PlaytestConfig.fromFeedback and PlaytestRun.report.testerStates added to the beta OpenAPI contract on 2026-12-10 and to production's on 2026-12-15; production and beta agent guides and OpenAPI identical on 2026-12-15 [tested 2026-12-15]
 
 An AI Playtest sends hosted AI testers into a frozen copy of your saved draft. They choose every action, and you read a debrief before you publish.
 
 Playtests are a pilot. Your account must be on the playtest allowlist; other accounts get a 403. You can only test worlds you own; other worlds return a 404.
 
-The feature is on all three branches. Options marked **(alpha only)** are not on prod or beta yet. Save and Play in Studio is different: you play that game yourself.
+The feature is on all three branches. Options marked **(newer)** came to alpha first (Dec 7 notes), to beta with 2.65.0 (Beta, December 9) and into production's API contract on December 15, 2026, when production's contract became identical to beta's (Field history). No production release post has announced them yet. Save and Play in Studio is different: you play that game yourself.
 
 #### Starting from Studio
 
@@ -15901,7 +15919,7 @@ Optional fields:
 - `storyStartName`: picks an authored story start.
 - `testerModel`: `glm-5.3-flash` (default), `glm-5.3` (higher cost) or `deepseek-v4.1-flash`.
 - `testerGender`: `female` (default), `male` or `non-binary`.
-- `emptyTraitCategories` **(alpha only)**: up to 48 trait categories the tester leaves empty.
+- `emptyTraitCategories` **(newer)**: up to 48 trait categories the tester leaves empty.
 
 A minimal body looks like this:
 
@@ -15919,9 +15937,9 @@ A minimal body looks like this:
 
 Errors: 400 `invalid-config`, 403 `not-allowed`, 404 `world-not-found` or `run-not-found`, and 409 `run-already-active`, `limit-reached` or `draft-unavailable`. Only one run can be active per world.
 
-#### Starting from a feedback report (alpha only)
+#### Starting from a feedback report (newer)
 
-The Alpha patch notes for Dec 7 add playtests that start from a single-player feedback report. The testers play as the reporting character, in the world as it was then. The original save does not change.
+The Alpha patch notes for Dec 7 and the Beta notes for Dec 9 add playtests that start from a single-player feedback report. The testers play as the reporting character, in the world as it was then. The original save does not change.
 
 In the API, add `fromFeedback` with a `feedbackId` (up to 64 characters). Its `state` is `after` by default, which starts after the reported turn. Set it to `before` to start just before that turn. Omit `storyStartName` and send `traitNames: []`. The snapshot supplies the character, level, world and opening story. The number of tester entries sets how many independent copies run.
 
@@ -15943,9 +15961,9 @@ The `report` appears on completed, stopped and failed runs. It holds:
 - `triggers`: a grid of each trigger's outcome per tester. The contract lists `fired` (with turn), `never-fired` and `skipped-start-level`. The guides also name `not-applicable`, for a trigger that needs a trait the tester lacks.
 - `keyTurns`: the action and story at turns that matter. Turn 0 is the starting point.
 - `averageStoryWords` and `coverageTips`.
-- `testerStates` **(alpha only)**: each tester's level, traits, resources, attributes, skills, items and quests at the end.
+- `testerStates` **(newer)**: each tester's level, traits, resources, attributes, skills, items and quests at the end.
 
-On alpha, key turns can also carry the party's location. The Dec 7 Alpha notes add Studio debrief filters for trigger results, jumps from marked turns to journal entries, and where each tester finishes.
+On alpha, key turns can also carry the party's location. The Dec 7 Alpha and Dec 9 Beta notes add Studio debrief filters for trigger results, jumps from marked turns to journal entries, and where each tester finishes.
 
 #### Using playtests well
 
@@ -15961,7 +15979,7 @@ These points restate the official guide:
 - 1 to 4 hosted testers play a frozen copy of your own draft, on pilot accounts only.
 - The API (estimate, start, poll, list, stop) is on all three branches.
 - Only played turns are charged, from a Usage or Credits source fixed at start.
-- Feedback-report starts, `emptyTraitCategories`, `testerStates` and the Studio confirmation step are alpha only.
+- Feedback-report starts, `emptyTraitCategories` and `testerStates` are in the API contract on all three branches since December 15, 2026; the Studio side was announced for alpha and beta only.
 
 **Read more:** Building and saving a world, Saving and publishing safely through the API, Drafts, publishing and updating a live world, Endings, death and permadeath, Trigger recipes.
 

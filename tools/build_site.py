@@ -233,6 +233,16 @@ def inline_text(text):
 BRANCH_TAG = {'prod': 'Prod', 'beta': 'Beta', 'alpha': 'Alpha'}
 SITE_URL = 'https://dsar-voyage.github.io/Backup-wiki-Voyage/'
 
+# Branch rollouts that happened without a release post for that branch. Each shows as a callout on the branch's changelog and on the
+# merged changelog until a post for that branch dated on or after `switched` is in data/changelog/<branch>.json (then the post says it).
+# Evidence for the 2026-12-15 entry: data/history.json (prod blank world V38 rev 7 -> V39 rev 9), the prod and beta blank worlds and
+# OpenAPI files fetched that day (identical apart from ids and dates; OpenAPI byte-identical), and the #voyage-patch-notes forum read
+# with the Production tag on 2026-12-15 ~11:40Z (no Production post after December 5th, 2026).
+ROLLOUT_NOTES = [
+    {'branch': 'prod', 'switched': '2026-12-15', 'checked': '2026-12-15', 'version': 'V39 rev 9',
+     'described_by': ('beta', 'manual-4e83a4980a46'), 'opening_deleted': True, 'imported': '2026-12-14'},
+]
+
 # Rules the browser checker (site_assets/checker.js) runs beyond the core checks, for the "What it checks" table.
 # Rule id, what it flags, level. The evidence link of each comes from checker.js RULE_LINKS, so the two never drift.
 CHECKER_RULES = [
@@ -2005,6 +2015,41 @@ class Site:
         return ('<li><a href="' + esc(relative(href, page.path)) + '">' + release_title(entry, branches) + '</a><p>' + esc(entry['posted'][:10]) +
                 (' · version ' + esc(version) if version else '') + '</p></li>')
 
+    def active_rollout_notes(self, branches=BRANCHES):
+        """ROLLOUT_NOTES for these branches that no release post has replaced yet."""
+        return [n for n in ROLLOUT_NOTES if n['branch'] in branches and
+                not any(e['posted'][:10] >= n['switched'] for e in self.changelog.get(n['branch'], {}).get('entries', []))]
+
+    def rollout_notes_html(self, page, branches=BRANCHES):
+        return ''.join(self.rollout_note_html(page, n) for n in self.active_rollout_notes(branches))
+
+    def rollout_note_html(self, page, n):
+        """One ROLLOUT_NOTES entry as a callout: the switch, the newest post of that branch, the post that describes the build, the evidence."""
+        def day(d):
+            t = datetime.strptime(d, '%Y-%m-%d')
+            return t.strftime('%B ') + str(t.day) + t.strftime(', %Y')
+        b = n['branch']
+        name = {'prod': 'Production', 'beta': 'Beta', 'alpha': 'Alpha'}[b]
+        parts = ['<p><strong>' + esc(name) + ' switched to ' + esc(n['version']) + ' on ' + esc(day(n['switched'])) +
+                 ', without a ' + esc(name.lower()) + ' release post</strong> (as of ' + esc(day(n['checked'])) + ').']
+        entries = self.changelog.get(b, {}).get('entries', [])
+        if entries:
+            parts[0] += (' The newest ' + esc(name.lower()) + ' post is still ' +
+                         page.a(b + '/changelog.html#r-' + slug(entries[0]['id']), entries[0]['title']) + '.')
+        parts[0] += '</p>'
+        src_branch, src_id = n['described_by']
+        src = next((e for e in self.changelog.get(src_branch, {}).get('entries', []) if e['id'] == src_id), None)
+        if src:
+            version = release_version(src)
+            parts.append('<p>The ' + esc(src_branch) + ' post ' + page.a(src_branch + '/changelog.html#r-' + slug(src_id), src['title']) +
+                         (' (' + esc(version) + ')' if version else '') + ' describes the build. Evidence: blank worlds created on ' +
+                         esc(b) + ' and ' + esc(src_branch) + ' were identical apart from ids and dates, and their API descriptions were identical (' +
+                         page.a('history.html#d-' + n['switched'], 'Field history') + ').</p>')
+            if n.get('opening_deleted'):
+                parts.append('<p>That post’s opening message has since been deleted on Discord. The text shown here is as imported on ' +
+                             esc(day(n['imported'])) + '.</p>')
+        return '<div class="callout rollout-note" role="note">' + ''.join(parts) + '</div>'
+
     def changelog_pages(self):
         note = ('Release posts from Voyage’s Discord, copied as posted, newest first. Each links to the original post. '
                 'Posts are Latitude’s; this community wiki only collects them per branch.')
@@ -2014,6 +2059,7 @@ class Site:
             page = Page(self, b + '/changelog.html', b.title() + ' changelog', b, 'Changelog',
                         'What changed and was fixed on ' + b + ', from Voyage’s release posts.', 'api/' + b + '/changelog.json')
             page.add('<p class="small muted">' + esc(note) + '</p>')
+            page.add(self.rollout_notes_html(page, [b]))
             self.changelog_tools(page, b + '/changelog.xml', [b])
             self.atom_feed(b + '/changelog.xml', 'Voyage ' + b + ' changelog', [(e, b) for e in entries])
             if not entries:
@@ -2041,6 +2087,7 @@ class Site:
                     machine='api/changelog.json')
         page.add('<p class="small muted">' + esc(note) + ' Per-branch lists: ' +
                  ', '.join(page.a(b + '/changelog.html', b) for b in BRANCHES) + '.</p>')
+        page.add(self.rollout_notes_html(page))
         self.changelog_tools(page, 'changelog.xml')
         self.atom_feed('changelog.xml', 'Voyage changelog, all branches', merged)
         newest = {b: self.changelog[b]['entries'][0]['id'] for b in BRANCHES if self.changelog[b]['entries']}
@@ -2079,7 +2126,9 @@ class Site:
         self.creator_page(merged)
         self.history_page()
         self.write('api/changelog.json', {'branches': {b: 'api/' + b + '/changelog.json' for b in BRANCHES},
-                                          'latest': [dict(e, branch=bs[0], branches=bs) for e, bs in merged[:20]]})
+                                          'latest': [dict(e, branch=bs[0], branches=bs) for e, bs in merged[:20]],
+                                          'rollout_notes': [dict(n, text=html.unescape(re.sub(r'<[^>]+>', '', self.rollout_note_html(page, n))))
+                                                            for n in self.active_rollout_notes()]})
         page.finish()
 
     def versions_page(self, merged):
