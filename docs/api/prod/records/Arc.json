@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-15T23:00:12Z",
+  "last_checked": "2026-12-16T00:57:37Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -135,7 +135,91 @@
       }
     },
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Arc",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.creationTick"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.escalationLevel"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.minQuestsForConclusion"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.status"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.expectedConclusion"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.surfacePremise"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.theme"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Arc.0.creationTick but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.creationTick"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Arc.0.escalationLevel but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.escalationLevel"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Arc.0.minQuestsForConclusion but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.minQuestsForConclusion"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.status but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.status"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Arc.0.expectedConclusion but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.expectedConclusion"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Arc.0.surfacePremise but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.surfacePremise"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Arc.0.theme but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Arc.theme"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

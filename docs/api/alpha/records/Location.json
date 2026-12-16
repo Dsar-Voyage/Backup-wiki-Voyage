@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-15T23:00:16Z",
+  "last_checked": "2026-12-16T00:57:42Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -418,20 +418,20 @@
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "entryAreaId": {
-        "count": 324,
+        "count": 325,
         "types": {
-          "string": 324
+          "string": 325
         }
       },
       "parentRegion": {
-        "count": 340,
+        "count": 341,
         "types": {
-          "string": 340
+          "string": 341
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 340
+    "record_count": 341
   },
   "differences": {
     "prod->alpha": {

@@ -1,6 +1,6 @@
 # World setting `skillSettings` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-15 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-16 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## skillSettings
 
@@ -62,9 +62,9 @@ Official default [official]:
 
 ### Shape
 
-- The validator checks types only: `"maxSkillLevel": "25"` fails with "Expecting number"; leaving out `newSkillGenerationEnabled` fails with "Expecting boolean"; an unknown key draws `game-state.schema.unknown-field`. An extra key inside `skillTypeDifficultyBonus` validated with no warning. [validator 2026-12-15]
+- The validator checks types only: `"maxSkillLevel": "25"` fails with "Expecting number"; leaving out `newSkillGenerationEnabled` fails with "Expecting boolean"; an unknown key draws `game-state.schema.unknown-field`. An extra key inside `skillTypeDifficultyBonus` validated with no warning. [validator 2026-12-16]
 - Survey (2 real worlds per branch): all fields present except `skillTypeDifficultyBonus.magic` in one world. [survey]
-- A `Skill`'s `type` is a free string (blank skills use `"utility"`), so only `none`, `magic`, `combat` and `utility` have bonus entries by default. [validator 2026-12-15]
+- A `Skill`'s `type` is a free string (blank skills use `"utility"`), so only `none`, `magic`, `combat` and `utility` have bonus entries by default. [validator 2026-12-16]
 
 ```json
 "skillSettings": {
@@ -96,7 +96,7 @@ Not tested yet: `skillXPRewards` sizes, `trainingCooldown`, `skillBonusModifier`
 ### Pitfalls
 
 - **Wrong types** (string numbers) are errors; keep numbers numeric. [tested prod v38 2026-12-09] [retest due]
-- **Typos** in key names are only warnings (`unknown-field`) and do nothing. [validator 2026-12-15]
+- **Typos** in key names are only warnings (`unknown-field`) and do nothing. [validator 2026-12-16]
 - **Do not expect trigger-raised skills to give character XP**; only natural level-ups did in tests. [tested prod v38 2026-12-09] [retest due]
 - **Skill `attribute`** must be in `attributeSettings.attributeNames` exactly (see `attributeSettings` setting). [tested prod v38 2026-12-09] [retest due]
 

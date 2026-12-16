@@ -1,6 +1,6 @@
 # World setting `nameFilterSettings` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-15 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-16 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## nameFilterSettings
 
@@ -156,11 +156,11 @@ Official default [official]:
 
 ### Shape
 
-`{ "<banned name>": { "replacements": [string, ...] } }` [validator 2026-12-15]
+`{ "<banned name>": { "replacements": [string, ...] } }` [validator 2026-12-16]
 
-- An entry that is a plain string, or a non-string replacement, is `game-state.schema.invalid-value`. [validator 2026-12-15]
-- A `replacements` value that is a string also makes the limit check fail with `game-state.limit.validation-failed`. [validator 2026-12-15]
-- `{}` and new entries validated. An unknown field inside an entry is a `game-state.schema.unknown-field` warning. [validator 2026-12-15]
+- An entry that is a plain string, or a non-string replacement, is `game-state.schema.invalid-value`. [validator 2026-12-16]
+- A `replacements` value that is a string also makes the limit check fail with `game-state.limit.validation-failed`. [validator 2026-12-16]
+- `{}` and new entries validated. An unknown field inside an entry is a `game-state.schema.unknown-field` warning. [validator 2026-12-16]
 - Survey: 75 entries across the two surveyed worlds. [survey]
 
 ```json
@@ -179,8 +179,8 @@ Not tested yet. Patch note only: banned names in NPC-generated structured data a
 
 ### Pitfalls
 
-- **A string where an object belongs** (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-15]
-- **String `replacements`** crashes the limit check with `game-state.limit.validation-failed`. [validator 2026-12-15]
+- **A string where an object belongs** (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-16]
+- **String `replacements`** crashes the limit check with `game-state.limit.validation-failed`. [validator 2026-12-16]
 - **Authored NPCs**: nothing says the filter changes names you wrote. [not yet tested]
 
 ### Branch notes

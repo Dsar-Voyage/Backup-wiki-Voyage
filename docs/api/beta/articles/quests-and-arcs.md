@@ -17,6 +17,8 @@ evidence:
   - "Live play on a private production test world (engine v38), round 3, Dec 9, 2026: an authored arc got a new id, gained an engine quest and stayed active after all its quests completed; quest-complete did nothing on an offered quest until it was accepted"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the Next Step line showed the authored nextStep and one line at a time; quest-objective-reveal showed a New objective card; one quest-progress completed the whole quest; quest-accept on a hidden quest went straight to In Progress; quest-status and quests-completed matched ids, never names; onCompleteEffects quest-init and narrative-event-completed completion worked; an Arc probe without escalationLevel and creationTick named only four missing fields"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), story-based quest checks wait for acceptance and run at most once per turn; Beta (Dec 9, 2026) lists the same fix"
+  - "Official alpha agent guide and OpenAPI description, fetched 2026-12-16 UTC, alpha blank world at v39 compatibility revision 14 (revision 11 the day before): the components list adds GameMode (required Name, Description), Quest (required Name) and Arc (optional Name), and the game modes section puts a mode's display name in components.Name.name and its summary in components.Description.text"
+  - "POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the complete example below was valid on prod and beta and failed on alpha (\"Quest requires Name.\" for each quest, game-state.entity.invariant, plus an unknown-field warning for each name); with each quest's name in Name.name it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at entities.ques0001.components.Quest.0.0.name\"); on alpha an arc with a Name component validated with 0 errors and 0 warnings, and a name field inside Arc drew an unknown-field warning; nothing was saved"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
@@ -46,6 +48,8 @@ The validator reports these fields as missing on an empty `Quest`:
 | `creationTick` | number | The starter world uses `0` |
 | `detailType` | `basic` or `detailed` | |
 | `status` | see below | The quest's starting state |
+
+**On alpha (compatibility revision 14, since December 16, 2026, UTC)** a quest's `name` moved out of `Quest` to `Name.name` on the same entity, for example `"Name": { "name": "Fresh Nets" }` next to the `Quest` component. The alpha agent guide lists `Quest` with a required `Name`; an empty `Quest` there draws "Quest requires Name." ([`game-state.entity.invariant`](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html#game-state-entity-invariant)) instead of the missing-`name` message. The other fields stay in `Quest`. Prod and beta (revision 9) still want `name` inside `Quest`.
 
 When the rest of a quest was filled in, leaving out `questLocation` or `creationTick` still validated on every branch, which matches the September note that `questLocation` became optional "when appropriate" ([Alpha, September 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1547748972137807934)). Keep both, as the starter world does, unless you have a reason not to.
 
@@ -161,7 +165,7 @@ The validator does not know `arc-status` or `objective-status` conditions.
 
 ## A complete example
 
-This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the [starter world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/build.html#starter), which holds `npc00001` and `loc00001`.
+This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha on December 8, 2026, and still does on prod and beta; for alpha since revision 14, see below. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the [starter world](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/build.html#starter), which holds `npc00001` and `loc00001`.
 
 ```json
 {
@@ -203,6 +207,8 @@ This chain validated with no errors or warnings at the draft and publish stages 
 
 Validation shows the records are well formed. It does not show how the chain plays.
 
+**On alpha (revision 14).** The chain above failed on alpha at draft and publish with "Quest requires Name." for each quest and an unknown-field warning for each `name`. With each quest's `name` moved to a `Name` component (`"Name": { "name": "Fresh Nets" }` and `"Name": { "name": "The Missing Skiff" }`), it validated on alpha with 0 errors and 0 warnings; that version failed on prod and beta. The quest trigger keeps its `name` in `QuestTrigger` on alpha too. The guide also gives `Arc` an optional `Name`: the chain with `"Name": { "name": "Trouble on the water" }` on the arc validated on alpha with 0 errors and 0 warnings, while a `name` field inside `Arc` drew an unknown-field warning.
+
 ## Common mistakes
 
 - **Trusting the validator on links.** A missing id in `questSource`, `questLocation` or `arcId` drew no diagnostic. A missing quest or objective id in an effect, or in `startingQuests`, is only a warning (`game-state.invariant.invalid-reference`). Check these ids yourself.
@@ -215,14 +221,14 @@ Validation shows the records are well formed. It does not show how the chain pla
 
 ## Branch differences
 
-The validator answered every probe in this guide the same way on prod, beta and alpha. A December release changed the timing on every branch: story-based quest checks wait until the player accepts the quest and run at most once per turn, so a quest can no longer complete before it was offered ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462); [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); [Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)). Production's note adds that this leaves room for other world events. Our play tests on this page ran on production before this change (December 8-9).
+Until alpha's compatibility revision 14 (December 16, 2026, UTC), the validator answered every probe in this guide the same way on prod, beta and alpha. Since then alpha keeps a quest's name in `Name.name` and accepts an optional `Name` on an arc ([Quest](#quest), [the complete example](#a-complete-example)); prod and beta (revision 9) are unchanged. A December release changed the timing on every branch: story-based quest checks wait until the player accepts the quest and run at most once per turn, so a quest can no longer complete before it was offered ([Alpha, December 7](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1579652217672040462); [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); [Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)). Production's note adds that this leaves room for other world events. Our play tests on this page ran on production before this change (December 8-9).
 
 ## Summary
 
 - A `Quest` needs a name, giver, detail type and starting status; objectives are owned entities listed in `objectives`.
 - Start quests as `hidden`, `planned`, `available` or `accepted`, set in `status`.
 - Quest triggers and `onCompleteEffects` start, advance and complete quests; no effect fails one.
-- An `Arc` has seven required fields and no name; quests point to it with `arcId`.
+- An `Arc` has seven required fields and no name field; quests point to it with `arcId`. On alpha (revision 14) an arc may carry an optional `Name` component, and a quest's name lives in `Name.name`.
 - Check quest, objective and arc ids yourself, and count quests after every save.
 - An [AI playtest](ai-playtests.md) can stop when a quest completes (`stopWhen` `quest-completed`).
 

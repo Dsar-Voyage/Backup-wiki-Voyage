@@ -3,7 +3,8 @@
 Each run takes a fingerprint of every branch's official inputs (the Creator API description, the creator-editable
 component table in the agent guide, and the blank world's settings and document version), compares it with the
 fingerprint stored at the last run, and appends a dated entry for anything added or removed. Only names are kept
-(endpoints, schema fields, component names, setting keys); no descriptions or authored text.
+(endpoints, schema fields, component names, the components each record type uses, setting keys); no descriptions or
+authored text. A new area in the fingerprint is stored without an entry the first time (nothing to compare with).
 
 Older entries come from dated copies of the official Creator API description that were saved before this wiki
 existed (--backfill). Their fetch host was not recorded, so they are labelled as API description copies rather than
@@ -19,7 +20,7 @@ import json
 import sys
 from pathlib import Path
 
-from wiki_common import ROOT, BRANCHES, read_json, components_from_guide, operations, resolve_ref
+from wiki_common import ROOT, BRANCHES, read_json, components_from_guide, guide_component_lists, operations, resolve_ref
 
 OUT = ROOT / 'data' / 'history.json'
 METHODS = {'get', 'post', 'put', 'patch', 'delete'}
@@ -54,12 +55,19 @@ def schema_fields(spec):
     return result
 
 
+def type_components(guide):
+    """The guide's "Components each type uses" list as names: "GameMode: Name (required)"."""
+    return sorted('%s: %s (%s)' % (t, c, kind) for t, lists in guide_component_lists(guide).items()
+                  for kind in ('required', 'optional') for c in lists[kind])
+
+
 def fingerprint(spec, guide=None, world=None):
     fp = {'apiVersion': (spec.get('info') or {}).get('version'),
           'endpoints': sorted(operations(spec)),
           'schemas': schema_fields(spec)}
     if guide is not None:
         fp['components'] = sorted(components_from_guide(guide))
+        fp['type_components'] = type_components(guide)
     if world is not None:
         state = world['initialGameState']
         fp['settings'] = sorted(k for k in state if k not in ('entities', 'heroesVersion', 'compatibilityRevision'))
@@ -74,6 +82,8 @@ def flat(fp):
     areas['Schema fields'] = {name + '.' + f for name, fields in (fp.get('schemas') or {}).items() for f in fields}
     if 'components' in fp:
         areas['Components'] = set(fp['components'])
+    if 'type_components' in fp:
+        areas['Components each record type uses'] = set(fp['type_components'])
     if 'settings' in fp:
         areas['World settings'] = set(fp['settings'])
     return areas

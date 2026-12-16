@@ -232,7 +232,10 @@ def apply_settings(igs, settings):
 
 
 # Record types whose name and text moved out of the type component into shared components (v39, Voyage 2.67:
-# prod rev 9 and beta on 2026-12-15; alpha also NPCType and StoryStart). Evidence: the agent guides' "Components each
+# prod rev 9 and beta on 2026-12-15; alpha also NPCType and StoryStart, and since alpha rev 14 on 2026-12-16 GameMode and
+# Quest: "GameMode requires Name." / "GameMode requires Description." / "Quest requires Name." plus "Unknown field 'name'"
+# and "Unknown field 'description'" warnings on the old fields; Arc only gained an optional Name, it had no name field to
+# move). Evidence: the agent guides' "Components each
 # type uses" lists, the blank worlds (Skill, Resource, StoryStart on alpha) and POST /validate ("<Type> requires Name.",
 # "Unknown field 'label'", "Expecting { items: Array<{ item: string, quantity: number }> } at ...StartingItems",
 # "Expecting Partial<{ vulnerabilities, resistances, immunities }> at ...DamageAffinities").
@@ -247,6 +250,8 @@ NAMED_MOVES = {
     'NPCType': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('vulnerabilities', 'DamageAffinities', 'vulnerabilities'),
                 ('resistances', 'DamageAffinities', 'resistances'), ('immunities', 'DamageAffinities', 'immunities')),
     'StoryStart': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('startingItems', 'StartingItems', 'items')),
+    'GameMode': (('name', 'Name', 'name'), ('description', 'Description', 'text')),
+    'Quest': (('name', 'Name', 'name'),),
 }
 
 
@@ -274,9 +279,10 @@ def split_named(entities, roles):
 
 
 def guide_component_lists(guide):
-    """The agent guide's "Components each type uses" list: {type: {'required': [...], 'optional': [...]}}."""
+    """The agent guide's "Components each type uses" list: {type: {'required': [...], 'optional': [...]}}. A line may start
+    with "optional" (alpha revision 14: "`Arc`: optional `Name`")."""
     out = {}
-    for m in re.finditer(r'^\s*- `(\w+)`: (required [^\n]*)$', guide or '', re.M):
+    for m in re.finditer(r'^\s*- `(\w+)`: ((?:required|optional) [^\n]*)$', guide or '', re.M):
         parts = dict(re.match(r'(required|optional) (.*)', p.strip()).groups() for p in m.group(2).split(';')
                      if re.match(r'\s*(required|optional) ', p))
         out[m.group(1)] = {k: re.findall(r'`(\w+)`', parts.get(k, '')) for k in ('required', 'optional')}

@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-15T23:00:14Z",
+  "last_checked": "2026-12-16T00:57:40Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -145,7 +145,7 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {},
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 35
+    "record_count": 36
   },
   "differences": {
     "prod->beta": {

@@ -1,6 +1,6 @@
 # Trigger effect `party-location` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-15 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-16 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## party-location
 
@@ -46,7 +46,7 @@ Related facts from the wiki and field notes: [tested prod v38 2026-12-09] [retes
 - **Only party members travel** with the player; move other NPCs with `npc-placement` after arrival. [tested prod v38 2026-12-09] [retest due]
 - **State-phase moves show next turn.** A planning-phase trigger can move the party on the same turn. [tested prod v38 2026-12-09] [retest due]
 - **The narrator can undo it** (alpha v39): when the turn's narration keeps the party where it was, the move does not stick, although same-turn state-phase conditions see the new place. Pair the move with a story note or an action that agrees with it. [tested alpha v39]
-- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-15]
+- **Unknown id:** not probed for this effect; the condition with a wrong id draws `invalid-reference` as a warning. [validator 2026-12-16]
 
 ### Branch notes
 

@@ -494,6 +494,8 @@ MESSAGE_NOTES = {
                                     'Shorten the modes’ text or remove a mode.', 'game-modes'),
     'game-state.limit.game-mode-name': ('A game mode’s name is too long. The message shows the start of the name, the limit and the overrun.',
                                         'Shorten the name.', 'game-modes'),
+    'game-state.limit.game-mode-description': ('A game mode’s description is over 500 characters (750 in a draft). The message names the mode, the limit and the overrun.',
+                                               'Shorten the description.', 'game-modes'),
     'game-state.limit.item-name': ('An item’s name is too long: 180 characters at draft, 120 at publish.',
                                    'Shorten the name.', 'items'),
     'game-state.limit.item-description': ('An item’s description is over 4,000 characters (6,000 in a draft).',
@@ -655,6 +657,7 @@ MESSAGE_EXTRA = [
     {'code': 'game-state.limit.game-modes', 'severity': 'error', 'message': 'Game modes config exceeds the 150,000 character limit by 61,574 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Game modes article, 2026-12-08'},
     {'code': 'game-state.limit.game-mode-name', 'severity': 'error', 'message': 'Game mode "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…" name exceeds the 120 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Game modes article, 2026-12-08'},
     {'code': 'game-state.limit.game-mode-name', 'severity': 'error', 'message': 'Game mode "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…" name exceeds the 180 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Game modes article, 2026-12-08'},
+    {'code': 'game-state.limit.game-mode-description', 'severity': 'error', 'message': 'Game mode "Story" description exceeds the 500 character limit by 1 character', 'branches': ['alpha'], 'source': 'Validator probe for the Game modes article, alpha compatibility revision 14, 2026-12-16 UTC'},
     {'code': 'game-state.limit.item-name', 'severity': 'error', 'message': 'Item "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…" name exceeds the 120 character limit by 81 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
     {'code': 'game-state.limit.item-name', 'severity': 'error', 'message': 'Item "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…" name exceeds the 180 character limit by 21 characters', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
     {'code': 'game-state.limit.item-description', 'severity': 'error', 'message': 'Item "Gutting Knife" description exceeds the 4,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
@@ -2287,9 +2290,9 @@ class Site:
         self.write('api/history.json', {'about': history.get('about'), 'events': events})
         page = Page(self, 'history.html', 'Field history', kind='Changelog',
                     lead='What changed in Voyage’s official sources, and when: Creator API endpoints and schemas, creator-editable components, '
-                         'world settings and the blank world’s document version.', machine='api/history.json')
+                         'the components each record type uses, world settings and the blank world’s document version.', machine='api/history.json')
         page.add('<p>The daily refresh compares each branch’s ' + page.a('prod/api.html', 'Creator API description') + ', the component table in the '
-                 + page.a('prod/guide.html', 'official agent guide') + ' and the ' + page.a('prod/skeleton.html', 'blank world') +
+                 + page.a('prod/guide.html', 'official agent guide') + ' (and its list of the components each record type uses) and the ' + page.a('prod/skeleton.html', 'blank world') +
                  ' with the day before, and adds an entry here when a name appears or disappears. Only names are compared; a change '
                  'in wording alone is not listed. For what a change means in play, read the ' + page.a('changelog.html', 'changelog') + '.</p>')
         page.add('<p class="small muted">Entries before this wiki started come from dated copies of the official API description that were saved '

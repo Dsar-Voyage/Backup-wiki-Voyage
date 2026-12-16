@@ -36,6 +36,27 @@ class NamedComponentTests(unittest.TestCase):
                  "   - `WorldVoice`: required `Name`\n")
         self.assertEqual(guide_named_roles(guide), ['NPCType', 'WorldVoice'])
 
+    def test_game_mode_and_quest_names_move_on_alpha_rev14(self):
+        # alpha compatibility revision 14 (2026-12-16): the guide lists GameMode and Quest with Name / Description, and
+        # POST /validate answers "GameMode requires Name." and "Quest requires Name." for the old fields
+        from wiki_common import guide_named_roles, split_named
+        guide = ("   - `GameMode`: required `Name`, `Description`\n"
+                 "   - `Quest`: required `Name`\n"
+                 "   - `Arc`: optional `Name`\n")
+        self.assertEqual(guide_named_roles(guide), ['GameMode', 'Quest'])
+        ents = {'mode0001': {'GameMode': {'name': 'Standard', 'description': 'Usual.', 'instructions': 'Calm.'}},
+                'ques0001': {'Quest': {'name': 'Fresh Nets', 'mainObjective': 'Nets.'}}}
+        out = split_named(ents, ['GameMode', 'Quest'])
+        self.assertEqual(out['mode0001'], {'GameMode': {'instructions': 'Calm.'}, 'Name': {'name': 'Standard'},
+                                           'Description': {'text': 'Usual.'}})
+        self.assertEqual(out['ques0001'], {'Quest': {'mainObjective': 'Nets.'}, 'Name': {'name': 'Fresh Nets'}})
+
+    def test_history_tracks_the_components_each_type_uses(self):
+        from schema_history import type_components
+        guide = ("   - `GameMode`: required `Name`, `Description`\n"
+                 "   - `Arc`: optional `Name`\n")
+        self.assertEqual(type_components(guide), ['Arc: Name (optional)', 'GameMode: Description (required)', 'GameMode: Name (required)'])
+
     def test_starters_record_their_named_types(self):
         for b in ('prod', 'beta', 'alpha'):
             st = json.loads((ROOT / 'sources' / b / 'examples' / 'starter.json').read_text(encoding='utf-8'))

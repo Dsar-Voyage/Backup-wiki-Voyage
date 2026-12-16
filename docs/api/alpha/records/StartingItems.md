@@ -1,7 +1,7 @@
 # Companion component `StartingItems` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-15 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-16 UTC.
 
 ## Shape
 
-- alpha: [validator 2026-12-15]
+- alpha: [validator 2026-12-16]

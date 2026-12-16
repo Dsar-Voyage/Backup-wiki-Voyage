@@ -296,6 +296,18 @@
           ]
         },
         {
+          "message": "GameMode requires Description.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "GameMode requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
           "message": "NPCType requires Description.",
           "branches": [
             "alpha"
@@ -303,6 +315,12 @@
         },
         {
           "message": "NPCType requires Name.",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Quest requires Name.",
           "branches": [
             "alpha"
           ]
@@ -1268,6 +1286,28 @@
       "message_recorded": true,
       "sources": [
         "Validator limits sweep, 2026-12-09"
+      ]
+    },
+    {
+      "code": "game-state.limit.game-mode-description",
+      "severity": "error",
+      "branches": [
+        "alpha"
+      ],
+      "meaning": "A game mode’s description is over 500 characters (750 in a draft). The message names the mode, the limit and the overrun.",
+      "fix": "Shorten the description.",
+      "article": "articles/game-modes.html",
+      "messages": [
+        {
+          "message": "Game mode \"Story\" description exceeds the 500 character limit by 1 character",
+          "branches": [
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Game modes article, alpha compatibility revision 14, 2026-12-16 UTC"
       ]
     },
     {
@@ -2299,39 +2339,7 @@
           ]
         },
         {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Quest.0.0.creationTick but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2379,30 +2387,6 @@
           ]
         },
         {
-          "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.0.detailType but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.0.status but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.status but instead got: undefined",
           "branches": [
             "prod",
@@ -2428,54 +2412,6 @@
         },
         {
           "message": "Expecting string at entities.PrObE001.components.Ability.0.0.name but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.description but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.instructions but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.name but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2532,30 +2468,6 @@
         },
         {
           "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.name but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questLocation but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questSource but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2662,6 +2574,97 @@
           ]
         },
         {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Quest.0.0.creationTick but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.0.detailType but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.0.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.description but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.instructions but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
           "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
           "branches": [
             "prod",
@@ -2670,6 +2673,27 @@
         },
         {
           "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questLocation but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questSource but instead got: undefined",
           "branches": [
             "prod",
             "beta"
@@ -2704,6 +2728,84 @@
         },
         {
           "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locations but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.creationTick but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.escalationLevel but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.minQuestsForConclusion but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Quest.0.creationTick but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.status but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.detailType but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.status but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.expectedConclusion but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.surfacePremise but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.theme but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.instructions but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.questLocation but instead got: undefined",
+          "branches": [
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.questSource but instead got: undefined",
           "branches": [
             "alpha"
           ]

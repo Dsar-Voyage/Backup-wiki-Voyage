@@ -4,12 +4,12 @@
   "title": "Voyage world document, beta (V39 rev 9)",
   "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-beta.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, beta, 2026-12-15). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
-    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-15)",
+    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-16)",
     "settings and their defaults": "The official blank world for this branch",
-    "record required fields and types in required": "Empty-record validator probes, 2026-12-15",
-    "enum": "Validator answers (allowed values), 2026-12-15",
+    "record required fields and types in required": "Empty-record validator probes, 2026-12-16",
+    "enum": "Validator answers (allowed values), 2026-12-16",
     "record field types, examples and x-seen-in": "Field survey of 2 real worlds read through this branch’s host; examples are values seen, not a complete list",
-    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-15",
+    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-16",
     "Template rule and x-template-required": "POST /validate with Template dropped from one record per type, draft and publish (sources/beta/examples/template.json)",
     "id": "Official OpenAPI (8-character keys are kept) and the official blank world (stock ids)",
     "descriptions": "The wiki’s reference notes (see each page’s evidence)"
@@ -190,21 +190,21 @@
         "properties": {
           "gridPosition": {
             "type": "object",
-            "x-seen-in": 765,
+            "x-seen-in": 766,
             "properties": {
               "x": {
                 "type": "number",
-                "x-seen-in": 765
+                "x-seen-in": 766
               },
               "y": {
                 "type": "number",
-                "x-seen-in": 765
+                "x-seen-in": 766
               }
             }
           },
           "parentRealm": {
             "type": "string",
-            "x-seen-in": 765
+            "x-seen-in": 766
           }
         },
         "description": "A region is one cell of Voyage's world map: it has a position, usually one square map image, and holds locations. A grid of regions is the world map, so region records and art decide whether players see one continuous map.",
@@ -221,11 +221,11 @@
         "properties": {
           "entryAreaId": {
             "type": "string",
-            "x-seen-in": 324
+            "x-seen-in": 325
           },
           "parentRegion": {
             "type": "string",
-            "x-seen-in": 340
+            "x-seen-in": 341
           }
         },
         "description": "A location is a named place on a region's map, such as a town, a ship or a dungeon. It holds areas (the rooms or sites inside it). Story starts, NPCs, quests and the party point at locations, and a location can start hidden, start unknown, or move.",
@@ -242,7 +242,7 @@
         "properties": {
           "parentLocation": {
             "type": "string",
-            "x-seen-in": 1985
+            "x-seen-in": 1986
           }
         },
         "description": "An area is a spot inside a location, such as a dock, an inn or a cellar. Areas connect to each other with paths, and the party and NPCs stand in a specific area. Areas have no map position of their own and no known or hidden flag.",
@@ -3400,7 +3400,7 @@
       }
     },
     "condition": {
-      "description": "One trigger condition. Each branch below is one type as the beta validator described it when sent alone (2026-12-15).",
+      "description": "One trigger condition. Each branch below is one type as the beta validator described it when sent alone (2026-12-16).",
       "type": "object",
       "required": [
         "type"
@@ -4407,7 +4407,7 @@
       ]
     },
     "effect": {
-      "description": "One trigger effect. Each branch below is one type as the beta validator described it when sent alone (2026-12-15).",
+      "description": "One trigger effect. Each branch below is one type as the beta validator described it when sent alone (2026-12-16).",
       "type": "object",
       "required": [
         "type"

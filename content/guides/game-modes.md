@@ -14,6 +14,8 @@ evidence:
   - "One test world, Nov 2026: a game mode's npcIntentInstructions turned out to be why NPCs ignored a world-wide attack rule"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: five difficulty choices at setup, Medium default; difficulty changeable mid-game under Settings > Gameplay > Story Rules; no numbers observed"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), Game Modes editor offers the five supported difficulty levels; Beta (Dec 9, 2026) lists the same fix"
+  - "Official alpha agent guide and OpenAPI description, fetched 2026-12-16 UTC, alpha blank world at v39 compatibility revision 14 (revision 11 the day before): the components list adds GameMode (required Name, Description), Quest (required Name) and Arc (optional Name), and the game modes section puts a mode's display name in components.Name.name and its summary in components.Description.text"
+  - "POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the two-mode example below with name and description inside GameMode was valid on prod and beta and failed on alpha (4 errors, \"GameMode requires Name.\" and \"GameMode requires Description.\", game-state.entity.invariant, plus 4 unknown-field warnings); with them in Name.name and Description.text it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at entities.mode0001.components.GameMode.0.0.name\"); on alpha a 121-character Name.name and a 501-character Description.text failed at publish only, 120 and 500 passed; nothing was saved"
 summary: "Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts."
 ---
 A world offers play modes through one record type, `GameMode`. Players pick a mode when they start a game. A mode can set the difficulty and add its own instructions for the narrator, for NPC planning and for Ask the Narrator. Everything else people call a "mode" is chosen by players or hosts, not stored in your world: solo or multiplayer, Creative or Voyage mode, turn timers and player limits.
@@ -96,7 +98,29 @@ Two modes, Story and Standard, built on the [starter world](../examples.html) wi
 }
 ```
 
-This validated at the draft and publish stages on prod, beta and alpha with 0 errors and 0 warnings. Validation shows the records are well formed. It does not show how the narrator plays each mode. `easy` and `medium` are spellings that real worlds store (see the next section).
+This validated at the draft and publish stages on prod, beta and alpha with 0 errors and 0 warnings on December 8, 2026, and still does on prod and beta. Validation shows the records are well formed. It does not show how the narrator plays each mode. `easy` and `medium` are spellings that real worlds store (see the next section).
+
+**On alpha (compatibility revision 14, since December 16, 2026, UTC).** A mode's `name` and `description` moved out of `GameMode`: the name to `Name.name` and the description to `Description.text` on the same entity. The alpha agent guide now lists `GameMode` with a required `Name` and `Description`. The example above failed on alpha at draft and publish with "GameMode requires Name." and "GameMode requires Description." for each mode ([`game-state.entity.invariant`](../messages.html#game-state-entity-invariant)) and an unknown-field warning for each old field. With the two fields moved, as in the second mode below, it validated on alpha at draft and publish with 0 errors and 0 warnings. That version failed on prod and beta, which still want `name` and `description` inside `GameMode`.
+
+```json
+{
+  "mode0002": {
+    "id": "mode0002",
+    "components": {
+      "GameMode": {
+        "difficulty": "medium",
+        "instructions": "Balance combat, exploration and conversation."
+      },
+      "Name": { "name": "Standard" },
+      "Description": { "text": "The world as designed." },
+      "Template": {},
+      "Order": { "order": 1 }
+    }
+  }
+}
+```
+
+The limits did not change on alpha: a 121-character `Name.name` failed at publish with `game-state.limit.game-mode-name`, and a 501-character `Description.text` with `game-state.limit.game-mode-description` (`Game mode "Story" description exceeds the 500 character limit by 1 character`). 120 and 500 characters passed, and both overlong values passed at draft.
 
 A GameMode without `"Template": {}` also validated on all three branches in our probe. Keep it anyway, because downloaded worlds carry it on every world definition (see [Building and saving a world through the Creator API](../guides/save-a-world.md)).
 
@@ -137,13 +161,14 @@ The only mention in the sources is an alpha note: "Combat XP no longer uses the 
 
 ## Branch differences
 
-- The GameMode fields, the agent guide text and every validator answer on this page are the same on prod, beta and alpha. All 60 probe cases and the example gave the same results on every branch. For the 55 GameMode cases, the messages matched word for word too.
+- In our December 8 probes the GameMode fields, the agent guide text and every validator answer on this page were the same on prod, beta and alpha. All 60 probe cases and the example gave the same results on every branch. For the 55 GameMode cases, the messages matched word for word too.
+- Since alpha's compatibility revision 14 (December 16, 2026, UTC), alpha keeps a mode's name and description in `Name.name` and `Description.text`, while prod and beta (revision 9) keep them in `GameMode`. See [On alpha](#example) above.
 - The five Studio difficulty levels with a Medium default, the player limit counting companions, and the New Game+ XP change are announced for alpha only so far.
 
 ## Summary
 
 - A world's play modes are `GameMode` records. The blank world has none, and a world with none skips the mode step.
-- `name`, `description` and `instructions` are required. `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt` are optional.
+- `name`, `description` and `instructions` are required. `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt` are optional. On alpha (revision 14) the name and description live in `Name.name` and `Description.text`.
 - Publish limits: name 120, description 500, instructions 5,000, NPC intents 5,000, Ask the Narrator 1,000, all modes 100,000 characters. Drafts allow one and a half times as much.
 - The validator accepts any string as `difficulty`. Real worlds store `very easy`, `easy`, `medium`, `hard` or `very hard`.
 - Mode text can override world-wide rules. Check it first when NPCs or the narrator ignore a rule.

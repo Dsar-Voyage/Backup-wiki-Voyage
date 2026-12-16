@@ -688,18 +688,21 @@
         "id": "mode0001",
         "components": {
           "GameMode": {
-            "name": "Standard",
-            "description": "The usual experience.",
             "instructions": "Keep the tone grounded and coastal."
           },
-          "Template": {}
+          "Template": {},
+          "Name": {
+            "name": "Standard"
+          },
+          "Description": {
+            "text": "The usual experience."
+          }
         }
       },
       "ques0001": {
         "id": "ques0001",
         "components": {
           "Quest": {
-            "name": "Fresh Nets",
             "questSource": "npc00001",
             "questLocation": "loc00001",
             "creationTick": 0,
@@ -707,7 +710,10 @@
             "status": "available",
             "mainObjective": "Bring Mara new nets."
           },
-          "Template": {}
+          "Template": {},
+          "Name": {
+            "name": "Fresh Nets"
+          }
         }
       },
       "strt0001": {
@@ -2114,6 +2120,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 11
+    "compatibilityRevision": 14
   }
 }

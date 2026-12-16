@@ -35,7 +35,10 @@ For a world that already requires a newer environment, explain the incompatibili
    - `Resource`: required `Name`; optional `Description`
    - `Skill`: required `Name`, `Description`; optional `StartingItems`
    - `StoryStart`: required `Name`, `Description`; optional `StartingItems`
+   - `GameMode`: required `Name`, `Description`
    - `TraitCategory`: required `Name`; optional `Description`
+   - `Quest`: required `Name`
+   - `Arc`: optional `Name`
    - `NarrativeEvent`: required `Name`
    - `WorldVoice`: required `Name`
 
@@ -116,7 +119,7 @@ To rearrange object keys, send `path` and `keys`. The path starts inside initial
 
 ## Game modes and world voices
 
-In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same entity. Use the entity ID in references.
+In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode`, with its display name at `components.Name.name` and its player-facing summary at `components.Description.text` on the same entity, and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same entity. Use the entity ID in references.
 
 - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while it is active. Use `npcIntentInstructions` for NPC behavior planning and `askTheNarratorPrompt` to guide the narrator's answers.
 - **World voices** are reusable voices for spoken character dialogue. A voice has a display `Name.name` and a `WorldVoice.voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and playback. Assign the voice by setting an NPC or premade character's `worldVoiceId` to the WorldVoice entity ID. Set `exposeInCharacterCreation: true` to offer it in the player voice picker.
