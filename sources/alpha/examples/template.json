@@ -1,6 +1,6 @@
 {
  "probe": "blank world + starter records (+ Arc, Objective, QuestTrigger, NarrativeEvent); Template dropped from one record per type; POST /validate draft and publish",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "branch": "alpha",
  "baseline": {
   "draft": {
