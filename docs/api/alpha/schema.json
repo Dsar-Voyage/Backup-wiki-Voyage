@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/schema.json",
-  "title": "Voyage world document, alpha (V39 rev 16)",
+  "title": "Voyage world document, alpha (V39 rev 17)",
   "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-alpha.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-17). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
     "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-17)",
@@ -918,6 +918,20 @@
             "type": "boolean",
             "x-seen-in": 421
           },
+          "destination": {
+            "type": "object",
+            "x-seen-in": 421,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "x-seen-in": 421
+              },
+              "location": {
+                "type": "string",
+                "x-seen-in": 414
+              }
+            }
+          },
           "detailType": {
             "type": "string",
             "x-seen-in": 421,
@@ -933,10 +947,6 @@
           "questDesignBrief": {
             "type": "string",
             "x-seen-in": 181
-          },
-          "questLocation": {
-            "type": "string",
-            "x-seen-in": 421
           },
           "questSource": {
             "type": "string",
@@ -969,8 +979,8 @@
         },
         "required": [
           "creationTick",
+          "destination",
           "detailType",
-          "questLocation",
           "questSource",
           "status"
         ],
@@ -3310,7 +3320,7 @@
       },
       "compatibilityRevision": {
         "type": "number",
-        "default": 16,
+        "default": 17,
         "description": "Document version field. Never edit it by hand."
       }
     },

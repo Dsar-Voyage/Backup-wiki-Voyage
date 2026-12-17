@@ -16,8 +16,8 @@ A quest is an authored job with a giver, a place, a starting status, optional ob
 ### Fields
 
 - <a id="f-record-Quest-creationTick"></a>`creationTick` (type not recorded; required [validator])
+- <a id="f-record-Quest-destination"></a>`destination` (object; required [validator]; seen in 421 surveyed records [survey])
 - <a id="f-record-Quest-detailType"></a>`detailType` (string; required [validator]; one of `basic`, `detailed` [validator]; seen in 421 surveyed records [survey])
-- <a id="f-record-Quest-questLocation"></a>`questLocation` (string; required [validator]; seen in 421 surveyed records [survey])
 - <a id="f-record-Quest-questSource"></a>`questSource` (string; required [validator]; seen in 421 surveyed records [survey])
 - <a id="f-record-Quest-status"></a>`status` (string; required [validator]; one of `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected` [validator]; seen in 421 surveyed records [survey])
 - <a id="f-record-Quest-completionCondition"></a>`completionCondition` (object; optional; seen in 421 surveyed records [survey])

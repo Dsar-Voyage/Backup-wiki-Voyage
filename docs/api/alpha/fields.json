@@ -602,6 +602,24 @@
           "boolean": 421
         }
       },
+      "destination": {
+        "count": 421,
+        "types": {
+          "object": 421
+        }
+      },
+      "destination.kind": {
+        "count": 421,
+        "types": {
+          "string": 421
+        }
+      },
+      "destination.location": {
+        "count": 414,
+        "types": {
+          "string": 414
+        }
+      },
       "detailType": {
         "count": 421,
         "types": {
@@ -618,12 +636,6 @@
         "count": 181,
         "types": {
           "string": 181
-        }
-      },
-      "questLocation": {
-        "count": 421,
-        "types": {
-          "string": 421
         }
       },
       "questSource": {

@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-17T08:00:04Z",
+  "last_checked": "2026-12-17T16:20:58Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -444,6 +444,11 @@
               },
               {
                 "code": "game-state.schema.invalid-value",
+                "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Quest.destination"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
                 "message": "Expecting number at entities.PrObE001.components.Quest.0.creationTick but instead got: undefined",
                 "path": "$.entities.PrObE001.components.Quest.creationTick"
               },
@@ -456,11 +461,6 @@
                 "code": "game-state.schema.invalid-value",
                 "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.status but instead got: undefined",
                 "path": "$.entities.PrObE001.components.Quest.status"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Quest.0.questLocation but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Quest.questLocation"
               },
               {
                 "code": "game-state.schema.invalid-value",

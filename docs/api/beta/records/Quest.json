@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-17T08:00:06Z",
+  "last_checked": "2026-12-17T16:21:00Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -397,7 +397,31 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Quest",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Quest.0.questLocation but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Quest.questLocation"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Quest.destination"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

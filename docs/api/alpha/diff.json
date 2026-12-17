@@ -16,12 +16,12 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-17T08:00:04Z"
+          "last_checked": "2026-12-17T16:20:58Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 16
+            "compatibilityRevision": 17
           },
           "savedVersion": {
             "compatibilityRevision": 2,
@@ -33,12 +33,12 @@
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 16,
+              "compatibilityRevision": 17,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-17T08:00:08Z"
+          "last_checked": "2026-12-17T16:21:02Z"
         }
       },
       "openapi": {
@@ -569,6 +569,11 @@
               },
               {
                 "code": "game-state.schema.invalid-value",
+                "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Quest.destination"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
                 "message": "Expecting number at entities.PrObE001.components.Quest.0.creationTick but instead got: undefined",
                 "path": "$.entities.PrObE001.components.Quest.creationTick"
               },
@@ -581,11 +586,6 @@
                 "code": "game-state.schema.invalid-value",
                 "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.status but instead got: undefined",
                 "path": "$.entities.PrObE001.components.Quest.status"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Quest.0.questLocation but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Quest.questLocation"
               },
               {
                 "code": "game-state.schema.invalid-value",
@@ -797,7 +797,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 9,
-          "after": 16
+          "after": 17
         }
       ],
       "starter_records": [
@@ -895,12 +895,12 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-17T08:00:06Z"
+          "last_checked": "2026-12-17T16:21:00Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 16
+            "compatibilityRevision": 17
           },
           "savedVersion": {
             "compatibilityRevision": 2,
@@ -912,12 +912,12 @@
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 16,
+              "compatibilityRevision": 17,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-17T08:00:08Z"
+          "last_checked": "2026-12-17T16:21:02Z"
         }
       },
       "openapi": {
@@ -1020,6 +1020,29 @@
                 "code": "game-state.schema.invalid-value",
                 "message": "Expecting number at entities.PrObE001.components.Ability.0.cooldown but instead got: undefined",
                 "path": "$.entities.PrObE001.components.Ability.cooldown"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Quest",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Quest.0.questLocation but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Quest.questLocation"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Quest.destination"
               }
             ]
           },
@@ -1163,7 +1186,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 14,
-          "after": 16
+          "after": 17
         }
       ],
       "starter_records": [],
