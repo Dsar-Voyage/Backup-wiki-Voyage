@@ -2,8 +2,8 @@
 id: component/DamageAffinities
 kind: component
 title: "DamageAffinities"
-branches: [alpha]
-status: stub
+branches: [beta, alpha]
+status: recheck
 tested: none
 updated: 2026-12-14
 published_because: [official, patch-note]

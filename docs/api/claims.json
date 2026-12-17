@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2694,
-    "validator": 3079,
+    "validator": 3081,
     "official": 939,
     "patch": 302,
     "survey": 186,
@@ -78786,9 +78786,9 @@
       "page": "prod/records/Template.html",
       "item": "Template",
       "section": "What it is",
-      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-16). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-17). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "evidence": "validator",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -79505,6 +79505,17 @@
       "branch": "alpha",
       "engine": "v39",
       "retest_due": true
+    },
+    {
+      "page": "beta/records/DamageAffinities.html",
+      "item": "DamageAffinities",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-17",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "beta/records/Description.html",
@@ -81904,6 +81915,17 @@
       "retest_due": false
     },
     {
+      "page": "beta/records/StartingItems.html",
+      "item": "StartingItems",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-17",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "beta/records/Template.html",
       "item": "Template",
       "section": "What it is",
@@ -81918,9 +81940,9 @@
       "page": "beta/records/Template.html",
       "item": "Template",
       "section": "What it is",
-      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-16). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-17). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "evidence": "validator",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -85139,9 +85161,9 @@
       "page": "alpha/records/Template.html",
       "item": "Template",
       "section": "What it is",
-      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-16). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-17). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "evidence": "validator",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "branch": "prod",
       "engine": null,
       "retest_due": false
