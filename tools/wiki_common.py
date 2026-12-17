@@ -252,6 +252,10 @@ NAMED_MOVES = {
     'StoryStart': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('startingItems', 'StartingItems', 'items')),
     'GameMode': (('name', 'Name', 'name'), ('description', 'Description', 'text')),
     'Quest': (('name', 'Name', 'name'),),
+    # alpha 2026-12-17 (agent guide: "`Ability`: required `Name`, `Description`"; "`Trait`: required `Name`, `Description`;
+    # optional `StartingItems`, `DamageAffinities`")
+    'Ability': (('name', 'Name', 'name'), ('description', 'Description', 'text')),
+    'Trait': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('startingItems', 'StartingItems', 'items')),
 }
 
 
