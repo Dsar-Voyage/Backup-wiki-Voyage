@@ -161,12 +161,16 @@
         "id": "Random",
         "components": {
           "StoryStart": {
-            "name": "Random",
-            "description": "Fortune favors the bold. Begin your tale where chance decrees.",
             "storyStart": "Generate a story start appropriate to the player's chosen traits. Draw on world lore to create a specific situation in a concrete location. The opening should present clear immediate circumstances while leaving many possible paths forward. Incorporate aspects of the character's background without forcing them into a predetermined narrative.",
             "locations": [],
             "locationAreas": [],
             "isDefault": false
+          },
+          "Name": {
+            "name": "Random"
+          },
+          "Description": {
+            "text": "Fortune favors the bold. Begin your tale where chance decrees."
           },
           "Template": {},
           "Order": {
@@ -193,10 +197,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 0
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_celebration_or_toast": {
@@ -218,10 +222,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 1
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_quiet_companionship": {
@@ -243,10 +247,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 2
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_banter_or_gossip": {
@@ -268,10 +272,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 3
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_personal_conversation": {
@@ -293,10 +297,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 4
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_receive_kindness": {
@@ -318,10 +322,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 5
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_support_or_advice": {
@@ -343,10 +347,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 6
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_apology_and_repair": {
@@ -368,10 +372,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 7
-          }
+          },
+          "Template": {}
         }
       },
       "social_npc_greeting_or_introduction": {
@@ -393,10 +397,10 @@
               }
             ]
           },
-          "Template": {},
           "Order": {
             "order": 8
-          }
+          },
+          "Template": {}
         }
       },
       "fwRealm1": {
@@ -494,8 +498,6 @@
         "id": "fwStrt01",
         "components": {
           "StoryStart": {
-            "name": "Storm Night",
-            "description": "A storm hits on your first night as the keeper's apprentice.",
             "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
             "locations": [
               "fwLoc001"
@@ -505,7 +507,13 @@
             ],
             "isDefault": true
           },
-          "Template": {}
+          "Template": {},
+          "Name": {
+            "name": "Storm Night"
+          },
+          "Description": {
+            "text": "A storm hits on your first night as the keeper's apprentice."
+          }
         }
       },
       "fwPrem01": {
@@ -1912,6 +1920,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 9
+    "compatibilityRevision": 14
   }
 }

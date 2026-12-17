@@ -16,100 +16,21 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-16T08:00:15Z"
+          "last_checked": "2026-12-17T01:58:34Z"
         },
         "beta": {
-          "document": {
-            "heroesVersion": 39,
-            "compatibilityRevision": 9
-          },
-          "savedVersion": {
-            "compatibilityRevision": 0,
-            "heroesVersion": 38
-          },
-          "pendingVersionUpgrade": {
-            "sourceVersion": {
-              "compatibilityRevision": 0,
-              "heroesVersion": 38
-            },
-            "targetVersion": {
-              "compatibilityRevision": 9,
-              "heroesVersion": 39
-            }
-          },
-          "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-16T08:00:17Z"
-        }
-      },
-      "openapi": {
-        "paths": {
-          "added": [],
-          "removed": []
-        },
-        "operations": {
-          "added": [],
-          "removed": [],
-          "changed": []
-        },
-        "schemas": {
-          "added": [],
-          "removed": [],
-          "changed": []
-        },
-        "metadata": [],
-        "other_components": []
-      },
-      "guide": [],
-      "probes": [],
-      "component_catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      },
-      "skeleton": [],
-      "starter_records": [],
-      "world_metadata": [],
-      "validation": []
-    },
-    "beta->alpha": {
-      "from": "beta",
-      "to": "alpha",
-      "versions": {
-        "beta": {
-          "document": {
-            "heroesVersion": 39,
-            "compatibilityRevision": 9
-          },
-          "savedVersion": {
-            "compatibilityRevision": 0,
-            "heroesVersion": 38
-          },
-          "pendingVersionUpgrade": {
-            "sourceVersion": {
-              "compatibilityRevision": 0,
-              "heroesVersion": 38
-            },
-            "targetVersion": {
-              "compatibilityRevision": 9,
-              "heroesVersion": 39
-            }
-          },
-          "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-16T08:00:17Z"
-        },
-        "alpha": {
           "document": {
             "heroesVersion": 39,
             "compatibilityRevision": 14
           },
           "savedVersion": {
-            "compatibilityRevision": 2,
-            "heroesVersion": 39
+            "compatibilityRevision": 0,
+            "heroesVersion": 38
           },
           "pendingVersionUpgrade": {
             "sourceVersion": {
-              "compatibilityRevision": 2,
-              "heroesVersion": 39
+              "compatibilityRevision": 0,
+              "heroesVersion": 38
             },
             "targetVersion": {
               "compatibilityRevision": 14,
@@ -117,7 +38,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-16T08:00:20Z"
+          "last_checked": "2026-12-17T01:58:36Z"
         }
       },
       "openapi": {
@@ -141,7 +62,7 @@
                   "before_exists": true,
                   "after_exists": true,
                   "before": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `TraitCategory`: required `Name`; optional `Description`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create.",
-                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Discovery`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `NPCType`: required `Name`, `Description`; optional `DamageAffinities`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `StoryStart`: required `Name`, `Description`; optional `StartingItems`. `GameMode`: required `Name`, `Description`. `TraitCategory`: required `Name`; optional `Description`. `Quest`: required `Name`. `Arc`: optional `Name`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
+                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `VisualTags`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `NPCType`: required `Name`, `Description`; optional `DamageAffinities`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `StoryStart`: required `Name`, `Description`; optional `StartingItems`. `GameMode`: required `Name`, `Description`. `TraitCategory`: required `Name`; optional `Description`. `Quest`: required `Name`. `Arc`: optional `Name`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
                 },
                 {
                   "path": "$.requestBody.content.application/json.schema.properties.components.example",
@@ -356,14 +277,14 @@
           "section": "Safe world edit loop",
           "id": "safe-world-edit-loop",
           "kind": "changed",
-          "hunk": "--- beta\n+++ alpha\n@@ -8,7 +8,12 @@\n    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`\n    - `WorldLore`: required `Description`; optional `Name`\n+   - `NPCType`: required `Name`, `Description`; optional `DamageAffinities`\n    - `Resource`: required `Name`; optional `Description`\n    - `Skill`: required `Name`, `Description`; optional `StartingItems`\n+   - `StoryStart`: required `Name`, `Description`; optional `StartingItems`\n+   - `GameMode`: required `Name`, `Description`\n    - `TraitCategory`: required `Name`; optional `Description`\n+   - `Quest`: required `Name`\n+   - `Arc`: optional `Name`\n    - `NarrativeEvent`: required `Name`\n    - `WorldVoice`: required `Name`",
-          "truncated": false
+          "hunk": "--- prod\n+++ beta\n@@ -2,13 +2,18 @@\n 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.\n 3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component  …\n-   - `Realm`: required `Name`, `Description`; optional `Discovery`\n-   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`\n+   - `Realm`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `VisualTags`\n+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`\n    - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`\n-   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`\n+   - `Area`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `PlacePaths`\n    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`\n    - `WorldLore`: required `Description`; optional `Name`\n+   - `NPCType`: required `Name`, `Description`; optional `DamageAffinities`\n    - `Resource`: required `Name`; optional `Description`\n    - `Skill`: required `Name`, `Description`; optional `StartingItems`\n+   - `StoryStart`: required `Name`, `Description`; optional `StartingItems`\n+   - `GameMode`: required `Name`, `Description`\n    - `TraitCategory`: required `Name`; optional `Description`\n+   - `Quest`: required `Name`\n+   - `Arc`: optional `Name`\n    - `NarrativeEvent`: required `Name`\n    - `WorldVoice`: required `Name`",
+          "truncated": true
         },
         {
           "section": "Game modes and world voices",
           "id": "game-modes-and-world-voices",
           "kind": "changed",
-          "hunk": "--- beta\n+++ alpha\n@@ -1,3 +1,3 @@\n-In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same e …\n+In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode`, with its display name at `components.Name.name` and its player-facing summary at `components.Description.text` on the same entity, and each …\n \n - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while i …",
+          "hunk": "--- prod\n+++ beta\n@@ -1,3 +1,3 @@\n-In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode` and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same e …\n+In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode`, with its display name at `components.Name.name` and its player-facing summary at `components.Description.text` on the same entity, and each …\n \n - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while i …",
           "truncated": true
         }
       ],
@@ -766,6 +687,305 @@
           "after": null
         }
       ],
+      "world_metadata": [],
+      "validation": []
+    },
+    "beta->alpha": {
+      "from": "beta",
+      "to": "alpha",
+      "versions": {
+        "beta": {
+          "document": {
+            "heroesVersion": 39,
+            "compatibilityRevision": 14
+          },
+          "savedVersion": {
+            "compatibilityRevision": 0,
+            "heroesVersion": 38
+          },
+          "pendingVersionUpgrade": {
+            "sourceVersion": {
+              "compatibilityRevision": 0,
+              "heroesVersion": 38
+            },
+            "targetVersion": {
+              "compatibilityRevision": 14,
+              "heroesVersion": 39
+            }
+          },
+          "apiVersion": "1.5.0-preview",
+          "last_checked": "2026-12-17T01:58:36Z"
+        },
+        "alpha": {
+          "document": {
+            "heroesVersion": 39,
+            "compatibilityRevision": 16
+          },
+          "savedVersion": {
+            "compatibilityRevision": 2,
+            "heroesVersion": 39
+          },
+          "pendingVersionUpgrade": {
+            "sourceVersion": {
+              "compatibilityRevision": 2,
+              "heroesVersion": 39
+            },
+            "targetVersion": {
+              "compatibilityRevision": 16,
+              "heroesVersion": 39
+            }
+          },
+          "apiVersion": "1.5.0-preview",
+          "last_checked": "2026-12-17T01:58:39Z"
+        }
+      },
+      "openapi": {
+        "paths": {
+          "added": [],
+          "removed": []
+        },
+        "operations": {
+          "added": [],
+          "removed": [],
+          "changed": [
+            {
+              "name": "POST /worlds/{shortId}/entities",
+              "changes": [
+                {
+                  "path": "$.description",
+                  "parts": [
+                    "description"
+                  ],
+                  "kind": "changed",
+                  "before_exists": true,
+                  "after_exists": true,
+                  "before": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `VisualTags`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `NPCType`: required `Name`, `Description`; optional `DamageAffinities`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `StoryStart`: required `Name`, `Description`; optional `StartingItems`. `GameMode`: required `Name`, `Description`. `TraitCategory`: required `Name`; optional `Description`. `Quest`: required `Name`. `Arc`: optional `Name`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create.",
+                  "after": "Create one record. data holds the fields of its type component; components holds the type's other components, keyed by component name in the same shape as entities[id].components. Only components a creator can add are accepted. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses: `Realm`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `VisualTags`. `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`. `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`. `Area`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `PlacePaths`. `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`. `WorldLore`: required `Description`; optional `Name`. `NPCType`: required `Name`, `Description`; optional `DamageAffinities`. `Resource`: required `Name`; optional `Description`. `Skill`: required `Name`, `Description`; optional `StartingItems`. `Ability`: required `Name`, `Description`. `StoryStart`: required `Name`, `Description`; optional `StartingItems`. `GameMode`: required `Name`, `Description`. `Trait`: required `Name`, `Description`; optional `StartingItems`, `DamageAffinities`. `TraitCategory`: required `Name`; optional `Description`. `Quest`: required `Name`. `Arc`: optional `Name`. `NarrativeEvent`: required `Name`. `WorldVoice`: required `Name`. Display names may repeat within or across types. For an Area, set data.parentLocation to its owning Location ID. The server returns a unique data.id for references. Use the returned ETag for the next create."
+                }
+              ]
+            }
+          ]
+        },
+        "schemas": {
+          "added": [],
+          "removed": [],
+          "changed": []
+        },
+        "metadata": [],
+        "other_components": []
+      },
+      "guide": [
+        {
+          "section": "Safe world edit loop",
+          "id": "safe-world-edit-loop",
+          "kind": "changed",
+          "hunk": "--- beta\n+++ alpha\n@@ -11,6 +11,8 @@\n    - `Resource`: required `Name`; optional `Description`\n    - `Skill`: required `Name`, `Description`; optional `StartingItems`\n+   - `Ability`: required `Name`, `Description`\n    - `StoryStart`: required `Name`, `Description`; optional `StartingItems`\n    - `GameMode`: required `Name`, `Description`\n+   - `Trait`: required `Name`, `Description`; optional `StartingItems`, `DamageAffinities`\n    - `TraitCategory`: required `Name`; optional `Description`\n    - `Quest`: required `Name`",
+          "truncated": false
+        }
+      ],
+      "probes": [
+        {
+          "component": "Ability",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Ability.0.0.requirements but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.requirements"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Ability.0.0.bonus but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.bonus"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Ability.0.0.cooldown but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.cooldown"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Ability.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Ability.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Ability requires Description.",
+                "path": "$.entities.PrObE001.components.Ability"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Ability requires Name.",
+                "path": "$.entities.PrObE001.components.Ability"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Ability.0.requirements but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.requirements"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Ability.0.bonus but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.bonus"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting number at entities.PrObE001.components.Ability.0.cooldown but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Ability.cooldown"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        },
+        {
+          "component": "Trait",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Trait.0.0.0.requirements but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.requirements"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.abilities but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.abilities"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.excludedBy but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.excludedBy"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.0.0.unlockedBy but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.unlockedBy"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ attribute: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.attributes but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.attributes"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ item: string, quantity: number }> at entities.PrObE001.components.Trait.0.0.0.startingItems but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.startingItems"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ resource: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.resources but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.resources"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ skill: string, modifier: number }> at entities.PrObE001.components.Trait.0.0.0.skills but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.skills"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.name"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Trait.0.0.0.traitNarrativeEffects but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.traitNarrativeEffects"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Trait requires Description.",
+                "path": "$.entities.PrObE001.components.Trait"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Trait requires Name.",
+                "path": "$.entities.PrObE001.components.Trait"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Trait.0.requirements but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.requirements"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.abilities but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.abilities"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.excludedBy but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.excludedBy"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.Trait.0.unlockedBy but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.unlockedBy"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ attribute: string, modifier: number }> at entities.PrObE001.components.Trait.0.attributes but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.attributes"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ resource: string, modifier: number }> at entities.PrObE001.components.Trait.0.resources but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.resources"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<{ skill: string, modifier: number }> at entities.PrObE001.components.Trait.0.skills but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.skills"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.Trait.0.traitNarrativeEffects but instead got: undefined",
+                "path": "$.entities.PrObE001.components.Trait.traitNarrativeEffects"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
+      "component_catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "skeleton": [
+        {
+          "path": "$.initialGameState.compatibilityRevision",
+          "parts": [
+            "initialGameState",
+            "compatibilityRevision"
+          ],
+          "kind": "changed",
+          "before_exists": true,
+          "after_exists": true,
+          "before": 14,
+          "after": 16
+        }
+      ],
+      "starter_records": [],
       "world_metadata": [],
       "validation": []
     }

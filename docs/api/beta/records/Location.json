@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-16T08:00:17Z",
+  "last_checked": "2026-12-17T01:58:36Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -314,7 +314,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.currentLocation",
-          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001)."
         }
       ],
       "verdict": {
@@ -384,7 +384,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.locations",
-          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > locations. Allowed IDs: Gullhaven (loc00001)."
+          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locations. Allowed IDs: Gullhaven (loc00001)."
         }
       ],
       "verdict": {

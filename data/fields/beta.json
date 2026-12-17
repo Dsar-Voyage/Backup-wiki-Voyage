@@ -5,7 +5,8 @@
   "Ability": 2278,
   "Area": 1986,
   "CircleCollider2D": 340,
-  "Description": 4100,
+  "DamageAffinities": 71,
+  "Description": 4332,
   "DetailGeneration": 341,
   "Discovery": 1094,
   "Faction": 134,
@@ -16,7 +17,7 @@
   "NPC": 1034,
   "NPCLevelRange": 444,
   "NPCType": 99,
-  "Name": 4700,
+  "Name": 5353,
   "NarrativeEvent": 299,
   "Objective": 67,
   "Order": 13063,
@@ -31,6 +32,7 @@
   "SceneImages": 2977,
   "Secrets": 761,
   "Skill": 250,
+  "StartingItems": 80,
   "StoryStart": 117,
   "Template": 9865,
   "Trait": 2910,
@@ -49,7 +51,7 @@
   "NPC+Order": 1034,
   "Description+Name+Order+WorldLore": 555,
   "Order+QuestTrigger+Template": 497,
-  "Order+Quest+Template": 421,
+  "Name+Order+Quest+Template": 421,
   "ItemDefinition+Order+Template": 406,
   "Description+Discovery+Name+Order+Place+Region+SceneImages": 351,
   "Area+Description+Name+Order+Place+PlacePaths+SceneImages": 330,
@@ -59,22 +61,24 @@
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 187,
   "Description+Discovery+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 142,
   "Description+Discovery+Faction+Name+Order+Secrets": 134,
-  "Order+StoryStart+Template": 117,
   "Description+Name+Order+Place+Region+SceneImages": 112,
   "Order+PremadeCharacter+Template": 103,
-  "NPCType+Order+Template": 99,
+  "Description+Name+Order+StartingItems+StoryStart+Template": 80,
   "Area+Description+Name+Place+PlacePaths": 79,
+  "DamageAffinities+Description+NPCType+Name+Order+Template": 71,
   "Objective": 67,
   "Description+FactionPresence+Name+Order+Place+Region+SceneImages+Secrets": 66,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 57,
   "Description+Discovery+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 45,
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+Name+Order+Place+SceneImages+Secrets+Transform": 40,
+  "Description+Name+Order+StoryStart+Template": 37,
   "Description+Discovery+Name+Order+Place+Realm": 36,
   "Description+Name+Order+Template+TraitCategory": 32,
+  "Description+NPCType+Name+Order+Template": 28,
   "Description+Discovery+Name+Order+Place+Region+SceneImages+Secrets": 24,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+SceneImages+Secrets+Transform": 24,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+Secrets+Transform": 24,
-  "GameMode+Order+Template": 16,
+  "Description+GameMode+Name+Order+Template": 16,
   "Description+Discovery+FactionPresence+Name+Order+Place+Region+SceneImages": 11,
   "Area+Description+Name+Place": 8,
   "Name+Order+Resource+Template": 7,
@@ -153,11 +157,12 @@
     }
    }
   },
+  "DamageAffinities": {},
   "Description": {
    "text": {
-    "count": 4100,
+    "count": 4332,
     "types": {
-     "string": 4100
+     "string": 4332
     }
    }
   },
@@ -214,12 +219,6 @@
      "string": 16
     }
    },
-   "description": {
-    "count": 16,
-    "types": {
-     "string": 16
-    }
-   },
    "difficulty": {
     "count": 16,
     "types": {
@@ -234,12 +233,6 @@
     }
    },
    "instructions": {
-    "count": 16,
-    "types": {
-     "string": 16
-    }
-   },
-   "name": {
     "count": 16,
     "types": {
      "string": 16
@@ -466,43 +459,12 @@
     }
    }
   },
-  "NPCType": {
-   "description": {
-    "count": 99,
-    "types": {
-     "string": 99
-    }
-   },
-   "immunities": {
-    "count": 99,
-    "types": {
-     "array": 99
-    }
-   },
-   "name": {
-    "count": 99,
-    "types": {
-     "string": 99
-    }
-   },
-   "resistances": {
-    "count": 99,
-    "types": {
-     "array": 99
-    }
-   },
-   "vulnerabilities": {
-    "count": 99,
-    "types": {
-     "array": 99
-    }
-   }
-  },
+  "NPCType": {},
   "Name": {
    "name": {
-    "count": 4700,
+    "count": 5353,
     "types": {
-     "string": 4700
+     "string": 5353
     }
    }
   },
@@ -643,12 +605,6 @@
     }
    },
    "mainObjective": {
-    "count": 421,
-    "types": {
-     "string": 421
-    }
-   },
-   "name": {
     "count": 421,
     "types": {
      "string": 421
@@ -929,13 +885,8 @@
     }
    }
   },
+  "StartingItems": {},
   "StoryStart": {
-   "description": {
-    "count": 117,
-    "types": {
-     "string": 117
-    }
-   },
    "isDefault": {
     "count": 117,
     "types": {
@@ -952,12 +903,6 @@
     "count": 117,
     "types": {
      "array": 117
-    }
-   },
-   "name": {
-    "count": 117,
-    "types": {
-     "string": 117
     }
    },
    "questGenerationGuidance": {

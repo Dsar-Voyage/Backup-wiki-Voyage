@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-16T08:00:20Z",
+  "last_checked": "2026-12-17T01:58:39Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -229,7 +229,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
@@ -237,17 +237,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]
@@ -314,7 +314,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.currentLocation",
-          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001)."
         }
       ],
       "verdict": {

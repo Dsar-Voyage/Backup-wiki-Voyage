@@ -1,6 +1,6 @@
 # Record `StoryStart` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-16 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-17 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## StoryStart
 
@@ -14,17 +14,18 @@ A story start is an opening a player picks when a game begins. It names the star
 - Links: `locations`, `locationAreas`, `startingQuests`, `startingPartyNPCs`, `startingItems`; trait `unlockedBy` and `excludedBy` can name a story start id; the `story-start` condition checks which one a game began from. [official]
 ### Fields
 
-- <a id="f-record-StoryStart-description"></a>`description` (string; required [validator]; seen in 117 surveyed records [survey])
 - <a id="f-record-StoryStart-locationAreas"></a>`locationAreas` (array; required [validator]; seen in 117 surveyed records [survey])
 - <a id="f-record-StoryStart-locations"></a>`locations` (array; required [validator]; seen in 117 surveyed records [survey]): Empty = chance (the `Random` start opened in an arbitrary region).
-- <a id="f-record-StoryStart-name"></a>`name` (string; required [validator]; seen in 117 surveyed records [survey])
 - <a id="f-record-StoryStart-storyStart"></a>`storyStart` (string; required [validator]; seen in 117 surveyed records [survey]): Guidance for the opening the AI writes.
 - <a id="f-record-StoryStart-isDefault"></a>`isDefault` (boolean; optional; seen in 117 surveyed records [survey])
 - <a id="f-record-StoryStart-questGenerationGuidance"></a>`questGenerationGuidance` (string; optional; seen in 116 surveyed records [survey])
 - <a id="f-record-StoryStart-startingPartyNPCs"></a>`startingPartyNPCs` (array; optional; seen in 114 surveyed records [survey])
 - <a id="f-record-StoryStart-startingQuests"></a>`startingQuests` (array; optional; seen in 115 surveyed records [survey])
+- <a id="f-record-StoryStart-name"></a>`name` (string; optional)
+- <a id="f-record-StoryStart-description"></a>`description` (string; optional)
 - <a id="f-record-StoryStart-startingItems"></a>`startingItems` (`[{ item, quantity }]`; optional)
 - <a id="f-record-StoryStart-authoredOpening"></a>`authoredOpening` (`{ text, sceneNPCs, locationOpenings? }`; optional): Replaces the generated opening with fixed prose; `locationOpenings` is `[{ location, text }]`.
+- Required companion components: StoryStart requires Name.; StoryStart requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -34,8 +35,6 @@ Starter example (validated with the starter world) [validator]:
   "id": "strt0001",
   "components": {
    "StoryStart": {
-    "name": "Arrival",
-    "description": "You arrive in Gullhaven by boat.",
     "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
     "locations": [
      "loc00001"
@@ -48,15 +47,23 @@ Starter example (validated with the starter world) [validator]:
     ],
     "startingPartyNPCs": [
      "npc00001"
-    ],
-    "startingItems": [
+    ]
+   },
+   "Template": {},
+   "Name": {
+    "name": "Arrival"
+   },
+   "Description": {
+    "text": "You arrive in Gullhaven by boat."
+   },
+   "StartingItems": {
+    "items": [
      {
       "item": "item0001",
       "quantity": 1
      }
     ]
-   },
-   "Template": {}
+   }
   }
  }
 }
@@ -108,7 +115,7 @@ Not tested yet: `isDefault` on the setup screen; `authoredOpening.text` without 
 
 ### Branch notes
 
-- Same on all branches. Alpha place layout only changes how the referenced places are stored. [validator 2026-12-16]
+- Same on all branches. Alpha place layout only changes how the referenced places are stored. [validator 2026-12-17]
 
 Evidence:
 - Validator: empty StoryStart, `authoredOpening` example, limits, Dec 8, 2026; blank-world `Random` start; survey 112 records.

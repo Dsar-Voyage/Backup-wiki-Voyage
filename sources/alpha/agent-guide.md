@@ -25,17 +25,19 @@ For a world that already requires a newer environment, explain the incompatibili
 1. List owned worlds with `GET /worlds`.
 2. Download and checkpoint the live draft with `GET /worlds/{shortId}`. Save its `ETag`.
 3. To add world entities, use `createWorldEntity` (`POST /worlds/{shortId}/entities`) once per entity. Send `If-Match`, a fresh `Idempotency-Key`, and the type component's fields in `data`. Send the type's other components in `components`, keyed by component name as in `entities[id].components`: `"components":{"<Component>":{...}}`. Components the type requires that you omit are created with their defaults. Send only components and fields supported by the entity’s existing authoring controls. Components each type uses:
-   - `Realm`: required `Name`, `Description`; optional `Discovery`
-   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `FactionPresence`, `NPCLevelRange`
+   - `Realm`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `VisualTags`
+   - `Region`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`
    - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`
-   - `Area`: required `Name`, `Description`; optional `SceneImages`, `VisualTags`, `PlacePaths`
+   - `Area`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `PlacePaths`
    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`
    - `WorldLore`: required `Description`; optional `Name`
    - `NPCType`: required `Name`, `Description`; optional `DamageAffinities`
    - `Resource`: required `Name`; optional `Description`
    - `Skill`: required `Name`, `Description`; optional `StartingItems`
+   - `Ability`: required `Name`, `Description`
    - `StoryStart`: required `Name`, `Description`; optional `StartingItems`
    - `GameMode`: required `Name`, `Description`
+   - `Trait`: required `Name`, `Description`; optional `StartingItems`, `DamageAffinities`
    - `TraitCategory`: required `Name`; optional `Description`
    - `Quest`: required `Name`
    - `Arc`: optional `Name`

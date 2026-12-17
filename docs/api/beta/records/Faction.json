@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-16T08:00:17Z",
+  "last_checked": "2026-12-17T01:58:36Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -139,7 +139,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.faction",
-          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > faction. Allowed IDs: Net Menders' Guild (fact0001)."
+          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > components > NPC > faction. Allowed IDs: Net Menders' Guild (fact0001)."
         }
       ],
       "verdict": {

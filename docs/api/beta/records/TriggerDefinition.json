@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-16T08:00:17Z",
+  "last_checked": "2026-12-17T01:58:36Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -81,10 +81,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 0
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_celebration_or_toast": {
@@ -106,10 +106,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 1
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_quiet_companionship": {
@@ -131,10 +131,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 2
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_banter_or_gossip": {
@@ -156,10 +156,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 3
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_personal_conversation": {
@@ -181,10 +181,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 4
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_receive_kindness": {
@@ -206,10 +206,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 5
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_support_or_advice": {
@@ -231,10 +231,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 6
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_apology_and_repair": {
@@ -256,10 +256,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 7
-        }
+        },
+        "Template": {}
       }
     },
     "social_npc_greeting_or_introduction": {
@@ -281,10 +281,10 @@
             }
           ]
         },
-        "Template": {},
         "Order": {
           "order": 8
-        }
+        },
+        "Template": {}
       }
     }
   },

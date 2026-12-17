@@ -146,7 +146,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
@@ -154,17 +154,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]
@@ -226,7 +226,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference."
@@ -234,17 +234,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]
@@ -269,7 +269,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.currentLocation",
-          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001)."
         }
       ],
       "verdict": {
@@ -311,7 +311,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.currentArea",
-          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > NPC > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
         }
       ],
       "verdict": {
@@ -354,7 +354,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.faction",
-          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > faction. Allowed IDs: Net Menders' Guild (fact0001)."
+          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > components > NPC > faction. Allowed IDs: Net Menders' Guild (fact0001)."
         }
       ],
       "verdict": {
@@ -396,7 +396,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.worldVoiceId",
-          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: Innkeeper (voic0001)."
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > NPC > worldVoiceId. Allowed IDs: Innkeeper (voic0001)."
         }
       ],
       "verdict": {
@@ -438,7 +438,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.type",
-          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001)."
+          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > components > NPC > type. Allowed IDs: Townsfolk (ntyp0001)."
         }
       ],
       "verdict": {
@@ -467,48 +467,6 @@
     {
       "record": "Trait",
       "component": "Trait",
-      "field": "startingItems.0.item",
-      "shape": "string",
-      "example_value_ids": [
-        "item0001"
-      ],
-      "example_targets": [
-        "ItemDefinition"
-      ],
-      "validator": [
-        {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.trat0001.components.Trait.startingItems[0].item",
-          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
-        }
-      ],
-      "verdict": {
-        "draft": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1
-        },
-        "publish": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1,
-          "mentions_bad_id": [
-            {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
-            }
-          ]
-        }
-      },
-      "allowed_ids_named": [
-        "item0001"
-      ],
-      "checked": true
-    },
-    {
-      "record": "Trait",
-      "component": "Trait",
       "field": "abilities",
       "shape": "list",
       "example_value_ids": [
@@ -522,7 +480,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.trat0001.components.Trait.abilities",
-          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001)."
+          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > components > Trait > abilities. Allowed IDs: Steady Hands (abil0001)."
         }
       ],
       "verdict": {
@@ -545,6 +503,48 @@
       },
       "allowed_ids_named": [
         "abil0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Trait",
+      "component": "StartingItems",
+      "field": "items.0.item",
+      "shape": "string",
+      "example_value_ids": [
+        "item0001"
+      ],
+      "example_targets": [
+        "ItemDefinition"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.StartingItems.items[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > components > StartingItems > items > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "item0001"
       ],
       "checked": true
     },

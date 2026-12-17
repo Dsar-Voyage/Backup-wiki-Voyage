@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-16T08:00:15Z",
+  "last_checked": "2026-12-17T01:58:34Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -178,7 +178,56 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "NPCType",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.immunities but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NPCType.immunities"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.resistances but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NPCType.resistances"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.vulnerabilities but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NPCType.vulnerabilities"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NPCType.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.NPCType.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "NPCType requires Description.",
+                "path": "$.entities.PrObE001.components.NPCType"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "NPCType requires Name.",
+                "path": "$.entities.PrObE001.components.NPCType"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

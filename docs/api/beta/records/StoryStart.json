@@ -6,35 +6,36 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-16T08:00:17Z",
+  "last_checked": "2026-12-17T01:58:36Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.StoryStart.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.description but instead got: undefined",
-      "path": "$.entities.PrObE001.components.StoryStart.description"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.storyStart but instead got: undefined",
+      "message": "Expecting string at entities.PrObE001.components.StoryStart.0.storyStart but instead got: undefined",
       "path": "$.entities.PrObE001.components.StoryStart.storyStart"
     },
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locations but instead got: undefined",
+      "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locations but instead got: undefined",
       "path": "$.entities.PrObE001.components.StoryStart.locations"
     },
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locationAreas but instead got: undefined",
+      "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locationAreas but instead got: undefined",
       "path": "$.entities.PrObE001.components.StoryStart.locationAreas"
     }
   ],
-  "required_companions": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "StoryStart requires Name.",
+      "path": "$.entities.PrObE001.components.StoryStart"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "StoryStart requires Description.",
+      "path": "$.entities.PrObE001.components.StoryStart"
+    }
+  ],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
@@ -44,28 +45,28 @@
     "errors": [
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.StoryStart.name"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.description but instead got: undefined",
-        "path": "$.entities.PrObE001.components.StoryStart.description"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.storyStart but instead got: undefined",
+        "message": "Expecting string at entities.PrObE001.components.StoryStart.0.storyStart but instead got: undefined",
         "path": "$.entities.PrObE001.components.StoryStart.storyStart"
       },
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locations but instead got: undefined",
+        "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locations but instead got: undefined",
         "path": "$.entities.PrObE001.components.StoryStart.locations"
       },
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locationAreas but instead got: undefined",
+        "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locationAreas but instead got: undefined",
         "path": "$.entities.PrObE001.components.StoryStart.locationAreas"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "StoryStart requires Name.",
+        "path": "$.entities.PrObE001.components.StoryStart"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "StoryStart requires Description.",
+        "path": "$.entities.PrObE001.components.StoryStart"
       }
     ],
     "warnings": []
@@ -75,12 +76,16 @@
       "id": "Random",
       "components": {
         "StoryStart": {
-          "name": "Random",
-          "description": "Fortune favors the bold. Begin your tale where chance decrees.",
           "storyStart": "Generate a story start appropriate to the player's chosen traits. Draw on world lore to create a specific situation in a concrete location. The opening should present clear immediate circumstances while leaving many possible paths forward. Incorporate aspects of the character's background without forcing them into a predetermined narrative.",
           "locations": [],
           "locationAreas": [],
           "isDefault": false
+        },
+        "Name": {
+          "name": "Random"
+        },
+        "Description": {
+          "text": "Fortune favors the bold. Begin your tale where chance decrees."
         },
         "Template": {},
         "Order": {
@@ -95,8 +100,6 @@
       "id": "strt0001",
       "components": {
         "StoryStart": {
-          "name": "Arrival",
-          "description": "You arrive in Gullhaven by boat.",
           "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
           "locations": [
             "loc00001"
@@ -109,15 +112,23 @@
           ],
           "startingPartyNPCs": [
             "npc00001"
-          ],
-          "startingItems": [
+          ]
+        },
+        "Template": {},
+        "Name": {
+          "name": "Arrival"
+        },
+        "Description": {
+          "text": "You arrive in Gullhaven by boat."
+        },
+        "StartingItems": {
+          "items": [
             {
               "item": "item0001",
               "quantity": 1
             }
           ]
-        },
-        "Template": {}
+        }
       }
     }
   },
@@ -142,7 +153,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.locations",
-          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > locations. Allowed IDs: Gullhaven (loc00001)."
+          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locations. Allowed IDs: Gullhaven (loc00001)."
         }
       ],
       "verdict": {
@@ -184,7 +195,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.locationAreas",
-          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
         }
       ],
       "verdict": {
@@ -227,7 +238,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.startingQuests",
-          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > startingQuests. Allowed IDs: Fresh Nets (ques0001)."
+          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingQuests. Allowed IDs: Fresh Nets (ques0001)."
         }
       ],
       "verdict": {
@@ -269,7 +280,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.startingPartyNPCs",
-          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001)."
+          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001)."
         }
       ],
       "verdict": {
@@ -297,8 +308,8 @@
     },
     {
       "record": "StoryStart",
-      "component": "StoryStart",
-      "field": "startingItems.0.item",
+      "component": "StartingItems",
+      "field": "items.0.item",
       "shape": "string",
       "example_value_ids": [
         "item0001"
@@ -310,8 +321,8 @@
         {
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.strt0001.components.StoryStart.startingItems[0].item",
-          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+          "path": "$.entities.strt0001.components.StartingItems.items[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > components > StartingItems > items > 0 > item. Allowed IDs: Gutting Knife (item0001)."
         }
       ],
       "verdict": {
@@ -345,12 +356,6 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "description": {
-        "count": 117,
-        "types": {
-          "string": 117
-        }
-      },
       "isDefault": {
         "count": 117,
         "types": {
@@ -367,12 +372,6 @@
         "count": 117,
         "types": {
           "array": 117
-        }
-      },
-      "name": {
-        "count": 117,
-        "types": {
-          "string": 117
         }
       },
       "questGenerationGuidance": {
@@ -405,14 +404,6 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "StoryStart",
@@ -478,6 +469,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

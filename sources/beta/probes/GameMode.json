@@ -4,18 +4,18 @@
   "errors": [
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.GameMode.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.description but instead got: undefined",
-      "path": "$.entities.PrObE001.components.GameMode.description"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.instructions but instead got: undefined",
+      "message": "Expecting string at entities.PrObE001.components.GameMode.0.instructions but instead got: undefined",
       "path": "$.entities.PrObE001.components.GameMode.instructions"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "GameMode requires Name.",
+      "path": "$.entities.PrObE001.components.GameMode"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "GameMode requires Description.",
+      "path": "$.entities.PrObE001.components.GameMode"
     }
   ],
   "warnings": []

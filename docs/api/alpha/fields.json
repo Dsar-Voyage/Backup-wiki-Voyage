@@ -5,8 +5,8 @@
     "Ability": 2278,
     "Area": 1986,
     "CircleCollider2D": 340,
-    "DamageAffinities": 71,
-    "Description": 4332,
+    "DamageAffinities": 253,
+    "Description": 9520,
     "DetailGeneration": 341,
     "Discovery": 1094,
     "Faction": 134,
@@ -17,7 +17,7 @@
     "NPC": 1034,
     "NPCLevelRange": 444,
     "NPCType": 99,
-    "Name": 5353,
+    "Name": 10541,
     "NarrativeEvent": 299,
     "Objective": 67,
     "Order": 13063,
@@ -32,7 +32,7 @@
     "SceneImages": 2977,
     "Secrets": 761,
     "Skill": 250,
-    "StartingItems": 80,
+    "StartingItems": 281,
     "StoryStart": 117,
     "Template": 9865,
     "Trait": 2910,
@@ -44,8 +44,8 @@
     "WorldVoice": 294
   },
   "component_sets": {
-    "Order+Template+Trait": 2910,
-    "Ability+Order+Template": 2278,
+    "Description+Name+Order+Template+Trait": 2575,
+    "Ability+Description+Name+Order+Template": 2278,
     "Order+Template+TriggerDefinition": 2136,
     "Area+Description+Name+Place+PlacePaths+SceneImages": 1566,
     "NPC+Order": 1034,
@@ -59,8 +59,10 @@
     "Name+Order+Template+WorldVoice": 294,
     "Description+Name+Order+Skill+Template": 250,
     "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 187,
+    "Description+Name+Order+StartingItems+Template+Trait": 153,
     "Description+Discovery+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 142,
     "Description+Discovery+Faction+Name+Order+Secrets": 134,
+    "DamageAffinities+Description+Name+Order+Template+Trait": 134,
     "Description+Name+Order+Place+Region+SceneImages": 112,
     "Order+PremadeCharacter+Template": 103,
     "Description+Name+Order+StartingItems+StoryStart+Template": 80,
@@ -69,6 +71,7 @@
     "Objective": 67,
     "Description+FactionPresence+Name+Order+Place+Region+SceneImages+Secrets": 66,
     "CircleCollider2D+Description+DetailGeneration+Discovery+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 57,
+    "DamageAffinities+Description+Name+Order+StartingItems+Template+Trait": 48,
     "Description+Discovery+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 45,
     "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+Name+Order+Place+SceneImages+Secrets+Transform": 40,
     "Description+Name+Order+StoryStart+Template": 37,
@@ -97,18 +100,6 @@
         "count": 2278,
         "types": {
           "number": 2278
-        }
-      },
-      "description": {
-        "count": 2278,
-        "types": {
-          "string": 2278
-        }
-      },
-      "name": {
-        "count": 2278,
-        "types": {
-          "string": 2278
         }
       },
       "requirements": {
@@ -157,12 +148,25 @@
         }
       }
     },
-    "DamageAffinities": {},
+    "DamageAffinities": {
+      "resistances": {
+        "count": 197,
+        "types": {
+          "array": 197
+        }
+      },
+      "vulnerabilities": {
+        "count": 189,
+        "types": {
+          "array": 189
+        }
+      }
+    },
     "Description": {
       "text": {
-        "count": 4332,
+        "count": 9520,
         "types": {
-          "string": 4332
+          "string": 9520
         }
       }
     },
@@ -462,9 +466,9 @@
     "NPCType": {},
     "Name": {
       "name": {
-        "count": 5353,
+        "count": 10541,
         "types": {
-          "string": 5353
+          "string": 10541
         }
       }
     },
@@ -885,7 +889,26 @@
         }
       }
     },
-    "StartingItems": {},
+    "StartingItems": {
+      "items": {
+        "count": 281,
+        "types": {
+          "array": 281
+        }
+      },
+      "items[].item": {
+        "count": 419,
+        "types": {
+          "string": 419
+        }
+      },
+      "items[].quantity": {
+        "count": 419,
+        "types": {
+          "number": 419
+        }
+      }
+    },
     "StoryStart": {
       "isDefault": {
         "count": 117,
@@ -956,34 +979,16 @@
           "number": 807
         }
       },
-      "description": {
-        "count": 2910,
-        "types": {
-          "string": 2910
-        }
-      },
       "excludedBy": {
         "count": 2910,
         "types": {
           "array": 2910
         }
       },
-      "name": {
-        "count": 2910,
-        "types": {
-          "string": 2910
-        }
-      },
       "requirements": {
         "count": 2910,
         "types": {
           "array": 2910
-        }
-      },
-      "resistances": {
-        "count": 1760,
-        "types": {
-          "array": 1760
         }
       },
       "resources": {
@@ -1022,24 +1027,6 @@
           "string": 2000
         }
       },
-      "startingItems": {
-        "count": 2910,
-        "types": {
-          "array": 2910
-        }
-      },
-      "startingItems[].item": {
-        "count": 313,
-        "types": {
-          "string": 313
-        }
-      },
-      "startingItems[].quantity": {
-        "count": 313,
-        "types": {
-          "number": 313
-        }
-      },
       "traitNarrativeEffects": {
         "count": 2910,
         "types": {
@@ -1050,12 +1037,6 @@
         "count": 2910,
         "types": {
           "array": 2910
-        }
-      },
-      "vulnerabilities": {
-        "count": 1725,
-        "types": {
-          "array": 1725
         }
       }
     },
