@@ -1,9 +1,9 @@
 {
   "last_built_utc": "2026-12-18",
   "source_sha256": {
-    "data/fields/alpha.json": "4187b6a8afffd1ad67e76389407a1d20a042f66a984e4cdc13a53f278096f274",
-    "data/fields/beta.json": "6cd1506f057bab932611e94827934c7d4c0e40956669f1d10778cb8f185d9dd8",
-    "data/fields/prod.json": "3d895f0a098b8c0359a8d228fd14ef49d93a61526f88ce0d7d5ce72a6d3b039c",
+    "data/fields/alpha.json": "7d8b387f3527bd3ed3c716b9b870ef6301085fb66066f0f7b23a7ab37db242af",
+    "data/fields/beta.json": "6aea8f1db5de0ec81fe8c24adac36ea555ebf39d846273dbd98d9c7eba3d6531",
+    "data/fields/prod.json": "1b37287636003c9abc0a0c8fa0d22d3249716e6a52d764d94d727b4bb631bfcf",
     "skeleton/alpha/version.json": "8826128b7207b50c66ddd179871fea0b76fdb3360c1190256689d2ef9567f2ad",
     "skeleton/alpha/world.json": "5ada7e394b92c7273bd902bf79ca9353c600fabf43fc0d340d0236de69eb2a10",
     "skeleton/beta/version.json": "f560f739f8da14a9266eb7141dfedc492d28c80642032178e1503457ebda7da8",

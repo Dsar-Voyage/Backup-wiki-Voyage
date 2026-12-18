@@ -1137,9 +1137,9 @@
         }
       },
       "conditions[].key": {
-        "count": 2892,
+        "count": 2893,
         "types": {
-          "string": 2892
+          "string": 2893
         }
       },
       "conditions[].npc": {
@@ -1149,9 +1149,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5356,
+        "count": 5357,
         "types": {
-          "string": 5356
+          "string": 5357
         }
       },
       "conditions[].query": {
@@ -1173,15 +1173,15 @@
         }
       },
       "conditions[].type": {
-        "count": 5465,
+        "count": 5466,
         "types": {
-          "string": 5465
+          "string": 5466
         }
       },
       "conditions[].value": {
-        "count": 5356,
+        "count": 5357,
         "types": {
-          "number": 1526,
+          "number": 1527,
           "string": 2561,
           "boolean": 1269
         }
