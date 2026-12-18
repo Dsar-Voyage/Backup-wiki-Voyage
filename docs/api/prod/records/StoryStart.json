@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-17T23:00:07Z",
+  "last_checked": "2026-12-17T23:53:29Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -345,12 +345,6 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "description": {
-        "count": 117,
-        "types": {
-          "string": 117
-        }
-      },
       "isDefault": {
         "count": 117,
         "types": {
@@ -367,12 +361,6 @@
         "count": 117,
         "types": {
           "array": 117
-        }
-      },
-      "name": {
-        "count": 117,
-        "types": {
-          "string": 117
         }
       },
       "questGenerationGuidance": {

@@ -1,6 +1,6 @@
 # Record `NPCType` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-17 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## NPCType
 
@@ -15,11 +15,11 @@ An NPC type is a kind of character (Townsfolk, Sea Wraith). It gives every NPC o
 - Damage types come from `combatSettings.damageTypes`. [official]
 ### Fields
 
-- <a id="f-record-NPCType-description"></a>`description` (string; required [validator]; seen in 99 surveyed records [survey]): An empty string validated. 8,000 characters at publish (`game-state.limit.npc-type-description`).
-- <a id="f-record-NPCType-immunities"></a>`immunities` (array; required [validator]; seen in 99 surveyed records [survey])
-- <a id="f-record-NPCType-name"></a>`name` (string; required [validator]; seen in 99 surveyed records [survey])
-- <a id="f-record-NPCType-resistances"></a>`resistances` (array; required [validator]; seen in 99 surveyed records [survey])
-- <a id="f-record-NPCType-vulnerabilities"></a>`vulnerabilities` (array; required [validator]; seen in 99 surveyed records [survey]): Damage types, lowercase (`"Fire"` drew a warning listing `arcane`, `bludgeoning`, `dark`, `fire` ...).
+- <a id="f-record-NPCType-description"></a>`description` (string; required [validator]): An empty string validated. 8,000 characters at publish (`game-state.limit.npc-type-description`).
+- <a id="f-record-NPCType-immunities"></a>`immunities` (array of strings; required [validator])
+- <a id="f-record-NPCType-name"></a>`name` (string; required [validator])
+- <a id="f-record-NPCType-resistances"></a>`resistances` (array of strings; required [validator])
+- <a id="f-record-NPCType-vulnerabilities"></a>`vulnerabilities` (array of strings; required [validator]): Damage types, lowercase (`"Fire"` drew a warning listing `arcane`, `bludgeoning`, `dark`, `fire` ...).
 - <a id="f-record-NPCType-successBonus"></a>`successBonus` (number; optional): Default for NPCs of this type; an NPC's own value overrides it (Prod Oct 19).
 
 Starter example (validated with the starter world) [validator]:

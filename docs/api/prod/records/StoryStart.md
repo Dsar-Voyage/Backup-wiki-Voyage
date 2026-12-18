@@ -1,6 +1,6 @@
 # Record `StoryStart` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-17 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## StoryStart
 
@@ -14,10 +14,10 @@ A story start is an opening a player picks when a game begins. It names the star
 - Links: `locations`, `locationAreas`, `startingQuests`, `startingPartyNPCs`, `startingItems`; trait `unlockedBy` and `excludedBy` can name a story start id; the `story-start` condition checks which one a game began from. [official]
 ### Fields
 
-- <a id="f-record-StoryStart-description"></a>`description` (string; required [validator]; seen in 117 surveyed records [survey])
+- <a id="f-record-StoryStart-description"></a>`description` (string; required [validator])
 - <a id="f-record-StoryStart-locationAreas"></a>`locationAreas` (array; required [validator]; seen in 117 surveyed records [survey])
 - <a id="f-record-StoryStart-locations"></a>`locations` (array; required [validator]; seen in 117 surveyed records [survey]): Empty = chance (the `Random` start opened in an arbitrary region).
-- <a id="f-record-StoryStart-name"></a>`name` (string; required [validator]; seen in 117 surveyed records [survey])
+- <a id="f-record-StoryStart-name"></a>`name` (string; required [validator])
 - <a id="f-record-StoryStart-storyStart"></a>`storyStart` (string; required [validator]; seen in 117 surveyed records [survey]): Guidance for the opening the AI writes.
 - <a id="f-record-StoryStart-isDefault"></a>`isDefault` (boolean; optional; seen in 117 surveyed records [survey])
 - <a id="f-record-StoryStart-questGenerationGuidance"></a>`questGenerationGuidance` (string; optional; seen in 116 surveyed records [survey])

@@ -1,6 +1,6 @@
 # Companion component `FactionPresence` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-17 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC.
 
 ## What it is
 

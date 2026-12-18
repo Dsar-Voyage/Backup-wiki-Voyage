@@ -1,7 +1,7 @@
 {
   "branch": "alpha",
   "heroesVersion": 39,
-  "compatibilityRevision": 17,
+  "compatibilityRevision": 18,
   "layout": "v39-split-places-named-components",
   "named_components": [
     "Ability",

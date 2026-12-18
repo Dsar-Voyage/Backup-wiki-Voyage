@@ -187,33 +187,6 @@
             "options": []
           }
         ],
-        "NPCType": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "vulnerabilities",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "resistances",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "immunities",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "description",
-            "kind": "string",
-            "options": []
-          }
-        ],
         "Resource": [
           {
             "field": "initialValue",
@@ -287,16 +260,6 @@
         ],
         "StoryStart": [
           {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "description",
-            "kind": "string",
-            "options": []
-          },
-          {
             "field": "storyStart",
             "kind": "string",
             "options": []
@@ -313,16 +276,6 @@
           }
         ],
         "GameMode": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "description",
-            "kind": "string",
-            "options": []
-          },
           {
             "field": "instructions",
             "kind": "string",
@@ -416,11 +369,6 @@
           }
         ],
         "Quest": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
           {
             "field": "questSource",
             "kind": "string",
@@ -1067,7 +1015,7 @@
     },
     "alpha": {
       "heroesVersion": 39,
-      "revision": 17,
+      "revision": 18,
       "layout": "v39-split-places-named-components",
       "components": [
         "Realm",

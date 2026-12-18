@@ -1,6 +1,6 @@
 # Record `GameMode` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-17 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## GameMode
 
@@ -15,9 +15,9 @@ A game mode is a preset a player picks when a game starts. It can set the diffic
 - No world setting for a default difficulty, player limits, timers or New Game+ was found (`otherSettings.maxPlayers`, `newGamePlus`, `defaultDifficulty` validate but draw unknown-field warnings). [validator 2026-12-17]
 ### Fields
 
-- <a id="f-record-GameMode-description"></a>`description` (string; required [validator]; seen in 16 surveyed records [survey]): Draft Limit: 750; Publish Limit: 500
+- <a id="f-record-GameMode-description"></a>`description` (string; required [validator]): Draft Limit: 750; Publish Limit: 500
 - <a id="f-record-GameMode-instructions"></a>`instructions` (string; required [validator]; seen in 16 surveyed records [survey]): Draft Limit: 7,500; Publish Limit: 5,000
-- <a id="f-record-GameMode-name"></a>`name` (string; required [validator]; seen in 16 surveyed records [survey]): Draft Limit: 180; Publish Limit: 120
+- <a id="f-record-GameMode-name"></a>`name` (string; required [validator]): Draft Limit: 180; Publish Limit: 120
 - <a id="f-record-GameMode-askTheNarratorPrompt"></a>`askTheNarratorPrompt` (string; optional; seen in 16 surveyed records [survey]): Draft Limit: 1,500; Publish Limit: 1,000
 - <a id="f-record-GameMode-difficulty"></a>`difficulty` (string; optional; seen in 16 surveyed records [survey]): Draft Limit: any string; Publish Limit: any string
 - <a id="f-record-GameMode-npcIntentInstructions"></a>`npcIntentInstructions` (string; optional; seen in 16 surveyed records [survey]): Draft Limit: 7,500; Publish Limit: 5,000

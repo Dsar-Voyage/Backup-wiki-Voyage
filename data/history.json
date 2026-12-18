@@ -475,6 +475,30 @@
    "changes": [
     {
      "added": [
+      "GET /worlds/{shortId}/trailer/quote",
+      "GET /worlds/{shortId}/trailer/renders",
+      "POST /worlds/{shortId}/trailer/renders"
+     ],
+     "area": "Endpoints",
+     "removed": []
+    },
+    {
+     "area": "Blank world document",
+     "from": "V39 rev 17",
+     "to": "V39 rev 18"
+    }
+   ],
+   "date": "2026-12-18",
+   "kind": "change",
+   "order": 2,
+   "scope": "alpha",
+   "summary": "API 1.5.0-preview, 65 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 18"
+  },
+  {
+   "apiVersion": "1.5.0-preview",
+   "changes": [
+    {
+     "added": [
       "Ability: Description (required)",
       "Ability: Name (required)",
       "Area: Discovery (optional)",
@@ -1111,7 +1135,7 @@
     "WorldLore",
     "WorldVoice"
    ],
-   "document": "V39 rev 17",
+   "document": "V39 rev 18",
    "endpoints": [
     "DELETE /feedback/{id}",
     "DELETE /uploads/{uploadId}",
@@ -1146,6 +1170,8 @@
     "GET /worlds/{shortId}/revisions",
     "GET /worlds/{shortId}/revisions/{revisionId}",
     "GET /worlds/{shortId}/trailer",
+    "GET /worlds/{shortId}/trailer/quote",
+    "GET /worlds/{shortId}/trailer/renders",
     "PATCH /worlds/{shortId}/order",
     "POST /saves/{saveId}/videos",
     "POST /uploads",
@@ -1169,6 +1195,7 @@
     "POST /worlds/{shortId}/publish",
     "POST /worlds/{shortId}/restore",
     "POST /worlds/{shortId}/revisions/{revisionId}/restore",
+    "POST /worlds/{shortId}/trailer/renders",
     "POST /worlds/{shortId}/trailer/uploads",
     "POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete",
     "POST /worlds/{shortId}/unpublish",

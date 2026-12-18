@@ -3,7 +3,7 @@
   "version": {
     "document": {
       "heroesVersion": 39,
-      "compatibilityRevision": 17
+      "compatibilityRevision": 18
     },
     "savedVersion": {
       "compatibilityRevision": 2,
@@ -15,15 +15,15 @@
         "heroesVersion": 39
       },
       "targetVersion": {
-        "compatibilityRevision": 17,
+        "compatibilityRevision": 18,
         "heroesVersion": 39
       }
     },
     "apiVersion": "1.5.0-preview",
-    "last_checked": "2026-12-17T23:00:10Z"
+    "last_checked": "2026-12-17T23:53:32Z"
   },
-  "last_checked": "2026-12-17T23:00:10Z",
-  "last_built_utc": "2026-12-17",
+  "last_checked": "2026-12-17T23:53:32Z",
+  "last_built_utc": "2026-12-18",
   "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation_note": "validation is the official validator’s verdict on this branch’s blank world (skeleton.json), not on the starter world or the examples.",
   "validation": {
@@ -307,7 +307,7 @@
   "counts": {
     "records": 23,
     "settings": 28,
-    "operations": 62,
+    "operations": 65,
     "blank_world_entities": 18,
     "starter_world_entities": 19
   }

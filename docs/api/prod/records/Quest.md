@@ -1,6 +1,6 @@
 # Record `Quest` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-17 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Quest
 
@@ -17,7 +17,7 @@ A quest is an authored job with a giver, a place, a starting status, optional ob
 
 - <a id="f-record-Quest-creationTick"></a>`creationTick` (type not recorded; required [validator])
 - <a id="f-record-Quest-detailType"></a>`detailType` (string; required [validator]; one of `basic`, `detailed` [validator]; seen in 421 surveyed records [survey])
-- <a id="f-record-Quest-name"></a>`name` (string; required [validator]; seen in 421 surveyed records [survey])
+- <a id="f-record-Quest-name"></a>`name` (type not recorded; required [validator])
 - <a id="f-record-Quest-questLocation"></a>`questLocation` (string; required [validator]; seen in 421 surveyed records [survey])
 - <a id="f-record-Quest-questSource"></a>`questSource` (string; required [validator]; seen in 421 surveyed records [survey])
 - <a id="f-record-Quest-status"></a>`status` (string; required [validator]; one of `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected` [validator]; seen in 421 surveyed records [survey])

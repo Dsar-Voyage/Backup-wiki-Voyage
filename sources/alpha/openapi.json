@@ -183,6 +183,9 @@
       "creator_studio_respond_to_playtest_confirmation": {
         "excluded": "studio_only"
       },
+      "creator_studio_respond_to_trailer_confirmation": {
+        "excluded": "studio_only"
+      },
       "creator_studio_stream": {
         "excluded": "server_event"
       },
@@ -3146,6 +3149,234 @@
           },
           "503": {
             "description": "Service unavailable or mutation outcome unknown; inspect the error code before retrying"
+          }
+        }
+      }
+    },
+    "/worlds/{shortId}/trailer/quote": {
+      "get": {
+        "summary": "Quote a Studio trailer without spending Usage",
+        "description": "Returns data.modelName, label, seconds, draft and finish. Each step includes resolution, usage and expectedCostMicros. Omit modelName for the Studio default. Finishing is optional and costs extra. Requires an eligible owner, a paid plan and an available video model.",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seconds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 45
+            }
+          },
+          {
+            "name": "modelName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result in data; errors include code, message, and requestId"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Feature or paid plan unavailable"
+          },
+          "404": {
+            "description": "World, save, or publication not found or not accessible"
+          },
+          "422": {
+            "description": "Studio validation or generation rejected the operation"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Service unavailable or mutation outcome unknown; inspect the error code before retrying"
+          }
+        }
+      }
+    },
+    "/worlds/{shortId}/trailer/renders": {
+      "get": {
+        "summary": "Read recent Studio trailer jobs for the owned world",
+        "description": "Match data.renders[].id to the jobId. Each entry includes seconds, modelName, running, error, isDraft, canFinish, createdAt and optional draftExpiresAt (Unix milliseconds), and a temporary videoUrl when available. HD availability can expire before the preview does. Refresh canFinish before submitting a finish.",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result in data; errors include code, message, and requestId"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Feature or paid plan unavailable"
+          },
+          "404": {
+            "description": "World, save, or publication not found or not accessible"
+          },
+          "422": {
+            "description": "Studio validation or generation rejected the operation"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Service unavailable or mutation outcome unknown; inspect the error code before retrying"
+          }
+        }
+      },
+      "post": {
+        "summary": "Generate a trailer draft or finish a selected draft",
+        "description": "Charges paid Voyage Usage. Echo the modelName and expectedCostMicros from the selected step of the quote. Use the canonical URL of an owned approved upload or a generated library image. A finish uses the draft’s original model and duration. Preview before attaching through trailer uploads.",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted. Match data.jobId to a job in GET on this path."
+          },
+          "400": {
+            "description": "Invalid frame, settings or draft"
+          },
+          "403": {
+            "description": "Paid plan, access or eligibility required"
+          },
+          "404": {
+            "description": "World not found"
+          },
+          "409": {
+            "description": "Price changed, conflicting request or render limit reached. Check existing jobs before retrying."
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Availability or outcome unknown. Retry the same request with the same key."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "modelName",
+                      "expectedCostMicros",
+                      "prompt",
+                      "seconds",
+                      "frameUrl"
+                    ],
+                    "properties": {
+                      "modelName": {
+                        "type": "string"
+                      },
+                      "expectedCostMicros": {
+                        "type": "integer"
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16000
+                      },
+                      "seconds": {
+                        "type": "integer",
+                        "minimum": 3,
+                        "maximum": 45
+                      },
+                      "frameUrl": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048,
+                        "description": "Approved starting image."
+                      },
+                      "endFrameUrl": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048,
+                        "description": "Optional approved ending image owned by the same creator."
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "modelName",
+                      "expectedCostMicros",
+                      "finishDraftId"
+                    ],
+                    "properties": {
+                      "modelName": {
+                        "type": "string"
+                      },
+                      "expectedCostMicros": {
+                        "type": "integer"
+                      },
+                      "finishDraftId": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
           }
         }
       }
