@@ -168,6 +168,9 @@
       "creator_studio_files_changed": {
         "excluded": "server_event"
       },
+      "creator_studio_free_weekend_wait": {
+        "excluded": "server_event"
+      },
       "creator_studio_join": {
         "api": "GET /worlds/{shortId}"
       },
