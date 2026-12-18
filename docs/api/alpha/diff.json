@@ -16,7 +16,7 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-18T20:00:03Z"
+          "last_checked": "2026-12-18T22:23:49Z"
         },
         "alpha": {
           "document": {
@@ -38,7 +38,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-18T20:00:08Z"
+          "last_checked": "2026-12-18T22:23:52Z"
         }
       },
       "openapi": {
@@ -801,6 +801,21 @@
             "before": null,
             "after": {
               "api": "POST /worlds/{shortId}/images/video-frame"
+            }
+          },
+          {
+            "path": "$.x-creator-studio-action-coverage.room.creator_studio_free_weekend_wait",
+            "parts": [
+              "x-creator-studio-action-coverage",
+              "room",
+              "creator_studio_free_weekend_wait"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "excluded": "server_event"
             }
           },
           {
@@ -1104,7 +1119,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-18T20:00:06Z"
+          "last_checked": "2026-12-18T22:23:51Z"
         },
         "alpha": {
           "document": {
@@ -1126,7 +1141,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-18T20:00:08Z"
+          "last_checked": "2026-12-18T22:23:52Z"
         }
       },
       "openapi": {
@@ -1889,6 +1904,21 @@
             "before": null,
             "after": {
               "api": "POST /worlds/{shortId}/images/video-frame"
+            }
+          },
+          {
+            "path": "$.x-creator-studio-action-coverage.room.creator_studio_free_weekend_wait",
+            "parts": [
+              "x-creator-studio-action-coverage",
+              "room",
+              "creator_studio_free_weekend_wait"
+            ],
+            "kind": "added",
+            "before_exists": false,
+            "after_exists": true,
+            "before": null,
+            "after": {
+              "excluded": "server_event"
             }
           },
           {

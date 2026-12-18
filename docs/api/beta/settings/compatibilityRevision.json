@@ -3,7 +3,7 @@
   "key": "compatibilityRevision",
   "path": "initialGameState.compatibilityRevision",
   "default": 14,
-  "last_checked": "2026-12-18T20:00:06Z",
+  "last_checked": "2026-12-18T22:23:51Z",
   "field_survey": {
     "branch": "beta",
     "available_for_this_branch": true,
