@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-18T15:18:19Z",
+  "last_checked": "2026-12-18T20:00:08Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -343,9 +343,9 @@
         }
       },
       "conditions[].key": {
-        "count": 2901,
+        "count": 2899,
         "types": {
-          "string": 2901
+          "string": 2899
         }
       },
       "conditions[].npc": {
@@ -355,9 +355,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5366,
+        "count": 5364,
         "types": {
-          "string": 5366
+          "string": 5364
         }
       },
       "conditions[].query": {
@@ -379,17 +379,17 @@
         }
       },
       "conditions[].type": {
-        "count": 5476,
+        "count": 5474,
         "types": {
-          "string": 5476
+          "string": 5474
         }
       },
       "conditions[].value": {
-        "count": 5366,
+        "count": 5364,
         "types": {
           "number": 1527,
           "string": 2562,
-          "boolean": 1277
+          "boolean": 1275
         }
       },
       "effects": {
