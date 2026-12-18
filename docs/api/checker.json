@@ -1016,7 +1016,7 @@
     },
     "alpha": {
       "heroesVersion": 39,
-      "revision": 18,
+      "revision": 20,
       "layout": "v39-split-places-named-components",
       "components": [
         "Realm",

@@ -499,6 +499,32 @@
    "changes": [
     {
      "added": [
+      "DELETE /worlds/{shortId}/story-videos/{videoId}",
+      "GET /worlds/{shortId}/story-videos",
+      "POST /worlds/{shortId}/images/video-frame",
+      "POST /worlds/{shortId}/story-videos/uploads",
+      "POST /worlds/{shortId}/story-videos/uploads/{uploadId}/complete"
+     ],
+     "area": "Endpoints",
+     "removed": []
+    },
+    {
+     "area": "Blank world document",
+     "from": "V39 rev 18",
+     "to": "V39 rev 20"
+    }
+   ],
+   "date": "2026-12-18",
+   "kind": "change",
+   "order": 2,
+   "scope": "alpha",
+   "summary": "API 1.5.0-preview, 70 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 20"
+  },
+  {
+   "apiVersion": "1.5.0-preview",
+   "changes": [
+    {
+     "added": [
       "Arc: Name (optional)",
       "Area: Discovery (optional)",
       "Area: Secrets (optional)",
@@ -1171,11 +1197,12 @@
     "WorldLore",
     "WorldVoice"
    ],
-   "document": "V39 rev 18",
+   "document": "V39 rev 20",
    "endpoints": [
     "DELETE /feedback/{id}",
     "DELETE /uploads/{uploadId}",
     "DELETE /worlds/{shortId}",
+    "DELETE /worlds/{shortId}/story-videos/{videoId}",
     "DELETE /worlds/{shortId}/trailer",
     "GET /agent-guide.md",
     "GET /analytics",
@@ -1205,6 +1232,7 @@
     "GET /worlds/{shortId}/playtests/{runId}",
     "GET /worlds/{shortId}/revisions",
     "GET /worlds/{shortId}/revisions/{revisionId}",
+    "GET /worlds/{shortId}/story-videos",
     "GET /worlds/{shortId}/trailer",
     "GET /worlds/{shortId}/trailer/quote",
     "GET /worlds/{shortId}/trailer/renders",
@@ -1222,6 +1250,7 @@
     "POST /worlds/{shortId}/images/location",
     "POST /worlds/{shortId}/images/npc",
     "POST /worlds/{shortId}/images/region-map",
+    "POST /worlds/{shortId}/images/video-frame",
     "POST /worlds/{shortId}/mod-impact",
     "POST /worlds/{shortId}/moderation",
     "POST /worlds/{shortId}/music",
@@ -1231,6 +1260,8 @@
     "POST /worlds/{shortId}/publish",
     "POST /worlds/{shortId}/restore",
     "POST /worlds/{shortId}/revisions/{revisionId}/restore",
+    "POST /worlds/{shortId}/story-videos/uploads",
+    "POST /worlds/{shortId}/story-videos/uploads/{uploadId}/complete",
     "POST /worlds/{shortId}/trailer/renders",
     "POST /worlds/{shortId}/trailer/uploads",
     "POST /worlds/{shortId}/trailer/uploads/{uploadId}/complete",

@@ -118,6 +118,9 @@
       "creator_studio_generate_location_image": {
         "api": "POST /worlds/{shortId}/images/location"
       },
+      "creator_studio_generate_video_frame": {
+        "api": "POST /worlds/{shortId}/images/video-frame"
+      },
       "creator_studio_generate_item_image": {
         "api": "POST /worlds/{shortId}/images/item"
       },
@@ -3051,6 +3054,323 @@
         }
       }
     },
+    "/worlds/{shortId}/story-videos": {
+      "get": {
+        "summary": "List approved story videos or check an upload",
+        "description": "Returns up to 50 approved clips in data.videos with id, uploadId, name and url, newest uploads first. Pass data.nextCursor as before for older clips until it is null. Includes data.processing. Set includeEligibility=true before uploading. Poll with statusOnly=true to omit the list. Use a saved video id in components.StoryStart.storyVideoId or components.NarrativeEvent.storyVideoId.",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "includeEligibility",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "statusOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "description": "Find saved clips by name, ignoring case. Keep the same search when paging."
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Use data.nextCursor from the previous page."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result in data; errors include code, message, and requestId"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Feature or paid plan unavailable"
+          },
+          "404": {
+            "description": "World, save, or publication not found or not accessible"
+          },
+          "422": {
+            "description": "Studio validation or generation rejected the operation"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Service unavailable or mutation outcome unknown; inspect the error code before retrying"
+          }
+        }
+      }
+    },
+    "/worlds/{shortId}/story-videos/uploads": {
+      "post": {
+        "summary": "Prepare a Studio render or request a signed story video upload",
+        "description": "Use name and renderId for a completed render from /trailer/renders in this world. If data.storyVideoId is present, reuse that approved clip. Otherwise complete data.uploadId directly. For a file, send name, fileSize and mimeType, then PUT to data.uploadUrl with matching Content-Type before completion. Both share trailer upload requirements and limits. Saving never replaces the world trailer or charges for another render.",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result in data; errors include code, message, and requestId"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Feature or paid plan unavailable"
+          },
+          "404": {
+            "description": "World, save, or publication not found or not accessible"
+          },
+          "422": {
+            "description": "Studio validation or generation rejected the operation"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Service unavailable or mutation outcome unknown; inspect the error code before retrying"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "renderId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "fileSize": {
+                    "type": "integer",
+                    "minimum": 12,
+                    "maximum": 262144000
+                  },
+                  "mimeType": {
+                    "type": "string",
+                    "enum": [
+                      "video/mp4",
+                      "video/quicktime",
+                      "video/webm"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "renderId"
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "fileSize"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "mimeType"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "required": [
+                      "fileSize",
+                      "mimeType"
+                    ],
+                    "not": {
+                      "required": [
+                        "renderId"
+                      ]
+                    }
+                  }
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/worlds/{shortId}/story-videos/uploads/{uploadId}/complete": {
+      "post": {
+        "summary": "Convert and review an uploaded story video",
+        "description": "Poll GET /worlds/{shortId}/story-videos?statusOnly=true. Match data.processing.uploadId to the receipt. ATTACHED means the video is saved and data.processing.storyVideoId can be assigned in a separate draft edit.",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uploadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted. Returns data.processing and data.uploadId."
+          },
+          "400": {
+            "description": "Invalid, expired, or unverifiable story upload"
+          },
+          "403": {
+            "description": "Upload unavailable"
+          },
+          "404": {
+            "description": "World or upload not found"
+          },
+          "409": {
+            "description": "Another video is processing"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        }
+      }
+    },
+    "/worlds/{shortId}/story-videos/{videoId}": {
+      "delete": {
+        "summary": "Remove a video from all story starts and narrative events in this world",
+        "description": "Stops playback immediately, including published uses. To unlink a single entry, omit storyVideoId on that entry instead.",
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "videoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result in data; errors include code, message, and requestId"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Feature or paid plan unavailable"
+          },
+          "404": {
+            "description": "World, save, or publication not found or not accessible"
+          },
+          "422": {
+            "description": "Studio validation or generation rejected the operation"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Service unavailable or mutation outcome unknown; inspect the error code before retrying"
+          }
+        }
+      }
+    },
     "/worlds/{shortId}/trailer": {
       "get": {
         "summary": "Read trailer URL, eligibility, and processing status",
@@ -3216,7 +3536,7 @@
     },
     "/worlds/{shortId}/trailer/renders": {
       "get": {
-        "summary": "Read recent Studio trailer jobs for the owned world",
+        "summary": "Read recent Studio video jobs for the owned world or a specific story entry",
         "description": "Match data.renders[].id to the jobId. Each entry includes seconds, modelName, running, error, isDraft, canFinish, createdAt and optional draftExpiresAt (Unix milliseconds), and a temporary videoUrl when available. HD availability can expire before the preview does. Refresh canFinish before submitting a finish.",
         "security": [
           {
@@ -3231,6 +3551,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "storyPath",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Limit results to one Story Start or Narrative Event file."
           }
         ],
         "responses": {
@@ -3258,8 +3586,8 @@
         }
       },
       "post": {
-        "summary": "Generate a trailer draft or finish a selected draft",
-        "description": "Charges paid Voyage Usage. Echo the modelName and expectedCostMicros from the selected step of the quote. Use the canonical URL of an owned approved upload or a generated library image. A finish uses the draft’s original model and duration. Preview before attaching through trailer uploads.",
+        "summary": "Generate a trailer or story video draft, or finish a selected draft",
+        "description": "Charges paid Voyage Usage. Echo the modelName and expectedCostMicros from the selected step of the quote. Both frames are optional. For each supplied frame, use the canonical URL of an owned approved upload or a generated library image. A finish uses the draft’s original model and duration. Preview before attaching through trailer uploads.",
         "security": [
           {
             "creatorApiKey": []
@@ -3319,8 +3647,7 @@
                       "modelName",
                       "expectedCostMicros",
                       "prompt",
-                      "seconds",
-                      "frameUrl"
+                      "seconds"
                     ],
                     "properties": {
                       "modelName": {
@@ -3339,11 +3666,16 @@
                         "minimum": 3,
                         "maximum": 45
                       },
+                      "storyPath": {
+                        "type": "string",
+                        "maxLength": 512,
+                        "description": "Exact story-starts/<id>.json or narrative-events/<id>.json file for this draft and its HD finish. Omit for a world trailer."
+                      },
                       "frameUrl": {
                         "type": "string",
                         "format": "uri",
                         "maxLength": 2048,
-                        "description": "Approved starting image."
+                        "description": "Optional approved starting image owned by the creator."
                       },
                       "endFrameUrl": {
                         "type": "string",
@@ -7302,6 +7634,73 @@
                     }
                   }
                 ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Generated image"
+          },
+          "403": {
+            "$ref": "#/components/responses/PaidVoyagePlanRequired"
+          },
+          "503": {
+            "$ref": "#/components/responses/StudioMediaUnavailable"
+          }
+        },
+        "description": "Uses Usage from the account's paid Voyage plan, the same as generating the image in Creator Studio. Check GET /usage first. Uploading your own image through POST /uploads uses no Usage."
+      }
+    },
+    "/worlds/{shortId}/images/video-frame": {
+      "post": {
+        "security": [
+          {
+            "creatorApiKey": []
+          }
+        ],
+        "summary": "Generate a widescreen starting or ending frame without starting a video",
+        "parameters": [
+          {
+            "name": "shortId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "imageModelSource",
+                  "imagePrompt"
+                ],
+                "properties": {
+                  "imageModelSource": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "imagePrompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1200
+                  }
+                }
               }
             }
           }

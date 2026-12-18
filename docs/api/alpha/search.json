@@ -335,6 +335,16 @@
     "kind": "API operation"
   },
   {
+    "title": "GET /worlds/{shortId}/story-videos",
+    "url": "../../alpha/api.html#endpoint-get-worlds-shortid-story-videos",
+    "kind": "API operation"
+  },
+  {
+    "title": "DELETE /worlds/{shortId}/story-videos/{videoId}",
+    "url": "../../alpha/api.html#endpoint-delete-worlds-shortid-story-videos-videoid",
+    "kind": "API operation"
+  },
+  {
     "title": "GET /worlds/{shortId}/trailer",
     "url": "../../alpha/api.html#endpoint-get-worlds-shortid-trailer",
     "kind": "API operation"
@@ -465,6 +475,16 @@
     "kind": "API operation"
   },
   {
+    "title": "POST /worlds/{shortId}/story-videos/uploads",
+    "url": "../../alpha/api.html#endpoint-post-worlds-shortid-story-videos-uploads",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/story-videos/uploads/{uploadId}/complete",
+    "url": "../../alpha/api.html#endpoint-post-worlds-shortid-story-videos-uploads-uploadid-complete",
+    "kind": "API operation"
+  },
+  {
     "title": "POST /worlds/{shortId}/trailer/uploads",
     "url": "../../alpha/api.html#endpoint-post-worlds-shortid-trailer-uploads",
     "kind": "API operation"
@@ -502,6 +522,11 @@
   {
     "title": "POST /worlds/{shortId}/images/region-map",
     "url": "../../alpha/api.html#endpoint-post-worlds-shortid-images-region-map",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/images/video-frame",
+    "url": "../../alpha/api.html#endpoint-post-worlds-shortid-images-video-frame",
     "kind": "API operation"
   },
   {
