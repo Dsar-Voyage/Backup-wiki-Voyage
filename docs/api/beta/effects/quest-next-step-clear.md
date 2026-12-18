@@ -33,7 +33,7 @@ Not tested yet: clearing a step set by a narrative event. [not yet tested]
 ### Pitfalls
 
 - For a Next Step not tied to any quest, use `party-next-step-clear`, which needs no quest id. [tested prod v38 2026-12-09] [retest due]
-- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-17]
+- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-18]
 
 ### Branch notes
 

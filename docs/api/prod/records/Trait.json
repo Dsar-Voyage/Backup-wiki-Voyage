@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-17T23:53:29Z",
+  "last_checked": "2026-12-18T00:48:08Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -192,7 +192,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.trat0001.components.Trait.startingItems[0].item",
-          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > components > Trait > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
         }
       ],
       "verdict": {
@@ -234,7 +234,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.trat0001.components.Trait.abilities",
-          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001)."
+          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > components > Trait > abilities. Allowed IDs: Steady Hands (abil0001)."
         }
       ],
       "verdict": {

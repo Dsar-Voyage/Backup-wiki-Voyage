@@ -2,7 +2,7 @@
   "branches": {
     "prod": {
       "heroesVersion": 39,
-      "revision": 9,
+      "revision": 14,
       "layout": "v39-split-places-named-components",
       "components": [
         "Realm",
@@ -40,6 +40,7 @@
         "Place",
         "PlacePaths",
         "Secrets",
+        "StartingItems",
         "Template"
       ],
       "links": [
@@ -149,8 +150,8 @@
           "severity": "warning"
         },
         {
-          "component": "StoryStart",
-          "field": "startingItems.0.item",
+          "component": "StartingItems",
+          "field": "items.0.item",
           "severity": "warning"
         }
       ],
@@ -1576,7 +1577,7 @@
   "sample": {
     "initialGameState": {
       "heroesVersion": 39,
-      "compatibilityRevision": 9,
+      "compatibilityRevision": 14,
       "itemSettings": {
         "currencyName": "mark",
         "tiers": {
@@ -1892,14 +1893,14 @@
         "ntyp0001": {
           "id": "ntyp0001",
           "components": {
-            "NPCType": {
-              "name": "Townsfolk",
-              "description": "Ordinary people of the coast.",
-              "vulnerabilities": [],
-              "resistances": [],
-              "immunities": []
+            "NPCType": {},
+            "Template": {},
+            "Name": {
+              "name": "Townsfolk"
             },
-            "Template": {}
+            "Description": {
+              "text": "Ordinary people of the coast."
+            }
           }
         },
         "abil0001": {
@@ -1974,18 +1975,21 @@
           "id": "mode0001",
           "components": {
             "GameMode": {
-              "name": "Standard",
-              "description": "The usual experience.",
               "instructions": "Keep the tone grounded and coastal."
             },
-            "Template": {}
+            "Template": {},
+            "Name": {
+              "name": "Standard"
+            },
+            "Description": {
+              "text": "The usual experience."
+            }
           }
         },
         "ques0001": {
           "id": "ques0001",
           "components": {
             "Quest": {
-              "name": "Fresh Nets",
               "questSource": "npc00001",
               "questLocation": "loc00001",
               "creationTick": 0,
@@ -1993,15 +1997,16 @@
               "status": "available",
               "mainObjective": "Bring Mara new nets."
             },
-            "Template": {}
+            "Template": {},
+            "Name": {
+              "name": "Fresh Nets"
+            }
           }
         },
         "strt0001": {
           "id": "strt0001",
           "components": {
             "StoryStart": {
-              "name": "Arrival",
-              "description": "You arrive in Gullhaven by boat.",
               "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
               "locations": [
                 "loc00001"
@@ -2014,15 +2019,23 @@
               ],
               "startingPartyNPCs": [
                 "npc00001"
-              ],
-              "startingItems": [
+              ]
+            },
+            "Template": {},
+            "Name": {
+              "name": "Arrival"
+            },
+            "Description": {
+              "text": "You arrive in Gullhaven by boat."
+            },
+            "StartingItems": {
+              "items": [
                 {
                   "item": "item0001",
                   "quantity": 1
                 }
               ]
-            },
-            "Template": {}
+            }
           }
         }
       }

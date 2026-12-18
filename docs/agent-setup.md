@@ -8,7 +8,7 @@ Ask the creator which environment the world lives on. Most worlds are on product
 
 | Branch | Creator API host | Document version | Machine folder |
 | --- | --- | --- | --- |
-| prod | `https://api.aidungeon.com/creator/v1` | V39 rev 9 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/prod/ |
+| prod | `https://api.aidungeon.com/creator/v1` | V39 rev 14 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/prod/ |
 | beta | `https://api-beta.aidungeon.com/creator/v1` | V39 rev 14 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/beta/ |
 | alpha | `https://api-alpha.aidungeon.com/creator/v1` | V39 rev 18 | https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/ |
 

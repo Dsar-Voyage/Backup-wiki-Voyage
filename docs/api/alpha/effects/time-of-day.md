@@ -40,7 +40,7 @@ Not tested yet: how it interacts with narrated time passing later. [not yet test
 - The band follows the prose: the opening narration sets it (Morning if no time is named), and time does not follow travel distance. Name the time in the opening's first lines. [tested prod v38 2026-12-09] [retest due]
 - There are only seven values; `season` and `weather` are not accepted. [tested prod v38 2026-12-09] [retest due]
 - Pair it with a `day` effect when you also jump the calendar; a clock script killed mid-turn once left the clock about 20 days behind the story. [tested prod v38 2026-12-09] [retest due]
-- The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-17]
+- The `<function1>` value type the validator lists for `day` does not exist for this effect (`value` is one of the seven words). [validator 2026-12-18]
 
 ### Branch notes
 

@@ -499,6 +499,42 @@
    "changes": [
     {
      "added": [
+      "Arc: Name (optional)",
+      "Area: Discovery (optional)",
+      "Area: Secrets (optional)",
+      "GameMode: Description (required)",
+      "GameMode: Name (required)",
+      "NPCType: DamageAffinities (optional)",
+      "NPCType: Description (required)",
+      "NPCType: Name (required)",
+      "Quest: Name (required)",
+      "Realm: Secrets (optional)",
+      "Realm: VisualTags (optional)",
+      "Region: VisualTags (optional)",
+      "StoryStart: Description (required)",
+      "StoryStart: Name (required)",
+      "StoryStart: StartingItems (optional)"
+     ],
+     "area": "Components each record type uses",
+     "removed": []
+    },
+    {
+     "area": "Blank world document",
+     "from": "V39 rev 9",
+     "to": "V39 rev 14"
+    }
+   ],
+   "date": "2026-12-18",
+   "kind": "change",
+   "order": 0,
+   "scope": "prod",
+   "summary": "API 1.5.0-preview, 62 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 14"
+  },
+  {
+   "apiVersion": "1.5.0-preview",
+   "changes": [
+    {
+     "added": [
       "Ability: Description (required)",
       "Ability: Name (required)",
       "Area: Discovery (optional)",
@@ -2602,7 +2638,7 @@
     "WorldLore",
     "WorldVoice"
    ],
-   "document": "V39 rev 9",
+   "document": "V39 rev 14",
    "endpoints": [
     "DELETE /feedback/{id}",
     "DELETE /uploads/{uploadId}",
@@ -3246,15 +3282,20 @@
     "tipSettings"
    ],
    "type_components": [
+    "Arc: Name (optional)",
     "Area: Description (required)",
+    "Area: Discovery (optional)",
     "Area: Name (required)",
     "Area: PlacePaths (optional)",
     "Area: SceneImages (optional)",
+    "Area: Secrets (optional)",
     "Area: VisualTags (optional)",
     "Faction: Description (required)",
     "Faction: Discovery (optional)",
     "Faction: Name (required)",
     "Faction: Secrets (optional)",
+    "GameMode: Description (required)",
+    "GameMode: Name (required)",
     "Location: CircleCollider2D (optional)",
     "Location: Description (required)",
     "Location: DetailGeneration (optional)",
@@ -3266,10 +3307,16 @@
     "Location: Secrets (optional)",
     "Location: Transform (required)",
     "Location: VisualTags (optional)",
+    "NPCType: DamageAffinities (optional)",
+    "NPCType: Description (required)",
+    "NPCType: Name (required)",
     "NarrativeEvent: Name (required)",
+    "Quest: Name (required)",
     "Realm: Description (required)",
     "Realm: Discovery (optional)",
     "Realm: Name (required)",
+    "Realm: Secrets (optional)",
+    "Realm: VisualTags (optional)",
     "Region: Description (required)",
     "Region: Discovery (optional)",
     "Region: FactionPresence (optional)",
@@ -3277,11 +3324,15 @@
     "Region: Name (required)",
     "Region: SceneImages (optional)",
     "Region: Secrets (optional)",
+    "Region: VisualTags (optional)",
     "Resource: Description (optional)",
     "Resource: Name (required)",
     "Skill: Description (required)",
     "Skill: Name (required)",
     "Skill: StartingItems (optional)",
+    "StoryStart: Description (required)",
+    "StoryStart: Name (required)",
+    "StoryStart: StartingItems (optional)",
     "TraitCategory: Description (optional)",
     "TraitCategory: Name (required)",
     "WorldLore: Description (required)",

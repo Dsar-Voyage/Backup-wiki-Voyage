@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-17T23:53:29Z",
+  "last_checked": "2026-12-18T00:48:08Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -318,7 +318,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.currentArea",
-          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > NPC > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
         }
       ],
       "verdict": {
@@ -361,7 +361,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.strt0001.components.StoryStart.locationAreas",
-          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
         }
       ],
       "verdict": {

@@ -144,6 +144,22 @@
           ]
         },
         {
+          "message": "GameMode requires Description.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "GameMode requires Name.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Location requires Description.",
           "branches": [
             "prod",
@@ -176,7 +192,31 @@
           ]
         },
         {
+          "message": "NPCType requires Description.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "NPCType requires Name.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "NarrativeEvent requires Name.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Quest requires Name.",
           "branches": [
             "prod",
             "beta",
@@ -272,6 +312,22 @@
           ]
         },
         {
+          "message": "StoryStart requires Description.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "StoryStart requires Name.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "TraitCategory requires Name.",
           "branches": [
             "prod",
@@ -291,55 +347,6 @@
           "message": "WorldVoice requires Name.",
           "branches": [
             "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "GameMode requires Description.",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "GameMode requires Name.",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "NPCType requires Description.",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "NPCType requires Name.",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Quest requires Name.",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "StoryStart requires Description.",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "StoryStart requires Name.",
-          "branches": [
             "beta",
             "alpha"
           ]
@@ -2266,6 +2273,22 @@
           ]
         },
         {
+          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locationAreas but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locations but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
           "branches": [
             "prod",
@@ -2282,7 +2305,39 @@
           ]
         },
         {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.creationTick but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.escalationLevel but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Arc.0.minQuestsForConclusion but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting number at entities.PrObE001.components.NarrativeEvent.0.turnsActive but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting number at entities.PrObE001.components.Quest.0.creationTick but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2330,6 +2385,30 @@
           ]
         },
         {
+          "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.detailType but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.status but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting one of:\n    \"inactive\"\n    \"active\"\n    \"stopped\"\n    \"completed\"\nat entities.PrObE001.components.NarrativeEvent.0.status but instead got: undefined",
           "branches": [
             "prod",
@@ -2339,6 +2418,38 @@
         },
         {
           "message": "Expecting one of:\n    \"minor\"\n    \"major\"\nat entities.PrObE001.components.Faction.factionType but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.expectedConclusion but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.surfacePremise but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.Arc.0.theme but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.GameMode.0.instructions but instead got: undefined",
           "branches": [
             "prod",
             "beta",
@@ -2402,6 +2513,14 @@
           ]
         },
         {
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.questSource but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting string at entities.PrObE001.components.QuestTrigger.0.0.0.name but instead got: undefined",
           "branches": [
             "prod",
@@ -2434,6 +2553,14 @@
           ]
         },
         {
+          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.storyStart but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
           "branches": [
             "prod",
@@ -2453,20 +2580,6 @@
           "branches": [
             "prod",
             "beta"
-          ]
-        },
-        {
-          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locationAreas but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locations but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
           ]
         },
         {
@@ -2533,55 +2646,6 @@
           ]
         },
         {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.creationTick but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.escalationLevel but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.minQuestsForConclusion but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Quest.0.creationTick but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.status but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.detailType but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.status but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting string at entities.PrObE001.components.Ability.0.0.description but instead got: undefined",
           "branches": [
             "prod",
@@ -2596,45 +2660,10 @@
           ]
         },
         {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.expectedConclusion but instead got: undefined",
+          "message": "Expecting string at entities.PrObE001.components.Quest.0.questLocation but instead got: undefined",
           "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.surfacePremise but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.theme but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.GameMode.0.instructions but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.questSource but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.storyStart but instead got: undefined",
-          "branches": [
-            "beta",
-            "alpha"
+            "prod",
+            "beta"
           ]
         },
         {
@@ -2674,36 +2703,6 @@
           "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Trait.0.requirements but instead got: undefined",
           "branches": [
             "alpha"
-          ]
-        },
-        {
-          "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.immunities but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.resistances but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.vulnerabilities but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locationAreas but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.0.0.locations but instead got: undefined",
-          "branches": [
-            "prod"
           ]
         },
         {
@@ -2752,138 +2751,6 @@
           "message": "Expecting number at entities.PrObE001.components.Ability.0.cooldown but instead got: undefined",
           "branches": [
             "alpha"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.creationTick but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.escalationLevel but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Arc.0.0.minQuestsForConclusion but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting number at entities.PrObE001.components.Quest.0.0.creationTick but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"active\"\n    \"resolved\"\n    \"dormant\"\nat entities.PrObE001.components.Arc.0.0.status but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"basic\"\n    \"detailed\"\nat entities.PrObE001.components.Quest.0.0.detailType but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting one of:\n    \"hidden\"\n    \"planned\"\n    \"available\"\n    \"expired\"\n    \"accepted\"\n    \"completed\"\n    \"abandoned\"\n    \"rejected\"\nat entities.PrObE001.components.Quest.0.0.status but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.expectedConclusion but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.surfacePremise but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Arc.0.0.theme but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.description but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.instructions but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.GameMode.0.0.name but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.name but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questLocation but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.0.questSource but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.Quest.0.questLocation but instead got: undefined",
-          "branches": [
-            "beta"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.description but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.name but instead got: undefined",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.StoryStart.0.0.0.storyStart but instead got: undefined",
-          "branches": [
-            "prod"
           ]
         },
         {
@@ -3362,7 +3229,95 @@
       "article": null,
       "messages": [
         {
+          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > components > Trait > abilities. Allowed IDs: Steady Hands (abil0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > NPC > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > components > NPC > faction. Allowed IDs: Net Menders' Guild (fact0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > components > StartingItems > items > 0 > item. Allowed IDs: Gutting Knife (item0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locations. Allowed IDs: Gullhaven (loc00001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingQuests. Allowed IDs: Fresh Nets (ques0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Invalid traits \"zzZZ9999\" at entities > tcat0001 > components > TraitCategory > traits. Allowed IDs: Sea-Born (trat0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > components > NPC > type. Allowed IDs: Townsfolk (ntyp0001).",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > NPC > worldVoiceId. Allowed IDs: Innkeeper (voic0001).",
           "branches": [
             "prod",
             "beta",
@@ -3378,164 +3333,16 @@
           ]
         },
         {
-          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > components > Trait > abilities. Allowed IDs: Steady Hands (abil0001).",
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > components > Trait > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001).",
           "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > NPC > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > components > NPC > faction. Allowed IDs: Net Menders' Guild (fact0001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > components > StartingItems > items > 0 > item. Allowed IDs: Gutting Knife (item0001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > components > StoryStart > locations. Allowed IDs: Gullhaven (loc00001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > components > StoryStart > startingQuests. Allowed IDs: Fresh Nets (ques0001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > components > NPC > type. Allowed IDs: Townsfolk (ntyp0001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > NPC > worldVoiceId. Allowed IDs: Innkeeper (voic0001).",
-          "branches": [
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Invalid abilities \"zzZZ9999\" at entities > trat0001 > abilities. Allowed IDs: Steady Hands (abil0001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > currentLocation. Allowed IDs: Gullhaven (loc00001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > faction. Allowed IDs: Net Menders' Guild (fact0001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid item \"zzZZ9999\" at entities > strt0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001).",
-          "branches": [
-            "prod"
+            "prod",
+            "beta"
           ]
         },
         {
           "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > components > StartingItems > items > 0 > item. Allowed IDs: Gutting Knife (item0001).",
           "branches": [
             "alpha"
-          ]
-        },
-        {
-          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > components > Trait > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001).",
-          "branches": [
-            "beta"
-          ]
-        },
-        {
-          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid locationAreas \"zzZZ9999\" at entities > strt0001 > locationAreas. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid locations \"zzZZ9999\" at entities > strt0001 > locations. Allowed IDs: Gullhaven (loc00001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid startingPartyNPCs \"zzZZ9999\" at entities > strt0001 > startingPartyNPCs. Allowed IDs: Mara Venn (npc00001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid startingQuests \"zzZZ9999\" at entities > strt0001 > startingQuests. Allowed IDs: Fresh Nets (ques0001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001).",
-          "branches": [
-            "prod"
-          ]
-        },
-        {
-          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > worldVoiceId. Allowed IDs: Innkeeper (voic0001).",
-          "branches": [
-            "prod"
           ]
         }
       ],

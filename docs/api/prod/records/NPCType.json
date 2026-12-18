@@ -6,35 +6,20 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-17T23:53:29Z",
-  "required_fields": [
+  "last_checked": "2026-12-18T00:48:08Z",
+  "required_fields": [],
+  "required_companions": [
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.NPCType.name"
+      "code": "game-state.entity.invariant",
+      "message": "NPCType requires Name.",
+      "path": "$.entities.PrObE001.components.NPCType"
     },
     {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.vulnerabilities but instead got: undefined",
-      "path": "$.entities.PrObE001.components.NPCType.vulnerabilities"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.resistances but instead got: undefined",
-      "path": "$.entities.PrObE001.components.NPCType.resistances"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.immunities but instead got: undefined",
-      "path": "$.entities.PrObE001.components.NPCType.immunities"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
-      "path": "$.entities.PrObE001.components.NPCType.description"
+      "code": "game-state.entity.invariant",
+      "message": "NPCType requires Description.",
+      "path": "$.entities.PrObE001.components.NPCType"
     }
   ],
-  "required_companions": [],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
@@ -43,29 +28,14 @@
     "valid": false,
     "errors": [
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.NPCType.name"
+        "code": "game-state.entity.invariant",
+        "message": "NPCType requires Name.",
+        "path": "$.entities.PrObE001.components.NPCType"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.vulnerabilities but instead got: undefined",
-        "path": "$.entities.PrObE001.components.NPCType.vulnerabilities"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.resistances but instead got: undefined",
-        "path": "$.entities.PrObE001.components.NPCType.resistances"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.immunities but instead got: undefined",
-        "path": "$.entities.PrObE001.components.NPCType.immunities"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
-        "path": "$.entities.PrObE001.components.NPCType.description"
+        "code": "game-state.entity.invariant",
+        "message": "NPCType requires Description.",
+        "path": "$.entities.PrObE001.components.NPCType"
       }
     ],
     "warnings": []
@@ -76,14 +46,14 @@
     "ntyp0001": {
       "id": "ntyp0001",
       "components": {
-        "NPCType": {
-          "name": "Townsfolk",
-          "description": "Ordinary people of the coast.",
-          "vulnerabilities": [],
-          "resistances": [],
-          "immunities": []
+        "NPCType": {},
+        "Template": {},
+        "Name": {
+          "name": "Townsfolk"
         },
-        "Template": {}
+        "Description": {
+          "text": "Ordinary people of the coast."
+        }
       }
     }
   },
@@ -109,7 +79,7 @@
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
           "path": "$.entities.npc00001.components.NPC.type",
-          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > type. Allowed IDs: Townsfolk (ntyp0001)."
+          "message": "Invalid type \"zzZZ9999\" at entities > npc00001 > components > NPC > type. Allowed IDs: Townsfolk (ntyp0001)."
         }
       ],
       "verdict": {
@@ -147,56 +117,7 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [
-        {
-          "component": "NPCType",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.immunities but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.immunities"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.resistances but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.resistances"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.vulnerabilities but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.vulnerabilities"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.description"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.name"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "NPCType requires Description.",
-                "path": "$.entities.PrObE001.components.NPCType"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "NPCType requires Name.",
-                "path": "$.entities.PrObE001.components.NPCType"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],
@@ -204,56 +125,7 @@
       }
     },
     "prod->alpha": {
-      "probes": [
-        {
-          "component": "NPCType",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.immunities but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.immunities"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.resistances but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.resistances"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<string> at entities.PrObE001.components.NPCType.0.0.vulnerabilities but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.vulnerabilities"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.description but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.description"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.NPCType.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.NPCType.name"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "NPCType requires Description.",
-                "path": "$.entities.PrObE001.components.NPCType"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "NPCType requires Name.",
-                "path": "$.entities.PrObE001.components.NPCType"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],
