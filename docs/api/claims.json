@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2694,
-    "validator": 3081,
+    "validator": 3083,
     "official": 939,
     "patch": 302,
     "survey": 186,
@@ -76375,6 +76375,17 @@
       "retest_due": true
     },
     {
+      "page": "prod/records/DamageAffinities.html",
+      "item": "DamageAffinities",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-18",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "prod/records/Description.html",
       "item": "Description",
       "section": "What it is",
@@ -78765,6 +78776,17 @@
       "item": "Secrets",
       "section": "Branch notes (alpha)",
       "text": "- alpha: `Secrets.text` on places and factions (revisions 2 and 3).",
+      "evidence": "validator",
+      "date": "2026-12-18",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "prod/records/StartingItems.html",
+      "item": "StartingItems",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
       "evidence": "validator",
       "date": "2026-12-18",
       "branch": "alpha",

@@ -2,7 +2,7 @@
 id: component/StartingItems
 kind: component
 title: "StartingItems"
-branches: [beta, alpha]
+branches: [prod, beta, alpha]
 status: recheck
 tested: none
 updated: 2026-12-14

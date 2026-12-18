@@ -1565,6 +1565,11 @@
     "kind": "Companion component"
   },
   {
+    "title": "DamageAffinities",
+    "url": "../../prod/records/DamageAffinities.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "Description",
     "url": "../../prod/records/Description.html",
     "kind": "Companion component"
@@ -1622,6 +1627,11 @@
   {
     "title": "Secrets",
     "url": "../../prod/records/Secrets.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "StartingItems",
+    "url": "../../prod/records/StartingItems.html",
     "kind": "Companion component"
   },
   {

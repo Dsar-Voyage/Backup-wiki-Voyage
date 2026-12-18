@@ -2,7 +2,7 @@
 id: component/DamageAffinities
 kind: component
 title: "DamageAffinities"
-branches: [beta, alpha]
+branches: [prod, beta, alpha]
 status: recheck
 tested: none
 updated: 2026-12-14

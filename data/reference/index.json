@@ -65,6 +65,7 @@
    "slug": "damage-affinities",
    "title": "DamageAffinities",
    "branches": [
+    "prod",
     "beta",
     "alpha"
    ],
@@ -568,6 +569,7 @@
    "slug": "starting-items",
    "title": "StartingItems",
    "branches": [
+    "prod",
     "beta",
     "alpha"
    ],
