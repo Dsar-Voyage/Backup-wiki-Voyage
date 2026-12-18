@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-18T08:00:05Z",
+  "last_checked": "2026-12-18T11:00:08Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -325,9 +325,9 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 2140,
+        "count": 2143,
         "types": {
-          "array": 2140
+          "array": 2143
         }
       },
       "conditions[].eventId": {
@@ -343,9 +343,9 @@
         }
       },
       "conditions[].key": {
-        "count": 2893,
+        "count": 2901,
         "types": {
-          "string": 2893
+          "string": 2901
         }
       },
       "conditions[].npc": {
@@ -355,15 +355,15 @@
         }
       },
       "conditions[].operator": {
-        "count": 5357,
+        "count": 5365,
         "types": {
-          "string": 5357
+          "string": 5365
         }
       },
       "conditions[].query": {
-        "count": 109,
+        "count": 110,
         "types": {
-          "string": 109
+          "string": 110
         }
       },
       "conditions[].questId": {
@@ -379,23 +379,23 @@
         }
       },
       "conditions[].type": {
-        "count": 5466,
+        "count": 5475,
         "types": {
-          "string": 5466
+          "string": 5475
         }
       },
       "conditions[].value": {
-        "count": 5357,
+        "count": 5365,
         "types": {
           "number": 1527,
           "string": 2561,
-          "boolean": 1269
+          "boolean": 1277
         }
       },
       "effects": {
-        "count": 2140,
+        "count": 2143,
         "types": {
-          "array": 2140
+          "array": 2143
         }
       },
       "effects[].eventId": {
@@ -417,33 +417,33 @@
         }
       },
       "effects[].key": {
-        "count": 1409,
+        "count": 1410,
         "types": {
-          "string": 1409
+          "string": 1410
         }
       },
       "effects[].location": {
-        "count": 40,
+        "count": 43,
         "types": {
-          "string": 40
+          "string": 43
         }
       },
       "effects[].npc": {
-        "count": 282,
+        "count": 285,
         "types": {
-          "string": 282
+          "string": 285
         }
       },
       "effects[].operation": {
-        "count": 31,
+        "count": 34,
         "types": {
-          "string": 31
+          "string": 34
         }
       },
       "effects[].operator": {
-        "count": 2218,
+        "count": 2219,
         "types": {
-          "string": 2218
+          "string": 2219
         }
       },
       "effects[].quantity": {
@@ -465,23 +465,23 @@
         }
       },
       "effects[].type": {
-        "count": 3665,
+        "count": 3669,
         "types": {
-          "string": 3665
+          "string": 3669
         }
       },
       "effects[].value": {
-        "count": 2218,
+        "count": 2219,
         "types": {
           "number": 365,
           "string": 1341,
-          "boolean": 512
+          "boolean": 513
         }
       },
       "name": {
-        "count": 2140,
+        "count": 2143,
         "types": {
-          "string": 2140
+          "string": 2143
         }
       },
       "phase": {
@@ -491,9 +491,9 @@
         }
       },
       "recurring": {
-        "count": 2140,
+        "count": 2143,
         "types": {
-          "boolean": 2140
+          "boolean": 2143
         }
       },
       "scope": {
@@ -506,14 +506,14 @@
         }
       },
       "script": {
-        "count": 1205,
+        "count": 1208,
         "types": {
-          "string": 1205
+          "string": 1208
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2140
+    "record_count": 2143
   },
   "differences": {
     "prod->beta": {

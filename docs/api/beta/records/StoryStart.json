@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-18T08:00:05Z",
+  "last_checked": "2026-12-18T11:00:08Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -357,50 +357,50 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "isDefault": {
-        "count": 117,
+        "count": 118,
         "types": {
-          "boolean": 117
+          "boolean": 118
         }
       },
       "locationAreas": {
-        "count": 117,
+        "count": 118,
         "types": {
-          "array": 117
+          "array": 118
         }
       },
       "locations": {
-        "count": 117,
+        "count": 118,
         "types": {
-          "array": 117
+          "array": 118
         }
       },
       "questGenerationGuidance": {
-        "count": 116,
+        "count": 117,
         "types": {
-          "string": 116
+          "string": 117
         }
       },
       "startingPartyNPCs": {
-        "count": 114,
-        "types": {
-          "array": 114
-        }
-      },
-      "startingQuests": {
         "count": 115,
         "types": {
           "array": 115
         }
       },
-      "storyStart": {
-        "count": 117,
+      "startingQuests": {
+        "count": 116,
         "types": {
-          "string": 117
+          "array": 116
+        }
+      },
+      "storyStart": {
+        "count": 118,
+        "types": {
+          "string": 118
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 117
+    "record_count": 118
   },
   "differences": {
     "prod->beta": {

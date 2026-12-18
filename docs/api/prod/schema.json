@@ -611,11 +611,11 @@
         "properties": {
           "isDefault": {
             "type": "boolean",
-            "x-seen-in": 117
+            "x-seen-in": 118
           },
           "locationAreas": {
             "type": "array",
-            "x-seen-in": 117,
+            "x-seen-in": 118,
             "items": {
               "type": "string",
               "description": "A record id (Area)."
@@ -623,7 +623,7 @@
           },
           "locations": {
             "type": "array",
-            "x-seen-in": 117,
+            "x-seen-in": 118,
             "description": "Empty = chance (the `Random` start opened in an arbitrary region).",
             "items": {
               "type": "string",
@@ -632,11 +632,11 @@
           },
           "questGenerationGuidance": {
             "type": "string",
-            "x-seen-in": 116
+            "x-seen-in": 117
           },
           "startingPartyNPCs": {
             "type": "array",
-            "x-seen-in": 114,
+            "x-seen-in": 115,
             "items": {
               "type": "string",
               "description": "A record id (NPC)."
@@ -644,7 +644,7 @@
           },
           "startingQuests": {
             "type": "array",
-            "x-seen-in": 115,
+            "x-seen-in": 116,
             "items": {
               "type": "string",
               "description": "A record id (Quest)."
@@ -652,7 +652,7 @@
           },
           "storyStart": {
             "type": "string",
-            "x-seen-in": 117,
+            "x-seen-in": 118,
             "description": "Guidance for the opening the AI writes."
           }
         },
@@ -1111,7 +1111,7 @@
           },
           "name": {
             "type": "string",
-            "x-seen-in": 2140
+            "x-seen-in": 2143
           },
           "phase": {
             "type": "string",
@@ -1120,7 +1120,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2140
+            "x-seen-in": 2143
           },
           "scope": {
             "type": "string",
@@ -1132,7 +1132,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1205,
+            "x-seen-in": 1208,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },
