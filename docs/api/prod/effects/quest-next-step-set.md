@@ -1,6 +1,6 @@
 # Trigger effect `quest-next-step-set` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## quest-next-step-set
 
@@ -35,12 +35,12 @@ Not tested yet: `source: "narrative-event"` on a quest, and the effect without `
 ### Pitfalls
 
 - The probe lists `source` as required (not tested without it). Use `objective` for steps from a quest objective, `narrative-event` for steps owned by an event. [tested prod v38 2026-12-09] [retest due]
-- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-18]
+- A quest id that does not exist is only a warning (`game-state.invariant.invalid-reference`). [validator 2026-12-19]
 - Without a quest, use `party-next-step-set`. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-18]
+Same shape on prod, beta and alpha. [validator 2026-12-19]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (required fields and enum).

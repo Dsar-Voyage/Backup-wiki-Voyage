@@ -1,6 +1,6 @@
 # Record `TraitCategory` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## TraitCategory
 
@@ -70,17 +70,17 @@ Not tested yet: `maxSelections` enforcement for subcategories, skip of empty cat
 
 ### Pitfalls
 
-- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-18]
+- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-19]
 - A category with all traits locked by `unlockedBy` appears only once something unlocks it. [not yet tested]
 - Keep `traits` ids exact; broken ids are warnings only. [not yet tested]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-18]
+- Same on all branches. [validator 2026-12-19]
 
 Evidence:
 - Validator: empty TraitCategory, starter world cases, Dec 8, 2026; survey 32 categories (10 with `subcategories`).
 - Oct 2026 creator test (character-creation article); field notes.
 - Patch notes: Beta Jul 27, Aug 3; Prod Sep 28; Alpha Jul 8, 2026.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-18). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-19). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

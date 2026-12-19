@@ -1,6 +1,6 @@
 # Record `WorldVoice` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## WorldVoice
 
@@ -74,7 +74,7 @@ Not tested yet: `tags` matching of generated characters, `exact:` voice tags, th
 ### Pitfalls
 
 - Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37). [tested v37] [retest due]
-- Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches. [validator 2026-12-18]
+- Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches. [validator 2026-12-19]
 - A voice mix-up (goblin voice for a human) in large worlds was fixed in Prod Dec 5. [not yet tested]
 
 ### Branch notes
@@ -86,4 +86,4 @@ Evidence:
 - Live play: one large world, Oct 2026 (voices article). Field notes.
 - Patch notes: Prod 2.64.0 Dec 5, Beta Dec 4, Alpha Dec 3 and Dec 7, 2026.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-18). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-19). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

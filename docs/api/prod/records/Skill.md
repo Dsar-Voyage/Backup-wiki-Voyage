@@ -1,6 +1,6 @@
 # Record `Skill` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Skill
 
@@ -67,7 +67,7 @@ Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled`
 
 ### Branch notes
 
-- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-18]
+- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-19]
 
 Evidence:
 - Validator: empty Skill and 107 skill-check cases, Dec 8, 2026, all branches; blank-world skeleton; survey 250 records.
@@ -75,4 +75,4 @@ Evidence:
 - Patch notes: Beta Jun 5, Jun 12; Prod Sep 28, Nov 17; Alpha Nov 13, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 4, 10: trigger-raised skill is trained; only authored skills offered.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-18). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-19). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

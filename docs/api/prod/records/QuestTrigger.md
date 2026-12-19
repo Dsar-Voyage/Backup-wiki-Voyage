@@ -1,6 +1,6 @@
 # Record `QuestTrigger` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## QuestTrigger
 
@@ -21,7 +21,7 @@ A quest trigger is a rule that moves a quest forward: conditions on one side, ef
 
 ### Shape
 
-The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-18]
+The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-19]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -54,18 +54,18 @@ Tested as a record once (round 6, below). The effects it carries (`quest-accept`
 
 ### Pitfalls
 
-- Missing `Template` fails as an unowned entity. [validator 2026-12-18]
-- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-18]
+- Missing `Template` fails as an unowned entity. [validator 2026-12-19]
+- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-19]
 - Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested prod v38 2026-12-09] [retest due]
 - Saving from an older layout once stored quest triggers empty. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-18]
+- Same on all branches. [validator 2026-12-19]
 
 Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.
 - Wiki quests-and-arcs; field notes (server rewrites).
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M2 step 14: lose-game from a QuestTrigger.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-18). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-19). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

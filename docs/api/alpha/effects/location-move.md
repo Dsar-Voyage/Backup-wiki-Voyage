@@ -1,6 +1,6 @@
 # Trigger effect `location-move` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-18 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## location-move
 
@@ -43,10 +43,10 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Far from the region center:** the validator warns `invalid-map` when a location is more than 50 units from the region's center. [validator 2026-12-18]
-- **A name instead of an id** (the alpha note's example uses a display name): warning "references missing locations". Use the id. [validator 2026-12-18]
-- **Missing region id:** warning "references missing regions". [validator 2026-12-18]
-- There is no `region-move` or `area-move`; both fail as unknown types. [validator 2026-12-18]
+- **Far from the region center:** the validator warns `invalid-map` when a location is more than 50 units from the region's center. [validator 2026-12-19]
+- **A name instead of an id** (the alpha note's example uses a display name): warning "references missing locations". Use the id. [validator 2026-12-19]
+- **Missing region id:** warning "references missing regions". [validator 2026-12-19]
+- There is no `region-move` or `area-move`; both fail as unknown types. [validator 2026-12-19]
 - A trigger that needs none of `x`, `y`, `region` is rejected by the shape. [tested alpha v39 2026-12-09] [retest due]
 - **Action text that sounds like travel** ("drifts downstream", "sails on") makes the engine move the party itself before triggers run, which can take the party off the moving location. Key the move on a neutral action or a story beat. [tested alpha v39 2026-12-09] [retest due]
 - **Moving a location alone does not discover its new region** (alpha, party not aboard). Add a `known-entity` effect for the region if the player should see it. [tested alpha]
