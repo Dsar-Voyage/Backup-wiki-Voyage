@@ -256,6 +256,10 @@ NAMED_MOVES = {
     # optional `StartingItems`, `DamageAffinities`")
     'Ability': (('name', 'Name', 'name'), ('description', 'Description', 'text')),
     'Trait': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('startingItems', 'StartingItems', 'items')),
+    # alpha 2026-12-19, revision 24 (agent guide: "`QuestTrigger`: required `Name`", "`TriggerDefinition`: required `Name`";
+    # validator: "TriggerDefinition requires Name.")
+    'TriggerDefinition': (('name', 'Name', 'name'),),
+    'QuestTrigger': (('name', 'Name', 'name'),),
 }
 
 
