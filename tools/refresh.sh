@@ -53,6 +53,6 @@ step() { echo "-- $*"; "$PY" -X utf8 "$@" || { echo "FAILED: $*"; exit 1; }; }
     git diff --cached --stat -- sources skeleton data | tail -1
     step tools/scan_staged.py
     git commit -q -m "Daily refresh $(date -u +%Y-%m-%d): official sources, validator results or release posts changed" \
-      -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin HEAD:main && echo "pushed"
+      -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" && git push -q origin HEAD:main && echo "pushed"
   fi
 } >> work/logs/refresh.log 2>&1
