@@ -6,21 +6,25 @@
   "Area": 1986,
   "CircleCollider2D": 340,
   "DamageAffinities": 253,
-  "Description": 9521,
+  "Description": 9927,
   "DetailGeneration": 341,
   "Discovery": 1094,
+  "Equipment": 355,
   "Faction": 134,
   "FactionPresence": 457,
   "GameMode": 16,
+  "Image": 87,
+  "ItemBonuses": 157,
   "ItemDefinition": 406,
+  "ItemImage": 406,
   "Location": 341,
   "NPC": 1034,
   "NPCLevelRange": 444,
   "NPCType": 99,
-  "Name": 10542,
+  "Name": 13648,
   "NarrativeEvent": 299,
   "Objective": 67,
-  "Order": 13071,
+  "Order": 13131,
   "Place": 3129,
   "PlacePaths": 1976,
   "PremadeCharacter": 103,
@@ -34,11 +38,11 @@
   "Skill": 250,
   "StartingItems": 281,
   "StoryStart": 118,
-  "Template": 9873,
+  "Template": 9933,
   "Trait": 2910,
   "TraitCategory": 32,
   "Transform": 341,
-  "TriggerDefinition": 2143,
+  "TriggerDefinition": 2203,
   "VisualTags": 244,
   "WorldLore": 555,
   "WorldVoice": 294
@@ -46,18 +50,18 @@
  "component_sets": {
   "Description+Name+Order+Template+Trait": 2575,
   "Ability+Description+Name+Order+Template": 2278,
-  "Order+Template+TriggerDefinition": 2143,
+  "Name+Order+Template+TriggerDefinition": 2203,
   "Area+Description+Name+Place+PlacePaths+SceneImages": 1566,
   "NPC+Order": 1034,
   "Description+Name+Order+WorldLore": 555,
-  "Order+QuestTrigger+Template": 497,
+  "Name+Order+QuestTrigger+Template": 497,
   "Name+Order+Quest+Template": 421,
-  "ItemDefinition+Order+Template": 406,
   "Description+Discovery+Name+Order+Place+Region+SceneImages": 351,
   "Area+Description+Name+Order+Place+PlacePaths+SceneImages": 330,
   "Name+NarrativeEvent+Order+Template": 299,
   "Name+Order+Template+WorldVoice": 294,
   "Description+Name+Order+Skill+Template": 250,
+  "Description+Equipment+ItemDefinition+ItemImage+Name+Order+Template": 188,
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 187,
   "Description+Name+Order+StartingItems+Template+Trait": 153,
   "Description+Discovery+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 142,
@@ -65,24 +69,29 @@
   "DamageAffinities+Description+Name+Order+Template+Trait": 134,
   "Description+Name+Order+Place+Region+SceneImages": 112,
   "Order+PremadeCharacter+Template": 103,
+  "Description+Equipment+ItemBonuses+ItemDefinition+ItemImage+Name+Order+Template": 97,
   "Description+Name+Order+StartingItems+StoryStart+Template": 80,
   "Area+Description+Name+Place+PlacePaths": 79,
   "DamageAffinities+Description+NPCType+Name+Order+Template": 71,
   "Objective": 67,
   "Description+FactionPresence+Name+Order+Place+Region+SceneImages+Secrets": 66,
+  "Description+Equipment+Image+ItemBonuses+ItemDefinition+ItemImage+Name+Order+Template": 60,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 57,
   "DamageAffinities+Description+Name+Order+StartingItems+Template+Trait": 48,
   "Description+Discovery+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 45,
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+Name+Order+Place+SceneImages+Secrets+Transform": 40,
   "Description+Name+Order+StoryStart+Template": 38,
   "Description+Discovery+Name+Order+Place+Realm": 36,
+  "Description+ItemDefinition+ItemImage+Name+Order+Template": 34,
   "Description+Name+Order+Template+TraitCategory": 32,
   "Description+NPCType+Name+Order+Template": 28,
   "Description+Discovery+Name+Order+Place+Region+SceneImages+Secrets": 24,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+SceneImages+Secrets+Transform": 24,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+Secrets+Transform": 24,
+  "Description+Image+ItemDefinition+ItemImage+Name+Order+Template": 17,
   "Description+GameMode+Name+Order+Template": 16,
   "Description+Discovery+FactionPresence+Name+Order+Place+Region+SceneImages": 11,
+  "Description+Equipment+Image+ItemDefinition+ItemImage+Name+Order+Template": 10,
   "Area+Description+Name+Place": 8,
   "Name+Order+Resource+Template": 7,
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform": 7,
@@ -164,9 +173,9 @@
   },
   "Description": {
    "text": {
-    "count": 9521,
+    "count": 9927,
     "types": {
-     "string": 9521
+     "string": 9927
     }
    }
   },
@@ -193,6 +202,14 @@
     "count": 1094,
     "types": {
      "boolean": 1094
+    }
+   }
+  },
+  "Equipment": {
+   "slot": {
+    "count": 355,
+    "types": {
+     "string": 355
     }
    }
   },
@@ -249,11 +266,12 @@
     }
    }
   },
-  "ItemDefinition": {
+  "Image": {},
+  "ItemBonuses": {
    "bonuses": {
-    "count": 406,
+    "count": 157,
     "types": {
-     "array": 406
+     "array": 157
     }
    },
    "bonuses[].type": {
@@ -273,29 +291,13 @@
     "types": {
      "string": 218
     }
-   },
+   }
+  },
+  "ItemDefinition": {
    "category": {
     "count": 406,
     "types": {
      "string": 406
-    }
-   },
-   "description": {
-    "count": 406,
-    "types": {
-     "string": 406
-    }
-   },
-   "name": {
-    "count": 406,
-    "types": {
-     "string": 406
-    }
-   },
-   "slot": {
-    "count": 355,
-    "types": {
-     "string": 355
     }
    },
    "tier": {
@@ -305,6 +307,7 @@
     }
    }
   },
+  "ItemImage": {},
   "Location": {
    "entryAreaId": {
     "count": 325,
@@ -466,9 +469,9 @@
   "NPCType": {},
   "Name": {
    "name": {
-    "count": 10542,
+    "count": 13648,
     "types": {
-     "string": 10542
+     "string": 13648
     }
    }
   },
@@ -524,9 +527,9 @@
   "Objective": {},
   "Order": {
    "order": {
-    "count": 13071,
+    "count": 13131,
     "types": {
-     "number": 13071
+     "number": 13131
     }
    }
   },
@@ -674,9 +677,9 @@
     }
    },
    "conditions[].type": {
-    "count": 498,
+    "count": 499,
     "types": {
-     "string": 498
+     "string": 499
     }
    },
    "effects": {
@@ -701,12 +704,6 @@
      "quest-init": 61,
      "quest-objective-reveal": 48,
      "quest-objective-complete": 25
-    }
-   },
-   "name": {
-    "count": 497,
-    "types": {
-     "string": 497
     }
    },
    "recurring": {
@@ -1112,9 +1109,9 @@
   },
   "TriggerDefinition": {
    "conditions": {
-    "count": 2143,
+    "count": 2203,
     "types": {
-     "array": 2143
+     "array": 2203
     }
    },
    "conditions[].eventId": {
@@ -1130,9 +1127,9 @@
     }
    },
    "conditions[].key": {
-    "count": 2899,
+    "count": 3031,
     "types": {
-     "string": 2899
+     "string": 3031
     }
    },
    "conditions[].npc": {
@@ -1142,9 +1139,9 @@
     }
    },
    "conditions[].operator": {
-    "count": 5364,
+    "count": 5633,
     "types": {
-     "string": 5364
+     "string": 5633
     }
    },
    "conditions[].query": {
@@ -1166,23 +1163,23 @@
     }
    },
    "conditions[].type": {
-    "count": 5474,
+    "count": 5743,
     "types": {
-     "string": 5474
+     "string": 5743
     }
    },
    "conditions[].value": {
-    "count": 5364,
+    "count": 5633,
     "types": {
-     "number": 1527,
-     "string": 2562,
-     "boolean": 1275
+     "number": 1665,
+     "string": 2694,
+     "boolean": 1274
     }
    },
    "effects": {
-    "count": 2143,
+    "count": 2203,
     "types": {
-     "array": 2143
+     "array": 2203
     }
    },
    "effects[].eventId": {
@@ -1192,9 +1189,9 @@
     }
    },
    "effects[].instruction": {
-    "count": 919,
+    "count": 1048,
     "types": {
-     "string": 919
+     "string": 1048
     }
    },
    "effects[].item": {
@@ -1204,9 +1201,9 @@
     }
    },
    "effects[].key": {
-    "count": 1410,
+    "count": 1434,
     "types": {
-     "string": 1410
+     "string": 1434
     }
    },
    "effects[].location": {
@@ -1228,9 +1225,9 @@
     }
    },
    "effects[].operator": {
-    "count": 2219,
+    "count": 2246,
     "types": {
-     "string": 2219
+     "string": 2246
     }
    },
    "effects[].quantity": {
@@ -1252,23 +1249,17 @@
     }
    },
    "effects[].type": {
-    "count": 3669,
+    "count": 3825,
     "types": {
-     "string": 3669
+     "string": 3825
     }
    },
    "effects[].value": {
-    "count": 2219,
+    "count": 2246,
     "types": {
-     "number": 365,
+     "number": 390,
      "string": 1341,
-     "boolean": 513
-    }
-   },
-   "name": {
-    "count": 2143,
-    "types": {
-     "string": 2143
+     "boolean": 515
     }
    },
    "phase": {
@@ -1278,24 +1269,24 @@
     }
    },
    "recurring": {
-    "count": 2143,
+    "count": 2203,
     "types": {
-     "boolean": 2143
+     "boolean": 2203
     }
    },
    "scope": {
-    "count": 298,
+    "count": 301,
     "types": {
-     "string": 298
+     "string": 301
     },
     "values": {
-     "player": 298
+     "player": 301
     }
    },
    "script": {
-    "count": 1208,
+    "count": 1268,
     "types": {
-     "string": 1208
+     "string": 1268
     }
    }
   },

@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-19T08:00:03Z",
+  "last_checked": "2026-12-21T23:22:01Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -89,9 +89,9 @@
         }
       },
       "conditions[].type": {
-        "count": 498,
+        "count": 499,
         "types": {
-          "string": 498
+          "string": 499
         }
       },
       "effects": {
@@ -136,7 +136,51 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "QuestTrigger",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.QuestTrigger.0.0.0.conditions but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.conditions"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.QuestTrigger.0.0.0.effects but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.effects"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.QuestTrigger.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "QuestTrigger requires Name.",
+                "path": "$.entities.PrObE001.components.QuestTrigger"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.QuestTrigger.0.conditions but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.conditions"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.QuestTrigger.0.effects but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.effects"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],
@@ -144,7 +188,51 @@
       }
     },
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "QuestTrigger",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.QuestTrigger.0.0.0.conditions but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.conditions"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.QuestTrigger.0.0.0.effects but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.effects"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.QuestTrigger.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "QuestTrigger requires Name.",
+                "path": "$.entities.PrObE001.components.QuestTrigger"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.QuestTrigger.0.conditions but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.conditions"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.QuestTrigger.0.effects but instead got: undefined",
+                "path": "$.entities.PrObE001.components.QuestTrigger.effects"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

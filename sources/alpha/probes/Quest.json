@@ -9,11 +9,6 @@
     },
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
-      "path": "$.entities.PrObE001.components.Quest.destination"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
       "message": "Expecting number at entities.PrObE001.components.Quest.0.creationTick but instead got: undefined",
       "path": "$.entities.PrObE001.components.Quest.creationTick"
     },

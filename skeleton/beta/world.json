@@ -193,7 +193,6 @@
         "id": "social_npc_shared_activity",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_shared_activity",
             "recurring": true,
             "conditions": [
               {
@@ -211,6 +210,9 @@
           "Order": {
             "order": 0
           },
+          "Name": {
+            "name": "social_npc_shared_activity"
+          },
           "Template": {}
         }
       },
@@ -218,7 +220,6 @@
         "id": "social_npc_celebration_or_toast",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_celebration_or_toast",
             "recurring": true,
             "conditions": [
               {
@@ -236,6 +237,9 @@
           "Order": {
             "order": 1
           },
+          "Name": {
+            "name": "social_npc_celebration_or_toast"
+          },
           "Template": {}
         }
       },
@@ -243,7 +247,6 @@
         "id": "social_npc_quiet_companionship",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_quiet_companionship",
             "recurring": true,
             "conditions": [
               {
@@ -261,6 +264,9 @@
           "Order": {
             "order": 2
           },
+          "Name": {
+            "name": "social_npc_quiet_companionship"
+          },
           "Template": {}
         }
       },
@@ -268,7 +274,6 @@
         "id": "social_npc_banter_or_gossip",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_banter_or_gossip",
             "recurring": true,
             "conditions": [
               {
@@ -286,6 +291,9 @@
           "Order": {
             "order": 3
           },
+          "Name": {
+            "name": "social_npc_banter_or_gossip"
+          },
           "Template": {}
         }
       },
@@ -293,7 +301,6 @@
         "id": "social_npc_personal_conversation",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_personal_conversation",
             "recurring": true,
             "conditions": [
               {
@@ -311,6 +318,9 @@
           "Order": {
             "order": 4
           },
+          "Name": {
+            "name": "social_npc_personal_conversation"
+          },
           "Template": {}
         }
       },
@@ -318,7 +328,6 @@
         "id": "social_npc_receive_kindness",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_receive_kindness",
             "recurring": true,
             "conditions": [
               {
@@ -336,6 +345,9 @@
           "Order": {
             "order": 5
           },
+          "Name": {
+            "name": "social_npc_receive_kindness"
+          },
           "Template": {}
         }
       },
@@ -343,7 +355,6 @@
         "id": "social_npc_support_or_advice",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_support_or_advice",
             "recurring": true,
             "conditions": [
               {
@@ -361,6 +372,9 @@
           "Order": {
             "order": 6
           },
+          "Name": {
+            "name": "social_npc_support_or_advice"
+          },
           "Template": {}
         }
       },
@@ -368,7 +382,6 @@
         "id": "social_npc_apology_and_repair",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_apology_and_repair",
             "recurring": true,
             "conditions": [
               {
@@ -386,6 +399,9 @@
           "Order": {
             "order": 7
           },
+          "Name": {
+            "name": "social_npc_apology_and_repair"
+          },
           "Template": {}
         }
       },
@@ -393,7 +409,6 @@
         "id": "social_npc_greeting_or_introduction",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_greeting_or_introduction",
             "recurring": true,
             "conditions": [
               {
@@ -410,6 +425,9 @@
           },
           "Order": {
             "order": 8
+          },
+          "Name": {
+            "name": "social_npc_greeting_or_introduction"
           },
           "Template": {}
         }
@@ -1783,7 +1801,7 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 14
+    "compatibilityRevision": 24
   },
   "creationNotes": "",
   "worldNotes": ""

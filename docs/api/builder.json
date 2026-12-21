@@ -6603,6 +6603,30 @@
             }
           }
         ],
+        "location-image-variant-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "location-image-variant-clear"
+            }
+          }
+        ],
+        "location-image-variant-set": [
+          {
+            "fields": [
+              {
+                "name": "variantKey",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "location-image-variant-set",
+              "variantKey": "x"
+            }
+          }
+        ],
         "location-move": [
           {
             "fields": [

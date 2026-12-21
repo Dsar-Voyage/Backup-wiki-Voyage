@@ -182,6 +182,51 @@
       ]
     },
     {
+      "type": "location-image-variant-clear",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"location-image-variant-clear\" }"
+      ],
+      "completed": false,
+      "message": null,
+      "bare_valid": true,
+      "examples": [
+        {
+          "entry": {
+            "type": "location-image-variant-clear"
+          },
+          "valid": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "type": "location-image-variant-set",
+      "accepted": true,
+      "shapes": [
+        "{ type: \"location-image-variant-set\", variantKey: string }"
+      ],
+      "completed": false,
+      "message": null,
+      "bare_valid": false,
+      "examples": [
+        {
+          "entry": {
+            "type": "location-image-variant-set",
+            "variantKey": "x"
+          },
+          "valid": false,
+          "notes": [
+            {
+              "severity": "error",
+              "code": "location-image-variants.trigger-variant-missing",
+              "message": "Trigger container \"trig0001\" sets image variant \"x\", which is not in settings/locations.json imageVariants or the built-in day/night."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "location-move",
       "accepted": true,
       "shapes": [

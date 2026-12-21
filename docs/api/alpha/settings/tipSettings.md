@@ -1,6 +1,6 @@
 # World setting `tipSettings` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-21 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## tipSettings
 
@@ -67,7 +67,7 @@ Official default [official]:
   "Try different damage types to discover enemies' weaknesses!",
   "Healing actions use the same success strength as attacks; stronger successful outcomes heal more.",
   "Your equipment's damage bonus increases overall damage by 10% per point.",
-  "Equipped items with an armor stat reduce incoming damage linearly: 1000 armor grants 90% damage reduction.",
+  "Equipped items with an armor stat reduce incoming damage linearly: 900 armor grants 90% damage reduction.",
   "Want a quest? Try asking an NPC about their problems!",
   "Most places and characters you meet have secrets to uncover: get exploring!",
   "Your Journal contains a wealth of information about the world's people, places and ideas.",
@@ -94,8 +94,8 @@ Official default [official]:
 
 ### Shape
 
-- The validator checks types only. An empty list, 500 tips, a single 60,000-character tip, an interval of 0 or -1, and a minimum above the maximum all validated. [validator 2026-12-19]
-- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-19]
+- The validator checks types only. An empty list, 500 tips, a single 60,000-character tip, an interval of 0 or -1, and a minimum above the maximum all validated. [validator 2026-12-21]
+- An unknown field is a `game-state.schema.unknown-field` warning. [validator 2026-12-21]
 - Survey: both worlds per branch carry every field. [survey]
 
 ```json
@@ -119,8 +119,8 @@ Not tested yet. Patch notes only: tips stay off unless enabled (Prod Oct 19); tu
 ### Pitfalls
 
 - **Tips never show**: `tipDisplayEnabled` is `false` by default, and a player may also have tips off. [not yet tested]
-- **Impossible values** (minimum above maximum, interval 0) validate; the engine's reaction is unknown. [validator 2026-12-19]
-- **Removing a field** is an error; send all five. [validator 2026-12-19]
+- **Impossible values** (minimum above maximum, interval 0) validate; the engine's reaction is unknown. [validator 2026-12-21]
+- **Removing a field** is an error; send all five. [validator 2026-12-21]
 
 ### Branch notes
 

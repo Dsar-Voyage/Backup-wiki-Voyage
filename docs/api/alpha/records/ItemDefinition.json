@@ -6,30 +6,26 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-19T08:00:07Z",
+  "last_checked": "2026-12-21T23:22:09Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.ItemDefinition.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
       "path": "$.entities.PrObE001.components.ItemDefinition.category"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
-      "path": "$.entities.PrObE001.components.ItemDefinition.description"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
-      "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
     }
   ],
-  "required_companions": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "ItemDefinition requires Name.",
+      "path": "$.entities.PrObE001.components.ItemDefinition"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "ItemDefinition requires Description.",
+      "path": "$.entities.PrObE001.components.ItemDefinition"
+    }
+  ],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
@@ -39,23 +35,18 @@
     "errors": [
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.ItemDefinition.name"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+        "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
         "path": "$.entities.PrObE001.components.ItemDefinition.category"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
-        "path": "$.entities.PrObE001.components.ItemDefinition.description"
+        "code": "game-state.entity.invariant",
+        "message": "ItemDefinition requires Name.",
+        "path": "$.entities.PrObE001.components.ItemDefinition"
       },
       {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
-        "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
+        "code": "game-state.entity.invariant",
+        "message": "ItemDefinition requires Description.",
+        "path": "$.entities.PrObE001.components.ItemDefinition"
       }
     ],
     "warnings": []
@@ -173,52 +164,10 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "bonuses": {
-        "count": 406,
-        "types": {
-          "array": 406
-        }
-      },
-      "bonuses[].type": {
-        "count": 218,
-        "types": {
-          "string": 218
-        }
-      },
-      "bonuses[].value": {
-        "count": 218,
-        "types": {
-          "number": 218
-        }
-      },
-      "bonuses[].variable": {
-        "count": 218,
-        "types": {
-          "string": 218
-        }
-      },
       "category": {
         "count": 406,
         "types": {
           "string": 406
-        }
-      },
-      "description": {
-        "count": 406,
-        "types": {
-          "string": 406
-        }
-      },
-      "name": {
-        "count": 406,
-        "types": {
-          "string": 406
-        }
-      },
-      "slot": {
-        "count": 355,
-        "types": {
-          "string": 355
         }
       },
       "tier": {
@@ -233,7 +182,56 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "ItemDefinition",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.category"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "ItemDefinition requires Description.",
+                "path": "$.entities.PrObE001.components.ItemDefinition"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "ItemDefinition requires Name.",
+                "path": "$.entities.PrObE001.components.ItemDefinition"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.category"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],
@@ -241,7 +239,56 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "ItemDefinition",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.category"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "ItemDefinition requires Description.",
+                "path": "$.entities.PrObE001.components.ItemDefinition"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "ItemDefinition requires Name.",
+                "path": "$.entities.PrObE001.components.ItemDefinition"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.category"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

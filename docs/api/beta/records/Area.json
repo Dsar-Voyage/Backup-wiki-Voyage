@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-19T08:00:05Z",
+  "last_checked": "2026-12-21T23:22:07Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -183,7 +183,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference."
@@ -191,17 +191,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]
@@ -275,7 +275,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference."
@@ -283,17 +283,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]

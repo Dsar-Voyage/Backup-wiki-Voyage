@@ -182,7 +182,6 @@
         "id": "social_npc_shared_activity",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_shared_activity",
             "recurring": true,
             "conditions": [
               {
@@ -200,6 +199,9 @@
           "Template": {},
           "Order": {
             "order": 0
+          },
+          "Name": {
+            "name": "social_npc_shared_activity"
           }
         }
       },
@@ -207,7 +209,6 @@
         "id": "social_npc_celebration_or_toast",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_celebration_or_toast",
             "recurring": true,
             "conditions": [
               {
@@ -225,6 +226,9 @@
           "Template": {},
           "Order": {
             "order": 1
+          },
+          "Name": {
+            "name": "social_npc_celebration_or_toast"
           }
         }
       },
@@ -232,7 +236,6 @@
         "id": "social_npc_quiet_companionship",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_quiet_companionship",
             "recurring": true,
             "conditions": [
               {
@@ -250,6 +253,9 @@
           "Template": {},
           "Order": {
             "order": 2
+          },
+          "Name": {
+            "name": "social_npc_quiet_companionship"
           }
         }
       },
@@ -257,7 +263,6 @@
         "id": "social_npc_banter_or_gossip",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_banter_or_gossip",
             "recurring": true,
             "conditions": [
               {
@@ -275,6 +280,9 @@
           "Template": {},
           "Order": {
             "order": 3
+          },
+          "Name": {
+            "name": "social_npc_banter_or_gossip"
           }
         }
       },
@@ -282,7 +290,6 @@
         "id": "social_npc_personal_conversation",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_personal_conversation",
             "recurring": true,
             "conditions": [
               {
@@ -300,6 +307,9 @@
           "Template": {},
           "Order": {
             "order": 4
+          },
+          "Name": {
+            "name": "social_npc_personal_conversation"
           }
         }
       },
@@ -307,7 +317,6 @@
         "id": "social_npc_receive_kindness",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_receive_kindness",
             "recurring": true,
             "conditions": [
               {
@@ -325,6 +334,9 @@
           "Template": {},
           "Order": {
             "order": 5
+          },
+          "Name": {
+            "name": "social_npc_receive_kindness"
           }
         }
       },
@@ -332,7 +344,6 @@
         "id": "social_npc_support_or_advice",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_support_or_advice",
             "recurring": true,
             "conditions": [
               {
@@ -350,6 +361,9 @@
           "Template": {},
           "Order": {
             "order": 6
+          },
+          "Name": {
+            "name": "social_npc_support_or_advice"
           }
         }
       },
@@ -357,7 +371,6 @@
         "id": "social_npc_apology_and_repair",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_apology_and_repair",
             "recurring": true,
             "conditions": [
               {
@@ -375,6 +388,9 @@
           "Template": {},
           "Order": {
             "order": 7
+          },
+          "Name": {
+            "name": "social_npc_apology_and_repair"
           }
         }
       },
@@ -382,7 +398,6 @@
         "id": "social_npc_greeting_or_introduction",
         "components": {
           "TriggerDefinition": {
-            "name": "social_npc_greeting_or_introduction",
             "recurring": true,
             "conditions": [
               {
@@ -400,6 +415,9 @@
           "Template": {},
           "Order": {
             "order": 8
+          },
+          "Name": {
+            "name": "social_npc_greeting_or_introduction"
           }
         }
       },
@@ -574,7 +592,6 @@
         "id": "trig0001",
         "components": {
           "TriggerDefinition": {
-            "name": "Inn welcome",
             "conditions": [
               {
                 "type": "story",
@@ -588,7 +605,10 @@
               }
             ]
           },
-          "Template": {}
+          "Template": {},
+          "Name": {
+            "name": "Inn welcome"
+          }
         }
       },
       "voic0001": {
@@ -765,7 +785,6 @@
         "id": "exmp0301",
         "components": {
           "TriggerDefinition": {
-            "name": "Mara comes down to the docks",
             "recurring": false,
             "conditions": [
               {
@@ -785,7 +804,10 @@
               }
             ]
           },
-          "Template": {}
+          "Template": {},
+          "Name": {
+            "name": "Mara comes down to the docks"
+          }
         }
       }
     },
@@ -1800,7 +1822,7 @@
         "Try different damage types to discover enemies' weaknesses!",
         "Healing actions use the same success strength as attacks; stronger successful outcomes heal more.",
         "Your equipment's damage bonus increases overall damage by 10% per point.",
-        "Equipped items with an armor stat reduce incoming damage linearly: 1000 armor grants 90% damage reduction.",
+        "Equipped items with an armor stat reduce incoming damage linearly: 900 armor grants 90% damage reduction.",
         "Want a quest? Try asking an NPC about their problems!",
         "Most places and characters you meet have secrets to uncover: get exploring!",
         "Your Journal contains a wealth of information about the world's people, places and ideas.",
@@ -2157,6 +2179,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 20
+    "compatibilityRevision": 26
   }
 }

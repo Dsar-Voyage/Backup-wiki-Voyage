@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-19T08:00:03Z",
+  "last_checked": "2026-12-21T23:22:01Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -241,7 +241,56 @@
       }
     },
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "ItemDefinition",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.category"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.name"
+              }
+            ],
+            "only_after": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "ItemDefinition requires Description.",
+                "path": "$.entities.PrObE001.components.ItemDefinition"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "ItemDefinition requires Name.",
+                "path": "$.entities.PrObE001.components.ItemDefinition"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
+                "path": "$.entities.PrObE001.components.ItemDefinition.category"
+              }
+            ]
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

@@ -1,6 +1,6 @@
 # Trigger effect `party-area` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-21 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## party-area
 
@@ -37,7 +37,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 ### Pitfalls
 
 - **The narrator can override it** by writing its own arrival into another area on the same turn, or by keeping the party where it was (alpha v39). [tested alpha v39]
-- **Value is an id.** An area id from another location was not probed; check it in a test before relying on it. [validator 2026-12-19]
+- **Value is an id.** An area id from another location was not probed; check it in a test before relying on it. [validator 2026-12-21]
 - **Do not key one-shot moves on the old area;** use `party-location`. [tested alpha v39 2026-12-09] [retest due]
 
 ### Branch notes

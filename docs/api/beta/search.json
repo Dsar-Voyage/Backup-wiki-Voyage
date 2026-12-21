@@ -335,6 +335,16 @@
     "kind": "API operation"
   },
   {
+    "title": "GET /worlds/{shortId}/story-videos",
+    "url": "../../beta/api.html#endpoint-get-worlds-shortid-story-videos",
+    "kind": "API operation"
+  },
+  {
+    "title": "DELETE /worlds/{shortId}/story-videos/{videoId}",
+    "url": "../../beta/api.html#endpoint-delete-worlds-shortid-story-videos-videoid",
+    "kind": "API operation"
+  },
+  {
     "title": "GET /worlds/{shortId}/trailer",
     "url": "../../beta/api.html#endpoint-get-worlds-shortid-trailer",
     "kind": "API operation"
@@ -342,6 +352,21 @@
   {
     "title": "DELETE /worlds/{shortId}/trailer",
     "url": "../../beta/api.html#endpoint-delete-worlds-shortid-trailer",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/trailer/quote",
+    "url": "../../beta/api.html#endpoint-get-worlds-shortid-trailer-quote",
+    "kind": "API operation"
+  },
+  {
+    "title": "GET /worlds/{shortId}/trailer/renders",
+    "url": "../../beta/api.html#endpoint-get-worlds-shortid-trailer-renders",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/trailer/renders",
+    "url": "../../beta/api.html#endpoint-post-worlds-shortid-trailer-renders",
     "kind": "API operation"
   },
   {
@@ -450,6 +475,16 @@
     "kind": "API operation"
   },
   {
+    "title": "POST /worlds/{shortId}/story-videos/uploads",
+    "url": "../../beta/api.html#endpoint-post-worlds-shortid-story-videos-uploads",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/story-videos/uploads/{uploadId}/complete",
+    "url": "../../beta/api.html#endpoint-post-worlds-shortid-story-videos-uploads-uploadid-complete",
+    "kind": "API operation"
+  },
+  {
     "title": "POST /worlds/{shortId}/trailer/uploads",
     "url": "../../beta/api.html#endpoint-post-worlds-shortid-trailer-uploads",
     "kind": "API operation"
@@ -487,6 +522,11 @@
   {
     "title": "POST /worlds/{shortId}/images/region-map",
     "url": "../../beta/api.html#endpoint-post-worlds-shortid-images-region-map",
+    "kind": "API operation"
+  },
+  {
+    "title": "POST /worlds/{shortId}/images/video-frame",
+    "url": "../../beta/api.html#endpoint-post-worlds-shortid-images-video-frame",
     "kind": "API operation"
   },
   {

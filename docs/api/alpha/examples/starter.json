@@ -1,7 +1,7 @@
 {
   "branch": "alpha",
   "heroesVersion": 39,
-  "compatibilityRevision": 20,
+  "compatibilityRevision": 26,
   "layout": "v39-split-places-named-components",
   "named_components": [
     "Ability",
@@ -9,11 +9,13 @@
     "NPCType",
     "NarrativeEvent",
     "Quest",
+    "QuestTrigger",
     "Resource",
     "Skill",
     "StoryStart",
     "Trait",
     "TraitCategory",
+    "TriggerDefinition",
     "WorldLore",
     "WorldVoice"
   ],
@@ -190,7 +192,6 @@
       "id": "trig0001",
       "components": {
         "TriggerDefinition": {
-          "name": "Inn welcome",
           "conditions": [
             {
               "type": "story",
@@ -204,7 +205,10 @@
             }
           ]
         },
-        "Template": {}
+        "Template": {},
+        "Name": {
+          "name": "Inn welcome"
+        }
       }
     },
     "voic0001": {

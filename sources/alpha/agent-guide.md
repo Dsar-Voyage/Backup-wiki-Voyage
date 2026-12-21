@@ -31,6 +31,7 @@ For a world that already requires a newer environment, explain the incompatibili
    - `Area`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `PlacePaths`
    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`
    - `WorldLore`: required `Description`; optional `Name`
+   - `ItemDefinition`: required `Name`, `Description`; optional `Image`, `ItemImage`, `ItemBonuses`, `Equipment`
    - `NPCType`: required `Name`, `Description`; optional `DamageAffinities`
    - `Resource`: required `Name`; optional `Description`
    - `Skill`: required `Name`, `Description`; optional `StartingItems`
@@ -41,6 +42,8 @@ For a world that already requires a newer environment, explain the incompatibili
    - `TraitCategory`: required `Name`; optional `Description`
    - `Quest`: required `Name`
    - `Arc`: optional `Name`
+   - `QuestTrigger`: required `Name`
+   - `TriggerDefinition`: required `Name`
    - `NarrativeEvent`: required `Name`
    - `WorldVoice`: required `Name`
 
@@ -203,7 +206,7 @@ Allowed MIME types are `image/png`, `image/jpeg`, `image/jpg`, and `image/webp`.
 1. Inspect the image locally, then call `POST /uploads` with `target`, `width`, `height`, and `mimeType`. Invalid dimensions fail with `422 invalid_image_dimensions` before an allowance or stored object is created.
 2. Read `data.uploadId`, `data.directUploadUrl`, and `data.expiresAt`. `dailyUploadCount` includes completed uploads and active pending allowances issued today, including the new allowance.
 3. Before `expiresAt` (currently about five minutes after issue), send the raw bytes to `directUploadUrl` with HTTP `PUT` and a `Content-Type` matching `mimeType`. If it expires, request another allowance with a new `Idempotency-Key`.
-4. Call `POST /worlds/{shortId}/uploads/{uploadId}/moderate` with `{ "target": "ITEM_IMAGE" }` for an item (or the corresponding target for another image type). On success, `data.imageUrl` is the canonical internal URL to place in the world document. For an item, set `initialGameState.entities[itemId].components.ItemDefinition.imageUrl`, then save through the conditional replace flow with the current `ETag`. For a world cover, use `WORLD_COVER` in both requests and set `world.image` to `data.imageUrl` in the downloaded document. Moderation does not save or publish the cover; use `PUT /worlds/{shortId}` with `If-Match` to save it.
+4. Call `POST /worlds/{shortId}/uploads/{uploadId}/moderate` with `{ "target": "ITEM_IMAGE" }` for an item (or the corresponding target for another image type). On success, `data.imageUrl` is the canonical internal URL to place in the world document. For an item, set `initialGameState.entities[itemId].components.Image.url`, then save through the conditional replace flow with the current `ETag`. For a world cover, use `WORLD_COVER` in both requests and set `world.image` to `data.imageUrl` in the downloaded document. Moderation does not save or publish the cover; use `PUT /worlds/{shortId}` with `If-Match` to save it.
 5. A `422 studio_media_failed` is a settled rejection before any world edit. Correct the image, use a new upload and a new idempotency key, and call `DELETE /uploads/{uploadId}` to remove the rejected or unmoderated object. Successfully moderated uploads cannot be deleted through this endpoint because a world may already reference them.
 
 ## Direct music upload flow

@@ -4,18 +4,18 @@
   "errors": [
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.TriggerDefinition.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
+      "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.conditions but instead got: undefined",
       "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
     },
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
+      "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.effects but instead got: undefined",
       "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
+    },
+    {
+      "code": "game-state.entity.invariant",
+      "message": "TriggerDefinition requires Name.",
+      "path": "$.entities.PrObE001.components.TriggerDefinition"
     },
     {
       "code": "game-state.invariant.trigger-malformed",

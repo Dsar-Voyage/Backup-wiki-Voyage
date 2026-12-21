@@ -1,6 +1,6 @@
 # Record `PremadeCharacter` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-21 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## PremadeCharacter
 
@@ -49,7 +49,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-19]
+`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-21]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -83,12 +83,12 @@ Not tested yet: voices on premades. [not yet tested]
 
 - Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case. [tested prod v38 2026-12-09] [retest due]
 - `traits` and `replacesNpc` links are unchecked; verify by hand. [tested prod v38 2026-12-09] [retest due]
-- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-19]
+- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-21]
 - Give a premade its skills through its traits. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-19]
+- Same on all branches. [validator 2026-12-21]
 
 Evidence:
 - Validator: empty PremadeCharacter, `replacesNpc` and attribute-cap probes, Dec 8, 2026; survey 103 records.
@@ -96,4 +96,4 @@ Evidence:
 - Patch notes: Prod Oct 26, Dec 2, Dec 5, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M8 step 0 and probe P22.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-19). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-21). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

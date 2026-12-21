@@ -6,6 +6,78 @@
       "changes": [
         {
           "added": [
+            "DELETE /worlds/{shortId}/story-videos/{videoId}",
+            "GET /worlds/{shortId}/story-videos",
+            "GET /worlds/{shortId}/trailer/quote",
+            "GET /worlds/{shortId}/trailer/renders",
+            "POST /worlds/{shortId}/images/video-frame",
+            "POST /worlds/{shortId}/story-videos/uploads",
+            "POST /worlds/{shortId}/story-videos/uploads/{uploadId}/complete",
+            "POST /worlds/{shortId}/trailer/renders"
+          ],
+          "area": "Endpoints",
+          "removed": []
+        },
+        {
+          "added": [
+            "Ability: Description (required)",
+            "Ability: Name (required)",
+            "QuestTrigger: Name (required)",
+            "Trait: DamageAffinities (optional)",
+            "Trait: Description (required)",
+            "Trait: Name (required)",
+            "Trait: StartingItems (optional)",
+            "TriggerDefinition: Name (required)"
+          ],
+          "area": "Components each record type uses",
+          "removed": []
+        },
+        {
+          "area": "Blank world document",
+          "from": "V39 rev 14",
+          "to": "V39 rev 24"
+        }
+      ],
+      "date": "2026-12-21",
+      "kind": "change",
+      "order": 1,
+      "scope": "beta",
+      "summary": "API 1.5.0-preview, 70 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 24"
+    },
+    {
+      "apiVersion": "1.5.0-preview",
+      "changes": [
+        {
+          "added": [
+            "ItemDefinition: Description (required)",
+            "ItemDefinition: Equipment (optional)",
+            "ItemDefinition: Image (optional)",
+            "ItemDefinition: ItemBonuses (optional)",
+            "ItemDefinition: ItemImage (optional)",
+            "ItemDefinition: Name (required)",
+            "QuestTrigger: Name (required)",
+            "TriggerDefinition: Name (required)"
+          ],
+          "area": "Components each record type uses",
+          "removed": []
+        },
+        {
+          "area": "Blank world document",
+          "from": "V39 rev 20",
+          "to": "V39 rev 26"
+        }
+      ],
+      "date": "2026-12-21",
+      "kind": "change",
+      "order": 2,
+      "scope": "alpha",
+      "summary": "API 1.5.0-preview, 70 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 26"
+    },
+    {
+      "apiVersion": "1.5.0-preview",
+      "changes": [
+        {
+          "added": [
             "Arc: Name (optional)",
             "Area: Discovery (optional)",
             "Area: Secrets (optional)",

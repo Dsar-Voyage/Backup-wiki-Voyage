@@ -1,6 +1,6 @@
 # Companion component `Secrets` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-19 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-21 UTC.
 
 ## What it is
 
@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<id>.components.Secrets`, one field, `text`. [official]
 - Surveyed on locations (all 340), most regions (282 of the set listing) and factions (all 134): 761 records in total, which equals prod's `hiddenInfo` counts (287 regions + 340 locations + 134 factions). [survey]
-- Optional. A region and a location validated without it. [validator 2026-12-19]
+- Optional. A region and a location validated without it. [validator 2026-12-21]
 
 ## Shape
 
@@ -40,7 +40,7 @@ Not tested yet: a faction secret over several questions; realm and area `Secrets
 ## Branch notes
 
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Secrets.text` on places and factions, as on alpha; the beta starter world's location carries one. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
-- alpha: `Secrets.text` on places and factions (revisions 2 and 3). [validator 2026-12-19]
+- alpha: `Secrets.text` on places and factions (revisions 2 and 3). [validator 2026-12-21]
 - prod, and beta before 2026-12-09: `hiddenInfo` string on Region, Location and Faction (Realm and Area have none). Patch notes say hidden region information shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore (Prod Oct 26, Alpha Oct 19, 2026). [patch note, untested]
 
 Evidence:

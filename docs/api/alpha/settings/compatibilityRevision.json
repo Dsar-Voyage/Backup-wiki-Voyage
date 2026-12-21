@@ -2,8 +2,8 @@
   "branch": "alpha",
   "key": "compatibilityRevision",
   "path": "initialGameState.compatibilityRevision",
-  "default": 20,
-  "last_checked": "2026-12-19T08:00:07Z",
+  "default": 26,
+  "last_checked": "2026-12-21T23:22:09Z",
   "field_survey": {
     "branch": "alpha",
     "available_for_this_branch": true,
@@ -24,7 +24,7 @@
         "before_exists": true,
         "after_exists": true,
         "before": 14,
-        "after": 20
+        "after": 26
       }
     ],
     "beta->alpha": [
@@ -37,8 +37,8 @@
         "kind": "changed",
         "before_exists": true,
         "after_exists": true,
-        "before": 14,
-        "after": 20
+        "before": 24,
+        "after": 26
       }
     ]
   },
