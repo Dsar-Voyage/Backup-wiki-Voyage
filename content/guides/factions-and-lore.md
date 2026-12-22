@@ -2,7 +2,7 @@
 title: "Factions, NPC types, lore and relationships"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-21
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components"
   - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
@@ -24,6 +24,8 @@ evidence:
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the v39 faction, the lore entry and the NPC type examples on this page; the v38 faction shape, an empty Faction, detailType, a bad factionType, a FactionPresence id that does not exist, a factions list in Region, FactionPresence on an area and a faction name in NPC.faction; lore in the old name/text shape, without the WorldLore component (with and without a mod listed), without Name, with hiddenInfo, with an empty or duplicate name; the prod NPC type shape on alpha and the alpha shape on prod and beta, an empty NPCType, a capitalized damage type and tier on the alpha shape"
   - "Maintainer report from a world builder on beta, Dec 2026: a full-document save of lore records without the empty WorldLore component validated but stored no lore"
   - "Beta patch notes of December 14, 2026 (2.67.0): world lore and other records use the same file format as places and factions"
+  - "POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking"
 summary: "What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work."
 ---
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
@@ -81,9 +83,9 @@ Two fields point at a faction by its entity id (December 15, 2026, all three bra
 | Field | Shape | Survey (prod read, v38) | Bad id |
 | --- | --- | --- | --- |
 | `NPC.faction` | one id (string) | 874 of 1,034 NPCs | Warning, `game-state.invariant.invalid-reference` |
-| `FactionPresence.factionIds` on a Region or Location | list of ids | 273 of 765 regions and 316 of 340 locations had a `factions` list | **Error**, `game-state.entity.invariant`: `"nope0001" does not exist. Choose an existing Faction or remove this reference.` |
+| `FactionPresence.factionIds` on a Region or Location | list of ids | 273 of 765 regions and 316 of 340 locations had a `factions` list | **Error** on prod, warning on beta and alpha, `game-state.entity.invariant`: `"nope0001" does not exist. Choose an existing Faction or remove this reference.` |
 
-Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the warning, and the message lists the allowed ids as `Name (id)`. A broken `NPC.faction` is only a warning, so check it yourself; a broken `FactionPresence` id blocks the save.
+Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the warning, and the message lists the allowed ids as `Name (id)`. A broken `NPC.faction` is only a warning, so check it yourself; a broken `FactionPresence` id is an error on prod. On beta and alpha it is now a warning too (checked on December 21, 2026), and the notes say broken faction links no longer block playtesting or publishing ([Alpha, December 17](../alpha/changelog.html#r-manual-354e77f5d0e0); [Beta, December 21](../beta/changelog.html#r-manual-e41416524e65)).
 
 The v38 `factions` list inside `Region` or `Location` is gone: in `Region` it failed with "Expecting RegionRole" and an unknown-field warning. Areas have no faction link: `FactionPresence` on an area failed with `game-state.invariant.spatial-edit` ("FactionPresence.factionIds is managed by the game for this entity.").
 
@@ -361,7 +363,7 @@ This faction, with no `Transform`, validated at the draft stage on alpha on Dece
 }
 ```
 
-Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there is an **error**, where prod only warns. On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` Beta gave the same error on December 10. On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See [Region maps](../guides/region-maps.md#on-alpha-v39) for the rest of the v39 place layout.
+Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there was an **error** at first, and beta and alpha only warn since late December 2026 (see [Factions](#factions)). On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` Beta gave the same error on December 10. On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See [Region maps](../guides/region-maps.md#on-alpha-v39) for the rest of the v39 place layout.
 
 On alpha, deleting a faction in Studio also clears it from the Affiliated Factions lists of locations and regions ([Alpha, December 10](../alpha/changelog.html#r-1580734235218681897)). We have not checked whether the same cleanup happens when a world is saved through the API.
 
@@ -377,11 +379,11 @@ The alpha notes describe some changes that prod and beta notes don't list yet. W
 
 ## Branch differences
 
-On December 15, 2026 prod, beta and alpha gave the same answer to every faction, lore, relationship and link probe in this guide. All three use the v39 faction layout (`factionType` required; text in `Name`, `Description` and `Secrets`; no `Transform`; `FactionPresence` on places, where a bad id is an error) and the 2.67 lore shape. The one difference is the NPC type: alpha (revision 11) keeps its name, description and damage arrays in `Name`, `Description` and `DamageAffinities`, while prod and beta (revision 9) keep them in `NPCType`. On December 8, before v39 reached them, prod and beta used the v38 faction fields shown in [Factions](#factions).
+On December 15, 2026 prod, beta and alpha gave the same answer to every faction, lore, relationship and link probe in this guide. All three use the v39 faction layout (`factionType` required; text in `Name`, `Description` and `Secrets`; no `Transform`; `FactionPresence` on places, where a bad id was an error that day) and the 2.67 lore shape. The one difference is the NPC type: alpha (revision 11) keeps its name, description and damage arrays in `Name`, `Description` and `DamageAffinities`, while prod and beta (revision 9) keep them in `NPCType`. On December 8, before v39 reached them, prod and beta used the v38 faction fields shown in [Factions](#factions).
 
 ## Summary
 
-- A faction is `Faction.factionType` (`major` or `minor`, required) plus `Name`, `Description`, optional `Secrets` and `Discovery.initialKnown`, with no `Transform`. NPCs link to it with `faction` (a bad id is a warning), regions and locations with `FactionPresence.factionIds` (a bad id is an error).
+- A faction is `Faction.factionType` (`major` or `minor`, required) plus `Name`, `Description`, optional `Secrets` and `Discovery.initialKnown`, with no `Transform`. NPCs link to it with `faction` (a bad id is a warning), regions and locations with `FactionPresence.factionIds` (a bad id is an error on prod and a warning on beta and alpha).
 - No trigger reads or changes factions or lore. Voyage no longer creates factions itself, and NPCs get factions only from your list.
 - `NPCType` needs a name, a description and the three damage arrays, which take lowercase values from `combatSettings.damageTypes`. Its only other field is `successBonus`. On alpha the name and description go in `Name` and `Description` and the arrays in `DamageAffinities`. Tier, level, faction and starting relationship go on the NPC.
 - `NPC.type` and the `npc-type` condition both take the type's id, not its name.

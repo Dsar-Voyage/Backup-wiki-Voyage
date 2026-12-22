@@ -8,9 +8,9 @@
   },
   "counts": {
     "tested": 2694,
-    "validator": 3085,
+    "validator": 3087,
     "official": 939,
-    "patch": 304,
+    "patch": 306,
     "survey": 186,
     "untested": 475
   },
@@ -28461,6 +28461,28 @@
       "retest_due": false
     },
     {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm",
+      "evidence": "validator",
+      "date": "2026-12-21",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking",
+      "evidence": "patch",
+      "date": "2026-12-21",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/game-modes.html",
       "item": "game-modes",
       "section": "Evidence",
@@ -29468,6 +29490,28 @@
       "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), area records in Studio (first area is the arrival point, deleting a location deletes its areas), paths to a specific area, starting elevation, moving places on the Studio map; Beta (Dec 9) and Alpha (Dec 7 and Dec 9) list the same",
       "evidence": "patch",
       "date": "2026-12-15",
+      "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm",
+      "evidence": "validator",
+      "date": "2026-12-21",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking",
+      "evidence": "patch",
+      "date": "2026-12-21",
       "branch": null,
       "engine": null,
       "retest_due": false
