@@ -1,9 +1,9 @@
 {
   "format_version": 1,
   "source_sha256": {
-    "data/fields/alpha.json": "73542bbf4b5baa192825a1b450ad615ed34637f99e55d6024e3e3c326061dd6d",
-    "data/fields/beta.json": "fb697babdd78b24b9b202788c70b4ee3bf4ea67664c45bde491d8a2bccb591ad",
-    "data/fields/prod.json": "b726e5d9b9d2cf6489cce4cfdad61c10d0dd4dfe2552bc5ee1d3c14dfc3d55e3",
+    "data/fields/alpha.json": "879890217aae0e0077621b78a8f472455d9d0f758cf348ff54a2513eba2ce448",
+    "data/fields/beta.json": "f6a42ad55103320aadb029265d0ac06cc299eb54b06e94047904948b483d4b82",
+    "data/fields/prod.json": "f023a1844995dba0f1dd1e82dd0a6e51b4aea75ce0c30344cfd118fcf69b1384",
     "skeleton/alpha/version.json": "fc832225beff296278b192ebc30dca4afcc8afef1c424592724d432fd3b329cb",
     "skeleton/alpha/world.json": "e1f61e9f7cd39c142d987e6b2a248d85ff2ba7b4d67d23b86c4b909e6b0b2797",
     "skeleton/beta/version.json": "17e140a02bdba5999b70c26589f7d165556e8ab12bcbe63b04cb9aaee920fae6",
@@ -126,7 +126,7 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-22T00:59:31Z"
+          "last_checked": "2026-12-22T05:00:08Z"
         },
         "beta": {
           "document": {
@@ -148,7 +148,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-22T00:59:32Z"
+          "last_checked": "2026-12-22T05:00:10Z"
         }
       },
       "openapi": {
@@ -1589,7 +1589,7 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-22T00:59:31Z"
+          "last_checked": "2026-12-22T05:00:08Z"
         },
         "alpha": {
           "document": {
@@ -1611,7 +1611,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-22T00:59:34Z"
+          "last_checked": "2026-12-22T05:00:13Z"
         }
       },
       "openapi": {
@@ -3264,7 +3264,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-22T00:59:32Z"
+          "last_checked": "2026-12-22T05:00:10Z"
         },
         "alpha": {
           "document": {
@@ -3286,7 +3286,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-22T00:59:34Z"
+          "last_checked": "2026-12-22T05:00:13Z"
         }
       },
       "openapi": {

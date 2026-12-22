@@ -20,9 +20,9 @@
       }
     },
     "apiVersion": "1.5.0-preview",
-    "last_checked": "2026-12-22T00:59:34Z"
+    "last_checked": "2026-12-22T05:00:13Z"
   },
-  "last_checked": "2026-12-22T00:59:34Z",
+  "last_checked": "2026-12-22T05:00:13Z",
   "last_built_utc": "2026-12-22",
   "scope": "Checked-in snapshots of the official sources for this branch, plus a validator-checked starter world and a field survey of real worlds read through this branch.",
   "validation_note": "validation is the official validator’s verdict on this branch’s blank world (skeleton.json), not on the starter world or the examples.",
@@ -69,7 +69,11 @@
     "Description": "records/Description.json",
     "DetailGeneration": "records/DetailGeneration.json",
     "Discovery": "records/Discovery.json",
+    "Equipment": "records/Equipment.json",
     "FactionPresence": "records/FactionPresence.json",
+    "Image": "records/Image.json",
+    "ItemBonuses": "records/ItemBonuses.json",
+    "ItemImage": "records/ItemImage.json",
     "Name": "records/Name.json",
     "NPCLevelRange": "records/NPCLevelRange.json",
     "Objective": "records/Objective.json",

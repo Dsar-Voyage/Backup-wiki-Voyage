@@ -1625,8 +1625,28 @@
     "kind": "Companion component"
   },
   {
+    "title": "Equipment",
+    "url": "../../alpha/records/Equipment.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "FactionPresence",
     "url": "../../alpha/records/FactionPresence.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Image",
+    "url": "../../alpha/records/Image.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "ItemBonuses",
+    "url": "../../alpha/records/ItemBonuses.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "ItemImage",
+    "url": "../../alpha/records/ItemImage.html",
     "kind": "Companion component"
   },
   {

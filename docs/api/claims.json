@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2694,
-    "validator": 3087,
+    "validator": 3091,
     "official": 939,
     "patch": 306,
     "survey": 186,
@@ -83533,6 +83533,17 @@
       "retest_due": false
     },
     {
+      "page": "alpha/records/Equipment.html",
+      "item": "Equipment",
+      "section": "Shape",
+      "text": "- alpha: `slot`",
+      "evidence": "validator",
+      "date": "2026-12-22",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "alpha/records/FactionPresence.html",
       "item": "FactionPresence",
       "section": "What it is",
@@ -83709,6 +83720,39 @@
       "text": "- alpha: component (revisions 2 and 3). prod, and beta before 2026-12-09: `Region.factions` and `Location.factions` (bad id = `invalid-reference` warning).",
       "evidence": "validator",
       "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Image.html",
+      "item": "Image",
+      "section": "Shape",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-22",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/ItemBonuses.html",
+      "item": "ItemBonuses",
+      "section": "Shape",
+      "text": "- alpha: `bonuses`, `bonuses[].type`, `bonuses[].value`, `bonuses[].variable`",
+      "evidence": "validator",
+      "date": "2026-12-22",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/ItemImage.html",
+      "item": "ItemImage",
+      "section": "Shape",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-22",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
