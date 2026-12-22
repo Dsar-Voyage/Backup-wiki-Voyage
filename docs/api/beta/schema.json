@@ -1082,19 +1082,19 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2200
+            "x-seen-in": 2210
           },
           "scope": {
             "type": "string",
             "examples": [
               "player"
             ],
-            "x-seen-in": 298,
+            "x-seen-in": 299,
             "description": "No source explains the field."
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1265,
+            "x-seen-in": 1275,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },

@@ -1,9 +1,9 @@
 {
   "last_built_utc": "2026-12-22",
   "source_sha256": {
-    "data/fields/alpha.json": "32dfb08c8af372fbe39c0f4d7fdc575ba92aa9d6d64c95ec3a0a416321504601",
-    "data/fields/beta.json": "024cc37ab412d9a987c9fe3ad07712f4d04b6f8c67cabb447c23fc70fe6d7a73",
-    "data/fields/prod.json": "78dcf4adef0e24de05770955a5b801a36480fade83d69babdcc145eff2ba3e75",
+    "data/fields/alpha.json": "32f0effb574cc9392ea6a7514d12db790c43312cb1b28000c06b270733fb960c",
+    "data/fields/beta.json": "57d5cd41b5d4397c34d602d18160ceb3d75d14eab9233011071fbf80756fb930",
+    "data/fields/prod.json": "7010ea83f92196f98fb5294ddc59cdf630b73be713aff05773193d1cba0e6a1f",
     "skeleton/alpha/version.json": "fc832225beff296278b192ebc30dca4afcc8afef1c424592724d432fd3b329cb",
     "skeleton/alpha/world.json": "e1f61e9f7cd39c142d987e6b2a248d85ff2ba7b4d67d23b86c4b909e6b0b2797",
     "skeleton/beta/version.json": "17e140a02bdba5999b70c26589f7d165556e8ab12bcbe63b04cb9aaee920fae6",

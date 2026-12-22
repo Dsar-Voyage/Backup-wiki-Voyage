@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T08:00:05Z",
+  "last_checked": "2026-12-22T11:00:10Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -346,15 +346,15 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 2200,
+        "count": 2210,
         "types": {
-          "array": 2200
+          "array": 2210
         }
       },
       "conditions[].eventId": {
-        "count": 223,
+        "count": 226,
         "types": {
-          "string": 223
+          "string": 226
         }
       },
       "conditions[].item": {
@@ -364,9 +364,9 @@
         }
       },
       "conditions[].key": {
-        "count": 3035,
+        "count": 3050,
         "types": {
-          "string": 3035
+          "string": 3050
         }
       },
       "conditions[].npc": {
@@ -376,9 +376,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5632,
+        "count": 5657,
         "types": {
-          "string": 5632
+          "string": 5657
         }
       },
       "conditions[].query": {
@@ -400,29 +400,29 @@
         }
       },
       "conditions[].type": {
-        "count": 5742,
+        "count": 5767,
         "types": {
-          "string": 5742
+          "string": 5767
         }
       },
       "conditions[].value": {
-        "count": 5632,
+        "count": 5657,
         "types": {
-          "number": 1660,
-          "string": 2695,
-          "boolean": 1277
+          "number": 1673,
+          "string": 2701,
+          "boolean": 1283
         }
       },
       "effects": {
-        "count": 2200,
+        "count": 2210,
         "types": {
-          "array": 2200
+          "array": 2210
         }
       },
       "effects[].eventId": {
-        "count": 293,
+        "count": 294,
         "types": {
-          "string": 293
+          "string": 294
         }
       },
       "effects[].instruction": {
@@ -438,9 +438,9 @@
         }
       },
       "effects[].key": {
-        "count": 1434,
+        "count": 1445,
         "types": {
-          "string": 1434
+          "string": 1445
         }
       },
       "effects[].location": {
@@ -462,9 +462,9 @@
         }
       },
       "effects[].operator": {
-        "count": 2243,
+        "count": 2255,
         "types": {
-          "string": 2243
+          "string": 2255
         }
       },
       "effects[].quantity": {
@@ -486,17 +486,17 @@
         }
       },
       "effects[].type": {
-        "count": 3822,
+        "count": 3835,
         "types": {
-          "string": 3822
+          "string": 3835
         }
       },
       "effects[].value": {
-        "count": 2243,
+        "count": 2255,
         "types": {
-          "number": 387,
+          "number": 395,
           "string": 1341,
-          "boolean": 515
+          "boolean": 519
         }
       },
       "phase": {
@@ -506,29 +506,29 @@
         }
       },
       "recurring": {
-        "count": 2200,
+        "count": 2210,
         "types": {
-          "boolean": 2200
+          "boolean": 2210
         }
       },
       "scope": {
-        "count": 298,
+        "count": 299,
         "types": {
-          "string": 298
+          "string": 299
         },
         "values": {
-          "player": 298
+          "player": 299
         }
       },
       "script": {
-        "count": 1265,
+        "count": 1275,
         "types": {
-          "string": 1265
+          "string": 1275
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2200
+    "record_count": 2210
   },
   "differences": {
     "prod->beta": {

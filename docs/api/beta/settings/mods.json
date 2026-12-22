@@ -3,7 +3,7 @@
   "key": "mods",
   "path": "initialGameState.mods",
   "default": [],
-  "last_checked": "2026-12-22T08:00:05Z",
+  "last_checked": "2026-12-22T11:00:10Z",
   "field_survey": {
     "branch": "beta",
     "available_for_this_branch": true,
