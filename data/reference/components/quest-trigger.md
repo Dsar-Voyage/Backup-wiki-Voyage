@@ -6,7 +6,7 @@ branches: [prod, beta, alpha]
 status: tested
 tested: 2026-12-09 prod v38
 updated: 2026-12-09
-published_because: [tested, official]
+published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html
 ---
 # QuestTrigger

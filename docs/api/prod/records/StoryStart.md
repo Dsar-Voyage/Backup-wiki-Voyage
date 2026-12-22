@@ -115,7 +115,7 @@ Not tested yet: `isDefault` on the setup screen; `authoredOpening.text` without 
 
 ### Branch notes
 
-- Same on all branches. Alpha place layout only changes how the referenced places are stored. [validator 2026-12-21]
+- Same on all branches. Alpha place layout only changes how the referenced places are stored. [validator 2026-12-22]
 
 Evidence:
 - Validator: empty StoryStart, `authoredOpening` example, limits, Dec 8, 2026; blank-world `Random` start; survey 112 records.

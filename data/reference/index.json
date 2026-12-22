@@ -428,7 +428,8 @@
    "updated": "2026-12-09",
    "published_because": [
     "tested",
-    "official"
+    "official",
+    "patch-note"
    ]
   },
   {

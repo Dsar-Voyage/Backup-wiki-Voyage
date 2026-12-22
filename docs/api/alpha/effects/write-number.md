@@ -45,7 +45,7 @@ Tested (Oct-Dec 2026, about 50 test games of a multi-round event, plus date-trac
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-21]
+Same shape on prod, beta and alpha. [validator 2026-12-22]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026.

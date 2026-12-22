@@ -16,7 +16,7 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-21T23:22:01Z"
+          "last_checked": "2026-12-22T00:59:31Z"
         },
         "beta": {
           "document": {
@@ -38,7 +38,7 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-21T23:22:07Z"
+          "last_checked": "2026-12-22T00:59:32Z"
         }
       },
       "openapi": {
@@ -1488,12 +1488,12 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-21T23:22:07Z"
+          "last_checked": "2026-12-22T00:59:32Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 26
+            "compatibilityRevision": 28
           },
           "savedVersion": {
             "compatibilityRevision": 2,
@@ -1505,12 +1505,12 @@
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 26,
+              "compatibilityRevision": 28,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-21T23:22:09Z"
+          "last_checked": "2026-12-22T00:59:34Z"
         }
       },
       "openapi": {
@@ -1628,23 +1628,6 @@
             "only_before": [],
             "only_after": []
           }
-        },
-        {
-          "component": "Quest",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Quest.destination"
-              }
-            ],
-            "only_after": []
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
         }
       ],
       "component_catalog": {
@@ -1663,7 +1646,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 24,
-          "after": 26
+          "after": 28
         },
         {
           "path": "$.initialGameState.tipSettings.tips",

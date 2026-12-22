@@ -976,7 +976,7 @@
     },
     "alpha": {
       "heroesVersion": 39,
-      "revision": 26,
+      "revision": 28,
       "layout": "v39-split-places-named-components",
       "components": [
         "Realm",
@@ -1302,6 +1302,11 @@
           {
             "field": "questSource",
             "kind": "string",
+            "options": []
+          },
+          {
+            "field": "destination",
+            "kind": "any",
             "options": []
           },
           {

@@ -20,7 +20,7 @@ Example (validated on alpha at draft and publish, 2026-12-08; again inside the r
 "CircleCollider2D": { "radius": 1 }
 ```
 
-Default seen on revision 3: a converted prod world read through the alpha host showed `radius` 10 on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-21]
+Default seen on revision 3: a converted prod world read through the alpha host showed `radius` 10 on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-22]
 
 ## How it works in play
 

@@ -34,7 +34,7 @@ Same shape, same example and same result on prod, beta and alpha in the 2026-12-
 
 ### Pitfalls
 
-- **Missing item id or an item name:** warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-21]
+- **Missing item id or an item name:** warning, `triggerDefinitions.<id> references missing items`. [validator 2026-12-22]
 - **Double charge** in shops: let the trigger own the whole purchase or pull it. [tested prod v38 2026-12-09] [retest due]
 - **A status that arrives with an item** (a license): remove the previous version in the same trigger that grants the new one. [tested prod v38 2026-12-09] [retest due]
 

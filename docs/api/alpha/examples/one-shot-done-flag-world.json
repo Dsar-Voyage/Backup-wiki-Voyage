@@ -580,12 +580,15 @@
         "id": "item0001",
         "components": {
           "ItemDefinition": {
-            "name": "Gutting Knife",
-            "category": "Weapon",
-            "description": "A short, sharp fishing knife.",
-            "bonuses": []
+            "category": "Weapon"
           },
-          "Template": {}
+          "Template": {},
+          "Name": {
+            "name": "Gutting Knife"
+          },
+          "Description": {
+            "text": "A short, sharp fishing knife."
+          }
         }
       },
       "trig0001": {
@@ -2176,6 +2179,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 26
+    "compatibilityRevision": 28
   }
 }

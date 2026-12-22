@@ -2519,6 +2519,13 @@
           ]
         },
         {
+          "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
+          "branches": [
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.QuestTrigger.0.conditions but instead got: undefined",
           "branches": [
             "beta",
@@ -2649,12 +2656,6 @@
           "branches": [
             "beta",
             "alpha"
-          ]
-        },
-        {
-          "message": "Expecting (({ kind: \"tracking\" } & Partial<{ region: string, name: string }>) | ({ kind: \"existing\", location: string } & Partial<{ area: string }>) | { kind: \"newLoca... at entities.PrObE001.components.Quest.0.destination but instead got: undefined",
-          "branches": [
-            "beta"
           ]
         },
         {
