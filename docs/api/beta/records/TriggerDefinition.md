@@ -15,12 +15,12 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 - List order is the `Order` component (`Order` record). [official]
 ### Fields
 
-- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,203 surveyed records [survey]): At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`.
-- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,203 surveyed records [survey]): At most 10 applied per trigger per turn, including ones a script pushes. Survey fields: `type`, `instruction`, `key`, `operator`, `value`, `location`, `npc`, `questId`, `eventId`, `item`, `quantity`, `operation`, `resource`.
+- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,200 surveyed records [survey]): At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`.
+- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,200 surveyed records [survey]): At most 10 applied per trigger per turn, including ones a script pushes. Survey fields: `type`, `instruction`, `key`, `operator`, `value`, `location`, `npc`, `questId`, `eventId`, `item`, `quantity`, `operation`, `resource`.
 - <a id="f-record-TriggerDefinition-phase"></a>`phase` (string; optional; seen in 268 surveyed records [survey]): Moves a mechanical trigger into planning (Alpha Sep 2 notes).
-- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,203 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-scope"></a>`scope` (string; optional; seen in 301 surveyed records [survey]): No source explains the field.
-- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,268 surveyed records [survey]): Runs top-level in a sandboxed JavaScript isolate.
+- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,200 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-scope"></a>`scope` (string; optional; seen in 298 surveyed records [survey]): No source explains the field.
+- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,265 surveyed records [survey]): Runs top-level in a sandboxed JavaScript isolate.
 - <a id="f-record-TriggerDefinition-name"></a>`name` (string; optional)
 - Required companion components: TriggerDefinition requires Name. [validator]
 
@@ -106,4 +106,4 @@ Evidence:
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct-Dec 2026 logs (trigger-phases, trigger-scripts, script-kills articles).
 - Patch notes: Alpha Sep 2, Oct 21, Nov 13, Nov 18; Prod Sep 14, Oct 26, Nov 19.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-21). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
