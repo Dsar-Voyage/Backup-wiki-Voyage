@@ -2,8 +2,10 @@
 title: "Items: definitions, settings, shops and rewards"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-21
 evidence:
+  - "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: the starter item in the component layout and in the old layout, each optional item component full and empty, wrong slots; official alpha agent guide, fetched the same day"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)"
   - "Official draft validator, empty ItemDefinition component on a blank world, each branch, fetched 2026-12-08"
   - "POST /validate probes on the starter world, prod, beta and alpha, 2026-12-08: optional item fields, bonuses, categories, slots, tiers, starting items, item conditions and effects, rewards, length limits (draft, and publish where stated)"
   - "Blank-world snapshot for each branch: itemSettings and aiInstructions, 2026-12-08"
@@ -22,7 +24,9 @@ Items in a Voyage world come from two places: the item records you author (`Item
 
 Tiers have their own page: [Item tiers are required](item-tiers.md). This guide only notes what changed since.
 
-Every probe below gave the same result on prod, beta and alpha.
+Unless a section says otherwise, every probe below gave the same result on prod, beta and alpha.
+
+> **Warning** Alpha moved item fields into shared components on December 21, 2026 (compatibility revision 28). The field tables and JSON on this page show the layout prod and beta use. For alpha, read [On alpha: item fields are components](#on-alpha-item-fields-are-components) first.
 
 ## The ItemDefinition record
 
@@ -55,6 +59,45 @@ The 4,000-character limits on descriptions and Media Content match the notes ([P
 These field names drew `game-state.schema.unknown-field` ("Unknown field '…' is not defined by the current GameState schema and may have no effect"): `value`, `price`, `quantity`, `rarity`, `equippable`, `refinable`, `refinement`. The record has no price or value field. An item's value comes from its tier's value range (see [Item tiers](item-tiers.md)).
 
 Survey: in 2 real worlds per branch, all 406 items carried `name`, `category`, `description` and `bonuses`, 404 carried `tier`, and 355 carried `slot`.
+
+### On alpha: item fields are components
+
+Since compatibility revision 28, alpha keeps only `category` and `tier` on `ItemDefinition`. The other fields sit in components on the same entity ([Alpha, December 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-cf4b8226797d); alpha's agent guide lists the same components):
+
+| Prod and beta field | Alpha component and field | On alpha |
+| --- | --- | --- |
+| `ItemDefinition.name` | `Name.name` | Required |
+| `ItemDefinition.description` | `Description.text` | Required |
+| `ItemDefinition.category` | `ItemDefinition.category` | Required, not moved |
+| `ItemDefinition.tier` | `ItemDefinition.tier` | Optional, not moved |
+| `ItemDefinition.bonuses` | `ItemBonuses.bonuses` | Optional. Leave the component out for no bonuses |
+| `ItemDefinition.slot` | `Equipment.slot` | Optional |
+| `ItemDefinition.imageUrl` | `Image.url` | Optional |
+| `ItemDefinition.mediaContent` | `ItemImage.mediaContent` | Optional |
+
+This item validated on alpha at draft and publish with no errors or warnings:
+
+```json
+{
+  "itemhelm": { "id": "itemhelm", "components": {
+    "ItemDefinition": { "category": "Armor", "tier": "mundane" },
+    "Name": { "name": "Diver's Helm" },
+    "Description": { "text": "A dented copper helm." },
+    "ItemBonuses": { "bonuses": [ { "type": "skill", "variable": "athletics", "value": 1 } ] },
+    "Equipment": { "slot": "head" },
+    "Template": {}
+  } }
+}
+```
+
+What alpha's validator said on December 21, 2026:
+
+- An item in the old layout failed with two `game-state.entity.invariant` errors, "ItemDefinition requires Name." and "ItemDefinition requires Description."
+- **Old optional fields only warn.** With `Name` and `Description` in place, `slot`, `imageUrl`, `mediaContent` and `bonuses` left on `ItemDefinition` drew `game-state.schema.unknown-field` ("may have no effect") and the item still validated. Check for these warnings, or an item can lose its slot, picture or bonuses without an error.
+- An empty `ItemBonuses` or `Image` component failed. An empty `Equipment` or `ItemImage` validated.
+- Wrong slots gave the same two warnings as before, now at `Equipment.slot`.
+
+The notes say existing worlds and saves are converted automatically. We have not tested the conversion. Tools and files that write items in the old layout need the change before they send items to alpha.
 
 ### Bonuses
 
@@ -210,7 +253,7 @@ with this in `itemSettings`:
 "startingItems": [ { "item": "itemcoin", "quantity": 20 } ]
 ```
 
-This document validated with no errors or warnings at the draft and publish stages on prod, beta and alpha (last on December 15, 2026). That shows the records are well formed. It does not show how the shop plays.
+This document validated with no errors or warnings at the draft and publish stages on prod, beta and alpha (last on December 15, 2026). Alpha has since moved the item fields, so convert the three items [as shown above](#on-alpha-item-fields-are-components) before you use it there. That shows the records are well formed. It does not show how the shop plays.
 
 Why it is built this way:
 
@@ -299,11 +342,12 @@ What we saw in live tests: the narrator quoted prices it found in lore, but did 
 
 ## Branch differences
 
-None found. On 2026-12-08, prod, beta and alpha gave the same answers to every probe on this page: the same `itemSettings` defaults, required fields, warnings, limits and trigger shapes. Some notes reached alpha first (per-tier art and location-based tier and value on November 30; reward-cap details on November 13). Prod and beta have since posted matching notes.
+Since December 21, 2026, alpha stores item fields in [shared components](#on-alpha-item-fields-are-components); prod and beta do not. Before that, on 2026-12-08, prod, beta and alpha gave the same answers to every probe on this page: the same `itemSettings` defaults, required fields, warnings, limits and trigger shapes. Some notes reached alpha first (per-tier art and location-based tier and value on November 30; reward-cap details on November 13). Prod and beta have since posted matching notes.
 
 ## Summary
 
 - `ItemDefinition` needs `name`, `category`, `description` and `bonuses`. `tier`, `slot`, `imageUrl` and `mediaContent` are optional. `value`, `price`, `quantity`, `rarity` and `refinable` are unknown fields.
+- On alpha (revision 28), `Name`, `Description`, `ItemBonuses`, `Equipment`, `Image` and `ItemImage` components hold everything but `category` and `tier`.
 - Bonuses are `{ type, variable, value, pickCount? }` with type `resource`, `stat`, `attribute` or `skill`. A wrong variable, category or slot is only a warning, and the validator does not enforce tier bonus limits.
 - `itemSettings` holds `currencyName`, `itemCategories`, `itemSlots`, `startingItems`, `imageGenerationEnabled`, `tierGenerationEnabled` and the required `tiers`. An unknown tier on an item is now a warning (`item-tier`), not a blocker.
 - Items reach characters through `itemSettings.startingItems`, the `startingItems` of traits and story starts, and a skill's `StartingItems` component (on alpha a story start's too). A bad id there is only a warning.

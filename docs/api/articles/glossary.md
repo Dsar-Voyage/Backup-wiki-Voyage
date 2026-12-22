@@ -112,7 +112,7 @@ The world's engine version: 39 on all three branches since December 15, 2026 (38
 A header that every side-effecting `POST`, and world or trailer `DELETE`, needs. Keep it to 128 characters, and reuse a key only for an exact retry of the same request. See [API errors, retries and access](api-errors.md#idempotency-key).
 
 **Item definition**:
-An `ItemDefinition` is an item type. It needs `name`, `category`, `description` and `bonuses`; its `category` must match one of the world's item categories by exact id, and its optional `tier` names a key from `itemSettings.tiers`. See [Items: definitions, settings, shops and rewards](items.md), [ItemDefinition](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/ItemDefinition.html) and [Item tiers are required](item-tiers.md).
+An `ItemDefinition` is an item type. It needs `name`, `category`, `description` and `bonuses` (on alpha, name and description sit in the `Name` and `Description` components and bonuses are optional); its `category` must match one of the world's item categories by exact id, and its optional `tier` names a key from `itemSettings.tiers`. See [Items: definitions, settings, shops and rewards](items.md), [ItemDefinition](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/ItemDefinition.html) and [Item tiers are required](item-tiers.md).
 
 **Item tier**:
 An entry in `itemSettings.tiers` with a display name, color, value range, and generation setting. Since 2.54.7 a world needs between 1 and 10 tiers. See [Item tiers are required](item-tiers.md).

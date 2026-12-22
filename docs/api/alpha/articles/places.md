@@ -2,8 +2,10 @@
 title: "Places: hidden, discovered and moving"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-21
 evidence:
+  - "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: locationSettings.imageVariants, Location and Area outdoor and imageVariants, the two location-image-variant effects, every condition type inside a variant, and each length and count limit; prod and beta answer the setting with an unknown-field warning"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)"
   - "POST /validate on prod, beta and alpha, 2026-12-15 (prod and beta at v39 compatibility revision 9, alpha at revision 11), inside the full starter world: the v39 hidden location with its reveal trigger, the location alone, the known-entity condition and the two location-move triggers were valid with 0 errors and 0 warnings at draft and publish on all three (24 runs); the v38 location failed at draft on all three (6 errors: Expecting LocationRole, Location requires Place); 30 effect, condition and Discovery probes at draft gave the same answers on all three branches (Discovery.hidden outside a Location and Discovery on an Area or NPC failed with game-state.invariant.spatial-edit unless the world listed a mod; NPC.initialKnown validated); nothing was saved"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), area order sets the entry point, entry area field removed"
   - "Validator effect and condition lists for each branch (known-entity, location-hidden, location-image, location-move), 2026-12-08"
@@ -230,6 +232,63 @@ Inside a location, a walk to an area its paths list worked. A walk to an area no
 - An empty or off-site `value` failed with `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL."
 - A short `uploads/<uid>/<file>` value validated. In a round 6 prod test (engine v38) it was stored as the full `https://images.aidungeon.com/user_content/...` link and showed as the location's card and background image.
 - An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
+
+### Location art that changes (alpha)
+
+Alpha can switch a place's picture with the time of day and the story ([Alpha, December 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-cf4b8226797d)). In Studio this is Location Settings > Image Variants. Prod and beta do not have it yet: there, `imageVariants` drew the warning "Unknown field 'imageVariants' is not defined by the current GameState schema and may have no effect."
+
+`day` and `night` are built in. Define any others in `locationSettings.imageVariants`, a list of at most 12:
+
+| Field | Value |
+| --- | --- |
+| `key` | Required. Lowercase letters, numbers, `-` or `_`, at most 40 characters, used once |
+| `name` | Required, at most 60 characters |
+| `enabled` | `true` or `false` |
+| `scope` | `outdoor` or `all` |
+| `match` | `all` or `any` |
+| `timeOfDay` | A list of `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight` |
+| `conditions` | At most 8 trigger conditions, from the short list below |
+| `description` | At most 240 characters |
+| `promptGuidance` | At most 500 characters |
+
+A `Location` and an `Area` each take two optional fields: `outdoor` (true or false), and `imageVariants`, keyed by variant. Each entry can hold `mode` (`auto`, `manual` or `disabled`), `imageUrl`, and a `promptGuidance` of at most 300 characters. The notes call the three modes Auto, Custom image and Off.
+
+This validated on alpha at draft and publish with no errors or warnings. In `locationSettings`:
+
+```json
+"imageVariants": [
+  { "key": "storm", "name": "Storm", "scope": "outdoor", "match": "any",
+    "description": "Heavy rain and dark clouds.",
+    "promptGuidance": "Rain-soaked stone, lightning, low light." }
+]
+```
+
+on the location:
+
+```json
+"outdoor": true,
+"imageVariants": {
+  "storm": { "mode": "auto", "promptGuidance": "Waves over the harbor wall." },
+  "night": { "mode": "disabled" }
+}
+```
+
+and as a trigger effect:
+
+```json
+{ "type": "location-image-variant-set", "variantKey": "storm" }
+```
+
+`location-image-variant-clear` takes no other field.
+
+What the validator checks:
+
+- **Rules read the shared world only.** `conditions` accepts `day`, `game-tick`, `time-of-day`, `party-area`, `party-location`, `party-region`, `party-realm`, `quest-status`, `story-start`, `read-array`, `read-boolean`, `read-number` and `read-string`. `narrative-event-status` was refused only because our test had no such event. The other 24 types, including `story`, `action` and every NPC and player condition, failed with "rules read the shared world, not story text, AI judgement or one player. Use the variant's description instead."
+- A variant with no rules and no description draws a warning: it "shows only while a trigger sets it."
+- `mode: "manual"` with no `imageUrl` is an error: "Choose an image, or set this variant back to Auto."
+- A trigger that sets an undefined variant is an error. The same key on a location is only a warning, and the setting is ignored.
+
+Per the notes, making new variant pictures during play is a separate, experimental host setting (Usage and AI > Locations). It is off by default, costs Usage or Credits, and is limited to 12 new images per game and 30 per host each day. Existing and creator-provided pictures are free. We have not tested any of this in play.
 
 ## On alpha (V39)
 

@@ -260,6 +260,10 @@ NAMED_MOVES = {
     # validator: "TriggerDefinition requires Name.")
     'TriggerDefinition': (('name', 'Name', 'name'),),
     'QuestTrigger': (('name', 'Name', 'name'),),
+    # alpha 2026-12-21, revision 28 (agent guide: "`ItemDefinition`: required `Name`, `Description`; optional `Image`, `ItemImage`,
+    # `ItemBonuses`, `Equipment`"; validator: "ItemDefinition requires Name." / "... requires Description."; Alpha notes, December 21)
+    'ItemDefinition': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('bonuses', 'ItemBonuses', 'bonuses'),
+                       ('slot', 'Equipment', 'slot'), ('imageUrl', 'Image', 'url'), ('mediaContent', 'ItemImage', 'mediaContent')),
 }
 
 

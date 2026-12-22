@@ -29,6 +29,17 @@ class NamedComponentTests(unittest.TestCase):
         self.assertEqual(split_named(ents, [])['lore0001'], ents['lore0001'])
         self.assertIn('name', ents['lore0001']['components']['WorldLore'])  # the input is not changed
 
+    def test_split_named_moves_item_fields(self):
+        """Alpha revision 28 (2026-12-21): item fields sit in shared components; category and tier stay, empty bonuses go."""
+        from wiki_common import split_named
+        ents = {'item0001': {'components': {'ItemDefinition': {
+            'name': 'Helm', 'category': 'Armor', 'tier': 'mundane', 'description': 'Copper.', 'slot': 'head',
+            'bonuses': [], 'imageUrl': 'uploads/a/b.png', 'mediaContent': 'Text.'}}}}
+        self.assertEqual(split_named(ents, ['ItemDefinition'])['item0001']['components'], {
+            'ItemDefinition': {'category': 'Armor', 'tier': 'mundane'}, 'Name': {'name': 'Helm'},
+            'Description': {'text': 'Copper.'}, 'Equipment': {'slot': 'head'},
+            'Image': {'url': 'uploads/a/b.png'}, 'ItemImage': {'mediaContent': 'Text.'}})
+
     def test_guide_named_roles_reads_the_component_list(self):
         from wiki_common import guide_named_roles
         guide = ("   - `Realm`: required `Name`, `Description`; optional `Discovery`\n"

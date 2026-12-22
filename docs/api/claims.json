@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-21",
+  "built": "2026-12-22",
   "current_documents": {
     "prod": "V39 rev 14",
     "beta": "V39 rev 24",
@@ -8,9 +8,9 @@
   },
   "counts": {
     "tested": 2694,
-    "validator": 3083,
+    "validator": 3085,
     "official": 939,
-    "patch": 302,
+    "patch": 304,
     "survey": 186,
     "untested": 475
   },
@@ -28596,6 +28596,28 @@
       "page": "articles/items.html",
       "item": "items",
       "section": "Evidence",
+      "text": "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: the starter item in the component layout and in the old layout, each optional item component full and empty, wrong slots; official alpha agent guide, fetched the same day",
+      "evidence": "validator",
+      "date": "2026-12-21",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/items.html",
+      "item": "items",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)",
+      "evidence": "patch",
+      "date": "2026-12-21",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/items.html",
+      "item": "items",
+      "section": "Evidence",
       "text": "Official draft validator, empty ItemDefinition component on a blank world, each branch, fetched 2026-12-08",
       "evidence": "official",
       "date": "2026-12-08",
@@ -29227,6 +29249,28 @@
       "evidence": "patch",
       "date": "2026-12-15",
       "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: locationSettings.imageVariants, Location and Area outdoor and imageVariants, the two location-image-variant effects, every condition type inside a variant, and each length and count limit; prod and beta answer the setting with an unknown-field warning",
+      "evidence": "validator",
+      "date": "2026-12-21",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)",
+      "evidence": "patch",
+      "date": "2026-12-21",
+      "branch": "alpha",
       "engine": null,
       "retest_due": false
     },
