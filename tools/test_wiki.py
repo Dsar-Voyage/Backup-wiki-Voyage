@@ -40,6 +40,19 @@ class NamedComponentTests(unittest.TestCase):
             'Description': {'text': 'Copper.'}, 'Equipment': {'slot': 'head'},
             'Image': {'url': 'uploads/a/b.png'}, 'ItemImage': {'mediaContent': 'Text.'}})
 
+    def test_split_named_moves_npc_fields(self):
+        """Alpha revision 30 (2026-12-22): NPC settings sit in shared components; type and personality stay, faction is factionId."""
+        from wiki_common import split_named
+        ents = {'npc00001': {'components': {'NPC': {
+            'name': 'Mara', 'type': 'ntyp0001', 'personality': ['warm'], 'basicInfo': 'Innkeeper.', 'hiddenInfo': 'Owes money.',
+            'faction': 'fact0001', 'currentLocation': 'loc00001', 'currentArea': 'area0002', 'level': 3, 'tier': 'average',
+            'initialRelationship': 5, 'resistances': []}}}}
+        self.assertEqual(split_named(ents, ['NPC'])['npc00001']['components'], {
+            'NPC': {'type': 'ntyp0001', 'personality': ['warm'], 'factionId': 'fact0001'}, 'Name': {'name': 'Mara'},
+            'Description': {'text': 'Innkeeper.'}, 'Secrets': {'text': 'Owes money.'},
+            'Placement': {'currentLocation': 'loc00001', 'currentArea': 'area0002'}, 'Level': {'level': 3},
+            'NPCScaling': {'tier': 'average'}, 'RelationshipDefaults': {'initialRelationship': 5}})
+
     def test_guide_named_roles_reads_the_component_list(self):
         from wiki_common import guide_named_roles
         guide = ("   - `Realm`: required `Name`, `Description`; optional `Discovery`\n"

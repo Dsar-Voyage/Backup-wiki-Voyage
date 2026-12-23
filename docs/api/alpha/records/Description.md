@@ -1,6 +1,6 @@
 # Companion component `Description` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-22 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-23 UTC.
 
 ## What it is
 
@@ -36,17 +36,17 @@ Not tested yet: realm text; a region text test that asks about the region's look
 
 ## Pitfalls
 
-- An empty place role fails: "Region requires Description." (`game-state.entity.invariant`). [validator 2026-12-22]
+- An empty place role fails: "Region requires Description." (`game-state.entity.invariant`). [validator 2026-12-23]
 - Do not put hidden facts here. Prod keeps them in `hiddenInfo` and alpha in `Secrets`. The location text is shown to the player on cards and the loading screen. [tested alpha v39 2026-12-09] [retest due]
-- Going over 4,000 characters passes the draft and fails at publish. [validator 2026-12-22]
+- Going over 4,000 characters passes the draft and fails at publish. [validator 2026-12-23]
 - Do not rely on the narrator repeating a location's text on arrival; put must-see details in the area text of the area the party arrives in, or in a story note. [tested alpha v39 2026-12-09] [retest due]
 
 ## Branch notes
 
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Description.text` on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
-- alpha: `Description.text` on places and factions (revisions 2 and 3). [validator 2026-12-22]
+- alpha: `Description.text` on places and factions (revisions 2 and 3). [validator 2026-12-23]
 - prod, and beta before 2026-12-09: `basicInfo` on Realm, Region, Location and Faction; `description` on Area. [validator 2026-12-09]
-- NPC, quest, trait and other records keep their own `basicInfo` or `description` fields on alpha. [validator 2026-12-22]
+- NPC, quest, trait and other records keep their own `basicInfo` or `description` fields on alpha. [validator 2026-12-23]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: location and area text narrated; location text on the loading screen and location cards; Heron Ferry text unused on arrival; region "lantern-boats" not seen.

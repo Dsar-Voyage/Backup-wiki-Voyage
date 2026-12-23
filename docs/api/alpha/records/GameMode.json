@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:12Z",
+  "last_checked": "2026-12-23T01:19:25Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -14,18 +14,7 @@
       "path": "$.entities.PrObE001.components.GameMode.instructions"
     }
   ],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "GameMode requires Name.",
-      "path": "$.entities.PrObE001.components.GameMode"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "GameMode requires Description.",
-      "path": "$.entities.PrObE001.components.GameMode"
-    }
-  ],
+  "required_companions": [],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
@@ -37,16 +26,6 @@
         "code": "game-state.schema.invalid-value",
         "message": "Expecting string at entities.PrObE001.components.GameMode.0.instructions but instead got: undefined",
         "path": "$.entities.PrObE001.components.GameMode.instructions"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "GameMode requires Name.",
-        "path": "$.entities.PrObE001.components.GameMode"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "GameMode requires Description.",
-        "path": "$.entities.PrObE001.components.GameMode"
       }
     ],
     "warnings": []
@@ -119,7 +98,30 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "GameMode",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "GameMode requires Description.",
+                "path": "$.entities.PrObE001.components.GameMode"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "GameMode requires Name.",
+                "path": "$.entities.PrObE001.components.GameMode"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],
@@ -127,7 +129,30 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "GameMode",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "GameMode requires Description.",
+                "path": "$.entities.PrObE001.components.GameMode"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "GameMode requires Name.",
+                "path": "$.entities.PrObE001.components.GameMode"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

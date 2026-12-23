@@ -16,16 +16,6 @@
       "code": "game-state.schema.invalid-value",
       "message": "Expecting Array<string> at entities.PrObE001.components.StoryStart.0.locationAreas but instead got: undefined",
       "path": "$.entities.PrObE001.components.StoryStart.locationAreas"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "StoryStart requires Name.",
-      "path": "$.entities.PrObE001.components.StoryStart"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "StoryStart requires Description.",
-      "path": "$.entities.PrObE001.components.StoryStart"
     }
   ],
   "warnings": []

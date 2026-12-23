@@ -11,11 +11,6 @@
       "code": "game-state.schema.invalid-value",
       "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
       "path": "$.entities.PrObE001.components.TraitCategory.traits"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "TraitCategory requires Name.",
-      "path": "$.entities.PrObE001.components.TraitCategory"
     }
   ],
   "warnings": []

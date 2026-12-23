@@ -1,6 +1,6 @@
 # Trigger condition `known-entity` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-22 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-23 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## known-entity
 
@@ -20,14 +20,14 @@ Checks whether the player has discovered a realm, region, location, faction or N
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-22]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). Set by the known-entity effect and by the `initialKnown` flag on records. [validator 2026-12-23]
 
 ### Shape
 
-- `type`: `"known-entity"`. [validator 2026-12-22]
-- `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-22]
-- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-22]
-- `value`: boolean, required. [validator 2026-12-22]
+- `type`: `"known-entity"`. [validator 2026-12-23]
+- `entity`: string, required. An NPC, faction, realm, region or location id. An area id draws `game-state.invariant.invalid-reference` ("references missing known NPCs, factions, realms, regions, or locations"). [validator 2026-12-23]
+- `operator`: `equals`, `notEquals`. Required. [validator 2026-12-23]
+- `value`: boolean, required. [validator 2026-12-23]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 

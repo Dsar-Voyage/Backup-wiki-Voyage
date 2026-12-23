@@ -146,7 +146,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
@@ -154,17 +154,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]
@@ -226,7 +226,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.area0001.components.PlacePaths.placeIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Place or remove this reference."
@@ -234,17 +234,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]
@@ -467,48 +467,6 @@
     {
       "record": "Trait",
       "component": "Trait",
-      "field": "startingItems.0.item",
-      "shape": "string",
-      "example_value_ids": [
-        "item0001"
-      ],
-      "example_targets": [
-        "ItemDefinition"
-      ],
-      "validator": [
-        {
-          "severity": "warning",
-          "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.trat0001.components.Trait.startingItems[0].item",
-          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > components > Trait > startingItems > 0 > item. Allowed IDs: Gutting Knife (item0001)."
-        }
-      ],
-      "verdict": {
-        "draft": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1
-        },
-        "publish": {
-          "valid": true,
-          "errors": 0,
-          "warnings": 1,
-          "mentions_bad_id": [
-            {
-              "severity": "warning",
-              "code": "game-state.invariant.invalid-reference"
-            }
-          ]
-        }
-      },
-      "allowed_ids_named": [
-        "item0001"
-      ],
-      "checked": true
-    },
-    {
-      "record": "Trait",
-      "component": "Trait",
       "field": "abilities",
       "shape": "list",
       "example_value_ids": [
@@ -545,6 +503,48 @@
       },
       "allowed_ids_named": [
         "abil0001"
+      ],
+      "checked": true
+    },
+    {
+      "record": "Trait",
+      "component": "StartingItems",
+      "field": "items.0.item",
+      "shape": "string",
+      "example_value_ids": [
+        "item0001"
+      ],
+      "example_targets": [
+        "ItemDefinition"
+      ],
+      "validator": [
+        {
+          "severity": "warning",
+          "code": "game-state.invariant.invalid-reference",
+          "path": "$.entities.trat0001.components.StartingItems.items[0].item",
+          "message": "Invalid item \"zzZZ9999\" at entities > trat0001 > components > StartingItems > items > 0 > item. Allowed IDs: Gutting Knife (item0001)."
+        }
+      ],
+      "verdict": {
+        "draft": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
+        },
+        "publish": {
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
+          "mentions_bad_id": [
+            {
+              "severity": "warning",
+              "code": "game-state.invariant.invalid-reference"
+            }
+          ]
+        }
+      },
+      "allowed_ids_named": [
+        "item0001"
       ],
       "checked": true
     },

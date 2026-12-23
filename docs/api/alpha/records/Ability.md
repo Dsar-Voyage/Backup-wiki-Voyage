@@ -1,6 +1,6 @@
 # Record `Ability` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-22 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-23 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Ability
 
@@ -20,7 +20,6 @@ An ability is a learned power with requirements, a skill-check bonus and a coold
 - <a id="f-record-Ability-requirements"></a>`requirements` (array; required [validator]; seen in 2,278 surveyed records [survey]): `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }`. Survey: 5,048 requirements: 2,630 trait, 1,777 skill, 641 characterLevel.
 - <a id="f-record-Ability-name"></a>`name` (string; optional)
 - <a id="f-record-Ability-description"></a>`description` (string; optional): 2,000 characters at publish, 3,000 in a draft (`game-state.limit.ability-description`).
-- Required companion components: Ability requires Name.; Ability requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -48,7 +47,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-22]
+`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-23]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 

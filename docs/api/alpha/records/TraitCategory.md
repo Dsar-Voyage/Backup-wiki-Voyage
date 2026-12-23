@@ -1,6 +1,6 @@
 # Record `TraitCategory` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-22 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-23 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## TraitCategory
 
@@ -19,7 +19,6 @@ A trait category is one step of the custom character creator: a named group of t
 - <a id="f-record-TraitCategory-subcategories"></a>`subcategories` (array; optional; seen in 10 surveyed records [survey]): Validated without warnings.
 - <a id="f-record-TraitCategory-name"></a>`name` (string; optional): No limit hit at 500 characters.
 - <a id="f-record-TraitCategory-description"></a>`description` (string; optional): Shown above the choices (Beta Jul 27).
-- Required companion components: TraitCategory requires Name. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -70,13 +69,13 @@ Not tested yet: `maxSelections` enforcement for subcategories, skip of empty cat
 
 ### Pitfalls
 
-- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-22]
+- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-23]
 - A category with all traits locked by `unlockedBy` appears only once something unlocks it. [not yet tested]
 - Keep `traits` ids exact; broken ids are warnings only. [not yet tested]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-22]
+- Same on all branches. [validator 2026-12-23]
 
 Evidence:
 - Validator: empty TraitCategory, starter world cases, Dec 8, 2026; survey 32 categories (10 with `subcategories`).

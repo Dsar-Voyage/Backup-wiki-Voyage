@@ -284,6 +284,8 @@ This NPC validated at draft and publish on prod, beta and alpha:
 }
 ```
 
+On alpha since December 22, 2026, `successBonus`, `damageModifier` and `damageReductionModifier` sit in a `CombatModifiers` component on the same entity ([NPC fields on alpha](npc-records.md#on-alpha-npc-fields-are-components)).
+
 ## Branch differences
 
 The [Alpha, December 11](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1581116909519372369) notes moved skill names and descriptions to `components.Name.name` and `components.Description.text`, and a skill's starting items to `components.StartingItems.items`, each with `item` and `quantity`. Beta followed with 2.67.0 ([Beta, December 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-4e83a4980a46)), and on December 15, 2026 the validators of all three branches wanted that shape (see [Skill records](#skill-records)). Existing worlds and saves convert when opened. The alpha notes also say that when a targeted persuasion, deception or intimidation check succeeds against an NPC acting against it, that NPC's attacks and other hostile actions stop for the turn, while defending or healing can still happen.

@@ -16,16 +16,6 @@
       "code": "game-state.schema.invalid-value",
       "message": "Expecting number at entities.PrObE001.components.Ability.0.cooldown but instead got: undefined",
       "path": "$.entities.PrObE001.components.Ability.cooldown"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Ability requires Name.",
-      "path": "$.entities.PrObE001.components.Ability"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Ability requires Description.",
-      "path": "$.entities.PrObE001.components.Ability"
     }
   ],
   "warnings": []

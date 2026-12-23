@@ -264,6 +264,23 @@ NAMED_MOVES = {
     # `ItemBonuses`, `Equipment`"; validator: "ItemDefinition requires Name." / "... requires Description."; Alpha notes, December 21)
     'ItemDefinition': (('name', 'Name', 'name'), ('description', 'Description', 'text'), ('bonuses', 'ItemBonuses', 'bonuses'),
                        ('slot', 'Equipment', 'slot'), ('imageUrl', 'Image', 'url'), ('mediaContent', 'ItemImage', 'mediaContent')),
+    # alpha 2026-12-22, revision 30 (agent guide: "`NPC`: required `Name`, `Level`, `Placement`, `Health`, `NPCScaling`,
+    # `DetailGeneration`; optional ..."; validator: "Move the NPC display name from components.NPC.name to components.Name.name."
+    # and "Unknown field 'basicInfo'" warnings; Alpha notes, December 22). Every move was read off the same worlds fetched
+    # from production and from alpha (1,088 NPCs), so old and new values could be matched field by field.
+    'NPC': (('name', 'Name', 'name'), ('basicInfo', 'Description', 'text'), ('hiddenInfo', 'Secrets', 'text'),
+            ('visualDescription', 'Appearance', 'text'), ('faction', 'NPC', 'factionId'),
+            ('currentLocation', 'Placement', 'currentLocation'), ('currentArea', 'Placement', 'currentArea'),
+            ('level', 'Level', 'level'), ('tier', 'NPCScaling', 'tier'), ('healthMultiplier', 'NPCScaling', 'healthMultiplier'),
+            ('hpMax', 'Health', 'hpMax'), ('hpCurrent', 'Health', 'hpCurrent'), ('detailType', 'DetailGeneration', 'detailType'),
+            ('abilities', 'SimpleAbilities', 'abilities'), ('initialRelationship', 'RelationshipDefaults', 'initialRelationship'),
+            ('voiceTag', 'Voice', 'voiceTag'), ('worldVoiceId', 'Voice', 'worldVoiceId'), ('initialKnown', 'Discovery', 'initialKnown'),
+            ('portraitUrl', 'Image', 'url'), ('portraits', 'Portrait', 'portraits'), ('portraitFocusX', 'Portrait', 'portraitFocusX'),
+            ('portraitFocusY', 'Portrait', 'portraitFocusY'), ('portraitZoom', 'Portrait', 'portraitZoom'),
+            ('successBonus', 'CombatModifiers', 'successBonus'), ('damageModifier', 'CombatModifiers', 'damageModifier'),
+            ('damageReductionModifier', 'CombatModifiers', 'damageReductionModifier'),
+            ('vulnerabilities', 'DamageAffinities', 'vulnerabilities'), ('resistances', 'DamageAffinities', 'resistances'),
+            ('immunities', 'DamageAffinities', 'immunities')),
 }
 
 

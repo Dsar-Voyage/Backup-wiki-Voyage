@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:10Z",
+  "last_checked": "2026-12-23T01:19:24Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -125,7 +125,30 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "NPCType",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "NPCType requires Description.",
+                "path": "$.entities.PrObE001.components.NPCType"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "NPCType requires Name.",
+                "path": "$.entities.PrObE001.components.NPCType"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

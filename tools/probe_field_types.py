@@ -17,18 +17,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from fetch_sources import BRANCHES, call  # noqa
+from wiki_common import NAMED_MOVES  # noqa
 
 KEY = Path(os.environ['VOYAGE_KEY_FILE']).read_text().strip()
 PROBE = ('blank world + starter records; one field of one starter record changed per case; POST /validate draft and publish')
 
 
-def npc(igs):
-    return next(e['components']['NPC'] for e in igs['entities'].values() if 'NPC' in (e.get('components') or {}))
+def npc_components(igs):
+    return next(e['components'] for e in igs['entities'].values() if 'NPC' in (e.get('components') or {}))
 
 
 def set_npc(field, value):
+    """The field where the branch keeps it: on NPC, or on the component NAMED_MOVES names once the starter's NPC has a
+    Name component (alpha revision 30: NPC.tier -> NPCScaling.tier)."""
     def change(igs):
-        npc(igs)[field] = value
+        comps = npc_components(igs)
+        moved = {old: (comp, new) for old, comp, new in NAMED_MOVES['NPC']} if 'Name' in comps else {}
+        comp, name = moved.get(field, ('NPC', field))
+        comps.setdefault(comp, {})[name] = value
     return change
 
 

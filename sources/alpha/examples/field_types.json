@@ -22,7 +22,7 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.npc00001.components.NPC.0.0.0.0.1.personality but instead got: \"gruff\"",
+      "message": "Expecting Array<string> at entities.npc00001.components.NPC.1.personality but instead got: \"gruff\"",
       "path": "$.entities.npc00001.components.NPC.personality"
      }
     ],
@@ -33,7 +33,7 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<string> at entities.npc00001.components.NPC.0.0.0.0.1.personality but instead got: \"gruff\"",
+      "message": "Expecting Array<string> at entities.npc00001.components.NPC.1.personality but instead got: \"gruff\"",
       "path": "$.entities.npc00001.components.NPC.personality"
      }
     ],
@@ -60,7 +60,7 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.npc00001.components.NPC.0.0.0.0.1.personality.1 but instead got: 3",
+      "message": "Expecting string at entities.npc00001.components.NPC.1.personality.1 but instead got: 3",
       "path": "$.entities.npc00001.components.NPC.personality[1]"
      }
     ],
@@ -71,7 +71,7 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.npc00001.components.NPC.0.0.0.0.1.personality.1 but instead got: 3",
+      "message": "Expecting string at entities.npc00001.components.NPC.1.personality.1 but instead got: 3",
       "path": "$.entities.npc00001.components.NPC.personality[1]"
      }
     ],
@@ -98,8 +98,8 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: \"legendary\"",
-      "path": "$.entities.npc00001.components.NPC.tier"
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPCScaling.tier but instead got: \"legendary\"",
+      "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
     "warnings": []
@@ -109,8 +109,8 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: \"legendary\"",
-      "path": "$.entities.npc00001.components.NPC.tier"
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPCScaling.tier but instead got: \"legendary\"",
+      "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
     "warnings": []
@@ -123,8 +123,8 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: 3",
-      "path": "$.entities.npc00001.components.NPC.tier"
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPCScaling.tier but instead got: 3",
+      "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
     "warnings": []
@@ -134,8 +134,8 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPC.0.0.0.0.1.tier but instead got: 3",
-      "path": "$.entities.npc00001.components.NPC.tier"
+      "message": "Expecting one of:\n    \"trivial\"\n    \"weak\"\n    \"average\"\n    \"strong\"\n    \"elite\"\n    \"boss\"\n    \"mythic\"\nat entities.npc00001.components.NPCScaling.tier but instead got: 3",
+      "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
     "warnings": []
@@ -175,7 +175,7 @@
      {
       "code": "game-state.invariant.npc-relationship-range",
       "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
     "warnings": []
@@ -186,7 +186,7 @@
      {
       "code": "game-state.invariant.npc-relationship-range",
       "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
     "warnings": []
@@ -200,7 +200,7 @@
      {
       "code": "game-state.invariant.npc-relationship-range",
       "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
     "warnings": []
@@ -211,7 +211,7 @@
      {
       "code": "game-state.invariant.npc-relationship-range",
       "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
     "warnings": []
@@ -224,13 +224,13 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting number at entities.npc00001.components.NPC.0.0.0.0.1.initialRelationship but instead got: \"40\"",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "message": "Expecting number at entities.npc00001.components.RelationshipDefaults.initialRelationship but instead got: \"40\"",
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      },
      {
       "code": "game-state.invariant.npc-relationship-range",
       "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
     "warnings": []
@@ -240,13 +240,13 @@
     "errors": [
      {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting number at entities.npc00001.components.NPC.0.0.0.0.1.initialRelationship but instead got: \"40\"",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "message": "Expecting number at entities.npc00001.components.RelationshipDefaults.initialRelationship but instead got: \"40\"",
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      },
      {
       "code": "game-state.invariant.npc-relationship-range",
       "message": "NPC \"npc00001\" relationship must stay within -100 to 100.",
-      "path": "$.entities.npc00001.components.NPC.initialRelationship"
+      "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
     "warnings": []

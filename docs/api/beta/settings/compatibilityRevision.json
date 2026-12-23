@@ -3,7 +3,7 @@
   "key": "compatibilityRevision",
   "path": "initialGameState.compatibilityRevision",
   "default": 24,
-  "last_checked": "2026-12-22T11:00:10Z",
+  "last_checked": "2026-12-23T01:19:24Z",
   "field_survey": {
     "branch": "beta",
     "available_for_this_branch": true,
@@ -13,20 +13,7 @@
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list."
   },
   "differences": {
-    "prod->beta": [
-      {
-        "path": "$.initialGameState.compatibilityRevision",
-        "parts": [
-          "initialGameState",
-          "compatibilityRevision"
-        ],
-        "kind": "changed",
-        "before_exists": true,
-        "after_exists": true,
-        "before": 14,
-        "after": 24
-      }
-    ],
+    "prod->beta": [],
     "beta->alpha": [
       {
         "path": "$.initialGameState.compatibilityRevision",
@@ -38,7 +25,7 @@
         "before_exists": true,
         "after_exists": true,
         "before": 24,
-        "after": 28
+        "after": 30
       }
     ]
   },

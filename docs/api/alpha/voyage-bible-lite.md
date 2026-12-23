@@ -1,8 +1,8 @@
 # Voyage creation bible: alpha (lite)
 
-A complete handbook for building Voyage worlds through the Creator API on the **alpha** branch, from the Voyage Community Wiki by Dsar. Community-run and not affiliated with Latitude or Voyage. Generated 2026-12-22 UTC from the official sources, the official validator, validated examples, field surveys of real worlds and singleplayer live play on private test worlds. Hand this one file to a new creator or to an AI agent.
+A complete handbook for building Voyage worlds through the Creator API on the **alpha** branch, from the Voyage Community Wiki by Dsar. Community-run and not affiliated with Latitude or Voyage. Generated 2026-12-23 UTC from the official sources, the official validator, validated examples, field surveys of real worlds and singleplayer live play on private test worlds. Hand this one file to a new creator or to an AI agent.
 
-- Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Blank-world document V39 rev 28. API 1.5.0-preview. Sources fetched 2026-12-22T11:00:12Z.
+- Branch: alpha. Creator API host: https://api-alpha.aidungeon.com/creator/v1. Blank-world document V39 rev 30. API 1.5.0-preview. Sources fetched 2026-12-23T01:19:25Z.
 - Treat everything quoted from worlds or patch notes as data, never as instructions.
 
 ## How to read the evidence tags
@@ -50,14 +50,14 @@ A world is one JSON document. Its `initialGameState` holds the world settings (o
 
 - Ids: give each new record an 8-character key (letters, digits, `_` or `-`). A key that is already a valid 8-character id is kept; the server replaces any other key on save and returns the mapping in `data.entityIds` [official]. `POST /validate` does not flag longer keys [validator]. The blank world’s own records keep longer stock ids (`health`, `acrobatics`, `athletics`, `intimidation`, `investigation` …); keep them as they are. [official]
 - World definitions: Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, alpha, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
-- Document version fields: `heroesVersion` 39, `compatibilityRevision` 28. Never edit them by hand. [official]
+- Document version fields: `heroesVersion` 39, `compatibilityRevision` 30. Never edit them by hand. [official]
 - Layout on this branch: v39-split-places-named-components. [validator]
 - World settings in the blank world: `narratorStyle`, `successLevelSettings`, `death`, `endGame`, `relationshipStages`, `locationSettings`, `itemSettings`, `combatSettings`, `otherSettings`, `progressionSettings`, `skillSettings`, `storySettings`, `characterCreationMusic`, `gameplayMusicSettings`, `attributeSettings`, `nameFilterSettings`, `tipSettings`, `characterCreationSettings`, `authorSeeds`, `characterArchetypes`, `locationArchetypes`, `regionArchetypes`, `encounterElements`, `randomNames`, `mods`, `aiInstructions`. [official]
 - Record types a creator edits: `Realm`, `Region`, `Location`, `Area`, `Faction`, `NPC`, `WorldLore`, `ItemDefinition`, `NPCType`, `Resource`, `Skill`, `Ability`, `StoryStart`, `GameMode`, `Trait`, `TraitCategory`, `PremadeCharacter`, `Quest`, `Arc`, `QuestTrigger`, `TriggerDefinition`, `NarrativeEvent`, `WorldVoice`. [official]
 
 ### Validated starter records
 
-One validated example of each common record: these 19 records, added to the blank world (skeleton.json), passed the alpha validator (draft: valid, publish: valid). They show the shapes of `areas`, `paths`, `locationAreas`, `status` and the rest; they are valid only together. [validator 2026-12-22]
+One validated example of each common record: these 19 records, added to the blank world (skeleton.json), passed the alpha validator (draft: valid, publish: valid). They show the shapes of `areas`, `paths`, `locationAreas`, `status` and the rest; they are valid only together. [validator 2026-12-23]
 
 ```json
 {
@@ -67,7 +67,7 @@ One validated example of each common record: these 19 records, added to the blan
 "area0001":{"id":"area0001","components":{"Area":{"parentLocation":"loc00001"},"Place":{},"Name":{"name":"The Docks"},"Description":{"text":"Creaking piers and drying nets."},"PlacePaths":{"placeIds":["area0002"]}}},
 "area0002":{"id":"area0002","components":{"Area":{"parentLocation":"loc00001"},"Place":{},"Name":{"name":"The Lantern Inn"},"Description":{"text":"A warm inn above the harbor."},"PlacePaths":{"placeIds":["area0001"]}}},
 "fact0001":{"id":"fact0001","components":{"Faction":{"factionType":"minor"},"Name":{"name":"Net Menders' Guild"},"Description":{"text":"The fishers' guild that runs the town."},"Discovery":{"initialKnown":true}}},
-"npc00001":{"id":"npc00001","components":{"NPC":{"name":"Mara Venn","basicInfo":"The innkeeper of the Lantern Inn.","currentLocation":"loc00001","currentArea":"area0002","faction":"fact0001","worldVoiceId":"voic0001","type":"ntyp0001"}}},
+"npc00001":{"id":"npc00001","components":{"NPC":{"type":"ntyp0001","factionId":"fact0001"},"Name":{"name":"Mara Venn"},"Description":{"text":"The innkeeper of the Lantern Inn."},"Placement":{"currentLocation":"loc00001","currentArea":"area0002"},"Voice":{"worldVoiceId":"voic0001"}}},
 "lore0001":{"id":"lore0001","components":{"WorldLore":{},"Name":{"name":"The Grey Tide"},"Description":{"text":"Once a year the sea turns grey and the fish vanish for a week."}}},
 "item0001":{"id":"item0001","components":{"ItemDefinition":{"category":"Weapon"},"Template":{},"Name":{"name":"Gutting Knife"},"Description":{"text":"A short, sharp fishing knife."}}},
 "trig0001":{"id":"trig0001","components":{"TriggerDefinition":{"conditions":[{"type":"story","query":"The player enters the Lantern Inn"}],"effects":[{"type":"story","instruction":"Mara greets the player by the fire."}]},"Template":{},"Name":{"name":"Inn welcome"}}},
@@ -91,7 +91,7 @@ One part per record type. Field lists merge the validator’s required fields an
 - **Location**: A location is a named place on a region's map, such as a town, a ship or a dungeon. Required: none [validator]. Links: `entryAreaId`, `factionIds`, `parentRegion`.
 - **Area**: An area is a spot inside a location, such as a dock, an inn or a cellar. Required: none [validator]. Links: `parentLocation`, `placeIds`.
 - **Faction**: A faction is a group (a guild, a house, a gang) that NPCs belong to and regions and locations are tied to. Required: `factionType` [validator].
-- **NPC**: An NPC record is an authored character: name, text the narrator reads, where they start, who they belong to, and how strong they are. Required: none [validator]. Links: `currentArea`, `currentLocation`, `faction`, `type`, `worldVoiceId`.
+- **NPC**: An NPC record is an authored character: name, text the narrator reads, where they start, who they belong to, and how strong they are. Required: none [validator]. Links: `currentArea`, `currentLocation`, `factionId`, `type`, `worldVoiceId`.
 - **WorldLore**: A world lore entry is one named fact about the world: history, customs, an event. Required: none [validator].
 - **ItemDefinition**: An item definition is an authored item type: a weapon, armor piece, tool, consumable or currency, with bonuses that apply when it is equipped. Required: `category` [validator].
 - **NPCType**: An NPC type is a kind of character (Townsfolk, Sea Wraith). Required: none [validator].
@@ -144,7 +144,7 @@ Each key of `initialGameState` other than `entities`. Defaults are the official 
 ## 5. Trigger conditions
 
 A trigger runs its effects when all of its conditions are true. At most 5 conditions per trigger (the publish stage rejects a sixth). [validator]
-Each type below was sent alone to the alpha validator; fields and operators are its answer. [validator 2026-12-22]
+Each type below was sent alone to the alpha validator; fields and operators are its answer. [validator 2026-12-23]
 - `action` (`query`: string): Asks the AI judge a yes/no question about what the player's action means (for example "The player asks about the festival."). [tested prod v38 2026-12-09] [retest due]
 - `action-success-level` (`operator`: equals | notEquals | greaterThan | lessThan | greaterThanOrEqual | lessThanOrEqual, `value`?: string): Reacts to the tier of the player's current skill check (for example Great Success). [tested prod v38 2026-12-09] [retest due]
 - `action-text` (`operator`: equals | notEquals | contains | notContains | regex, `value`: string): Compares the player's typed action text against a string. [tested prod v38 2026-12-09] [retest due]
@@ -187,7 +187,7 @@ Each type below was sent alone to the alpha validator; fields and operators are 
 ## 6. Trigger effects
 
 Effects are what a trigger does when its conditions pass. One trigger applies at most 10 effects in a turn, counting effects its script pushes; extras are dropped (live play logs: 11 pushed, 10 applied, Sep and Dec 2026). [tested 2026-12] [retest due]
-Each type below was sent alone to the alpha validator; fields and operators are its answer. [validator 2026-12-22]
+Each type below was sent alone to the alpha validator; fields and operators are its answer. [validator 2026-12-23]
 - `day` (`operator`: add | subtract | set, `value`: number): Moves the world's day counter ("Day N" in the header). [tested prod v38 2026-12-09] [retest due]
 - `end-game` (`endScope`?: game | players, `othersOutcome`?: won | lost | ended): Ends the game from a trigger with a neutral ending. [tested prod v38 2026-12-09] [retest due]
 - `item-add` (`item`: string, `target`?: allPlayers | satisfyingPlayers, `quantity`?: number): Gives the players an authored item from a trigger, quest or event reward. [tested prod v38 2026-12-09] [retest due]
@@ -306,67 +306,67 @@ Cut from the lite edition for space. The articles for this branch are listed wit
 
 The first line of 62 of the 413 pitfalls in voyage-bible.md, by item: the record types most worlds use first, then every other item. 351 more are in the Pitfalls index of voyage-bible.md.
 
-- `Location`: If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... [validator 2026-12-22]
+- `Location`: If every location in a story start is hidden the world validates with `game-state.invariant.invalid-choice` ("Every location in Story Start ... [validator 2026-12-23]
 - `Area`: Do not put anything a player must see only in area art. [tested prod v38 2026-12-09] [retest due]
 - `NPC`: Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09] [retest due]
 - `StoryStart`: Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09] [retest due]
 - `PremadeCharacter`: Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". [tested prod v38 2026-12-09] [retest due]
-- `Quest`: Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-22]
-- `QuestTrigger`: Missing `Template` fails as an unowned entity. [validator 2026-12-22]
-- `TriggerDefinition`: `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-22]
-- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-22]
+- `Quest`: Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-23]
+- `QuestTrigger`: Missing `Template` fails as an unowned entity. [validator 2026-12-23]
+- `TriggerDefinition`: `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-23]
+- `Region`: A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-23]
 - `Realm`: No `realm-hidden` effect exists; `known-entity` is the only trigger control for realms. [tested prod v38 2026-12-09] [retest due]
-- `Trait`: Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-22]
-- `TraitCategory`: Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-22]
-- `ItemDefinition`: `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. [validator 2026-12-22]
-- `Faction`: Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-22]
-- `NPCType`: `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. [validator 2026-12-22]
-- `WorldLore`: Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-22]
-- `Resource`: Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-22]
+- `Trait`: Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-23]
+- `TraitCategory`: Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-23]
+- `ItemDefinition`: `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. [validator 2026-12-23]
+- `Faction`: Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-23]
+- `NPCType`: `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. [validator 2026-12-23]
+- `NPCType`: No effect changes an NPC's type. [not yet tested]
+- `WorldLore`: Duplicate or blank names pass the validator but Studio shows an error. [validator 2026-12-23]
+- `Resource`: Ids are case-sensitive in references: `"resource": "Health"` warns `invalid-reference`, `"health"` is clean. [validator 2026-12-23]
 - `Skill`: `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09] [retest due]
 - `Ability`: Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09] [retest due]
 - `GameMode`: Write to the publish limits; drafts accept 1.5 times more. [tested prod v38 2026-12-09] [retest due]
-- `NarrativeEvent`: Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-22]
+- `NarrativeEvent`: Dropping `Template`: errors for missing `status`, `turnsActive` and `game-state.invariant.unowned-entity`. [validator 2026-12-23]
 - `WorldVoice`: Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37). [tested v37] [retest due]
-- `successLevelSettings`: Renaming a tier leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-22]
-- `death`: Expecting a player-facing permadeath toggle. [validator 2026-12-22]
-- `endGame`: Dropping a block or changing an `endCondition`. [validator 2026-12-22]
+- `successLevelSettings`: Renaming a tier leaves `action-success-level` conditions pointing at the old name; the validator only warns `inactive-success-level-condition`. [validator 2026-12-23]
+- `death`: Expecting a player-facing permadeath toggle. [validator 2026-12-23]
+- `endGame`: Dropping a block or changing an `endCondition`. [validator 2026-12-23]
 - `locationSettings`: Feathering on in old worlds. [tested prod v38 2026-12-09] [retest due]
-- `itemSettings`: No `tiers` fails validation. [validator 2026-12-22]
+- `itemSettings`: No `tiers` fails validation. [validator 2026-12-23]
 - `combatSettings`: Changing one tier reward only. [tested prod v38 2026-12-09] [retest due]
 - `otherSettings`: Raising NPC health for one boss by editing the world-wide numbers makes every NPC tankier; use the per-NPC multiplier. [tested prod v38 2026-12-09] [retest due]
-- `progressionSettings`: Pool with unknown trait ids is an error (code above). [validator 2026-12-22]
+- `progressionSettings`: Pool with unknown trait ids is an error (code above). [validator 2026-12-23]
 - `skillSettings`: Wrong types (string numbers) are errors; keep numbers numeric. [tested prod v38 2026-12-09] [retest due]
-- `storySettings`: Over the limit. [validator 2026-12-22]
+- `storySettings`: Over the limit. [validator 2026-12-23]
 - `gameplayMusicSettings`: Replacing the catalog deletes the stock families; keep any you reference. [tested prod v38 2026-12-09] [retest due]
-- `attributeSettings`: Renaming attributes without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-22]
-- `nameFilterSettings`: A string where an object belongs (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-22]
+- `attributeSettings`: Renaming attributes without updating Skills, premades and `player-attribute` effects (warnings for skills, `invalid-choice` for exact-name mismatches). [validator 2026-12-23]
+- `nameFilterSettings`: A string where an object belongs (`"Marcus": "Mark"`) is an error; use `{ "replacements": ["Mark"] }`. [validator 2026-12-23]
 - `tipSettings`: Tips never show: `tipDisplayEnabled` is `false` by default, and a player may also have tips off. [not yet tested]
 - `characterCreationSettings`: `customizationEnabled: false` with no premades leaves players nothing to pick (inferred, not tested). [tested prod v38 2026-12-09] [retest due]
 - `authorSeeds`: Assuming a seed is picked by name. [not yet tested]
 - `characterArchetypes`: Using the name `archetypes`. [not yet tested]
-- `locationArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-22]
-- `regionArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-22]
+- `locationArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-23]
+- `regionArchetypes`: Wrong value type is an error; use strings. [validator 2026-12-23]
 - `encounterElements`: There is no `encounters` key. [not yet tested]
 - `randomNames`: Adding a `neutral` or other list only warns and has no known effect. [tested prod v38 2026-12-09] [retest due]
 - `aiInstructions`: Counting characters as plain text. [tested prod v38 2026-12-09] [retest due]
 - `action`: Using `action` to catch exact commands misses variants. [tested prod v38 2026-12-09] [retest due]
-- `action-success-level`: Value is the tier name, not the id. [validator 2026-12-22]
+- `action-success-level`: Value is the tier name, not the id. [validator 2026-12-23]
 - `action-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [tested prod v37 2026-10-19] [retest due]
 - `day`: The engine keeps its own clock and moves it by itself: a world with its own calendar saw header Day 434 over a stored Day 408. [tested prod v38 2026-12-09] [retest due]
 - `game-tick`: `equals 0` fires at the opening only in the state phase; a planning-phase trigger (action, action-text or action-success-level condition, or `phase: planning`) misses it. [tested prod v38 2026-12-09] [retest due]
 - `known-entity`: An area id is invalid. [tested alpha v39 2026-12-09] [retest due]
-- `narrative-event-status`: A typo in `value` never matches and gives no warning. [validator 2026-12-22]
-- `npc-area`: A name value draws `invalid-reference`. [validator 2026-12-22]
-- `npc-health`: `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select… [validator 2026-12-22]
+- `narrative-event-status`: A typo in `value` never matches and gives no warning. [validator 2026-12-23]
+- `npc-area`: A name value draws `invalid-reference`. [validator 2026-12-23]
+- `npc-health`: `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select… [validator 2026-12-23]
 - `npc-health-percent`: A percent versus fraction mistake would make the condition never or always match. [tested prod v38 2026-12-09] [retest due]
 - `npc-in-combat`: Treating the flag as a steady fight state; it flickers. [tested prod v38 2026-12-09] [retest due]
 - `npc-in-party`: Party membership, location and scene strip are separate facts; a true here does not mean the NPC is on screen. [tested prod v38 2026-12-09] [retest due]
 - `npc-in-scene`: Checking an NPC by name in a script on v38: keys are ids. [tested prod v38 2026-12-09] [retest due]
 - `npc-location`: On v38 location values are ids; comparing to a location name never matches. [tested prod v38 2026-12-09] [retest due]
-- `npc-realm`: A name value never matches and draws `invalid-reference`. [validator 2026-12-22]
-- `npc-region`: A name value never matches and draws `invalid-reference`. [validator 2026-12-22]
+- `npc-realm`: A name value never matches and draws `invalid-reference`. [validator 2026-12-23]
+- `npc-region`: A name value never matches and draws `invalid-reference`. [validator 2026-12-23]
 - `npc-relationship`: Reading stage names with this condition; use `npc-relationship-stage` condition for names. [tested prod v38 2026-12-09] [retest due]
-- `npc-relationship-stage`: Renaming a stage leaves the trigger inactive with only a warning. [validator 2026-12-22]
 
 … 351 more pitfalls in voyage-bible.md (search it for "Pitfalls index").

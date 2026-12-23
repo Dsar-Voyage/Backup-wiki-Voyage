@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dsar-voyage.github.io/Backup-wiki-Voyage/api/alpha/schema.json",
-  "title": "Voyage world document, alpha (V39 rev 28)",
+  "title": "Voyage world document, alpha (V39 rev 30)",
   "description": "The world document sent to POST /validate and PUT /worlds/{shortId} on https://api-alpha.aidungeon.com/creator/v1. Community-built; passing it does not mean the validator will accept a world, so always validate. The official description of initialGameState says \"The server manages Template and Archived markers\". Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, alpha, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
   "x-evidence": {
-    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-22)",
+    "top level": "Official OpenAPI contract, EditableWorld (fetched 2026-12-23)",
     "settings and their defaults": "The official blank world for this branch",
-    "record required fields and types in required": "Empty-record validator probes, 2026-12-22",
-    "enum": "Validator answers (allowed values), 2026-12-22",
+    "record required fields and types in required": "Empty-record validator probes, 2026-12-23",
+    "enum": "Validator answers (allowed values), 2026-12-23",
     "record field types, examples and x-seen-in": "Field survey of 2 real worlds read through this branch’s host; examples are values seen, not a complete list",
-    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-22",
+    "trigger conditions and effects": "Each type sent alone to the validator, 2026-12-23",
     "Template rule and x-template-required": "POST /validate with Template dropped from one record per type, draft and publish (sources/alpha/examples/template.json)",
     "id": "Official OpenAPI (8-character keys are kept) and the official blank world (stock ids)",
     "descriptions": "The wiki’s reference notes (see each page’s evidence)"
@@ -177,12 +177,6 @@
       "Realm": {
         "type": "object",
         "description": "A realm is the top level of the map: a large area that holds regions. A world needs at least one. Players discover realms, and a realm's map stays hidden until the party finds it.",
-        "x-required-companions": [
-          "Realm requires Place.",
-          "Realm requires Name.",
-          "Realm requires Description.",
-          "Realm requires Transform."
-        ],
         "additionalProperties": true
       },
       "Region": {
@@ -208,12 +202,6 @@
           }
         },
         "description": "A region is one cell of Voyage's world map: it has a position, usually one square map image, and holds locations. A grid of regions is the world map, so region records and art decide whether players see one continuous map.",
-        "x-required-companions": [
-          "Region requires Place.",
-          "Region requires Name.",
-          "Region requires Description.",
-          "Region requires Transform."
-        ],
         "additionalProperties": true
       },
       "Location": {
@@ -229,12 +217,6 @@
           }
         },
         "description": "A location is a named place on a region's map, such as a town, a ship or a dungeon. It holds areas (the rooms or sites inside it). Story starts, NPCs, quests and the party point at locations, and a location can start hidden, start unknown, or move.",
-        "x-required-companions": [
-          "Location requires Place.",
-          "Location requires Name.",
-          "Location requires Description.",
-          "Location requires Transform."
-        ],
         "additionalProperties": true
       },
       "Area": {
@@ -246,12 +228,6 @@
           }
         },
         "description": "An area is a spot inside a location, such as a dock, an inn or a cellar. Areas connect to each other with paths, and the party and NPCs stand in a specific area. Areas have no map position of their own and no known or hidden flag.",
-        "x-required-companions": [
-          "Area requires Place.",
-          "Area requires Name.",
-          "Area requires Description.",
-          "Area requires Transform."
-        ],
         "additionalProperties": true
       },
       "Faction": {
@@ -275,122 +251,34 @@
           "factionType"
         ],
         "description": "A faction is a group (a guild, a house, a gang) that NPCs belong to and regions and locations are tied to. Voyage uses the faction text as context for the narrator, and players discover factions during play. Voyage itself no longer creates factions; yours are the only ones.",
-        "x-required-companions": [
-          "Faction requires Name.",
-          "Faction requires Description."
-        ],
         "additionalProperties": true
       },
       "NPC": {
         "type": "object",
         "properties": {
-          "abilities": {
-            "type": "array",
-            "x-seen-in": 1026,
-            "description": "[1,026]. Fixed in play."
-          },
-          "basicInfo": {
+          "factionId": {
             "type": "string",
-            "x-seen-in": 1030,
-            "description": "[1,030 / 1,026]. Fixed in play."
-          },
-          "currentArea": {
-            "type": "string",
-            "x-seen-in": 1030,
-            "description": "[1,030]. Bad id = `invalid-reference` warning with the allowed ids."
-          },
-          "currentLocation": {
-            "type": "string",
-            "x-seen-in": 1030,
-            "description": "[1,030]. Bad id = `invalid-reference` warning with the allowed ids."
-          },
-          "damageReductionModifier": {
-            "type": "number",
-            "x-seen-in": 384,
-            "description": "Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384]."
-          },
-          "detailType": {
-            "type": "string",
-            "x-seen-in": 1030,
-            "description": "Surveyed [1,030]; no source explains it."
-          },
-          "faction": {
-            "type": "string",
-            "x-seen-in": 874,
-            "description": "[874]. Bad id = warning."
+            "x-seen-in": 804
           },
           "gender": {
             "type": "string",
-            "x-seen-in": 1026,
+            "x-seen-in": 1030,
             "description": "[1,026]"
-          },
-          "hiddenInfo": {
-            "type": "string",
-            "x-seen-in": 1026,
-            "description": "[1,030 / 1,026]. Fixed in play."
-          },
-          "level": {
-            "type": "number",
-            "x-seen-in": 1030,
-            "description": "[1,030]. Omit to let stats scale at first appearance."
-          },
-          "name": {
-            "type": "string",
-            "x-seen-in": 1030,
-            "description": "[1,030]. Two records may share a name since v38 (validated, no warning)."
           },
           "personality": {
             "type": "array",
-            "x-seen-in": 1026,
+            "x-seen-in": 1030,
             "description": "[1,026]. A plain string is an error."
-          },
-          "portraitUrl": {
-            "type": "string",
-            "x-seen-in": 1026,
-            "description": "[1,026]. The NPC's own picture."
           },
           "properName": {
             "type": "string",
-            "x-seen-in": 1030,
+            "x-seen-in": 1034,
             "description": "[1,030]. True name behind a title or alias."
-          },
-          "resistances": {
-            "type": "array",
-            "x-seen-in": 759,
-            "description": "[759]"
-          },
-          "successBonus": {
-            "type": "number",
-            "x-seen-in": 830,
-            "description": "Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384]."
-          },
-          "tier": {
-            "type": "string",
-            "examples": [
-              "strong",
-              "elite",
-              "boss",
-              "average",
-              "mythic",
-              "trivial"
-            ],
-            "x-seen-in": 1030,
-            "description": "`trivial`, `weak`, `average`, `strong`, `elite`, `boss`, `mythic` (other values are errors). Survey: strong 529, elite 296, boss 119, average 52, mythic 19, trivial 15."
           },
           "type": {
             "type": "string",
-            "x-seen-in": 1030,
+            "x-seen-in": 1034,
             "description": "[1,030]. All but 4."
-          },
-          "voiceTag": {
-            "type": "string",
-            "x-seen-in": 1026,
-            "description": "[1,026 / 410]. `worldVoiceId` overrides `voiceTag`."
-          },
-          "worldVoiceId": {
-            "type": "string",
-            "x-seen-in": 410,
-            "description": "[1,026 / 410]. `worldVoiceId` overrides `voiceTag`."
           }
         },
         "description": "An NPC record is an authored character: name, text the narrator reads, where they start, who they belong to, and how strong they are. The authored text stays fixed in play; what changes is relationship, health, party membership, portrait, placement and name.",
@@ -399,9 +287,6 @@
       "WorldLore": {
         "type": "object",
         "description": "A world lore entry is one named fact about the world: history, customs, an event. The narrator draws on lore when it writes. Each entry is its own record with a `name` and a `text`.",
-        "x-required-companions": [
-          "WorldLore requires Description."
-        ],
         "additionalProperties": true
       },
       "ItemDefinition": {
@@ -420,19 +305,11 @@
           "category"
         ],
         "description": "An item definition is an authored item type: a weapon, armor piece, tool, consumable or currency, with bonuses that apply when it is equipped. The AI can also invent items during play; authored ones are the ones you can hand out through traits, story starts, skills and triggers.",
-        "x-required-companions": [
-          "ItemDefinition requires Name.",
-          "ItemDefinition requires Description."
-        ],
         "additionalProperties": true
       },
       "NPCType": {
         "type": "object",
         "description": "An NPC type is a kind of character (Townsfolk, Sea Wraith). It gives every NPC of that kind a damage profile (vulnerabilities, resistances, immunities) and a default `successBonus`. Everything else about a character belongs on the NPC.",
-        "x-required-companions": [
-          "NPCType requires Name.",
-          "NPCType requires Description."
-        ],
         "additionalProperties": true
       },
       "Resource": {
@@ -485,9 +362,6 @@
           "restRechargeMultiplier"
         ],
         "description": "A resource is a bar the character spends and recovers: health, mana, stamina. The blank world has one, `health`. Its id is what traits, requirements and triggers reference. One resource carries `isHealth`.",
-        "x-required-companions": [
-          "Resource requires Name."
-        ],
         "additionalProperties": true
       },
       "Skill": {
@@ -509,10 +383,6 @@
           "type"
         ],
         "description": "A skill is something a character can be trained in (athletics, persuasion). It is tied to one attribute, grows with use and training, and is what skill checks roll against. The blank world has seven utility skills.",
-        "x-required-companions": [
-          "Skill requires Name.",
-          "Skill requires Description."
-        ],
         "additionalProperties": true
       },
       "Ability": {
@@ -561,10 +431,6 @@
           "requirements"
         ],
         "description": "An ability is a learned power with requirements, a skill-check bonus and a cooldown. Traits grant abilities, characters unlock them as they level, and triggers can add or remove them. Abilities can also be created in play by the AI.",
-        "x-required-companions": [
-          "Ability requires Name.",
-          "Ability requires Description."
-        ],
         "additionalProperties": true
       },
       "StoryStart": {
@@ -623,10 +489,6 @@
           "storyStart"
         ],
         "description": "A story start is an opening a player picks when a game begins. It names the starting locations and areas, the guidance for the opening scene, and can add starting quests, party NPCs and items. It can also carry a fixed written opening.",
-        "x-required-companions": [
-          "StoryStart requires Name.",
-          "StoryStart requires Description."
-        ],
         "additionalProperties": true
       },
       "GameMode": {
@@ -664,10 +526,6 @@
           "instructions"
         ],
         "description": "A game mode is a preset a player picks when a game starts. It can set the difficulty and add its own story, NPC-intent and Ask the Narrator instructions. A world with no modes skips the mode step.",
-        "x-required-companions": [
-          "GameMode requires Name.",
-          "GameMode requires Description."
-        ],
         "additionalProperties": true
       },
       "Trait": {
@@ -818,9 +676,6 @@
           "traits"
         ],
         "description": "A trait category is one step of the custom character creator: a named group of traits with a maximum number of picks. Categories appear in the order you set; a category can have collapsible subgroups.",
-        "x-required-companions": [
-          "TraitCategory requires Name."
-        ],
         "additionalProperties": true
       },
       "PremadeCharacter": {
@@ -941,6 +796,10 @@
               "rejected"
             ]
           },
+          "tags": {
+            "type": "array",
+            "x-seen-in": 421
+          },
           "creationTick": {
             "type": "number"
           }
@@ -1050,19 +909,19 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2210
+            "x-seen-in": 2207
           },
           "scope": {
             "type": "string",
             "examples": [
               "player"
             ],
-            "x-seen-in": 299,
+            "x-seen-in": 298,
             "description": "No source explains the field."
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1275,
+            "x-seen-in": 1272,
             "description": "Runs top-level in a sandboxed JavaScript isolate."
           }
         },
@@ -1071,9 +930,6 @@
           "effects"
         ],
         "description": "A trigger is a rule: when its conditions hold, its effects run. Triggers read the story, the action or the game state and push story notes to the narrator or change state (quests, items, NPCs, places, flags). Optional scripts can decide and push effects in code.",
-        "x-required-companions": [
-          "TriggerDefinition requires Name."
-        ],
         "additionalProperties": true
       },
       "NarrativeEvent": {
@@ -1176,9 +1032,6 @@
           }
         },
         "description": "A World Voice is a reusable voice for character dialogue. Its `voiceTag` names a base voice (Voyage's voices are Inworld TTS 1.5 voices), and optional speed and effects shape delivery. NPCs and premade characters use it through `worldVoiceId`.",
-        "x-required-companions": [
-          "WorldVoice requires Name."
-        ],
         "additionalProperties": true
       }
     },
@@ -3284,12 +3137,12 @@
       },
       "compatibilityRevision": {
         "type": "number",
-        "default": 28,
+        "default": 30,
         "description": "Document version field. Never edit it by hand."
       }
     },
     "condition": {
-      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-22).",
+      "description": "One trigger condition. Each branch below is one type as the alpha validator described it when sent alone (2026-12-23).",
       "type": "object",
       "required": [
         "type"
@@ -4296,7 +4149,7 @@
       ]
     },
     "effect": {
-      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-22).",
+      "description": "One trigger effect. Each branch below is one type as the alpha validator described it when sent alone (2026-12-23).",
       "type": "object",
       "required": [
         "type"

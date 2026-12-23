@@ -27,14 +27,14 @@ Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible-lite.md
 
 ## One file per branch: the Voyage creation bible
 Everything on this wiki for one branch, in one ordered Markdown file, with an evidence tag on every fact. Read the lite edition first (under 60,000 characters); search the full edition, do not load it whole.
-- prod: lite api/prod/voyage-bible-lite.md (59,643 bytes, 60 KB); full api/prod/voyage-bible.md (1,777,806 bytes, 1,778 KB); schema api/prod/schema.json (162,236 bytes, 162 KB)
-- beta: lite api/beta/voyage-bible-lite.md (59,665 bytes, 60 KB); full api/beta/voyage-bible.md (1,778,330 bytes, 1,778 KB); schema api/beta/schema.json (161,278 bytes, 161 KB)
-- alpha: lite api/alpha/voyage-bible-lite.md (59,665 bytes, 60 KB); full api/alpha/voyage-bible.md (1,765,040 bytes, 1,765 KB); schema api/alpha/schema.json (161,081 bytes, 161 KB)
+- prod: lite api/prod/voyage-bible-lite.md (59,663 bytes, 60 KB); full api/prod/voyage-bible.md (1,784,055 bytes, 1,784 KB); schema api/prod/schema.json (161,364 bytes, 161 KB)
+- beta: lite api/beta/voyage-bible-lite.md (59,665 bytes, 60 KB); full api/beta/voyage-bible.md (1,784,579 bytes, 1,785 KB); schema api/beta/schema.json (161,369 bytes, 161 KB)
+- alpha: lite api/alpha/voyage-bible-lite.md (59,659 bytes, 60 KB); full api/alpha/voyage-bible.md (1,769,405 bytes, 1,769 KB); schema api/alpha/schema.json (156,024 bytes, 156 KB)
 
 ## Pick a branch (each folder is self-contained; start with its llms.txt)
-- prod: api/prod/llms.txt (V39, revision 14, host https://api.aidungeon.com/creator/v1)
+- prod: api/prod/llms.txt (V39, revision 24, host https://api.aidungeon.com/creator/v1)
 - beta: api/beta/llms.txt (V39, revision 24, host https://api-beta.aidungeon.com/creator/v1)
-- alpha: api/alpha/llms.txt (V39, revision 28, host https://api-alpha.aidungeon.com/creator/v1)
+- alpha: api/alpha/llms.txt (V39, revision 30, host https://api-alpha.aidungeon.com/creator/v1)
 
 ## Across branches
 - Branch comparison: api/diff.json (human page: changes.html)
@@ -105,4 +105,4 @@ Use the branch you will save to. Required fields come from an empty-record valid
 
 File sizes are measured at build time (1 KB = 1,000 bytes).
 
-Last built 2026-12-22 UTC.
+Last built 2026-12-23 UTC.

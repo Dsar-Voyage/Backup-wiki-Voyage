@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:10Z",
+  "last_checked": "2026-12-23T01:19:24Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -194,38 +194,19 @@
   },
   "differences": {
     "prod->beta": {
+      "probes": [],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
       "probes": [
         {
           "component": "Ability",
           "errors": {
             "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Ability.0.0.requirements but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.requirements"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.Ability.0.0.bonus but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.bonus"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.Ability.0.0.cooldown but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.cooldown"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Ability.0.0.description but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.description"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.Ability.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.name"
-              }
-            ],
-            "only_after": [
               {
                 "code": "game-state.entity.invariant",
                 "message": "Ability requires Description.",
@@ -235,23 +216,9 @@
                 "code": "game-state.entity.invariant",
                 "message": "Ability requires Name.",
                 "path": "$.entities.PrObE001.components.Ability"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: (\"resource\" | \"attribute\" | \"skill\" | \"trait\"), variable: string, amount: number } | { type: \"characterLevel\", amount: number })> at entities.PrObE001.components.Ability.0.requirements but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.requirements"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.Ability.0.bonus but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.bonus"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting number at entities.PrObE001.components.Ability.0.cooldown but instead got: undefined",
-                "path": "$.entities.PrObE001.components.Ability.cooldown"
               }
-            ]
+            ],
+            "only_after": []
           },
           "warnings": {
             "only_before": [],
@@ -259,14 +226,6 @@
           }
         }
       ],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
-      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

@@ -248,6 +248,8 @@ The layout is still moving. Before you build on alpha or beta, download a world 
 
 `basicInfo` is what anyone can know about Wren. `hiddenInfo` is her secret. `currentLocation` and `currentArea` put her in the lamp room, by id. An empty [NPC](../prod/records/NPC.html) component validated with no diagnostic, so every field is up to you. Every field is in [NPC records](../engine/npc-records.md).
 
+**On alpha (December 22, 2026):** this NPC fails as written, because alpha moved most NPC fields into shared components. The name goes in `Name.name`, `basicInfo` in `Description.text`, `hiddenInfo` in `Secrets.text`, and the location and area in `Placement`. The [downloadable alpha world](../api/alpha/examples/first-world-world.json) has Wren in that layout, and it validated at draft and publish with no errors or warnings. See [NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components).
+
 **In play:** in v38, an NPC joins the scene strip when the story names them. Being placed in the party's area is not enough on its own ([The scene strip](../engine/scene-strip.md#how-npcs-join-and-stay-on-the-strip)). Private chat with an NPC reads the whole record, `hiddenInfo` included, and tends to hint at it ([Secrets and private chat](../engine/npc-records.md#secrets-and-private-chat)). Wren's worry is fine to hint at. A secret that must stay hidden belongs in a narrator-only trigger note.
 
 **Evidence:** [[Validator · prod, beta, alpha · 2026-12-09]] [[Tested in play · prod v38 · Dec 2026]]

@@ -89,7 +89,7 @@ The key of an entity. A valid id is eight ASCII letters, digits, underscores, or
 `GET /worlds/{shortId}` returns an `ETag` header; send it back as `If-Match` when you save. A missing value fails with `428`, an unquoted one with `400`, and a stale one with `412 revision_conflict`. See [API errors, retries and access](api-errors.md#etag-and-if-match) and [Building and saving a world](save-a-world.md).
 
 **Faction**:
-A `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs link to it in `faction`, and regions and locations in `factions`, by id; no trigger reads or changes factions. See [Faction](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Faction.html) and [Factions, NPC types, lore and relationships](factions-and-lore.md#factions).
+A `Faction` takes `name`, `basicInfo`, `hiddenInfo`, `factionType` (`major` or `minor`) and `initialKnown`. NPCs link to it in `faction` (on alpha since December 22, 2026, `factionId`), and regions and locations in `factions`, by id; no trigger reads or changes factions. See [Faction](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Faction.html) and [Factions, NPC types, lore and relationships](factions-and-lore.md#factions).
 
 **Feedback report**:
 A rating and comment a player sends from a turn. `GET /feedback` lists reports, and each one records the turn's game mode, difficulty, models and the `environment` (branch) it came from. Reports live in the Creator Dashboard on all three branches, on production since December 15, 2026 ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)). See [Reading your world's analytics](world-analytics.md#player-feedback).

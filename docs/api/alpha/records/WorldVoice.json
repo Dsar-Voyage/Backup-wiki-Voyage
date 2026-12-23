@@ -6,28 +6,16 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:12Z",
+  "last_checked": "2026-12-23T01:19:25Z",
   "required_fields": [],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "WorldVoice requires Name.",
-      "path": "$.entities.PrObE001.components.WorldVoice"
-    }
-  ],
+  "required_companions": [],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty WorldVoice component",
-    "valid": false,
-    "errors": [
-      {
-        "code": "game-state.entity.invariant",
-        "message": "WorldVoice requires Name.",
-        "path": "$.entities.PrObE001.components.WorldVoice"
-      }
-    ],
+    "valid": true,
+    "errors": [],
     "warnings": []
   },
   "blank_world_records": {},
@@ -54,7 +42,7 @@
   "links_in": [
     {
       "record": "NPC",
-      "component": "NPC",
+      "component": "Voice",
       "field": "worldVoiceId",
       "shape": "string",
       "example_value_ids": [
@@ -67,8 +55,8 @@
         {
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.npc00001.components.NPC.worldVoiceId",
-          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > NPC > worldVoiceId. Allowed IDs: Innkeeper (voic0001)."
+          "path": "$.entities.npc00001.components.Voice.worldVoiceId",
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > Voice > worldVoiceId. Allowed IDs: Innkeeper (voic0001)."
         }
       ],
       "verdict": {
@@ -412,7 +400,25 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "WorldVoice",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldVoice requires Name.",
+                "path": "$.entities.PrObE001.components.WorldVoice"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],
@@ -420,7 +426,25 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "WorldVoice",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldVoice requires Name.",
+                "path": "$.entities.PrObE001.components.WorldVoice"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

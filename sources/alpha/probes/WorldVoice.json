@@ -1,12 +1,6 @@
 {
   "probe": "blank world + one entity with an empty WorldVoice component",
-  "valid": false,
-  "errors": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "WorldVoice requires Name.",
-      "path": "$.entities.PrObE001.components.WorldVoice"
-    }
-  ],
+  "valid": true,
+  "errors": [],
   "warnings": []
 }

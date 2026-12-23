@@ -36,7 +36,7 @@ All three branches now store places in the v39 layout: alpha and beta since Dece
 
 | Flag | Set in the world | Changed by a trigger | Read by a condition | Applies to |
 | --- | --- | --- | --- | --- |
-| Known | `Discovery.initialKnown`; on NPCs, `NPC.initialKnown` (v38: `initialKnown` on each record) | `known-entity` | `known-entity` | Realms, regions, locations, factions, NPCs |
+| Known | `Discovery.initialKnown`; on NPCs, `NPC.initialKnown` (alpha since December 22: `Discovery.initialKnown`; v38: `initialKnown` on each record) | `known-entity` | `known-entity` | Realms, regions, locations, factions, NPCs |
 | Hidden | `Discovery.hidden` on locations only (v38: `Location.hidden`) | `location-hidden` | none | Locations only |
 
 **Known** is discovery. Undiscovered realms and their maps stay hidden until players find them ([Prod, October 26](../prod/changelog.html#r-1564325848658477067)). Undiscovered regions show as fog with a "?" ([Prod, November 2](../prod/changelog.html#r-1566920885154349246)). The alpha notes add that images of undiscovered regions, locations and areas stay hidden in play, and that the narrator gets no details about undiscovered neighboring regions ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
@@ -50,7 +50,7 @@ In a December 2026 prod test (engine v38), a location that was known but hidden 
 In v39 (all three branches since December 15, 2026), realms, regions, locations and factions keep `initialKnown` in a `Discovery` component, and NPCs keep it on the `NPC` component. Locations also keep `hidden` in `Discovery`. On December 15 the validator gave the same answers on prod, beta and alpha:
 
 - `Discovery.initialKnown` on a realm, region, location or faction, and `NPC.initialKnown` on an NPC, validated with no warning. A string such as `"no"` failed with "Expecting boolean".
-- Areas have no known flag. `Discovery` on an area failed with `game-state.invariant.spatial-edit` ("Discovery.initialKnown is managed by the game for this entity."), and so did `Discovery` on an NPC. `initialKnown` inside `Area` failed with "Expecting AreaRole".
+- Areas have no known flag. `Discovery` on an area failed with `game-state.invariant.spatial-edit` ("Discovery.initialKnown is managed by the game for this entity."), and so did `Discovery` on an NPC. That changed on alpha on December 22, 2026 (revision 30): NPCs keep `initialKnown` in `Discovery` there too, and `NPC.initialKnown` draws an unknown-field warning ([NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components)). `initialKnown` inside `Area` failed with "Expecting AreaRole".
 - `Discovery.hidden` works on locations only. On a region, realm or faction it failed with `game-state.invariant.spatial-edit` ("Discovery.hidden is managed by the game for this entity."), even with the value `false`. A world that lists a mod skips this check; see [On alpha (V39)](#on-alpha-v39).
 
 In v38 (production until December 15, 2026; beta until December 9), `initialKnown` was a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`. A string such as `"no"` failed with "Expecting boolean".

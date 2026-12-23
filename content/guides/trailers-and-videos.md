@@ -25,7 +25,7 @@ The trailer is attached to the world itself, not written into the world file. Yo
 | Rule | Value | Source |
 | --- | --- | --- |
 | Account age | At least 48 hours. Images dropped this wait, but music and trailers kept it. | [Prod, October 19](../prod/changelog.html#r-1561835820418338956), [Beta, November 30](../beta/changelog.html#r-1577047371785703614) |
-| World plays | 500 total world plays (1,000 before November 13). The alpha notes say "active, non-mod worlds" and "combined plays". | [Prod, November 13](../prod/changelog.html#r-1570977160317898936), [Alpha, November 13](../alpha/changelog.html#r-1570981219003400192) |
+| World plays | 500 total world plays (1,000 before November 13). On alpha, 250 since December 22. The alpha notes say "active, non-mod worlds" and "combined plays". | [Prod, November 13](../prod/changelog.html#r-1570977160317898936), [Alpha, November 13](../alpha/changelog.html#r-1570981219003400192), [Alpha, December 22](../alpha/changelog.html#r-manual-5182bfa56874) |
 | Mods | No trailers for [Mods](../guides/mods-and-remixes.md). Only the alpha notes say this. | [Alpha, October 10](../alpha/changelog.html#r-1558614814987780200) |
 | Daily cap | 20 completed uploads a day. Canceled and failed uploads do not count. Before that it was 5 a day. | [Prod, December 5](../prod/changelog.html#r-1578863514242646037), [Alpha, December 3](../alpha/changelog.html#r-1578212404767227915) |
 
@@ -113,6 +113,7 @@ The trailer and Video Creator parts of the OpenAPI and agent guide are the same 
 | Studio trailers | [October 19](../prod/changelog.html#r-1561835820418338956) | [October 12](../beta/changelog.html#r-1559338021755555873) | [September 17](../alpha/changelog.html#r-1550271635330695208), with eligibility rules on [October 10](../alpha/changelog.html#r-1558614814987780200) |
 | Fix for large trailers | [October 19](../prod/changelog.html#r-1561835820418338956) | [October 16](../beta/changelog.html#r-1560754365873127505) | [October 14](../alpha/changelog.html#r-1560070156540190803) |
 | 500 plays instead of 1,000 | [November 13](../prod/changelog.html#r-1570977160317898936) | [November 13](../beta/changelog.html#r-1570845390369063032) | [November 13](../alpha/changelog.html#r-1570981219003400192) |
+| 250 plays instead of 500 (also for story videos) | not in the notes yet | not in the notes yet | [December 22](../alpha/changelog.html#r-manual-5182bfa56874) |
 | Retry processing without uploading again | [November 17](../prod/changelog.html#r-1572338754666889256) | [November 16](../beta/changelog.html#r-1572029541562716392) | [November 13](../alpha/changelog.html#r-1570981219003400192) |
 | API trailers | [December 2](../prod/changelog.html#r-1577843894308306964) | [November 20](../beta/changelog.html#r-1573448006185910493) | [November 18](../alpha/changelog.html#r-1572762184855986176) |
 | 20 uploads a day | [December 5](../prod/changelog.html#r-1578863514242646037) | [December 4](../beta/changelog.html#r-1578587222721175732) | [December 3](../alpha/changelog.html#r-1578212404767227915) |

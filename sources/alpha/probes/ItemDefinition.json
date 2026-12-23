@@ -6,16 +6,6 @@
       "code": "game-state.schema.invalid-value",
       "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
       "path": "$.entities.PrObE001.components.ItemDefinition.category"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "ItemDefinition requires Name.",
-      "path": "$.entities.PrObE001.components.ItemDefinition"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "ItemDefinition requires Description.",
-      "path": "$.entities.PrObE001.components.ItemDefinition"
     }
   ],
   "warnings": []

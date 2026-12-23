@@ -2,7 +2,7 @@
 title: "NPC records: what can change in play"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-22
 evidence:
   - "Controlled spike: 29 runs with techniques present in no prompt, 0 leaks, Sep 2026"
   - "properName test: 3 of 3 live runs with no duplicate NPC, Nov 2026"
@@ -14,9 +14,14 @@ evidence:
   - "POST /validate of the starter world with two NPC records of the same name, draft and publish, prod, beta and alpha, 2026-12-08: valid, no warnings"
   - "Live play, Oct 2026: a mention matched to the wrong one of two records with nearly the same name, chosen by description"
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: two same-name NPC records: the one at the party's location was in the scene, bound by id; a player rename set name and properName, kept the old name as an alias, and id-based triggers still worked"
+  - "POST /validate on alpha (v39, compatibility revision 30), draft and publish, 2026-12-22: the starter NPC in the component layout and in the old layout, each component missing, empty or wrong; official alpha agent guide, fetched the same day"
+  - "GET of three test worlds (1,088 NPC records) through the prod and alpha hosts, 2026-12-22, old and new NPC fields matched by value"
+  - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 22, 2026)"
 summary: "In Voyage, an NPC's authored text stays fixed during play."
 ---
 In Voyage, an NPC's authored text stays fixed during play. Knowing what can change and what stays locked helps you plan character growth, secrets, and naming without working against the engine.
+
+> **Warning** Alpha moved most NPC fields into shared components on December 22, 2026 (compatibility revision 30). Field names and JSON on this page show the layout prod and beta use. For alpha, read [On alpha: NPC fields are components](#on-alpha-npc-fields-are-components) first.
 
 ## What stays fixed and what can change
 
@@ -57,9 +62,63 @@ Fixed record text beats a contradicting per-turn note.
 }
 ```
 
-This is the starter world's NPC with `initialRelationship` added. It validated at the draft and publish stages on prod, beta and alpha with no errors or warnings.
+This is the starter world's NPC with `initialRelationship` added. It validated at the draft and publish stages on prod, beta and alpha with no errors or warnings. Alpha has since moved these fields; the same NPC [in alpha's layout](#on-alpha-npc-fields-are-components) is below.
 
 **Stats that scale.** Leave out `level`, `healthMultiplier`, `hpCurrent` and `hpMax` when you want an NPC's stats to scale when it first appears. Values you write stay as written ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). Bosses damaged before they appeared used to show the wrong maximum HP; [Prod, December 2](../prod/changelog.html#r-1577843894308306964) fixed that. On alpha, NPCs that take damage before appearing use the correct maximum health for their level unless the creator sets it directly ([Alpha, November 30](../alpha/changelog.html#r-1577004416328933538)).
+
+## On alpha: NPC fields are components
+
+Since compatibility revision 30 (December 22, 2026), alpha keeps only a few fields on `NPC`, such as `type`, `properName`, `gender`, `personality` and `aliases`. The rest sit in components on the same entity ([Alpha, December 22](../alpha/changelog.html#r-manual-5182bfa56874); alpha's agent guide lists the same components). Prod and beta still use the layout in the rest of this page.
+
+| Prod and beta field on `NPC` | Alpha component and field |
+| --- | --- |
+| `name` | `Name.name` |
+| `faction` | `NPC.factionId` (renamed, still on `NPC`) |
+| `basicInfo` | `Description.text` |
+| `hiddenInfo` | `Secrets.text` |
+| `visualDescription` | `Appearance.text` |
+| `currentLocation`, `currentArea` | `Placement.currentLocation`, `Placement.currentArea` |
+| `level` | `Level.level` |
+| `tier`, `healthMultiplier` | `NPCScaling.tier`, `NPCScaling.healthMultiplier` |
+| `hpMax`, `hpCurrent` | `Health.hpMax`, `Health.hpCurrent` |
+| `detailType` | `DetailGeneration.detailType` |
+| `abilities` | `SimpleAbilities.abilities` |
+| `initialRelationship` | `RelationshipDefaults.initialRelationship` |
+| `voiceTag`, `worldVoiceId` | `Voice.voiceTag`, `Voice.worldVoiceId` |
+| `initialKnown` | `Discovery.initialKnown` |
+| `portraitUrl` | `Image.url` |
+| `portraits`, `portraitFocusX`, `portraitFocusY`, `portraitZoom` | The same names on `Portrait` |
+| `successBonus`, `damageModifier`, `damageReductionModifier` | The same names on `CombatModifiers` |
+| `vulnerabilities`, `resistances`, `immunities` | The same names on `DamageAffinities` |
+
+We matched these by reading the same three test worlds (1,088 NPCs) through prod and through alpha and comparing the values. Alpha converted those worlds by itself when we read them. Empty text and empty lists can be left out.
+
+This NPC validated on alpha at draft and publish with no errors or warnings:
+
+```json
+"npc00001": {
+  "id": "npc00001",
+  "components": {
+    "NPC": { "type": "ntyp0001", "factionId": "fact0001" },
+    "Name": { "name": "Mara Venn" },
+    "Description": { "text": "The innkeeper of the Lantern Inn." },
+    "Placement": { "currentLocation": "loc00001", "currentArea": "area0002" },
+    "Voice": { "worldVoiceId": "voic0001" },
+    "RelationshipDefaults": { "initialRelationship": 40 }
+  }
+}
+```
+
+What alpha's validator said on December 22, 2026:
+
+- An NPC with the old `name` failed with `game-state.schema.invalid-value`: "Move the NPC display name from components.NPC.name to components.Name.name."
+- **The other old fields only warn.** With `Name` in place, `basicInfo`, `currentLocation`, `faction` and the rest drew `game-state.schema.unknown-field` ("may have no effect") and the NPC still validated. Check for these warnings, or an NPC can lose its description, place or faction without an error.
+- The agent guide calls `Name`, `Level`, `Placement`, `Health`, `NPCScaling` and `DetailGeneration` required, and says Voyage fills in the ones you leave out when you create a record. An NPC without `Name` or `Placement` validated.
+- An empty `RelationshipDefaults`, `Image` or `SimpleAbilities` component failed. Leave the component out instead.
+- `Appearance.tags` and `Discovery.hidden` failed with `game-state.invariant.spatial-edit` ("is managed by the game for this entity").
+- The relationship range, the tier list and the bad-id warnings are the same as before, at the new paths.
+
+To rename an NPC on alpha, change `Name.name`. Change `NPC.properName` only when the true name changes too.
 
 ## Showing growth and gating facts
 
@@ -92,5 +151,6 @@ If a named NPC goes missing from the scene or the party, see [When a party membe
 - To show growth, author separate stage records and swap them with triggers, adding a story note at the swap so the change is shown once and carries forward.
 - Gating by absence works (0 leaks in 29 runs). Keep true secrets in narrator-only trigger notes, because private chat reads `hiddenInfo` plus some recent story and tends to hint at those secrets.
 - Set `properName` for a true name behind a title or alias to avoid duplicate NPCs (3 of 3 runs), and give names only in story notes. Players can rename NPCs, and since v38 two records can share a name.
+- On alpha (revision 30), most NPC fields sit in shared components such as `Name`, `Description`, `Secrets`, `Placement` and `NPCScaling`, and `faction` is `factionId`.
 
 **Read more:** [Factions, NPC types, lore and relationships](../guides/factions-and-lore.md), [Endings, death and permadeath](../engine/endings-and-death.md), [Combat damage](../engine/combat-damage.md), [Portrait swaps](../engine/portrait-swaps.md), [The scene strip and NPC placement](../engine/scene-strip.md), [When a party member or companion is missing](../guides/party-member-missing.md).

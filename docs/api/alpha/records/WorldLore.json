@@ -6,28 +6,16 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:12Z",
+  "last_checked": "2026-12-23T01:19:25Z",
   "required_fields": [],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "WorldLore requires Description.",
-      "path": "$.entities.PrObE001.components.WorldLore"
-    }
-  ],
+  "required_companions": [],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty WorldLore component",
-    "valid": false,
-    "errors": [
-      {
-        "code": "game-state.entity.invariant",
-        "message": "WorldLore requires Description.",
-        "path": "$.entities.PrObE001.components.WorldLore"
-      }
-    ],
+    "valid": true,
+    "errors": [],
     "warnings": []
   },
   "blank_world_records": {},
@@ -63,7 +51,25 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "WorldLore",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldLore requires Description.",
+                "path": "$.entities.PrObE001.components.WorldLore"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],
@@ -71,7 +77,25 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "WorldLore",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "WorldLore requires Description.",
+                "path": "$.entities.PrObE001.components.WorldLore"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

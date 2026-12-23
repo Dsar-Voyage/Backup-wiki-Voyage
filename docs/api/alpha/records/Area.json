@@ -6,36 +6,10 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:12Z",
+  "last_checked": "2026-12-23T01:19:25Z",
   "required_fields": [],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Area requires Place.",
-      "path": "$.entities.PrObE001.components.Area"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Area requires Name.",
-      "path": "$.entities.PrObE001.components.Area"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Area requires Description.",
-      "path": "$.entities.PrObE001.components.Area"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Area requires Transform.",
-      "path": "$.entities.PrObE001.components.Area"
-    }
-  ],
+  "required_companions": [],
   "other_findings": [
-    {
-      "code": "game-state.invariant.place-role",
-      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-      "path": "$.entities.PrObE001.components.Place"
-    },
     {
       "code": "game-state.invariant.area-location-required",
       "message": "Area \"PrObE001\" has no Location. Assign it to a Location before saving or publishing.",
@@ -48,31 +22,6 @@
     "probe": "blank world + one entity with an empty Area component",
     "valid": false,
     "errors": [
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Area requires Place.",
-        "path": "$.entities.PrObE001.components.Area"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Area requires Name.",
-        "path": "$.entities.PrObE001.components.Area"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Area requires Description.",
-        "path": "$.entities.PrObE001.components.Area"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Area requires Transform.",
-        "path": "$.entities.PrObE001.components.Area"
-      },
-      {
-        "code": "game-state.invariant.place-role",
-        "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-        "path": "$.entities.PrObE001.components.Place"
-      },
       {
         "code": "game-state.invariant.area-location-required",
         "message": "Area \"PrObE001\" has no Location. Assign it to a Location before saving or publishing.",
@@ -304,7 +253,7 @@
     },
     {
       "record": "NPC",
-      "component": "NPC",
+      "component": "Placement",
       "field": "currentArea",
       "shape": "string",
       "example_value_ids": [
@@ -317,8 +266,8 @@
         {
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.npc00001.components.NPC.currentArea",
-          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > NPC > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
+          "path": "$.entities.npc00001.components.Placement.currentArea",
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > Placement > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002)."
         }
       ],
       "verdict": {
@@ -407,7 +356,45 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Area",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Description.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Name.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Place.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Transform.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],
@@ -415,7 +402,45 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Area",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Description.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Name.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Place.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Area requires Transform.",
+                "path": "$.entities.PrObE001.components.Area"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

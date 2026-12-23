@@ -554,13 +554,21 @@
         "id": "npc00001",
         "components": {
           "NPC": {
-            "name": "Mara Venn",
-            "basicInfo": "The innkeeper of the Lantern Inn.",
+            "type": "ntyp0001",
+            "factionId": "fact0001"
+          },
+          "Name": {
+            "name": "Mara Venn"
+          },
+          "Description": {
+            "text": "The innkeeper of the Lantern Inn."
+          },
+          "Placement": {
             "currentLocation": "loc00001",
-            "currentArea": "area0002",
-            "faction": "fact0001",
-            "worldVoiceId": "voic0001",
-            "type": "ntyp0001"
+            "currentArea": "area0002"
+          },
+          "Voice": {
+            "worldVoiceId": "voic0001"
           }
         }
       },
@@ -2211,6 +2219,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 28
+    "compatibilityRevision": 30
   }
 }

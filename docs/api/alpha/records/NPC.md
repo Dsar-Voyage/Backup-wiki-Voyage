@@ -1,6 +1,6 @@
 # Record `NPC` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-22 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-23 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## NPC
 
@@ -16,32 +16,33 @@ An NPC record is an authored character: name, text the narrator reads, where the
 - The scene strip is the save's `partyState.sceneNPCs`; see The scene strip and NPC placement (v38). [official]
 ### Fields
 
-- <a id="f-record-NPC-abilities"></a>`abilities` (array; optional; seen in 1,026 surveyed records [survey]): [1,026]. Fixed in play.
-- <a id="f-record-NPC-basicInfo"></a>`basicInfo` (string; optional; seen in 1,030 surveyed records [survey]): [1,030 / 1,026]. Fixed in play.
-- <a id="f-record-NPC-currentArea"></a>`currentArea` (string; optional; seen in 1,030 surveyed records [survey]): [1,030]. Bad id = `invalid-reference` warning with the allowed ids.
-- <a id="f-record-NPC-currentLocation"></a>`currentLocation` (string; optional; seen in 1,030 surveyed records [survey]): [1,030]. Bad id = `invalid-reference` warning with the allowed ids.
-- <a id="f-record-NPC-damageReductionModifier"></a>`damageReductionModifier` (number; optional; seen in 384 surveyed records [survey]): Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384].
-- <a id="f-record-NPC-detailType"></a>`detailType` (string; optional; seen in 1,030 surveyed records [survey]): Surveyed [1,030]; no source explains it.
-- <a id="f-record-NPC-faction"></a>`faction` (string; optional; seen in 874 surveyed records [survey]): [874]. Bad id = warning.
-- <a id="f-record-NPC-gender"></a>`gender` (string; optional; seen in 1,026 surveyed records [survey]): [1,026]
-- <a id="f-record-NPC-hiddenInfo"></a>`hiddenInfo` (string; optional; seen in 1,026 surveyed records [survey]): [1,030 / 1,026]. Fixed in play.
-- <a id="f-record-NPC-level"></a>`level` (number; optional; seen in 1,030 surveyed records [survey]): [1,030]. Omit to let stats scale at first appearance.
-- <a id="f-record-NPC-name"></a>`name` (string; optional; seen in 1,030 surveyed records [survey]): [1,030]. Two records may share a name since v38 (validated, no warning).
-- <a id="f-record-NPC-personality"></a>`personality` (array; optional; seen in 1,026 surveyed records [survey]): [1,026]. A plain string is an error.
-- <a id="f-record-NPC-portraitUrl"></a>`portraitUrl` (string; optional; seen in 1,026 surveyed records [survey]): [1,026]. The NPC's own picture.
-- <a id="f-record-NPC-properName"></a>`properName` (string; optional; seen in 1,030 surveyed records [survey]): [1,030]. True name behind a title or alias.
-- <a id="f-record-NPC-resistances"></a>`resistances` (array; optional; seen in 759 surveyed records [survey]): [759]
-- <a id="f-record-NPC-successBonus"></a>`successBonus` (number; optional; seen in 830 surveyed records [survey]): Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384].
-- <a id="f-record-NPC-tier"></a>`tier` (string; optional; seen in 1,030 surveyed records [survey]): `trivial`, `weak`, `average`, `strong`, `elite`, `boss`, `mythic` (other values are errors). Survey: strong 529, elite 296, boss 119, average 52, mythic 19, trivial 15.
-- <a id="f-record-NPC-type"></a>`type` (string; optional; seen in 1,030 surveyed records [survey]): [1,030]. All but 4.
-- <a id="f-record-NPC-voiceTag"></a>`voiceTag` (string; optional; seen in 1,026 surveyed records [survey]): [1,026 / 410]. `worldVoiceId` overrides `voiceTag`.
-- <a id="f-record-NPC-worldVoiceId"></a>`worldVoiceId` (string; optional; seen in 410 surveyed records [survey]): [1,026 / 410]. `worldVoiceId` overrides `voiceTag`.
+- <a id="f-record-NPC-factionId"></a>`factionId` (string; optional; seen in 804 surveyed records [survey])
+- <a id="f-record-NPC-gender"></a>`gender` (string; optional; seen in 1,030 surveyed records [survey]): [1,026]
+- <a id="f-record-NPC-personality"></a>`personality` (array; optional; seen in 1,030 surveyed records [survey]): [1,026]. A plain string is an error.
+- <a id="f-record-NPC-properName"></a>`properName` (string; optional; seen in 1,034 surveyed records [survey]): [1,030]. True name behind a title or alias.
+- <a id="f-record-NPC-type"></a>`type` (string; optional; seen in 1,034 surveyed records [survey]): [1,030]. All but 4.
+- <a id="f-record-NPC-name"></a>`name` (string; optional): [1,030]. Two records may share a name since v38 (validated, no warning).
+- <a id="f-record-NPC-basicInfo"></a>`basicInfo` (string; optional): [1,030 / 1,026]. Fixed in play.
+- <a id="f-record-NPC-hiddenInfo"></a>`hiddenInfo` (string; optional): [1,030 / 1,026]. Fixed in play.
+- <a id="f-record-NPC-abilities"></a>`abilities` (array; optional): [1,026]. Fixed in play.
+- <a id="f-record-NPC-faction"></a>`faction` (Faction id; optional): [874]. Bad id = warning.
+- <a id="f-record-NPC-currentLocation"></a>`currentLocation` (ids; optional): [1,030]. Bad id = `invalid-reference` warning with the allowed ids.
+- <a id="f-record-NPC-currentArea"></a>`currentArea` (ids; optional): [1,030]. Bad id = `invalid-reference` warning with the allowed ids.
+- <a id="f-record-NPC-tier"></a>`tier` (string; optional): `trivial`, `weak`, `average`, `strong`, `elite`, `boss`, `mythic` (other values are errors). Survey: strong 529, elite 296, boss 119, average 52, mythic 19, trivial 15.
+- <a id="f-record-NPC-level"></a>`level` (number; optional): [1,030]. Omit to let stats scale at first appearance.
 - <a id="f-record-NPC-healthMultiplier"></a>`healthMultiplier` (number; optional): Accepted; omit to let stats scale.
 - <a id="f-record-NPC-hpCurrent"></a>`hpCurrent` (number; optional): Accepted; omit to let stats scale.
 - <a id="f-record-NPC-hpMax"></a>`hpMax` (number; optional): Accepted; omit to let stats scale.
 - <a id="f-record-NPC-initialRelationship"></a>`initialRelationship` (number -100..100; optional): Out of range: `game-state.invariant.npc-relationship-range`; `null` fails. Omit to let the AI pick; an explicit `0` is neutral.
+- <a id="f-record-NPC-successBonus"></a>`successBonus` (number; optional): Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384].
 - <a id="f-record-NPC-damageModifier"></a>`damageModifier` (number; optional): Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384].
+- <a id="f-record-NPC-damageReductionModifier"></a>`damageReductionModifier` (number; optional): Overrides of the NPC type defaults [successBonus 830, damageReductionModifier 384].
+- <a id="f-record-NPC-resistances"></a>`resistances` (array; optional): [759]
+- <a id="f-record-NPC-portraitUrl"></a>`portraitUrl` (string; optional): [1,026]. The NPC's own picture.
 - <a id="f-record-NPC-portraits"></a>`portraits` (object of strings; optional): At most 8 named portraits; the keys are used by `npc-portrait`.
+- <a id="f-record-NPC-voiceTag"></a>`voiceTag` (string; optional): [1,026 / 410]. `worldVoiceId` overrides `voiceTag`.
+- <a id="f-record-NPC-worldVoiceId"></a>`worldVoiceId` (string; optional): [1,026 / 410]. `worldVoiceId` overrides `voiceTag`.
+- <a id="f-record-NPC-detailType"></a>`detailType` (string; optional): Surveyed [1,030]; no source explains it.
 
 Starter example (validated with the starter world) [validator]:
 
@@ -51,13 +52,21 @@ Starter example (validated with the starter world) [validator]:
   "id": "npc00001",
   "components": {
    "NPC": {
-    "name": "Mara Venn",
-    "basicInfo": "The innkeeper of the Lantern Inn.",
+    "type": "ntyp0001",
+    "factionId": "fact0001"
+   },
+   "Name": {
+    "name": "Mara Venn"
+   },
+   "Description": {
+    "text": "The innkeeper of the Lantern Inn."
+   },
+   "Placement": {
     "currentLocation": "loc00001",
-    "currentArea": "area0002",
-    "faction": "fact0001",
-    "worldVoiceId": "voic0001",
-    "type": "ntyp0001"
+    "currentArea": "area0002"
+   },
+   "Voice": {
+    "worldVoiceId": "voic0001"
    }
   }
  }
@@ -66,7 +75,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-22]
+The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-23]
 
 Example (starter NPC with a starting relationship, validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -110,12 +119,12 @@ Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov
 - Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09] [retest due]
 - A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested prod v38 2026-12-09] [retest due]
 - Records sharing a near-identical name were once matched wrong by description (Oct 2026, pre-v38); keep same-name records clearly different. [tested v38 2026-10] [retest due]
-- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-22]
+- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-23]
 - Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Record shape identical on prod, beta and alpha. Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-22]
+- Record shape identical on prod, beta and alpha. Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-23]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two story-introduced NPCs read in the State Editor (level from place range, HP, tier, `needsDetailGeneration`).

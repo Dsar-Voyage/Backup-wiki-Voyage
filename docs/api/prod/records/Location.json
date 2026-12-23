@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:08Z",
+  "last_checked": "2026-12-23T01:19:22Z",
   "required_fields": [],
   "required_companions": [
     {
@@ -229,7 +229,7 @@
       ],
       "validator": [
         {
-          "severity": "error",
+          "severity": "warning",
           "code": "game-state.entity.invariant",
           "path": "$.entities.loc00001.components.FactionPresence.factionIds[\"0\"]",
           "message": "\"zzZZ9999\" does not exist. Choose an existing Faction or remove this reference."
@@ -237,17 +237,17 @@
       ],
       "verdict": {
         "draft": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0
+          "valid": true,
+          "errors": 0,
+          "warnings": 1
         },
         "publish": {
-          "valid": false,
-          "errors": 1,
-          "warnings": 0,
+          "valid": true,
+          "errors": 0,
+          "warnings": 1,
           "mentions_bad_id": [
             {
-              "severity": "error",
+              "severity": "warning",
               "code": "game-state.entity.invariant"
             }
           ]
@@ -443,7 +443,45 @@
       }
     },
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Location",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Description.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Name.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Place.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Location requires Transform.",
+                "path": "$.entities.PrObE001.components.Location"
+              },
+              {
+                "code": "game-state.invariant.place-role",
+                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
+                "path": "$.entities.PrObE001.components.Place"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

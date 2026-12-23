@@ -6,16 +6,6 @@
       "code": "game-state.schema.invalid-value",
       "message": "Expecting string at entities.PrObE001.components.GameMode.0.instructions but instead got: undefined",
       "path": "$.entities.PrObE001.components.GameMode.instructions"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "GameMode requires Name.",
-      "path": "$.entities.PrObE001.components.GameMode"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "GameMode requires Description.",
-      "path": "$.entities.PrObE001.components.GameMode"
     }
   ],
   "warnings": []

@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:12Z",
+  "last_checked": "2026-12-23T01:19:25Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -19,13 +19,7 @@
       "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
     }
   ],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "TriggerDefinition requires Name.",
-      "path": "$.entities.PrObE001.components.TriggerDefinition"
-    }
-  ],
+  "required_companions": [],
   "other_findings": [
     {
       "code": "game-state.invariant.trigger-malformed",
@@ -48,11 +42,6 @@
         "code": "game-state.schema.invalid-value",
         "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.effects but instead got: undefined",
         "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "TriggerDefinition requires Name.",
-        "path": "$.entities.PrObE001.components.TriggerDefinition"
       },
       {
         "code": "game-state.invariant.trigger-malformed",
@@ -346,9 +335,9 @@
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 2210,
+        "count": 2207,
         "types": {
-          "array": 2210
+          "array": 2207
         }
       },
       "conditions[].eventId": {
@@ -364,9 +353,9 @@
         }
       },
       "conditions[].key": {
-        "count": 3050,
+        "count": 3052,
         "types": {
-          "string": 3050
+          "string": 3052
         }
       },
       "conditions[].npc": {
@@ -376,9 +365,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5657,
+        "count": 5655,
         "types": {
-          "string": 5657
+          "string": 5655
         }
       },
       "conditions[].query": {
@@ -400,29 +389,29 @@
         }
       },
       "conditions[].type": {
-        "count": 5767,
+        "count": 5765,
         "types": {
-          "string": 5767
+          "string": 5765
         }
       },
       "conditions[].value": {
-        "count": 5657,
+        "count": 5655,
         "types": {
-          "number": 1673,
+          "number": 1671,
           "string": 2701,
           "boolean": 1283
         }
       },
       "effects": {
-        "count": 2210,
+        "count": 2207,
         "types": {
-          "array": 2210
+          "array": 2207
         }
       },
       "effects[].eventId": {
-        "count": 294,
+        "count": 293,
         "types": {
-          "string": 294
+          "string": 293
         }
       },
       "effects[].instruction": {
@@ -438,9 +427,9 @@
         }
       },
       "effects[].key": {
-        "count": 1445,
+        "count": 1443,
         "types": {
-          "string": 1445
+          "string": 1443
         }
       },
       "effects[].location": {
@@ -462,9 +451,9 @@
         }
       },
       "effects[].operator": {
-        "count": 2255,
+        "count": 2252,
         "types": {
-          "string": 2255
+          "string": 2252
         }
       },
       "effects[].quantity": {
@@ -486,17 +475,17 @@
         }
       },
       "effects[].type": {
-        "count": 3835,
+        "count": 3831,
         "types": {
-          "string": 3835
+          "string": 3831
         }
       },
       "effects[].value": {
-        "count": 2255,
+        "count": 2252,
         "types": {
-          "number": 395,
+          "number": 393,
           "string": 1341,
-          "boolean": 519
+          "boolean": 518
         }
       },
       "phase": {
@@ -506,29 +495,29 @@
         }
       },
       "recurring": {
-        "count": 2210,
+        "count": 2207,
         "types": {
-          "boolean": 2210
+          "boolean": 2207
         }
       },
       "scope": {
-        "count": 299,
+        "count": 298,
         "types": {
-          "string": 299
+          "string": 298
         },
         "values": {
-          "player": 299
+          "player": 298
         }
       },
       "script": {
-        "count": 1275,
+        "count": 1272,
         "types": {
-          "string": 1275
+          "string": 1272
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2210
+    "record_count": 2207
   },
   "differences": {
     "prod->alpha": {
@@ -538,38 +527,12 @@
           "errors": {
             "only_before": [
               {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.name"
-              }
-            ],
-            "only_after": [
-              {
                 "code": "game-state.entity.invariant",
                 "message": "TriggerDefinition requires Name.",
                 "path": "$.entities.PrObE001.components.TriggerDefinition"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.conditions but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.effects but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
               }
-            ]
+            ],
+            "only_after": []
           },
           "warnings": {
             "only_before": [],
@@ -584,7 +547,25 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "TriggerDefinition",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "TriggerDefinition requires Name.",
+                "path": "$.entities.PrObE001.components.TriggerDefinition"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

@@ -11,16 +11,6 @@
       "code": "game-state.schema.invalid-value",
       "message": "Expecting string at entities.PrObE001.components.Skill.0.type but instead got: undefined",
       "path": "$.entities.PrObE001.components.Skill.type"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Skill requires Name.",
-      "path": "$.entities.PrObE001.components.Skill"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Skill requires Description.",
-      "path": "$.entities.PrObE001.components.Skill"
     }
   ],
   "warnings": []

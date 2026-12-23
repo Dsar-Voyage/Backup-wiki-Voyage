@@ -6,25 +6,26 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-22T11:00:08Z",
+  "last_checked": "2026-12-23T01:19:22Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.TriggerDefinition.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
+      "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.conditions but instead got: undefined",
       "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
     },
     {
       "code": "game-state.schema.invalid-value",
-      "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
+      "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.effects but instead got: undefined",
       "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
     }
   ],
-  "required_companions": [],
+  "required_companions": [
+    {
+      "code": "game-state.entity.invariant",
+      "message": "TriggerDefinition requires Name.",
+      "path": "$.entities.PrObE001.components.TriggerDefinition"
+    }
+  ],
   "other_findings": [
     {
       "code": "game-state.invariant.trigger-malformed",
@@ -40,18 +41,18 @@
     "errors": [
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.TriggerDefinition.name"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
+        "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.conditions but instead got: undefined",
         "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
       },
       {
         "code": "game-state.schema.invalid-value",
-        "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
+        "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.effects but instead got: undefined",
         "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
+      },
+      {
+        "code": "game-state.entity.invariant",
+        "message": "TriggerDefinition requires Name.",
+        "path": "$.entities.PrObE001.components.TriggerDefinition"
       },
       {
         "code": "game-state.invariant.trigger-malformed",
@@ -66,7 +67,6 @@
       "id": "social_npc_shared_activity",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_shared_activity",
           "recurring": true,
           "conditions": [
             {
@@ -84,6 +84,9 @@
         "Template": {},
         "Order": {
           "order": 0
+        },
+        "Name": {
+          "name": "social_npc_shared_activity"
         }
       }
     },
@@ -91,7 +94,6 @@
       "id": "social_npc_celebration_or_toast",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_celebration_or_toast",
           "recurring": true,
           "conditions": [
             {
@@ -109,6 +111,9 @@
         "Template": {},
         "Order": {
           "order": 1
+        },
+        "Name": {
+          "name": "social_npc_celebration_or_toast"
         }
       }
     },
@@ -116,7 +121,6 @@
       "id": "social_npc_quiet_companionship",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_quiet_companionship",
           "recurring": true,
           "conditions": [
             {
@@ -134,6 +138,9 @@
         "Template": {},
         "Order": {
           "order": 2
+        },
+        "Name": {
+          "name": "social_npc_quiet_companionship"
         }
       }
     },
@@ -141,7 +148,6 @@
       "id": "social_npc_banter_or_gossip",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_banter_or_gossip",
           "recurring": true,
           "conditions": [
             {
@@ -159,6 +165,9 @@
         "Template": {},
         "Order": {
           "order": 3
+        },
+        "Name": {
+          "name": "social_npc_banter_or_gossip"
         }
       }
     },
@@ -166,7 +175,6 @@
       "id": "social_npc_personal_conversation",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_personal_conversation",
           "recurring": true,
           "conditions": [
             {
@@ -184,6 +192,9 @@
         "Template": {},
         "Order": {
           "order": 4
+        },
+        "Name": {
+          "name": "social_npc_personal_conversation"
         }
       }
     },
@@ -191,7 +202,6 @@
       "id": "social_npc_receive_kindness",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_receive_kindness",
           "recurring": true,
           "conditions": [
             {
@@ -209,6 +219,9 @@
         "Template": {},
         "Order": {
           "order": 5
+        },
+        "Name": {
+          "name": "social_npc_receive_kindness"
         }
       }
     },
@@ -216,7 +229,6 @@
       "id": "social_npc_support_or_advice",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_support_or_advice",
           "recurring": true,
           "conditions": [
             {
@@ -234,6 +246,9 @@
         "Template": {},
         "Order": {
           "order": 6
+        },
+        "Name": {
+          "name": "social_npc_support_or_advice"
         }
       }
     },
@@ -241,7 +256,6 @@
       "id": "social_npc_apology_and_repair",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_apology_and_repair",
           "recurring": true,
           "conditions": [
             {
@@ -259,6 +273,9 @@
         "Template": {},
         "Order": {
           "order": 7
+        },
+        "Name": {
+          "name": "social_npc_apology_and_repair"
         }
       }
     },
@@ -266,7 +283,6 @@
       "id": "social_npc_greeting_or_introduction",
       "components": {
         "TriggerDefinition": {
-          "name": "social_npc_greeting_or_introduction",
           "recurring": true,
           "conditions": [
             {
@@ -284,6 +300,9 @@
         "Template": {},
         "Order": {
           "order": 8
+        },
+        "Name": {
+          "name": "social_npc_greeting_or_introduction"
         }
       }
     }
@@ -294,7 +313,6 @@
       "id": "trig0001",
       "components": {
         "TriggerDefinition": {
-          "name": "Inn welcome",
           "conditions": [
             {
               "type": "story",
@@ -308,7 +326,10 @@
             }
           ]
         },
-        "Template": {}
+        "Template": {},
+        "Name": {
+          "name": "Inn welcome"
+        }
       }
     }
   },
@@ -325,9 +346,9 @@
     "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 2210,
+        "count": 2207,
         "types": {
-          "array": 2210
+          "array": 2207
         }
       },
       "conditions[].eventId": {
@@ -343,9 +364,9 @@
         }
       },
       "conditions[].key": {
-        "count": 3050,
+        "count": 3052,
         "types": {
-          "string": 3050
+          "string": 3052
         }
       },
       "conditions[].npc": {
@@ -355,9 +376,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5657,
+        "count": 5655,
         "types": {
-          "string": 5657
+          "string": 5655
         }
       },
       "conditions[].query": {
@@ -379,29 +400,29 @@
         }
       },
       "conditions[].type": {
-        "count": 5767,
+        "count": 5765,
         "types": {
-          "string": 5767
+          "string": 5765
         }
       },
       "conditions[].value": {
-        "count": 5657,
+        "count": 5655,
         "types": {
-          "number": 1673,
+          "number": 1671,
           "string": 2701,
           "boolean": 1283
         }
       },
       "effects": {
-        "count": 2210,
+        "count": 2207,
         "types": {
-          "array": 2210
+          "array": 2207
         }
       },
       "effects[].eventId": {
-        "count": 294,
+        "count": 293,
         "types": {
-          "string": 294
+          "string": 293
         }
       },
       "effects[].instruction": {
@@ -417,9 +438,9 @@
         }
       },
       "effects[].key": {
-        "count": 1445,
+        "count": 1443,
         "types": {
-          "string": 1445
+          "string": 1443
         }
       },
       "effects[].location": {
@@ -441,9 +462,9 @@
         }
       },
       "effects[].operator": {
-        "count": 2255,
+        "count": 2252,
         "types": {
-          "string": 2255
+          "string": 2252
         }
       },
       "effects[].quantity": {
@@ -465,23 +486,17 @@
         }
       },
       "effects[].type": {
-        "count": 3835,
+        "count": 3831,
         "types": {
-          "string": 3835
+          "string": 3831
         }
       },
       "effects[].value": {
-        "count": 2255,
+        "count": 2252,
         "types": {
-          "number": 395,
+          "number": 393,
           "string": 1341,
-          "boolean": 519
-        }
-      },
-      "name": {
-        "count": 2210,
-        "types": {
-          "string": 2210
+          "boolean": 518
         }
       },
       "phase": {
@@ -491,77 +506,33 @@
         }
       },
       "recurring": {
-        "count": 2210,
+        "count": 2207,
         "types": {
-          "boolean": 2210
+          "boolean": 2207
         }
       },
       "scope": {
-        "count": 299,
+        "count": 298,
         "types": {
-          "string": 299
+          "string": 298
         },
         "values": {
-          "player": 299
+          "player": 298
         }
       },
       "script": {
-        "count": 1275,
+        "count": 1272,
         "types": {
-          "string": 1275
+          "string": 1272
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2210
+    "record_count": 2207
   },
   "differences": {
     "prod->beta": {
-      "probes": [
-        {
-          "component": "TriggerDefinition",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.name"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "TriggerDefinition requires Name.",
-                "path": "$.entities.PrObE001.components.TriggerDefinition"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.conditions but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.effects but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],
@@ -575,38 +546,12 @@
           "errors": {
             "only_before": [
               {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.0.0.conditions but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.0.0.effects but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.TriggerDefinition.0.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.name"
-              }
-            ],
-            "only_after": [
-              {
                 "code": "game-state.entity.invariant",
                 "message": "TriggerDefinition requires Name.",
                 "path": "$.entities.PrObE001.components.TriggerDefinition"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<((({ type: (\"story\" | \"action\"), query: string } & Partial<{ embeddingId: string }>) & { type: \"story\" }) | (({ type: (\"story\" | \"action\"), query: stri... at entities.PrObE001.components.TriggerDefinition.0.conditions but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.conditions"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: \"story\", instruction: string } | { type: \"quest-progress\", questId: string } | { type: \"quest-objective-reveal\", questId: string, objectiveId:... at entities.PrObE001.components.TriggerDefinition.0.effects but instead got: undefined",
-                "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
               }
-            ]
+            ],
+            "only_after": []
           },
           "warnings": {
             "only_before": [],
