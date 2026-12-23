@@ -1,0 +1,27 @@
+{
+ "note": "Voyage's progress-update posts that matter to world builders, copied as posted. They are not release posts, so they stay out of data/changelog.",
+ "entries": [
+  {
+   "id": "assistant-beta-2026-12-23",
+   "posted": "2026-12-23T23:27:00Z",
+   "title": "Updated Voyage Assistant (beta)",
+   "branches": [
+    "beta"
+   ],
+   "source_url": "https://discord.com/channels/903327676884979802/1585438768872165579/1585438768872165579",
+   "body": "We've been testing an updated in-game Voyage agent and are moving it to beta! In addition to general performance improvements, this agent allows model selection in any agent mode (ask, assistant, or studio), greatly increased context limits for the assistant, and an unlimited studio model option (in-game only). Continue using the in-chat feedback buttons to let us know when the agent makes mistakes as we'll be leveraging that data for continually improving the agent context and tools."
+  },
+  {
+   "id": "beta-retiring-2026-12-28",
+   "posted": "2026-12-21T20:13:00Z",
+   "title": "Beta is retiring on December 28",
+   "branches": [
+    "prod",
+    "beta",
+    "alpha"
+   ],
+   "source_url": "https://discord.com/channels/903327676884979802/1584665063829274737/1584665063829274737",
+   "body": "Lately, we noticed that one of our biggest company bottlenecks is how fast we can get feedback from you.\n\nTo speed the feedback process up, we're changing how we release. We're retiring the Beta environment. Alpha releases will go straight to production, and more often. We're also investing in better ways to catch errors and roll back quickly. The goal is to deliver new features sooner and to fix the issues you run into faster, so they don't linger.\n\nIf you play on Beta:\n\n- Beta closes on Monday, December 28 at 00:00 UTC (Sunday evening in the Americas).\n- After that you'll be moved to Alpha (you may need to sign in again once)\n- Your account, adventures and saves stay the same.\n- Alpha gets changes earlier than Beta did, so expect it to be a little rougher.\n\nIf you play on the regular release, nothing changes except that updates arrive more often.\n\nPlease tell us what you think along the way."
+  }
+ ]
+}

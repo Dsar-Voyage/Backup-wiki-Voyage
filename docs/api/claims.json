@@ -7,7 +7,7 @@
     "alpha": "V39 rev 30"
   },
   "counts": {
-    "tested": 2695,
+    "tested": 2696,
     "validator": 3112,
     "official": 939,
     "patch": 307,
@@ -30702,6 +30702,17 @@
       "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/player-settings.html",
+      "item": "player-settings",
+      "section": "Evidence",
+      "text": "Voyage progress updates on Discord, copied on this wiki's changelog page: Beta is retiring on December 28 (December 21, 2026) and Updated Voyage Assistant, beta (December 23, 2026); neither change tested by us",
+      "evidence": "tested",
+      "date": "2026-12-23",
+      "branch": "beta",
+      "engine": "v39",
       "retest_due": false
     },
     {

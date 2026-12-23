@@ -2029,6 +2029,21 @@ class Site:
         return [n for n in ROLLOUT_NOTES if n['branch'] in branches and
                 not any(e['posted'][:10] >= n['switched'] for e in self.changelog.get(n['branch'], {}).get('entries', []))]
 
+    @staticmethod
+    def announcements(branches=BRANCHES):
+        """Voyage's progress-update posts for these branches, newest first (data/announcements.json; not release posts)."""
+        entries = read_json(ROOT / 'data' / 'announcements.json')['entries']
+        return sorted((e for e in entries if set(e['branches']) & set(branches)), key=lambda e: e['posted'], reverse=True)
+
+    def announcements_html(self, page, branches=BRANCHES):
+        found = self.announcements(branches)
+        if not found:
+            return ''
+        return '<h2 id="announcements">Announcements</h2>' + ''.join(
+            '<article class="release" id="a-' + esc(slug(e['id'])) + '"><h3>' + esc(e['title']) + '</h3><p class="release-meta"><span>' + esc(e['posted'][:10]) +
+            '</span><a href="' + esc(e['source_url']) + '">Original post on Discord</a></p><div class="release-body">' +
+            Markdown().render(discord_markdown(e['body'])) + '</div></article>' for e in found)
+
     def rollout_notes_html(self, page, branches=BRANCHES):
         return ''.join(self.rollout_note_html(page, n) for n in self.active_rollout_notes(branches))
 
@@ -2069,6 +2084,7 @@ class Site:
                         'What changed and was fixed on ' + b + ', from Voyage’s release posts.', 'api/' + b + '/changelog.json')
             page.add('<p class="small muted">' + esc(note) + '</p>')
             page.add(self.rollout_notes_html(page, [b]))
+            page.add(self.announcements_html(page, [b]))
             self.changelog_tools(page, b + '/changelog.xml', [b])
             self.atom_feed(b + '/changelog.xml', 'Voyage ' + b + ' changelog', [(e, b) for e in entries])
             if not entries:
@@ -2097,6 +2113,7 @@ class Site:
         page.add('<p class="small muted">' + esc(note) + ' Per-branch lists: ' +
                  ', '.join(page.a(b + '/changelog.html', b) for b in BRANCHES) + '.</p>')
         page.add(self.rollout_notes_html(page))
+        page.add(self.announcements_html(page))
         self.changelog_tools(page, 'changelog.xml')
         self.atom_feed('changelog.xml', 'Voyage changelog, all branches', merged)
         newest = {b: self.changelog[b]['entries'][0]['id'] for b in BRANCHES if self.changelog[b]['entries']}
@@ -2136,6 +2153,7 @@ class Site:
         self.history_page()
         self.write('api/changelog.json', {'branches': {b: 'api/' + b + '/changelog.json' for b in BRANCHES},
                                           'latest': [dict(e, branch=bs[0], branches=bs) for e, bs in merged[:20]],
+                                          'announcements': self.announcements(),
                                           'rollout_notes': [dict(n, text=html.unescape(re.sub(r'<[^>]+>', '', self.rollout_note_html(page, n))))
                                                             for n in self.active_rollout_notes()]})
         page.finish()

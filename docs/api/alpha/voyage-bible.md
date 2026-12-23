@@ -94,6 +94,8 @@ Each branch has its own Creator API host. The official guide says to use product
 | Beta | `https://api-beta.aidungeon.com/creator/v1` |
 | Alpha | `https://api-alpha.aidungeon.com/creator/v1` |
 
+> **Warning** Voyage is retiring beta on December 28, 2026 at 00:00 UTC (announcement). The post covers players and does not say what happens to the beta Creator API host. Don't start new work on the beta host. Pick production or alpha, and remember that a draft beta has upgraded may not publish on production until production catches up.
+
 #### Read and check the version first
 
 Start every edit with `GET /worlds/{shortId}`. Keep a copy of the download as a checkpoint and keep its `ETag` header.
@@ -16717,10 +16719,11 @@ Triggers can give, take and check items (Prod, October 23). A validated shop and
 
 ### What players control
 
-_Display, audio, model and safety settings that players choose for themselves, and what they change about how your world looks and sounds._ Verified 2026-12-15.
+_Display, audio, model and safety settings that players choose for themselves, and what they change about how your world looks and sounds._ Verified 2026-12-23.
 
 Evidence:
 
+- Voyage progress updates on Discord, copied on this wiki's changelog page: Beta is retiring on December 28 (December 21, 2026) and Updated Voyage Assistant, beta (December 23, 2026); neither change tested by us [tested beta v39 2026-12-23]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 15, Aug 25, Sep 3, Sep 28, Oct 12, Oct 26, Oct 27, Nov 9, Dec 2 and Dec 5, 2026), Beta (May 21 and Jun 29, 2026) [patch note, untested]
 - Blank-world snapshot for each branch: otherSettings.visualNovelModeByDefault, 2026-12-08 [official]
 - Tester runs on default display settings, Nov 2026 (area art), described in Region maps [tested 2026-11] [retest due]
@@ -16760,11 +16763,13 @@ This page lists the player settings that change how your world comes across, wit
 
 **Image model.** Image generation in play uses the image model in the player's settings. The default became GPT Image 2 Low on August 15. On October 26, GPT Image 2 was retired: players and worlds that used it now get GPT Image 2.5 Flare Low images. On November 9, the retired GPT Image 2 Low and Medium options were removed from the picker. Players can pick other models, so generated pictures can look different from the ones you saw while testing. With the "Use any AI provider" privacy setting off, the image model list offers only models that don't keep the player's data, and images set to use another model are drawn by a different one (Beta, December 14; Prod, December 15).
 
+**In-game assistant model.** On beta, the updated assistant lets a player choose its model in every mode (ask, assistant or studio), keeps much more context as an assistant, and has an unlimited studio model option in the game only (announcement, December 23). It has not been announced for production yet, and we have not tested it.
+
 #### Safety and branch
 
 **AI safe mode.** Accounts without a saved setting default to Safe (August 25). A world written for mature play will read differently under Safe. Since December 2026, mild swearing and nonsexual undressing no longer raise a gameplay safety rating on their own, and checks on sexual content involving minors are stricter; when a response is blocked whatever the safety settings, the message names the guideline it broke (Prod, December 15).
 
-**Release channel.** Players choose Production or Beta in their settings, and a beta player gets beta features first. If a report doesn't match what you see, ask which branch they play on. See Branch comparison.
+**Release channel.** Players choose Production or Beta in their settings, and a beta player gets beta features first. That ends when beta closes on December 28, 2026 at 00:00 UTC: beta players move to alpha with their account, adventures and saves unchanged, and alpha releases go straight to production, more often (announcement). If a report doesn't match what you see, ask which branch they play on. See Branch comparison.
 
 #### What this means for your world
 
@@ -19454,7 +19459,7 @@ A named band in `combatSettings.abilityTiers` with a fixed skill-check `bonus` a
 `initialGameState.aiInstructions` holds the world-wide instructions for each of 17 AI tasks, such as `generateStory`, `generateDialogue`, and `generateNPCIntents`. Each task has default sections plus a `custom` field; sections and task totals have size limits, counted as JSON. See AI task instructions and generation settings, Narrator instructions and NPC intents and aiInstructions.
 
 **Alpha, beta and prod**:
-Voyage's three branches, each with its own Creator API host. Alpha and beta can upgrade a draft beyond what production supports; on 2026-12-08 a blank world was v38 on production and beta and v39 on alpha. Since December 9, 2026, beta's blank world is v39 too, and since December 15, 2026 production's is v39 revision 9. See Saving and publishing safely.
+Voyage's three branches, each with its own Creator API host. Voyage says beta closes on December 28, 2026 at 00:00 UTC and that alpha releases will then go straight to production (announcement). Alpha and beta can upgrade a draft beyond what production supports; on 2026-12-08 a blank world was v38 on production and beta and v39 on alpha. Since December 9, 2026, beta's blank world is v39 too, and since December 15, 2026 production's is v39 revision 9. See Saving and publishing safely.
 
 **alwaysRunNPCIntents**:
 `otherSettings.alwaysRunNPCIntents`, shown as "Always Run NPC Intents" in Studio's Other Settings, changes whether a separate NPC intents pass runs each turn outside combat. It is `false` in the blank world and can't change during play. See Narrator instructions and NPC intents and otherSettings.

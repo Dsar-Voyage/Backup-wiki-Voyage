@@ -429,6 +429,18 @@ class OutputTests(unittest.TestCase):
         finally:
             build_site.ROLLOUT_NOTES = saved
 
+    def test_announcements_show_on_their_branches_and_stay_out_of_the_release_list(self):
+        entries = json.loads((ROOT / 'data' / 'announcements.json').read_text(encoding='utf-8'))['entries']
+        self.assertEqual(len({e['id'] for e in entries}), len(entries))
+        released = {e['title'] for b in ('prod', 'beta', 'alpha')
+                    for e in json.loads((ROOT / 'data' / 'changelog' / (b + '.json')).read_text(encoding='utf-8'))['entries']}
+        for e in entries:
+            self.assertRegex(e['source_url'], r'^https://discord\.com/channels/\d+/\d+/\d+$')
+            self.assertNotIn(e['title'], released)
+            for path in ['changelog.html'] + [b + '/changelog.html' for b in ('prod', 'beta', 'alpha')]:
+                shown = 'id="a-' + e['id'] + '"' in (ROOT / 'docs' / path).read_text(encoding='utf-8')
+                self.assertEqual(shown, path == 'changelog.html' or path.split('/')[0] in e['branches'], path)
+
     def test_rollout_notes_point_at_real_posts(self):
         import build_site
         site = Site()

@@ -51,6 +51,8 @@ Each branch has its own Creator API host. The official guide says to use product
 | Beta | `https://api-beta.aidungeon.com/creator/v1` |
 | Alpha | `https://api-alpha.aidungeon.com/creator/v1` |
 
+> **Warning** Voyage is retiring beta on December 28, 2026 at 00:00 UTC ([announcement](https://dsar-voyage.github.io/Backup-wiki-Voyage/changelog.html#a-beta-retiring-2026-12-28)). The post covers players and does not say what happens to the beta Creator API host. Don't start new work on the beta host. Pick production or alpha, and remember that a draft beta has upgraded may not publish on production until production catches up.
+
 ## Read and check the version first
 
 Start every edit with `GET /worlds/{shortId}`. Keep a copy of the download as a checkpoint and keep its `ETag` header.

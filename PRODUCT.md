@@ -30,7 +30,7 @@ Every fact is evidence-backed: fetched official sources, validator probes run ag
 
 ## Capabilities and Constraints
 
-- Three branches: prod (production), beta, alpha. All three use the v39 entity layout with split place records (alpha first, beta since 2026-12-09, prod since 2026-12-15); alpha runs a newer compatibility revision.
+- Three branches: prod (production), beta, alpha. Voyage retires beta on 2026-12-28 at 00:00 UTC. All three use the v39 entity layout with split place records (alpha first, beta since 2026-12-09, prod since 2026-12-15); alpha runs a newer compatibility revision.
 - Per branch: overview, Start building (quickstart), Creator API, blank world, official guide index, record pages (fields, allowed values, starter example, links), settings, diff. Articles in `content/`. Search, light/dark theme.
 - Community-run and not affiliated with Latitude: this must stay clear on every page.
 - Never copy text from the Unofficial Voyage Wiki or its backup. No keys, private world ids or private repository names in the public site.

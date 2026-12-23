@@ -2,8 +2,9 @@
 title: "What players control"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
+  - "Voyage progress updates on Discord, copied on this wiki's changelog page: Beta is retiring on December 28 (December 21, 2026) and Updated Voyage Assistant, beta (December 23, 2026); neither change tested by us"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Aug 15, Aug 25, Sep 3, Sep 28, Oct 12, Oct 26, Oct 27, Nov 9, Dec 2 and Dec 5, 2026), Beta (May 21 and Jun 29, 2026)"
   - "Blank-world snapshot for each branch: otherSettings.visualNovelModeByDefault, 2026-12-08"
   - "Tester runs on default display settings, Nov 2026 (area art), described in Region maps"
@@ -44,11 +45,13 @@ This page lists the player settings that change how your world comes across, wit
 
 **Image model.** Image generation in play uses the image model in the player's settings. The default became GPT Image 2 Low [on August 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1538399754801905674). [On October 26](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1564325848658477067), GPT Image 2 was retired: players and worlds that used it now get GPT Image 2.5 Flare Low images. [On November 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1569428410202067084), the retired GPT Image 2 Low and Medium options were removed from the picker. Players can pick other models, so generated pictures can look different from the ones you saw while testing. With the "Use any AI provider" privacy setting off, the image model list offers only models that don't keep the player's data, and images set to use another model are drawn by a different one ([Beta, December 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-4e83a4980a46); [Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)).
 
+**In-game assistant model.** On beta, the updated assistant lets a player choose its model in every mode (ask, assistant or studio), keeps much more context as an assistant, and has an unlimited studio model option in the game only ([announcement, December 23](https://dsar-voyage.github.io/Backup-wiki-Voyage/changelog.html#a-assistant-beta-2026-12-23)). It has not been announced for production yet, and we have not tested it.
+
 ## Safety and branch
 
 **AI safe mode.** Accounts without a saved setting default to Safe ([August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). A world written for mature play will read differently under Safe. Since December 2026, mild swearing and nonsexual undressing no longer raise a gameplay safety rating on their own, and checks on sexual content involving minors are stricter; when a response is blocked whatever the safety settings, the message names the guideline it broke ([Prod, December 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-515875344388)).
 
-**Release channel.** Players choose Production or Beta in their settings, and a beta player gets beta features first. If a report doesn't match what you see, ask which branch they play on. See [Branch comparison](https://dsar-voyage.github.io/Backup-wiki-Voyage/changes.html).
+**Release channel.** Players choose Production or Beta in their settings, and a beta player gets beta features first. That ends when beta closes on December 28, 2026 at 00:00 UTC: beta players move to alpha with their account, adventures and saves unchanged, and alpha releases go straight to production, more often ([announcement](https://dsar-voyage.github.io/Backup-wiki-Voyage/changelog.html#a-beta-retiring-2026-12-28)). If a report doesn't match what you see, ask which branch they play on. See [Branch comparison](https://dsar-voyage.github.io/Backup-wiki-Voyage/changes.html).
 
 ## What this means for your world
 
