@@ -329,6 +329,11 @@ def named_roles(starter):
     return list((starter or {}).get('named_components') or [])
 
 
+def moved_fields(starter, role):
+    """[(old field, component, field)] for a record type this branch's starter world keeps in shared components, else []."""
+    return list(NAMED_MOVES.get(role, ())) if role in named_roles(starter) else []
+
+
 def example_document(state, starter_entities, feature, named=None):
     """The exact initialGameState validated for one example: the blank world (plus the starter records unless base is "blank"),
     the example's settings and its records as {id, components} entities. named: the branch's named_roles(); the example's

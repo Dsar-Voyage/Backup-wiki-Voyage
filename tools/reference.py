@@ -14,7 +14,7 @@ import re
 from datetime import date
 from urllib.parse import urlsplit
 
-from wiki_common import ROOT, BRANCHES, read_json, slug, version_summary, uses_split_places
+from wiki_common import ROOT, BRANCHES, moved_fields, read_json, slug, version_summary, uses_split_places
 from wiki_markdown import Markdown, code_block, esc
 from export_library import doc_meta, sections
 
@@ -796,6 +796,10 @@ class Reference:
         names = list(dict.fromkeys(list(req) + [k.split('.')[0] for k in enums if '.' not in k.replace(name + '.', '', 1)] +
                                    [p for p in survey if '.' not in p and '[' not in p] + [n for n in notes if re.fullmatch(r'[A-Za-z]\w*', n)]))
         names += [f for (rec, f) in FIELD_FALLBACK if rec == name and f not in names]
+        # Our notes describe the layout of the older branches. A field this branch keeps on another component (NAMED_MOVES)
+        # gets no row here unless the validator or the survey still shows it; the page lists the moves under the table.
+        moved = {old for old, _, _ in moved_fields(self.site.branches[b]['starter'], name)}
+        names = [n for n in names if n not in moved or n in req or n in survey]
         total = ((self.site.branches[b]['survey'] or {}).get('records') or {}).get(name)
         starter_keys = set()
         for ent in (self.site.starter_for(b, name) or {}).values() if isinstance(self.site.starter_for(b, name), dict) else []:

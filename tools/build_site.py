@@ -11,7 +11,7 @@ from urllib.parse import quote, urlsplit, unquote
 
 from wiki_common import (ROOT, BRANCHES, SITE_NAME, REPO_URL, load_branch, read_json,
                          json_text, public_data, public_text, slug, version_summary,
-                         input_manifest, issue_list, required_issues, schema_refs, template_rule, template_required, example_document, named_roles)
+                         input_manifest, issue_list, required_issues, schema_refs, template_rule, template_required, example_document, moved_fields, named_roles)
 from wiki_markdown import Markdown, front_matter, code_block, esc
 from shapes import COMPLETIONS, parse_shape
 from types import SimpleNamespace
@@ -1461,6 +1461,13 @@ class Site:
             page.add('<p>One row per field: required flags and allowed values from the official validator, types from the field survey, meanings from our notes. '
                      'Hover a row (or tap #) to copy a link to that field.</p>')
             page.add(self.ref.field_table(page, self.ref.fields_rows_record(page, b, name, required, enums, doc), name + ' fields'))
+            moves = moved_fields(data['starter'], name)
+            if moves:
+                page.h('Fields kept in other components', 'moved-fields')
+                page.add('<p>On ' + esc(b) + ', these fields are not on <code>' + esc(name) + '</code>. They sit in components on the same entity. '
+                         'Notes and examples on this page that use an old name were written for the older layout.</p>')
+                page.add(table(['Old field', 'Where it is now'], [['<code>' + esc(name + '.' + old) + '</code>', '<code>' + esc(comp + '.' + new) + '</code>']
+                                                                  for old, comp, new in moves]))
             self.ref.record_behavior(page, b, name)
             page.h('Required fields', 'required-fields')
             page.add('<p>Missing-field errors from the official draft validator with one empty <code>' + esc(name) + '</code> component added to the blank world. Messages and codes below are verbatim. Field paths are shortened (the probe entity prefix <code>$.entities.&lt;id&gt;.components.</code> is removed; hover a path for the exact one), and the full probe result below has every value exactly as returned.</p>')
