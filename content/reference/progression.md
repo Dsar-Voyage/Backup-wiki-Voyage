@@ -2,7 +2,7 @@
 title: "Levels, XP, abilities and resources"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Official blank world for each branch (progressionSettings, combatSettings, aiInstructions.generateLearnedAbilities, the health Resource), fetched 2026-12-08"
   - "Validator probes of empty Ability and Resource components, and the effect and condition shapes from the trigger probes, fetched 2026-12-08"
@@ -19,6 +19,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 5, Dec 9, 2026: with abilityLearningInterval 3 and 24 ability points, Learn Abilities showed 1 ready; the learn screen said discoveries are at least 3 turns apart; after one unlock it stayed at 0 ready for 5 turns with no countdown (only one eligible ability existed)"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-experience add, subtract (stops at 0) and set; player-level subtract kept max health; trigger-added abilities used their own bonus and ignored a level requirement; maxCharacterLevel 30 capped a set of 99; the level-up pool's traits were offered at 10 and 20, not 30; baseXPFromSkillUpgrade is the fixed part of skill level-up XP; a second resource recharged by its rechargeRate"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), a very high character level cap no longer stops a world from starting; Alpha and Beta (Dec 9, 2026) list the same"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "The settings that shape character growth, the Ability and Resource records, and the trigger effects and conditions that read or change level, XP, skills, attributes, abilities and resources."
 ---
 Character growth in a Voyage world comes from two settings blocks and two record types. [`progressionSettings`](../prod/settings/progressionSettings.html) sets the XP curve and what each level grants. [`combatSettings`](../prod/settings/combatSettings.html) sets combat XP and ability tiers. [`Ability`](../prod/records/Ability.html) and [`Resource`](../prod/records/Resource.html) records define what characters can use and spend. Triggers can read and change all of it.
@@ -100,7 +101,7 @@ An [`Ability`](../prod/records/Ability.html) is a world definition, so it needs 
 
 | Field | Shape | Notes |
 | --- | --- | --- |
-| `name`, `description` | strings | |
+| `Name.name`, `Description.text` | strings | In their own components on the same entity since production's December 22 release ([Prod, December 22](../prod/changelog.html#r-manual-c204e3a73bd5)). |
 | `requirements` | array, may be empty | Each entry is `{ "type": "resource" \| "attribute" \| "skill" \| "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }`. |
 | `bonus` | number | The skill-check bonus. |
 | `cooldown` | number | |
@@ -245,13 +246,12 @@ These records add a resource and a second ability to the starter world:
     "usageInstructions": "Casting a spell costs 2 to 8 Mana."
   }, "Name": { "name": "Mana" }, "Description": { "text": "Spent to cast spells." }, "Template": {} } },
   "abil0002": { "id": "abil0002", "components": { "Ability": {
-    "name": "Second Wind", "description": "Catch your breath mid-fight.",
     "requirements": [
       { "type": "characterLevel", "amount": 5 },
       { "type": "skill", "variable": "athletics", "amount": 3 }
     ],
     "bonus": 2, "cooldown": 5
-  }, "Template": {} } }
+  }, "Name": { "name": "Second Wind" }, "Description": { "text": "Catch your breath mid-fight." }, "Template": {} } }
 }
 ```
 
@@ -260,43 +260,43 @@ One trigger per family. `athletics`, `survival` and `health` are ids from the bl
 ```json
 {
   "trig0101": { "id": "trig0101", "components": { "TriggerDefinition": {
-    "name": "Start at level 5", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "game-tick", "operator": "equals", "value": 0 } ],
     "effects": [ { "type": "player-level", "operator": "set", "value": 5 } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Start at level 5" }, "Template": {} } },
   "trig0102": { "id": "trig0102", "components": { "TriggerDefinition": {
-    "name": "Training pays off", "recurring": true,
+    "recurring": true,
     "conditions": [ { "type": "read-boolean", "key": "trainingDone", "operator": "equals", "value": true } ],
     "effects": [
       { "type": "player-experience", "operator": "add", "value": 300 },
       { "type": "write-boolean", "key": "trainingDone", "operator": "set", "value": false }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Training pays off" }, "Template": {} } },
   "trig0103": { "id": "trig0103", "components": { "TriggerDefinition": {
-    "name": "Climbing practice", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "skill-value", "skill": "athletics", "operator": "greaterThanOrEqual", "value": 3 } ],
     "effects": [ { "type": "player-skill", "skill": "survival", "operator": "add", "value": 1, "target": "satisfyingPlayers" } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Climbing practice" }, "Template": {} } },
   "trig0104": { "id": "trig0104", "components": { "TriggerDefinition": {
-    "name": "Hard labor", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "read-boolean", "key": "laborDone", "operator": "equals", "value": true } ],
     "effects": [ { "type": "player-attribute", "attribute": "strength", "operator": "add", "value": 1 } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Hard labor" }, "Template": {} } },
   "trig0105": { "id": "trig0105", "components": { "TriggerDefinition": {
-    "name": "Teach Second Wind", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "player-level", "operator": "greaterThanOrEqual", "value": 5 } ],
     "effects": [ { "type": "player-abilities", "operator": "add", "value": "abil0002", "target": "satisfyingPlayers" } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Teach Second Wind" }, "Template": {} } },
   "trig0106": { "id": "trig0106", "components": { "TriggerDefinition": {
-    "name": "Mana surge", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "player-resource", "resource": "res00001", "operator": "lessThan", "value": 5 } ],
     "effects": [ { "type": "player-resource", "resource": "res00001", "operator": "add", "value": 10 } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Mana surge" }, "Template": {} } },
   "trig0107": { "id": "trig0107", "components": { "TriggerDefinition": {
-    "name": "Field medic", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "player-resource", "resource": "health", "operator": "lessThanOrEqual", "value": 20 } ],
     "effects": [ { "type": "player-resource", "resource": "health", "operator": "add", "value": 15 } ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Field medic" }, "Template": {} } }
 }
 ```
 
@@ -311,7 +311,7 @@ Both blocks together, added to the starter world, validated with no errors or wa
 
 - `progressionSettings` sets the curve (default 1,000 XP for level 2, then 400 more per level) and the point, trait-pick and title rewards. In play, the bar counted XP within the level and rewards matched the settings exactly.
 - `combatSettings.tierXPRewards` needs all seven tiers. `abilityTiers` (1 to 10, unique names) needs a valid `defaultTierId`, and `abilityBonus` and `abilityCooldown` stay required. The optional `abilityLearningInterval` (a whole number of turns, 0 or more) sets how often abilities are learned.
-- An Ability needs `name`, `description`, `requirements`, `bonus` and `cooldown`. All requirements are enforced together, and the bonus is withheld during cooldown.
+- An Ability needs `Name.name`, `Description.text`, `requirements`, `bonus` and `cooldown`. All requirements are enforced together, and the bonus is withheld during cooldown.
 - A Resource needs `Name.name` plus six fields in `Resource`, with an integer `rechargeRate`. `Description.text` is for players and `usageInstructions` is for the AI. Reference ids in their exact case.
 - Effects: `player-level`, `player-experience`, `player-skill`, `player-attribute`, `player-abilities` and `player-resource`. Conditions: `player-level`, `skill-value` and `player-resource`.
 - A world update does not change resources in running games, so test resource changes in a new game.

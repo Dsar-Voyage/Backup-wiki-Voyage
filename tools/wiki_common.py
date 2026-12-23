@@ -175,6 +175,14 @@ def issue_list(probe, kind='errors'):
     return issues if isinstance(issues, list) else [issues]
 
 
+def omitted_by_starter(starter, name):
+    """Fields that some validated starter record of this type leaves out, as a test function. The validator accepted that
+    record at draft and publish, so such a field is not required on its own (Quest.destination, when questLocation is set)."""
+    records = [e['components'][name] for e in ((starter or {}).get('entities') or {}).values()
+               if isinstance((e.get('components') or {}).get(name), dict)]
+    return lambda field: any(field not in r for r in records)
+
+
 def required_issues(probe, component, baseline, split_companions=False):
     """Missing-property errors vs everything else. With split_companions, alpha v39 '<Component> requires X.' invariants
     (a companion component the entity must also carry) are returned as a third list instead of as required fields."""

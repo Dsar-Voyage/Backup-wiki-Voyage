@@ -983,7 +983,6 @@
         },
         "required": [
           "creationTick",
-          "destination",
           "detailType",
           "questSource",
           "status"

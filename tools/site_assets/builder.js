@@ -116,7 +116,12 @@
     if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
     if (Array.isArray(value.conditions) || Array.isArray(value.effects)) return {def: value};
     if (value.TriggerDefinition) return {def: value.TriggerDefinition, id: value.id};
-    if (value.components && value.components.TriggerDefinition) return {def: value.components.TriggerDefinition, id: value.id};
+    if (value.components && value.components.TriggerDefinition) {
+      const c = value.components;
+      // Since compatibility revision 24 the name sits in the Name component; the form reads it from def.name.
+      const def = c.Name && typeof c.Name.name === 'string' ? Object.assign({}, c.TriggerDefinition, {name: c.Name.name}) : c.TriggerDefinition;
+      return {def, id: value.id};
+    }
     const keys = Object.keys(value);
     if (keys.length === 1) {
       const inner = findTrigger(value[keys[0]]);
@@ -194,7 +199,8 @@
   function update() {
     const conditions = entries('conditions');
     const effects = entries('effects');
-    const def = Object.assign({}, loadedExtra, {name: nameInput.value, recurring: recurring.checked});
+    const def = Object.assign({}, loadedExtra, {recurring: recurring.checked});
+    delete def.name;
     if (phase.value) def.phase = phase.value;
     else if (pastedPhase) def.phase = pastedPhase;
     def.conditions = conditions;
@@ -202,7 +208,7 @@
     if (script.value.trim()) def.script = script.value;
     const id = idInput.value.trim() || 'trig0101';
     // "Template": {} marks a world definition; every downloaded trigger carries it (see the Template rule on the record pages).
-    output.textContent = JSON.stringify({[id]: {id, components: {TriggerDefinition: def, Template: {}}}}, null, 2);
+    output.textContent = JSON.stringify({[id]: {id, components: {TriggerDefinition: def, Name: {name: nameInput.value}, Template: {}}}}, null, 2);
     for (const kind of ['conditions', 'effects']) {
       const full = lists[kind].children.length >= MAX[kind];
       addButtons[kind].disabled = full;

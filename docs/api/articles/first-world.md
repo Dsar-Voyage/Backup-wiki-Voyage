@@ -2,7 +2,7 @@
 title: "Your first world in 30 minutes"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 order: 6
 evidence:
   - "POST /validate of the world after every step (the blank world, then steps 2 to 7 added one at a time) and of the final world, draft and publish stages, prod, beta and alpha, 2026-12-09: all valid with 0 errors and 0 warnings; nothing was saved"
@@ -21,13 +21,14 @@ evidence:
   - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
   - "POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation"
   - "Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 and its agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha only with lore, voice and trait-category names and text in Name and Description (otherwise \"WorldLore requires Description.\", \"WorldVoice requires Name.\", \"TraitCategory requires Name.\", game-state.entity.invariant, plus game-state.schema.unknown-field warnings for the old fields); alpha (revision 11) also required Name and Description on NPCType and StoryStart, with DamageAffinities and StartingItems components; Beta patch notes of December 14, 2026 (2.67.0)"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns."
 ---
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
 
 Each step's world, and the final world, went to the official validator at the draft and publish stages on prod, beta and alpha on December 9, 2026. Every result was valid, with 0 errors and 0 warnings.
 
-> **Note** Production moved to the v39 layout (version 39, compatibility revision 9) on December 15, 2026. The v38 place records in step 3 now fail there, so on every branch use the v39 places from the collapsed section under step 3. With those places, the final world validated on prod, beta and alpha at the draft and publish stages with 0 errors and 0 warnings in the daily refresh of December 15, 2026 ([Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html)). On alpha that day, the story start of step 5 also kept its name and description in `Name` and `Description`; the downloadable alpha world has it in that shape. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
+> **Note** Production moved to the v39 layout (version 39, compatibility revision 9) on December 15, 2026. The v38 place records in step 3 now fail there, so on every branch use the v39 places from the collapsed section under step 3. With those places, the final world validated on prod, beta and alpha at the draft and publish stages with 0 errors and 0 warnings in the daily refresh of December 15, 2026 ([Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html)). Since production's December 22 release ([Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) the story start of step 5 and the trigger of step 7 keep their names in `Name`; the records below use that shape. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
 
 ## Before you start
 
@@ -262,25 +263,25 @@ The layout is still moving. Before you build on alpha or beta, download a world 
   "id": "fwStrt01",
   "components": {
     "StoryStart": {
-      "name": "Storm Night",
-      "description": "A storm hits on your first night as the keeper's apprentice.",
       "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
       "locations": ["fwLoc001"],
       "locationAreas": ["fwArea01"],
       "isDefault": true
     },
+    "Name": { "name": "Storm Night" },
+    "Description": { "text": "A storm hits on your first night as the keeper's apprentice." },
     "Template": {}
   }
 }
 ```
 
-A [StoryStart](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/StoryStart.html) needs `name`, `description`, `storyStart`, `locations` and `locationAreas`. `description` is the pitch on the Story Start screen. `storyStart` is the guidance the AI writes the opening from. `locations` and `locationAreas` set where the party wakes up. `isDefault` marks this start as the default; keep exactly one. The blank world's `Random` start stays, so players see both. Every field is in [Story starts](story-starts.md#what-a-story-start-holds).
+A [StoryStart](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/StoryStart.html) needs `Name.name`, `Description.text`, `storyStart`, `locations` and `locationAreas`. The description is the pitch on the Story Start screen. `storyStart` is the guidance the AI writes the opening from. `locations` and `locationAreas` set where the party wakes up. `isDefault` marks this start as the default; keep exactly one. The blank world's `Random` start stays, so players see both. Every field is in [Story starts](story-starts.md#what-a-story-start-holds).
 
 **In play:** in a December 2026 prod test, a new single-player game showed five setup screens: Singleplayer or Multiplayer, Game Settings, Story Start, Character and Review. The opening scene was turn 0 and the first action was turn 1 ([Story starts](story-starts.md#before-the-first-turn)). In our v37 test worlds, people named in a start's text were placed in the start area before any trigger ran. We have not rechecked that on v38. What `isDefault` changes on the setup screen is not yet tested.
 
 **Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Tested in play · prod v38 · 2026-12-09] [Tested in play · v37 · Oct 2026] [Not yet tested · isDefault]
 
-**On alpha (December 15, 2026):** the validator wanted the start's `name` and `description` in `Name` `{"name"}` and `Description` `{"text"}` ("StoryStart requires Name."), and starting items in `StartingItems` `{"items"}`; `storyStart`, `locations`, `locationAreas` and the other fields stay on `StoryStart`. See [Record names live in Name and Description](save-a-world.md#record-names-live-in-name-and-description).
+**Name and Description are separate components.** Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. With `name` and `description` inside `StoryStart`, prod and beta fail with "StoryStart requires Name." See [Record names live in Name and Description](save-a-world.md#record-names-live-in-name-and-description).
 
 **Most common mistake: leaving out `"Template": {}`.** Every world definition (story starts, premades, triggers, traits, quests and the rest) carries `"Template": {}` in a download. {{template-rule}} The error reads "Entity ... is not a world record or listed by any owner" ([Building and saving a world](save-a-world.md#validate-before-saving)). This start and the step 7 trigger are among the types that pass without it, so the validator will not always catch the slip. Add it every time.
 
@@ -324,7 +325,6 @@ The trigger fires when the player's typed action contains "bell", and hands the 
   "id": "fwTrig01",
   "components": {
     "TriggerDefinition": {
-      "name": "Ring the storm bell",
       "recurring": true,
       "conditions": [
         { "type": "action-text", "operator": "contains", "value": "bell" }
@@ -333,6 +333,7 @@ The trigger fires when the player's typed action contains "bell", and hands the 
         { "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }
       ]
     },
+    "Name": { "name": "Ring the storm bell" },
     "Template": {}
   }
 }
@@ -448,9 +449,9 @@ For a hands-off run, Studio AI Playtests send hosted testers through the world a
 
 ## The final world
 
-This is everything the walkthrough adds, as first written for production's v38 layout. Save it as `first-world.json`, using the Copy button. Since December 15, 2026 every branch uses v39, so replace the four v38 place records with the ones from step 3's v39 section (on alpha, also give the story start the shape from step 5).
+This is everything the walkthrough adds, as first written for production's v38 layout. Save it as `first-world.json`, using the Copy button. Since December 15, 2026 every branch uses v39, so replace the four v38 place records with the ones from step 3's v39 section .
 
-The whole world, these records on the blank world, is also a download that is revalidated on every refresh: [prod](../prod/examples/first-world-world.json), [beta](../beta/examples/first-world-world.json) and [alpha](../alpha/examples/first-world-world.json) (all three use the v39 place records since December 15, 2026, and alpha's story start keeps its name and description in `Name` and `Description`). Each is `{"note", "initialGameState"}`; see [Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html#first-world).
+The whole world, these records on the blank world, is also a download that is revalidated on every refresh: [prod](../prod/examples/first-world-world.json), [beta](../beta/examples/first-world-world.json) and [alpha](../alpha/examples/first-world-world.json) (all three use the v39 place records since December 15, 2026). Each is `{"note", "initialGameState"}`; see [Example worlds](https://dsar-voyage.github.io/Backup-wiki-Voyage/examples.html#first-world).
 
 ```json
 {
@@ -479,17 +480,16 @@ The whole world, these records on the blank world, is also a download that is re
         "hiddenInfo": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm.",
         "currentLocation": "fwLoc001", "currentArea": "fwArea01" } } },
       "fwStrt01": { "id": "fwStrt01", "components": { "StoryStart": {
-        "name": "Storm Night", "description": "A storm hits on your first night as the keeper's apprentice.",
         "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
-        "locations": ["fwLoc001"], "locationAreas": ["fwArea01"], "isDefault": true }, "Template": {} } },
+        "locations": ["fwLoc001"], "locationAreas": ["fwArea01"], "isDefault": true }, "Name": { "name": "Storm Night" }, "Description": { "text": "A storm hits on your first night as the keeper's apprentice." }, "Template": {} } },
       "fwPrem01": { "id": "fwPrem01", "components": { "PremadeCharacter": {
         "name": "Ash Morrow", "gender": "male",
         "description": "A young fisher who took the apprentice job to pay off his family's debt. Good with knots, bad with heights.",
         "traits": [] }, "Template": {} } },
       "fwTrig01": { "id": "fwTrig01", "components": { "TriggerDefinition": {
-        "name": "Ring the storm bell", "recurring": true,
+        "recurring": true,
         "conditions": [{ "type": "action-text", "operator": "contains", "value": "bell" }],
-        "effects": [{ "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }] },
+        "effects": [{ "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }] }, "Name": { "name": "Ring the storm bell" },
         "Template": {} } }
     }
   }
@@ -535,6 +535,6 @@ with open("world.json", "w", encoding="utf-8") as f:
 - Check with the [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html), then `POST /validate` at draft and publish. Read the warnings, not only `valid`.
 - Save with `PUT` and `If-Match`, download again and count your records.
 - Test in a new game, and check the opening, a keyword turn, the narrator style, private chat and the map.
-- All three branches use the v39 place layout (production since December 15, 2026); use the places from step 3's v39 section. On alpha, a story start also keeps its name and description in `Name` and `Description`.
+- All three branches use the v39 place layout (production since December 15, 2026); use the places from step 3's v39 section. Story starts and triggers keep their names in `Name`.
 
 **Read more:** [Building and saving a world](save-a-world.md), [Working with the v38 entity format](v38-entities.md), [Story starts](story-starts.md), [Trigger recipes](trigger-recipes.md), [Before you publish](publish-checklist.md), [Troubleshooting](troubleshooting.md).

@@ -2,7 +2,7 @@
 title: "Glossary of Voyage terms"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "This wiki's articles linked from each term, each verified on the date shown on its own page"
@@ -19,6 +19,7 @@ evidence:
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15: a narrative event with its title in Name.name validated and one with the old title field failed (\"NarrativeEvent requires Name.\"); lore without the empty WorldLore component failed (spatial-edit) unless the world listed a mod"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), State Editor reorganized like Studio, feedback in the Creator Dashboard"
   - "Live probe on a production singleplayer test game, 2026-12-15: the 2.67.3 State Editor refused pasted JSON that added or removed records or changed references (\"IDs cannot be edited\"), as recorded in Drafts, publishing and updating a live world"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more."
 ---
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
@@ -26,7 +27,7 @@ These are the terms you meet when you build a Voyage world. Each definition is o
 ## A to F
 
 **Ability**:
-An `Ability` is a world definition with `name`, `description`, `requirements`, `bonus` and `cooldown`, all required. All requirements are enforced together, and the bonus is withheld during the cooldown. See [Ability](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Ability.html) and [Levels, XP, abilities and resources](progression.md#abilities).
+An `Ability` is a world definition with `requirements`, `bonus` and `cooldown`, plus `Name` and `Description` components, all required. All requirements are enforced together, and the bonus is withheld during the cooldown. See [Ability](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Ability.html) and [Levels, XP, abilities and resources](progression.md#abilities).
 
 **Ability tier**:
 A named band in `combatSettings.abilityTiers` with a fixed skill-check `bonus` and `cooldown` for learned abilities; 1 to 10 tiers, with `defaultTierId` naming one. The optional `abilityLearningInterval` (whole turns) sets how often abilities can be learned. See [Learned abilities and ability tiers](progression.md#learned-abilities-and-ability-tiers).
@@ -103,7 +104,7 @@ Our name for a trigger that picks up work another trigger left in `storage`, suc
 ## G to P
 
 **Game mode**:
-A `GameMode` is a preset players can choose when starting a game, with `name`, `description` and `instructions`, and optional `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt`. At publish, `instructions` and `npcIntentInstructions` hold 5,000 characters each and all modes together 100,000; mode text can override world-wide rules. See [Game modes and difficulty](game-modes.md) and [GameMode](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/GameMode.html).
+A `GameMode` is a preset players can choose when starting a game, with `instructions`, `Name` and `Description` components, and optional `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt`. At publish, `instructions` and `npcIntentInstructions` hold 5,000 characters each and all modes together 100,000; mode text can override world-wide rules. See [Game modes and difficulty](game-modes.md) and [GameMode](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/GameMode.html).
 
 **heroesVersion**:
 The world's engine version: 39 on all three branches since December 15, 2026 (38 on production before that). Check it after every download; an older-format upload converts only if it keeps its original `heroesVersion` and `compatibilityRevision`. See [Building and saving a world](save-a-world.md) and [heroesVersion](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/settings/heroesVersion.html).
@@ -148,7 +149,7 @@ An `NPC` is a character record. Its authored text (`basicInfo`, `hiddenInfo`, `p
 The AI task, `generateNPCIntents`, that plans what NPCs try to do. Since late 2026 it covers combat, and it returns an empty list when no fight is underway. See [Narrator instructions and NPC intents](narrator-and-intents.md).
 
 **NPC type**:
-An `NPCType` holds shared `vulnerabilities`, `resistances`, and `immunities` for NPCs, plus an optional `successBonus`. On alpha since December 15, 2026, its name and description sit in `Name` and `Description` and the three lists in a `DamageAffinities` component. `NPC.type` names it by id; its arrays are inherited at runtime, and an NPC-level immunity beats the type's resistance. See [Factions, NPC types, lore and relationships](factions-and-lore.md#npc-types), [NPCType](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/NPCType.html) and [How damage and healing are calculated](combat-damage.md).
+An `NPCType` holds shared `vulnerabilities`, `resistances`, and `immunities` for NPCs, plus an optional `successBonus`. Its name and description sit in `Name` and `Description` and the three lists in a `DamageAffinities` component. `NPC.type` names it by id; its arrays are inherited at runtime, and an NPC-level immunity beats the type's resistance. See [Factions, NPC types, lore and relationships](factions-and-lore.md#npc-types), [NPCType](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/NPCType.html) and [How damage and healing are calculated](combat-damage.md).
 
 **Objective**:
 An `Objective` is one step of a quest: its own entity with `text` and `status` (`hidden`, `active` or `completed`). The quest lists it as `{ "<objectiveId>": true }`; an array fails. See [Quests and story arcs](quests-and-arcs.md#objectives).
@@ -180,7 +181,7 @@ Making the draft the version players play. Publishing on production does not dow
 A `Quest` is a world definition with fields such as `questSource`, `questLocation`, `status`, and `mainObjective`. Quest triggers (`QuestTrigger`) are separate records, and the server may regenerate quest-progress triggers itself. See [Quest](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Quest.html), [QuestTrigger](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/QuestTrigger.html), and [Saving and publishing safely](safe-saves.md).
 
 **QuestTrigger**:
-A `QuestTrigger` is a world definition with `name`, `conditions` and `effects` that moves a quest forward, for example with `quest-progress` or `quest-objective-complete`. The server may regenerate quest-progress triggers itself. See [QuestTrigger](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/QuestTrigger.html) and [Quests and story arcs](quests-and-arcs.md#questtrigger).
+A `QuestTrigger` is a world definition with `conditions` and `effects`, plus a `Name` component, that moves a quest forward, for example with `quest-progress` or `quest-objective-complete`. The server may regenerate quest-progress triggers itself. See [QuestTrigger](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/QuestTrigger.html) and [Quests and story arcs](quests-and-arcs.md#questtrigger).
 
 **Realm**:
 A `Realm` is the top level of the map. Each region names its realm in `realm` (v39: `Region.parentRealm`). See [Realm](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Realm.html) and [Region maps and world maps](region-maps.md).
@@ -234,7 +235,7 @@ Script data under `storage`, shared across triggers: in testing, a value a state
 A `story` effect in a trigger: an instruction the narrator gets. Planning-phase notes reach the narrator the same turn and state-phase notes the next turn. Name NPCs in a note; a nameless description can create a stand-in NPC card. See [Portrait swaps](portrait-swaps.md#pair-every-swap-with-a-story-note) and [NPC records](npc-records.md#names-aliases-and-story-notes).
 
 **Story start**:
-A `StoryStart` is an opening players can pick, with a `description`, the opening `storyStart` text, starting `locations` and `locationAreas`, and `startingQuests`. On alpha since December 15, 2026, its name and description sit in `Name` and `Description` and its starting items in a `StartingItems` component (`items`). See [StoryStart](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/StoryStart.html).
+A `StoryStart` is an opening players can pick, with a `description`, the opening `storyStart` text, starting `locations` and `locationAreas`, and `startingQuests`. Its name and description sit in `Name` and `Description` and its starting items in a `StartingItems` component (`items`). See [StoryStart](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/StoryStart.html).
 
 **Studio**:
 Creator Studio, Voyage's world editor. Since v38 it shows a copyable ID next to each record's title. See [Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964).
@@ -257,7 +258,7 @@ The narrator-facing text of a trait, in `traitNarrativeEffects`. The narrator is
 On the v39 branches (all three since December 15, 2026), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out. A `Transform` on any other entity is refused before validation on both branches (on beta since revision 4, December 10). On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See [Building and saving a world](save-a-world.md#errors-and-branch-layouts) and [Scene objects](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html#the-transform-component-on-alpha).
 
 **Trigger**:
-A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `effects`, and an optional `script`. See [TriggerDefinition](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/TriggerDefinition.html) and [Trigger recipes](trigger-recipes.md).
+A `TriggerDefinition` is a world rule with `recurring`, `conditions`, `effects`, and an optional `script`. Its name sits in a `Name` component. See [TriggerDefinition](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/TriggerDefinition.html) and [Trigger recipes](trigger-recipes.md).
 
 **Usage**:
 The allowance that paid AI features draw on. AI-generated media, such as a generated region map, needs a paid plan and uses its Usage, and AI Playtests use weekly Usage or bought Credits; uploading your own image uses none. See [Region maps and world maps](region-maps.md) and [Studio AI Playtests](ai-playtests.md).

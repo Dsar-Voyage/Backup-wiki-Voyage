@@ -44,7 +44,7 @@ On `409 studio_version_upgrade_required`, go back to step 2; on `409 world_chang
 
 ### Building and saving a world through the Creator API
 
-_The Creator API lets you create, edit, validate, and save Voyage worlds._ Verified 2026-12-15.
+_The Creator API lets you create, edit, validate, and save Voyage worlds._ Verified 2026-12-23.
 
 Evidence:
 
@@ -67,6 +67,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout [patch note, untested]
 - Official alpha agent guide and OpenAPI description, fetched 2026-12-16 UTC, alpha blank world at v39 compatibility revision 14 (revision 11 the day before): the components list adds GameMode (required Name, Description), Quest (required Name) and Arc (optional Name), and the game modes section puts a mode's display name in components.Name.name and its summary in components.Description.text [official]
 - Daily refresh and POST /validate, 2026-12-16 UTC: alpha's blank world moved to v39 compatibility revision 14; the alpha starter world validated at draft and publish with 0 errors and 0 warnings only with GameMode name and description in Name and Description and the quest name in Name (otherwise "GameMode requires Name.", "GameMode requires Description.", "Quest requires Name.", plus unknown-field warnings); prod and beta stayed at revision 9 and their starter worlds were unchanged [validator 2026-12-16]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 The Creator API lets you create, edit, validate, and save Voyage worlds. Following its host, `ETag`, and validation rules helps you avoid errors and accidental upgrades.
 
@@ -129,7 +130,7 @@ In v38, a `Location` listed areas as `"areas": {"<areaId>": true}`, and an unlis
 
 Voyage 2.67 moved world lore, narrative events, voices, trait categories, skills and resources to "the same file format as places and factions" (Beta, December 14). Production's notes for 2.67.3 put the same records in the version 39 layout (Prod, December 15). On December 15, 2026 the agent guides of all three branches list the components each type uses, and the validator agreed on our starter world:
 
-| Record | Moves out of the type component | Where it goes | Branches (2026-12-15) |
+| Record | Moves out of the type component | Where it goes | Branches |
 | --- | --- | --- | --- |
 | `WorldLore` | `name`, `text` | `Name.name`, `Description.text` | prod, beta, alpha |
 | `WorldVoice` | `label` | `Name.name` | prod, beta, alpha |
@@ -137,10 +138,14 @@ Voyage 2.67 moved world lore, narrative events, voices, trait categories, skills
 | `NarrativeEvent` | `title` | `Name.name` | prod, beta, alpha |
 | `Skill` | `name`, `description` | `Name.name`, `Description.text` (optional `StartingItems`) | prod, beta, alpha |
 | `Resource` | `name` | `Name.name` (optional `Description`) | prod, beta, alpha |
-| `NPCType` | `name`, `description`, `vulnerabilities`, `resistances`, `immunities` | `Name.name`, `Description.text`, `DamageAffinities` | alpha only |
-| `StoryStart` | `name`, `description`, `startingItems` | `Name.name`, `Description.text`, `StartingItems.items` | alpha only |
-| `GameMode` | `name`, `description` | `Name.name`, `Description.text` | alpha only, since revision 14 (2026-12-16) |
-| `Quest` | `name` | `Name.name` | alpha only, since revision 14 (2026-12-16) |
+| `NPCType` | `name`, `description`, `vulnerabilities`, `resistances`, `immunities` | `Name.name`, `Description.text`, `DamageAffinities` | prod (since December 22), beta (since December 21), alpha |
+| `StoryStart` | `name`, `description`, `startingItems` | `Name.name`, `Description.text`, `StartingItems.items` | prod (since December 22), beta (since December 21), alpha |
+| `GameMode` | `name`, `description` | `Name.name`, `Description.text` | prod (since December 22), beta (since December 21), alpha |
+| `Quest`, `QuestTrigger`, `TriggerDefinition` | `name` | `Name.name` | prod (since December 22), beta (since December 21), alpha |
+| `Trait` | `name`, `description`, `startingItems`, damage arrays | `Name.name`, `Description.text`, `StartingItems.items`, `DamageAffinities` | prod (since December 22), beta (since December 21), alpha |
+| `Ability` | `name`, `description` | `Name.name`, `Description.text` | prod (since December 22), beta (since December 21), alpha |
+
+Production's December 22 release (compatibility revision 24) says JSON in the older flat layout no longer saves (Prod, December 22). On December 23 we sent every trigger, quest, trait, ability, story start, NPC type and game mode example in this wiki to all three validators: the old shape failed on prod and beta, and the new shape was accepted on all three. Alpha (revision 30) only warned about the old fields in the records we checked, so a name can be lost there without an error.
 
 On December 16, 2026 (UTC) alpha's blank world moved from compatibility revision 11 to 14. Its agent guide and OpenAPI description added the `GameMode` and `Quest` rows above and an optional `Name` on `Arc`, which had no name field before; our alpha starter world then failed with "GameMode requires Name.", "GameMode requires Description." and "Quest requires Name." until those fields moved. Details: Game modes, Quests and story arcs.
 
@@ -11570,7 +11575,7 @@ Each entry below quotes the code the validator returned in our probes. The Valid
 
 ### Your first world in 30 minutes
 
-_A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns._ Verified 2026-12-15.
+_A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns._ Verified 2026-12-23.
 
 Evidence:
 
@@ -11590,12 +11595,13 @@ Evidence:
 - POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform [validator 2026-12-10]
 - POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation [validator 2026-12-10]
 - Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 and its agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha only with lore, voice and trait-category names and text in Name and Description (otherwise "WorldLore requires Description.", "WorldVoice requires Name.", "TraitCategory requires Name.", game-state.entity.invariant, plus game-state.schema.unknown-field warnings for the old fields); alpha (revision 11) also required Name and Description on NPCType and StoryStart, with DamageAffinities and StartingItems components; Beta patch notes of December 14, 2026 (2.67.0) [patch note, untested]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
 
 Each step's world, and the final world, went to the official validator at the draft and publish stages on prod, beta and alpha on December 9, 2026. Every result was valid, with 0 errors and 0 warnings.
 
-> **Note** Production moved to the v39 layout (version 39, compatibility revision 9) on December 15, 2026. The v38 place records in step 3 now fail there, so on every branch use the v39 places from the collapsed section under step 3. With those places, the final world validated on prod, beta and alpha at the draft and publish stages with 0 errors and 0 warnings in the daily refresh of December 15, 2026 (Example worlds). On alpha that day, the story start of step 5 also kept its name and description in `Name` and `Description`; the downloadable alpha world has it in that shape. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
+> **Note** Production moved to the v39 layout (version 39, compatibility revision 9) on December 15, 2026. The v38 place records in step 3 now fail there, so on every branch use the v39 places from the collapsed section under step 3. With those places, the final world validated on prod, beta and alpha at the draft and publish stages with 0 errors and 0 warnings in the daily refresh of December 15, 2026 (Example worlds). Since production's December 22 release (Prod, December 22) the story start of step 5 and the trigger of step 7 keep their names in `Name`; the records below use that shape. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
 
 #### Before you start
 
@@ -11830,25 +11836,25 @@ The layout is still moving. Before you build on alpha or beta, download a world 
   "id": "fwStrt01",
   "components": {
     "StoryStart": {
-      "name": "Storm Night",
-      "description": "A storm hits on your first night as the keeper's apprentice.",
       "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
       "locations": ["fwLoc001"],
       "locationAreas": ["fwArea01"],
       "isDefault": true
     },
+    "Name": { "name": "Storm Night" },
+    "Description": { "text": "A storm hits on your first night as the keeper's apprentice." },
     "Template": {}
   }
 }
 ```
 
-A StoryStart needs `name`, `description`, `storyStart`, `locations` and `locationAreas`. `description` is the pitch on the Story Start screen. `storyStart` is the guidance the AI writes the opening from. `locations` and `locationAreas` set where the party wakes up. `isDefault` marks this start as the default; keep exactly one. The blank world's `Random` start stays, so players see both. Every field is in Story starts.
+A StoryStart needs `Name.name`, `Description.text`, `storyStart`, `locations` and `locationAreas`. The description is the pitch on the Story Start screen. `storyStart` is the guidance the AI writes the opening from. `locations` and `locationAreas` set where the party wakes up. `isDefault` marks this start as the default; keep exactly one. The blank world's `Random` start stays, so players see both. Every field is in Story starts.
 
 **In play:** in a December 2026 prod test, a new single-player game showed five setup screens: Singleplayer or Multiplayer, Game Settings, Story Start, Character and Review. The opening scene was turn 0 and the first action was turn 1 (Story starts). In our v37 test worlds, people named in a start's text were placed in the start area before any trigger ran. We have not rechecked that on v38. What `isDefault` changes on the setup screen is not yet tested.
 
 **Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Tested in play · prod v38 · 2026-12-09] [Tested in play · v37 · Oct 2026] [Not yet tested · isDefault]
 
-**On alpha (December 15, 2026):** the validator wanted the start's `name` and `description` in `Name` `{"name"}` and `Description` `{"text"}` ("StoryStart requires Name."), and starting items in `StartingItems` `{"items"}`; `storyStart`, `locations`, `locationAreas` and the other fields stay on `StoryStart`. See Record names live in Name and Description.
+**Name and Description are separate components.** Production has used this layout since December 22, 2026 (compatibility revision 24, Prod, December 22) and beta since December 21. Alpha moved first. With `name` and `description` inside `StoryStart`, prod and beta fail with "StoryStart requires Name." See Record names live in Name and Description.
 
 **Most common mistake: leaving out `"Template": {}`.** Every world definition (story starts, premades, triggers, traits, quests and the rest) carries `"Template": {}` in a download. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. The error reads "Entity ... is not a world record or listed by any owner" (Building and saving a world). This start and the step 7 trigger are among the types that pass without it, so the validator will not always catch the slip. Add it every time.
 
@@ -11892,7 +11898,6 @@ The trigger fires when the player's typed action contains "bell", and hands the 
   "id": "fwTrig01",
   "components": {
     "TriggerDefinition": {
-      "name": "Ring the storm bell",
       "recurring": true,
       "conditions": [
         { "type": "action-text", "operator": "contains", "value": "bell" }
@@ -11901,6 +11906,7 @@ The trigger fires when the player's typed action contains "bell", and hands the 
         { "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }
       ]
     },
+    "Name": { "name": "Ring the storm bell" },
     "Template": {}
   }
 }
@@ -12016,9 +12022,9 @@ For a hands-off run, Studio AI Playtests send hosted testers through the world a
 
 #### The final world
 
-This is everything the walkthrough adds, as first written for production's v38 layout. Save it as `first-world.json`, using the Copy button. Since December 15, 2026 every branch uses v39, so replace the four v38 place records with the ones from step 3's v39 section (on alpha, also give the story start the shape from step 5).
+This is everything the walkthrough adds, as first written for production's v38 layout. Save it as `first-world.json`, using the Copy button. Since December 15, 2026 every branch uses v39, so replace the four v38 place records with the ones from step 3's v39 section .
 
-The whole world, these records on the blank world, is also a download that is revalidated on every refresh: prod, beta and alpha (all three use the v39 place records since December 15, 2026, and alpha's story start keeps its name and description in `Name` and `Description`). Each is `{"note", "initialGameState"}`; see Example worlds.
+The whole world, these records on the blank world, is also a download that is revalidated on every refresh: prod, beta and alpha (all three use the v39 place records since December 15, 2026). Each is `{"note", "initialGameState"}`; see Example worlds.
 
 ```json
 {
@@ -12047,17 +12053,16 @@ The whole world, these records on the blank world, is also a download that is re
         "hiddenInfo": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm.",
         "currentLocation": "fwLoc001", "currentArea": "fwArea01" } } },
       "fwStrt01": { "id": "fwStrt01", "components": { "StoryStart": {
-        "name": "Storm Night", "description": "A storm hits on your first night as the keeper's apprentice.",
         "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
-        "locations": ["fwLoc001"], "locationAreas": ["fwArea01"], "isDefault": true }, "Template": {} } },
+        "locations": ["fwLoc001"], "locationAreas": ["fwArea01"], "isDefault": true }, "Name": { "name": "Storm Night" }, "Description": { "text": "A storm hits on your first night as the keeper's apprentice." }, "Template": {} } },
       "fwPrem01": { "id": "fwPrem01", "components": { "PremadeCharacter": {
         "name": "Ash Morrow", "gender": "male",
         "description": "A young fisher who took the apprentice job to pay off his family's debt. Good with knots, bad with heights.",
         "traits": [] }, "Template": {} } },
       "fwTrig01": { "id": "fwTrig01", "components": { "TriggerDefinition": {
-        "name": "Ring the storm bell", "recurring": true,
+        "recurring": true,
         "conditions": [{ "type": "action-text", "operator": "contains", "value": "bell" }],
-        "effects": [{ "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }] },
+        "effects": [{ "type": "story", "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats." }] }, "Name": { "name": "Ring the storm bell" },
         "Template": {} } }
     }
   }
@@ -12103,13 +12108,13 @@ with open("world.json", "w", encoding="utf-8") as f:
 - Check with the World checker, then `POST /validate` at draft and publish. Read the warnings, not only `valid`.
 - Save with `PUT` and `If-Match`, download again and count your records.
 - Test in a new game, and check the opening, a keyword turn, the narrator style, private chat and the map.
-- All three branches use the v39 place layout (production since December 15, 2026); use the places from step 3's v39 section. On alpha, a story start also keeps its name and description in `Name` and `Description`.
+- All three branches use the v39 place layout (production since December 15, 2026); use the places from step 3's v39 section. Story starts and triggers keep their names in `Name`.
 
 **Read more:** Building and saving a world, Working with the v38 entity format, Story starts, Trigger recipes, Before you publish, Troubleshooting.
 
 ### Advanced narrator techniques
 
-_Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested._ Verified 2026-12-15.
+_Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested._ Verified 2026-12-23.
 
 Evidence:
 
@@ -12122,6 +12127,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog, linked where used [patch note, untested]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the party-realm condition matched ids; with newSkillGenerationEnabled false only authored skills were offered [tested prod v38 2026-12-09] [retest due]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), long world instructions no longer lose middle sections [patch note, untested]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 The basic guides cover where instructions go and how to word them. This page is about the harder cases: two instructions that disagree, rules that should apply only in one place, and keeping the game from inventing things your world doesn't allow. Each technique is marked with how much evidence it has. Where we have none, the page says so instead of guessing.
 
@@ -12164,7 +12170,6 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
   "id": "trig0301",
   "components": {
     "TriggerDefinition": {
-      "name": "Coast rules",
       "recurring": true,
       "conditions": [
         { "type": "party-region", "operator": "equals", "value": "regn0001" }
@@ -12173,6 +12178,7 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
         { "type": "story", "instruction": "On the Saltmarsh Coast the tide decides travel: the mudflats flood at night and the causeway is under water." }
       ]
     },
+    "Name": { "name": "Coast rules" },
     "Template": {}
   }
 },
@@ -12180,7 +12186,6 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
   "id": "trig0302",
   "components": {
     "TriggerDefinition": {
-      "name": "Inn after dark",
       "recurring": true,
       "conditions": [
         { "type": "party-location", "operator": "equals", "value": "loc00001" },
@@ -12190,6 +12195,7 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
         { "type": "story", "instruction": "At night Gullhaven's inn is crowded with sailors and the innkeeper keeps the back door barred." }
       ]
     },
+    "Name": { "name": "Inn after dark" },
     "Template": {}
   }
 }
@@ -12379,7 +12385,7 @@ We have no figures for what an agent's own model costs; that depends on your age
 
 ### Character creation
 
-_What a player goes through when starting a game, and the settings and records a world author uses to shape it._ Verified 2026-12-15.
+_What a player goes through when starting a game, and the settings and records a world author uses to shape it._ Verified 2026-12-23.
 
 Evidence:
 
@@ -12397,6 +12403,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: with premadeCustomizationEnabled false the premade offered only Choose; startingPartyNPCs and startingItems of the start arrived [tested prod v38 2026-12-09] [retest due]
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the story start example in the prod shape (valid on prod and beta at draft and publish, invalid on alpha: "StoryStart requires Name.", "StoryStart requires Description.") and in the alpha shape with Name, Description and StartingItems (valid on alpha, invalid on prod and beta); trait categories with name and description in Name and Description; Beta patch notes of December 14, 2026 (2.67.0) [validator 2026-12-15]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
 
@@ -12438,16 +12445,16 @@ A `Trait` is one choice in the creator. The validator requires every field below
 
 | Field | Shape |
 | --- | --- |
-| `name`, `description`, `traitNarrativeEffects` | strings |
+| `Name.name`, `Description.text` (their own components), `traitNarrativeEffects` | strings |
 | `skills` | `[{ "skill": id, "modifier": number }]`; see Skill records |
 | `attributes` | `[{ "attribute": name, "modifier": number }]` |
 | `resources` | `[{ "resource": id, "modifier": number }]`; see Resources |
-| `startingItems` | `[{ "item": id, "quantity": number }]`; see How items reach a character |
+| `StartingItems.items` (its own component, optional) | `[{ "item": id, "quantity": number }]`; see How items reach a character |
 | `abilities` | ability ids; see Abilities |
 | `requirements` | `{ "type": "resource" \| "attribute" \| "skill" \| "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }` |
 | `unlockedBy`, `excludedBy` | trait ids or story start ids |
 
-`resistances` and `vulnerabilities` are optional fields that the validator also accepts.
+An optional `DamageAffinities` component takes `vulnerabilities`, `resistances` and `immunities` (lists of damage types). Production has used this layout since December 22, 2026 (compatibility revision 24, Prod, December 22) and beta since December 21. Alpha moved first. The old fields inside `Trait` now draw an unknown-field warning, and a trait without `Name` and `Description` fails on prod and beta.
 
 `unlockedBy` and `excludedBy` make one trait depend on earlier choices. The creator shows options based on those choices and uses the same rules when it randomizes (Prod, September 14). You can also unlock or exclude traits by the chosen story start (Prod, September 21). The validator lists both trait and story start ids as allowed values. We saw the creator enforce `unlockedBy` in October 2026: picking one trait hid every trait whose `unlockedBy` did not include it.
 
@@ -12474,43 +12481,18 @@ A `PremadeCharacter` is a ready-made hero. It requires `name`, `gender` and `des
 
 ##### StoryStart
 
-A `StoryStart` is an opening the player picks. It requires `name`, `description`, `storyStart`, `locations` (location ids) and `locationAreas` (area ids). It also accepts these fields:
+A `StoryStart` is an opening the player picks. It requires `Name.name`, `Description.text`, and in `StoryStart` `storyStart`, `locations` (location ids) and `locationAreas` (area ids). It also accepts these fields:
 
 - `startingQuests`: quest ids.
 - `startingPartyNPCs`: NPC ids.
-- `startingItems`: `{ item, quantity }` entries.
+- `StartingItems.items` (its own component): `{ item, quantity }` entries.
 - `isDefault`: a boolean.
 - `questGenerationGuidance`: a string.
 - `authoredOpening`: a fixed opening (described below).
 
 `storyStart` is guidance for the opening the AI writes. The blank world's own `Random` start uses it that way. A story start holds up to 8,000 characters at publish (Beta, June 18); the validator counts the whole StoryStart record as JSON, so the text itself gets a little less (see Limits), and a world can have up to 101 starts (Prod, August 25).
 
-To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, and `locationOpenings` adds a separate text for each starting location (Alpha, November 16). Players read that prose as written, and everyone in the party sees the same opening (Prod, November 19). This start validated at draft and publish on prod and beta on December 15, 2026:
-
-```json
-"strt0001": {
-  "id": "strt0001",
-  "components": {
-    "StoryStart": {
-      "name": "Arrival",
-      "description": "You arrive in Gullhaven by boat.",
-      "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"],
-      "startingQuests": ["ques0001"],
-      "isDefault": true,
-      "authoredOpening": {
-        "text": "The ferry bumps the dock.",
-        "sceneNPCs": ["npc00001"],
-        "locationOpenings": [{ "location": "loc00001", "text": "Gulls scream overhead." }]
-      }
-    },
-    "Template": {}
-  }
-}
-```
-
-**On alpha (revision 11)** the start's name and description moved to `Name.name` and `Description.text`, and starting items to a `StartingItems` component (`{ "items": [...] }`). The start above failed on alpha with "StoryStart requires Name." and "StoryStart requires Description." This version validated on alpha at draft and publish on December 15, 2026, and failed on prod and beta, where `StoryStart` still needs `name` and `description`:
+To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, and `locationOpenings` adds a separate text for each starting location (Alpha, November 16). Players read that prose as written, and everyone in the party sees the same opening (Prod, November 19). This start validated at draft and publish on prod, beta and alpha on December 23, 2026:
 
 ```json
 "strt0001": {
@@ -12534,6 +12516,8 @@ To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, a
   }
 }
 ```
+
+The name and description sit in the `Name` and `Description` components, and starting items in `StartingItems` (`{ "items": [...] }`). Production has used this layout since December 22, 2026 (compatibility revision 24, Prod, December 22) and beta since December 21. Alpha moved first. See Story starts.
 
 A start named `Write Your Own` is reserved. It lets the host type their own opening instructions of up to 8,000 characters and pick a starting location from its `locations` (Alpha, August 18; Prod, August 24). Games show it only when the world defines it (Alpha, August 19).
 
@@ -12559,14 +12543,14 @@ To test a trait or start, run Studio AI Playtests with `traitNames` and `storySt
 
 #### Branch differences
 
-Traits and premades have the same required fields on prod, beta and alpha. Trait categories keep their name and description in `Name` and `Description` on all three since 2.67. Story starts differ: on alpha (compatibility revision 11, December 15, 2026) a start keeps its name, description and starting items in `Name`, `Description` and `StartingItems`, while prod and beta (revision 9) keep them in `StoryStart`. The blank-world settings above are identical on all three. All three run Voyage version 39 (alpha and beta since December 9, Beta, December 9; production since December 15). Alpha shows creator changes first, such as the December 7 setup overview.
+Traits and premades have the same required fields on prod, beta and alpha. Trait categories keep their name and description in `Name` and `Description` on all three since 2.67. Traits and story starts keep their name, description and starting items in `Name`, `Description` and `StartingItems` on all three since production's December 22 release. The blank-world settings above are identical on all three. All three run Voyage version 39 (alpha and beta since December 9, Beta, December 9; production since December 15). Alpha shows creator changes first, such as the December 7 setup overview.
 
 #### Summary
 
 - `customizationEnabled` and `premadeCustomizationEnabled` decide whether players build their own character and whether they can change your premades.
 - Traits live in trait categories, and the creator shows them in your order. `unlockedBy` and `excludedBy` accept trait ids and story start ids.
 - A premade needs `name`, `gender` and `description`. Its `attributes` must stay within `maxStartingAttribute`, and its `traits` and `replacesNpc` links are not checked.
-- A story start needs `name`, `description`, `storyStart`, `locations` and `locationAreas` (on alpha the name and description go in `Name` and `Description`). A trait category's name goes in `Name` on every branch. `authoredOpening` replaces the generated opening with fixed text.
+- A story start needs `Name.name`, `Description.text`, `storyStart`, `locations` and `locationAreas`. A trait category's name goes in `Name` on every branch. `authoredOpening` replaces the generated opening with fixed text.
 - Save new traits before a premade that lists them, and keep the key rules early in narrative effects.
 
 **Read more:** Story starts and openings, Designing traits, Building and saving a world, Working with the v38 entity format, Skill checks, success tiers and skills, Levels, XP, abilities and resources, Items, Game modes and difficulty, Limits, Troubleshooting.
@@ -12694,7 +12678,7 @@ The wiki is community-run and not affiliated with Latitude. Each report is check
 
 ### Designing traits
 
-_How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play._ Verified 2026-12-15.
+_How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play._ Verified 2026-12-23.
 
 Evidence:
 
@@ -12711,6 +12695,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-traits set with a list replaced all traits, remove and list add worked, the condition matched ids not names; a trait rule after character 1,500 was followed; the level-up pool's traits were offered [tested prod v38 2026-12-09] [retest due]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the trait chain with its two categories named in Name.name and described in Description.text, draft and publish, 0 errors and 0 warnings; the same chain with name and description inside TraitCategory failed ("TraitCategory requires Name."); subcategories, a maxSelections inside a subcategory (unknown-field warning), an empty traits list and a 501-character Name.name (publish) gave the same answers on all three; Beta patch notes of December 14, 2026 (2.67.0) [validator 2026-12-15]
 - POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits ("Traits exceeds the 1,750,000 character limit by 1 character", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits) [validator 2026-12-15]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in Character creation; this page does not repeat it.
 
@@ -12748,11 +12733,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0101",
   "components": {
     "Trait": {
-      "name": "Soldier", "description": "You served in the harbor watch.",
       "traitNarrativeEffects": "The character is disciplined and knows drill.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [], "unlockedBy": [], "excludedBy": []
     },
+    "Name": { "name": "Soldier" },
+    "Description": { "text": "You served in the harbor watch." },
     "Template": {}
   }
 },
@@ -12760,11 +12746,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0102",
   "components": {
     "Trait": {
-      "name": "Watch Sergeant", "description": "You led a squad.",
       "traitNarrativeEffects": "Others in the watch defer to the character.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [], "unlockedBy": ["trat0101"], "excludedBy": []
     },
+    "Name": { "name": "Watch Sergeant" },
+    "Description": { "text": "You led a squad." },
     "Template": {}
   }
 },
@@ -12772,11 +12759,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0103",
   "components": {
     "Trait": {
-      "name": "Smuggler", "description": "You ran salt past the watch.",
       "traitNarrativeEffects": "The character knows the hidden coves.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [], "unlockedBy": [], "excludedBy": ["trat0101"]
     },
+    "Name": { "name": "Smuggler" },
+    "Description": { "text": "You ran salt past the watch." },
     "Template": {}
   }
 },
@@ -12784,11 +12772,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0104",
   "components": {
     "Trait": {
-      "name": "Veteran", "description": "Unlocked at level 5.",
       "traitNarrativeEffects": "The character has seen real battle.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [{ "type": "characterLevel", "amount": 5 }], "unlockedBy": [], "excludedBy": []
     },
+    "Name": { "name": "Veteran" },
+    "Description": { "text": "Unlocked at level 5." },
     "Template": {}
   }
 },
@@ -12844,10 +12833,11 @@ The `player-traits` effect takes `add`, `remove` or `set`, and its `value` is a 
   "id": "trig0301",
   "components": {
     "TriggerDefinition": {
-      "name": "Mark", "recurring": false,
+      "recurring": false,
       "conditions": [{ "type": "action-text", "operator": "contains", "value": "drink the tide" }],
       "effects": [{ "type": "player-traits", "operator": "add", "value": "trat0105" }]
     },
+    "Name": { "name": "Mark" },
     "Template": {}
   }
 },
@@ -12855,13 +12845,14 @@ The `player-traits` effect takes `add`, `remove` or `set`, and its `value` is a 
   "id": "trig0302",
   "components": {
     "TriggerDefinition": {
-      "name": "Unmark", "recurring": true,
+      "recurring": true,
       "conditions": [
         { "type": "player-traits", "operator": "contains", "value": "trat0105" },
         { "type": "action-text", "operator": "contains", "value": "wash away" }
       ],
       "effects": [{ "type": "player-traits", "operator": "remove", "value": "trat0105" }]
     },
+    "Name": { "name": "Unmark" },
     "Template": {}
   }
 },
@@ -12869,10 +12860,11 @@ The `player-traits` effect takes `add`, `remove` or `set`, and its `value` is a 
   "id": "trig0303",
   "components": {
     "TriggerDefinition": {
-      "name": "Set all", "recurring": false,
+      "recurring": false,
       "conditions": [{ "type": "read-boolean", "key": "reset", "operator": "equals", "value": true }],
       "effects": [{ "type": "player-traits", "operator": "set", "value": ["trat0001", "trat0105"] }]
     },
+    "Name": { "name": "Set all" },
     "Template": {}
   }
 }
@@ -13186,7 +13178,7 @@ The notes describe how players are handled across versions:
 
 ### Factions, NPC types, lore and relationships
 
-_What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work._ Verified 2026-12-21.
+_What the Faction, NPCType and WorldLore records hold, how NPCs and places point to them, and how relationship scores, stages and relationship triggers work._ Verified 2026-12-23.
 
 Evidence:
 
@@ -13212,6 +13204,7 @@ Evidence:
 - Beta patch notes of December 14, 2026 (2.67.0): world lore and other records use the same file format as places and factions [patch note, untested]
 - POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm [validator 2026-12-21]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking [patch note, untested]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 Three record types give a world its social shape: `Faction` for groups, `NPCType` for kinds of character, and `WorldLore` for background facts. Relationships are not a record. They are a score on each NPC, named by the world's `relationshipStages` setting. This guide covers what each holds, what the validator accepts, and which triggers can read or change them.
 
@@ -13220,11 +13213,11 @@ Three record types give a world its social shape: `Faction` for groups, `NPCType
 | Record | Holds | Validator requires (December 15, 2026) | In the field survey |
 | --- | --- | --- | --- |
 | `Faction` | A group: name, public and hidden text, size, whether it starts known | `Faction.factionType`, `Name` and `Description` (all three branches) | 134 records |
-| `NPCType` | A kind of character: name, description, damage profile, default `successBonus` | Prod and beta: `name`, `description`, `vulnerabilities`, `resistances`, `immunities`. Alpha: `Name` and `Description` | 99 records |
+| `NPCType` | A kind of character: name, description, damage profile, default `successBonus` | `Name` and `Description` (all three branches, checked December 23) | 99 records |
 | `WorldLore` | A named background fact | An empty `"WorldLore": {}` plus `Description` (all three branches) | 555 records |
 | `relationshipStages` | A world setting, not a record: named score bands | Must cover -100 to 100 with no gaps or overlaps | Not surveyed |
 
-The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. All three branches now store factions in the v39 layout (alpha and beta since December 9, 2026, production since December 15), and since Voyage 2.67 lore keeps its name and text in `Name` and `Description` too (Beta, December 14). On alpha, NPC types also moved to that shape. The examples below say which branches they validated on.
+The agent guide lists `NPCType` as a world definition, so it carries `"Template": {}`; add it when you create one. `Faction` and `WorldLore` are not world definitions. All three are creator-editable on every branch. All three branches now store factions in the v39 layout (alpha and beta since December 9, 2026, production since December 15), and since Voyage 2.67 lore keeps its name and text in `Name` and `Description` too (Beta, December 14). NPC types moved to that shape on alpha by December 15 and on production on December 22 (Prod, December 22). The examples below say which branches they validated on.
 
 #### Factions
 
@@ -13268,9 +13261,9 @@ Two fields point at a faction by its entity id (December 15, 2026, all three bra
 | Field | Shape | Survey (prod read, v38) | Bad id |
 | --- | --- | --- | --- |
 | `NPC.faction` (alpha since December 22: `NPC.factionId`) | one id (string) | 874 of 1,034 NPCs | Warning, `game-state.invariant.invalid-reference` |
-| `FactionPresence.factionIds` on a Region or Location | list of ids | 273 of 765 regions and 316 of 340 locations had a `factions` list | **Error** on prod, warning on beta and alpha, `game-state.entity.invariant`: `"nope0001" does not exist. Choose an existing Faction or remove this reference.` |
+| `FactionPresence.factionIds` on a Region or Location | list of ids | 273 of 765 regions and 316 of 340 locations had a `factions` list | Warning (an error on prod until its December 22 release), `game-state.entity.invariant`: `"nope0001" does not exist. Choose an existing Faction or remove this reference.` |
 
-Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the warning, and the message lists the allowed ids as `Name (id)`. A broken `NPC.faction` is only a warning, so check it yourself; a broken `FactionPresence` id is an error on prod. On beta and alpha it is now a warning too (checked on December 21, 2026), and the notes say broken faction links no longer block playtesting or publishing (Alpha, December 17; Beta, December 21).
+Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the warning, and the message lists the allowed ids as `Name (id)`. A broken `NPC.faction` is only a warning, so check it yourself. A broken `FactionPresence` id was an error at first; it is now only a warning on all three branches (checked on December 23, 2026), and the notes say broken faction links no longer block playtesting or publishing (Alpha, December 17; Beta, December 21).
 
 The v38 `factions` list inside `Region` or `Location` is gone: in `Region` it failed with "Expecting RegionRole" and an unknown-field warning. Areas have no faction link: `FactionPresence` on an area failed with `game-state.invariant.spatial-edit` ("FactionPresence.factionIds is managed by the game for this entity.").
 
@@ -13289,56 +13282,35 @@ The notes describe these behaviors. In round 6 (December 2026, prod, engine v38)
 
 ##### Fields
 
-On prod and beta (December 15, 2026, revision 9) an NPC type keeps every field in `NPCType`:
+An NPC type spreads its fields over four components (checked on all three branches, December 23, 2026):
 
 | Field | Type | What the evidence says |
 | --- | --- | --- |
-| `name` | string | Required. |
-| `description` | string | Required. An empty string validated. |
-| `vulnerabilities`, `resistances`, `immunities` | list of strings | Required, even when empty. Each value should be a damage type from `combatSettings.damageTypes`. `"Fire"` drew a warning listing the allowed values in lowercase (`arcane`, `bludgeoning`, `dark`, `fire`, ...). |
-| `successBonus` | number | Optional. The default for NPCs of this type unless an NPC sets its own (Prod, October 19). See Skill checks. |
+| `Name.name` | string | Required. |
+| `Description.text` | string | Required. |
+| `DamageAffinities.vulnerabilities`, `.resistances`, `.immunities` | list of strings | Optional, each on its own. Each value should be a damage type from `combatSettings.damageTypes`. `"Fire"` drew a warning listing the allowed values in lowercase (`arcane`, `bludgeoning`, `dark`, `fire`, ...). |
+| `NPCType.successBonus` | number | Optional. The default for NPCs of this type unless an NPC sets its own (Prod, October 19). See Skill checks. |
 
 What the damage arrays do in combat is covered in How damage and healing are calculated. In short, NPCs inherit their type's arrays at runtime.
 
-This NPC type replaced the starter world's type and validated at the draft and publish stages on prod and beta on December 15, 2026, with no errors or warnings. On alpha it failed (see below):
+This NPC type replaced the starter world's type and validated at the draft and publish stages on prod, beta and alpha on December 23, 2026, with no errors or warnings:
 
 ```json
 "ntyp0001": {
   "id": "ntyp0001",
   "components": {
     "NPCType": {
-      "name": "Sea Wraith",
-      "description": "Drowned sailors who walk the marsh at the Grey Tide.",
-      "vulnerabilities": ["fire"],
-      "resistances": ["water"],
-      "immunities": ["poisoning"],
       "successBonus": 3
     },
-    "Template": {}
-  }
-}
-```
-
-**On alpha (revision 11).** The name, description and damage arrays moved out of `NPCType`: the name to `Name.name`, the description to `Description.text`, and the arrays to a `DamageAffinities` component. `NPCType` keeps `successBonus` (and, per the alpha validator, `tags`). The shape above failed on alpha with "NPCType requires Name." and "NPCType requires Description." (`game-state.entity.invariant`) and an unknown-field warning for each moved field. This version validated at draft and publish on alpha on December 15, 2026, with no errors or warnings, and failed on prod and beta ("Unknown component: DamageAffinities" and missing `name`, `description` and arrays):
-
-```json
-"ntyp0001": {
-  "id": "ntyp0001",
-  "components": {
-    "NPCType": { "successBonus": 3 },
     "Name": { "name": "Sea Wraith" },
     "Description": { "text": "Drowned sailors who walk the marsh at the Grey Tide." },
-    "DamageAffinities": {
-      "vulnerabilities": ["fire"],
-      "resistances": ["water"],
-      "immunities": ["poisoning"]
-    },
+    "DamageAffinities": { "vulnerabilities": ["fire"], "resistances": ["water"], "immunities": ["poisoning"] },
     "Template": {}
   }
 }
 ```
 
-On alpha `DamageAffinities` is optional: the same type without it validated. A damage value in the wrong case still draws the warning there, and `tier` on `NPCType` is still an unknown field.
+`DamageAffinities` is optional: the same type without it validated. Production has used this layout since December 22, 2026 (compatibility revision 24, Prod, December 22) and beta since December 21. Alpha moved first. On prod and beta a type with `name` and `description` still inside `NPCType` fails with "NPCType requires Name." and "NPCType requires Description." (`game-state.entity.invariant`). Damage arrays left inside `NPCType` draw only an unknown-field warning, so the world validates but the arrays may have no effect.
 
 ##### What goes on the type and what goes on the NPC
 
@@ -13503,7 +13475,6 @@ This trigger validated at the draft and publish stages on prod, beta and alpha, 
   "id": "trig0001",
   "components": {
     "TriggerDefinition": {
-      "name": "Inn welcome",
       "conditions": [
         { "type": "npc-relationship", "npc": "npc00001", "operator": "greaterThanOrEqual", "value": 21 },
         { "type": "npc-in-scene", "npc": "npc00001", "operator": "equals", "value": true }
@@ -13513,6 +13484,7 @@ This trigger validated at the draft and publish stages on prod, beta and alpha, 
         { "type": "npc-relationship", "npc": "npc00001", "operator": "add", "value": 2 }
       ]
     },
+    "Name": { "name": "Inn welcome" },
     "Template": {}
   }
 }
@@ -13548,13 +13520,13 @@ This faction, with no `Transform`, validated at the draft stage on alpha on Dece
 }
 ```
 
-Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there was an **error** at first, and beta and alpha only warn since late December 2026 (see Factions). On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` Beta gave the same error on December 10. On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See Region maps for the rest of the v39 place layout.
+Places point at factions through a `FactionPresence` component, `{ "factionIds": ["fact0001"] }`, instead of a `factions` list. The revision 3 agent guide puts it on the Region or Location, and the revision 3 starter location carried it. A bad id there was an **error** at first, and all three branches only warn since late December 2026 (see Factions). On revision 3 it was `game-state.entity.invariant` at `FactionPresence.factionIds["0"]`, with the message `"nope0001" does not exist. Choose an existing Faction or remove this reference.` Beta gave the same error on December 10. On revision 2 (December 8), `FactionPresence` also validated on an area, the bad-id message was "Expected zzZZ9999 to reference an entity with Faction.", and a `factions` list inside `Region` failed with "Expecting EmptyPlaceRole". We have not rerun the area and `factions` list cases on revision 3. See Region maps for the rest of the v39 place layout.
 
 On alpha, deleting a faction in Studio also clears it from the Affiliated Factions lists of locations and regions (Alpha, December 10). We have not checked whether the same cleanup happens when a world is saved through the API.
 
 On December 22, 2026 (revision 30), alpha renamed `NPC.faction` to `NPC.factionId` and moved most other NPC fields into shared components (Alpha, December 22; NPC fields on alpha). A bad id is still a warning there.
 
-These did not change up to December 15: `NPC.faction` (one id, a warning when bad), `relationshipStages`, and all three relationship trigger types. `NPCType` changed on alpha only, and `WorldLore` on all three branches with 2.67; both are covered above.
+These did not change up to December 15: `NPC.faction` (one id, a warning when bad), `relationshipStages`, and all three relationship trigger types. `NPCType` changed on alpha first and on production on December 22, and `WorldLore` on all three branches with 2.67; both are covered above.
 
 The Alpha, December 11 notes introduced the lore shape now used on every branch: an empty `components.WorldLore` object, the text in `components.Description.text` and an optional title in `components.Name.name`. Studio shows separate Name and Description sections, and the wand fills only the description. We have not looked at the Studio side ourselves.
 
@@ -13566,13 +13538,13 @@ The alpha notes describe some changes that prod and beta notes don't list yet. W
 
 #### Branch differences
 
-On December 15, 2026 prod, beta and alpha gave the same answer to every faction, lore, relationship and link probe in this guide. All three use the v39 faction layout (`factionType` required; text in `Name`, `Description` and `Secrets`; no `Transform`; `FactionPresence` on places, where a bad id was an error that day) and the 2.67 lore shape. The one difference is the NPC type: alpha (revision 11) keeps its name, description and damage arrays in `Name`, `Description` and `DamageAffinities`, while prod and beta (revision 9) keep them in `NPCType`. On December 8, before v39 reached them, prod and beta used the v38 faction fields shown in Factions.
+On December 15, 2026 prod, beta and alpha gave the same answer to every faction, lore, relationship and link probe in this guide. All three use the v39 faction layout (`factionType` required; text in `Name`, `Description` and `Secrets`; no `Transform`; `FactionPresence` on places, where a bad id was an error that day) and the 2.67 lore shape. The one difference that day was the NPC type, which only alpha kept in `Name`, `Description` and `DamageAffinities`; beta and production followed on December 21 and 22. On December 8, before v39 reached them, prod and beta used the v38 faction fields shown in Factions.
 
 #### Summary
 
-- A faction is `Faction.factionType` (`major` or `minor`, required) plus `Name`, `Description`, optional `Secrets` and `Discovery.initialKnown`, with no `Transform`. NPCs link to it with `faction` (a bad id is a warning), regions and locations with `FactionPresence.factionIds` (a bad id is an error on prod and a warning on beta and alpha).
+- A faction is `Faction.factionType` (`major` or `minor`, required) plus `Name`, `Description`, optional `Secrets` and `Discovery.initialKnown`, with no `Transform`. NPCs link to it with `faction` (a bad id is a warning), regions and locations with `FactionPresence.factionIds` (a bad id is a warning too).
 - No trigger reads or changes factions or lore. Voyage no longer creates factions itself, and NPCs get factions only from your list.
-- `NPCType` needs a name, a description and the three damage arrays, which take lowercase values from `combatSettings.damageTypes`. Its only other field is `successBonus`. On alpha the name and description go in `Name` and `Description` and the arrays in `DamageAffinities`. Tier, level, faction and starting relationship go on the NPC.
+- An NPC type needs `Name` and `Description`. Its optional damage arrays go in `DamageAffinities` and take lowercase values from `combatSettings.damageTypes`; `NPCType` itself holds the optional `successBonus`. Tier, level, faction and starting relationship go on the NPC.
 - `NPC.type` and the `npc-type` condition both take the type's id, not its name.
 - A lore entry is an empty `"WorldLore": {}` plus `Name.name` and `Description.text`. Keep the empty component: without it a save can drop the lore. The validator checks neither for blank nor duplicate names.
 - `relationshipStages` must cover -100 to 100 with no gaps, overlaps or duplicate names. Triggers that name a stage must use the world's current stage names.
@@ -13583,7 +13555,7 @@ On December 15, 2026 prod, beta and alpha gave the same answer to every faction,
 
 ### Game modes and difficulty
 
-_Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts._ Verified 2026-12-15.
+_Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts._ Verified 2026-12-23.
 
 Evidence:
 
@@ -13599,6 +13571,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), Game Modes editor offers the five supported difficulty levels; Beta (Dec 9, 2026) lists the same fix [patch note, untested]
 - Official alpha agent guide and OpenAPI description, fetched 2026-12-16 UTC, alpha blank world at v39 compatibility revision 14 (revision 11 the day before): the components list adds GameMode (required Name, Description), Quest (required Name) and Arc (optional Name), and the game modes section puts a mode's display name in components.Name.name and its summary in components.Description.text [official]
 - POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the two-mode example below with name and description inside GameMode was valid on prod and beta and failed on alpha (4 errors, "GameMode requires Name." and "GameMode requires Description.", game-state.entity.invariant, plus 4 unknown-field warnings); with them in Name.name and Description.text it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta ("Expecting string at entities.mode0001.components.GameMode.0.0.name"); on alpha a 121-character Name.name and a 501-character Description.text failed at publish only, 120 and 500 passed; nothing was saved [validator 2026-12-16]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A world offers play modes through one record type, `GameMode`. Players pick a mode when they start a game. A mode can set the difficulty and add its own instructions for the narrator, for NPC planning and for Ask the Narrator. Everything else people call a "mode" is chosen by players or hosts, not stored in your world: solo or multiplayer, Creative or Voyage mode, turn timers and player limits.
 
@@ -13625,8 +13598,8 @@ The agent guide describes game modes as presets players can choose when starting
 
 | Field | Type | Required | Draft limit | Publish limit |
 | --- | --- | --- | --- | --- |
-| `name` | string | yes | 180 | 120 |
-| `description` | string | yes | 750 | 500 |
+| `Name.name` | string | yes | 180 | 120 |
+| `Description.text` | string | yes | 750 | 500 |
 | `instructions` | string | yes | 7,500 | 5,000 |
 | `difficulty` | string | no | any string | any string |
 | `npcIntentInstructions` | string | no | 7,500 | 5,000 |
@@ -13653,39 +13626,17 @@ Two modes, Story and Standard, built on the starter world with its own `mode0001
     "id": "mode0001",
     "components": {
       "GameMode": {
-        "name": "Story",
-        "description": "Gentler fights and more time to talk. For players who are here for the characters.",
         "difficulty": "easy",
         "instructions": "Favor conversation, exploration and quiet scenes. Let danger build slowly and give clear warnings before a fight.",
         "npcIntentInstructions": "Hostile NPCs threaten, bargain or retreat before they attack. Only one enemy acts aggressively per turn.",
         "askTheNarratorPrompt": "Answer in one short paragraph. Do not reveal secrets the player has not discovered."
       },
+      "Name": { "name": "Story" },
+      "Description": { "text": "Gentler fights and more time to talk. For players who are here for the characters." },
       "Template": {},
       "Order": { "order": 0 }
     }
   },
-  "mode0002": {
-    "id": "mode0002",
-    "components": {
-      "GameMode": {
-        "name": "Standard",
-        "description": "The world as designed.",
-        "difficulty": "medium",
-        "instructions": "Balance combat, exploration and conversation."
-      },
-      "Template": {},
-      "Order": { "order": 1 }
-    }
-  }
-}
-```
-
-This validated at the draft and publish stages on prod, beta and alpha with 0 errors and 0 warnings on December 8, 2026, and still does on prod and beta. Validation shows the records are well formed. It does not show how the narrator plays each mode. `easy` and `medium` are spellings that real worlds store (see the next section).
-
-**On alpha (compatibility revision 14, since December 16, 2026, UTC).** A mode's `name` and `description` moved out of `GameMode`: the name to `Name.name` and the description to `Description.text` on the same entity. The alpha agent guide now lists `GameMode` with a required `Name` and `Description`. The example above failed on alpha at draft and publish with "GameMode requires Name." and "GameMode requires Description." for each mode (`game-state.entity.invariant`) and an unknown-field warning for each old field. With the two fields moved, as in the second mode below, it validated on alpha at draft and publish with 0 errors and 0 warnings. That version failed on prod and beta, which still want `name` and `description` inside `GameMode`.
-
-```json
-{
   "mode0002": {
     "id": "mode0002",
     "components": {
@@ -13702,7 +13653,11 @@ This validated at the draft and publish stages on prod, beta and alpha with 0 er
 }
 ```
 
-The limits did not change on alpha: a 121-character `Name.name` failed at publish with `game-state.limit.game-mode-name`, and a 501-character `Description.text` with `game-state.limit.game-mode-description` (`Game mode "Story" description exceeds the 500 character limit by 1 character`). 120 and 500 characters passed, and both overlong values passed at draft.
+This validated at the draft and publish stages on prod, beta and alpha with 0 errors and 0 warnings on December 23, 2026. Validation shows the records are well formed. It does not show how the narrator plays each mode. `easy` and `medium` are spellings that real worlds store (see the next section).
+
+**Where the name and description live.** A mode's name sits in `Name.name` and its description in `Description.text` on the same entity. Production has used this layout since December 22, 2026 (compatibility revision 24, Prod, December 22) and beta since December 21. Alpha moved first. On prod and beta a mode with both still inside `GameMode` fails with "GameMode requires Name." and "GameMode requires Description." (`game-state.entity.invariant`).
+
+The limits did not change with the move (tested on alpha, December 16): a 121-character `Name.name` failed at publish with `game-state.limit.game-mode-name`, and a 501-character `Description.text` with `game-state.limit.game-mode-description` (`Game mode "Story" description exceeds the 500 character limit by 1 character`). 120 and 500 characters passed, and both overlong values passed at draft.
 
 A GameMode without `"Template": {}` also validated on all three branches in our probe. Keep it anyway, because downloaded worlds carry it on every world definition (see Building and saving a world through the Creator API).
 
@@ -13744,13 +13699,13 @@ The only mention in the sources is an alpha note: "Combat XP no longer uses the 
 #### Branch differences
 
 - In our December 8 probes the GameMode fields, the agent guide text and every validator answer on this page were the same on prod, beta and alpha. All 60 probe cases and the example gave the same results on every branch. For the 55 GameMode cases, the messages matched word for word too.
-- Since alpha's compatibility revision 14 (December 16, 2026, UTC), alpha keeps a mode's name and description in `Name.name` and `Description.text`, while prod and beta (revision 9) keep them in `GameMode`. See On alpha above.
+- A mode's name and description moved to `Name.name` and `Description.text` on alpha on December 16, 2026 (UTC), on beta on December 21 and on production on December 22. See the example above.
 - The five Studio difficulty levels with a Medium default, the player limit counting companions, and the New Game+ XP change are announced for alpha only so far.
 
 #### Summary
 
 - A world's play modes are `GameMode` records. The blank world has none, and a world with none skips the mode step.
-- `name`, `description` and `instructions` are required. `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt` are optional. On alpha (revision 14) the name and description live in `Name.name` and `Description.text`.
+- `Name.name`, `Description.text` and `instructions` are required. `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt` are optional.
 - Publish limits: name 120, description 500, instructions 5,000, NPC intents 5,000, Ask the Narrator 1,000, all modes 100,000 characters. Drafts allow one and a half times as much.
 - The validator accepts any string as `difficulty`. Real worlds store `very easy`, `easy`, `medium`, `hard` or `very hard`.
 - Mode text can override world-wide rules. Check it first when NPCs or the narrator ignore a rule.
@@ -13760,7 +13715,7 @@ The only mention in the sources is an alpha note: "Combat XP no longer uses the 
 
 ### Items: definitions, settings, shops and rewards
 
-_What an ItemDefinition record holds, the itemSettings defaults, how traits and story starts hand out items, and the trigger conditions and effects that make shops and item rewards._ Verified 2026-12-21.
+_What an ItemDefinition record holds, the itemSettings defaults, how traits and story starts hand out items, and the trigger conditions and effects that make shops and item rewards._ Verified 2026-12-23.
 
 Evidence:
 
@@ -13778,6 +13733,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 2, Dec 9, 2026: unequipping the gloves removed their +5 from the skill level and the check; re-equipping restored it [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: pickCount 3 did not change the +2 bonus shown; mediaContent did not show on the item card; a custom neck slot showed under Trinkets; item-remove of 5 with 3 held removed 3; a trigger shop charged once; the Currencies section showed the item name, not currencyName [tested prod v38 2026-12-09] [retest due]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the shop and the reward records with the event title in Name.name, draft and publish, 0 errors and 0 warnings; the event with the old title field failed ("NarrativeEvent requires Name."); a skill's StartingItems component with a missing item id drew the invalid-reference warning [validator 2026-12-15]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 Items in a Voyage world come from two places: the item records you author (`ItemDefinition`), and items the AI makes up during play. This guide covers the record, the world-wide `itemSettings`, how items reach a character, the trigger pieces that check, give and take items, and what the patch notes say about item art and AI-generated items.
 
@@ -13924,11 +13880,11 @@ These fields hand out items. Each takes a list of `{ "item": "<item id>", "quant
 | Where | Field |
 | --- | --- |
 | Every new character | `itemSettings.startingItems` |
-| A trait | `Trait.startingItems` |
-| A story start | `StoryStart.startingItems` on prod and beta; on alpha (revision 11) the start's `StartingItems.items` component |
+| A trait | The trait's `StartingItems.items` component |
+| A story start | The start's `StartingItems.items` component |
 | A skill | The skill's optional `StartingItems.items` component (since 2.67; it was `Skill.startingItems`, an empty list on each blank-world skill) |
 
-A missing item id in any of these is only a warning (`game-state.invariant.invalid-reference`), and the world still passes publish; on December 15, 2026 a skill's `StartingItems` gave the same warning on all three branches. The warning lists the allowed ids, for example "Allowed IDs: Gutting Knife (item0001)". Check your ids yourself.
+A missing item id in any of these is only a warning (`game-state.invariant.invalid-reference`), and the world still passes publish; on December 15, 2026 a skill's `StartingItems` gave the same warning on all three branches. The warning lists the allowed ids, for example "Allowed IDs: Gutting Knife (item0001)". Check your ids yourself. Traits and story starts moved their lists to `StartingItems` on production on December 22, 2026 (Prod, December 22); a `startingItems` list left inside `Trait` or `StoryStart` now draws an unknown-field warning and may have no effect. A quantity of 0, -1 or 1.5 also validated on December 23, so check quantities too.
 
 The notes say characters joining an already-started game get the world-defined inventory from all of these: general, trait, story-start and skill items (Prod, August 25). New characters created after a world update get the updated items (Prod, October 27).
 
@@ -13982,7 +13938,7 @@ It defines a coin item and two goods, gives each new character 20 coins, and add
     "tier": "artisan", "slot": "head"
   }, "Template": {} } },
   "trigshop": { "id": "trigshop", "components": { "TriggerDefinition": {
-    "name": "Buy a storm lantern", "recurring": true,
+    "recurring": true,
     "conditions": [
       { "type": "action", "query": "The player buys a storm lantern from Mara Venn." },
       { "type": "player-item", "item": "itemcoin", "operator": "greaterThanOrEqual", "value": 10 }
@@ -13992,9 +13948,9 @@ It defines a coin item and two goods, gives each new character 20 coins, and add
       { "type": "item-add", "item": "itemlant", "quantity": 1 },
       { "type": "story", "instruction": "Mara takes ten Gull Marks and hands over a storm lantern." }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Buy a storm lantern" }, "Template": {} } },
   "trigshp2": { "id": "trigshp2", "components": { "TriggerDefinition": {
-    "name": "Lantern: not enough marks", "recurring": true,
+    "recurring": true,
     "conditions": [
       { "type": "action", "query": "The player tries to buy a storm lantern from Mara Venn." },
       { "type": "player-item", "item": "itemcoin", "operator": "lessThan", "value": 10 }
@@ -14002,7 +13958,7 @@ It defines a coin item and two goods, gives each new character 20 coins, and add
     "effects": [
       { "type": "story", "instruction": "Mara shakes her head: a storm lantern costs ten Gull Marks." }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Lantern: not enough marks" }, "Template": {} } }
 }
 ```
 
@@ -14036,7 +13992,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
 ```json
 {
   "ques0001": { "id": "ques0001", "components": { "Quest": {
-    "name": "Fresh Nets", "questSource": "npc00001", "questLocation": "loc00001",
+    "questSource": "npc00001", "questLocation": "loc00001",
     "creationTick": 0, "detailType": "basic", "status": "available",
     "mainObjective": "Bring Mara new nets.",
     "completionCondition": { "type": "story", "query": "The player gives Mara Venn the new nets." },
@@ -14044,7 +14000,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
       { "type": "item-add", "item": "itemlant", "quantity": 1 },
       { "type": "item-add", "item": "itemcoin", "quantity": 25 }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Fresh Nets" }, "Template": {} } },
   "nevt0001": { "id": "nevt0001", "components": { "NarrativeEvent": {
     "beats": "Stalls go up along the docks; Mara runs a ring-toss for prizes.",
     "status": "inactive", "turnsActive": 0, "targetTurns": 4,
@@ -14054,7 +14010,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
     ]
   }, "Name": { "name": "The Harbor Fair" }, "Template": {} } },
   "qtrg0001": { "id": "qtrg0001", "components": { "QuestTrigger": {
-    "name": "Nets delivered", "recurring": false,
+    "recurring": false,
     "conditions": [
       { "type": "quest-status", "questId": "ques0001", "operator": "equals", "value": "accepted" },
       { "type": "story", "query": "The player gives Mara Venn the new nets." }
@@ -14063,7 +14019,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
       { "type": "item-add", "item": "itemcoin", "quantity": 25 },
       { "type": "quest-complete", "questId": "ques0001" }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Nets delivered" }, "Template": {} } }
 }
 ```
 
@@ -14109,7 +14065,7 @@ Since December 21, 2026, alpha stores item fields in shared components; prod and
 - On alpha (revision 28), `Name`, `Description`, `ItemBonuses`, `Equipment`, `Image` and `ItemImage` components hold everything but `category` and `tier`.
 - Bonuses are `{ type, variable, value, pickCount? }` with type `resource`, `stat`, `attribute` or `skill`. A wrong variable, category or slot is only a warning, and the validator does not enforce tier bonus limits.
 - `itemSettings` holds `currencyName`, `itemCategories`, `itemSlots`, `startingItems`, `imageGenerationEnabled`, `tierGenerationEnabled` and the required `tiers`. An unknown tier on an item is now a warning (`item-tier`), not a blocker.
-- Items reach characters through `itemSettings.startingItems`, the `startingItems` of traits and story starts, and a skill's `StartingItems` component (on alpha a story start's too). A bad id there is only a warning.
+- Items reach characters through `itemSettings.startingItems` and the `StartingItems` component of traits, story starts and skills. A bad id there is only a warning.
 - Triggers use the `player-item` condition and the `item-add` / `item-remove` effects (whole-number `quantity` of at least 1, optional `target`). Quest and narrative-event `onCompleteEffects` and quest triggers accept the same effects.
 - A shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. In live tests, watch for double-settled purchases and per-character `check()` results.
 - Item art: upload with `ITEM_IMAGE` (600 × 600 minimum, 1000 × 1000 recommended) or generate with `POST /worlds/{shortId}/images/item` on a paid plan.
@@ -14460,7 +14416,7 @@ Alpha, and beta since December 9, 2026 (Beta, December 9), use document V39. We 
 
 ### Narrative events
 
-_How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends._ Verified 2026-12-15.
+_How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends._ Verified 2026-12-23.
 
 Evidence:
 
@@ -14475,6 +14431,7 @@ Evidence:
 - Live play on a private production test world (engine v38), Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not; an event with a story completion check started and completed on the same turn (turnsActive 1 of 2) [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: narrative-event-status read the state from before that turn's changes; events completed after 0 to 2 turns; two starts in one trigger started neither; an event's onCompleteEffects started the next event the same turn; a narrative-event Next Step showed with an Open active quest button and outlived the event; a quest completed with its event [tested prod v38 2026-12-09] [retest due]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the minimal-record probes repeated with the title in Name.name, the old title field, a record without Name, targetTurns as a string, completionCondition and Order; the complete example at draft and publish, 0 errors and 0 warnings on all three; Beta patch notes of December 14, 2026 (2.67.0) [validator 2026-12-15]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
 
@@ -14593,7 +14550,7 @@ This validated with no errors or warnings at the draft and publish stages on pro
     "onCompleteEffects": []
   }, "Name": { "name": "Boats Go Out Again" }, "Template": {} } },
   "ques0002": { "id": "ques0002", "components": { "Quest": {
-    "name": "Weather the Grey Tide", "questSource": "npc00001", "questLocation": "loc00001",
+    "questSource": "npc00001", "questLocation": "loc00001",
     "creationTick": 0, "detailType": "basic", "status": "hidden",
     "mainObjective": "Help Gullhaven through the Grey Tide.",
     "completionCondition": { "type": "narrative-event-completed", "eventId": "evnt0001" },
@@ -14601,9 +14558,9 @@ This validated with no errors or warnings at the draft and publish stages on pro
     "onCompleteEffects": [
       { "type": "narrative-event-start", "eventId": "evnt0002" }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Weather the Grey Tide" }, "Template": {} } },
   "trig0002": { "id": "trig0002", "components": { "TriggerDefinition": {
-    "name": "Grey Tide begins", "recurring": false,
+    "recurring": false,
     "conditions": [
       { "type": "story", "query": "The sea around Gullhaven turns grey." }
     ],
@@ -14612,9 +14569,9 @@ This validated with no errors or warnings at the draft and publish stages on pro
       { "type": "quest-accept", "operator": "set", "value": "ques0002" },
       { "type": "quest-next-step-set", "questId": "ques0002", "text": "Stay with the fishers until the sea clears.", "source": "narrative-event" }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Grey Tide begins" }, "Template": {} } },
   "trig0003": { "id": "trig0003", "components": { "TriggerDefinition": {
-    "name": "Empty nets", "recurring": true,
+    "recurring": true,
     "conditions": [
       { "type": "narrative-event-status", "eventId": "evnt0001", "operator": "equals", "value": "active" },
       { "type": "story", "query": "The player casts a net into the sea." }
@@ -14622,7 +14579,7 @@ This validated with no errors or warnings at the draft and publish stages on pro
     "effects": [
       { "type": "story", "instruction": "The net comes up empty and grey with silt." }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Empty nets" }, "Template": {} } }
 }
 ```
 
@@ -14776,7 +14733,7 @@ Rules can also leak into the story. Phrase them as background facts, and never p
 
 ### Places: hidden, discovered and moving
 
-_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout, on all three branches since December 15, 2026, stores the same flags._ Verified 2026-12-21.
+_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout, on all three branches since December 15, 2026, stores the same flags._ Verified 2026-12-23.
 
 Evidence:
 
@@ -14802,6 +14759,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), area records in Studio (first area is the arrival point, deleting a location deletes its areas), paths to a specific area, starting elevation, moving places on the Studio map; Beta (Dec 9) and Alpha (Dec 7 and Dec 9) list the same [patch note, untested]
 - POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm [validator 2026-12-21]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking [patch note, untested]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: `known-entity` (effect and condition), `location-hidden` and `location-move`. Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
@@ -14855,7 +14813,6 @@ This hidden, unknown location and its reveal trigger validated at the draft and 
   "id": "plcs0001",
   "components": {
     "TriggerDefinition": {
-      "name": "Reveal the cove",
       "recurring": false,
       "conditions": [
         { "type": "story", "query": "Someone tells the party where the smugglers hide their boats." }
@@ -14865,6 +14822,7 @@ This hidden, unknown location and its reveal trigger validated at the draft and 
         { "type": "known-entity", "entity": "loc00002", "operator": "set", "value": true }
       ]
     },
+    "Name": { "name": "Reveal the cove" },
     "Template": {}
   }
 }
@@ -14953,7 +14911,6 @@ These two triggers validated at the draft and publish stages on all three branch
   "id": "plcs0002",
   "components": {
     "TriggerDefinition": {
-      "name": "The ship sails east",
       "recurring": true,
       "conditions": [
         { "type": "story", "query": "The ship weighs anchor and sails on." }
@@ -14962,6 +14919,7 @@ These two triggers validated at the draft and publish stages on all three branch
         { "type": "location-move", "location": "loc00001", "operator": "add", "x": 1 }
       ]
     },
+    "Name": { "name": "The ship sails east" },
     "Template": {}
   }
 },
@@ -14969,7 +14927,6 @@ These two triggers validated at the draft and publish stages on all three branch
   "id": "plcs0003",
   "components": {
     "TriggerDefinition": {
-      "name": "The ship docks at the coast",
       "recurring": false,
       "conditions": [
         { "type": "known-entity", "entity": "regn0001", "operator": "equals", "value": true },
@@ -14979,6 +14936,7 @@ These two triggers validated at the draft and publish stages on all three branch
         { "type": "location-move", "location": "loc00001", "operator": "set", "region": "regn0001", "x": 5, "y": 5 }
       ]
     },
+    "Name": { "name": "The ship docks at the coast" },
     "Template": {}
   }
 }
@@ -15074,7 +15032,7 @@ This section now applies to all three branches. Alpha and beta moved to the v39 
 Every branch's blank world is now document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. Since compatibility revision 3 (Alpha, December 9), a location names its region in `Location.parentRegion`, and the agent guide marks `Transform` as server-managed. The component table and a full region example are in Region maps: On alpha (v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see Scene objects. For this page, two components matter:
 
 - **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The starter world of each branch puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it. It is not allowed on areas or NPCs (see Setting the starting state).
-- **`PlacePaths`** holds `placeIds`, the places an area connects to. On December 15, on all three branches, an empty `PlacePaths` component failed ("Expecting Array<string> … but instead got: undefined"), and an NPC id in `placeIds` failed with `game-state.entity.invariant` (`"npc00001" is not a Place. Choose an existing Place or remove this reference.`). On revision 2 (December 8) that second message read "Expected … to reference an entity with Place". An id that does not exist is an error on prod, but on December 21 beta and alpha only warned, at draft and publish: `"nope0001" does not exist. Choose an existing Place or remove this reference.` The notes say broken path links no longer block playtesting or publishing (Alpha, December 17; Beta, December 21).
+- **`PlacePaths`** holds `placeIds`, the places an area connects to. On December 15, on all three branches, an empty `PlacePaths` component failed ("Expecting Array<string> … but instead got: undefined"), and an NPC id in `placeIds` failed with `game-state.entity.invariant` (`"npc00001" is not a Place. Choose an existing Place or remove this reference.`). On revision 2 (December 8) that second message read "Expected … to reference an entity with Place". An id that does not exist is only a warning on all three branches at draft and publish (checked December 23; production still gave an error before its December 22 release): `"nope0001" does not exist. Choose an existing Place or remove this reference.` The notes say broken path links no longer block playtesting or publishing (Alpha, December 17; Beta, December 21).
 
 The reveal example at the top of the page is in this shape. Leave `Transform` out of a new location: the agent guide marks it server-managed and lists it as required on a Location, yet a new location without it validated with 0 errors and 0 warnings, alone and with the reveal trigger, at draft and publish on all three branches on December 15. A location with no `entryAreaId` validated too. On revision 3 (December 9), a new location carrying `Transform.position` failed with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). On December 15 the same probe validated on all three branches; see Region maps. On revision 2 (December 8), the location with a `Transform` naming its region in `parentId` validated with the reveal trigger at the draft and publish stages.
 
@@ -15138,7 +15096,7 @@ The announcements reached each branch on different days:
 
 ### Quests and story arcs
 
-_How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests._ Verified 2026-12-15.
+_How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests._ Verified 2026-12-23.
 
 Evidence:
 
@@ -15157,6 +15115,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), story-based quest checks wait for acceptance and run at most once per turn; Beta (Dec 9, 2026) lists the same fix [patch note, untested]
 - Official alpha agent guide and OpenAPI description, fetched 2026-12-16 UTC, alpha blank world at v39 compatibility revision 14 (revision 11 the day before): the components list adds GameMode (required Name, Description), Quest (required Name) and Arc (optional Name), and the game modes section puts a mode's display name in components.Name.name and its summary in components.Description.text [official]
 - POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the complete example below was valid on prod and beta and failed on alpha ("Quest requires Name." for each quest, game-state.entity.invariant, plus an unknown-field warning for each name); with each quest's name in Name.name it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta ("Expecting string at entities.ques0001.components.Quest.0.0.name"); on alpha an arc with a Name component validated with 0 errors and 0 warnings, and a name field inside Arc drew an unknown-field warning; nothing was saved [validator 2026-12-16]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
 
@@ -15179,16 +15138,19 @@ The validator reports these fields as missing on an empty `Quest`:
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `name` | string | The quest's title |
+| `Name.name` | string | The quest's title, in its own component |
 | `questSource` | string | Who gives the quest; the starter world uses an NPC id |
-| `questLocation` | string | Where it happens; the starter world uses a Location id |
+| `questLocation` | string | Where it happens; the starter world uses a Location id. Not needed when `destination` is set |
+| `destination` | object | Where the quest sends the party: `{ "kind": "existing", "location": id, "area": id }` (`area` optional), `{ "kind": "tracking" }` for no map target, or `kind` `newLocation` with a `region` and `name` (Alpha, December 17). See below |
 | `creationTick` | number | The starter world uses `0` |
 | `detailType` | `basic` or `detailed` | |
 | `status` | see below | The quest's starting state |
 
-**On alpha (compatibility revision 14, since December 16, 2026, UTC)** a quest's `name` moved out of `Quest` to `Name.name` on the same entity, for example `"Name": { "name": "Fresh Nets" }` next to the `Quest` component. The alpha agent guide lists `Quest` with a required `Name`; an empty `Quest` there draws "Quest requires Name." (`game-state.entity.invariant`) instead of the missing-`name` message. The other fields stay in `Quest`. Prod and beta (revision 9) still want `name` inside `Quest`.
+A quest's name sits in `Name.name` on the same entity, for example `"Name": { "name": "Fresh Nets" }` next to the `Quest` component. The other fields stay in `Quest`. Production has used this layout since December 22, 2026 (compatibility revision 24, Prod, December 22) and beta since December 21. Alpha moved first. On prod and beta a quest with `name` still inside `Quest` fails with "Quest requires Name." (`game-state.entity.invariant`).
 
 When the rest of a quest was filled in, leaving out `questLocation` or `creationTick` still validated on every branch, which matches the September note that `questLocation` became optional "when appropriate" (Alpha, September 10). Keep both, as the starter world does, unless you have a reason not to.
+
+On December 23, 2026 all three validators answered the same way about `destination`: `existing` with a location, with or without an area, validated in place of `questLocation`; a location id that does not exist was only a warning (`game-state.invariant.invalid-reference`). A `basic` quest with neither field, or with `kind` `tracking`, failed with "Quest "ques0001" with destination tracking requires detailType "detailed"." (`game-state.invariant.invalid-choice`). We have not tested `newLocation`, or how any of these play.
 
 These optional fields are known to the validator (no unknown-field warning) on all three branches:
 
@@ -15220,7 +15182,7 @@ Objectives have no create operation in the API. In a full-document upload, put a
 
 #### QuestTrigger
 
-A `QuestTrigger` needs `name`, `conditions` and `effects`. It validated without `recurring`, but every surveyed quest trigger had it. Its effect list is the same one the validator gives for `TriggerDefinition`. In surveyed worlds, quest triggers used `quest-progress` (418 times), `quest-init` (62), `quest-objective-reveal` (48) and `quest-objective-complete` (25).
+A `QuestTrigger` needs `conditions` and `effects`, plus a `Name` component. It validated without `recurring`, but every surveyed quest trigger had it. Its effect list is the same one the validator gives for `TriggerDefinition`. In surveyed worlds, quest triggers used `quest-progress` (418 times), `quest-init` (62), `quest-objective-reveal` (48) and `quest-objective-complete` (25).
 
 A quest trigger with a `story` condition and a `quest-status` condition validated on every branch. The validator's full condition list for quest triggers is cut short in its answer, so we can't list every condition it takes.
 
@@ -15301,7 +15263,7 @@ The validator does not know `arc-status` or `objective-status` conditions.
 
 #### A complete example
 
-This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha on December 8, 2026, and still does on prod and beta; for alpha since revision 14, see below. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the starter world, which holds `npc00001` and `loc00001`.
+This chain validated with no errors or warnings at the draft and publish stages on prod, beta and alpha on December 23, 2026. It adds an arc, an objective, a follow-up quest and a quest trigger to the starter world's quest. Build it on the starter world, which holds `npc00001` and `loc00001`.
 
 ```json
 {
@@ -15312,23 +15274,23 @@ This chain validated with no errors or warnings at the draft and publish stages 
     "status": "active", "escalationLevel": 0, "creationTick": 0, "minQuestsForConclusion": 2
   }, "Template": {} } },
   "ques0001": { "id": "ques0001", "components": { "Quest": {
-    "name": "Fresh Nets", "questSource": "npc00001", "questLocation": "loc00001",
+    "questSource": "npc00001", "questLocation": "loc00001",
     "creationTick": 0, "detailType": "basic", "status": "available",
     "mainObjective": "Bring Mara new nets.", "arcId": "arc00001",
     "objectives": { "obj00001": true },
     "completionCondition": { "type": "story", "query": "The player gives Mara Venn the new nets." },
     "onCompleteEffects": [ { "type": "quest-accept", "operator": "set", "value": "ques0002" } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Fresh Nets" }, "Template": {} } },
   "obj00001": { "id": "obj00001", "components": { "Objective": {
     "text": "Buy new nets at the market.", "status": "active"
   } } },
   "ques0002": { "id": "ques0002", "components": { "Quest": {
-    "name": "The Missing Skiff", "questSource": "npc00001", "questLocation": "loc00001",
+    "questSource": "npc00001", "questLocation": "loc00001",
     "creationTick": 0, "detailType": "basic", "status": "hidden",
     "mainObjective": "Find out who took the harbor skiff.", "arcId": "arc00001"
-  }, "Template": {} } },
+  }, "Name": { "name": "The Missing Skiff" }, "Template": {} } },
   "qtrg0001": { "id": "qtrg0001", "components": { "QuestTrigger": {
-    "name": "Nets bought", "recurring": false,
+    "recurring": false,
     "conditions": [
       { "type": "quest-status", "questId": "ques0001", "operator": "equals", "value": "accepted" },
       { "type": "story", "query": "The player buys new nets at the market." }
@@ -15337,13 +15299,13 @@ This chain validated with no errors or warnings at the draft and publish stages 
       { "type": "quest-objective-complete", "questId": "ques0001", "objectiveId": "obj00001" },
       { "type": "quest-next-step-set", "questId": "ques0001", "text": "Take the nets to Mara Venn.", "source": "objective" }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Nets bought" }, "Template": {} } }
 }
 ```
 
 Validation shows the records are well formed. It does not show how the chain plays.
 
-**On alpha (revision 14).** The chain above failed on alpha at draft and publish with "Quest requires Name." for each quest and an unknown-field warning for each `name`. With each quest's `name` moved to a `Name` component (`"Name": { "name": "Fresh Nets" }` and `"Name": { "name": "The Missing Skiff" }`), it validated on alpha with 0 errors and 0 warnings; that version failed on prod and beta. The quest trigger keeps its `name` in `QuestTrigger` on alpha too. The guide also gives `Arc` an optional `Name`: the chain with `"Name": { "name": "Trouble on the water" }` on the arc validated on alpha with 0 errors and 0 warnings, while a `name` field inside `Arc` drew an unknown-field warning.
+**Names in this example.** Quests and quest triggers carry their name in a `Name` component. An `Arc` may carry an optional `Name` too, which the agent guides of all three branches list; a `name` field inside `Arc` drew an unknown-field warning on alpha (December 16).
 
 #### Common mistakes
 
@@ -15357,14 +15319,14 @@ Validation shows the records are well formed. It does not show how the chain pla
 
 #### Branch differences
 
-Until alpha's compatibility revision 14 (December 16, 2026, UTC), the validator answered every probe in this guide the same way on prod, beta and alpha. Since then alpha keeps a quest's name in `Name.name` and accepts an optional `Name` on an arc (Quest, the complete example); prod and beta (revision 9) are unchanged. A December release changed the timing on every branch: story-based quest checks wait until the player accepts the quest and run at most once per turn, so a quest can no longer complete before it was offered (Alpha, December 7; Beta, December 9; Prod, December 15). Production's note adds that this leaves room for other world events. Our play tests on this page ran on production before this change (December 8-9).
+Until alpha's compatibility revision 14 (December 16, 2026, UTC), the validator answered every probe in this guide the same way on prod, beta and alpha. That revision moved a quest's name to `Name.name` and allowed an optional `Name` on an arc (Quest, the complete example); beta followed on December 21 and production on December 22. A December release changed the timing on every branch: story-based quest checks wait until the player accepts the quest and run at most once per turn, so a quest can no longer complete before it was offered (Alpha, December 7; Beta, December 9; Prod, December 15). Production's note adds that this leaves room for other world events. Our play tests on this page ran on production before this change (December 8-9).
 
 #### Summary
 
 - A `Quest` needs a name, giver, detail type and starting status; objectives are owned entities listed in `objectives`.
 - Start quests as `hidden`, `planned`, `available` or `accepted`, set in `status`.
 - Quest triggers and `onCompleteEffects` start, advance and complete quests; no effect fails one.
-- An `Arc` has seven required fields and no name field; quests point to it with `arcId`. On alpha (revision 14) an arc may carry an optional `Name` component, and a quest's name lives in `Name.name`.
+- An `Arc` has seven required fields and no name field; quests point to it with `arcId`. An arc may carry an optional `Name` component, and a quest's name lives in `Name.name`.
 - Check quest, objective and arc ids yourself, and count quests after every save.
 - An AI playtest can stop when a quest completes (`stopWhen` `quest-completed`).
 
@@ -15478,7 +15440,7 @@ We have not called the reproduction or delete endpoints for this page. To test a
 
 ### Realms: parallel worlds and realm travel
 
-_How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm._ Verified 2026-12-15.
+_How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm._ Verified 2026-12-23.
 
 Evidence:
 
@@ -15494,6 +15456,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-realm alone changed the realm but kept the party in a region of the old realm; the party-realm condition matched the realm id [tested prod v38 2026-12-09] [retest due]
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform [validator 2026-12-10]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A realm is the top level of a Voyage map. A world can hold several realms side by side: a mortal world and a spirit world, two planets, a city above and the tunnels below. Each realm holds its own regions, and players discover and travel between them. This page covers how realms link to the rest of the map, what the validator accepts, what the patch notes promise about realm travel, and what we have tested.
 
@@ -15654,7 +15617,6 @@ Triggers can move the party with `party-realm` (`set` only, a realm id) together
   "id": "trig0201",
   "components": {
     "TriggerDefinition": {
-      "name": "Through the sea door",
       "recurring": true,
       "conditions": [
         { "type": "party-location", "operator": "equals", "value": "loc00001" },
@@ -15668,6 +15630,7 @@ Triggers can move the party with `party-realm` (`set` only, a realm id) together
         { "type": "party-area", "operator": "set", "value": "area0003" }
       ]
     },
+    "Name": { "name": "Through the sea door" },
     "Template": {}
   }
 }
@@ -15687,7 +15650,6 @@ A realm has no instructions field, so per-realm behavior comes from triggers and
   "id": "trig0202",
   "components": {
     "TriggerDefinition": {
-      "name": "Far Reach rules",
       "recurring": true,
       "conditions": [
         { "type": "party-realm", "operator": "equals", "value": "realm002" }
@@ -15696,6 +15658,7 @@ A realm has no instructions field, so per-realm behavior comes from triggers and
         { "type": "story", "instruction": "In the Far Reach there is no sun; light comes only from glowing moss." }
       ]
     },
+    "Name": { "name": "Far Reach rules" },
     "Template": {}
   }
 }
@@ -15926,7 +15889,7 @@ To reorder areas within a location in v39, see Working with the v38 entity forma
 
 ### Story starts and openings
 
-_What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most._ Verified 2026-12-15.
+_What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most._ Verified 2026-12-23.
 
 Evidence:
 
@@ -15939,6 +15902,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a start with a default text and a location opening showed only the location opening; story-start by id fired at tick 0, by name never; the default start was listed second [tested prod v38 2026-12-09] [retest due]
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the three starts on this page (the third with its trigger) validated at draft and publish on prod and beta with 0 errors and 0 warnings and failed on alpha ("StoryStart requires Name.", "StoryStart requires Description."); the alpha versions with Name, Description and StartingItems validated on alpha with 0 errors and 0 warnings and failed on prod and beta ("Expecting string at ...StoryStart...name") [validator 2026-12-15]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
 
@@ -15946,18 +15910,18 @@ Traits, premade characters and the character creator are covered in Character cr
 
 #### What a story start holds
 
-A story start is an entity with a `StoryStart` component and `"Template": {}`, like every world definition (StoryStart record). The validator requires the first five fields below on all three branches. On alpha (compatibility revision 11, December 15, 2026), `name` and `description` live in the `Name` and `Description` components and `startingItems` in a `StartingItems` component; see On alpha: Name, Description and StartingItems. Prod and beta (revision 9) keep them in `StoryStart`, as in the table and examples below.
+A story start is an entity with a `StoryStart` component and `"Template": {}`, like every world definition (StoryStart record). The validator requires the first five fields below on all three branches. The name, description and starting items sit in their own components on the same entity; see Name, Description and StartingItems.
 
 | Field | Required | What the evidence says |
 | --- | --- | --- |
-| `name` | yes | Shown to the player. The name `Write Your Own` is reserved (see below). |
-| `description` | yes | The one-line pitch on the Story Start screen. |
+| `Name.name` | yes | Shown to the player. The name `Write Your Own` is reserved (see below). |
+| `Description.text` | yes | The one-line pitch on the Story Start screen. |
 | `storyStart` | yes | Guidance for the opening the AI writes. The blank world's `Random` start uses it as instructions ("Generate a story start appropriate to the player's chosen traits ..."). An empty string validated in a `Write Your Own` start. |
 | `locations` | yes | Location ids. An empty list validates; see the pitfalls. |
 | `locationAreas` | yes | Area ids. |
 | `startingQuests` | no | Quest ids offered at the opening. |
 | `startingPartyNPCs` | no | NPC ids who start in the party. |
-| `startingItems` | no | `[{ "item": id, "quantity": number }]`. |
+| `StartingItems.items` | no | `[{ "item": id, "quantity": number }]`. |
 | `isDefault` | no | A boolean. The blank world's `Random` start has `false`. |
 | `questGenerationGuidance` | no | A string. No source says how it differs from the world-wide `storySettings.questGenerationGuidance`. |
 | `authoredOpening` | no | A fixed opening; see Fixed openings. |
@@ -15997,114 +15961,7 @@ Two warnings from our tests belong here. A trigger gated on `game-tick` = 0 once
 
 Unlike most links in a start, these two are errors, so a broken fixed opening blocks both a draft save and a publish.
 
-This start, with the starter world's records, validated at the draft and publish stages on prod, beta and alpha on 2026-12-09, and on prod and beta again on 2026-12-15 (alpha needs its own shape):
-
-```json
-"strt0002": {
-  "id": "strt0002",
-  "components": {
-    "StoryStart": {
-      "name": "Fixed opening",
-      "description": "You arrive in Gullhaven by boat.",
-      "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"],
-      "startingPartyNPCs": ["npc00001"],
-      "startingItems": [{ "item": "item0001", "quantity": 1 }],
-      "isDefault": true,
-      "questGenerationGuidance": "Start quests from harbor trouble.",
-      "authoredOpening": {
-        "text": "The ferry bumps the dock. Mara Venn waves from the pier.",
-        "sceneNPCs": ["npc00001"],
-        "locationOpenings": [
-          { "location": "loc00001", "text": "Gulls scream over Gullhaven's stilts." }
-        ]
-      }
-    },
-    "Template": {}
-  }
-}
-```
-
-Validation shows the record is well formed. We have not yet played a fixed opening, so we can't say how `sceneNPCs` and `locationOpenings` look on screen, or whether the `storyStart` text is still used when a fixed opening is present.
-
-#### Write Your Own and allowPlayerInput
-
-A start named `Write Your Own` lets the host type their own opening instructions, up to 8,000 characters, and pick a starting location when the start lists more than one (Prod, August 24). Games show it only when the world defines it; worlds with no story starts fall back to Quick Play, and new Studio worlds include the option by default (Alpha, August 19). The blank world made through the API has only the `Random` start.
-
-The alpha note of August 18 adds that creators customize this start by defining a story start named `Write Your Own`, that its `locations` supply the location `name` and `basicInfo` values, and that `allowPlayerInput` "is applied automatically". The validator knows the field on all three branches: `true` and `false` validated with no warning, and a string failed with "Expecting boolean". No source says what `allowPlayerInput` does on a start with another name, and we have not tested it.
-
-This minimal start validated at the draft and publish stages on prod, beta and alpha on 2026-12-09, and on prod and beta again on 2026-12-15:
-
-```json
-"strt0003": {
-  "id": "strt0003",
-  "components": {
-    "StoryStart": {
-      "name": "Write Your Own",
-      "description": "Describe your own opening.",
-      "storyStart": "",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"]
-    },
-    "Template": {}
-  }
-}
-```
-
-An unfinished Write Your Own opening in an official public lobby no longer replaces the last valid shared opening (Alpha, September 29).
-
-#### The default start
-
-`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one (Prod, October 19). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default is not settled: in one round 6 test, the default start was listed second, after another start, and we could not read whether it was preselected.
-
-#### Different setup for each start
-
-Triggers can check which start a game began from with the `story-start` condition (Prod, October 19). Use the start's id. A start's name drew `game-state.invariant.invalid-reference` ("references missing story-starts") on all three branches.
-
-This start and trigger validated at the draft and publish stages on prod, beta and alpha on 2026-12-09, and on prod and beta again on 2026-12-15. The trigger takes the starter item away, sets a flag other triggers can read, and adds a story note:
-
-```json
-"strt0004": {
-  "id": "strt0004",
-  "components": {
-    "StoryStart": {
-      "name": "Shipwrecked",
-      "description": "You wash up on the docks with nothing.",
-      "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"]
-    },
-    "Template": {}
-  }
-},
-"trig0101": {
-  "id": "trig0101",
-  "components": {
-    "TriggerDefinition": {
-      "name": "Shipwrecked setup",
-      "recurring": false,
-      "conditions": [
-        { "type": "story-start", "operator": "equals", "value": "strt0004" }
-      ],
-      "effects": [
-        { "type": "item-remove", "item": "item0001", "quantity": 1 },
-        { "type": "write-boolean", "key": "shipwrecked", "operator": "set", "value": true },
-        { "type": "story", "instruction": "The player character lost everything in the wreck and owns nothing yet." }
-      ]
-    },
-    "Template": {}
-  }
-}
-```
-
-Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in Beta, May 13. In round 6 tests on prod (December 2026), a state-phase `story-start` trigger with the start's id fired at tick 0, the opening, in two different starts. The same trigger written with the start's name never fired.
-
-Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See Designing traits.
-
-#### On alpha: Name, Description and StartingItems
-
-On December 15, 2026 alpha's agent guide and validator (compatibility revision 11) wanted a story start's name in `Name.name`, its description in `Description.text` and its starting items in `StartingItems.items`. Every other field stays in `StoryStart`. The three starts above failed on alpha with "StoryStart requires Name." and "StoryStart requires Description." (`game-state.entity.invariant`) plus unknown-field warnings. These alpha versions validated on alpha at the draft and publish stages with 0 errors and 0 warnings (the third together with the trigger `trig0101` above, unchanged), and failed on prod and beta, where `StoryStart` still requires `name` and `description`:
+This start, with the starter world's records, validated at the draft and publish stages on prod, beta and alpha on 2026-12-23:
 
 ```json
 "strt0002": {
@@ -16130,7 +15987,20 @@ On December 15, 2026 alpha's agent guide and validator (compatibility revision 1
     "StartingItems": { "items": [{ "item": "item0001", "quantity": 1 }] },
     "Template": {}
   }
-},
+}
+```
+
+Validation shows the record is well formed. We have not yet played a fixed opening, so we can't say how `sceneNPCs` and `locationOpenings` look on screen, or whether the `storyStart` text is still used when a fixed opening is present.
+
+#### Write Your Own and allowPlayerInput
+
+A start named `Write Your Own` lets the host type their own opening instructions, up to 8,000 characters, and pick a starting location when the start lists more than one (Prod, August 24). Games show it only when the world defines it; worlds with no story starts fall back to Quick Play, and new Studio worlds include the option by default (Alpha, August 19). The blank world made through the API has only the `Random` start.
+
+The alpha note of August 18 adds that creators customize this start by defining a story start named `Write Your Own`, that its `locations` supply the location `name` and `basicInfo` values, and that `allowPlayerInput` "is applied automatically". The validator knows the field on all three branches: `true` and `false` validated with no warning, and a string failed with "Expecting boolean". No source says what `allowPlayerInput` does on a start with another name, and we have not tested it.
+
+This minimal start validated at the draft and publish stages on prod, beta and alpha on 2026-12-23:
+
+```json
 "strt0003": {
   "id": "strt0003",
   "components": {
@@ -16143,7 +16013,22 @@ On December 15, 2026 alpha's agent guide and validator (compatibility revision 1
     "Description": { "text": "Describe your own opening." },
     "Template": {}
   }
-},
+}
+```
+
+An unfinished Write Your Own opening in an official public lobby no longer replaces the last valid shared opening (Alpha, September 29).
+
+#### The default start
+
+`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one (Prod, October 19). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default is not settled: in one round 6 test, the default start was listed second, after another start, and we could not read whether it was preselected.
+
+#### Different setup for each start
+
+Triggers can check which start a game began from with the `story-start` condition (Prod, October 19). Use the start's id. A start's name drew `game-state.invariant.invalid-reference` ("references missing story-starts") on all three branches.
+
+This start and trigger validated at the draft and publish stages on prod, beta and alpha on 2026-12-23. The trigger takes the starter item away, sets a flag other triggers can read, and adds a story note:
+
+```json
 "strt0004": {
   "id": "strt0004",
   "components": {
@@ -16156,10 +16041,36 @@ On December 15, 2026 alpha's agent guide and validator (compatibility revision 1
     "Description": { "text": "You wash up on the docks with nothing." },
     "Template": {}
   }
+},
+"trig0101": {
+  "id": "trig0101",
+  "components": {
+    "TriggerDefinition": {
+      "recurring": false,
+      "conditions": [
+        { "type": "story-start", "operator": "equals", "value": "strt0004" }
+      ],
+      "effects": [
+        { "type": "item-remove", "item": "item0001", "quantity": 1 },
+        { "type": "write-boolean", "key": "shipwrecked", "operator": "set", "value": true },
+        { "type": "story", "instruction": "The player character lost everything in the wreck and owns nothing yet." }
+      ]
+    },
+    "Name": { "name": "Shipwrecked setup" },
+    "Template": {}
+  }
 }
 ```
 
-Validation shows these records are well formed. We have not played a start in this shape on alpha. The blank world's `Random` start reads the same way on alpha. See Record names live in Name and Description for the other records that moved.
+Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in Beta, May 13. In round 6 tests on prod (December 2026), a state-phase `story-start` trigger with the start's id fired at tick 0, the opening, in two different starts. The same trigger written with the start's name never fired.
+
+Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See Designing traits.
+
+#### Name, Description and StartingItems
+
+A start keeps its name in `Name.name`, its description in `Description.text` and its starting items in `StartingItems.items`. Every other field stays in `StoryStart`. Production has used this layout since December 22, 2026 (compatibility revision 24, Prod, December 22) and beta since December 21. Alpha moved first. On prod and beta a start with `name` and `description` still inside `StoryStart` fails with "StoryStart requires Name." and "StoryStart requires Description." (`game-state.entity.invariant`) plus unknown-field warnings. On alpha (revision 30, December 23) the same record validated with only the unknown-field warnings, so read the warnings there: they say the old fields may have no effect. An old `startingItems` list inside `StoryStart` is only a warning on every branch.
+
+Validation shows these records are well formed. We have not played a start in this layout. See Record names live in Name and Description for the other records that moved.
 
 #### Premade characters and the start
 
@@ -16185,7 +16096,7 @@ A generated opening differs from game to game. A fixed opening is the same every
 
 #### Branch differences
 
-The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. All three branches now store places in the v39 layout (alpha and beta since December 9, Beta, December 9; production since December 15). That changed how the referenced locations and areas are stored, not the start itself. On December 15, 2026 the start itself differed on alpha only: alpha (revision 11) keeps the name, description and starting items in `Name`, `Description` and `StartingItems` (above), while prod and beta (revision 9) keep them in `StoryStart`. Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
+The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. All three branches now store places in the v39 layout (alpha and beta since December 9, Beta, December 9; production since December 15). That changed how the referenced locations and areas are stored. The start's own name, description and starting items moved to components on alpha by December 15, on beta on December 21 and on production on December 22 (above). Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
 
 #### Not yet tested in play
 
@@ -16195,7 +16106,7 @@ The fields, the required list and every validator answer on this page were the s
 
 #### Summary
 
-- A story start needs `name`, `description`, `storyStart`, `locations` and `locationAreas`, plus `"Template": {}`. On alpha the name, description and starting items go in `Name`, `Description` and `StartingItems`. Up to 101 starts, 8,000 characters each at publish, counted over the whole record.
+- A story start needs `Name.name`, `Description.text`, `storyStart`, `locations` and `locationAreas`, plus `"Template": {}`. Starting items go in `StartingItems.items`. Up to 101 starts, 8,000 characters each at publish, counted over the whole record.
 - The opening is turn 0. A hidden quest listed in `startingQuests` is offered, and starting items arrive equipped. The notes say story-start setup runs after the opening narration.
 - `authoredOpening` needs `text` and `sceneNPCs`. A missing scene NPC, or an opening for a location not in `locations`, is a validation error.
 - A start named `Write Your Own` lets the host type the opening. `allowPlayerInput` is a known boolean field; what it does elsewhere is untested.
@@ -16469,7 +16380,7 @@ Alpha's wording of the cap is "per account in a rolling 24-hour period", and on 
 
 ### Trigger recipes
 
-_Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it._ Verified 2026-12-09.
+_Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it._ Verified 2026-12-23.
 
 Evidence:
 
@@ -16490,10 +16401,11 @@ Evidence:
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a never-written flag passed equals false and notEquals true but not equals true [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 4, Dec 9, 2026: the revive-companion recipe fired in the same turn a trigger set the companion's health to 0 and set it to 10 [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: recipe 2 and 3 snippets ran as written (11 pushed writes, 10 applied); the recipe 10 typed trigger granted the trait the same turn the script set the flag; a script read the previous script's storage write the same turn [tested prod v38 2026-12-09] [retest due]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
 
-The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the starter world; use ids from your own world.
+The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the starter world; use ids from your own world. The JSON blocks below show a trigger's fields in short form. In a world file the trigger's name goes in a `Name` component next to `TriggerDefinition` (`"Name": { "name": "..." }`), and a `name` left inside `TriggerDefinition` fails on prod and beta since production's December 22 release (Prod, December 22). The Trigger builder writes the full record.
 
 #### 1. Wrap every script in a function
 
@@ -17028,7 +16940,7 @@ In a full-document save, a task you send with only `custom` replaces the whole t
 
 ### Endings, death and permadeath
 
-_How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs._ Verified 2026-12-15.
+_How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs._ Verified 2026-12-23.
 
 Evidence:
 
@@ -17045,6 +16957,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: win-game in a quest's onCompleteEffects ended the game but closed on a generic line, not the win text's sentence; lose-game from a QuestTrigger ended the game on the lose sentence; a companion at 0 with no revive went Near Death then Dying and stayed behind when the party moved; an off-scene NPC set to 0 got no card; win instructions of 20,001 characters validated [tested prod v38 2026-12-09] [retest due]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), NPCs brought back to life by the story return with at least 35% health; Beta (Dec 11, 2026), revived NPCs no longer stay dead [patch note, untested]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), revived NPCs no longer stay dead [patch note, untested]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
 
@@ -17162,7 +17075,6 @@ These records validated with no errors or warnings at the draft and publish stag
 ```json
 {
   "trig0101": { "id": "trig0101", "components": { "TriggerDefinition": {
-    "name": "Win when Fresh Nets is done",
     "recurring": false,
     "conditions": [
       { "type": "quest-status", "questId": "ques0001", "operator": "equals", "value": "completed" }
@@ -17171,7 +17083,7 @@ These records validated with no errors or warnings at the draft and publish stag
       { "type": "story", "instruction": "The whole town turns out on the docks to cheer the new nets." },
       { "type": "win-game" }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Win when Fresh Nets is done" }, "Template": {} } }
 }
 ```
 
@@ -17184,13 +17096,12 @@ No condition reads the party's health as a whole: the validator rejects `player-
 ```json
 {
   "trig0103": { "id": "trig0103", "components": { "TriggerDefinition": {
-    "name": "Lose at zero health",
     "recurring": false,
     "conditions": [
       { "type": "player-resource", "resource": "health", "operator": "lessThanOrEqual", "value": 0 }
     ],
     "effects": [ { "type": "lose-game" } ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Lose at zero health" }, "Template": {} } }
 }
 ```
 
@@ -17201,7 +17112,6 @@ The `resource` value is the resource's id. A missing id, such as `stamina` on a 
 ```json
 {
   "trig0104": { "id": "trig0104", "components": { "TriggerDefinition": {
-    "name": "Leave on the last ferry",
     "recurring": false,
     "conditions": [
       { "type": "story", "query": "The player boards the last ferry out of Gullhaven for good." }
@@ -17209,7 +17119,7 @@ The `resource` value is the resource's id. A missing id, such as `stamina` on a 
     "effects": [
       { "type": "end-game", "endScope": "players", "othersOutcome": "ended" }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Leave on the last ferry" }, "Template": {} } }
 }
 ```
 
@@ -17877,7 +17787,7 @@ In November 2026, players on beta and alpha reported outfits that stopped changi
 
 ### Skill checks, success tiers and skills
 
-_How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls._ Verified 2026-12-15.
+_How a world defines success tiers and skills, how triggers read a check's result, and the NPC fields that change an NPC's own rolls._ Verified 2026-12-23.
 
 Evidence:
 
@@ -17894,6 +17804,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: skill-value read 0 for an untrained skill and 6 for a trained one with +5 gloves; maxSkillLevel 25 capped a set of 40; baseXPFromSkillUpgrade 77 was the fixed part of skill level-up XP [tested prod v38 2026-12-09] [retest due]
 - Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta [patch note, untested]
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): a Skill with its name and description in Name and Description, with and without Template, draft and publish, 0 errors and 0 warnings; a trait raising it; the old name/description/startingItems shape and a skill without Description failed; an empty name, type social, attribute Dexterity and a StartingItems component with a missing item id gave the answers in the table; Beta patch notes of December 14, 2026 (2.67.0) [validator 2026-12-15]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 When a player acts, Voyage may call a skill check. The result lands in one of your world's success tiers, and the tier's prompt tells the narrator how the action went. You control the tiers, the skill list, the skill and attribute settings, and per-NPC bonuses. Triggers can react to the tier and to skill levels.
 
@@ -18002,7 +17913,6 @@ This trigger validated at draft and publish on prod, beta and alpha:
   "id": "trigx001",
   "components": {
     "TriggerDefinition": {
-      "name": "Crowd cheers a critical",
       "recurring": true,
       "conditions": [
         { "type": "action-success-level", "operator": "equals", "value": "Critical Success" }
@@ -18011,6 +17921,7 @@ This trigger validated at draft and publish on prod, beta and alpha:
         { "type": "story", "instruction": "Let the crowd cheer." }
       ]
     },
+    "Name": { "name": "Crowd cheers a critical" },
     "Template": {}
   }
 }
@@ -19508,7 +19419,7 @@ This validated at the draft and publish stages on prod, beta and alpha, with 0 e
 
 ### Glossary of Voyage terms
 
-_Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more._ Verified 2026-12-15.
+_Short definitions of the terms used across this wiki and Voyage's official sources, each with its field or component name and a link to read more._ Verified 2026-12-23.
 
 Evidence:
 
@@ -19527,13 +19438,14 @@ Evidence:
 - POST /validate on the starter world, prod, beta and alpha, 2026-12-15: a narrative event with its title in Name.name validated and one with the old title field failed ("NarrativeEvent requires Name."); lore without the empty WorldLore component failed (spatial-edit) unless the world listed a mod [validator 2026-12-15]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), State Editor reorganized like Studio, feedback in the Creator Dashboard [patch note, untested]
 - Live probe on a production singleplayer test game, 2026-12-15: the 2.67.3 State Editor refused pasted JSON that added or removed records or changed references ("IDs cannot be edited"), as recorded in Drafts, publishing and updating a live world [validator 2026-12-15]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 These are the terms you meet when you build a Voyage world. Each definition is one to three sentences, names the field or component where there is one, and links to the page with the details. World record pages are on the production branch; switch branches on the page itself.
 
 #### A to F
 
 **Ability**:
-An `Ability` is a world definition with `name`, `description`, `requirements`, `bonus` and `cooldown`, all required. All requirements are enforced together, and the bonus is withheld during the cooldown. See Ability and Levels, XP, abilities and resources.
+An `Ability` is a world definition with `requirements`, `bonus` and `cooldown`, plus `Name` and `Description` components, all required. All requirements are enforced together, and the bonus is withheld during the cooldown. See Ability and Levels, XP, abilities and resources.
 
 **Ability tier**:
 A named band in `combatSettings.abilityTiers` with a fixed skill-check `bonus` and `cooldown` for learned abilities; 1 to 10 tiers, with `defaultTierId` naming one. The optional `abilityLearningInterval` (whole turns) sets how often abilities can be learned. See Learned abilities and ability tiers.
@@ -19610,7 +19522,7 @@ Our name for a trigger that picks up work another trigger left in `storage`, suc
 #### G to P
 
 **Game mode**:
-A `GameMode` is a preset players can choose when starting a game, with `name`, `description` and `instructions`, and optional `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt`. At publish, `instructions` and `npcIntentInstructions` hold 5,000 characters each and all modes together 100,000; mode text can override world-wide rules. See Game modes and difficulty and GameMode.
+A `GameMode` is a preset players can choose when starting a game, with `instructions`, `Name` and `Description` components, and optional `difficulty`, `npcIntentInstructions` and `askTheNarratorPrompt`. At publish, `instructions` and `npcIntentInstructions` hold 5,000 characters each and all modes together 100,000; mode text can override world-wide rules. See Game modes and difficulty and GameMode.
 
 **heroesVersion**:
 The world's engine version: 39 on all three branches since December 15, 2026 (38 on production before that). Check it after every download; an older-format upload converts only if it keeps its original `heroesVersion` and `compatibilityRevision`. See Building and saving a world and heroesVersion.
@@ -19655,7 +19567,7 @@ An `NPC` is a character record. Its authored text (`basicInfo`, `hiddenInfo`, `p
 The AI task, `generateNPCIntents`, that plans what NPCs try to do. Since late 2026 it covers combat, and it returns an empty list when no fight is underway. See Narrator instructions and NPC intents.
 
 **NPC type**:
-An `NPCType` holds shared `vulnerabilities`, `resistances`, and `immunities` for NPCs, plus an optional `successBonus`. On alpha since December 15, 2026, its name and description sit in `Name` and `Description` and the three lists in a `DamageAffinities` component. `NPC.type` names it by id; its arrays are inherited at runtime, and an NPC-level immunity beats the type's resistance. See Factions, NPC types, lore and relationships, NPCType and How damage and healing are calculated.
+An `NPCType` holds shared `vulnerabilities`, `resistances`, and `immunities` for NPCs, plus an optional `successBonus`. Its name and description sit in `Name` and `Description` and the three lists in a `DamageAffinities` component. `NPC.type` names it by id; its arrays are inherited at runtime, and an NPC-level immunity beats the type's resistance. See Factions, NPC types, lore and relationships, NPCType and How damage and healing are calculated.
 
 **Objective**:
 An `Objective` is one step of a quest: its own entity with `text` and `status` (`hidden`, `active` or `completed`). The quest lists it as `{ "<objectiveId>": true }`; an array fails. See Quests and story arcs.
@@ -19687,7 +19599,7 @@ Making the draft the version players play. Publishing on production does not dow
 A `Quest` is a world definition with fields such as `questSource`, `questLocation`, `status`, and `mainObjective`. Quest triggers (`QuestTrigger`) are separate records, and the server may regenerate quest-progress triggers itself. See Quest, QuestTrigger, and Saving and publishing safely.
 
 **QuestTrigger**:
-A `QuestTrigger` is a world definition with `name`, `conditions` and `effects` that moves a quest forward, for example with `quest-progress` or `quest-objective-complete`. The server may regenerate quest-progress triggers itself. See QuestTrigger and Quests and story arcs.
+A `QuestTrigger` is a world definition with `conditions` and `effects`, plus a `Name` component, that moves a quest forward, for example with `quest-progress` or `quest-objective-complete`. The server may regenerate quest-progress triggers itself. See QuestTrigger and Quests and story arcs.
 
 **Realm**:
 A `Realm` is the top level of the map. Each region names its realm in `realm` (v39: `Region.parentRealm`). See Realm and Region maps and world maps.
@@ -19741,7 +19653,7 @@ Script data under `storage`, shared across triggers: in testing, a value a state
 A `story` effect in a trigger: an instruction the narrator gets. Planning-phase notes reach the narrator the same turn and state-phase notes the next turn. Name NPCs in a note; a nameless description can create a stand-in NPC card. See Portrait swaps and NPC records.
 
 **Story start**:
-A `StoryStart` is an opening players can pick, with a `description`, the opening `storyStart` text, starting `locations` and `locationAreas`, and `startingQuests`. On alpha since December 15, 2026, its name and description sit in `Name` and `Description` and its starting items in a `StartingItems` component (`items`). See StoryStart.
+A `StoryStart` is an opening players can pick, with a `description`, the opening `storyStart` text, starting `locations` and `locationAreas`, and `startingQuests`. Its name and description sit in `Name` and `Description` and its starting items in a `StartingItems` component (`items`). See StoryStart.
 
 **Studio**:
 Creator Studio, Voyage's world editor. Since v38 it shows a copyable ID next to each record's title. See Prod, December 2.
@@ -19764,7 +19676,7 @@ The narrator-facing text of a trait, in `traitNarrativeEffects`. The narrator is
 On the v39 branches (all three since December 15, 2026), a server-managed component. Since compatibility revision 3 (December 9, 2026), a world document may supply only `Transform.position.x` and `y`, and only on a Location; a new Location should leave it out. A `Transform` on any other entity is refused before validation on both branches (on beta since revision 4, December 10). On revision 2 it held `position`, `rotation`, `scale` and `parentId`, and places named their parent in `parentId`. See Building and saving a world and Scene objects.
 
 **Trigger**:
-A `TriggerDefinition` is a world rule with `name`, `recurring`, `conditions`, `effects`, and an optional `script`. See TriggerDefinition and Trigger recipes.
+A `TriggerDefinition` is a world rule with `recurring`, `conditions`, `effects`, and an optional `script`. Its name sits in a `Name` component. See TriggerDefinition and Trigger recipes.
 
 **Usage**:
 The allowance that paid AI features draw on. AI-generated media, such as a generated region map, needs a paid plan and uses its Usage, and AI Playtests use weekly Usage or bought Credits; uploading your own image uses none. See Region maps and world maps and Studio AI Playtests.
@@ -20063,7 +19975,7 @@ If your world still includes any of these fields, they produce `"unknown field"`
 
 ### Levels, XP, abilities and resources
 
-_The settings that shape character growth, the Ability and Resource records, and the trigger effects and conditions that read or change level, XP, skills, attributes, abilities and resources._ Verified 2026-12-15.
+_The settings that shape character growth, the Ability and Resource records, and the trigger effects and conditions that read or change level, XP, skills, attributes, abilities and resources._ Verified 2026-12-23.
 
 Evidence:
 
@@ -20082,6 +19994,7 @@ Evidence:
 - Live play on a private production test world (engine v38), round 5, Dec 9, 2026: with abilityLearningInterval 3 and 24 ability points, Learn Abilities showed 1 ready; the learn screen said discoveries are at least 3 turns apart; after one unlock it stayed at 0 ready for 5 turns with no countdown (only one eligible ability existed) [tested prod v38 2026-12-09] [retest due]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-experience add, subtract (stops at 0) and set; player-level subtract kept max health; trigger-added abilities used their own bonus and ignored a level requirement; maxCharacterLevel 30 capped a set of 99; the level-up pool's traits were offered at 10 and 20, not 30; baseXPFromSkillUpgrade is the fixed part of skill level-up XP; a second resource recharged by its rechargeRate [tested prod v38 2026-12-09] [retest due]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), a very high character level cap no longer stops a world from starting; Alpha and Beta (Dec 9, 2026) list the same [patch note, untested]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 Character growth in a Voyage world comes from two settings blocks and two record types. `progressionSettings` sets the XP curve and what each level grants. `combatSettings` sets combat XP and ability tiers. `Ability` and `Resource` records define what characters can use and spend. Triggers can read and change all of it.
 
@@ -20162,7 +20075,7 @@ An `Ability` is a world definition, so it needs `"Template": {}` beside its comp
 
 | Field | Shape | Notes |
 | --- | --- | --- |
-| `name`, `description` | strings | |
+| `Name.name`, `Description.text` | strings | In their own components on the same entity since production's December 22 release (Prod, December 22). |
 | `requirements` | array, may be empty | Each entry is `{ "type": "resource" \| "attribute" \| "skill" \| "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }`. |
 | `bonus` | number | The skill-check bonus. |
 | `cooldown` | number | |
@@ -20307,13 +20220,12 @@ These records add a resource and a second ability to the starter world:
     "usageInstructions": "Casting a spell costs 2 to 8 Mana."
   }, "Name": { "name": "Mana" }, "Description": { "text": "Spent to cast spells." }, "Template": {} } },
   "abil0002": { "id": "abil0002", "components": { "Ability": {
-    "name": "Second Wind", "description": "Catch your breath mid-fight.",
     "requirements": [
       { "type": "characterLevel", "amount": 5 },
       { "type": "skill", "variable": "athletics", "amount": 3 }
     ],
     "bonus": 2, "cooldown": 5
-  }, "Template": {} } }
+  }, "Name": { "name": "Second Wind" }, "Description": { "text": "Catch your breath mid-fight." }, "Template": {} } }
 }
 ```
 
@@ -20322,43 +20234,43 @@ One trigger per family. `athletics`, `survival` and `health` are ids from the bl
 ```json
 {
   "trig0101": { "id": "trig0101", "components": { "TriggerDefinition": {
-    "name": "Start at level 5", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "game-tick", "operator": "equals", "value": 0 } ],
     "effects": [ { "type": "player-level", "operator": "set", "value": 5 } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Start at level 5" }, "Template": {} } },
   "trig0102": { "id": "trig0102", "components": { "TriggerDefinition": {
-    "name": "Training pays off", "recurring": true,
+    "recurring": true,
     "conditions": [ { "type": "read-boolean", "key": "trainingDone", "operator": "equals", "value": true } ],
     "effects": [
       { "type": "player-experience", "operator": "add", "value": 300 },
       { "type": "write-boolean", "key": "trainingDone", "operator": "set", "value": false }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Training pays off" }, "Template": {} } },
   "trig0103": { "id": "trig0103", "components": { "TriggerDefinition": {
-    "name": "Climbing practice", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "skill-value", "skill": "athletics", "operator": "greaterThanOrEqual", "value": 3 } ],
     "effects": [ { "type": "player-skill", "skill": "survival", "operator": "add", "value": 1, "target": "satisfyingPlayers" } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Climbing practice" }, "Template": {} } },
   "trig0104": { "id": "trig0104", "components": { "TriggerDefinition": {
-    "name": "Hard labor", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "read-boolean", "key": "laborDone", "operator": "equals", "value": true } ],
     "effects": [ { "type": "player-attribute", "attribute": "strength", "operator": "add", "value": 1 } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Hard labor" }, "Template": {} } },
   "trig0105": { "id": "trig0105", "components": { "TriggerDefinition": {
-    "name": "Teach Second Wind", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "player-level", "operator": "greaterThanOrEqual", "value": 5 } ],
     "effects": [ { "type": "player-abilities", "operator": "add", "value": "abil0002", "target": "satisfyingPlayers" } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Teach Second Wind" }, "Template": {} } },
   "trig0106": { "id": "trig0106", "components": { "TriggerDefinition": {
-    "name": "Mana surge", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "player-resource", "resource": "res00001", "operator": "lessThan", "value": 5 } ],
     "effects": [ { "type": "player-resource", "resource": "res00001", "operator": "add", "value": 10 } ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Mana surge" }, "Template": {} } },
   "trig0107": { "id": "trig0107", "components": { "TriggerDefinition": {
-    "name": "Field medic", "recurring": false,
+    "recurring": false,
     "conditions": [ { "type": "player-resource", "resource": "health", "operator": "lessThanOrEqual", "value": 20 } ],
     "effects": [ { "type": "player-resource", "resource": "health", "operator": "add", "value": 15 } ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Field medic" }, "Template": {} } }
 }
 ```
 
@@ -20373,7 +20285,7 @@ Both blocks together, added to the starter world, validated with no errors or wa
 
 - `progressionSettings` sets the curve (default 1,000 XP for level 2, then 400 more per level) and the point, trait-pick and title rewards. In play, the bar counted XP within the level and rewards matched the settings exactly.
 - `combatSettings.tierXPRewards` needs all seven tiers. `abilityTiers` (1 to 10, unique names) needs a valid `defaultTierId`, and `abilityBonus` and `abilityCooldown` stay required. The optional `abilityLearningInterval` (a whole number of turns, 0 or more) sets how often abilities are learned.
-- An Ability needs `name`, `description`, `requirements`, `bonus` and `cooldown`. All requirements are enforced together, and the bonus is withheld during cooldown.
+- An Ability needs `Name.name`, `Description.text`, `requirements`, `bonus` and `cooldown`. All requirements are enforced together, and the bonus is withheld during cooldown.
 - A Resource needs `Name.name` plus six fields in `Resource`, with an integer `rechargeRate`. `Description.text` is for players and `usageInstructions` is for the AI. Reference ids in their exact case.
 - Effects: `player-level`, `player-experience`, `player-skill`, `player-attribute`, `player-abilities` and `player-resource`. Conditions: `player-level`, `skill-value` and `player-resource`.
 - A world update does not change resources in running games, so test resource changes in a new game.
@@ -20382,7 +20294,7 @@ Both blocks together, added to the starter world, validated with no errors or wa
 
 ### Limits
 
-_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-15.
+_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-23.
 
 Evidence:
 
@@ -20405,6 +20317,7 @@ Evidence:
 - POST /validate on the starter world plus 180 to 1,000 generated traits, prod, beta and alpha, draft and publish, 2026-12-15: the trait total counted 1,750,000 passes and 1,750,001 fails at publish ("Traits exceeds the 1,750,000 character limit by 1 character", game-state.limit.traits, path $.traits); at draft 1,750,001 and 2,625,000 pass and 2,625,001 fails; the overrun matched the JSON of all Trait components keyed by trait id, in JavaScript string length, in every probe (name, description, unknown fields, list items, reordering, emoji, escapes, a missing requirements list, Name, Description and Template components each varied alone); padding one trait by 1,000,000 characters recovered the unpadded total exactly [validator 2026-12-15]
 - POST /validate, publish, prod, 2026-12-15: a real test world of 1,829 traits (ids longer than 8 characters, 257 emoji-range characters, 4,839 non-ASCII characters in all) padded by 1,750,000 characters gave the total 1,627,105, exactly the count by the rule; the summed compact JSON of its Trait components was 1,582,587 (1,608,324 with Python's default ASCII escaping) [validator 2026-12-15]
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout [patch note, untested]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
 
@@ -20486,7 +20399,7 @@ On a real test world of 1,829 traits, with long ids and some emoji, the pad prob
 
 Image links do not count against these character limits since November 17.
 
-Since 2.67 (Beta, December 14; Prod, December 15) a lore entry's text sits in `Description.text` (and on alpha an NPC type's description too), and the limits did not move: on December 15, 2026, 4,001 characters of lore `Description.text` failed at publish on prod and alpha with `game-state.limit.world-lore-text`, and 8,001 characters of an NPC type's `Description.text` failed on alpha with `game-state.limit.npc-type-description`; 4,000 and 8,000 passed.
+Since 2.67 (Beta, December 14; Prod, December 15) a lore entry's text sits in `Description.text` (and an NPC type's description too, on production since December 22), and the limits did not move: on December 15, 2026, 4,001 characters of lore `Description.text` failed at publish on prod and alpha with `game-state.limit.world-lore-text`, and 8,001 characters of an NPC type's `Description.text` failed on alpha with `game-state.limit.npc-type-description`; 4,000 and 8,000 passed.
 
 During play, lore, items, factions, NPC types, NPCs, realms, regions, locations, areas and abilities can grow to 1.5 times their authored limits. What you publish still has to fit the normal limits (Prod, September 9).
 
@@ -20583,7 +20496,7 @@ Scripts are also killed when too many objects are loaded at once; that limit is 
 
 ### Music and audio
 
-_Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate._ Verified 2026-12-09.
+_Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate._ Verified 2026-12-23.
 
 Evidence:
 
@@ -20594,6 +20507,7 @@ Evidence:
 - Observed on a production draft, November 2026: music links kept in full when the server shortened image links [tested prod v37 2026-11] [retest due]
 - POST /validate, 2026-12-08: a music family and a variant sent as numbers on prod (the validator prints their types), and a second set of 39 guessed field names on a variant and on gameplayMusicSettings on prod and alpha [validator 2026-12-08]
 - Live play on a private production test world (engine v38), round 6, Dec 9, 2026: music-track-set Calm set the track and an override that survived a reload; music-track-clear removed the override and left the track; audio not heard [tested prod v38 2026-12-09] [retest due]
+- POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: the two triggers below with their names in Name, sent without this page's music settings: the name shape was accepted and the only error was gameplay-music.trigger-track-missing, because the tracks were not in that test world; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 
 A world's music is two settings in `initialGameState`: `characterCreationMusic` and `gameplayMusicSettings`. Studio shows the same data as the file `settings/audio.json`, and the validator names that file in its messages. Triggers change the music with two effects, `music-track-set` and `music-track-clear`. Creator-provided sound effects and ambience are not supported (Alpha, July 29).
 
@@ -20694,10 +20608,10 @@ Then add these two triggers to `entities`:
   "id": "trig0101",
   "components": {
     "TriggerDefinition": {
-      "name": "Harbor music on",
       "conditions": [{ "type": "story", "query": "The player walks out onto the docks" }],
       "effects": [{ "type": "music-track-set", "trackId": "HarborTheme" }]
     },
+    "Name": { "name": "Harbor music on" },
     "Template": {}
   }
 },
@@ -20705,10 +20619,10 @@ Then add these two triggers to `entities`:
   "id": "trig0102",
   "components": {
     "TriggerDefinition": {
-      "name": "Harbor music off",
       "conditions": [{ "type": "story", "query": "The player leaves the docks" }],
       "effects": [{ "type": "music-track-clear" }]
     },
+    "Name": { "name": "Harbor music off" },
     "Template": {}
   }
 }

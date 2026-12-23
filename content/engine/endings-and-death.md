@@ -2,7 +2,7 @@
 title: "Endings, death and permadeath"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Blank-world defaults for initialGameState.endGame, initialGameState.death and the health Resource, prod, beta and alpha, fetched 2026-12-08"
   - "Validator effect lists for win-game, lose-game, end-game and game-over, each branch, 2026-12-08"
@@ -17,6 +17,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: win-game in a quest's onCompleteEffects ended the game but closed on a generic line, not the win text's sentence; lose-game from a QuestTrigger ended the game on the lose sentence; a companion at 0 with no revive went Near Death then Dying and stayed behind when the party moved; an off-scene NPC set to 0 got no card; win instructions of 20,001 characters validated"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 10, 2026), NPCs brought back to life by the story return with at least 35% health; Beta (Dec 11, 2026), revived NPCs no longer stay dead"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), revived NPCs no longer stay dead"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "How a Voyage game ends: the endGame and death settings, the win-game, lose-game and end-game effects, permadeath, and what the notes and our tests say about downed and dead NPCs."
 ---
 A Voyage game can end in two ways: a trigger fires an ending effect, or the party dies in a permadeath world. Two world settings shape the final text: `endGame` holds one instruction per kind of ending, and `death` turns permadeath on or off. This page covers both settings, the three ending effects, and what is known about death and defeat in play.
@@ -135,7 +136,6 @@ These records validated with no errors or warnings at the draft and publish stag
 ```json
 {
   "trig0101": { "id": "trig0101", "components": { "TriggerDefinition": {
-    "name": "Win when Fresh Nets is done",
     "recurring": false,
     "conditions": [
       { "type": "quest-status", "questId": "ques0001", "operator": "equals", "value": "completed" }
@@ -144,7 +144,7 @@ These records validated with no errors or warnings at the draft and publish stag
       { "type": "story", "instruction": "The whole town turns out on the docks to cheer the new nets." },
       { "type": "win-game" }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Win when Fresh Nets is done" }, "Template": {} } }
 }
 ```
 
@@ -157,13 +157,12 @@ No condition reads the party's health as a whole: the validator rejects `player-
 ```json
 {
   "trig0103": { "id": "trig0103", "components": { "TriggerDefinition": {
-    "name": "Lose at zero health",
     "recurring": false,
     "conditions": [
       { "type": "player-resource", "resource": "health", "operator": "lessThanOrEqual", "value": 0 }
     ],
     "effects": [ { "type": "lose-game" } ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Lose at zero health" }, "Template": {} } }
 }
 ```
 
@@ -174,7 +173,6 @@ The `resource` value is the resource's id. A missing id, such as `stamina` on a 
 ```json
 {
   "trig0104": { "id": "trig0104", "components": { "TriggerDefinition": {
-    "name": "Leave on the last ferry",
     "recurring": false,
     "conditions": [
       { "type": "story", "query": "The player boards the last ferry out of Gullhaven for good." }
@@ -182,7 +180,7 @@ The `resource` value is the resource's id. A missing id, such as `stamina` on a 
     "effects": [
       { "type": "end-game", "endScope": "players", "othersOutcome": "ended" }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Leave on the last ferry" }, "Template": {} } }
 }
 ```
 

@@ -2,7 +2,7 @@
 title: "Trigger recipes"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-23
 evidence:
   - "Live play logs: scripts with a bare top-level return never ran (431 of 436 scripts in one large world), Oct 2026"
   - "Live play logs: a trigger that pushed 11 effects applied 10; the 11th was lost (same turn) or applied a tick later, Sep and Dec 2026"
@@ -21,11 +21,12 @@ evidence:
   - "Live play on a private production test world (engine v38), round 4, Dec 9, 2026: a never-written flag passed equals false and notEquals true but not equals true"
   - "Live play on a private production test world (engine v38), round 4, Dec 9, 2026: the revive-companion recipe fired in the same turn a trigger set the companion's health to 0 and set it to 10"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: recipe 2 and 3 snippets ran as written (11 pushed writes, 10 applied); the recipe 10 typed trigger granted the trait the same turn the script set the flag; a script read the previous script's storage write the same turn"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
 ---
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
 
-The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](../prod/build.html#starter); use ids from your own world.
+The trigger fields used below are the ones real worlds carry: `name`, `recurring`, `conditions`, `effects`, and `script`. Ids such as `loc00001` come from the [starter world](../prod/build.html#starter); use ids from your own world. The JSON blocks below show a trigger's fields in short form. In a world file the trigger's name goes in a `Name` component next to `TriggerDefinition` (`"Name": { "name": "..." }`), and a `name` left inside `TriggerDefinition` fails on prod and beta since production's December 22 release ([Prod, December 22](../prod/changelog.html#r-manual-c204e3a73bd5)). The [Trigger builder](../builder.html) writes the full record.
 
 ## 1. Wrap every script in a function
 

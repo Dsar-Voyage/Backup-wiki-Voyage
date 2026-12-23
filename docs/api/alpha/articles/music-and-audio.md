@@ -2,7 +2,7 @@
 title: "Music and audio"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-09
+verified: 2026-12-23
 evidence:
   - "Blank-world characterCreationMusic and gameplayMusicSettings on each branch, fetched 2026-12-08"
   - "Validator probes of music settings and the music effects (POST /validate, draft and publish) on prod, beta and alpha, 2026-12-08"
@@ -11,6 +11,7 @@ evidence:
   - "Observed on a production draft, November 2026: music links kept in full when the server shortened image links"
   - "POST /validate, 2026-12-08: a music family and a variant sent as numbers on prod (the validator prints their types), and a second set of 39 guessed field names on a variant and on gameplayMusicSettings on prod and alpha"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: music-track-set Calm set the track and an override that survived a reload; music-track-clear removed the override and left the track; audio not heard"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: the two triggers below with their names in Name, sent without this page's music settings: the name shape was accepted and the only error was gameplay-music.trigger-track-missing, because the tracks were not in that test world; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate."
 ---
 A world's music is two settings in `initialGameState`: `characterCreationMusic` and `gameplayMusicSettings`. Studio shows the same data as the file `settings/audio.json`, and the validator names that file in its messages. Triggers change the music with two effects, `music-track-set` and `music-track-clear`. Creator-provided sound effects and ambience are not supported ([Alpha, July 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1532172901753815161)).
@@ -112,10 +113,10 @@ Then add these two triggers to `entities`:
   "id": "trig0101",
   "components": {
     "TriggerDefinition": {
-      "name": "Harbor music on",
       "conditions": [{ "type": "story", "query": "The player walks out onto the docks" }],
       "effects": [{ "type": "music-track-set", "trackId": "HarborTheme" }]
     },
+    "Name": { "name": "Harbor music on" },
     "Template": {}
   }
 },
@@ -123,10 +124,10 @@ Then add these two triggers to `entities`:
   "id": "trig0102",
   "components": {
     "TriggerDefinition": {
-      "name": "Harbor music off",
       "conditions": [{ "type": "story", "query": "The player leaves the docks" }],
       "effects": [{ "type": "music-track-clear" }]
     },
+    "Name": { "name": "Harbor music off" },
     "Template": {}
   }
 }

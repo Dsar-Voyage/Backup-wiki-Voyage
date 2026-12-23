@@ -2,7 +2,7 @@
 title: "Designing traits"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Validator probes of empty Trait and TraitCategory components on prod, beta and alpha, fetched 2026-12-08"
@@ -17,6 +17,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: player-traits set with a list replaced all traits, remove and list add worked, the condition matched ids not names; a trait rule after character 1,500 was followed; the level-up pool's traits were offered"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the trait chain with its two categories named in Name.name and described in Description.text, draft and publish, 0 errors and 0 warnings; the same chain with name and description inside TraitCategory failed (\"TraitCategory requires Name.\"); subcategories, a maxSelections inside a subcategory (unknown-field warning), an empty traits list and a 501-character Name.name (publish) gave the same answers on all three; Beta patch notes of December 14, 2026 (2.67.0)"
   - "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "How to build trait categories, chains, class paths, story-start gates, level-up picks and trigger-only traits, and what is known about adding and removing traits in play."
 ---
 Traits are the building blocks of a Voyage character. A trait can change skills, attributes and resources, hand out items and abilities, and tell the narrator how the character behaves. This page is about design: how to group traits, chain them, gate them and change them during play. The field list for each record is in [Character creation](../guides/character-creation.md#trait); this page does not repeat it.
@@ -55,11 +56,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0101",
   "components": {
     "Trait": {
-      "name": "Soldier", "description": "You served in the harbor watch.",
       "traitNarrativeEffects": "The character is disciplined and knows drill.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [], "unlockedBy": [], "excludedBy": []
     },
+    "Name": { "name": "Soldier" },
+    "Description": { "text": "You served in the harbor watch." },
     "Template": {}
   }
 },
@@ -67,11 +69,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0102",
   "components": {
     "Trait": {
-      "name": "Watch Sergeant", "description": "You led a squad.",
       "traitNarrativeEffects": "Others in the watch defer to the character.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [], "unlockedBy": ["trat0101"], "excludedBy": []
     },
+    "Name": { "name": "Watch Sergeant" },
+    "Description": { "text": "You led a squad." },
     "Template": {}
   }
 },
@@ -79,11 +82,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0103",
   "components": {
     "Trait": {
-      "name": "Smuggler", "description": "You ran salt past the watch.",
       "traitNarrativeEffects": "The character knows the hidden coves.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [], "unlockedBy": [], "excludedBy": ["trat0101"]
     },
+    "Name": { "name": "Smuggler" },
+    "Description": { "text": "You ran salt past the watch." },
     "Template": {}
   }
 },
@@ -91,11 +95,12 @@ This chain validated at the draft and publish stages on prod, beta and alpha on 
   "id": "trat0104",
   "components": {
     "Trait": {
-      "name": "Veteran", "description": "Unlocked at level 5.",
       "traitNarrativeEffects": "The character has seen real battle.",
-      "skills": [], "attributes": [], "resources": [], "startingItems": [], "abilities": [],
+      "skills": [], "attributes": [], "resources": [], "abilities": [],
       "requirements": [{ "type": "characterLevel", "amount": 5 }], "unlockedBy": [], "excludedBy": []
     },
+    "Name": { "name": "Veteran" },
+    "Description": { "text": "Unlocked at level 5." },
     "Template": {}
   }
 },
@@ -151,10 +156,11 @@ The [`player-traits` effect](../effects.html#e-player-traits) takes `add`, `remo
   "id": "trig0301",
   "components": {
     "TriggerDefinition": {
-      "name": "Mark", "recurring": false,
+      "recurring": false,
       "conditions": [{ "type": "action-text", "operator": "contains", "value": "drink the tide" }],
       "effects": [{ "type": "player-traits", "operator": "add", "value": "trat0105" }]
     },
+    "Name": { "name": "Mark" },
     "Template": {}
   }
 },
@@ -162,13 +168,14 @@ The [`player-traits` effect](../effects.html#e-player-traits) takes `add`, `remo
   "id": "trig0302",
   "components": {
     "TriggerDefinition": {
-      "name": "Unmark", "recurring": true,
+      "recurring": true,
       "conditions": [
         { "type": "player-traits", "operator": "contains", "value": "trat0105" },
         { "type": "action-text", "operator": "contains", "value": "wash away" }
       ],
       "effects": [{ "type": "player-traits", "operator": "remove", "value": "trat0105" }]
     },
+    "Name": { "name": "Unmark" },
     "Template": {}
   }
 },
@@ -176,10 +183,11 @@ The [`player-traits` effect](../effects.html#e-player-traits) takes `add`, `remo
   "id": "trig0303",
   "components": {
     "TriggerDefinition": {
-      "name": "Set all", "recurring": false,
+      "recurring": false,
       "conditions": [{ "type": "read-boolean", "key": "reset", "operator": "equals", "value": true }],
       "effects": [{ "type": "player-traits", "operator": "set", "value": ["trat0001", "trat0105"] }]
     },
+    "Name": { "name": "Set all" },
     "Template": {}
   }
 }

@@ -2,7 +2,7 @@
 title: "Narrative events"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), narrative event title in components.Name.name"
   - "Official draft validator, empty NarrativeEvent component on a blank world, each branch"
@@ -15,6 +15,7 @@ evidence:
   - "Live play on a private production test world (engine v38), Dec 8-9, 2026: a recurring trigger restarted a completed event; a one-time trigger did not; an event with a story completion check started and completed on the same turn (turnsActive 1 of 2)"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: narrative-event-status read the state from before that turn's changes; events completed after 0 to 2 turns; two starts in one trigger started neither; an event's onCompleteEffects started the next event the same turn; a narrative-event Next Step showed with an Open active quest button and outlived the event; a quest completed with its event"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the minimal-record probes repeated with the title in Name.name, the old title field, a record without Name, targetTurns as a string, completionCondition and Order; the complete example at draft and publish, 0 errors and 0 warnings on all three; Beta patch notes of December 14, 2026 (2.67.0)"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends."
 ---
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
@@ -134,7 +135,7 @@ This validated with no errors or warnings at the draft and publish stages on pro
     "onCompleteEffects": []
   }, "Name": { "name": "Boats Go Out Again" }, "Template": {} } },
   "ques0002": { "id": "ques0002", "components": { "Quest": {
-    "name": "Weather the Grey Tide", "questSource": "npc00001", "questLocation": "loc00001",
+    "questSource": "npc00001", "questLocation": "loc00001",
     "creationTick": 0, "detailType": "basic", "status": "hidden",
     "mainObjective": "Help Gullhaven through the Grey Tide.",
     "completionCondition": { "type": "narrative-event-completed", "eventId": "evnt0001" },
@@ -142,9 +143,9 @@ This validated with no errors or warnings at the draft and publish stages on pro
     "onCompleteEffects": [
       { "type": "narrative-event-start", "eventId": "evnt0002" }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Weather the Grey Tide" }, "Template": {} } },
   "trig0002": { "id": "trig0002", "components": { "TriggerDefinition": {
-    "name": "Grey Tide begins", "recurring": false,
+    "recurring": false,
     "conditions": [
       { "type": "story", "query": "The sea around Gullhaven turns grey." }
     ],
@@ -153,9 +154,9 @@ This validated with no errors or warnings at the draft and publish stages on pro
       { "type": "quest-accept", "operator": "set", "value": "ques0002" },
       { "type": "quest-next-step-set", "questId": "ques0002", "text": "Stay with the fishers until the sea clears.", "source": "narrative-event" }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Grey Tide begins" }, "Template": {} } },
   "trig0003": { "id": "trig0003", "components": { "TriggerDefinition": {
-    "name": "Empty nets", "recurring": true,
+    "recurring": true,
     "conditions": [
       { "type": "narrative-event-status", "eventId": "evnt0001", "operator": "equals", "value": "active" },
       { "type": "story", "query": "The player casts a net into the sea." }
@@ -163,7 +164,7 @@ This validated with no errors or warnings at the draft and publish stages on pro
     "effects": [
       { "type": "story", "instruction": "The net comes up empty and grey with silt." }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Empty nets" }, "Template": {} } }
 }
 ```
 

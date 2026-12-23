@@ -9,7 +9,7 @@ import re
 
 from urllib.parse import unquote, urlsplit
 
-from wiki_common import BRANCHES, required_issues, template_required, template_rule
+from wiki_common import BRANCHES, omitted_by_starter, required_issues, template_required, template_rule
 from reference import EVIDENCE, classify, dates_in, plain
 
 # Version metadata settings: a .json file each, no .md (no community note covers them).
@@ -358,10 +358,12 @@ def world_schema(site, b, site_url, hosts):
         for path, info in sorted(((survey.get('components') or {}).get(name) or {}).items()):
             insert(node, path, info)
         req = []
+        omitted = omitted_by_starter(data['starter'], name)
         for issue in required:
             m = re.search(r'components\.' + re.escape(name) + r'\.(\w+)$', str(issue.get('path', '')))
             if m:
-                req.append(m[1])
+                if not omitted(m[1]):
+                    req.append(m[1])
                 field = node.setdefault('properties', {}).setdefault(m[1], {})
                 t = expected_type(issue.get('message'))
                 if t:

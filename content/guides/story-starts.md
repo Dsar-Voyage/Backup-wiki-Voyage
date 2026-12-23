@@ -2,7 +2,7 @@
 title: "Story starts and openings"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Validator probe of an empty StoryStart component and the blank world's Random start on prod, beta and alpha, fetched 2026-12-08"
   - "POST /validate on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: allowPlayerInput true, false and a string; a Write Your Own start with empty storyStart text; two starts with isDefault true; authoredOpening without sceneNPCs, with a missing NPC, with a locationOpenings entry outside locations, with empty text, and the full example on this page; a story-start setup trigger; a story-start condition naming a start by name; a start with empty locations"
@@ -13,6 +13,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: a start with a default text and a location opening showed only the location opening; story-start by id fired at tick 0, by name never; the default start was listed second"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the three starts on this page (the third with its trigger) validated at draft and publish on prod and beta with 0 errors and 0 warnings and failed on alpha (\"StoryStart requires Name.\", \"StoryStart requires Description.\"); the alpha versions with Name, Description and StartingItems validated on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at ...StoryStart...name\")"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most."
 ---
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
@@ -21,18 +22,18 @@ Traits, premade characters and the character creator are covered in [Character c
 
 ## What a story start holds
 
-A story start is an entity with a `StoryStart` component and `"Template": {}`, like every world definition ([StoryStart record](../prod/records/StoryStart.html)). The validator requires the first five fields below on all three branches. On alpha (compatibility revision 11, December 15, 2026), `name` and `description` live in the `Name` and `Description` components and `startingItems` in a `StartingItems` component; see [On alpha: Name, Description and StartingItems](#on-alpha-name-description-and-startingitems). Prod and beta (revision 9) keep them in `StoryStart`, as in the table and examples below.
+A story start is an entity with a `StoryStart` component and `"Template": {}`, like every world definition ([StoryStart record](../prod/records/StoryStart.html)). The validator requires the first five fields below on all three branches. The name, description and starting items sit in their own components on the same entity; see [Name, Description and StartingItems](#name-description-and-startingitems).
 
 | Field | Required | What the evidence says |
 | --- | --- | --- |
-| `name` | yes | Shown to the player. The name `Write Your Own` is reserved (see below). |
-| `description` | yes | The one-line pitch on the Story Start screen. |
+| `Name.name` | yes | Shown to the player. The name `Write Your Own` is reserved (see below). |
+| `Description.text` | yes | The one-line pitch on the Story Start screen. |
 | `storyStart` | yes | Guidance for the opening the AI writes. The blank world's `Random` start uses it as instructions ("Generate a story start appropriate to the player's chosen traits ..."). An empty string validated in a `Write Your Own` start. |
 | `locations` | yes | Location ids. An empty list validates; see [the pitfalls](#pitfalls). |
 | `locationAreas` | yes | Area ids. |
 | `startingQuests` | no | Quest ids offered at the opening. |
 | `startingPartyNPCs` | no | NPC ids who start in the party. |
-| `startingItems` | no | `[{ "item": id, "quantity": number }]`. |
+| `StartingItems.items` | no | `[{ "item": id, "quantity": number }]`. |
 | `isDefault` | no | A boolean. The blank world's `Random` start has `false`. |
 | `questGenerationGuidance` | no | A string. No source says how it differs from the world-wide `storySettings.questGenerationGuidance`. |
 | `authoredOpening` | no | A fixed opening; see [Fixed openings](#fixed-openings). |
@@ -72,114 +73,7 @@ Two warnings from our tests belong here. A trigger gated on `game-tick` = 0 once
 
 Unlike most links in a start, these two are errors, so a broken fixed opening blocks both a draft save and a publish.
 
-This start, with the starter world's records, validated at the draft and publish stages on prod, beta and alpha on 2026-12-09, and on prod and beta again on 2026-12-15 (alpha needs [its own shape](#on-alpha-name-description-and-startingitems)):
-
-```json
-"strt0002": {
-  "id": "strt0002",
-  "components": {
-    "StoryStart": {
-      "name": "Fixed opening",
-      "description": "You arrive in Gullhaven by boat.",
-      "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"],
-      "startingPartyNPCs": ["npc00001"],
-      "startingItems": [{ "item": "item0001", "quantity": 1 }],
-      "isDefault": true,
-      "questGenerationGuidance": "Start quests from harbor trouble.",
-      "authoredOpening": {
-        "text": "The ferry bumps the dock. Mara Venn waves from the pier.",
-        "sceneNPCs": ["npc00001"],
-        "locationOpenings": [
-          { "location": "loc00001", "text": "Gulls scream over Gullhaven's stilts." }
-        ]
-      }
-    },
-    "Template": {}
-  }
-}
-```
-
-Validation shows the record is well formed. We have not yet played a fixed opening, so we can't say how `sceneNPCs` and `locationOpenings` look on screen, or whether the `storyStart` text is still used when a fixed opening is present.
-
-## Write Your Own and allowPlayerInput
-
-A start named `Write Your Own` lets the host type their own opening instructions, up to 8,000 characters, and pick a starting location when the start lists more than one ([Prod, August 24](../prod/changelog.html#r-1541504917217484951)). Games show it only when the world defines it; worlds with no story starts fall back to Quick Play, and new Studio worlds include the option by default ([Alpha, August 19](../alpha/changelog.html#r-1539765243918684195)). The blank world made through the API has only the `Random` start.
-
-The alpha note of [August 18](../alpha/changelog.html#r-1539402429798293524) adds that creators customize this start by defining a story start named `Write Your Own`, that its `locations` supply the location `name` and `basicInfo` values, and that `allowPlayerInput` "is applied automatically". The validator knows the field on all three branches: `true` and `false` validated with no warning, and a string failed with "Expecting boolean". No source says what `allowPlayerInput` does on a start with another name, and we have not tested it.
-
-This minimal start validated at the draft and publish stages on prod, beta and alpha on 2026-12-09, and on prod and beta again on 2026-12-15:
-
-```json
-"strt0003": {
-  "id": "strt0003",
-  "components": {
-    "StoryStart": {
-      "name": "Write Your Own",
-      "description": "Describe your own opening.",
-      "storyStart": "",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"]
-    },
-    "Template": {}
-  }
-}
-```
-
-An unfinished Write Your Own opening in an official public lobby no longer replaces the last valid shared opening ([Alpha, September 29](../alpha/changelog.html#r-1554678793690550272)).
-
-## The default start
-
-`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default is not settled: in one round 6 test, the default start was listed second, after another start, and we could not read whether it was preselected.
-
-## Different setup for each start
-
-Triggers can check which start a game began from with the [`story-start` condition](../conditions.html#c-story-start) ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Use the start's id. A start's name drew `game-state.invariant.invalid-reference` ("references missing story-starts") on all three branches.
-
-This start and trigger validated at the draft and publish stages on prod, beta and alpha on 2026-12-09, and on prod and beta again on 2026-12-15. The trigger takes the starter item away, sets a flag other triggers can read, and adds a story note:
-
-```json
-"strt0004": {
-  "id": "strt0004",
-  "components": {
-    "StoryStart": {
-      "name": "Shipwrecked",
-      "description": "You wash up on the docks with nothing.",
-      "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"]
-    },
-    "Template": {}
-  }
-},
-"trig0101": {
-  "id": "trig0101",
-  "components": {
-    "TriggerDefinition": {
-      "name": "Shipwrecked setup",
-      "recurring": false,
-      "conditions": [
-        { "type": "story-start", "operator": "equals", "value": "strt0004" }
-      ],
-      "effects": [
-        { "type": "item-remove", "item": "item0001", "quantity": 1 },
-        { "type": "write-boolean", "key": "shipwrecked", "operator": "set", "value": true },
-        { "type": "story", "instruction": "The player character lost everything in the wreck and owns nothing yet." }
-      ]
-    },
-    "Template": {}
-  }
-}
-```
-
-Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in [Beta, May 13](../beta/changelog.html#r-1504211243676733490). In round 6 tests on prod (December 2026), a state-phase `story-start` trigger with the start's id fired at tick 0, the opening, in two different starts. The same trigger written with the start's name never fired.
-
-Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See [Designing traits](../guides/designing-traits.md#gating-by-story-start).
-
-## On alpha: Name, Description and StartingItems
-
-On December 15, 2026 alpha's agent guide and validator (compatibility revision 11) wanted a story start's name in `Name.name`, its description in `Description.text` and its starting items in `StartingItems.items`. Every other field stays in `StoryStart`. The three starts above failed on alpha with "StoryStart requires Name." and "StoryStart requires Description." (`game-state.entity.invariant`) plus unknown-field warnings. These alpha versions validated on alpha at the draft and publish stages with 0 errors and 0 warnings (the third together with the trigger `trig0101` above, unchanged), and failed on prod and beta, where `StoryStart` still requires `name` and `description`:
+This start, with the starter world's records, validated at the draft and publish stages on prod, beta and alpha on 2026-12-23:
 
 ```json
 "strt0002": {
@@ -205,7 +99,20 @@ On December 15, 2026 alpha's agent guide and validator (compatibility revision 1
     "StartingItems": { "items": [{ "item": "item0001", "quantity": 1 }] },
     "Template": {}
   }
-},
+}
+```
+
+Validation shows the record is well formed. We have not yet played a fixed opening, so we can't say how `sceneNPCs` and `locationOpenings` look on screen, or whether the `storyStart` text is still used when a fixed opening is present.
+
+## Write Your Own and allowPlayerInput
+
+A start named `Write Your Own` lets the host type their own opening instructions, up to 8,000 characters, and pick a starting location when the start lists more than one ([Prod, August 24](../prod/changelog.html#r-1541504917217484951)). Games show it only when the world defines it; worlds with no story starts fall back to Quick Play, and new Studio worlds include the option by default ([Alpha, August 19](../alpha/changelog.html#r-1539765243918684195)). The blank world made through the API has only the `Random` start.
+
+The alpha note of [August 18](../alpha/changelog.html#r-1539402429798293524) adds that creators customize this start by defining a story start named `Write Your Own`, that its `locations` supply the location `name` and `basicInfo` values, and that `allowPlayerInput` "is applied automatically". The validator knows the field on all three branches: `true` and `false` validated with no warning, and a string failed with "Expecting boolean". No source says what `allowPlayerInput` does on a start with another name, and we have not tested it.
+
+This minimal start validated at the draft and publish stages on prod, beta and alpha on 2026-12-23:
+
+```json
 "strt0003": {
   "id": "strt0003",
   "components": {
@@ -218,7 +125,22 @@ On December 15, 2026 alpha's agent guide and validator (compatibility revision 1
     "Description": { "text": "Describe your own opening." },
     "Template": {}
   }
-},
+}
+```
+
+An unfinished Write Your Own opening in an official public lobby no longer replaces the last valid shared opening ([Alpha, September 29](../alpha/changelog.html#r-1554678793690550272)).
+
+## The default start
+
+`isDefault` marks the default start. Studio keeps a default: deleting the default start from its open form now picks a new one ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). The validator does not: two starts with `isDefault: true` validated with no diagnostic on all three branches. Keep exactly one. What the setup screen does with the default is not settled: in one round 6 test, the default start was listed second, after another start, and we could not read whether it was preselected.
+
+## Different setup for each start
+
+Triggers can check which start a game began from with the [`story-start` condition](../conditions.html#c-story-start) ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Use the start's id. A start's name drew `game-state.invariant.invalid-reference` ("references missing story-starts") on all three branches.
+
+This start and trigger validated at the draft and publish stages on prod, beta and alpha on 2026-12-23. The trigger takes the starter item away, sets a flag other triggers can read, and adds a story note:
+
+```json
 "strt0004": {
   "id": "strt0004",
   "components": {
@@ -231,10 +153,36 @@ On December 15, 2026 alpha's agent guide and validator (compatibility revision 1
     "Description": { "text": "You wash up on the docks with nothing." },
     "Template": {}
   }
+},
+"trig0101": {
+  "id": "trig0101",
+  "components": {
+    "TriggerDefinition": {
+      "recurring": false,
+      "conditions": [
+        { "type": "story-start", "operator": "equals", "value": "strt0004" }
+      ],
+      "effects": [
+        { "type": "item-remove", "item": "item0001", "quantity": 1 },
+        { "type": "write-boolean", "key": "shipwrecked", "operator": "set", "value": true },
+        { "type": "story", "instruction": "The player character lost everything in the wreck and owns nothing yet." }
+      ]
+    },
+    "Name": { "name": "Shipwrecked setup" },
+    "Template": {}
+  }
 }
 ```
 
-Validation shows these records are well formed. We have not played a start in this shape on alpha. The blank world's `Random` start reads the same way on alpha. See [Record names live in Name and Description](../guides/save-a-world.md#record-names-live-in-name-and-description) for the other records that moved.
+Removing starting items once left broken "x0" or "x-1" stacks; that was fixed in [Beta, May 13](../beta/changelog.html#r-1504211243676733490). In round 6 tests on prod (December 2026), a state-phase `story-start` trigger with the start's id fired at tick 0, the opening, in two different starts. The same trigger written with the start's name never fired.
+
+Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` and `excludedBy` accept story start ids. See [Designing traits](../guides/designing-traits.md#gating-by-story-start).
+
+## Name, Description and StartingItems
+
+A start keeps its name in `Name.name`, its description in `Description.text` and its starting items in `StartingItems.items`. Every other field stays in `StoryStart`. Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](../prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. On prod and beta a start with `name` and `description` still inside `StoryStart` fails with "StoryStart requires Name." and "StoryStart requires Description." (`game-state.entity.invariant`) plus unknown-field warnings. On alpha (revision 30, December 23) the same record validated with only the unknown-field warnings, so read the warnings there: they say the old fields may have no effect. An old `startingItems` list inside `StoryStart` is only a warning on every branch.
+
+Validation shows these records are well formed. We have not played a start in this layout. See [Record names live in Name and Description](../guides/save-a-world.md#record-names-live-in-name-and-description) for the other records that moved.
 
 ## Premade characters and the start
 
@@ -260,7 +208,7 @@ A generated opening differs from game to game. A fixed opening is the same every
 
 ## Branch differences
 
-The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. All three branches now store places in the v39 layout (alpha and beta since December 9, [Beta, December 9](../beta/changelog.html#r-1580385377896636456); production since December 15). That changed how the referenced locations and areas are stored, not the start itself. On December 15, 2026 the start itself differed on alpha only: alpha (revision 11) keeps the name, description and starting items in `Name`, `Description` and `StartingItems` ([above](#on-alpha-name-description-and-startingitems)), while prod and beta (revision 9) keep them in `StoryStart`. Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
+The fields, the required list and every validator answer on this page were the same on prod, beta and alpha on 2026-12-09. All three branches now store places in the v39 layout (alpha and beta since December 9, [Beta, December 9](../beta/changelog.html#r-1580385377896636456); production since December 15). That changed how the referenced locations and areas are stored. The start's own name, description and starting items moved to components on alpha by December 15, on beta on December 21 and on production on December 22 ([above](#name-description-and-startingitems)). Features reached the branches on different dates: fixed openings on alpha November 16 and prod November 17-19; Write Your Own on alpha August 18, beta August 20 and prod August 24; `story-start` conditions on alpha October 14, beta October 16 and prod October 19.
 
 ## Not yet tested in play
 
@@ -270,7 +218,7 @@ The fields, the required list and every validator answer on this page were the s
 
 ## Summary
 
-- A story start needs `name`, `description`, `storyStart`, `locations` and `locationAreas`, plus `"Template": {}`. On alpha the name, description and starting items go in `Name`, `Description` and `StartingItems`. Up to 101 starts, 8,000 characters each at publish, counted over the whole record.
+- A story start needs `Name.name`, `Description.text`, `storyStart`, `locations` and `locationAreas`, plus `"Template": {}`. Starting items go in `StartingItems.items`. Up to 101 starts, 8,000 characters each at publish, counted over the whole record.
 - The opening is turn 0. A hidden quest listed in `startingQuests` is offered, and starting items arrive equipped. The notes say story-start setup runs after the opening narration.
 - `authoredOpening` needs `text` and `sceneNPCs`. A missing scene NPC, or an opening for a location not in `locations`, is a validation error.
 - A start named `Write Your Own` lets the host type the opening. `allowPlayerInput` is a known boolean field; what it does elsewhere is untested.

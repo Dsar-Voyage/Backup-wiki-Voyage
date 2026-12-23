@@ -2,7 +2,7 @@
 title: "Advanced narrator techniques"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Marker tests on a private production test world (engine v38), round 3, Dec 9, 2026: a new generateStory section's marker appeared in 5 of 13 replies; an unknown task's marker never appeared"
   - "Test worlds, Sep-Dec 2026: game-mode text overriding a world-wide rule; a standing story rule beating a contradicting trigger note; record wording beating a narrator rule (a pet name on 12 of 14 turns, then 0 of 14 after it was removed from about 165 records); region text beating an encounter rule; a rule at the end of the story instructions holding better than the same rule in the middle"
@@ -13,6 +13,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog, linked where used"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: the party-realm condition matched ids; with newSkillGenerationEnabled false only authored skills were offered"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), long world instructions no longer lose middle sections"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "Steering the narrator past the basics: which instruction wins when two disagree, routing rules by place, realm and time, limiting what the game invents, and which popular tricks are still untested."
 ---
 The basic guides cover where instructions go and how to word them. This page is about the harder cases: two instructions that disagree, rules that should apply only in one place, and keeping the game from inventing things your world doesn't allow. Each technique is marked with how much evidence it has. Where we have none, the page says so instead of guessing.
@@ -56,7 +57,6 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
   "id": "trig0301",
   "components": {
     "TriggerDefinition": {
-      "name": "Coast rules",
       "recurring": true,
       "conditions": [
         { "type": "party-region", "operator": "equals", "value": "regn0001" }
@@ -65,6 +65,7 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
         { "type": "story", "instruction": "On the Saltmarsh Coast the tide decides travel: the mudflats flood at night and the causeway is under water." }
       ]
     },
+    "Name": { "name": "Coast rules" },
     "Template": {}
   }
 },
@@ -72,7 +73,6 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
   "id": "trig0302",
   "components": {
     "TriggerDefinition": {
-      "name": "Inn after dark",
       "recurring": true,
       "conditions": [
         { "type": "party-location", "operator": "equals", "value": "loc00001" },
@@ -82,6 +82,7 @@ A trigger with a `party-location`, `party-region` or `party-realm` condition and
         { "type": "story", "instruction": "At night Gullhaven's inn is crowded with sailors and the innkeeper keeps the back door barred." }
       ]
     },
+    "Name": { "name": "Inn after dark" },
     "Template": {}
   }
 }

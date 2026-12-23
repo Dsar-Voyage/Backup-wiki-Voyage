@@ -2,7 +2,7 @@
 title: "Realms: parallel worlds and realm travel"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "POST /validate on prod, beta and alpha, 2026-12-15 (prod and beta at v39 compatibility revision 9, alpha at revision 11), inside the full starter world: the v39 second realm (realm, region, location and area) alone, with the realm-travel trigger and with the per-realm story trigger was valid with 0 errors and 0 warnings at draft and publish on all three (18 runs); the v38 second realm failed at draft on all three (25 errors, among them Expecting EmptyPlaceRole and Realm requires Place); probes at draft gave the same answers on all three: party-realm given a region id and a realm name (invalid-reference warnings), an instructions field on Realm (Expecting EmptyPlaceRole), a region with no parentRealm (place-parent warning) and with a missing parentRealm (two errors); nothing was saved"
   - "Official agent guide for each branch (component table: Realm, Region, Location, Area), fetched 2026-12-08"
@@ -16,6 +16,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: party-realm alone changed the realm but kept the party in a region of the old realm; the party-realm condition matched the realm id"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "How realms sit above regions, how a world holds several of them, how players discover and travel between them, and what you can and cannot steer per realm."
 ---
 A realm is the top level of a Voyage map. A world can hold several realms side by side: a mortal world and a spirit world, two planets, a city above and the tunnels below. Each realm holds its own regions, and players discover and travel between them. This page covers how realms link to the rest of the map, what the validator accepts, what the patch notes promise about realm travel, and what we have tested.
@@ -178,7 +179,6 @@ Triggers can move the party with [`party-realm`](../effects.html#e-party-realm) 
   "id": "trig0201",
   "components": {
     "TriggerDefinition": {
-      "name": "Through the sea door",
       "recurring": true,
       "conditions": [
         { "type": "party-location", "operator": "equals", "value": "loc00001" },
@@ -192,6 +192,7 @@ Triggers can move the party with [`party-realm`](../effects.html#e-party-realm) 
         { "type": "party-area", "operator": "set", "value": "area0003" }
       ]
     },
+    "Name": { "name": "Through the sea door" },
     "Template": {}
   }
 }
@@ -211,7 +212,6 @@ A realm has no instructions field, so per-realm behavior comes from triggers and
   "id": "trig0202",
   "components": {
     "TriggerDefinition": {
-      "name": "Far Reach rules",
       "recurring": true,
       "conditions": [
         { "type": "party-realm", "operator": "equals", "value": "realm002" }
@@ -220,6 +220,7 @@ A realm has no instructions field, so per-realm behavior comes from triggers and
         { "type": "story", "instruction": "In the Far Reach there is no sun; light comes only from glowing moss." }
       ]
     },
+    "Name": { "name": "Far Reach rules" },
     "Template": {}
   }
 }

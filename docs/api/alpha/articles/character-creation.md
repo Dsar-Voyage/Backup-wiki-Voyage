@@ -2,7 +2,7 @@
 title: "Character creation"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-15
+verified: 2026-12-23
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08"
@@ -18,6 +18,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: with premadeCustomizationEnabled false the premade offered only Choose; startingPartyNPCs and startingItems of the start arrived"
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the story start example in the prod shape (valid on prod and beta at draft and publish, invalid on alpha: \"StoryStart requires Name.\", \"StoryStart requires Description.\") and in the alpha shape with Name, Description and StartingItems (valid on alpha, invalid on prod and beta); trait categories with name and description in Name and Description; Beta patch notes of December 14, 2026 (2.67.0)"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "What a player goes through when starting a game, and the settings and records a world author uses to shape it."
 ---
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
@@ -60,16 +61,16 @@ A [`Trait`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Trait.
 
 | Field | Shape |
 | --- | --- |
-| `name`, `description`, `traitNarrativeEffects` | strings |
+| `Name.name`, `Description.text` (their own components), `traitNarrativeEffects` | strings |
 | `skills` | `[{ "skill": id, "modifier": number }]`; see [Skill records](skill-checks.md#skill-records) |
 | `attributes` | `[{ "attribute": name, "modifier": number }]` |
 | `resources` | `[{ "resource": id, "modifier": number }]`; see [Resources](progression.md#resources) |
-| `startingItems` | `[{ "item": id, "quantity": number }]`; see [How items reach a character](items.md#how-items-reach-a-character) |
+| `StartingItems.items` (its own component, optional) | `[{ "item": id, "quantity": number }]`; see [How items reach a character](items.md#how-items-reach-a-character) |
 | `abilities` | ability ids; see [Abilities](progression.md#abilities) |
 | `requirements` | `{ "type": "resource" \| "attribute" \| "skill" \| "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }` |
 | `unlockedBy`, `excludedBy` | trait ids or story start ids |
 
-`resistances` and `vulnerabilities` are optional fields that the validator also accepts.
+An optional `DamageAffinities` component takes `vulnerabilities`, `resistances` and `immunities` (lists of damage types). Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. The old fields inside `Trait` now draw an unknown-field warning, and a trait without `Name` and `Description` fails on prod and beta.
 
 `unlockedBy` and `excludedBy` make one trait depend on earlier choices. The creator shows options based on those choices and uses the same rules when it randomizes ([Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)). You can also unlock or exclude traits by the chosen story start ([Prod, September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636)). The validator lists both trait and story start ids as allowed values. We saw the creator enforce `unlockedBy` in October 2026: picking one trait hid every trait whose `unlockedBy` did not include it.
 
@@ -96,43 +97,18 @@ A [`PremadeCharacter`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/rec
 
 ### StoryStart
 
-A [`StoryStart`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/StoryStart.html) is an opening the player picks. It requires `name`, `description`, `storyStart`, `locations` (location ids) and `locationAreas` (area ids). It also accepts these fields:
+A [`StoryStart`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/StoryStart.html) is an opening the player picks. It requires `Name.name`, `Description.text`, and in `StoryStart` `storyStart`, `locations` (location ids) and `locationAreas` (area ids). It also accepts these fields:
 
 - `startingQuests`: quest ids.
 - `startingPartyNPCs`: NPC ids.
-- `startingItems`: `{ item, quantity }` entries.
+- `StartingItems.items` (its own component): `{ item, quantity }` entries.
 - `isDefault`: a boolean.
 - `questGenerationGuidance`: a string.
 - `authoredOpening`: a fixed opening (described below).
 
 `storyStart` is guidance for the opening the AI writes. The blank world's own `Random` start uses it that way. A story start holds up to 8,000 characters at publish ([Beta, June 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1517269517967823010)); the validator counts the whole StoryStart record as JSON, so the text itself gets a little less (see [Limits](limits.md#text-fields)), and a world can have up to 101 starts ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
 
-To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, and `locationOpenings` adds a separate text for each starting location ([Alpha, November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572046889065644044)). Players read that prose as written, and everyone in the party sees the same opening ([Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577)). This start validated at draft and publish on prod and beta on December 15, 2026:
-
-```json
-"strt0001": {
-  "id": "strt0001",
-  "components": {
-    "StoryStart": {
-      "name": "Arrival",
-      "description": "You arrive in Gullhaven by boat.",
-      "storyStart": "The ferry bumps against the dock as gulls scream overhead.",
-      "locations": ["loc00001"],
-      "locationAreas": ["area0001"],
-      "startingQuests": ["ques0001"],
-      "isDefault": true,
-      "authoredOpening": {
-        "text": "The ferry bumps the dock.",
-        "sceneNPCs": ["npc00001"],
-        "locationOpenings": [{ "location": "loc00001", "text": "Gulls scream overhead." }]
-      }
-    },
-    "Template": {}
-  }
-}
-```
-
-**On alpha (revision 11)** the start's name and description moved to `Name.name` and `Description.text`, and starting items to a `StartingItems` component (`{ "items": [...] }`). The start above failed on alpha with "StoryStart requires Name." and "StoryStart requires Description." This version validated on alpha at draft and publish on December 15, 2026, and failed on prod and beta, where `StoryStart` still needs `name` and `description`:
+To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, and `locationOpenings` adds a separate text for each starting location ([Alpha, November 16](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1572046889065644044)). Players read that prose as written, and everyone in the party sees the same opening ([Prod, November 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1573098564966547577)). This start validated at draft and publish on prod, beta and alpha on December 23, 2026:
 
 ```json
 "strt0001": {
@@ -156,6 +132,8 @@ To skip generation, add `authoredOpening`. It requires `text` and `sceneNPCs`, a
   }
 }
 ```
+
+The name and description sit in the `Name` and `Description` components, and starting items in `StartingItems` (`{ "items": [...] }`). Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. See [Story starts](story-starts.md#name-description-and-startingitems).
 
 A start named `Write Your Own` is reserved. It lets the host type their own opening instructions of up to 8,000 characters and pick a starting location from its `locations` ([Alpha, August 18](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1539402429798293524); [Prod, August 24](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541504917217484951)). Games show it only when the world defines it ([Alpha, August 19](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1539765243918684195)).
 
@@ -181,14 +159,14 @@ To test a trait or start, run [Studio AI Playtests](ai-playtests.md) with `trait
 
 ## Branch differences
 
-Traits and premades have the same required fields on prod, beta and alpha. Trait categories keep their name and description in `Name` and `Description` on all three since 2.67. Story starts differ: on alpha (compatibility revision 11, December 15, 2026) a start keeps its name, description and starting items in `Name`, `Description` and `StartingItems`, while prod and beta (revision 9) keep them in `StoryStart`. The blank-world settings above are identical on all three. All three run Voyage version 39 (alpha and beta since December 9, [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); production since December 15). Alpha shows creator changes first, such as the December 7 setup overview.
+Traits and premades have the same required fields on prod, beta and alpha. Trait categories keep their name and description in `Name` and `Description` on all three since 2.67. Traits and story starts keep their name, description and starting items in `Name`, `Description` and `StartingItems` on all three since production's December 22 release. The blank-world settings above are identical on all three. All three run Voyage version 39 (alpha and beta since December 9, [Beta, December 9](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-1580385377896636456); production since December 15). Alpha shows creator changes first, such as the December 7 setup overview.
 
 ## Summary
 
 - `customizationEnabled` and `premadeCustomizationEnabled` decide whether players build their own character and whether they can change your premades.
 - Traits live in trait categories, and the creator shows them in your order. `unlockedBy` and `excludedBy` accept trait ids and story start ids.
 - A premade needs `name`, `gender` and `description`. Its `attributes` must stay within `maxStartingAttribute`, and its `traits` and `replacesNpc` links are not checked.
-- A story start needs `name`, `description`, `storyStart`, `locations` and `locationAreas` (on alpha the name and description go in `Name` and `Description`). A trait category's name goes in `Name` on every branch. `authoredOpening` replaces the generated opening with fixed text.
+- A story start needs `Name.name`, `Description.text`, `storyStart`, `locations` and `locationAreas`. A trait category's name goes in `Name` on every branch. `authoredOpening` replaces the generated opening with fixed text.
 - Save new traits before a premade that lists them, and keep the key rules early in narrative effects.
 
 **Read more:** [Story starts and openings](story-starts.md), [Designing traits](designing-traits.md), [Building and saving a world](save-a-world.md), [Working with the v38 entity format](v38-entities.md), [Skill checks, success tiers and skills](skill-checks.md), [Levels, XP, abilities and resources](progression.md), [Items](items.md), [Game modes and difficulty](game-modes.md), [Limits](limits.md), [Troubleshooting](troubleshooting.md).

@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2695,
-    "validator": 3092,
+    "validator": 3112,
     "official": 939,
     "patch": 307,
     "survey": 186,
@@ -26866,6 +26866,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/save-a-world.html",
+      "item": "save-a-world",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/safe-saves.html",
       "item": "safe-saves",
       "section": "Evidence",
@@ -27581,6 +27592,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/first-world.html",
+      "item": "first-world",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/advanced-narrator-techniques.html",
       "item": "advanced-narrator-techniques",
       "section": "Evidence",
@@ -27675,6 +27697,17 @@
       "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), long world instructions no longer lose middle sections",
       "evidence": "patch",
       "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/advanced-narrator-techniques.html",
+      "item": "advanced-narrator-techniques",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -27911,6 +27944,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/character-creation.html",
+      "item": "character-creation",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/contributing.html",
       "item": "contributing",
       "section": "Evidence",
@@ -28082,6 +28126,17 @@
       "text": "POST /validate, prod, beta and alpha, draft and publish, 2026-12-15: traits counted 1,750,001 characters fail at publish with game-state.limit.traits (\"Traits exceeds the 1,750,000 character limit by 1 character\", path $.traits) and pass at draft, where the limit is 2,625,000; the count is the JSON of all Trait components keyed by trait id (see Limits)",
       "evidence": "validator",
       "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/designing-traits.html",
+      "item": "designing-traits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -28483,6 +28538,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/game-modes.html",
       "item": "game-modes",
       "section": "Evidence",
@@ -28610,6 +28676,17 @@
       "text": "POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the two-mode example below with name and description inside GameMode was valid on prod and beta and failed on alpha (4 errors, \"GameMode requires Name.\" and \"GameMode requires Description.\", game-state.entity.invariant, plus 4 unknown-field warnings); with them in Name.name and Description.text it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at entities.mode0001.components.GameMode.0.0.name\"); on alpha a 121-character Name.name and a 501-character Description.text failed at publish only, 120 and 500 passed; nothing was saved",
       "evidence": "validator",
       "date": "2026-12-16",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/game-modes.html",
+      "item": "game-modes",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -28764,6 +28841,17 @@
       "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the shop and the reward records with the event title in Name.name, draft and publish, 0 errors and 0 warnings; the event with the old title field failed (\"NarrativeEvent requires Name.\"); a skill's StartingItems component with a missing item id drew the invalid-reference warning",
       "evidence": "validator",
       "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/items.html",
+      "item": "items",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -29127,6 +29215,17 @@
       "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the minimal-record probes repeated with the title in Name.name, the old title field, a record without Name, targetTurns as a string, completionCondition and Order; the complete example at draft and publish, 0 errors and 0 warnings on all three; Beta patch notes of December 14, 2026 (2.67.0)",
       "evidence": "validator",
       "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/narrative-events.html",
+      "item": "narrative-events",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -29517,6 +29616,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/quests-and-arcs.html",
       "item": "quests-and-arcs",
       "section": "Evidence",
@@ -29677,6 +29787,17 @@
       "text": "POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the complete example below was valid on prod and beta and failed on alpha (\"Quest requires Name.\" for each quest, game-state.entity.invariant, plus an unknown-field warning for each name); with each quest's name in Name.name it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at entities.ques0001.components.Quest.0.0.name\"); on alpha an arc with a Name component validated with 0 errors and 0 warnings, and a name field inside Arc drew an unknown-field warning; nothing was saved",
       "evidence": "validator",
       "date": "2026-12-16",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/quests-and-arcs.html",
+      "item": "quests-and-arcs",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -29908,6 +30029,17 @@
       "text": "POST /validate on beta and alpha, draft, 2026-12-10, beta at compatibility revision 4 and alpha at revision 3: the place mistake probes (missing or wrong parentLocation, parentRegion and parentRealm, gridPosition missing or 1.5, two regions in one cell, entryAreaId missing or wrong, a bad FactionPresence id, the old areas map in Location, a realm without Place, a faction, realm or region with a Transform, a new Location with Transform.position at several positions and at publish, an Area with Transform or CircleCollider2D) gave the same answers on both branches; earlier that day, at revision 3, beta had validated a faction with a Transform",
       "evidence": "validator",
       "date": "2026-12-10",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/realms.html",
+      "item": "realms",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -30265,6 +30397,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/story-starts.html",
+      "item": "story-starts",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/ai-playtests.html",
       "item": "ai-playtests",
       "section": "Evidence",
@@ -30549,6 +30692,17 @@
       "branch": "prod",
       "engine": "v38",
       "retest_due": true
+    },
+    {
+      "page": "articles/trigger-recipes.html",
+      "item": "trigger-recipes",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "articles/player-settings.html",
@@ -30920,6 +31074,17 @@
       "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), revived NPCs no longer stay dead",
       "evidence": "patch",
       "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/endings-and-death.html",
+      "item": "endings-and-death",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -31602,6 +31767,17 @@
       "text": "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): a Skill with its name and description in Name and Description, with and without Template, draft and publish, 0 errors and 0 warnings; a trait raising it; the old name/description/startingItems shape and a skill without Description failed; an empty name, type social, attribute Dexterity and a StartingItems component with a missing item id gave the answers in the table; Beta patch notes of December 14, 2026 (2.67.0)",
       "evidence": "validator",
       "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/skill-checks.html",
+      "item": "skill-checks",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -32652,6 +32828,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/glossary.html",
+      "item": "glossary",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/image-settings.html",
       "item": "image-settings",
       "section": "Evidence",
@@ -32927,6 +33114,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/progression.html",
+      "item": "progression",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/limits.html",
       "item": "limits",
       "section": "Evidence",
@@ -33136,6 +33334,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/music-and-audio.html",
       "item": "music-and-audio",
       "section": "Evidence",
@@ -33211,6 +33420,17 @@
       "branch": "prod",
       "engine": "v38",
       "retest_due": true
+    },
+    {
+      "page": "articles/music-and-audio.html",
+      "item": "music-and-audio",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: the two triggers below with their names in Name, sent without this page's music settings: the name shape was accepted and the only error was gameplay-music.trigger-track-missing, because the tracks were not in that test world; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
+      "evidence": "validator",
+      "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "articles/scene-objects.html",

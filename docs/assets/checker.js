@@ -383,7 +383,7 @@
 
     // Trigger names constructor, toString, __proto__: fixed on alpha only (Alpha, November 13).
     if (branchKey !== 'alpha') {
-      const badNames = triggerLists.filter(l => ['constructor', 'toString', '__proto__'].includes(l.t.name)).map(where);
+      const badNames = triggerLists.filter(l => ['constructor', 'toString', '__proto__'].includes(l.t.name || (comp(l.owner, 'Name') || {}).name)).map(where);
       if (badNames.length) add('recommendation', 'trigger-names', plural(badNames.length, 'trigger') + ' with a reserved name',
         'Triggers named ' + code('constructor') + ', ' + code('toString') + ' or ' + code('__proto__') + ' failed to fire correctly or affected the wrong players. Alpha fixed it on November 13; the prod and beta notes do not list the fix yet.',
         badNames, 'Rename the trigger.');

@@ -346,11 +346,6 @@
             "options": []
           },
           {
-            "field": "destination",
-            "kind": "any",
-            "options": []
-          },
-          {
             "field": "detailType",
             "kind": "enum",
             "options": [
@@ -813,11 +808,6 @@
             "options": []
           },
           {
-            "field": "destination",
-            "kind": "any",
-            "options": []
-          },
-          {
             "field": "detailType",
             "kind": "enum",
             "options": [
@@ -1264,11 +1254,6 @@
           {
             "field": "questSource",
             "kind": "string",
-            "options": []
-          },
-          {
-            "field": "destination",
-            "kind": "any",
             "options": []
           },
           {

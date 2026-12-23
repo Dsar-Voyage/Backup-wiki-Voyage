@@ -2,7 +2,7 @@
 title: "Places: hidden, discovered and moving"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-21
+verified: 2026-12-23
 evidence:
   - "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: locationSettings.imageVariants, Location and Area outdoor and imageVariants, the two location-image-variant effects, every condition type inside a variant, and each length and count limit; prod and beta answer the setting with an unknown-field warning"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)"
@@ -26,6 +26,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), area records in Studio (first area is the arrival point, deleting a location deletes its areas), paths to a specific area, starting elevation, moving places on the Studio map; Beta (Dec 9) and Alpha (Dec 7 and Dec 9) list the same"
   - "POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout, on all three branches since December 15, 2026, stores the same flags."
 ---
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](../effects.html#e-known-entity) (effect and [condition](../conditions.html#c-known-entity)), [`location-hidden`](../effects.html#e-location-hidden) and [`location-move`](../effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
@@ -80,7 +81,6 @@ This hidden, unknown location and its reveal trigger validated at the draft and 
   "id": "plcs0001",
   "components": {
     "TriggerDefinition": {
-      "name": "Reveal the cove",
       "recurring": false,
       "conditions": [
         { "type": "story", "query": "Someone tells the party where the smugglers hide their boats." }
@@ -90,6 +90,7 @@ This hidden, unknown location and its reveal trigger validated at the draft and 
         { "type": "known-entity", "entity": "loc00002", "operator": "set", "value": true }
       ]
     },
+    "Name": { "name": "Reveal the cove" },
     "Template": {}
   }
 }
@@ -179,7 +180,6 @@ These two triggers validated at the draft and publish stages on all three branch
   "id": "plcs0002",
   "components": {
     "TriggerDefinition": {
-      "name": "The ship sails east",
       "recurring": true,
       "conditions": [
         { "type": "story", "query": "The ship weighs anchor and sails on." }
@@ -188,6 +188,7 @@ These two triggers validated at the draft and publish stages on all three branch
         { "type": "location-move", "location": "loc00001", "operator": "add", "x": 1 }
       ]
     },
+    "Name": { "name": "The ship sails east" },
     "Template": {}
   }
 },
@@ -195,7 +196,6 @@ These two triggers validated at the draft and publish stages on all three branch
   "id": "plcs0003",
   "components": {
     "TriggerDefinition": {
-      "name": "The ship docks at the coast",
       "recurring": false,
       "conditions": [
         { "type": "known-entity", "entity": "regn0001", "operator": "equals", "value": true },
@@ -205,6 +205,7 @@ These two triggers validated at the draft and publish stages on all three branch
         { "type": "location-move", "location": "loc00001", "operator": "set", "region": "regn0001", "x": 5, "y": 5 }
       ]
     },
+    "Name": { "name": "The ship docks at the coast" },
     "Template": {}
   }
 }
@@ -300,7 +301,7 @@ This section now applies to all three branches. Alpha and beta moved to the v39 
 Every branch's blank world is now document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. Since compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)), a location names its region in `Location.parentRegion`, and the agent guide marks `Transform` as server-managed. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](../reference/scene-objects.md). For this page, two components matter:
 
 - **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The starter world of each branch puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it. It is not allowed on areas or NPCs (see [Setting the starting state](#setting-the-starting-state)).
-- **`PlacePaths`** holds `placeIds`, the places an area connects to. On December 15, on all three branches, an empty `PlacePaths` component failed ("Expecting Array<string> … but instead got: undefined"), and an NPC id in `placeIds` failed with `game-state.entity.invariant` (`"npc00001" is not a Place. Choose an existing Place or remove this reference.`). On revision 2 (December 8) that second message read "Expected … to reference an entity with Place". An id that does not exist is an error on prod, but on December 21 beta and alpha only warned, at draft and publish: `"nope0001" does not exist. Choose an existing Place or remove this reference.` The notes say broken path links no longer block playtesting or publishing ([Alpha, December 17](../alpha/changelog.html#r-manual-354e77f5d0e0); [Beta, December 21](../beta/changelog.html#r-manual-e41416524e65)).
+- **`PlacePaths`** holds `placeIds`, the places an area connects to. On December 15, on all three branches, an empty `PlacePaths` component failed ("Expecting Array<string> … but instead got: undefined"), and an NPC id in `placeIds` failed with `game-state.entity.invariant` (`"npc00001" is not a Place. Choose an existing Place or remove this reference.`). On revision 2 (December 8) that second message read "Expected … to reference an entity with Place". An id that does not exist is only a warning on all three branches at draft and publish (checked December 23; production still gave an error before its December 22 release): `"nope0001" does not exist. Choose an existing Place or remove this reference.` The notes say broken path links no longer block playtesting or publishing ([Alpha, December 17](../alpha/changelog.html#r-manual-354e77f5d0e0); [Beta, December 21](../beta/changelog.html#r-manual-e41416524e65)).
 
 The reveal example at the top of the page is in this shape. Leave `Transform` out of a new location: the agent guide marks it server-managed and lists it as required on a Location, yet a new location without it validated with 0 errors and 0 warnings, alone and with the reveal trigger, at draft and publish on all three branches on December 15. A location with no `entryAreaId` validated too. On revision 3 (December 9), a new location carrying `Transform.position` failed with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). On December 15 the same probe validated on all three branches; see [Region maps](../guides/region-maps.md#on-alpha-v39). On revision 2 (December 8), the location with a `Transform` naming its region in `parentId` validated with the reveal trigger at the draft and publish stages.
 

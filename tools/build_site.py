@@ -11,7 +11,7 @@ from urllib.parse import quote, urlsplit, unquote
 
 from wiki_common import (ROOT, BRANCHES, SITE_NAME, REPO_URL, load_branch, read_json,
                          json_text, public_data, public_text, slug, version_summary,
-                         input_manifest, issue_list, required_issues, schema_refs, template_rule, template_required, example_document, moved_fields, named_roles)
+                         input_manifest, issue_list, required_issues, schema_refs, template_rule, template_required, omitted_by_starter, example_document, moved_fields, named_roles)
 from wiki_markdown import Markdown, front_matter, code_block, esc
 from shapes import COMPLETIONS, parse_shape
 from types import SimpleNamespace
@@ -2556,9 +2556,10 @@ class Site:
                 seen = survey.get('components', {}).get(name, {})
                 req, _ = required_issues(data['probes'].get(name, {}), name, data['validation']['draft'])
                 fields = []
+                omitted = omitted_by_starter(starter, name)
                 for item in req:
                     field = str(item['path']).split('.components.' + name + '.', 1)[-1]
-                    if '.' in field or not total or (seen.get(field) or {}).get('count') != total:
+                    if '.' in field or omitted(field) or not total or (seen.get(field) or {}).get('count') != total:
                         continue
                     message = str(item['message'])
                     options = re.findall(r'^\s+"([^"]+)"$', message.split('\nat ')[0], flags=re.M)
@@ -3002,7 +3003,7 @@ class Site:
             return []
         out = []
         for f in read_json(path)['features']:
-            triggers = [(rid, comps['TriggerDefinition']) for rid, comps in f['records'].items() if 'TriggerDefinition' in comps]
+            triggers = [(rid, dict(comps['TriggerDefinition'], **({'name': comps['Name']['name']} if 'Name' in comps else {}))) for rid, comps in f['records'].items() if 'TriggerDefinition' in comps]
             for n, (rid, trig) in enumerate(triggers, 1):
                 suffix = '' if len(triggers) == 1 else '-' + str(n)
                 out.append({'id': 'ex-' + f['slug'] + suffix, 'record': rid, 'trigger': trig, 'example': f['slug'],

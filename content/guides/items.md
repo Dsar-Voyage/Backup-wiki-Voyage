@@ -2,7 +2,7 @@
 title: "Items: definitions, settings, shops and rewards"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-21
+verified: 2026-12-23
 evidence:
   - "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: the starter item in the component layout and in the old layout, each optional item component full and empty, wrong slots; official alpha agent guide, fetched the same day"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)"
@@ -18,6 +18,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 2, Dec 9, 2026: unequipping the gloves removed their +5 from the skill level and the check; re-equipping restored it"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: pickCount 3 did not change the +2 bonus shown; mediaContent did not show on the item card; a custom neck slot showed under Trinkets; item-remove of 5 with 3 held removed 3; a trigger shop charged once; the Currencies section showed the item name, not currencyName"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the shop and the reward records with the event title in Name.name, draft and publish, 0 errors and 0 warnings; the event with the old title field failed (\"NarrativeEvent requires Name.\"); a skill's StartingItems component with a missing item id drew the invalid-reference warning"
+  - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
 summary: "What an ItemDefinition record holds, the itemSettings defaults, how traits and story starts hand out items, and the trigger conditions and effects that make shops and item rewards."
 ---
 Items in a Voyage world come from two places: the item records you author (`ItemDefinition`), and items the AI makes up during play. This guide covers the record, the world-wide `itemSettings`, how items reach a character, the trigger pieces that check, give and take items, and what the patch notes say about item art and AI-generated items.
@@ -165,11 +166,11 @@ These fields hand out items. Each takes a list of `{ "item": "<item id>", "quant
 | Where | Field |
 | --- | --- |
 | Every new character | `itemSettings.startingItems` |
-| A trait | `Trait.startingItems` |
-| A story start | `StoryStart.startingItems` on prod and beta; on alpha (revision 11) the start's `StartingItems.items` component |
+| A trait | The trait's `StartingItems.items` component |
+| A story start | The start's `StartingItems.items` component |
 | A skill | The skill's optional `StartingItems.items` component (since 2.67; it was `Skill.startingItems`, an empty list on each blank-world skill) |
 
-A missing item id in any of these is only a warning (`game-state.invariant.invalid-reference`), and the world still passes publish; on December 15, 2026 a skill's `StartingItems` gave the same warning on all three branches. The warning lists the allowed ids, for example "Allowed IDs: Gutting Knife (item0001)". Check your ids yourself.
+A missing item id in any of these is only a warning (`game-state.invariant.invalid-reference`), and the world still passes publish; on December 15, 2026 a skill's `StartingItems` gave the same warning on all three branches. The warning lists the allowed ids, for example "Allowed IDs: Gutting Knife (item0001)". Check your ids yourself. Traits and story starts moved their lists to `StartingItems` on production on December 22, 2026 ([Prod, December 22](../prod/changelog.html#r-manual-c204e3a73bd5)); a `startingItems` list left inside `Trait` or `StoryStart` now draws an unknown-field warning and may have no effect. A quantity of 0, -1 or 1.5 also validated on December 23, so check quantities too.
 
 The notes say characters joining an already-started game get the world-defined inventory from all of these: general, trait, story-start and skill items ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). New characters created after a world update get the updated items ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)).
 
@@ -223,7 +224,7 @@ It defines a coin item and two goods, gives each new character 20 coins, and add
     "tier": "artisan", "slot": "head"
   }, "Template": {} } },
   "trigshop": { "id": "trigshop", "components": { "TriggerDefinition": {
-    "name": "Buy a storm lantern", "recurring": true,
+    "recurring": true,
     "conditions": [
       { "type": "action", "query": "The player buys a storm lantern from Mara Venn." },
       { "type": "player-item", "item": "itemcoin", "operator": "greaterThanOrEqual", "value": 10 }
@@ -233,9 +234,9 @@ It defines a coin item and two goods, gives each new character 20 coins, and add
       { "type": "item-add", "item": "itemlant", "quantity": 1 },
       { "type": "story", "instruction": "Mara takes ten Gull Marks and hands over a storm lantern." }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Buy a storm lantern" }, "Template": {} } },
   "trigshp2": { "id": "trigshp2", "components": { "TriggerDefinition": {
-    "name": "Lantern: not enough marks", "recurring": true,
+    "recurring": true,
     "conditions": [
       { "type": "action", "query": "The player tries to buy a storm lantern from Mara Venn." },
       { "type": "player-item", "item": "itemcoin", "operator": "lessThan", "value": 10 }
@@ -243,7 +244,7 @@ It defines a coin item and two goods, gives each new character 20 coins, and add
     "effects": [
       { "type": "story", "instruction": "Mara shakes her head: a storm lantern costs ten Gull Marks." }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Lantern: not enough marks" }, "Template": {} } }
 }
 ```
 
@@ -277,7 +278,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
 ```json
 {
   "ques0001": { "id": "ques0001", "components": { "Quest": {
-    "name": "Fresh Nets", "questSource": "npc00001", "questLocation": "loc00001",
+    "questSource": "npc00001", "questLocation": "loc00001",
     "creationTick": 0, "detailType": "basic", "status": "available",
     "mainObjective": "Bring Mara new nets.",
     "completionCondition": { "type": "story", "query": "The player gives Mara Venn the new nets." },
@@ -285,7 +286,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
       { "type": "item-add", "item": "itemlant", "quantity": 1 },
       { "type": "item-add", "item": "itemcoin", "quantity": 25 }
     ]
-  }, "Template": {} } },
+  }, "Name": { "name": "Fresh Nets" }, "Template": {} } },
   "nevt0001": { "id": "nevt0001", "components": { "NarrativeEvent": {
     "beats": "Stalls go up along the docks; Mara runs a ring-toss for prizes.",
     "status": "inactive", "turnsActive": 0, "targetTurns": 4,
@@ -295,7 +296,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
     ]
   }, "Name": { "name": "The Harbor Fair" }, "Template": {} } },
   "qtrg0001": { "id": "qtrg0001", "components": { "QuestTrigger": {
-    "name": "Nets delivered", "recurring": false,
+    "recurring": false,
     "conditions": [
       { "type": "quest-status", "questId": "ques0001", "operator": "equals", "value": "accepted" },
       { "type": "story", "query": "The player gives Mara Venn the new nets." }
@@ -304,7 +305,7 @@ A trigger applies at most 10 effects in a turn and holds at most 5 conditions. S
       { "type": "item-add", "item": "itemcoin", "quantity": 25 },
       { "type": "quest-complete", "questId": "ques0001" }
     ]
-  }, "Template": {} } }
+  }, "Name": { "name": "Nets delivered" }, "Template": {} } }
 }
 ```
 
@@ -350,7 +351,7 @@ Since December 21, 2026, alpha stores item fields in [shared components](#on-alp
 - On alpha (revision 28), `Name`, `Description`, `ItemBonuses`, `Equipment`, `Image` and `ItemImage` components hold everything but `category` and `tier`.
 - Bonuses are `{ type, variable, value, pickCount? }` with type `resource`, `stat`, `attribute` or `skill`. A wrong variable, category or slot is only a warning, and the validator does not enforce tier bonus limits.
 - `itemSettings` holds `currencyName`, `itemCategories`, `itemSlots`, `startingItems`, `imageGenerationEnabled`, `tierGenerationEnabled` and the required `tiers`. An unknown tier on an item is now a warning (`item-tier`), not a blocker.
-- Items reach characters through `itemSettings.startingItems`, the `startingItems` of traits and story starts, and a skill's `StartingItems` component (on alpha a story start's too). A bad id there is only a warning.
+- Items reach characters through `itemSettings.startingItems` and the `StartingItems` component of traits, story starts and skills. A bad id there is only a warning.
 - Triggers use the `player-item` condition and the `item-add` / `item-remove` effects (whole-number `quantity` of at least 1, optional `target`). Quest and narrative-event `onCompleteEffects` and quest triggers accept the same effects.
 - A shop is a recurring `action` trigger that checks coins with `player-item`, then removes coins and adds the item. In live tests, watch for double-settled purchases and per-character `check()` results.
 - Item art: upload with `ITEM_IMAGE` (600 × 600 minimum, 1000 × 1000 recommended) or generate with `POST /worlds/{shortId}/images/item` on a paid plan.
