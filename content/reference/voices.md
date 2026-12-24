@@ -150,7 +150,7 @@ The validator already knows the field on all three branches. Its type for `World
 }
 ```
 
-On alpha since December 22, 2026, an NPC's `voiceTag` and `worldVoiceId` sit in a `Voice` component on the same entity ([NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components)).
+On alpha since December 22, 2026, and on beta since December 24 (revision 30), an NPC's `voiceTag` and `worldVoiceId` sit in a `Voice` component on the same entity ([NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components)).
 
 `"tags": "dwarf"` (a string, not a list) fails with `game-state.schema.invalid-value`. A `voiceTag` of `"exact: male deep raspy"` validated on all three branches too, but it is an ordinary string to the validator, so that shows nothing about the `exact:` behavior. The notes announce `exact:` on alpha only, as of December 7, 2026. We have not tested either feature in play, so we can't say how tags are matched to new characters.
 

@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-23",
+  "built": "2026-12-24",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 24",
@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2696,
-    "validator": 3112,
+    "validator": 3114,
     "official": 939,
     "patch": 307,
     "survey": 186,
@@ -29803,6 +29803,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/quests-and-arcs.html",
+      "item": "quests-and-arcs",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32), 2026-12-24 UTC, nothing saved: every destination kind with both detail types, missing location, area and region ids, and a quest name in the old place",
+      "evidence": "validator",
+      "date": "2026-12-24",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/world-analytics.html",
       "item": "world-analytics",
       "section": "Evidence",
@@ -31482,6 +31493,17 @@
       "evidence": "patch",
       "date": "2026-12-22",
       "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/npc-records.html",
+      "item": "npc-records",
+      "section": "Evidence",
+      "text": "POST /validate on prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32), each document marked with its branch's own revision, 2026-12-24 UTC, nothing saved: NPCs in both layouts; official beta agent guide fetched the same day",
+      "evidence": "validator",
+      "date": "2026-12-24",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },

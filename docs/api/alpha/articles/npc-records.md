@@ -2,7 +2,7 @@
 title: "NPC records: what can change in play"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-22
+verified: 2026-12-24
 evidence:
   - "Controlled spike: 29 runs with techniques present in no prompt, 0 leaks, Sep 2026"
   - "properName test: 3 of 3 live runs with no duplicate NPC, Nov 2026"
@@ -17,11 +17,12 @@ evidence:
   - "POST /validate on alpha (v39, compatibility revision 30), draft and publish, 2026-12-22: the starter NPC in the component layout and in the old layout, each component missing, empty or wrong; official alpha agent guide, fetched the same day"
   - "GET of three test worlds (1,088 NPC records) through the prod and alpha hosts, 2026-12-22, old and new NPC fields matched by value"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 22, 2026)"
+  - "POST /validate on prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32), each document marked with its branch's own revision, 2026-12-24 UTC, nothing saved: NPCs in both layouts; official beta agent guide fetched the same day"
 summary: "In Voyage, an NPC's authored text stays fixed during play."
 ---
 In Voyage, an NPC's authored text stays fixed during play. Knowing what can change and what stays locked helps you plan character growth, secrets, and naming without working against the engine.
 
-> **Warning** Alpha moved most NPC fields into shared components on December 22, 2026 (compatibility revision 30). Field names and JSON on this page show the layout prod and beta use. For alpha, read [On alpha: NPC fields are components](#on-alpha-npc-fields-are-components) first.
+> **Warning** Alpha moved most NPC fields into shared components on December 22, 2026 (compatibility revision 30), and beta had the same layout when we checked on December 24. Field names and JSON on this page show the layout prod uses. For alpha and beta, read [On alpha: NPC fields are components](#on-alpha-npc-fields-are-components) first.
 
 ## What stays fixed and what can change
 
@@ -62,15 +63,15 @@ Fixed record text beats a contradicting per-turn note.
 }
 ```
 
-This is the starter world's NPC with `initialRelationship` added. It validated at the draft and publish stages on prod, beta and alpha with no errors or warnings. Alpha has since moved these fields; the same NPC [in alpha's layout](#on-alpha-npc-fields-are-components) is below.
+This is the starter world's NPC with `initialRelationship` added. It validated at the draft and publish stages on prod, beta and alpha with no errors or warnings. Alpha and beta have since moved these fields; the same NPC [in alpha's layout](#on-alpha-npc-fields-are-components) is below.
 
 **Stats that scale.** Leave out `level`, `healthMultiplier`, `hpCurrent` and `hpMax` when you want an NPC's stats to scale when it first appears. Values you write stay as written ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)). Bosses damaged before they appeared used to show the wrong maximum HP; [Prod, December 2](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1577843894308306964) fixed that. On alpha, NPCs that take damage before appearing use the correct maximum health for their level unless the creator sets it directly ([Alpha, November 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1577004416328933538)).
 
 ## On alpha: NPC fields are components
 
-Since compatibility revision 30 (December 22, 2026), alpha keeps only a few fields on `NPC`, such as `type`, `properName`, `gender`, `personality` and `aliases`. The rest sit in components on the same entity ([Alpha, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-5182bfa56874); alpha's agent guide lists the same components). Prod and beta still use the layout in the rest of this page.
+Since compatibility revision 30 (December 22, 2026), alpha keeps only a few fields on `NPC`, such as `type`, `properName`, `gender`, `personality` and `aliases`. The rest sit in components on the same entity ([Alpha, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-5182bfa56874); alpha's agent guide lists the same components). Beta matches it: on December 24, 2026 its validator was at revision 30 and gave the same NPC answers, and its agent guide lists the same components. Everything in this section holds for beta too. Prod (revision 24) still uses the layout in the rest of this page and rejects the new one ("Unknown component: Placement").
 
-| Prod and beta field on `NPC` | Alpha component and field |
+| Prod field on `NPC` | Alpha and beta component and field |
 | --- | --- |
 | `name` | `Name.name` |
 | `faction` | `NPC.factionId` (renamed, still on `NPC`) |
@@ -118,7 +119,11 @@ What alpha's validator said on December 22, 2026:
 - `Appearance.tags` and `Discovery.hidden` failed with `game-state.invariant.spatial-edit` ("is managed by the game for this entity").
 - The relationship range, the tier list and the bad-id warnings are the same as before, at the new paths.
 
-To rename an NPC on alpha, change `Name.name`. Change `NPC.properName` only when the true name changes too.
+**Validate with the right revision.** A document marked with an older `compatibilityRevision` is converted before it is checked. On December 24 an NPC in the old layout marked revision 24 passed on alpha and beta with no message, and the same NPC marked revision 30 failed on beta. Send the revision your branch uses, or the check can hide mistakes.
+
+We have not tested in live play how NPCs in this layout behave.
+
+To rename an NPC on alpha or beta, change `Name.name`. Change `NPC.properName` only when the true name changes too.
 
 ## Showing growth and gating facts
 

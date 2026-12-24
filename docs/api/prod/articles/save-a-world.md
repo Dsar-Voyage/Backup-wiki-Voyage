@@ -2,7 +2,7 @@
 title: "Building and saving a world through the Creator API"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-24
 evidence:
   - "Latitude's agent guide for each branch, fetched 2026-12-08 (sections on world editing, conditional saves and ordering)"
   - "Official agent guide for each branch, sections Discover the contract, Playtests and Mutation and failure rules (keys, owner-only access, 409 studio_version_mismatch), fetched 2026-12-08"
@@ -104,7 +104,7 @@ Voyage 2.67 moved world lore, narrative events, voices, trait categories, skills
 | `Trait` | `name`, `description`, `startingItems`, damage arrays | `Name.name`, `Description.text`, `StartingItems.items`, `DamageAffinities` | prod (since December 22), beta (since December 21), alpha |
 | `Ability` | `name`, `description` | `Name.name`, `Description.text` | prod (since December 22), beta (since December 21), alpha |
 
-Production's December 22 release (compatibility revision 24) says JSON in the older flat layout no longer saves ([Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)). On December 23 we sent every trigger, quest, trait, ability, story start, NPC type and game mode example in this wiki to all three validators: the old shape failed on prod and beta, and the new shape was accepted on all three. Alpha (revision 30) only warned about the old fields in the records we checked, so a name can be lost there without an error.
+Production's December 22 release (compatibility revision 24) says JSON in the older flat layout no longer saves ([Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)). On December 23 we sent every trigger, quest, trait, ability, story start, NPC type and game mode example in this wiki to all three validators: the old shape failed on prod and beta, and the new shape was accepted on all three. Alpha (revision 30) only warned about the old fields in the records we checked, so a name can be lost there without an error. On December 24 beta (revision 30) did the same for a quest name.
 
 On December 16, 2026 (UTC) alpha's blank world moved from compatibility revision 11 to 14. Its agent guide and OpenAPI description added the `GameMode` and `Quest` rows above and an optional `Name` on `Arc`, which had no name field before; our alpha starter world then failed with "GameMode requires Name.", "GameMode requires Description." and "Quest requires Name." until those fields moved. Details: [Game modes](game-modes.md#example), [Quests and story arcs](quests-and-arcs.md#quest).
 

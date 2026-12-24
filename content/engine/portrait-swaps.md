@@ -74,7 +74,7 @@ Studio can hold up to eight named portraits per NPC, with a starting portrait, a
 { "type": "npc-portrait", "npc": "npc00001", "operator": "set", "value": "Evening" }
 ```
 
-This NPC and a trigger with that effect validated at draft and publish on prod, beta and alpha with no errors or warnings. Since December 22, 2026, alpha keeps `portraits` in a `Portrait` component and the default picture in `Image.url` ([NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components)). What else the validator said, the same on all three branches:
+This NPC and a trigger with that effect validated at draft and publish on prod, beta and alpha with no errors or warnings. Since December 22, 2026, alpha (and beta since December 24 (revision 30)) keeps `portraits` in a `Portrait` component and the default picture in `Image.url` ([NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components)). What else the validator said, the same on all three branches:
 
 - **Shape.** `portraits` is an object of strings. An array or a number fails with ``Expecting NPCPortraits (at most 8 named portraits)``, and an object as a value fails with ``Expecting string``. An empty object validated.
 - **At most eight.** Eight entries validated; nine failed with the same "at most 8" error.

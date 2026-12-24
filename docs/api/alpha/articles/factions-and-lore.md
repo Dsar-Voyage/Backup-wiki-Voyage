@@ -83,7 +83,7 @@ Two fields point at a faction by its entity id (December 15, 2026, all three bra
 
 | Field | Shape | Survey (prod read, v38) | Bad id |
 | --- | --- | --- | --- |
-| `NPC.faction` (alpha since December 22: `NPC.factionId`) | one id (string) | 874 of 1,034 NPCs | Warning, `game-state.invariant.invalid-reference` |
+| `NPC.faction` (`NPC.factionId` on alpha since December 22 and on beta since December 24 (revision 30)) | one id (string) | 874 of 1,034 NPCs | Warning, `game-state.invariant.invalid-reference` |
 | `FactionPresence.factionIds` on a Region or Location | list of ids | 273 of 765 regions and 316 of 340 locations had a `factions` list | Warning (an error on prod until its December 22 release), `game-state.entity.invariant`: `"nope0001" does not exist. Choose an existing Faction or remove this reference.` |
 
 Use the id, not the name. Setting `"faction": "Net Menders' Guild"` on the starter NPC drew the warning, and the message lists the allowed ids as `Name (id)`. A broken `NPC.faction` is only a warning, so check it yourself. A broken `FactionPresence` id was an error at first; it is now only a warning on all three branches (checked on December 23, 2026), and the notes say broken faction links no longer block playtesting or publishing ([Alpha, December 17](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-354e77f5d0e0); [Beta, December 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-e41416524e65)).
@@ -347,7 +347,7 @@ Places point at factions through a `FactionPresence` component, `{ "factionIds":
 
 On alpha, deleting a faction in Studio also clears it from the Affiliated Factions lists of locations and regions ([Alpha, December 10](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1580734235218681897)). We have not checked whether the same cleanup happens when a world is saved through the API.
 
-On December 22, 2026 (revision 30), alpha renamed `NPC.faction` to `NPC.factionId` and moved most other NPC fields into shared components ([Alpha, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-5182bfa56874); [NPC fields on alpha](npc-records.md#on-alpha-npc-fields-are-components)). A bad id is still a warning there.
+On December 22, 2026 (revision 30), alpha renamed `NPC.faction` to `NPC.factionId` and moved most other NPC fields into shared components ([Alpha, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-5182bfa56874); [NPC fields on alpha](npc-records.md#on-alpha-npc-fields-are-components)). A bad id is still a warning there. Beta had the same change on December 24 (revision 30).
 
 These did not change up to December 15: `NPC.faction` (one id, a warning when bad), `relationshipStages`, and all three relationship trigger types. `NPCType` changed on alpha first and on production on December 22, and `WorldLore` on all three branches with 2.67; both are covered above.
 

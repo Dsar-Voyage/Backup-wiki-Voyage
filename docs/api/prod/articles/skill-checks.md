@@ -285,7 +285,7 @@ This NPC validated at draft and publish on prod, beta and alpha:
 }
 ```
 
-On alpha since December 22, 2026, `successBonus`, `damageModifier` and `damageReductionModifier` sit in a `CombatModifiers` component on the same entity ([NPC fields on alpha](npc-records.md#on-alpha-npc-fields-are-components)).
+On alpha since December 22, 2026, and on beta since December 24 (revision 30), `successBonus`, `damageModifier` and `damageReductionModifier` sit in a `CombatModifiers` component on the same entity ([NPC fields on alpha](npc-records.md#on-alpha-npc-fields-are-components)).
 
 ## Branch differences
 

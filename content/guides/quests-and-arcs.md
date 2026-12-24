@@ -2,7 +2,7 @@
 title: "Quests and story arcs"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-24
 evidence:
   - "Official draft validator, empty Quest, QuestTrigger and Arc components on a blank world, each branch, fetched 2026-12-08"
   - "POST /validate probes on the starter world (draft, and publish for the full example), prod, beta and alpha, 2026-12-08: optional Quest fields, objectives, starting status, Arc fields, bad links"
@@ -20,6 +20,7 @@ evidence:
   - "Official alpha agent guide and OpenAPI description, fetched 2026-12-16 UTC, alpha blank world at v39 compatibility revision 14 (revision 11 the day before): the components list adds GameMode (required Name, Description), Quest (required Name) and Arc (optional Name), and the game modes section puts a mode's display name in components.Name.name and its summary in components.Description.text"
   - "POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the complete example below was valid on prod and beta and failed on alpha (\"Quest requires Name.\" for each quest, game-state.entity.invariant, plus an unknown-field warning for each name); with each quest's name in Name.name it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at entities.ques0001.components.Quest.0.0.name\"); on alpha an arc with a Name component validated with 0 errors and 0 warnings, and a name field inside Arc drew an unknown-field warning; nothing was saved"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32), 2026-12-24 UTC, nothing saved: every destination kind with both detail types, missing location, area and region ids, and a quest name in the old place"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
@@ -51,11 +52,11 @@ The validator reports these fields as missing on an empty `Quest`:
 | `detailType` | `basic` or `detailed` | |
 | `status` | see below | The quest's starting state |
 
-A quest's name sits in `Name.name` on the same entity, for example `"Name": { "name": "Fresh Nets" }` next to the `Quest` component. The other fields stay in `Quest`. Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](../prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. On prod and beta a quest with `name` still inside `Quest` fails with "Quest requires Name." ([`game-state.entity.invariant`](../messages.html#game-state-entity-invariant)).
+A quest's name sits in `Name.name` on the same entity, for example `"Name": { "name": "Fresh Nets" }` next to the `Quest` component. The other fields stay in `Quest`. Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](../prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. On prod a quest with `name` still inside `Quest` fails with "Quest requires Name." ([`game-state.entity.invariant`](../messages.html#game-state-entity-invariant)). On alpha, and on beta since December 24 (revision 30), it is only an unknown-field warning, so the title can be lost.
 
 When the rest of a quest was filled in, leaving out `questLocation` or `creationTick` still validated on every branch, which matches the September note that `questLocation` became optional "when appropriate" ([Alpha, September 10](../alpha/changelog.html#r-1547748972137807934)). Keep both, as the starter world does, unless you have a reason not to.
 
-On December 23, 2026 all three validators answered the same way about `destination`: `existing` with a location, with or without an area, validated in place of `questLocation`; a location id that does not exist was only a warning (`game-state.invariant.invalid-reference`). A `basic` quest with neither field, or with `kind` `tracking`, failed with "Quest "ques0001" with destination tracking requires detailType "detailed"." (`game-state.invariant.invalid-choice`). We have not tested `newLocation`, or how any of these play.
+On December 23, 2026 all three validators answered the same way about `destination`: `existing` with a location, with or without an area, validated in place of `questLocation`; a location id that does not exist was only a warning (`game-state.invariant.invalid-reference`). A `basic` quest with neither field, or with `kind` `tracking`, failed with "Quest "ques0001" with destination tracking requires detailType "detailed"." (`game-state.invariant.invalid-choice`). On December 24 `newLocation` with a region id and a name validated on all three branches with `detailType` `basic`; with `detailed` it failed ("requires detailType "basic"."). `existing` accepts both. A region or area id that does not exist is only a warning. We have not tested how any of these play.
 
 These optional fields are known to the validator (no unknown-field warning) on all three branches:
 
