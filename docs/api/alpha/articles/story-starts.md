@@ -2,7 +2,7 @@
 title: "Story starts and openings"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-25
 evidence:
   - "Validator probe of an empty StoryStart component and the blank world's Random start on prod, beta and alpha, fetched 2026-12-08"
   - "POST /validate on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: allowPlayerInput true, false and a string; a Write Your Own start with empty storyStart text; two starts with isDefault true; authoredOpening without sceneNPCs, with a missing NPC, with a locationOpenings entry outside locations, with empty text, and the full example on this page; a story-start setup trigger; a story-start condition naming a start by name; a start with empty locations"
@@ -14,6 +14,7 @@ evidence:
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the three starts on this page (the third with its trigger) validated at draft and publish on prod and beta with 0 errors and 0 warnings and failed on alpha (\"StoryStart requires Name.\", \"StoryStart requires Description.\"); the alpha versions with Name, Description and StartingItems validated on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at ...StoryStart...name\")"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter story start without Name or Description, in the old layout, and with an old startingItems list"
 summary: "What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most."
 ---
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
@@ -180,7 +181,7 @@ Gating traits by start is often simpler than a trigger: a trait's `unlockedBy` a
 
 ## Name, Description and StartingItems
 
-A start keeps its name in `Name.name`, its description in `Description.text` and its starting items in `StartingItems.items`. Every other field stays in `StoryStart`. Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. On prod and beta a start with `name` and `description` still inside `StoryStart` fails with "StoryStart requires Name." and "StoryStart requires Description." (`game-state.entity.invariant`) plus unknown-field warnings. On alpha (revision 30, December 23) the same record validated with only the unknown-field warnings, so read the warnings there: they say the old fields may have no effect. An old `startingItems` list inside `StoryStart` is only a warning on every branch.
+A start keeps its name in `Name.name`, its description in `Description.text` and its starting items in `StartingItems.items`. Every other field stays in `StoryStart`. Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. On prod a start with `name` and `description` still inside `StoryStart` fails with "StoryStart requires Name." and "StoryStart requires Description." (`game-state.entity.invariant`) plus unknown-field warnings. On beta (revision 30) and alpha (revision 32) the same record validated on December 25, 2026 with only unknown-field warnings, and with no name or description at all it validated without a message, so check names yourself there. An old `startingItems` list inside `StoryStart` is only a warning on every branch.
 
 Validation shows these records are well formed. We have not played a start in this layout. See [Record names live in Name and Description](save-a-world.md#record-names-live-in-name-and-description) for the other records that moved.
 

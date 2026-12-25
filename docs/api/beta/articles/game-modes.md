@@ -2,7 +2,7 @@
 title: "Game modes and difficulty"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-25
 evidence:
   - "Official agent guide for each branch, component table and Game modes section, fetched 2026-12-08"
   - "OpenAPI description for each branch: initialGameState note on game mode presets, GET /feedback context field, fetched 2026-12-08"
@@ -17,6 +17,7 @@ evidence:
   - "Official alpha agent guide and OpenAPI description, fetched 2026-12-16 UTC, alpha blank world at v39 compatibility revision 14 (revision 11 the day before): the components list adds GameMode (required Name, Description), Quest (required Name) and Arc (optional Name), and the game modes section puts a mode's display name in components.Name.name and its summary in components.Description.text"
   - "POST /validate on the starter world, 2026-12-16 UTC, prod and beta at revision 9, alpha at revision 14, draft and publish: the two-mode example below with name and description inside GameMode was valid on prod and beta and failed on alpha (4 errors, \"GameMode requires Name.\" and \"GameMode requires Description.\", game-state.entity.invariant, plus 4 unknown-field warnings); with them in Name.name and Description.text it was valid on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at entities.mode0001.components.GameMode.0.0.name\"); on alpha a 121-character Name.name and a 501-character Description.text failed at publish only, 120 and 500 passed; nothing was saved"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter game mode without Name or Description and in the old layout"
 summary: "Game modes are the presets players pick when a game starts. Each one can set the difficulty and add its own story, NPC and Ask the Narrator instructions. This page covers what the validator accepts and which play choices stay with players and hosts."
 ---
 A world offers play modes through one record type, `GameMode`. Players pick a mode when they start a game. A mode can set the difficulty and add its own instructions for the narrator, for NPC planning and for Ask the Narrator. Everything else people call a "mode" is chosen by players or hosts, not stored in your world: solo or multiplayer, Creative or Voyage mode, turn timers and player limits.
@@ -101,7 +102,7 @@ Two modes, Story and Standard, built on the [starter world](https://dsar-voyage.
 
 This validated at the draft and publish stages on prod, beta and alpha with 0 errors and 0 warnings on December 23, 2026. Validation shows the records are well formed. It does not show how the narrator plays each mode. `easy` and `medium` are spellings that real worlds store (see the next section).
 
-**Where the name and description live.** A mode's name sits in `Name.name` and its description in `Description.text` on the same entity. Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. On prod and beta a mode with both still inside `GameMode` fails with "GameMode requires Name." and "GameMode requires Description." ([`game-state.entity.invariant`](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html#game-state-entity-invariant)).
+**Where the name and description live.** A mode's name sits in `Name.name` and its description in `Description.text` on the same entity. Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. On prod a mode with both still inside `GameMode` fails with "GameMode requires Name." and "GameMode requires Description." ([`game-state.entity.invariant`](https://dsar-voyage.github.io/Backup-wiki-Voyage/messages.html#game-state-entity-invariant)). On beta (revision 30) and alpha (revision 32) the same record validated on December 25, 2026 with only unknown-field warnings, and with no name or description at all it validated without a message, so check names yourself there.
 
 The limits did not change with the move (tested on alpha, December 16): a 121-character `Name.name` failed at publish with `game-state.limit.game-mode-name`, and a 501-character `Description.text` with `game-state.limit.game-mode-description` (`Game mode "Story" description exceeds the 500 character limit by 1 character`). 120 and 500 characters passed, and both overlong values passed at draft.
 

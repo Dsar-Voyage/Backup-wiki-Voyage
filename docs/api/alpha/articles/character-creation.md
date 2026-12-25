@@ -2,7 +2,7 @@
 title: "Character creation"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-25
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Official blank world for each branch (characterCreationSettings, attributeSettings, characterArchetypes, the Random story start), fetched 2026-12-08"
@@ -19,6 +19,7 @@ evidence:
   - "Daily refresh, 2026-12-10: beta's blank world is version 39, compatibility revision 4 (revision 3 in the first refresh that day; alpha's is revision 3), and beta's agent guide and OpenAPI contract match alpha's; the v39 starter world validated on beta at draft and publish with 0 errors and 0 warnings; Beta patch notes of December 9, 2026 (2.65.0): the v39 place layout reached beta"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the story start example in the prod shape (valid on prod and beta at draft and publish, invalid on alpha: \"StoryStart requires Name.\", \"StoryStart requires Description.\") and in the alpha shape with Name, Description and StartingItems (valid on alpha, invalid on prod and beta); trait categories with name and description in Name and Description; Beta patch notes of December 14, 2026 (2.67.0)"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter trait with each field removed, without Name or Description, and in the old layout"
 summary: "What a player goes through when starting a game, and the settings and records a world author uses to shape it."
 ---
 Before the first turn, a player picks how the game starts and who they play. You shape both. Story starts set the opening, premade characters offer ready-made heroes, and traits in trait categories make up the custom character creator. A few world settings switch parts of this on or off and set the starting numbers.
@@ -57,7 +58,7 @@ All four are world definitions. Each needs `"Template": {}` next to its componen
 
 ### Trait
 
-A [`Trait`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Trait.html) is one choice in the creator. The validator requires every field below, but the lists may be empty.
+A [`Trait`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Trait.html) is one choice in the creator. The validator requires every field below unless it is marked optional, and the lists may be empty.
 
 | Field | Shape |
 | --- | --- |
@@ -67,10 +68,10 @@ A [`Trait`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/records/Trait.
 | `resources` | `[{ "resource": id, "modifier": number }]`; see [Resources](progression.md#resources) |
 | `StartingItems.items` (its own component, optional) | `[{ "item": id, "quantity": number }]`; see [How items reach a character](items.md#how-items-reach-a-character) |
 | `abilities` | ability ids; see [Abilities](progression.md#abilities) |
-| `requirements` | `{ "type": "resource" \| "attribute" \| "skill" \| "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }` |
+| `requirements` (optional) | `{ "type": "resource" \| "attribute" \| "skill" \| "trait", "variable", "amount" }` or `{ "type": "characterLevel", "amount" }` |
 | `unlockedBy`, `excludedBy` | trait ids or story start ids |
 
-An optional `DamageAffinities` component takes `vulnerabilities`, `resistances` and `immunities` (lists of damage types). Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. The old fields inside `Trait` now draw an unknown-field warning, and a trait without `Name` and `Description` fails on prod and beta.
+An optional `DamageAffinities` component takes `vulnerabilities`, `resistances` and `immunities` (lists of damage types). Production has used this layout since December 22, 2026 (compatibility revision 24, [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)) and beta since December 21. Alpha moved first. The old fields inside `Trait` now draw an unknown-field warning, and a trait without `Name` and `Description` fails on prod. On beta (revision 30) and alpha (revision 32) the same record validated on December 25, 2026 with only unknown-field warnings, and with no name or description at all it validated without a message, so check names yourself there.
 
 `unlockedBy` and `excludedBy` make one trait depend on earlier choices. The creator shows options based on those choices and uses the same rules when it randomizes ([Prod, September 14](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1549167909933293568)). You can also unlock or exclude traits by the chosen story start ([Prod, September 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1551680245076074636)). The validator lists both trait and story start ids as allowed values. We saw the creator enforce `unlockedBy` in October 2026: picking one trait hid every trait whose `unlockedBy` did not include it.
 

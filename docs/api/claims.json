@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-24",
+  "built": "2026-12-25",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 24",
@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2696,
-    "validator": 3114,
+    "validator": 3121,
     "official": 939,
     "patch": 307,
     "survey": 186,
@@ -26877,6 +26877,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/save-a-world.html",
+      "item": "save-a-world",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): starter trigger, trait, ability, story start, NPC type and game mode in the old layout and with no Name",
+      "evidence": "validator",
+      "date": "2026-12-25",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/safe-saves.html",
       "item": "safe-saves",
       "section": "Evidence",
@@ -27955,6 +27966,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/character-creation.html",
+      "item": "character-creation",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter trait with each field removed, without Name or Description, and in the old layout",
+      "evidence": "validator",
+      "date": "2026-12-25",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/contributing.html",
       "item": "contributing",
       "section": "Evidence",
@@ -28549,6 +28571,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter NPC type without Name or Description, in the old layout, and with DamageAffinities full, partial, empty and wrong",
+      "evidence": "validator",
+      "date": "2026-12-25",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/game-modes.html",
       "item": "game-modes",
       "section": "Evidence",
@@ -28687,6 +28720,17 @@
       "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
       "evidence": "validator",
       "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/game-modes.html",
+      "item": "game-modes",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter game mode without Name or Description and in the old layout",
+      "evidence": "validator",
+      "date": "2026-12-25",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -28852,6 +28896,17 @@
       "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
       "evidence": "validator",
       "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/items.html",
+      "item": "items",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): items in the prod layout and in the component layout, each item component full and empty, wrong slots, name, description and mediaContent lengths; official agent guides of all three branches, fetched the same day",
+      "evidence": "validator",
+      "date": "2026-12-25",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -30419,6 +30474,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/story-starts.html",
+      "item": "story-starts",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter story start without Name or Description, in the old layout, and with an old startingItems list",
+      "evidence": "validator",
+      "date": "2026-12-25",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/ai-playtests.html",
       "item": "ai-playtests",
       "section": "Evidence",
@@ -30711,6 +30777,17 @@
       "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
       "evidence": "validator",
       "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/trigger-recipes.html",
+      "item": "trigger-recipes",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter trigger without Name and with the name inside TriggerDefinition",
+      "evidence": "validator",
+      "date": "2026-12-25",
       "branch": "prod",
       "engine": null,
       "retest_due": false
