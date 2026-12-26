@@ -5,7 +5,7 @@ title: "Trait"
 branches: [prod, beta, alpha]
 status: tested
 tested: 2026-12-09 prod v38
-updated: 2026-12-09
+updated: 2026-12-25
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/character-creation.html
 ---
@@ -23,36 +23,40 @@ A trait is one choice in the character creator (a background, a power, a drawbac
 
 ## Shape
 
-All fields below are required by the validator (lists may be empty):
+The name, description, starting items and damage types sit in their own components, on all three branches. Lists may be empty.
 
-| Field | Shape |
-|---|---|
-| `name`, `description`, `traitNarrativeEffects` | strings |
-| `skills` | `[{ skill, modifier }]` |
-| `attributes` | `[{ attribute, modifier }]` |
-| `resources` | `[{ resource, modifier }]` |
-| `startingItems` | `[{ item, quantity }]` |
-| `abilities` | ability ids |
-| `requirements` | `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }` |
-| `unlockedBy`, `excludedBy` | trait ids or story start ids |
+| Field | Shape | Required |
+|---|---|---|
+| [Name](name.md)`.name` | string | yes |
+| [Description](description.md)`.text` | string | yes |
+| `Trait.traitNarrativeEffects` | string | yes |
+| `Trait.skills` | `[{ skill, modifier }]` | yes |
+| `Trait.attributes` | `[{ attribute, modifier }]` | yes |
+| `Trait.resources` | `[{ resource, modifier }]` | yes |
+| `Trait.abilities` | ability ids | yes |
+| `Trait.requirements` | `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }` | no |
+| `Trait.unlockedBy`, `Trait.excludedBy` | trait ids or story start ids | yes |
+| [StartingItems](starting-items.md)`.items` | `[{ item, quantity }]` | no |
+| [DamageAffinities](damage-affinities.md)`.vulnerabilities`, `.resistances`, `.immunities` | damage types | no |
 
-Optional, accepted: `resistances`, `vulnerabilities` (damage types). `subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`).
+`subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`).
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08):
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-25):
 
 ```json
 "trat0001": {
   "id": "trat0001",
   "components": {
     "Trait": {
-      "name": "Sea-Born",
-      "description": "Raised on the water.",
       "traitNarrativeEffects": "The character knows boats and weather.",
       "skills": [], "attributes": [], "resources": [],
-      "startingItems": [ { "item": "item0001", "quantity": 1 } ],
       "abilities": ["abil0001"],
       "requirements": [], "unlockedBy": [], "excludedBy": []
     },
+    "Name": { "name": "Sea-Born" },
+    "Description": { "text": "Raised on the water." },
+    "StartingItems": { "items": [{ "item": "item0001", "quantity": 1 }] },
+    "DamageAffinities": { "resistances": ["water"] },
     "Template": {}
   }
 }
@@ -70,10 +74,12 @@ Live play (Oct 2026 test world; Dec 8-9, 2026 private production test world, v38
 - Tested (v38, prod, round 6, Dec 9, 2026): a rule after character 1,500 of one trait's narrative effects was followed on 4 of 8 turns, always together with a rule at character 480 of another trait; neither appeared after the traits were removed. This contradicts the reported 1,000-character read.
 - Round 6 (Dec 9, 2026) did not settle it: a trait with a `characterLevel` 5 requirement (Veteran Pilot) ignored clicks in the creator, but every card ignored the test tool's clicks.
 
-Not tested yet: `requirements` on traits in the creator, `resistances` and `vulnerabilities` effects.
+Not tested yet: `requirements` on traits in the creator, `DamageAffinities` on a trait, and anything in the component layout (all play above is from v38, where these were flat fields).
 
 ## Pitfalls
 
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Trait requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error.
+- `startingItems`, `resistances` and `vulnerabilities` left on `Trait` are only unknown-field warnings on every branch: the items and damage types are lost without an error.
 - Link ids are warnings when broken (`invalid-reference`), not errors.
 - A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits ([Working with the v38 entity format](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/v38-entities.html)).
 - Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first").
@@ -82,7 +88,8 @@ Not tested yet: `requirements` on traits in the creator, `resistances` and `vuln
 
 ## Branch notes
 
-- Same on all branches. 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it).
+- Production has used this layout since compatibility revision 24 (December 22, 2026). Alpha moved first (December 17), then beta (December 21). Rollout: record-names-in-components.
+- 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it).
 
 ## Related
 
@@ -95,3 +102,5 @@ Not tested yet: `requirements` on traits in the creator, `resistances` and `vuln
 - Field notes and "Names and records". Platform guidance on the 1,000-character read via the wiki.
 - Patch notes: Prod Sep 14, Sep 21; Alpha Jul 8, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 11, M6 step 9, M8 step 0.
+- `POST /validate`, Dec 25, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1225.py`, `record_probes2_1225.py` and their per-branch result files, kept with the wiki tools).
+- Patch notes for the component layout: [Alpha] December 17th and [Prod] December 22nd, 2026 (wiki changelog `alpha/changelog.html#r-manual-354e77f5d0e0`, `prod/changelog.html#r-manual-c204e3a73bd5`).

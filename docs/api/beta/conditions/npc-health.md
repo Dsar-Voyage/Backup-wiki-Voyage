@@ -20,14 +20,14 @@ Compares an NPC's current health points. Use it to revive a downed companion, ma
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-23]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-26]
 
 ### Shape
 
-- `type`: `"npc-health"`. [validator 2026-12-23]
-- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-23]
-- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-23]
-- `value`: number, required. [validator 2026-12-23]
+- `type`: `"npc-health"`. [validator 2026-12-26]
+- `npc`: string, required. An NPC id, or a selector: `anySceneNPC` or `anyPartyNPC` (conditions), which pair with `satisfyingNPCs` in an effect. A non-existent NPC id is only a warning (`references missing npcs`). [validator 2026-12-26]
+- `operator`: `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual`. Required. [validator 2026-12-26]
+- `value`: number, required. [validator 2026-12-26]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 
@@ -42,7 +42,7 @@ Still needs a live test: multiple NPCs matching at once. [not yet tested]
 
 ### Pitfalls
 
-- `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them."). [validator 2026-12-23]
+- `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition: `game-state.invariant.trigger-npc-selector` ("uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them."). [validator 2026-12-26]
 - Assuming narrated wounds change health. Fix: read health, not the prose. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes

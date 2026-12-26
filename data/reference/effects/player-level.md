@@ -17,7 +17,7 @@ A trigger effect that adds to, subtracts from or sets the player's character lev
 
 ## Where it lives
 
-An entry in the `effects` list of a [`TriggerDefinition`](../components/trigger-definition.md); the validator gives [`QuestTrigger`](../components/quest-trigger.md) the same list, and a quest's `onCompleteEffects` takes the same shapes. Rewards per level come from `progressionSettings`.
+An entry in the `effects` list of a [`TriggerDefinition`](../components/trigger-definition.md); the validator gives [`QuestTrigger`](../components/quest-trigger.md) the same list, and a quest's `onCompleteEffects` takes the same shapes. Rewards per level come from [`progressionSettings`](../settings/progression-settings.md).
 
 ## Shape
 
@@ -64,7 +64,7 @@ Same shape on prod, beta and alpha. `player-level` is also a condition type ([``
 - [`player-experience`](player-experience.md), [`player-skill`](player-skill.md), [`player-attribute`](player-attribute.md)
 - [``player-level` condition`](../conditions/player-level.md)
 - [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
-- `../settings/progressionSettings.md`
+- [``progressionSettings` setting`](../settings/progression-settings.md)
 
 ## Evidence
 

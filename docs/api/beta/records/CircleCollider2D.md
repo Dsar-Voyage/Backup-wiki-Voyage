@@ -20,7 +20,7 @@ Example (validated on alpha at draft and publish, 2026-12-08; again inside the r
 "CircleCollider2D": { "radius": 1 }
 ```
 
-Default seen on revision 3: a converted prod world read through the alpha host showed `radius` 10 on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-23]
+Default seen on revision 3: a converted prod world read through the alpha host showed `radius` 10 on locations that had none. In the test world's save (State Editor), locations authored without the component showed none. [validator 2026-12-26]
 
 ## How it works in play
 
@@ -37,6 +37,7 @@ Not tested yet: large radii (10 and more), overlap of two circles, and any effec
 
 ## Branch notes
 
+- prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; compatibility revision 24 on 2026-12-23): on a Location only, the same answers as beta. `radius` 0.5, 50 and 1000 validate; 0 and -1 fail ("Expecting PositiveNumber"); on an Area it fails with `spatial-edit`. Live play on prod in this shape: not tested yet. [tested prod v39 2026-12-23]
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): separate component, as on alpha. The beta starter world carries `CircleCollider2D` `{radius: 1}` on its location and validates. An Area with `CircleCollider2D` fails on both branches: `game-state.invariant.spatial-edit` "Collision shapes are managed by the game. Creators can change a location’s radius." A Location with no `CircleCollider2D` validates. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
 - alpha: separate component (revisions 2 and 3). prod, and beta before 2026-12-09: `radius` on `Location`. [validator 2026-12-09]
 
@@ -48,3 +49,4 @@ Evidence:
 - Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
 - `POST /validate` place mistake probes on beta (revision 4) and alpha (revision 3), draft, Dec 10, 2026: identical answers; with any entry in `mods` the `spatial-edit` checks are skipped (`beta_v4_mods_1210.txt`, `alpha_v4_mods_1210.txt`).
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
+- `POST /validate`, Dec 23, 2026, prod and beta at v39 compatibility revision 24, alpha at revision 30 (`component_probes_1223.py` and its per-branch result files, kept with the wiki tools); the place and faction probes of Dec 21, 2026 rerun on prod at revision 24 (`rollout_probes_1223_prod.txt`).

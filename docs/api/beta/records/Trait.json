@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:24Z",
+  "last_checked": "2026-12-26T05:00:07Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -337,45 +337,45 @@
     "note": "Field paths shared by all 2 real worlds read through the beta host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "abilities": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "array": 2910
+          "array": 2913
         }
       },
       "attributes": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "array": 2910
+          "array": 2913
         }
       },
       "attributes[].attribute": {
-        "count": 807,
+        "count": 811,
         "types": {
-          "string": 807
+          "string": 811
         }
       },
       "attributes[].modifier": {
-        "count": 807,
+        "count": 811,
         "types": {
-          "number": 807
+          "number": 811
         }
       },
       "excludedBy": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "array": 2910
+          "array": 2913
         }
       },
       "requirements": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "array": 2910
+          "array": 2913
         }
       },
       "resources": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "array": 2910
+          "array": 2913
         }
       },
       "resources[].modifier": {
@@ -391,38 +391,38 @@
         }
       },
       "skills": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "array": 2910
+          "array": 2913
         }
       },
       "skills[].modifier": {
-        "count": 2000,
+        "count": 2009,
         "types": {
-          "number": 2000
+          "number": 2009
         }
       },
       "skills[].skill": {
-        "count": 2000,
+        "count": 2009,
         "types": {
-          "string": 2000
+          "string": 2009
         }
       },
       "traitNarrativeEffects": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "string": 2910
+          "string": 2913
         }
       },
       "unlockedBy": {
-        "count": 2910,
+        "count": 2913,
         "types": {
-          "array": 2910
+          "array": 2913
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2910
+    "record_count": 2913
   },
   "differences": {
     "prod->beta": {

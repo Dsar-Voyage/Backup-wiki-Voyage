@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:22Z",
+  "last_checked": "2026-12-26T05:00:04Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -159,7 +159,35 @@
       }
     },
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "PremadeCharacter",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.name"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:24Z",
+  "last_checked": "2026-12-26T05:00:07Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -19,13 +19,7 @@
       "path": "$.entities.PrObE001.components.TraitCategory.traits"
     }
   ],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "TraitCategory requires Name.",
-      "path": "$.entities.PrObE001.components.TraitCategory"
-    }
-  ],
+  "required_companions": [],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
@@ -42,11 +36,6 @@
         "code": "game-state.schema.invalid-value",
         "message": "Expecting Array<string> at entities.PrObE001.components.TraitCategory.0.traits but instead got: undefined",
         "path": "$.entities.PrObE001.components.TraitCategory.traits"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "TraitCategory requires Name.",
-        "path": "$.entities.PrObE001.components.TraitCategory"
       }
     ],
     "warnings": []
@@ -167,14 +156,6 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "TraitCategory",
@@ -194,6 +175,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

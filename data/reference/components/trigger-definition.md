@@ -5,7 +5,7 @@ title: "TriggerDefinition"
 branches: [prod, beta, alpha]
 status: tested
 tested: 2026-12-09 prod v38
-updated: 2026-12-09
+updated: 2026-12-26
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/trigger-phases.html
 ---
@@ -25,33 +25,35 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `name` | string | yes | |
-| `conditions` | array | yes | At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`. |
-| `effects` | array | yes | At most 10 applied per trigger per turn, including ones a script pushes. Survey fields: `type`, `instruction`, `key`, `operator`, `value`, `location`, `npc`, `questId`, `eventId`, `item`, `quantity`, `operation`, `resource`. |
-| `recurring` | boolean | validated without it; set on all 2,117 | |
-| `phase` | `planning` or `state` | no (268 set) | Moves a mechanical trigger into planning (Alpha Sep 2 notes). |
-| `scope` | string | no (298 set, all `player`) | No source explains the field. |
-| `script` | string | no (1,184 set) | Runs top-level in a sandboxed JavaScript isolate. |
+| [Name](name.md)`.name` | string | yes | In its own component, on all three branches. An empty string validated. |
+| `TriggerDefinition.conditions` | array | yes | At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`. |
+| `TriggerDefinition.effects` | array | yes | At most 10 applied per trigger per turn, including ones a script pushes. Survey fields: `type`, `instruction`, `key`, `operator`, `value`, `location`, `npc`, `questId`, `eventId`, `item`, `quantity`, `operation`, `resource`. |
+| `TriggerDefinition.recurring` | boolean | validated without it; set on all 2,117 | |
+| `TriggerDefinition.phase` | `planning` or `state` | no (268 set) | Moves a mechanical trigger into planning (Alpha Sep 2 notes). |
+| `TriggerDefinition.scope` | string | no (298 set, all `player`) | No source explains the field. |
+| `TriggerDefinition.script` | string | no (1,184 set) | Runs top-level in a sandboxed JavaScript isolate. |
 
 Other limits (validator, publish only): one trigger record 10,000 characters (`game-state.limit.trigger-size`); a `story` effect `instruction` or `story` condition `query` 1,000 characters; `write-string` `value` 98 characters of text. An empty trigger fails `game-state.invariant.trigger-malformed` ("missing conditions or effects").
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08):
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-26):
 
 ```json
 "trig0001": {
   "id": "trig0001",
   "components": {
     "TriggerDefinition": {
-      "name": "Inn welcome",
       "conditions": [ { "type": "story", "query": "The player enters the Lantern Inn" } ],
       "effects": [ { "type": "story", "instruction": "Mara greets the player by the fire." } ]
     },
+    "Name": { "name": "Inn welcome" },
     "Template": {}
   }
 }
 ```
 
 ## How it works in play
+
+The layout itself is not tested in play: all play below is from v38, where these were flat fields.
 
 Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rounds Sep-Dec 2026):
 - Two phases: triggers with an `action`, `action-text` or `action-success-level` condition run in PLANNING (story effects reach the narrator the same turn); all others run in STATE (story notes arrive next turn).
@@ -67,6 +69,7 @@ Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rou
 
 ## Pitfalls
 
+- **Prod is stricter than beta and alpha.** On prod (revision 24) a trigger without its name component, or in the old layout, fails: `game-state.entity.invariant`, "TriggerDefinition requires Name.". On beta (revision 30) and alpha (revision 32) both validate, the old field with only an unknown-field warning, so a name can be lost without an error.
 - `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`.
 - Typed effects still apply when the script is skipped, and a one-time trigger may still be used up. Push conditional effects from the script and leave typed effects empty.
 - The 5-condition and size limits pass the draft and fail at publish. Keep drafts within them.
@@ -76,7 +79,8 @@ Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rou
 
 ## Branch notes
 
-- Same shape on prod, beta, alpha; alpha notes (untested): script-failure warnings (Oct 21), `perCharacter: true` in `check()` for multiplayer (Nov 18), trigger counts persist across reloads (Nov 13), story-based quest checks timing (Dec 7).
+- Layout: all three branches use this layout: prod at compatibility revision 24, beta at 30, alpha at 32 (checked 2026-12-26). The 5-condition publish limit gave the same answer again.
+- Alpha notes (untested): script-failure warnings (Oct 21), `perCharacter: true` in `check()` for multiplayer (Nov 18), trigger counts persist across reloads (Nov 13), story-based quest checks timing (Dec 7).
 
 ## Related
 
@@ -87,3 +91,5 @@ Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rou
 - Validator: empty TriggerDefinition, limit probes (conditions, size, text), `action-success-level` combo, Dec 8, 2026, all branches; survey 2,117 triggers.
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct-Dec 2026 logs (trigger-phases, trigger-scripts, script-kills articles).
 - Patch notes: Alpha Sep 2, Oct 21, Nov 13, Nov 18; Prod Sep 14, Oct 26, Nov 19.
+- `POST /validate`, Dec 26, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1226.py` and its per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 25, 2026 UTC (component list per record type).

@@ -1625,8 +1625,28 @@
     "kind": "Companion component"
   },
   {
+    "title": "Equipment",
+    "url": "../../beta/records/Equipment.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "FactionPresence",
     "url": "../../beta/records/FactionPresence.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Image",
+    "url": "../../beta/records/Image.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "ItemBonuses",
+    "url": "../../beta/records/ItemBonuses.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "ItemImage",
+    "url": "../../beta/records/ItemImage.html",
     "kind": "Companion component"
   },
   {

@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:22Z",
+  "last_checked": "2026-12-26T05:00:04Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -148,53 +148,76 @@
     "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "bonus": {
-        "count": 2278,
+        "count": 2317,
         "types": {
-          "number": 2278
+          "number": 2317
         }
       },
       "cooldown": {
-        "count": 2278,
+        "count": 2317,
         "types": {
-          "number": 2278
+          "number": 2317
         }
       },
       "requirements": {
-        "count": 2278,
+        "count": 2317,
         "types": {
-          "array": 2278
+          "array": 2317
         }
       },
       "requirements[].amount": {
-        "count": 5048,
+        "count": 5165,
         "types": {
-          "number": 5048
+          "number": 5165
         }
       },
       "requirements[].type": {
-        "count": 5048,
+        "count": 5165,
         "types": {
-          "string": 5048
+          "string": 5165
         },
         "values": {
-          "trait": 2630,
-          "skill": 1777,
-          "characterLevel": 641
+          "trait": 2678,
+          "skill": 1816,
+          "characterLevel": 671
         }
       },
       "requirements[].variable": {
-        "count": 4407,
+        "count": 4494,
         "types": {
-          "string": 4407
+          "string": 4494
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2278
+    "record_count": 2317
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "Ability",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Ability requires Description.",
+                "path": "$.entities.PrObE001.components.Ability"
+              },
+              {
+                "code": "game-state.entity.invariant",
+                "message": "Ability requires Name.",
+                "path": "$.entities.PrObE001.components.Ability"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

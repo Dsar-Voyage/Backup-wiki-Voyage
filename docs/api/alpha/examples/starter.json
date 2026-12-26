@@ -1,7 +1,7 @@
 {
   "branch": "alpha",
   "heroesVersion": 39,
-  "compatibilityRevision": 30,
+  "compatibilityRevision": 32,
   "layout": "v39-split-places-named-components",
   "named_components": [
     "Ability",
@@ -399,12 +399,34 @@
     "draft": {
       "valid": true,
       "errors": [],
-      "warnings": []
+      "warnings": [
+        {
+          "code": "game-state.schema.unknown-field",
+          "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+          "path": "$.entities.prem0001.components.PremadeCharacter.name"
+        },
+        {
+          "code": "game-state.schema.unknown-field",
+          "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+          "path": "$.entities.prem0001.components.PremadeCharacter.description"
+        }
+      ]
     },
     "publish": {
       "valid": true,
       "errors": [],
-      "warnings": []
+      "warnings": [
+        {
+          "code": "game-state.schema.unknown-field",
+          "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+          "path": "$.entities.prem0001.components.PremadeCharacter.name"
+        },
+        {
+          "code": "game-state.schema.unknown-field",
+          "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+          "path": "$.entities.prem0001.components.PremadeCharacter.description"
+        }
+      ]
     }
   }
 }

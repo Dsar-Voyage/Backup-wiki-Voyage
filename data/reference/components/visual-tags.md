@@ -3,22 +3,22 @@ id: component/VisualTags
 kind: component
 title: "VisualTags"
 branches: [prod, beta, alpha]
-status: recheck
+status: tested
 tested: 2026-12-09 alpha v39 (rev 3), one run
-updated: 2026-12-09
+updated: 2026-12-24
 published_because: [tested, official]
 ---
 # VisualTags
 
 ## What it is
 
-`VisualTags` is a list of short visual tags on an alpha location or area. The alpha agent guide lists it as an optional component on Location and Area. No source says what reads the tags; in one live test they did not reach the narration (see How it works in play).
+`VisualTags` is a list of short visual tags on a place. All three branches have it. The agent guides list it as optional on Realm, Region, Location and Area. No source says what reads the tags; in one live test they did not reach the narration (see How it works in play).
 
 ## Where it lives
 
-- `initialGameState.entities.<placeId>.components.VisualTags`, on a Location or an Area (agent guide).
+- `initialGameState.entities.<placeId>.components.VisualTags`, on a Realm, Region, Location or Area (agent guides, and valid on all four, 2026-12-24). On a faction it fails: "VisualTags.tags is managed by the game for this entity."
 - Survey (2 worlds via alpha): 244 records, all on locations that also carry `NPCLevelRange`, `Secrets`, `DetailGeneration` and `CircleCollider2D` (128 + 116).
-- The same two worlds read through prod show no `visualTags` on `Location`, and the alpha starter world has none.
+- The same two worlds read through prod now show the same 244 records (2026-12-22). The starter world has none.
 
 ## Shape
 
@@ -44,11 +44,11 @@ Not tested yet: whether the tags feed image generation (establishing shots), Stu
 
 - Do not use tags to put a look into the story. In the one test the narrator ignored them; put a must-see look in `Description`.
 - Do not send `{}` or a bare list; the shape is `{ "tags": [...] }`.
-- Do not create it on prod or beta: unknown there.
 
 ## Branch notes
 
-- alpha only (seen on revisions 2 and 3). Not seen on prod or beta.
+- prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; revision 24 on 2026-12-24): the same answers as beta and alpha. Live play on prod: not tested yet.
+- alpha since revision 2, beta since its v39 update (December 9, 2026).
 
 ## Related
 
@@ -61,3 +61,5 @@ Not tested yet: whether the tags feed image generation (establishing shots), Stu
 - Official alpha agent guide: `VisualTags` optional on Location and Area.
 - Field survey via alpha: 244 `VisualTags` records (`data/fields/alpha.json`).
 - Field notes, "Pushing and validation" (an empty `visualTags` disappears on read-back; record type not stated).
+- `POST /validate`, Dec 24, 2026 UTC, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`recheck_probes_1224.py`, `native_probes_1224.py` and their per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 24, 2026. Patch note: [Prod] December 15th, 2026 (2.67.3), wiki changelog `prod/changelog.html#r-manual-515875344388`.

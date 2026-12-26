@@ -3,9 +3,9 @@ id: component/Transform
 kind: component
 title: "Transform"
 branches: [prod, beta, alpha]
-status: recheck
+status: tested
 tested: 2026-12-09 alpha v39 (rev 3)
-updated: 2026-12-10
+updated: 2026-12-23
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-objects.html
 ---
@@ -75,6 +75,7 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; editing t
 
 ## Pitfalls
 
+- Current rules (prod and beta revision 24, alpha revision 30, 2026-12-23): `position.z` on a Location, or a `Transform` on an area or faction, fails with `spatial-edit` "Only Region and Location X and Y coordinates can be edited."; `x` without `y` fails with "y must be a finite number."; `rotation` must be an object. The revision 3 and 4 entries below are history.
 - Revision 3: a `Transform` on a realm, region, area or faction fails at import. Put the parent in the role component.
 - Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not round-trip a read-back through validate unchanged; drop the location `Transform` or keep the revision-2 source as the master file.
 - Prod fields `x` and `y` do not exist inside `Transform`; use `position.x` and `position.y`.
@@ -84,6 +85,7 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; editing t
 
 ## Branch notes
 
+- prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; compatibility revision 24 on 2026-12-23): a Location may send `position.x` and `position.y`, and that validates at draft and publish, on beta and alpha too. A Region with a position also validates. Values outside 0 to 1 (1.5, -1) validate. Live play on prod in this shape: not tested yet.
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): server-managed, the same as alpha revision 3 in every probe. A new Location with only `Transform.position` `x`/`y` failed `spatial-edit` ("Only Region and Location X and Y coordinates can be edited.") at (0.5, 0.5), (0.2, 0.7), (0, 0), (0.99, 0.01) and at publish; a Location with no `Transform` validated; `position.z`, or a `Transform` on an area or faction, is refused before validation ("can only supply components.Transform.position.x and y on a Location"). A faction `Transform` that validated on beta earlier the same day at revision 3 is refused at revision 4. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
 - alpha, compatibility revision 3 (seen 2026-12-09): server-managed; Location `position.x`/`y` only; parents in role components.
 - alpha, compatibility revision 2 (2026-12-08): creator-written on every place, `parentId` as the place link. Revision-2 uploads are still converted.
@@ -104,3 +106,4 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; editing t
 - Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
 - `POST /validate` place mistake probes on beta (revision 4) and alpha (revision 3), draft, Dec 10, 2026: identical answers; with any entry in `mods` the `spatial-edit` checks are skipped (`beta_v4_mods_1210.txt`, `alpha_v4_mods_1210.txt`).
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
+- `POST /validate`, Dec 23, 2026, prod and beta at v39 compatibility revision 24, alpha at revision 30 (`component_probes_1223.py` and its per-branch result files, kept with the wiki tools); the place and faction probes of Dec 21, 2026 rerun on prod at revision 24 (`rollout_probes_1223_prod.txt`).

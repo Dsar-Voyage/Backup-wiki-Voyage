@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<areaId>.components.PlacePaths`, on Area entities (not on locations). [official]
 - Survey: 1,976 records, one per area (prod has 1,977 `paths` lists; the counts are close, not identical). [survey]
-- The starter world's two areas point at each other. [validator 2026-12-23]
+- The starter world's two areas point at each other. [validator 2026-12-26]
 - In play the Party entity carries a `nearbyPaths` list built from the current area's paths (see How it works in play). [tested alpha v39 2026-12-09] [retest due]
 
 ## Shape
@@ -21,7 +21,7 @@ Example (a market square with paths to two areas of its own town and to the land
 "PlacePaths": { "placeIds": ["zqare012", "zqare013", "zqare021"] }
 ```
 
-A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-23]
+A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-26]
 
 ## How it works in play
 
@@ -36,12 +36,13 @@ Not tested yet: a path to a non-entry area of another location; whether the part
 
 ## Pitfalls
 
-- A wrong id is an error on alpha. On prod a bad area id in `paths` is not covered by the stored probes. [validator 2026-12-23]
+- An id that does not exist is only a warning on every branch (prod checked 2026-12-23 at draft and publish): ""nope0001" does not exist. Choose an existing Place or remove this reference." Check path ids yourself. [validator 2026-12-23]
 - Paths are not walls: the narrator traveled to places no path listed. Use `location-hidden` or story rules to block a place. [tested alpha v39 2026-12-09] [retest due]
 - Same-name areas: on alpha v39 "I walk to The Old Well." went to the well inside the party's current location (2 of 2). An older v37 note saw a trip land in another location's same-name area; keep area names distinct when they could be confused from elsewhere. [tested alpha v39]
 
 ## Branch notes
 
+- prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; compatibility revision 24 on 2026-12-23): on Area entities, the same answers as beta and alpha: a one-way path, a path to itself and a path to a Location validate, and on a Location it fails with `spatial-edit`. A missing id was an error at revision 14 (2026-12-21) and is only a warning at revision 24. Live play on prod in this shape: not tested yet. [tested prod v39 2026-12-23]
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `PlacePaths.placeIds` on Area entities, as on alpha; the beta starter world's two areas link each other this way and validate. The beta note also says paths to a specific area take the party straight there (alpha Dec 7 note; untested on beta). beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
 - alpha: `PlacePaths.placeIds` on Area entities (revisions 2 and 3). prod, and beta before 2026-12-09: `Area.paths` (array of area ids, required). `paths` is required by the prod validator ("Expecting Array<string> ... paths"). [validator 2026-12-09]
 
@@ -54,3 +55,4 @@ Evidence:
 - Field notes, "Names and records".
 - Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
+- `POST /validate`, Dec 23, 2026, prod and beta at v39 compatibility revision 24, alpha at revision 30 (`component_probes_1223.py` and its per-branch result files, kept with the wiki tools); the place and faction probes of Dec 21, 2026 rerun on prod at revision 24 (`rollout_probes_1223_prod.txt`).

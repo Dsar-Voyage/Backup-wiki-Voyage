@@ -338,8 +338,6 @@
         },
         "fwStrt01": {
           "StoryStart": {
-            "name": "Storm Night",
-            "description": "A storm hits on your first night as the keeper's apprentice.",
             "storyStart": "The player has just arrived at Gray Point Lighthouse as Wren Calloway's new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.",
             "locations": [
               "fwLoc001"
@@ -348,6 +346,12 @@
               "fwArea01"
             ],
             "isDefault": true
+          },
+          "Name": {
+            "name": "Storm Night"
+          },
+          "Description": {
+            "text": "A storm hits on your first night as the keeper's apprentice."
           },
           "Template": {}
         },
@@ -362,7 +366,6 @@
         },
         "fwTrig01": {
           "TriggerDefinition": {
-            "name": "Ring the storm bell",
             "recurring": true,
             "conditions": [
               {
@@ -377,6 +380,9 @@
                 "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats."
               }
             ]
+          },
+          "Name": {
+            "name": "Ring the storm bell"
           },
           "Template": {}
         }

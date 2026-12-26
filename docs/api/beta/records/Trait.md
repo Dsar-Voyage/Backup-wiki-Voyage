@@ -15,17 +15,14 @@ A trait is one choice in the character creator (a background, a power, a drawbac
 - Gated by `unlockedBy` and `excludedBy` (trait ids or story start ids). Read and changed by the `player-traits` condition and effect. [official]
 ### Fields
 
-- <a id="f-record-Trait-abilities"></a>`abilities` (array; required [validator]; seen in 2,910 surveyed records [survey]): Shape: ability ids
-- <a id="f-record-Trait-attributes"></a>`attributes` (array; required [validator]; seen in 2,910 surveyed records [survey]): Shape: `[{ attribute, modifier }]`
-- <a id="f-record-Trait-excludedBy"></a>`excludedBy` (array; required [validator]; seen in 2,910 surveyed records [survey]): Shape: trait ids or story start ids
-- <a id="f-record-Trait-requirements"></a>`requirements` (array; required [validator]; seen in 2,910 surveyed records [survey]): Shape: `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }`
-- <a id="f-record-Trait-resources"></a>`resources` (array; required [validator]; seen in 2,910 surveyed records [survey]): Shape: `[{ resource, modifier }]`
-- <a id="f-record-Trait-skills"></a>`skills` (array; required [validator]; seen in 2,910 surveyed records [survey]): Shape: `[{ skill, modifier }]`
-- <a id="f-record-Trait-traitNarrativeEffects"></a>`traitNarrativeEffects` (string; required [validator]; seen in 2,910 surveyed records [survey]): Shape: strings
-- <a id="f-record-Trait-unlockedBy"></a>`unlockedBy` (array; required [validator]; seen in 2,910 surveyed records [survey]): Shape: trait ids or story start ids
-- <a id="f-record-Trait-name"></a>`name` (type not recorded; optional): Shape: strings
-- <a id="f-record-Trait-description"></a>`description` (type not recorded; optional): Shape: strings
-- <a id="f-record-Trait-startingItems"></a>`startingItems` (type not recorded; optional): Shape: `[{ item, quantity }]`
+- <a id="f-record-Trait-abilities"></a>`abilities` (array; required [validator]; seen in 2,913 surveyed records [survey])
+- <a id="f-record-Trait-attributes"></a>`attributes` (array; required [validator]; seen in 2,913 surveyed records [survey])
+- <a id="f-record-Trait-excludedBy"></a>`excludedBy` (array; required [validator]; seen in 2,913 surveyed records [survey])
+- <a id="f-record-Trait-requirements"></a>`requirements` (array; required [validator]; seen in 2,913 surveyed records [survey])
+- <a id="f-record-Trait-resources"></a>`resources` (array; required [validator]; seen in 2,913 surveyed records [survey])
+- <a id="f-record-Trait-skills"></a>`skills` (array; required [validator]; seen in 2,913 surveyed records [survey])
+- <a id="f-record-Trait-traitNarrativeEffects"></a>`traitNarrativeEffects` (string; required [validator]; seen in 2,913 surveyed records [survey])
+- <a id="f-record-Trait-unlockedBy"></a>`unlockedBy` (array; required [validator]; seen in 2,913 surveyed records [survey])
 - Required companion components: Trait requires Name.; Trait requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
@@ -69,23 +66,26 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Optional, accepted: `resistances`, `vulnerabilities` (damage types). `subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-23]
+The name, description, starting items and damage types sit in their own components, on all three branches. Lists may be empty. [validator 2026-12-26]
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
+`subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-26]
+
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-25): [validator 2026-12-25]
 
 ```json
 "trat0001": {
   "id": "trat0001",
   "components": {
     "Trait": {
-      "name": "Sea-Born",
-      "description": "Raised on the water.",
       "traitNarrativeEffects": "The character knows boats and weather.",
       "skills": [], "attributes": [], "resources": [],
-      "startingItems": [ { "item": "item0001", "quantity": 1 } ],
       "abilities": ["abil0001"],
       "requirements": [], "unlockedBy": [], "excludedBy": []
     },
+    "Name": { "name": "Sea-Born" },
+    "Description": { "text": "Raised on the water." },
+    "StartingItems": { "items": [{ "item": "item0001", "quantity": 1 }] },
+    "DamageAffinities": { "resistances": ["water"] },
     "Template": {}
   }
 }
@@ -103,11 +103,13 @@ Live play (Oct 2026 test world; Dec 8-9, 2026 private production test world, v38
 - Tested (v38, prod, round 6, Dec 9, 2026): a rule after character 1,500 of one trait's narrative effects was followed on 4 of 8 turns, always together with a rule at character 480 of another trait; neither appeared after the traits were removed. This contradicts the reported 1,000-character read. [tested prod v38 2026-12-09] [retest due]
 - Round 6 (Dec 9, 2026) did not settle it: a trait with a `characterLevel` 5 requirement (Veteran Pilot) ignored clicks in the creator, but every card ignored the test tool's clicks. [tested prod v38 2026-12-09] [retest due]
 
-Not tested yet: `requirements` on traits in the creator, `resistances` and `vulnerabilities` effects. [not yet tested]
+Not tested yet: `requirements` on traits in the creator, `DamageAffinities` on a trait, and anything in the component layout (all play above is from v38, where these were flat fields). [not yet tested]
 
 ### Pitfalls
 
-- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-23]
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Trait requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-26]
+- `startingItems`, `resistances` and `vulnerabilities` left on `Trait` are only unknown-field warnings on every branch: the items and damage types are lost without an error. [validator 2026-12-26]
+- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-26]
 - A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits (Working with the v38 entity format). [tested prod v38 2026-12-09] [retest due]
 - Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested prod v38 2026-12-09] [retest due]
 - Removing a creator option strands it in old characters and premades (field notes, v37). [tested v37] [retest due]
@@ -115,7 +117,8 @@ Not tested yet: `requirements` on traits in the creator, `resistances` and `vuln
 
 ### Branch notes
 
-- Same on all branches. 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it). [validator 2026-12-23]
+- Production has used this layout since compatibility revision 24 (December 22, 2026). Alpha moved first (December 17), then beta (December 21). Rollout: record-names-in-components. [validator 2026-12-22]
+- 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it). [validator 2026-12-26]
 
 Evidence:
 - Validator: empty Trait, subcategory probes, Dec 8, 2026, all branches; survey 2,910 traits.
@@ -123,5 +126,7 @@ Evidence:
 - Field notes and "Names and records". Platform guidance on the 1,000-character read via the wiki.
 - Patch notes: Prod Sep 14, Sep 21; Alpha Jul 8, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 step 11, M6 step 9, M8 step 0.
+- `POST /validate`, Dec 25, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1225.py`, `record_probes2_1225.py` and their per-branch result files, kept with the wiki tools).
+- Patch notes for the component layout: [Alpha] December 17th and [Prod] December 22nd, 2026 (wiki changelog `alpha/changelog.html#r-manual-354e77f5d0e0`, `prod/changelog.html#r-manual-c204e3a73bd5`).
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

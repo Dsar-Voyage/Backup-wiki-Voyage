@@ -3,9 +3,9 @@ id: component/NPC
 kind: component
 title: "NPC"
 branches: [prod, beta, alpha]
-status: tested
+status: recheck
 tested: 2026-12-09 prod v38
-updated: 2026-12-09
+updated: 2026-12-24
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/npc-records.html
 ---
@@ -17,12 +17,14 @@ An NPC record is an authored character: name, text the narrator reads, where the
 
 ## Where it lives
 
-- Entity with an `NPC` component (not a world definition, no `Template`). Same record shape on prod, beta and alpha. 1,034 surveyed.
+- Entity with an `NPC` component (not a world definition, no `Template`). 1,034 surveyed. **The record has two layouts:** prod (revision 24) keeps every field in `NPC`; beta (revision 30) and alpha (since December 22) keep most of them in shared components on the same entity.
 - Links out (ids): `type` (NPCType), `faction` (Faction), `currentLocation`, `currentArea`, `worldVoiceId` (WorldVoice).
 - Links in: `StoryStart.startingPartyNPCs`, `StoryStart.authoredOpening.sceneNPCs`, `Quest.questSource`, `PremadeCharacter.replacesNpc`, trigger effects `npc-relationship`, `npc-portrait`, `npc-placement`, `npc-in-party`, `npc-health` and the matching conditions.
 - The scene strip is the save's `partyState.sceneNPCs`; see [The scene strip and NPC placement (v38)](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/scene-strip.html).
 
 ## Shape
+
+### Prod layout
 
 Surveyed fields (1,034 records; counts in brackets) and validator facts:
 
@@ -50,7 +52,7 @@ Surveyed fields (1,034 records; counts in brackets) and validator facts:
 
 The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save.
 
-Example (starter NPC with a starting relationship, validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08):
+Example (starter NPC with a starting relationship, validated at draft and publish on prod revision 24, 0 errors, 0 warnings, 2026-12-24):
 
 ```json
 "npc00001": {
@@ -69,6 +71,50 @@ Example (starter NPC with a starting relationship, validated at draft and publis
   }
 }
 ```
+### Beta and alpha layout
+
+| Prod field on `NPC` | Beta and alpha |
+|---|---|
+| `name` | `Name.name` |
+| `faction` | `NPC.factionId` |
+| `basicInfo`, `hiddenInfo`, `visualDescription` | `Description.text`, `Secrets.text`, `Appearance.text` |
+| `currentLocation`, `currentArea` | the same names on `Placement` |
+| `level` | `Level.level` |
+| `tier`, `healthMultiplier` | the same names on `NPCScaling` |
+| `hpMax`, `hpCurrent` | the same names on `Health` |
+| `detailType` | `DetailGeneration.detailType` |
+| `abilities` | `SimpleAbilities.abilities` |
+| `initialRelationship` | `RelationshipDefaults.initialRelationship` |
+| `voiceTag`, `worldVoiceId` | the same names on `Voice` |
+| `initialKnown` | `Discovery.initialKnown` |
+| `portraitUrl` | `Image.url` |
+| `portraits` and the portrait focus and zoom fields | the same names on `Portrait` |
+| `successBonus`, `damageModifier`, `damageReductionModifier` | the same names on `CombatModifiers` |
+| `vulnerabilities`, `resistances`, `immunities` | the same names on `DamageAffinities` |
+
+`type`, `properName`, `gender`, `personality` and `aliases` stay on `NPC`.
+
+Example (validated on beta revision 30 and alpha revision 32, draft and publish, 0 errors, 0 warnings, 2026-12-24):
+
+```json
+"npc00001": {
+  "id": "npc00001",
+  "components": {
+    "NPC": { "type": "ntyp0001", "factionId": "fact0001", "properName": "Mara Venn" },
+    "Name": { "name": "Mara" },
+    "Description": { "text": "The innkeeper." },
+    "Secrets": { "text": "Smuggles salt." },
+    "Placement": { "currentLocation": "loc00001", "currentArea": "area0002" },
+    "Level": { "level": 5 },
+    "NPCScaling": { "tier": "strong" },
+    "DetailGeneration": { "detailType": "basic" },
+    "Discovery": { "initialKnown": true },
+    "RelationshipDefaults": { "initialRelationship": 40 }
+  }
+}
+```
+
+A bad faction or place id is a warning, a bad tier or a relationship above 100 is an error, as on prod.
 
 ## How it works in play
 
@@ -93,10 +139,14 @@ Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov
 - Records sharing a near-identical name were once matched wrong by description (Oct 2026, pre-v38); keep same-name records clearly different.
 - Link fields take ids; names draw `invalid-reference` warnings.
 - Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes.
+- **On beta and alpha, old fields can vanish without an error.** `NPC.name` fails ("Move the NPC display name from components.NPC.name to components.Name.name."), but `basicInfo`, `currentLocation`, `faction` and the rest only draw unknown-field warnings. Read the warnings.
+- **Validate with the host's own `compatibilityRevision`.** A document that declares an older revision is converted before the check, so an old-layout NPC marked revision 24 passes on beta and alpha with no message. See [Building and saving a world through the Creator API](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/save-a-world.html).
 
 ## Branch notes
 
-- Record shape identical on prod, beta and alpha. Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20).
+- prod v39.24: fields inside `NPC`. The new layout fails there: "Unknown component: Placement", "Unknown component: NPCScaling", and `factionId` is an unknown field.
+- alpha since revision 30 (December 22, 2026) and beta at revision 30 (seen 2026-12-24): shared components. Rollout: npc-shared-components.
+- Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20).
 
 ## Related
 
@@ -110,3 +160,5 @@ Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (npc-records, scene-strip, combat-damage, trigger-phases articles); Oct-Nov 2026 tests; 29-run spike Sep 2026.
 - Field notes.
 - Patch notes: Prod Aug 25, Sep 14, Oct 12, Oct 27, Nov 13, Nov 19, Dec 2; Alpha Nov 18, 20, 30, 2026.
+- `POST /validate`, Dec 24, 2026 UTC, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`recheck_probes_1224.py`, `native_probes_1224.py` and their per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 24, 2026. Patch note: [Prod] December 15th, 2026 (2.67.3), wiki changelog `prod/changelog.html#r-manual-515875344388`.

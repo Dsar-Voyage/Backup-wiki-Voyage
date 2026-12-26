@@ -15,7 +15,7 @@
 <p class="small muted">Validation shows the records are well formed. How each pattern behaves in play is the tested evidence in its recipe, not something the validator checks.</p>
 <h2 id="script-decides">A script decides and pushes the effects</h2>
 <p>The typed effects list is empty and the script, wrapped in a function, pushes the story note. If the script is skipped or throws, nothing applies instead of half the work. <a href="articles/trigger-recipes.html#2-let-the-script-decide-and-push-the-effects">Read the recipe</a></p>
-<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid; publish valid</li></ul>
+<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid, 2 warnings; publish valid, 2 warnings</li></ul>
 <pre class="example-records" tabindex="0" role="group" aria-label="A script decides and pushes the effects records (JSON)"><code>{
   &quot;exmp0001&quot;: {
     &quot;id&quot;: &quot;exmp0001&quot;,
@@ -39,7 +39,7 @@
 <div class="hero-actions"><a href="api/prod/examples/script-decides-world.json" class="button-link" download>prod world ↓</a><a href="api/beta/examples/script-decides-world.json" class="button-link" download>beta world ↓</a><a href="api/alpha/examples/script-decides-world.json" class="button-link" download>alpha world ↓</a><a href="builder.html#ex-script-decides" class="button-link ghost">Open in the builder</a></div>
 <h2 id="one-shot-done-flag">A one-shot that retries until it is done</h2>
 <p>A recurring trigger gated on a done flag. The script does the work and sets the flag in the same run, so a skipped run lands neither and the trigger tries again next turn. <a href="articles/trigger-recipes.html#7-a-one-shot-that-retries-until-it-is-done">Read the recipe</a></p>
-<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid; publish valid</li></ul>
+<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid, 2 warnings; publish valid, 2 warnings</li></ul>
 <pre class="example-records" tabindex="0" role="group" aria-label="A one-shot that retries until it is done records (JSON)"><code>{
   &quot;exmp0101&quot;: {
     &quot;id&quot;: &quot;exmp0101&quot;,
@@ -69,7 +69,7 @@
 <div class="hero-actions"><a href="api/prod/examples/one-shot-done-flag-world.json" class="button-link" download>prod world ↓</a><a href="api/beta/examples/one-shot-done-flag-world.json" class="button-link" download>beta world ↓</a><a href="api/alpha/examples/one-shot-done-flag-world.json" class="button-link" download>alpha world ↓</a><a href="builder.html#ex-one-shot-done-flag" class="button-link ghost">Open in the builder</a></div>
 <h2 id="step-counter">Count steps across turns</h2>
 <p>An end-of-step trigger asks whether that step ended and moves a counter on; a note trigger gated on the counter tells the narrator exactly what happens next. <a href="articles/trigger-recipes.html#5-count-steps-across-turns">Read the recipe</a></p>
-<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid; publish valid</li></ul>
+<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid, 2 warnings; publish valid, 2 warnings</li></ul>
 <pre class="example-records" tabindex="0" role="group" aria-label="Count steps across turns records (JSON)"><code>{
   &quot;exmp0201&quot;: {
     &quot;id&quot;: &quot;exmp0201&quot;,
@@ -129,7 +129,7 @@
 <div class="hero-actions"><a href="api/prod/examples/step-counter-world.json" class="button-link" download>prod world ↓</a><a href="api/beta/examples/step-counter-world.json" class="button-link" download>beta world ↓</a><a href="api/alpha/examples/step-counter-world.json" class="button-link" download>alpha world ↓</a><a href="builder.html#ex-step-counter-1" class="button-link ghost">Open trigger 1 in the builder</a><a href="builder.html#ex-step-counter-2" class="button-link ghost">Open trigger 2 in the builder</a></div>
 <h2 id="npc-moves-here">Bring an NPC onto the scene</h2>
 <p>A typed npc-placement effect moves an NPC to the party; the story note goes first, because a trigger applies at most 10 effects in a turn. <a href="articles/trigger-recipes.html#3-stay-under-10-effects-per-trigger">Read the recipe</a></p>
-<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid; publish valid</li></ul>
+<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid, 2 warnings; publish valid, 2 warnings</li></ul>
 <pre class="example-records" tabindex="0" role="group" aria-label="Bring an NPC onto the scene records (JSON)"><code>{
   &quot;exmp0301&quot;: {
     &quot;id&quot;: &quot;exmp0301&quot;,
@@ -162,7 +162,7 @@
 <div class="hero-actions"><a href="api/prod/examples/npc-moves-here-world.json" class="button-link" download>prod world ↓</a><a href="api/beta/examples/npc-moves-here-world.json" class="button-link" download>beta world ↓</a><a href="api/alpha/examples/npc-moves-here-world.json" class="button-link" download>alpha world ↓</a><a href="builder.html#ex-npc-moves-here" class="button-link ghost">Open in the builder</a></div>
 <h2 id="flag-then-typed-record">A script sets a flag, a typed trigger names the record</h2>
 <p>The script never names a record. It sets a flag; a typed trigger gated on the flag adds the item by its id and clears the flag, so the id is converted correctly when the world is saved. <a href="articles/trigger-recipes.html#10-add-new-v38-records-through-typed-triggers">Read the recipe</a></p>
-<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid; publish valid</li></ul>
+<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid, 2 warnings; publish valid, 2 warnings</li></ul>
 <pre class="example-records" tabindex="0" role="group" aria-label="A script sets a flag, a typed trigger names the record records (JSON)"><code>{
   &quot;exmp0401&quot;: {
     &quot;id&quot;: &quot;exmp0401&quot;,
@@ -217,7 +217,7 @@
 <div class="hero-actions"><a href="api/prod/examples/flag-then-typed-record-world.json" class="button-link" download>prod world ↓</a><a href="api/beta/examples/flag-then-typed-record-world.json" class="button-link" download>beta world ↓</a><a href="api/alpha/examples/flag-then-typed-record-world.json" class="button-link" download>alpha world ↓</a><a href="builder.html#ex-flag-then-typed-record-1" class="button-link ghost">Open trigger 1 in the builder</a><a href="builder.html#ex-flag-then-typed-record-2" class="button-link ghost">Open trigger 2 in the builder</a></div>
 <h2 id="first-world">Your first world</h2>
 <p>The finished world from the Your first world walkthrough: a realm, a region, a lighthouse with one area, a keeper, a story start, a premade character and a keyword trigger, on the blank world with the article&#x27;s narrator style. <a href="articles/first-world.html">Read the article</a></p>
-<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid; publish valid</li></ul>
+<ul class="example-verdicts"><li><span class="rel-tag rel-prod">[Prod]</span> draft valid; publish valid</li><li><span class="rel-tag rel-beta">[Beta]</span> draft valid; publish valid</li><li><span class="rel-tag rel-alpha">[Alpha]</span> draft valid, 2 warnings; publish valid, 2 warnings</li></ul>
 <details class="disclosure"><summary>Show the 8 records (prod)</summary><pre class="example-records" tabindex="0" role="group" aria-label="Your first world records (JSON)"><code>{
   &quot;fwRealm1&quot;: {
     &quot;id&quot;: &quot;fwRealm1&quot;,
@@ -314,8 +314,6 @@
     &quot;id&quot;: &quot;fwStrt01&quot;,
     &quot;components&quot;: {
       &quot;StoryStart&quot;: {
-        &quot;name&quot;: &quot;Storm Night&quot;,
-        &quot;description&quot;: &quot;A storm hits on your first night as the keeper&#x27;s apprentice.&quot;,
         &quot;storyStart&quot;: &quot;The player has just arrived at Gray Point Lighthouse as Wren Calloway&#x27;s new apprentice. A storm is rolling in, and Wren is in the lamp room trimming the wick.&quot;,
         &quot;locations&quot;: [
           &quot;fwLoc001&quot;
@@ -324,6 +322,12 @@
           &quot;fwArea01&quot;
         ],
         &quot;isDefault&quot;: true
+      },
+      &quot;Name&quot;: {
+        &quot;name&quot;: &quot;Storm Night&quot;
+      },
+      &quot;Description&quot;: {
+        &quot;text&quot;: &quot;A storm hits on your first night as the keeper&#x27;s apprentice.&quot;
       },
       &quot;Template&quot;: {}
     }
@@ -344,7 +348,6 @@
     &quot;id&quot;: &quot;fwTrig01&quot;,
     &quot;components&quot;: {
       &quot;TriggerDefinition&quot;: {
-        &quot;name&quot;: &quot;Ring the storm bell&quot;,
         &quot;recurring&quot;: true,
         &quot;conditions&quot;: [
           {
@@ -359,6 +362,9 @@
             &quot;instruction&quot;: &quot;The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats.&quot;
           }
         ]
+      },
+      &quot;Name&quot;: {
+        &quot;name&quot;: &quot;Ring the storm bell&quot;
       },
       &quot;Template&quot;: {}
     }

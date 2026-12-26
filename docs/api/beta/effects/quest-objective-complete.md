@@ -37,13 +37,13 @@ Not tested yet: whether completing every objective completes an open quest by it
 
 ### Pitfalls
 
-- The objective must be listed in the quest's `objectives` map as `{ "<objectiveId>": true }`; an array fails validation. [validator 2026-12-23]
-- A missing quest or objective id is only a warning (`game-state.invariant.invalid-reference`); the validator does not check the link otherwise. [validator 2026-12-23]
+- The objective must be listed in the quest's `objectives` map as `{ "<objectiveId>": true }`; an array fails validation. [validator 2026-12-26]
+- A missing quest or objective id is only a warning (`game-state.invariant.invalid-reference`); the validator does not check the link otherwise. [validator 2026-12-26]
 - Objectives have no create operation in the API; a new one goes under any unused key in a full-document upload, and the server returns the real id in `data.entityIds`. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-Same shape on prod, beta and alpha. [validator 2026-12-23]
+Same shape on prod, beta and alpha. [validator 2026-12-26]
 
 Evidence:
 - Validator probe, prod/beta/alpha, Dec 8, 2026 (including the warning).

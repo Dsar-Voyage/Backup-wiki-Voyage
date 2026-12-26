@@ -6,48 +6,16 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:25Z",
-  "required_fields": [
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
-      "path": "$.entities.PrObE001.components.PremadeCharacter.name"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
-      "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
-    },
-    {
-      "code": "game-state.schema.invalid-value",
-      "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
-      "path": "$.entities.PrObE001.components.PremadeCharacter.description"
-    }
-  ],
+  "last_checked": "2026-12-26T05:00:09Z",
+  "required_fields": [],
   "required_companions": [],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty PremadeCharacter component",
-    "valid": false,
-    "errors": [
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
-        "path": "$.entities.PrObE001.components.PremadeCharacter.name"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
-        "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
-      },
-      {
-        "code": "game-state.schema.invalid-value",
-        "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
-        "path": "$.entities.PrObE001.components.PremadeCharacter.description"
-      }
-    ],
+    "valid": true,
+    "errors": [],
     "warnings": []
   },
   "blank_world_records": {},
@@ -89,12 +57,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": []
         }
       },
@@ -109,25 +77,7 @@
     "worlds": 2,
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
-      "description": {
-        "count": 103,
-        "types": {
-          "string": 103
-        }
-      },
       "gender": {
-        "count": 103,
-        "types": {
-          "string": 103
-        }
-      },
-      "name": {
-        "count": 103,
-        "types": {
-          "string": 103
-        }
-      },
-      "portraitUrl": {
         "count": 103,
         "types": {
           "string": 103
@@ -138,12 +88,6 @@
         "types": {
           "array": 103
         }
-      },
-      "voiceTag": {
-        "count": 98,
-        "types": {
-          "string": 98
-        }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
@@ -151,7 +95,35 @@
   },
   "differences": {
     "prod->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "PremadeCharacter",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.name"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],
@@ -159,7 +131,35 @@
       }
     },
     "beta->alpha": {
-      "probes": [],
+      "probes": [
+        {
+          "component": "PremadeCharacter",
+          "errors": {
+            "only_before": [
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.description"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.gender"
+              },
+              {
+                "code": "game-state.schema.invalid-value",
+                "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+                "path": "$.entities.PrObE001.components.PremadeCharacter.name"
+              }
+            ],
+            "only_after": []
+          },
+          "warnings": {
+            "only_before": [],
+            "only_after": []
+          }
+        }
+      ],
       "catalog": {
         "added": [],
         "removed": [],

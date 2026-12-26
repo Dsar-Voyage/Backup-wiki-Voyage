@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:25Z",
+  "last_checked": "2026-12-26T05:00:09Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -198,25 +198,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "Resource",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Resource requires Name.",
-                "path": "$.entities.PrObE001.components.Resource"
-              }
-            ],
-            "only_after": []
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

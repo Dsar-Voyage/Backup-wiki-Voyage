@@ -6,69 +6,16 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:24Z",
+  "last_checked": "2026-12-26T05:00:07Z",
   "required_fields": [],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Realm requires Place.",
-      "path": "$.entities.PrObE001.components.Realm"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Realm requires Name.",
-      "path": "$.entities.PrObE001.components.Realm"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Realm requires Description.",
-      "path": "$.entities.PrObE001.components.Realm"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Realm requires Transform.",
-      "path": "$.entities.PrObE001.components.Realm"
-    }
-  ],
-  "other_findings": [
-    {
-      "code": "game-state.invariant.place-role",
-      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-      "path": "$.entities.PrObE001.components.Place"
-    }
-  ],
+  "required_companions": [],
+  "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty Realm component",
-    "valid": false,
-    "errors": [
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Realm requires Place.",
-        "path": "$.entities.PrObE001.components.Realm"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Realm requires Name.",
-        "path": "$.entities.PrObE001.components.Realm"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Realm requires Description.",
-        "path": "$.entities.PrObE001.components.Realm"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Realm requires Transform.",
-        "path": "$.entities.PrObE001.components.Realm"
-      },
-      {
-        "code": "game-state.invariant.place-role",
-        "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-        "path": "$.entities.PrObE001.components.Place"
-      }
-    ],
+    "valid": true,
+    "errors": [],
     "warnings": []
   },
   "blank_world_records": {},
@@ -149,14 +96,6 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "Realm",
@@ -196,6 +135,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

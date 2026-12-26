@@ -20,14 +20,14 @@ Checks whether an array in world storage contains a value. Use it for sets such 
 
 ### Where it lives
 
-An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-array` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-23]
+An entry in the `conditions` list of a trigger (`triggerDefinitions` in the world file; see `TriggerDefinition` record). A trigger fires only when all of its conditions pass. A trigger holds at most 5 conditions: a sixth passes the draft stage and fails the publish stage with `game-state.limit.trigger-condition-count`. Written by the `write-array` effect effect or a script. Phase: a trigger with no `action`, `action-text` or `action-success-level` condition runs in the state phase, after the turn (see trigger phases). [validator 2026-12-26]
 
 ### Shape
 
-- `type`: `"read-array"`. [validator 2026-12-23]
-- `key`: string, required. [validator 2026-12-23]
-- `operator`: `contains`, `notContains`. Required. [validator 2026-12-23]
-- `value`: any, required (the validator lists type `any`). [validator 2026-12-23]
+- `type`: `"read-array"`. [validator 2026-12-26]
+- `key`: string, required. [validator 2026-12-26]
+- `operator`: `contains`, `notContains`. Required. [validator 2026-12-26]
+- `value`: any, required (the validator lists type `any`). [validator 2026-12-26]
 
 Probed alone on prod, beta and alpha at the draft stage (2026-12-08): valid. No warnings. [validator 2026-12-08]
 

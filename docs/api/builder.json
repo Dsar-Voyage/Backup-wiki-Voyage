@@ -4023,6 +4023,30 @@
             }
           }
         ],
+        "location-image-variant-clear": [
+          {
+            "fields": [],
+            "example": {
+              "type": "location-image-variant-clear"
+            }
+          }
+        ],
+        "location-image-variant-set": [
+          {
+            "fields": [
+              {
+                "name": "variantKey",
+                "kind": "string",
+                "options": [],
+                "optional": false
+              }
+            ],
+            "example": {
+              "type": "location-image-variant-set",
+              "variantKey": "x"
+            }
+          }
+        ],
         "location-move": [
           {
             "fields": [
@@ -7942,7 +7966,6 @@
       "id": "ex-first-world",
       "record": "fwTrig01",
       "trigger": {
-        "name": "Ring the storm bell",
         "recurring": true,
         "conditions": [
           {
@@ -7956,7 +7979,8 @@
             "type": "story",
             "instruction": "The storm bell clangs over the cliff. Down in the harbor, lanterns flicker on as fishers run to secure their boats."
           }
-        ]
+        ],
+        "name": "Ring the storm bell"
       },
       "example": "first-world",
       "label": "Your first world"

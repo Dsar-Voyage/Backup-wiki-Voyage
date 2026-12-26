@@ -3,9 +3,9 @@ id: component/Quest
 kind: component
 title: "Quest"
 branches: [prod, beta, alpha]
-status: tested
+status: recheck
 tested: 2026-12-09 prod v38
-updated: 2026-12-09
+updated: 2026-12-24
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/quests-and-arcs.html
 ---
@@ -23,7 +23,7 @@ A quest is an authored job with a giver, a place, a starting status, optional ob
 
 ## Shape
 
-Required (empty-record probe): `name` (string), `questSource` (string), `questLocation` (string; left out it still validated once other fields were filled in), `creationTick` (number; same), `detailType` (`basic` or `detailed`), `status`.
+Required (empty-record probe): `questSource` (string), `creationTick` (number; left out it still validated once other fields were filled in), `detailType` (`basic` or `detailed`, tied to the destination, see below), `status`. The title is `Name.name` on the same entity. Where it happens is `destination`, or the older `questLocation` (location id).
 
 `status` accepts `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. A world may start a quest only as `hidden`, `planned`, `available` or `accepted`; otherwise `game-state.invariant.invalid-quest-starting-status`. `initialStatus` is an unknown field now.
 
@@ -31,16 +31,16 @@ Optional, known to the validator: `mainObjective`, `questStatement`, `questDesig
 
 Survey: every quest had `mainObjective`, `questStatement`, `completionCondition`, `conclusive`; 181 of 421 had `questDesignBrief`; all 421 were `status: hidden`.
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08):
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-24):
 
 ```json
 "ques0001": {
   "id": "ques0001",
   "components": {
+    "Name": { "name": "Fresh Nets" },
     "Quest": {
-      "name": "Fresh Nets",
       "questSource": "npc00001",
-      "questLocation": "loc00001",
+      "destination": { "kind": "existing", "location": "loc00001" },
       "creationTick": 0,
       "detailType": "basic",
       "status": "available",
@@ -51,6 +51,15 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
   }
 }
 ```
+### Destination
+
+| `destination` | Meaning (Alpha note, December 17) | `detailType` must be |
+|---|---|---|
+| `{ "kind": "existing", "location": id, "area": id }` | An authored place; `area` is optional. | either |
+| `{ "kind": "newLocation", "region": id, "name": string }` | A new site, created when the player accepts. | `basic` |
+| `{ "kind": "tracking" }` | No map target; `region` and `name` are optional. | `detailed` |
+
+The wrong pair fails with `game-state.invariant.invalid-choice`: "Quest "ques0001" with destination newLocation requires detailType "basic"." With no `destination` and no `questLocation` the quest counts as `tracking`. A quest with both fields validates. Survey: all 421 quests carry `destination`, 414 with a location.
 
 ## How it works in play
 
@@ -65,20 +74,22 @@ Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2
 - Tested (v38, prod, round 6, Dec 9, 2026): `onCompleteEffects` `quest-init` offered the next quest; a quest with `completionCondition` `narrative-event-completed` completed with its event; `win-game` in `onCompleteEffects` ended the game.
 - Tested (v38, prod, round 6, Dec 9, 2026): one `quest-progress` completed the whole quest ("Quest Completed"), though the story said the task was not done.
 
-Not tested yet: the Alpha Dec 7 timing change for story-based checks.
+Not tested yet: the Alpha Dec 7 timing change for story-based checks; how any `destination` kind plays.
 
 ## Pitfalls
 
 - Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`).
 - Starting as `completed`, `expired`, `abandoned` or `rejected` fails.
 - `objectives` as an array fails; use `{ "obj00001": true }`.
-- Missing ids in `questSource`, `questLocation`, `arcId` draw no diagnostic; ids in effects and `startingQuests` draw `invalid-reference` warnings. Check them.
+- Missing ids in `questSource`, `questLocation`, `arcId` drew no diagnostic (December 8); a missing location, area or region id inside `destination` is a warning (December 24); ids in effects and `startingQuests` draw `invalid-reference` warnings. Check them.
 - No effect fails, abandons, expires or rejects a quest; there is no `failed` status.
 - Saving from an older-layout backup validated with warnings and stored quests empty; count quests before and after each save.
 
 ## Branch notes
 
-- Same fields on prod, beta and alpha. Alpha's Dec 7 notes change when story-based quest checks run (untested). Studio gives new quests a default `completionCondition` (Prod Aug 25).
+- `Name.name` and `destination`: alpha since December 17, beta since December 21, prod since December 22, 2026 (revision 24). Same `destination` answers on all branches. Rollout: quest-destination-kinds.
+- A title left in `Quest.name` with no `Name` fails on prod ("Quest requires Name."). On beta (revision 30) and alpha (revision 32) it is only an unknown-field warning, so the title can be lost.
+- Other fields are the same on prod, beta and alpha. Alpha's Dec 7 notes change when story-based quest checks run (untested). Studio gives new quests a default `completionCondition` (Prod Aug 25).
 
 ## Related
 
@@ -90,3 +101,5 @@ Not tested yet: the Alpha Dec 7 timing change for story-based checks.
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (quests-and-arcs article).
 - Patch notes: Prod Aug 25, Sep 21, Oct 5; Beta Jun 29, Jul 7; Alpha Sep 10, Dec 7.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M1 steps 2, 7, 9, 10, 11: nextStep display, onCompleteEffects chain, event completion, win-game.
+- `POST /validate`, Dec 24, 2026 UTC, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`recheck_probes_1224.py`, `native_probes_1224.py` and their per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 24, 2026. Patch note: [Prod] December 15th, 2026 (2.67.3), wiki changelog `prod/changelog.html#r-manual-515875344388`.

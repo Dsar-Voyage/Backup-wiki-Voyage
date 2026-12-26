@@ -1,17 +1,39 @@
 {
  "probe": "blank world + starter records; one field of one starter record changed per case; POST /validate draft and publish",
- "date": "2026-12-22",
+ "date": "2026-12-25",
  "branch": "alpha",
  "baseline": {
   "draft": {
    "valid": true,
    "errors": [],
-   "warnings": []
+   "warnings": [
+    {
+     "code": "game-state.schema.unknown-field",
+     "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+     "path": "$.entities.prem0001.components.PremadeCharacter.name"
+    },
+    {
+     "code": "game-state.schema.unknown-field",
+     "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+     "path": "$.entities.prem0001.components.PremadeCharacter.description"
+    }
+   ]
   },
   "publish": {
    "valid": true,
    "errors": [],
-   "warnings": []
+   "warnings": [
+    {
+     "code": "game-state.schema.unknown-field",
+     "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+     "path": "$.entities.prem0001.components.PremadeCharacter.name"
+    },
+    {
+     "code": "game-state.schema.unknown-field",
+     "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+     "path": "$.entities.prem0001.components.PremadeCharacter.description"
+    }
+   ]
   }
  },
  "cases": {
@@ -26,7 +48,18 @@
       "path": "$.entities.npc00001.components.NPC.personality"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": false,
@@ -37,7 +70,18 @@
       "path": "$.entities.npc00001.components.NPC.personality"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-personality-list": {
@@ -45,12 +89,34 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-personality-number-item": {
@@ -64,7 +130,18 @@
       "path": "$.entities.npc00001.components.NPC.personality[1]"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": false,
@@ -75,7 +152,18 @@
       "path": "$.entities.npc00001.components.NPC.personality[1]"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-tier-known": {
@@ -83,12 +171,34 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-tier-unknown": {
@@ -102,7 +212,18 @@
       "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": false,
@@ -113,7 +234,18 @@
       "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-tier-number": {
@@ -127,7 +259,18 @@
       "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": false,
@@ -138,7 +281,18 @@
       "path": "$.entities.npc00001.components.NPCScaling.tier"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-relationship-100": {
@@ -146,12 +300,34 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-relationship-minus-100": {
@@ -159,12 +335,34 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-relationship-101": {
@@ -178,7 +376,18 @@
       "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": false,
@@ -189,7 +398,18 @@
       "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-relationship-minus-101": {
@@ -203,7 +423,18 @@
       "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": false,
@@ -214,7 +445,18 @@
       "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "npc-relationship-string": {
@@ -233,7 +475,18 @@
       "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    },
    "publish": {
     "valid": false,
@@ -249,7 +502,18 @@
       "path": "$.entities.npc00001.components.RelationshipDefaults.initialRelationship"
      }
     ],
-    "warnings": []
+    "warnings": [
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
+     }
+    ]
    }
   },
   "location-x-50": {
@@ -268,6 +532,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    },
@@ -285,6 +559,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    }
@@ -305,6 +589,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    },
@@ -322,6 +616,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    }
@@ -342,6 +646,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'y' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.y"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    },
@@ -359,6 +673,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'y' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.y"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    }
@@ -379,6 +703,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    },
@@ -396,6 +730,16 @@
       "code": "game-state.schema.unknown-field",
       "message": "Unknown field 'x' is not defined by the current GameState schema and may have no effect.",
       "path": "$.entities.loc00001.components.Location.x"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'name' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.name"
+     },
+     {
+      "code": "game-state.schema.unknown-field",
+      "message": "Unknown field 'description' is not defined by the current GameState schema and may have no effect.",
+      "path": "$.entities.prem0001.components.PremadeCharacter.description"
      }
     ]
    }

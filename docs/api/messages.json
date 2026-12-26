@@ -138,232 +138,199 @@
         {
           "message": "Ability requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Ability requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Area requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Area requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Area requires Place.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Area requires Transform.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Faction requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Faction requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "GameMode requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "GameMode requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Location requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Location requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Location requires Place.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Location requires Transform.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "NPCType requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "NPCType requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Realm requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Realm requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Realm requires Place.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Realm requires Transform.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Region requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Region requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Region requires Place.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Region requires Transform.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Resource requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Skill requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Skill requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "StoryStart requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "StoryStart requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "TraitCategory requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "TriggerDefinition requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "WorldLore requires Description.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "WorldVoice requires Name.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         }
       ],
@@ -616,15 +583,16 @@
           ]
         },
         {
-          "message": "Region \"regn0001\" needs a containing Realm.",
+          "message": "Region \"PrObE001\" needs a containing Realm.",
           "branches": [
             "beta",
             "alpha"
           ]
         },
         {
-          "message": "Region \"PrObE001\" needs a containing Realm.",
+          "message": "Region \"regn0001\" needs a containing Realm.",
           "branches": [
+            "beta",
             "alpha"
           ]
         }
@@ -632,15 +600,15 @@
       "message_recorded": true,
       "sources": [
         "Validator probe of the compatibility revision 3 place model, draft, alpha 2026-12-09 and beta 2026-12-10",
-        "sources/alpha/probes/"
+        "sources/alpha/probes/",
+        "sources/beta/probes/"
       ]
     },
     {
       "code": "game-state.invariant.place-role",
       "severity": "error",
       "branches": [
-        "prod",
-        "beta"
+        "prod"
       ],
       "meaning": "A v39 place needs a Place component and exactly one place role. Up to compatibility revision 2 it also needed a Transform; from revision 3 (alpha and beta since 2026-12-09, production at revision 9 since 2026-12-15) the server manages Transform and a missing Place is reported as “Realm requires Place.” (game-state.entity.invariant).",
       "fix": "Give the record Place and one role. From revision 3, leave Transform out.",
@@ -649,14 +617,12 @@
         {
           "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         }
       ],
       "message_recorded": true,
       "sources": [
-        "sources/beta/probes/",
         "sources/prod/probes/"
       ]
     },
@@ -1130,7 +1096,7 @@
         "alpha"
       ],
       "meaning": "A record in the entities table is not a world record and nothing lists it as its own. The most common cause is a world definition sent without \"Template\": {}.",
-      "fix": "First, if the record is a world definition, add \"Template\": {}. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, prod, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s areas, an Objective in its Quest’s objectives).",
+      "fix": "First, if the record is a world definition, add \"Template\": {}. Add \"Template\": {} to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (game-state.invariant.unowned-entity, draft and publish, prod, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. Otherwise give the record its world component, or list it from the record that owns it (an Area in its Location’s areas, an Objective in its Quest’s objectives).",
       "article": "articles/save-a-world.html",
       "messages": [
         {
@@ -2540,30 +2506,6 @@
           ]
         },
         {
-          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
-          "branches": [
-            "prod",
-            "beta",
-            "alpha"
-          ]
-        },
-        {
           "message": "Expecting string at entities.PrObE001.components.Quest.0.questSource but instead got: undefined",
           "branches": [
             "prod",
@@ -2612,37 +2554,55 @@
           ]
         },
         {
-          "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+          "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
+          "branches": [
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.description but instead got: undefined",
           "branches": [
             "prod",
             "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.gender but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting string at entities.PrObE001.components.PremadeCharacter.0.0.0.name but instead got: undefined",
+          "branches": [
+            "prod",
+            "beta"
+          ]
+        },
+        {
+          "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
+          "branches": [
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
+            "prod"
           ]
         },
         {
           "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
           "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
-          "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
-          "branches": [
-            "alpha"
+            "prod"
           ]
         },
         {
@@ -3202,55 +3162,55 @@
           ]
         },
         {
-          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > NPC > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
-          "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
-          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001).",
-          "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
-          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > components > NPC > faction. Allowed IDs: Net Menders' Guild (fact0001).",
-          "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
-          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > NPC > worldVoiceId. Allowed IDs: Innkeeper (voic0001).",
-          "branches": [
-            "prod",
-            "beta"
-          ]
-        },
-        {
           "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > Placement > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > Placement > currentLocation. Allowed IDs: Gullhaven (loc00001).",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Invalid factionId \"zzZZ9999\" at entities > npc00001 > components > NPC > factionId. Allowed IDs: Net Menders' Guild (fact0001).",
           "branches": [
+            "beta",
             "alpha"
           ]
         },
         {
           "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > Voice > worldVoiceId. Allowed IDs: Innkeeper (voic0001).",
           "branches": [
+            "beta",
             "alpha"
+          ]
+        },
+        {
+          "message": "Invalid currentArea \"zzZZ9999\" at entities > npc00001 > components > NPC > currentArea. Allowed IDs: The Docks (area0001), The Lantern Inn (area0002).",
+          "branches": [
+            "prod"
+          ]
+        },
+        {
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001).",
+          "branches": [
+            "prod"
+          ]
+        },
+        {
+          "message": "Invalid faction \"zzZZ9999\" at entities > npc00001 > components > NPC > faction. Allowed IDs: Net Menders' Guild (fact0001).",
+          "branches": [
+            "prod"
+          ]
+        },
+        {
+          "message": "Invalid worldVoiceId \"zzZZ9999\" at entities > npc00001 > components > NPC > worldVoiceId. Allowed IDs: Innkeeper (voic0001).",
+          "branches": [
+            "prod"
           ]
         }
       ],

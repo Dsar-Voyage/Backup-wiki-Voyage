@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:25Z",
+  "last_checked": "2026-12-26T05:00:09Z",
   "required_fields": [],
   "required_companions": [],
   "other_findings": [],
@@ -84,12 +84,12 @@
         "draft": {
           "valid": false,
           "errors": 2,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": false,
           "errors": 2,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -126,12 +126,12 @@
         "draft": {
           "valid": false,
           "errors": 2,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": false,
           "errors": 2,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -232,51 +232,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "Region",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Region requires Description.",
-                "path": "$.entities.PrObE001.components.Region"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Region requires Name.",
-                "path": "$.entities.PrObE001.components.Region"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Region requires Place.",
-                "path": "$.entities.PrObE001.components.Region"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Region requires Transform.",
-                "path": "$.entities.PrObE001.components.Region"
-              },
-              {
-                "code": "game-state.invariant.place-role",
-                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-                "path": "$.entities.PrObE001.components.Place"
-              }
-            ],
-            "only_after": []
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": [
-              {
-                "code": "game-state.invariant.place-parent",
-                "message": "Region \"PrObE001\" needs a containing Realm.",
-                "path": "$.entities.PrObE001.components.Region.parentRealm"
-              }
-            ]
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

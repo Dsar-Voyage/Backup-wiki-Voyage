@@ -17,7 +17,7 @@ A trigger effect that adds, subtracts or sets the player's character XP. A creat
 
 ## Where it lives
 
-An entry in the `effects` list of a [`TriggerDefinition`](../components/trigger-definition.md); the validator gives [`QuestTrigger`](../components/quest-trigger.md) the same list, and a quest's `onCompleteEffects` takes the same shapes. The XP curve it feeds is set by `progressionSettings`.
+An entry in the `effects` list of a [`TriggerDefinition`](../components/trigger-definition.md); the validator gives [`QuestTrigger`](../components/quest-trigger.md) the same list, and a quest's `onCompleteEffects` takes the same shapes. The XP curve it feeds is set by [`progressionSettings`](../settings/progression-settings.md).
 
 ## Shape
 
@@ -60,7 +60,7 @@ Same shape on prod, beta and alpha. the field notes' v37 field note (2026-11-12)
 - [`player-level`](player-level.md), [`player-skill`](player-skill.md)
 - [``player-level` condition`](../conditions/player-level.md)
 - [`Levels, XP, abilities and resources`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html)
-- `../settings/progressionSettings.md`
+- [``progressionSettings` setting`](../settings/progression-settings.md)
 
 ## Evidence
 

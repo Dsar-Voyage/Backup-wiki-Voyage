@@ -33,7 +33,7 @@ Not tested yet: whether contextual music returns (audio not heard). The field no
 ### Pitfalls
 
 - **Stray clears** release other events' pinned tracks. Guard each clear with its own flag. [tested prod v38 2026-12-09] [retest due]
-- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-23]
+- **Extra `trackId`** only produces an unknown-field warning and is ignored. [validator 2026-12-26]
 
 ### Branch notes
 

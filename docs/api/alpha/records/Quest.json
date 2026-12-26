@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:25Z",
+  "last_checked": "2026-12-26T05:00:09Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -149,12 +149,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": []
         }
       },
@@ -177,12 +177,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": []
         }
       },
@@ -214,12 +214,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",

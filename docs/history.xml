@@ -4,9 +4,27 @@
 <id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.xml</id>
 <link rel="self" href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.xml"/>
 <link rel="alternate" href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html"/>
-<updated>2026-12-23T00:00:00Z</updated>
+<updated>2026-12-26T00:00:00Z</updated>
 <author><name>Dsar</name></author>
 <subtitle>Names added to or removed from Voyage’s official sources: Creator API endpoints and schemas, components, settings and the document version.</subtitle>
+<entry>
+<title>[Beta] Components each record type uses, Blank world document</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-26-beta-1</id>
+<link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-26"/>
+<published>2026-12-26T00:00:00Z</published>
+<updated>2026-12-26T00:00:00Z</updated>
+<category term="beta"/>
+<content type="html">&lt;p&gt;API 1.5.0-preview, 70 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 30&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Components each record type uses&lt;/strong&gt;: &lt;details class=&quot;history-names&quot;&gt;&lt;summary&gt;+ 23 names added&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;ItemDefinition: Description (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;ItemDefinition: Equipment (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;ItemDefinition: Image (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;ItemDefinition: ItemBonuses (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;ItemDefinition: ItemImage (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;ItemDefinition: Name (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Appearance (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: CombatModifiers (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: DamageAffinities (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Description (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: DetailGeneration (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Discovery (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Health (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Image (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Level (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: NPCScaling (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Name (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Placement (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Portrait (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: RelationshipDefaults (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Secrets (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: SimpleAbilities (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;NPC: Voice (optional)&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Blank world document&lt;/strong&gt;: &lt;code&gt;V39 rev 24&lt;/code&gt; → &lt;code&gt;V39 rev 30&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
+<entry>
+<title>[Alpha] Components each record type uses, Blank world document</title>
+<id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-26-alpha-2</id>
+<link href="https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-26"/>
+<published>2026-12-26T00:00:00Z</published>
+<updated>2026-12-26T00:00:00Z</updated>
+<category term="alpha"/>
+<content type="html">&lt;p&gt;API 1.5.0-preview, 70 endpoints, 41 schemas, 23 creator-editable components, 26 world settings, blank world V39 rev 32&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Components each record type uses&lt;/strong&gt;: &lt;details class=&quot;history-names&quot; open&gt;&lt;summary&gt;+ 6 names added&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;code&gt;PremadeCharacter: Appearance (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PremadeCharacter: Description (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PremadeCharacter: Image (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PremadeCharacter: Name (required)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PremadeCharacter: Portrait (optional)&lt;/code&gt;&lt;/li&gt;&lt;li&gt;&lt;code&gt;PremadeCharacter: Voice (optional)&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Blank world document&lt;/strong&gt;: &lt;code&gt;V39 rev 30&lt;/code&gt; → &lt;code&gt;V39 rev 32&lt;/code&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
 <entry>
 <title>[Prod] Endpoints, Components each record type uses, Blank world document</title>
 <id>https://dsar-voyage.github.io/Backup-wiki-Voyage/history.html#d-2026-12-23-prod-0</id>

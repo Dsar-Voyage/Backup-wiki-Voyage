@@ -6,7 +6,7 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:25Z",
+  "last_checked": "2026-12-26T05:00:09Z",
   "required_fields": [],
   "required_companions": [],
   "other_findings": [],
@@ -96,12 +96,12 @@
         "draft": {
           "valid": false,
           "errors": 2,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": false,
           "errors": 2,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -142,12 +142,12 @@
         "draft": {
           "valid": false,
           "errors": 2,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": false,
           "errors": 2,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -186,12 +186,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -228,12 +228,12 @@
         "draft": {
           "valid": false,
           "errors": 3,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": false,
           "errors": 3,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -268,12 +268,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 2
+          "warnings": 4
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -303,12 +303,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": []
         }
       },
@@ -338,12 +338,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 2
+          "warnings": 4
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -428,45 +428,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "Location",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Location requires Description.",
-                "path": "$.entities.PrObE001.components.Location"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Location requires Name.",
-                "path": "$.entities.PrObE001.components.Location"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Location requires Place.",
-                "path": "$.entities.PrObE001.components.Location"
-              },
-              {
-                "code": "game-state.entity.invariant",
-                "message": "Location requires Transform.",
-                "path": "$.entities.PrObE001.components.Location"
-              },
-              {
-                "code": "game-state.invariant.place-role",
-                "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-                "path": "$.entities.PrObE001.components.Place"
-              }
-            ],
-            "only_after": []
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

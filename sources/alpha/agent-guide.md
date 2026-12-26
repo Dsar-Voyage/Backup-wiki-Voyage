@@ -41,6 +41,7 @@ For a world that already requires a newer environment, explain the incompatibili
    - `GameMode`: required `Name`, `Description`
    - `Trait`: required `Name`, `Description`; optional `StartingItems`, `DamageAffinities`
    - `TraitCategory`: required `Name`; optional `Description`
+   - `PremadeCharacter`: required `Name`, `Description`; optional `Appearance`, `Image`, `Portrait`, `Voice`
    - `Quest`: required `Name`
    - `Arc`: optional `Name`
    - `QuestTrigger`: required `Name`
@@ -138,7 +139,7 @@ To rearrange object keys, send `path` and `keys`. The path starts inside initial
 In the current world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode`, with its display name at `components.Name.name` and its player-facing summary at `components.Description.text` on the same entity, and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same entity. Use the entity ID in references.
 
 - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while it is active. Use `npcIntentInstructions` for NPC behavior planning and `askTheNarratorPrompt` to guide the narrator's answers.
-- **World voices** are reusable voices for spoken character dialogue. A voice has a display `Name.name` and a `WorldVoice.voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and playback. Assign the voice by setting an NPC or premade character's `worldVoiceId` to the WorldVoice entity ID. Set `exposeInCharacterCreation: true` to offer it in the player voice picker.
+- **World voices** are reusable voices for spoken character dialogue. A voice has a display `Name.name` and a `WorldVoice.voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and playback. Assign the voice by setting an NPC or premade character's `components.Voice.worldVoiceId` to the WorldVoice entity ID. Set `exposeInCharacterCreation: true` to offer it in the player voice picker.
 
 ## Revision history and restore
 
@@ -284,7 +285,7 @@ Queue a generation with `POST /saves/{saveId}/videos`, an idempotency key, and `
 - The JSON request limit is 64 MiB.
 - Errors use `{"error":{"code":"...","message":"..."},"requestId":"..."}`.
 - Clean pre-side-effect failures—including `studio_unavailable`, input/eligibility errors, rate limits, and revision conflicts—release the pending idempotency claim. Retry an identical request with the same key only when the error says it is retryable; use a new key after changing the request.
-- `studio_unavailable` is a clean availability failure, not an unknown mutation outcome. It includes `Retry-After` (normally 5 seconds), is safe to retry, and does not require state reconciliation. Repeated failures after backoff should be escalated with the `requestId`.
+- `studio_unavailable` is a clean availability failure, not an unknown mutation outcome. It includes `Retry-After` (normally 5 seconds), is safe to retry, and does not require state reconciliation. Publishing also returns it, with a longer `Retry-After`, for the few minutes Voyage takes to update. Repeated failures after backoff should be escalated with the `requestId`.
 - `409 studio_version_mismatch` means the world was saved with a different Voyage version than this environment. It is not retryable. An older world must be opened in the selected environment’s Creator Studio once so the creator can confirm the upgrade; a newer draft requires a compatible environment explicitly chosen by the creator. Tell the creator rather than retrying.
 - If a request returns `request_in_progress`, the key remains protected for the 24-hour replay window. `Retry-After` is the earliest useful recheck, not an expiry promise.
 - A `request_status_unknown` response means the room mutation may have completed but its response was lost. The key remains protected for the full 24-hour replay window. Reconcile the live world and Studio state before retrying; this applies to world replacement and publication convergence.

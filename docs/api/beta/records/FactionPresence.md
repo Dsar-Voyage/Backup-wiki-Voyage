@@ -9,7 +9,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 ## Where it lives
 
 - `initialGameState.entities.<placeId>.components.FactionPresence`. [official]
-- Validated on a region, a location and an area. Survey: 385 records (prod shows 273 region lists + 316 location lists; the alpha count is lower, and why is not documented). [validator 2026-12-23]
+- Validated on a region, a location and an area. Survey: 385 records (prod shows 273 region lists + 316 location lists; the alpha count is lower, and why is not documented). [validator 2026-12-26]
 - Points at `Faction` entities by id. [official]
 
 ## Shape
@@ -33,12 +33,13 @@ Not tested yet: a faction linked only through `FactionPresence` (no NPC link), a
 
 ## Pitfalls
 
-- A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component. [validator 2026-12-23]
-- Bad faction ids are an error here (alpha, and beta since 2026-12-09) but only a warning on prod, so a prod-built list with a typo fails on alpha and beta. [validator 2026-12-09]
+- A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component. [validator 2026-12-26]
+- A bad faction id is only a warning on every branch (2026-12-23), so a typo publishes. It was an error on v39 until late December 2026. [validator 2026-12-23]
 - Use ids, not names. [tested alpha v39 2026-12-09] [retest due]
 
 ## Branch notes
 
+- prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; compatibility revision 24 on 2026-12-23): on a Region or Location, the same answers as beta and alpha. On an Area or Realm it fails with `spatial-edit`. A missing faction id was an error at revision 14 (2026-12-21) and is only a warning at revision 24, as on beta and alpha. Live play on prod in this shape: not tested yet. [tested prod v39 2026-12-23]
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): component, as on alpha. A bad id is an error on beta too: `game-state.entity.invariant` "\"nope0001\" does not exist. Choose an existing Faction or remove this reference." at `FactionPresence.factionIds["0"]`. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
 - alpha: component (revisions 2 and 3). prod, and beta before 2026-12-09: `Region.factions` and `Location.factions` (bad id = `invalid-reference` warning). [validator 2026-12-09]
 
@@ -49,3 +50,4 @@ Evidence:
 - Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
 - `POST /validate` place mistake probes on beta (revision 4) and alpha (revision 3), draft, Dec 10, 2026: identical answers; with any entry in `mods` the `spatial-edit` checks are skipped (`beta_v4_mods_1210.txt`, `alpha_v4_mods_1210.txt`).
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
+- `POST /validate`, Dec 23, 2026, prod and beta at v39 compatibility revision 24, alpha at revision 30 (`component_probes_1223.py` and its per-branch result files, kept with the wiki tools); the place and faction probes of Dec 21, 2026 rerun on prod at revision 24 (`rollout_probes_1223_prod.txt`).

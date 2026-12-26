@@ -30,7 +30,9 @@ For a world that already requires a newer environment, explain the incompatibili
    - `Location`: required `Name`, `Description`, `Transform`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `FactionPresence`, `NPCLevelRange`, `DetailGeneration`, `CircleCollider2D`
    - `Area`: required `Name`, `Description`; optional `Secrets`, `Discovery`, `SceneImages`, `VisualTags`, `PlacePaths`
    - `Faction`: required `Name`, `Description`; optional `Secrets`, `Discovery`
+   - `NPC`: required `Name`, `Level`, `Placement`, `Health`, `NPCScaling`, `DetailGeneration`; optional `Description`, `Secrets`, `Appearance`, `Image`, `Portrait`, `Voice`, `Discovery`, `SimpleAbilities`, `DamageAffinities`, `RelationshipDefaults`, `CombatModifiers`
    - `WorldLore`: required `Description`; optional `Name`
+   - `ItemDefinition`: required `Name`, `Description`; optional `Image`, `ItemImage`, `ItemBonuses`, `Equipment`
    - `NPCType`: required `Name`, `Description`; optional `DamageAffinities`
    - `Resource`: required `Name`; optional `Description`
    - `Skill`: required `Name`, `Description`; optional `StartingItems`
@@ -65,21 +67,31 @@ Use a new idempotency key after resolving other completed review failures.
 
 A stale `If-Match` fails with `412 revision_conflict`; re-read, reconcile, and retry. Never retry a stale full replacement blindly.
 
-## World content shape (preview 1.5, V38 revision 4)
+## World content shape (preview 1.5)
 
 `data.world.initialGameState` holds world-wide settings (such as `storySettings`) and an entity store, `entities`. Every world record is one entity:
 
 ```json
-"entities": {
-  "J3xQ7kNp": { "id": "J3xQ7kNp", "components": { "NPC": { "name": "Mira" }, "Order": { "order": 2 } } }
+{
+  "entities": {
+    "J3xQ7kNp": {
+      "id": "J3xQ7kNp",
+      "components": {
+        "NPC": { "type": "human", "properName": "Mira Ironhand" },
+        "Name": { "name": "Mira" },
+        "Order": { "order": 2 }
+      }
+    }
+  }
 }
 ```
 
 - Each entity holds `id` and `components`. An upload may omit `id` or set it to the entity key. The type's own fields belong inside `components.<Type>`; each other component, such as `Name` or `Description`, is its own entry in `components`.
 - The server manages `Template` for world definitions and `Archived` for hidden entities. A parent component holds the IDs and order of its owned children.
-- References use exact IDs. Show creators `Name (ID)`. Rename by editing the name at the existing ID. For NPCs with a `properName`, update that field as well.
+- References use exact IDs. Show creators `Name (ID)`.
+- To rename an NPC, edit `entities[id].components.Name.name` at the existing ID. This is the display name. Change `entities[id].components.NPC.properName` only if the character's proper name also changes. Voyage supplies defaults for omitted required components on creation.
 - Areas belong to locations. Set the Area’s `Area.parentLocation` to the Location’s entity ID.
-- Regions, Locations and Areas reference their parents with `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. Regions use whole-number `Region.gridPosition.x` and `Region.gridPosition.y`, with one region per cell per realm. Locations expose `Transform.position.x` and `Transform.position.y`. NPC placement uses `NPC.currentLocation` and `NPC.currentArea`. Faction presence uses `FactionPresence.factionIds` on the Region or Location. Location radius uses `CircleCollider2D.radius`, and Area paths use `PlacePaths.placeIds`. Reorder a Location’s Areas to change its first Area in `Location.entryAreaId`.
+- Regions, Locations and Areas reference their parents with `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. Regions use whole-number `Region.gridPosition.x` and `Region.gridPosition.y`, with one region per cell per realm. Locations expose `Transform.position.x` and `Transform.position.y`. NPC placement uses `Placement.currentLocation` and `Placement.currentArea`. Faction presence uses `FactionPresence.factionIds` on the Region or Location. Location radius uses `CircleCollider2D.radius`, and Area paths use `PlacePaths.placeIds`. Reorder a Location’s Areas to change its first Area in `Location.entryAreaId`.
 - To learn a type's fields, download a world that has one, or call `POST /validate` and read the paths and messages it reports.
 
 | Component | Replaces the old list | World definition (server adds `Template`) | Creator-editable |
@@ -123,7 +135,7 @@ To rearrange object keys, send `path` and `keys`. The path starts inside initial
 
 ## Game modes and world voices
 
-In the current V38 world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode`, with its display name at `components.Name.name` and its player-facing summary at `components.Description.text` on the same entity, and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same entity. Use the entity ID in references.
+In the current world document, read and edit each game mode at `initialGameState.entities[id].components.GameMode`, with its display name at `components.Name.name` and its player-facing summary at `components.Description.text` on the same entity, and each world voice at `initialGameState.entities[id].components.WorldVoice`, with its display name at `components.Name.name` on the same entity. Use the entity ID in references.
 
 - **Game modes** are presets players can choose when starting a game. The mode's `name` and `description` explain the choice to players. Its optional `difficulty` sets the difficulty when the mode is selected, and `instructions` guide story generation while it is active. Use `npcIntentInstructions` for NPC behavior planning and `askTheNarratorPrompt` to guide the narrator's answers.
 - **World voices** are reusable voices for spoken character dialogue. A voice has a display `Name.name` and a `WorldVoice.voiceTag` that matches a base voice by description from Voyage's curated cast. Optional `instructions`, `speed`, and `effects` customize delivery and playback. Assign the voice by setting an NPC or premade character's `worldVoiceId` to the WorldVoice entity ID. Set `exposeInCharacterCreation: true` to offer it in the player voice picker.
@@ -205,7 +217,7 @@ Allowed MIME types are `image/png`, `image/jpeg`, `image/jpg`, and `image/webp`.
 1. Inspect the image locally, then call `POST /uploads` with `target`, `width`, `height`, and `mimeType`. Invalid dimensions fail with `422 invalid_image_dimensions` before an allowance or stored object is created.
 2. Read `data.uploadId`, `data.directUploadUrl`, and `data.expiresAt`. `dailyUploadCount` includes completed uploads and active pending allowances issued today, including the new allowance.
 3. Before `expiresAt` (currently about five minutes after issue), send the raw bytes to `directUploadUrl` with HTTP `PUT` and a `Content-Type` matching `mimeType`. If it expires, request another allowance with a new `Idempotency-Key`.
-4. Call `POST /worlds/{shortId}/uploads/{uploadId}/moderate` with `{ "target": "ITEM_IMAGE" }` for an item (or the corresponding target for another image type). On success, `data.imageUrl` is the canonical internal URL to place in the world document. For an item, set `initialGameState.entities[itemId].components.ItemDefinition.imageUrl`, then save through the conditional replace flow with the current `ETag`. For a world cover, use `WORLD_COVER` in both requests and set `world.image` to `data.imageUrl` in the downloaded document. Moderation does not save or publish the cover; use `PUT /worlds/{shortId}` with `If-Match` to save it.
+4. Call `POST /worlds/{shortId}/uploads/{uploadId}/moderate` with `{ "target": "ITEM_IMAGE" }` for an item (or the corresponding target for another image type). On success, `data.imageUrl` is the canonical internal URL to place in the world document. For an item, set `initialGameState.entities[itemId].components.Image.url`, then save through the conditional replace flow with the current `ETag`. For a world cover, use `WORLD_COVER` in both requests and set `world.image` to `data.imageUrl` in the downloaded document. Moderation does not save or publish the cover; use `PUT /worlds/{shortId}` with `If-Match` to save it.
 5. A `422 studio_media_failed` is a settled rejection before any world edit. Correct the image, use a new upload and a new idempotency key, and call `DELETE /uploads/{uploadId}` to remove the rejected or unmoderated object. Successfully moderated uploads cannot be deleted through this endpoint because a world may already reference them.
 
 ## Direct music upload flow

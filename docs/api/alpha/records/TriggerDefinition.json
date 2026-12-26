@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:25Z",
+  "last_checked": "2026-12-26T05:00:09Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -335,15 +335,15 @@
     "note": "Field paths shared by all 2 real worlds read through the alpha host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 2207,
+        "count": 2248,
         "types": {
-          "array": 2207
+          "array": 2248
         }
       },
       "conditions[].eventId": {
-        "count": 226,
+        "count": 227,
         "types": {
-          "string": 226
+          "string": 227
         }
       },
       "conditions[].item": {
@@ -353,9 +353,9 @@
         }
       },
       "conditions[].key": {
-        "count": 3052,
+        "count": 3101,
         "types": {
-          "string": 3052
+          "string": 3101
         }
       },
       "conditions[].npc": {
@@ -365,15 +365,15 @@
         }
       },
       "conditions[].operator": {
-        "count": 5655,
+        "count": 5743,
         "types": {
-          "string": 5655
+          "string": 5743
         }
       },
       "conditions[].query": {
-        "count": 110,
+        "count": 112,
         "types": {
-          "string": 110
+          "string": 112
         }
       },
       "conditions[].questId": {
@@ -389,23 +389,23 @@
         }
       },
       "conditions[].type": {
-        "count": 5765,
+        "count": 5855,
         "types": {
-          "string": 5765
+          "string": 5855
         }
       },
       "conditions[].value": {
-        "count": 5655,
+        "count": 5743,
         "types": {
-          "number": 1671,
-          "string": 2701,
-          "boolean": 1283
+          "number": 1702,
+          "string": 2733,
+          "boolean": 1308
         }
       },
       "effects": {
-        "count": 2207,
+        "count": 2248,
         "types": {
-          "array": 2207
+          "array": 2248
         }
       },
       "effects[].eventId": {
@@ -415,9 +415,9 @@
         }
       },
       "effects[].instruction": {
-        "count": 1048,
+        "count": 1059,
         "types": {
-          "string": 1048
+          "string": 1059
         }
       },
       "effects[].item": {
@@ -427,9 +427,9 @@
         }
       },
       "effects[].key": {
-        "count": 1443,
+        "count": 1453,
         "types": {
-          "string": 1443
+          "string": 1453
         }
       },
       "effects[].location": {
@@ -439,21 +439,21 @@
         }
       },
       "effects[].npc": {
-        "count": 285,
+        "count": 287,
         "types": {
-          "string": 285
+          "string": 287
         }
       },
       "effects[].operation": {
-        "count": 34,
+        "count": 35,
         "types": {
-          "string": 34
+          "string": 35
         }
       },
       "effects[].operator": {
-        "count": 2252,
+        "count": 2266,
         "types": {
-          "string": 2252
+          "string": 2266
         }
       },
       "effects[].quantity": {
@@ -475,49 +475,49 @@
         }
       },
       "effects[].type": {
-        "count": 3831,
+        "count": 3857,
         "types": {
-          "string": 3831
+          "string": 3857
         }
       },
       "effects[].value": {
-        "count": 2252,
+        "count": 2266,
         "types": {
-          "number": 393,
-          "string": 1341,
-          "boolean": 518
+          "number": 394,
+          "string": 1344,
+          "boolean": 528
         }
       },
       "phase": {
-        "count": 268,
+        "count": 299,
         "types": {
-          "string": 268
+          "string": 299
         }
       },
       "recurring": {
-        "count": 2207,
+        "count": 2248,
         "types": {
-          "boolean": 2207
+          "boolean": 2248
         }
       },
       "scope": {
-        "count": 298,
+        "count": 299,
         "types": {
-          "string": 298
+          "string": 299
         },
         "values": {
-          "player": 298
+          "player": 299
         }
       },
       "script": {
-        "count": 1272,
+        "count": 1306,
         "types": {
-          "string": 1272
+          "string": 1306
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2207
+    "record_count": 2248
   },
   "differences": {
     "prod->alpha": {
@@ -547,25 +547,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "TriggerDefinition",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.entity.invariant",
-                "message": "TriggerDefinition requires Name.",
-                "path": "$.entities.PrObE001.components.TriggerDefinition"
-              }
-            ],
-            "only_after": []
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

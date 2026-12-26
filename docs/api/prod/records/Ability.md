@@ -15,11 +15,9 @@ An ability is a learned power with requirements, a skill-check bonus and a coold
 - World-wide knobs in `combatSettings`: `abilityTiers`, `defaultTierId`, `abilityBonus`, `abilityCooldown`, `abilityLearningInterval`. [official]
 ### Fields
 
-- <a id="f-record-Ability-bonus"></a>`bonus` (number; required [validator]; seen in 2,278 surveyed records [survey]): Skill-check bonus.
-- <a id="f-record-Ability-cooldown"></a>`cooldown` (number; required [validator]; seen in 2,278 surveyed records [survey])
-- <a id="f-record-Ability-requirements"></a>`requirements` (array; required [validator]; seen in 2,278 surveyed records [survey]): `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }`. Survey: 5,048 requirements: 2,630 trait, 1,777 skill, 641 characterLevel.
-- <a id="f-record-Ability-name"></a>`name` (string; optional)
-- <a id="f-record-Ability-description"></a>`description` (string; optional): 2,000 characters at publish, 3,000 in a draft (`game-state.limit.ability-description`).
+- <a id="f-record-Ability-bonus"></a>`bonus` (number; required [validator]; seen in 2,317 surveyed records [survey])
+- <a id="f-record-Ability-cooldown"></a>`cooldown` (number; required [validator]; seen in 2,317 surveyed records [survey])
+- <a id="f-record-Ability-requirements"></a>`requirements` (array; required [validator]; seen in 2,317 surveyed records [survey])
 - Required companion components: Ability requires Name.; Ability requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
@@ -48,21 +46,21 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-23]
+`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-26]
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-25): [validator 2026-12-25]
 
 ```json
 "abil0001": {
   "id": "abil0001",
   "components": {
     "Ability": {
-      "name": "Steady Hands",
-      "description": "Calm focus under pressure.",
       "requirements": [],
       "bonus": 1,
       "cooldown": 3
     },
+    "Name": { "name": "Steady Hands" },
+    "Description": { "text": "Calm focus under pressure." },
     "Template": {}
   }
 }
@@ -81,13 +79,16 @@ Not tested yet: tier assignment of AI-learned abilities, `player-abilities` thro
 
 ### Pitfalls
 
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Ability requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-26]
+- The alpha notes ask creators who already published a world with abilities to republish it, so its moderation approval matches the updated records (Alpha December 17; not tested). [tested alpha]
 - Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09] [retest due]
 - Remove obsolete cost fields from generated abilities (Prod Aug 20 fix). [tested prod]
 - `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same on prod, beta, alpha. Ability tiers: Alpha Nov 11, Prod Nov 13, 2026; cooldown remaining shown on alpha (Oct 28). [validator 2026-11-13]
+- Production has used this layout since compatibility revision 24 (December 22, 2026). Rollout: record-names-in-components. [validator 2026-12-22]
+- Same fields on prod, beta, alpha. Ability tiers: Alpha Nov 11, Prod Nov 13, 2026; cooldown remaining shown on alpha (Oct 28). [validator 2026-11-13]
 
 Evidence:
 - Live play, private production test world (engine v38), round 5, Dec 9, 2026: 24 points gave 1 ready; screen text 'at least 3 turns apart'; 0 ready for 5 turns after one unlock (only one eligible ability)
@@ -95,5 +96,7 @@ Evidence:
 - Live play: Sep 2026 and Nov 2026 test worlds; private production test world, engine v38, Dec 8-9, 2026 (round 3).
 - Patch notes: Prod Aug 20, Oct 27, Nov 13, Dec 5; Alpha Oct 28, Nov 11, 2026. Field notes.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 5: own bonus and cooldown used, requirement not enforced on a trigger-added ability.
+- `POST /validate`, Dec 25, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1225.py`, `record_probes2_1225.py` and their per-branch result files, kept with the wiki tools).
+- Patch note for the component layout: [Alpha] December 17th, 2026 (wiki changelog `alpha/changelog.html#r-manual-354e77f5d0e0`).
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

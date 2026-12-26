@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:25Z",
+  "last_checked": "2026-12-26T05:00:09Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -78,12 +78,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -120,12 +120,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -211,46 +211,7 @@
       }
     },
     "beta->alpha": {
-      "probes": [
-        {
-          "component": "ItemDefinition",
-          "errors": {
-            "only_before": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting Array<({ type: (\"resource\" | \"stat\" | \"attribute\" | \"skill\"), variable: string, value: number } & Partial<{ pickCount: number }>)> at entities.PrObE001.components.ItemDefinition.0.0.0.bonuses but instead got: undefined",
-                "path": "$.entities.PrObE001.components.ItemDefinition.bonuses"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.category but instead got: undefined",
-                "path": "$.entities.PrObE001.components.ItemDefinition.category"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.description but instead got: undefined",
-                "path": "$.entities.PrObE001.components.ItemDefinition.description"
-              },
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.0.0.name but instead got: undefined",
-                "path": "$.entities.PrObE001.components.ItemDefinition.name"
-              }
-            ],
-            "only_after": [
-              {
-                "code": "game-state.schema.invalid-value",
-                "message": "Expecting string at entities.PrObE001.components.ItemDefinition.0.category but instead got: undefined",
-                "path": "$.entities.PrObE001.components.ItemDefinition.category"
-              }
-            ]
-          },
-          "warnings": {
-            "only_before": [],
-            "only_after": []
-          }
-        }
-      ],
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

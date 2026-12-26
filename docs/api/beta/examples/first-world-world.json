@@ -503,10 +503,18 @@
         "id": "fwNpc001",
         "components": {
           "NPC": {
-            "name": "Wren Calloway",
-            "gender": "female",
-            "basicInfo": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing.",
-            "hiddenInfo": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm.",
+            "gender": "female"
+          },
+          "Name": {
+            "name": "Wren Calloway"
+          },
+          "Description": {
+            "text": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing."
+          },
+          "Secrets": {
+            "text": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm."
+          },
+          "Placement": {
             "currentLocation": "fwLoc001",
             "currentArea": "fwArea01"
           }
@@ -525,13 +533,13 @@
             ],
             "isDefault": true
           },
-          "Template": {},
           "Name": {
             "name": "Storm Night"
           },
           "Description": {
             "text": "A storm hits on your first night as the keeper's apprentice."
-          }
+          },
+          "Template": {}
         }
       },
       "fwPrem01": {
@@ -565,10 +573,10 @@
               }
             ]
           },
-          "Template": {},
           "Name": {
             "name": "Ring the storm bell"
-          }
+          },
+          "Template": {}
         }
       }
     },
@@ -1940,6 +1948,6 @@
       }
     },
     "heroesVersion": 39,
-    "compatibilityRevision": 24
+    "compatibilityRevision": 30
   }
 }

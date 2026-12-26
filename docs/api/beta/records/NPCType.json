@@ -6,38 +6,16 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:24Z",
+  "last_checked": "2026-12-26T05:00:07Z",
   "required_fields": [],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "NPCType requires Name.",
-      "path": "$.entities.PrObE001.components.NPCType"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "NPCType requires Description.",
-      "path": "$.entities.PrObE001.components.NPCType"
-    }
-  ],
+  "required_companions": [],
   "other_findings": [],
   "warnings": [],
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty NPCType component",
-    "valid": false,
-    "errors": [
-      {
-        "code": "game-state.entity.invariant",
-        "message": "NPCType requires Name.",
-        "path": "$.entities.PrObE001.components.NPCType"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "NPCType requires Description.",
-        "path": "$.entities.PrObE001.components.NPCType"
-      }
-    ],
+    "valid": true,
+    "errors": [],
     "warnings": []
   },
   "blank_world_records": {},
@@ -117,14 +95,6 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "NPCType",
@@ -149,6 +119,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

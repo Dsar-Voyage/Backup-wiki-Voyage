@@ -10,16 +10,12 @@ An item definition is an authored item type: a weapon, armor piece, tool, consum
 
 ### Where it lives
 
-- Entity with an `ItemDefinition` component plus `Template` (world definition). 406 surveyed. Same on all branches. [survey]
+- Entity with an `ItemDefinition` component plus `Template` (world definition). 406 surveyed. **Two layouts:** prod keeps every field inside `ItemDefinition`; beta and alpha keep only `category` and `tier` there. [survey]
 - Settings in `initialGameState.itemSettings` (categories, slots, tiers, currency, `startingItems`). [official]
-- Referenced by id from `Trait.startingItems`, `StoryStart.startingItems`, `Skill.startingItems`, `itemSettings.startingItems`; trigger condition `player-item`; effects `item-add`, `item-remove`. [official]
+- Referenced by id from the StartingItems component of traits, story starts and skills, and from `itemSettings.startingItems`; trigger condition `player-item`; effects `item-add`, `item-remove`. [official]
 ### Fields
 
-- <a id="f-record-ItemDefinition-bonuses"></a>`bonuses` (array; required [validator]; seen in 406 surveyed records [survey])
 - <a id="f-record-ItemDefinition-category"></a>`category` (string; required [validator]; seen in 406 surveyed records [survey])
-- <a id="f-record-ItemDefinition-description"></a>`description` (string; required [validator]; seen in 406 surveyed records [survey])
-- <a id="f-record-ItemDefinition-name"></a>`name` (string; required [validator]; seen in 406 surveyed records [survey])
-- <a id="f-record-ItemDefinition-slot"></a>`slot` (string; optional; seen in 355 surveyed records [survey])
 - <a id="f-record-ItemDefinition-tier"></a>`tier` (string; optional; seen in 404 surveyed records [survey])
 
 Starter example (validated with the starter world) [validator]:
@@ -30,12 +26,15 @@ Starter example (validated with the starter world) [validator]:
   "id": "item0001",
   "components": {
    "ItemDefinition": {
-    "name": "Gutting Knife",
-    "category": "Weapon",
-    "description": "A short, sharp fishing knife.",
-    "bonuses": []
+    "category": "Weapon"
    },
-   "Template": {}
+   "Template": {},
+   "Name": {
+    "name": "Gutting Knife"
+   },
+   "Description": {
+    "text": "A short, sharp fishing knife."
+   }
   }
  }
 }
@@ -43,13 +42,15 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Required (empty-record probe): `name` (string; 180 at draft, 120 at publish), `category` (string; must equal an `itemSettings.itemCategories` entry exactly), `description` (string; over 4,000 fails at publish only), `bonuses` (array, `[]` allowed). [validator 2026-12-23]
+**Prod (revision 24)**
 
-Optional (validated with no warning): `tier` (a key of `itemSettings.tiers`), `slot` (a slot in `itemSettings.itemSlots`), `imageUrl`, `mediaContent` (4,000 at publish). `value`, `price`, `quantity`, `rarity`, `equippable`, `refinable`, `refinement` are unknown-field warnings; there is no price field, value comes from the tier's value range. [validator 2026-12-23]
+Required (empty-record probe): `name` (string; 180 at draft, 120 at publish), `category` (string; must equal an `itemSettings.itemCategories` entry exactly), `description` (string; over 4,000 fails at publish only), `bonuses` (array, `[]` allowed). [validator 2026-12-26]
 
-`bonuses[]` entries: `{ "type": "resource" | "stat" | "attribute" | "skill", "variable": <name or id>, "value": number, "pickCount"?: number }`. `stat` variables in the blank world: `armor`, `damage`. Wrong `variable` is a warning. The validator does not cap how many bonuses or how large. [validator 2026-12-23]
+Optional (validated with no warning): `tier` (a key of `itemSettings.tiers`), `slot` (a slot in `itemSettings.itemSlots`), `imageUrl`, `mediaContent` (4,000 at publish). `value`, `price`, `quantity`, `rarity`, `equippable`, `refinable`, `refinement` are unknown-field warnings; there is no price field, value comes from the tier's value range. [validator 2026-12-26]
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
+`bonuses[]` entries: `{ "type": "resource" | "stat" | "attribute" | "skill", "variable": <name or id>, "value": number, "pickCount"?: number }`. `stat` variables in the blank world: `armor`, `damage`. Wrong `variable` is a warning. The validator does not cap how many bonuses or how large. [validator 2026-12-26]
+
+Example (prod layout; validated at draft and publish on prod, 0 errors, 0 warnings, again on 2026-12-25): [validator 2026-12-25]
 
 ```json
 "item0001": {
@@ -61,6 +62,27 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
       "description": "A short, sharp fishing knife.",
       "bonuses": []
     },
+    "Template": {}
+  }
+}
+```
+
+**Beta (revision 30) and alpha (revision 32)**
+
+The limits did not change: name 120 characters at publish and 180 in a draft; description and `mediaContent` 4,000 at publish and 6,000 in a draft. [validator 2026-12-26]
+
+Example (validated on beta and alpha at draft and publish, 0 errors, 0 warnings, 2026-12-25; it fails on prod): [validator 2026-12-25]
+
+```json
+"item0001": {
+  "id": "item0001",
+  "components": {
+    "ItemDefinition": { "category": "Armor", "tier": "mundane" },
+    "Name": { "name": "Diver's Helm" },
+    "Description": { "text": "A dented copper helm." },
+    "ItemBonuses": { "bonuses": [{ "type": "skill", "variable": "athletics", "value": 1 }] },
+    "Equipment": { "slot": "head" },
+    "ItemImage": { "mediaContent": "A round copper diving helm." },
     "Template": {}
   }
 }
@@ -85,15 +107,19 @@ Not tested yet: what `pickCount` changes (nothing visible in round 6), tier `bon
 
 ### Pitfalls
 
-- `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. A slot must match the item's category (a Weapon with `slot: "head"` warns). [validator 2026-12-23]
-- An unknown `tier` is a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."), not an error (Prod Dec 2). `itemSettings.tiers` is required; without it error `item-tier`. [validator 2026-12-23]
-- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [validator 2026-12-23]
+- **An item in the prod layout still validates on beta and alpha, with only unknown-field warnings** (2026-12-25), and a missing `Name` or `Description` draws no message there. Such an item can lose its name, description, slot, bonuses and picture without an error. Treat every unknown-field warning on an item as an error. The beta and alpha layout fails on prod: "Expecting string at ... ItemDefinition ... name but instead got: undefined". [validator 2026-12-25]
+- `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. A slot must match the item's category (a Weapon with `slot: "head"` warns). [validator 2026-12-26]
+- An unknown `tier` is a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."), not an error (Prod Dec 2). `itemSettings.tiers` is required; without it error `item-tier`. [validator 2026-12-26]
+- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [validator 2026-12-26]
 - Keep `currencyName` filled in (blank items bug, Prod Nov 13). [tested prod]
 - The item catalog as a whole is limited to 350,000 characters. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same on prod, beta, alpha for every probe. Prod/beta/alpha notes on item tiers, art and generated items are in the items article (Prod Oct 19 to Dec 5; Beta Apr 24, Nov 30; Alpha Oct 14 to Dec 3, 2026). [validator 2026-12-03]
+- prod (revision 24): every field inside `ItemDefinition`. [validator 2026-12-26]
+- alpha (since revision 28, December 21, 2026) and beta (seen at revision 30, 2026-12-24): fields in components. Rollout: item-shared-components. [validator 2026-12-24]
+- On December 21 alpha (revision 28) refused the old layout ("ItemDefinition requires Name."); on 2026-12-25 (revision 32) it only warns. [validator 2026-12-25]
+- Until December 2026 every probe gave the same answer on all branches. Prod/beta/alpha notes on item tiers, art and generated items are in the items article (Prod Oct 19 to Dec 5; Beta Apr 24, Nov 30; Alpha Oct 14 to Dec 3, 2026). [validator 2026-12-03]
 
 Evidence:
 - Validator: empty ItemDefinition, optional-field, bonus, category, slot and tier probes, Dec 8, 2026, all branches; survey 406 items.
@@ -101,5 +127,7 @@ Evidence:
 - Field notes.
 - Patch notes via the items article.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 2: pickCount not visible, mediaContent not displayed, Trinket/Neck slot.
+- `POST /validate`, Dec 25, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1225.py`, `record_probes2_1225.py` and their per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 25, 2026 UTC. Patch note: [Alpha] December 21st, 2026 (wiki changelog `alpha/changelog.html#r-manual-cf4b8226797d`).
 
 Key rule: `category` must match an item category id exactly. In the blank world those are `Armor`, `Consumable`, `Currency`, `Tool` and `Weapon`; lower-case `"weapon"` drew a validator warning. [validator]

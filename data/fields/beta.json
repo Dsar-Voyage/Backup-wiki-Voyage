@@ -2,86 +2,111 @@
  "branch": "beta",
  "worlds": 2,
  "records": {
-  "Ability": 2278,
+  "Ability": 2317,
   "Area": 1986,
+  "Character": 1034,
   "CircleCollider2D": 340,
-  "DamageAffinities": 253,
-  "Description": 9521,
-  "DetailGeneration": 341,
-  "Discovery": 1094,
+  "CombatModifiers": 834,
+  "DamageAffinities": 370,
+  "Description": 11004,
+  "DetailGeneration": 1375,
+  "Discovery": 1393,
+  "Equipment": 355,
   "Faction": 134,
   "FactionPresence": 457,
   "GameMode": 16,
+  "Health": 1034,
+  "Image": 1041,
+  "ItemBonuses": 157,
   "ItemDefinition": 406,
+  "ItemImage": 406,
+  "Level": 1034,
   "Location": 341,
   "NPC": 1034,
   "NPCLevelRange": 1043,
+  "NPCScaling": 1034,
   "NPCType": 99,
-  "Name": 13246,
+  "Name": 14770,
   "NarrativeEvent": 299,
   "Objective": 67,
-  "Order": 13135,
+  "Order": 13219,
   "Place": 3129,
   "PlacePaths": 1976,
+  "Placement": 1034,
+  "Portrait": 299,
   "PremadeCharacter": 103,
   "Quest": 421,
   "QuestTrigger": 497,
   "Realm": 36,
   "Region": 766,
+  "RelationshipDefaults": 735,
   "Resource": 7,
   "SceneImages": 2977,
-  "Secrets": 761,
+  "Secrets": 1791,
+  "SimpleAbilities": 1030,
   "Skill": 250,
   "StartingItems": 281,
-  "StoryStart": 118,
-  "Template": 9937,
-  "Trait": 2910,
+  "StoryStart": 119,
+  "Template": 10021,
+  "Trait": 2913,
   "TraitCategory": 32,
   "Transform": 341,
-  "TriggerDefinition": 2207,
+  "TriggerDefinition": 2248,
   "VisualTags": 244,
+  "Voice": 1030,
   "WorldLore": 555,
   "WorldVoice": 294
  },
  "component_sets": {
-  "Description+Name+Order+Template+Trait": 2575,
-  "Ability+Description+Name+Order+Template": 2278,
-  "Name+Order+Template+TriggerDefinition": 2207,
+  "Description+Name+Order+Template+Trait": 2578,
+  "Ability+Description+Name+Order+Template": 2317,
+  "Name+Order+Template+TriggerDefinition": 2248,
   "Area+Description+Name+Place+PlacePaths+SceneImages": 1566,
-  "NPC+Order": 1034,
+  "Character+CombatModifiers+Description+DetailGeneration+Health+Image+Level+NPC+NPCScaling+Name+Order+Placement+RelationshipDefaults+Secrets+SimpleAbilities+Voice": 603,
   "Description+Name+Order+WorldLore": 555,
   "Name+Order+QuestTrigger+Template": 497,
   "Name+Order+Quest+Template": 421,
-  "ItemDefinition+Order+Template": 406,
   "Description+Discovery+NPCLevelRange+Name+Order+Place+Region+SceneImages": 355,
   "Area+Description+Name+Order+Place+PlacePaths+SceneImages": 330,
   "Name+NarrativeEvent+Order+Template": 299,
   "Name+Order+Template+WorldVoice": 294,
   "Description+Name+Order+Skill+Template": 250,
+  "Description+Equipment+ItemDefinition+ItemImage+Name+Order+Template": 188,
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 187,
+  "Character+Description+DetailGeneration+Discovery+Health+Image+Level+NPC+NPCScaling+Name+Order+Placement+Portrait+Secrets+SimpleAbilities+Voice": 172,
   "Description+Name+Order+StartingItems+Template+Trait": 153,
   "Description+Discovery+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 146,
   "Description+Discovery+Faction+Name+Order+Secrets": 134,
   "DamageAffinities+Description+Name+Order+Template+Trait": 134,
   "Description+NPCLevelRange+Name+Order+Place+Region+SceneImages": 112,
   "Order+PremadeCharacter+Template": 103,
+  "Character+CombatModifiers+Description+DetailGeneration+Discovery+Health+Image+Level+NPC+NPCScaling+Name+Order+Placement+Portrait+Secrets+SimpleAbilities+Voice": 99,
+  "Description+Equipment+ItemBonuses+ItemDefinition+ItemImage+Name+Order+Template": 97,
   "Description+Name+Order+StartingItems+StoryStart+Template": 80,
   "Area+Description+Name+Place+PlacePaths": 79,
   "DamageAffinities+Description+NPCType+Name+Order+Template": 71,
   "Description+Discovery+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 69,
   "Objective": 67,
   "Description+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages+Secrets": 66,
+  "Description+Equipment+Image+ItemBonuses+ItemDefinition+ItemImage+Name+Order+Template": 60,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform+VisualTags": 57,
+  "Character+CombatModifiers+DamageAffinities+Description+DetailGeneration+Health+Image+Level+NPC+NPCScaling+Name+Order+Placement+RelationshipDefaults+Secrets+SimpleAbilities+Voice": 52,
   "DamageAffinities+Description+Name+Order+StartingItems+Template+Trait": 48,
+  "Character+CombatModifiers+Description+DetailGeneration+Health+Level+NPC+NPCScaling+Name+Order+Placement+RelationshipDefaults+Secrets+SimpleAbilities+Voice": 39,
+  "Description+Name+Order+StoryStart+Template": 39,
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+Name+Order+Place+SceneImages+Secrets+Transform": 39,
-  "Description+Name+Order+StoryStart+Template": 38,
+  "Character+CombatModifiers+DamageAffinities+Description+DetailGeneration+Health+Level+NPC+NPCScaling+Name+Order+Placement+RelationshipDefaults+Secrets+SimpleAbilities+Voice": 37,
   "Description+Discovery+Name+Order+Place+Realm": 36,
+  "Description+ItemDefinition+ItemImage+Name+Order+Template": 34,
   "Description+Name+Order+Template+TraitCategory": 32,
   "Description+NPCType+Name+Order+Template": 28,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+NPCLevelRange+Name+Order+Place+Secrets+Transform": 24,
+  "Character+DamageAffinities+Description+DetailGeneration+Discovery+Health+Image+Level+NPC+NPCScaling+Name+Order+Placement+Portrait+Secrets+SimpleAbilities+Voice": 24,
   "CircleCollider2D+Description+DetailGeneration+Discovery+Location+Name+Order+Place+SceneImages+Secrets+Transform": 23,
+  "Description+Image+ItemDefinition+ItemImage+Name+Order+Template": 17,
   "Description+GameMode+Name+Order+Template": 16,
   "Description+Discovery+FactionPresence+NPCLevelRange+Name+Order+Place+Region+SceneImages": 11,
+  "Description+Equipment+Image+ItemDefinition+ItemImage+Name+Order+Template": 10,
   "CircleCollider2D+Description+DetailGeneration+Discovery+FactionPresence+Location+NPCLevelRange+Name+Order+Place+SceneImages+Secrets+Transform": 8,
   "Area+Description+Name+Place": 8,
   "Name+Order+Resource+Template": 7,
@@ -90,44 +115,44 @@
  "components": {
   "Ability": {
    "bonus": {
-    "count": 2278,
+    "count": 2317,
     "types": {
-     "number": 2278
+     "number": 2317
     }
    },
    "cooldown": {
-    "count": 2278,
+    "count": 2317,
     "types": {
-     "number": 2278
+     "number": 2317
     }
    },
    "requirements": {
-    "count": 2278,
+    "count": 2317,
     "types": {
-     "array": 2278
+     "array": 2317
     }
    },
    "requirements[].amount": {
-    "count": 5048,
+    "count": 5165,
     "types": {
-     "number": 5048
+     "number": 5165
     }
    },
    "requirements[].type": {
-    "count": 5048,
+    "count": 5165,
     "types": {
-     "string": 5048
+     "string": 5165
     },
     "values": {
-     "trait": 2630,
-     "skill": 1777,
-     "characterLevel": 641
+     "trait": 2678,
+     "skill": 1816,
+     "characterLevel": 671
     }
    },
    "requirements[].variable": {
-    "count": 4407,
+    "count": 4494,
     "types": {
-     "string": 4407
+     "string": 4494
     }
    }
   },
@@ -139,6 +164,7 @@
     }
    }
   },
+  "Character": {},
   "CircleCollider2D": {
    "radius": {
     "count": 340,
@@ -147,25 +173,39 @@
     }
    }
   },
+  "CombatModifiers": {
+   "damageReductionModifier": {
+    "count": 388,
+    "types": {
+     "number": 388
+    }
+   },
+   "successBonus": {
+    "count": 834,
+    "types": {
+     "number": 834
+    }
+   }
+  },
   "DamageAffinities": {
    "resistances": {
-    "count": 197,
+    "count": 291,
     "types": {
-     "array": 197
+     "array": 291
     }
    },
    "vulnerabilities": {
-    "count": 189,
+    "count": 219,
     "types": {
-     "array": 189
+     "array": 219
     }
    }
   },
   "Description": {
    "text": {
-    "count": 9521,
+    "count": 11004,
     "types": {
-     "string": 9521
+     "string": 11004
     }
    }
   },
@@ -181,17 +221,25 @@
     }
    },
    "detailType": {
-    "count": 341,
+    "count": 1375,
     "types": {
-     "string": 341
+     "string": 1375
     }
    }
   },
   "Discovery": {
    "initialKnown": {
-    "count": 1094,
+    "count": 1393,
     "types": {
-     "boolean": 1094
+     "boolean": 1393
+    }
+   }
+  },
+  "Equipment": {
+   "slot": {
+    "count": 355,
+    "types": {
+     "string": 355
     }
    }
   },
@@ -248,11 +296,20 @@
     }
    }
   },
-  "ItemDefinition": {
-   "bonuses": {
-    "count": 406,
+  "Health": {},
+  "Image": {
+   "url": {
+    "count": 1041,
     "types": {
-     "array": 406
+     "string": 1041
+    }
+   }
+  },
+  "ItemBonuses": {
+   "bonuses": {
+    "count": 157,
+    "types": {
+     "array": 157
     }
    },
    "bonuses[].type": {
@@ -272,35 +329,28 @@
     "types": {
      "string": 218
     }
-   },
+   }
+  },
+  "ItemDefinition": {
    "category": {
     "count": 406,
     "types": {
      "string": 406
     }
    },
-   "description": {
-    "count": 406,
-    "types": {
-     "string": 406
-    }
-   },
-   "name": {
-    "count": 406,
-    "types": {
-     "string": 406
-    }
-   },
-   "slot": {
-    "count": 355,
-    "types": {
-     "string": 355
-    }
-   },
    "tier": {
     "count": 404,
     "types": {
      "string": 404
+    }
+   }
+  },
+  "ItemImage": {},
+  "Level": {
+   "level": {
+    "count": 1034,
+    "types": {
+     "number": 1034
     }
    }
   },
@@ -319,132 +369,34 @@
    }
   },
   "NPC": {
-   "abilities": {
-    "count": 1026,
+   "factionId": {
+    "count": 804,
     "types": {
-     "array": 1026
-    }
-   },
-   "basicInfo": {
-    "count": 1030,
-    "types": {
-     "string": 1030
-    }
-   },
-   "currentArea": {
-    "count": 1030,
-    "types": {
-     "string": 1030
-    }
-   },
-   "currentLocation": {
-    "count": 1030,
-    "types": {
-     "string": 1030
-    }
-   },
-   "damageReductionModifier": {
-    "count": 384,
-    "types": {
-     "number": 384
-    }
-   },
-   "detailType": {
-    "count": 1030,
-    "types": {
-     "string": 1030
-    }
-   },
-   "faction": {
-    "count": 874,
-    "types": {
-     "string": 874
+     "string": 804
     }
    },
    "gender": {
-    "count": 1026,
-    "types": {
-     "string": 1026
-    }
-   },
-   "hiddenInfo": {
-    "count": 1026,
-    "types": {
-     "string": 1026
-    }
-   },
-   "level": {
-    "count": 1030,
-    "types": {
-     "number": 1030
-    }
-   },
-   "name": {
     "count": 1030,
     "types": {
      "string": 1030
     }
    },
    "personality": {
-    "count": 1026,
+    "count": 1030,
     "types": {
-     "array": 1026
-    }
-   },
-   "portraitUrl": {
-    "count": 1026,
-    "types": {
-     "string": 1026
+     "array": 1030
     }
    },
    "properName": {
-    "count": 1030,
+    "count": 1034,
     "types": {
-     "string": 1030
-    }
-   },
-   "resistances": {
-    "count": 759,
-    "types": {
-     "array": 759
-    }
-   },
-   "successBonus": {
-    "count": 830,
-    "types": {
-     "number": 830
-    }
-   },
-   "tier": {
-    "count": 1030,
-    "types": {
-     "string": 1030
-    },
-    "values": {
-     "strong": 529,
-     "elite": 296,
-     "boss": 119,
-     "average": 52,
-     "mythic": 19,
-     "trivial": 15
+     "string": 1034
     }
    },
    "type": {
-    "count": 1030,
+    "count": 1034,
     "types": {
-     "string": 1030
-    }
-   },
-   "voiceTag": {
-    "count": 1026,
-    "types": {
-     "string": 1026
-    }
-   },
-   "worldVoiceId": {
-    "count": 410,
-    "types": {
-     "string": 410
+     "string": 1034
     }
    }
   },
@@ -462,12 +414,20 @@
     }
    }
   },
+  "NPCScaling": {
+   "tier": {
+    "count": 1034,
+    "types": {
+     "string": 1034
+    }
+   }
+  },
   "NPCType": {},
   "Name": {
    "name": {
-    "count": 13246,
+    "count": 14770,
     "types": {
-     "string": 13246
+     "string": 14770
     }
    }
   },
@@ -523,9 +483,9 @@
   "Objective": {},
   "Order": {
    "order": {
-    "count": 13135,
+    "count": 13219,
     "types": {
-     "number": 13135
+     "number": 13219
     }
    }
   },
@@ -538,6 +498,21 @@
     }
    }
   },
+  "Placement": {
+   "currentArea": {
+    "count": 1034,
+    "types": {
+     "string": 1034
+    }
+   },
+   "currentLocation": {
+    "count": 1034,
+    "types": {
+     "string": 1034
+    }
+   }
+  },
+  "Portrait": {},
   "PremadeCharacter": {
    "description": {
     "count": 103,
@@ -742,6 +717,7 @@
     }
    }
   },
+  "RelationshipDefaults": {},
   "Resource": {
    "color": {
     "count": 7,
@@ -880,9 +856,17 @@
   },
   "Secrets": {
    "text": {
-    "count": 761,
+    "count": 1791,
     "types": {
-     "string": 761
+     "string": 1791
+    }
+   }
+  },
+  "SimpleAbilities": {
+   "abilities": {
+    "count": 1030,
+    "types": {
+     "array": 1030
     }
    }
   },
@@ -922,90 +906,90 @@
   },
   "StoryStart": {
    "isDefault": {
-    "count": 118,
+    "count": 119,
     "types": {
-     "boolean": 118
+     "boolean": 119
     }
    },
    "locationAreas": {
-    "count": 118,
+    "count": 119,
     "types": {
-     "array": 118
+     "array": 119
     }
    },
    "locations": {
-    "count": 118,
+    "count": 119,
     "types": {
-     "array": 118
+     "array": 119
     }
    },
    "questGenerationGuidance": {
-    "count": 117,
+    "count": 118,
     "types": {
-     "string": 117
+     "string": 118
     }
    },
    "startingPartyNPCs": {
-    "count": 115,
-    "types": {
-     "array": 115
-    }
-   },
-   "startingQuests": {
     "count": 116,
     "types": {
      "array": 116
     }
    },
-   "storyStart": {
-    "count": 118,
+   "startingQuests": {
+    "count": 117,
     "types": {
-     "string": 118
+     "array": 117
+    }
+   },
+   "storyStart": {
+    "count": 119,
+    "types": {
+     "string": 119
     }
    }
   },
   "Template": {},
   "Trait": {
    "abilities": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "array": 2910
+     "array": 2913
     }
    },
    "attributes": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "array": 2910
+     "array": 2913
     }
    },
    "attributes[].attribute": {
-    "count": 807,
+    "count": 811,
     "types": {
-     "string": 807
+     "string": 811
     }
    },
    "attributes[].modifier": {
-    "count": 807,
+    "count": 811,
     "types": {
-     "number": 807
+     "number": 811
     }
    },
    "excludedBy": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "array": 2910
+     "array": 2913
     }
    },
    "requirements": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "array": 2910
+     "array": 2913
     }
    },
    "resources": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "array": 2910
+     "array": 2913
     }
    },
    "resources[].modifier": {
@@ -1021,33 +1005,33 @@
     }
    },
    "skills": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "array": 2910
+     "array": 2913
     }
    },
    "skills[].modifier": {
-    "count": 2000,
+    "count": 2009,
     "types": {
-     "number": 2000
+     "number": 2009
     }
    },
    "skills[].skill": {
-    "count": 2000,
+    "count": 2009,
     "types": {
-     "string": 2000
+     "string": 2009
     }
    },
    "traitNarrativeEffects": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "string": 2910
+     "string": 2913
     }
    },
    "unlockedBy": {
-    "count": 2910,
+    "count": 2913,
     "types": {
-     "array": 2910
+     "array": 2913
     }
    }
   },
@@ -1111,15 +1095,15 @@
   },
   "TriggerDefinition": {
    "conditions": {
-    "count": 2207,
+    "count": 2248,
     "types": {
-     "array": 2207
+     "array": 2248
     }
    },
    "conditions[].eventId": {
-    "count": 226,
+    "count": 227,
     "types": {
-     "string": 226
+     "string": 227
     }
    },
    "conditions[].item": {
@@ -1129,9 +1113,9 @@
     }
    },
    "conditions[].key": {
-    "count": 3052,
+    "count": 3101,
     "types": {
-     "string": 3052
+     "string": 3101
     }
    },
    "conditions[].npc": {
@@ -1141,15 +1125,15 @@
     }
    },
    "conditions[].operator": {
-    "count": 5655,
+    "count": 5743,
     "types": {
-     "string": 5655
+     "string": 5743
     }
    },
    "conditions[].query": {
-    "count": 110,
+    "count": 112,
     "types": {
-     "string": 110
+     "string": 112
     }
    },
    "conditions[].questId": {
@@ -1165,23 +1149,23 @@
     }
    },
    "conditions[].type": {
-    "count": 5765,
+    "count": 5855,
     "types": {
-     "string": 5765
+     "string": 5855
     }
    },
    "conditions[].value": {
-    "count": 5655,
+    "count": 5743,
     "types": {
-     "number": 1671,
-     "string": 2701,
-     "boolean": 1283
+     "number": 1702,
+     "string": 2733,
+     "boolean": 1308
     }
    },
    "effects": {
-    "count": 2207,
+    "count": 2248,
     "types": {
-     "array": 2207
+     "array": 2248
     }
    },
    "effects[].eventId": {
@@ -1191,9 +1175,9 @@
     }
    },
    "effects[].instruction": {
-    "count": 1048,
+    "count": 1059,
     "types": {
-     "string": 1048
+     "string": 1059
     }
    },
    "effects[].item": {
@@ -1203,9 +1187,9 @@
     }
    },
    "effects[].key": {
-    "count": 1443,
+    "count": 1453,
     "types": {
-     "string": 1443
+     "string": 1453
     }
    },
    "effects[].location": {
@@ -1215,21 +1199,21 @@
     }
    },
    "effects[].npc": {
-    "count": 285,
+    "count": 287,
     "types": {
-     "string": 285
+     "string": 287
     }
    },
    "effects[].operation": {
-    "count": 34,
+    "count": 35,
     "types": {
-     "string": 34
+     "string": 35
     }
    },
    "effects[].operator": {
-    "count": 2252,
+    "count": 2266,
     "types": {
-     "string": 2252
+     "string": 2266
     }
    },
    "effects[].quantity": {
@@ -1251,48 +1235,62 @@
     }
    },
    "effects[].type": {
-    "count": 3831,
+    "count": 3857,
     "types": {
-     "string": 3831
+     "string": 3857
     }
    },
    "effects[].value": {
-    "count": 2252,
+    "count": 2266,
     "types": {
-     "number": 393,
-     "string": 1341,
-     "boolean": 518
+     "number": 394,
+     "string": 1344,
+     "boolean": 528
     }
    },
    "phase": {
-    "count": 268,
+    "count": 299,
     "types": {
-     "string": 268
+     "string": 299
     }
    },
    "recurring": {
-    "count": 2207,
+    "count": 2248,
     "types": {
-     "boolean": 2207
+     "boolean": 2248
     }
    },
    "scope": {
-    "count": 298,
+    "count": 299,
     "types": {
-     "string": 298
+     "string": 299
     },
     "values": {
-     "player": 298
+     "player": 299
     }
    },
    "script": {
-    "count": 1272,
+    "count": 1306,
     "types": {
-     "string": 1272
+     "string": 1306
     }
    }
   },
   "VisualTags": {},
+  "Voice": {
+   "voiceTag": {
+    "count": 1030,
+    "types": {
+     "string": 1030
+    }
+   },
+   "worldVoiceId": {
+    "count": 414,
+    "types": {
+     "string": 414
+    }
+   }
+  },
   "WorldLore": {},
   "WorldVoice": {
    "effects": {

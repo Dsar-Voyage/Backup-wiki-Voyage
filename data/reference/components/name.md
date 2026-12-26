@@ -3,9 +3,9 @@ id: component/Name
 kind: component
 title: "Name"
 branches: [prod, beta, alpha]
-status: recheck
+status: tested
 tested: 2026-12-09 alpha v39 (rev 3)
-updated: 2026-12-10
+updated: 2026-12-24
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ---
@@ -13,7 +13,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 
 ## What it is
 
-`Name` holds the display name of an alpha entity. It carries the text that prod (and beta before December 9, 2026) store in each record's own `name` field. Beta uses `Name` since its v39 update. On alpha it is required on every place and every faction.
+`Name` holds the display name of an entity. All three branches use it. It replaced the `name` field inside each record. Creators set it on every place, faction and most world definitions; on beta and alpha also on NPCs and items.
 
 ## Where it lives
 
@@ -34,6 +34,7 @@ Example (the starter location's name, validated on alpha at draft and publish, 2
 ```json
 "Name": { "name": "Gullhaven" }
 ```
+An empty string (`""`) validated on a location on all branches (2026-12-24), so check names yourself.
 
 ## How it works in play
 
@@ -52,10 +53,13 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 
 ## Branch notes
 
+- prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; revision 24 on 2026-12-24): required on every realm, region, location, area and faction. The survey through prod has 13,246 `Name` records, including traits, abilities, triggers, quests, lore, voices and narrative events.
+- **Prod is stricter than beta and alpha here.** On prod a place or faction without `Name` fails (`game-state.entity.invariant`, "Location requires Name."). Beta (revision 30) and alpha (revision 32) accept it with no message, so a missing name can slip through there.
+- beta (revision 30, seen 2026-12-24) and alpha (since revision 30, December 22): also on NPCs. Rollout: npc-shared-components.
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): separate `Name` component on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
 - alpha: separate `Name` component (`name`).
-- prod, and beta before 2026-12-09: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component.
-- Other alpha record types that are not places or factions (NPC, Quest, Trait ...) still carry `name` inside their own component. Only places and factions moved to `Name`.
+- prod before 2026-12-15, and beta before 2026-12-09: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component.
+- Still inside the record: on prod `NPC.name`, `ItemDefinition.name` and `PremadeCharacter.name`; on beta `PremadeCharacter.name`. Alpha moved premades too (revision 32, seen 2026-12-24; rollout premade-character-components).
 
 ## Related
 
@@ -70,3 +74,5 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 - Field notes note: field notes, "Names and records" (area names unique across the world, v37, Oct 19, 2026).
 - Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
+- `POST /validate`, Dec 24, 2026 UTC, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`recheck_probes_1224.py`, `native_probes_1224.py` and their per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 24, 2026. Patch note: [Prod] December 15th, 2026 (2.67.3), wiki changelog `prod/changelog.html#r-manual-515875344388`.

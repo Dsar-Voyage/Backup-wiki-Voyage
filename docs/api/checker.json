@@ -421,7 +421,7 @@
           "TriggerDefinition",
           "WorldVoice"
         ],
-        "date": "2026-12-22"
+        "date": "2026-12-25"
       },
       "valueRules": [
         {
@@ -430,7 +430,7 @@
           "kind": "string-list",
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting Array<string>",
-          "evidence": "POST /validate, draft and publish, prod, 2026-12-22"
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-25"
         },
         {
           "component": "NPC",
@@ -447,7 +447,7 @@
           ],
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
-          "evidence": "POST /validate, draft and publish, prod, 2026-12-22"
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-25"
         },
         {
           "component": "NPC",
@@ -457,474 +457,12 @@
           "max": 100,
           "code": "game-state.invariant.npc-relationship-range",
           "quote": "relationship must stay within -100 to 100.",
-          "evidence": "POST /validate, draft and publish, prod, 2026-12-22"
+          "evidence": "POST /validate, draft and publish, prod, 2026-12-25"
         }
       ],
       "mapBounds": null
     },
     "beta": {
-      "heroesVersion": 39,
-      "revision": 24,
-      "layout": "v39-split-places-named-components",
-      "components": [
-        "Realm",
-        "Region",
-        "Location",
-        "Area",
-        "Faction",
-        "NPC",
-        "WorldLore",
-        "ItemDefinition",
-        "NPCType",
-        "Resource",
-        "Skill",
-        "Ability",
-        "StoryStart",
-        "GameMode",
-        "Trait",
-        "TraitCategory",
-        "PremadeCharacter",
-        "Quest",
-        "Arc",
-        "QuestTrigger",
-        "TriggerDefinition",
-        "NarrativeEvent",
-        "WorldVoice"
-      ],
-      "extraComponents": [
-        "CircleCollider2D",
-        "Description",
-        "DetailGeneration",
-        "Discovery",
-        "FactionPresence",
-        "Name",
-        "Order",
-        "Place",
-        "PlacePaths",
-        "Secrets",
-        "StartingItems",
-        "Template"
-      ],
-      "links": [
-        {
-          "component": "Region",
-          "field": "parentRealm",
-          "severity": "error"
-        },
-        {
-          "component": "Location",
-          "field": "parentRegion",
-          "severity": "error"
-        },
-        {
-          "component": "Location",
-          "field": "entryAreaId",
-          "severity": "error"
-        },
-        {
-          "component": "FactionPresence",
-          "field": "factionIds",
-          "severity": "warning"
-        },
-        {
-          "component": "Area",
-          "field": "parentLocation",
-          "severity": "error"
-        },
-        {
-          "component": "PlacePaths",
-          "field": "placeIds",
-          "severity": "warning"
-        },
-        {
-          "component": "NPC",
-          "field": "currentLocation",
-          "severity": "warning"
-        },
-        {
-          "component": "NPC",
-          "field": "currentArea",
-          "severity": "warning"
-        },
-        {
-          "component": "NPC",
-          "field": "faction",
-          "severity": "warning"
-        },
-        {
-          "component": "NPC",
-          "field": "worldVoiceId",
-          "severity": "warning"
-        },
-        {
-          "component": "NPC",
-          "field": "type",
-          "severity": "warning"
-        },
-        {
-          "component": "Trait",
-          "field": "abilities",
-          "severity": "warning"
-        },
-        {
-          "component": "StartingItems",
-          "field": "items.0.item",
-          "severity": "warning"
-        },
-        {
-          "component": "TraitCategory",
-          "field": "traits",
-          "severity": "warning"
-        },
-        {
-          "component": "PremadeCharacter",
-          "field": "traits",
-          "severity": null
-        },
-        {
-          "component": "Quest",
-          "field": "questSource",
-          "severity": null
-        },
-        {
-          "component": "Quest",
-          "field": "questLocation",
-          "severity": null
-        },
-        {
-          "component": "StoryStart",
-          "field": "locations",
-          "severity": "warning"
-        },
-        {
-          "component": "StoryStart",
-          "field": "locationAreas",
-          "severity": "warning"
-        },
-        {
-          "component": "StoryStart",
-          "field": "startingQuests",
-          "severity": "warning"
-        },
-        {
-          "component": "StoryStart",
-          "field": "startingPartyNPCs",
-          "severity": "warning"
-        }
-      ],
-      "required": {
-        "Faction": [
-          {
-            "field": "factionType",
-            "kind": "enum",
-            "options": [
-              "minor",
-              "major"
-            ]
-          }
-        ],
-        "ItemDefinition": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "category",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "description",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "bonuses",
-            "kind": "array",
-            "options": []
-          }
-        ],
-        "Resource": [
-          {
-            "field": "initialValue",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "maxValue",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "rechargeRate",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "restRechargeMultiplier",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "color",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "gainPerLevel",
-            "kind": "number",
-            "options": []
-          }
-        ],
-        "Skill": [
-          {
-            "field": "attribute",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "type",
-            "kind": "string",
-            "options": []
-          }
-        ],
-        "Ability": [
-          {
-            "field": "requirements",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "bonus",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "cooldown",
-            "kind": "number",
-            "options": []
-          }
-        ],
-        "StoryStart": [
-          {
-            "field": "storyStart",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "locations",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "locationAreas",
-            "kind": "array",
-            "options": []
-          }
-        ],
-        "GameMode": [
-          {
-            "field": "instructions",
-            "kind": "string",
-            "options": []
-          }
-        ],
-        "Trait": [
-          {
-            "field": "traitNarrativeEffects",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "skills",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "attributes",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "resources",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "abilities",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "requirements",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "unlockedBy",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "excludedBy",
-            "kind": "array",
-            "options": []
-          }
-        ],
-        "TraitCategory": [
-          {
-            "field": "maxSelections",
-            "kind": "number",
-            "options": []
-          },
-          {
-            "field": "traits",
-            "kind": "array",
-            "options": []
-          }
-        ],
-        "PremadeCharacter": [
-          {
-            "field": "name",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "gender",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "description",
-            "kind": "string",
-            "options": []
-          }
-        ],
-        "Quest": [
-          {
-            "field": "questSource",
-            "kind": "string",
-            "options": []
-          },
-          {
-            "field": "detailType",
-            "kind": "enum",
-            "options": [
-              "basic",
-              "detailed"
-            ]
-          },
-          {
-            "field": "status",
-            "kind": "enum",
-            "options": [
-              "hidden",
-              "planned",
-              "available",
-              "expired",
-              "accepted",
-              "completed",
-              "abandoned",
-              "rejected"
-            ]
-          }
-        ],
-        "QuestTrigger": [
-          {
-            "field": "conditions",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "effects",
-            "kind": "array",
-            "options": []
-          }
-        ],
-        "TriggerDefinition": [
-          {
-            "field": "conditions",
-            "kind": "array",
-            "options": []
-          },
-          {
-            "field": "effects",
-            "kind": "array",
-            "options": []
-          }
-        ],
-        "NarrativeEvent": [
-          {
-            "field": "beats",
-            "kind": "string",
-            "options": []
-          }
-        ]
-      },
-      "template": {
-        "required": [
-          "Arc",
-          "NarrativeEvent",
-          "Quest",
-          "QuestTrigger",
-          "Trait"
-        ],
-        "optional": [
-          "Ability",
-          "GameMode",
-          "ItemDefinition",
-          "NPCType",
-          "PremadeCharacter",
-          "Resource",
-          "Skill",
-          "StoryStart",
-          "TraitCategory",
-          "TriggerDefinition",
-          "WorldVoice"
-        ],
-        "date": "2026-12-22"
-      },
-      "valueRules": [
-        {
-          "component": "NPC",
-          "field": "personality",
-          "kind": "string-list",
-          "code": "game-state.schema.invalid-value",
-          "quote": "Expecting Array<string>",
-          "evidence": "POST /validate, draft and publish, beta, 2026-12-22"
-        },
-        {
-          "component": "NPC",
-          "field": "tier",
-          "kind": "enum",
-          "options": [
-            "trivial",
-            "weak",
-            "average",
-            "strong",
-            "elite",
-            "boss",
-            "mythic"
-          ],
-          "code": "game-state.schema.invalid-value",
-          "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
-          "evidence": "POST /validate, draft and publish, beta, 2026-12-22"
-        },
-        {
-          "component": "NPC",
-          "field": "initialRelationship",
-          "kind": "number",
-          "min": -100,
-          "max": 100,
-          "code": "game-state.invariant.npc-relationship-range",
-          "quote": "relationship must stay within -100 to 100.",
-          "evidence": "POST /validate, draft and publish, beta, 2026-12-22"
-        }
-      ],
-      "mapBounds": null
-    },
-    "alpha": {
       "heroesVersion": 39,
       "revision": 30,
       "layout": "v39-split-places-named-components",
@@ -1332,7 +870,7 @@
           "TriggerDefinition",
           "WorldVoice"
         ],
-        "date": "2026-12-22"
+        "date": "2026-12-25"
       },
       "valueRules": [
         {
@@ -1341,7 +879,7 @@
           "kind": "string-list",
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting Array<string>",
-          "evidence": "POST /validate, draft and publish, alpha, 2026-12-22"
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-25"
         },
         {
           "component": "NPC",
@@ -1358,7 +896,7 @@
           ],
           "code": "game-state.schema.invalid-value",
           "quote": "Expecting one of: \"trivial\", \"weak\", \"average\", \"strong\", \"elite\", \"boss\", \"mythic\"",
-          "evidence": "POST /validate, draft and publish, alpha, 2026-12-22"
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-25"
         },
         {
           "component": "NPC",
@@ -1368,9 +906,405 @@
           "max": 100,
           "code": "game-state.invariant.npc-relationship-range",
           "quote": "relationship must stay within -100 to 100.",
-          "evidence": "POST /validate, draft and publish, alpha, 2026-12-22"
+          "evidence": "POST /validate, draft and publish, beta, 2026-12-25"
         }
       ],
+      "mapBounds": null
+    },
+    "alpha": {
+      "heroesVersion": 39,
+      "revision": 32,
+      "layout": "v39-split-places-named-components",
+      "components": [
+        "Realm",
+        "Region",
+        "Location",
+        "Area",
+        "Faction",
+        "NPC",
+        "WorldLore",
+        "ItemDefinition",
+        "NPCType",
+        "Resource",
+        "Skill",
+        "Ability",
+        "StoryStart",
+        "GameMode",
+        "Trait",
+        "TraitCategory",
+        "PremadeCharacter",
+        "Quest",
+        "Arc",
+        "QuestTrigger",
+        "TriggerDefinition",
+        "NarrativeEvent",
+        "WorldVoice"
+      ],
+      "extraComponents": [
+        "CircleCollider2D",
+        "Description",
+        "DetailGeneration",
+        "Discovery",
+        "FactionPresence",
+        "Name",
+        "Order",
+        "Place",
+        "PlacePaths",
+        "Placement",
+        "Secrets",
+        "StartingItems",
+        "Template",
+        "Voice"
+      ],
+      "links": [
+        {
+          "component": "Region",
+          "field": "parentRealm",
+          "severity": "error"
+        },
+        {
+          "component": "Location",
+          "field": "parentRegion",
+          "severity": "error"
+        },
+        {
+          "component": "Location",
+          "field": "entryAreaId",
+          "severity": "error"
+        },
+        {
+          "component": "FactionPresence",
+          "field": "factionIds",
+          "severity": "warning"
+        },
+        {
+          "component": "Area",
+          "field": "parentLocation",
+          "severity": "error"
+        },
+        {
+          "component": "PlacePaths",
+          "field": "placeIds",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "type",
+          "severity": "warning"
+        },
+        {
+          "component": "NPC",
+          "field": "factionId",
+          "severity": "warning"
+        },
+        {
+          "component": "Placement",
+          "field": "currentLocation",
+          "severity": "warning"
+        },
+        {
+          "component": "Placement",
+          "field": "currentArea",
+          "severity": "warning"
+        },
+        {
+          "component": "Voice",
+          "field": "worldVoiceId",
+          "severity": "warning"
+        },
+        {
+          "component": "Trait",
+          "field": "abilities",
+          "severity": "warning"
+        },
+        {
+          "component": "StartingItems",
+          "field": "items.0.item",
+          "severity": "warning"
+        },
+        {
+          "component": "TraitCategory",
+          "field": "traits",
+          "severity": "warning"
+        },
+        {
+          "component": "PremadeCharacter",
+          "field": "traits",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questSource",
+          "severity": null
+        },
+        {
+          "component": "Quest",
+          "field": "questLocation",
+          "severity": null
+        },
+        {
+          "component": "StoryStart",
+          "field": "locations",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "locationAreas",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingQuests",
+          "severity": "warning"
+        },
+        {
+          "component": "StoryStart",
+          "field": "startingPartyNPCs",
+          "severity": "warning"
+        }
+      ],
+      "required": {
+        "Faction": [
+          {
+            "field": "factionType",
+            "kind": "enum",
+            "options": [
+              "minor",
+              "major"
+            ]
+          }
+        ],
+        "ItemDefinition": [
+          {
+            "field": "category",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Resource": [
+          {
+            "field": "initialValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "maxValue",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "rechargeRate",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "restRechargeMultiplier",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "color",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "gainPerLevel",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "Skill": [
+          {
+            "field": "attribute",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "type",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Ability": [
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "bonus",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "cooldown",
+            "kind": "number",
+            "options": []
+          }
+        ],
+        "StoryStart": [
+          {
+            "field": "storyStart",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "locations",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "locationAreas",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "GameMode": [
+          {
+            "field": "instructions",
+            "kind": "string",
+            "options": []
+          }
+        ],
+        "Trait": [
+          {
+            "field": "traitNarrativeEffects",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "skills",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "attributes",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "resources",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "abilities",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "requirements",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "unlockedBy",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "excludedBy",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TraitCategory": [
+          {
+            "field": "maxSelections",
+            "kind": "number",
+            "options": []
+          },
+          {
+            "field": "traits",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "Quest": [
+          {
+            "field": "questSource",
+            "kind": "string",
+            "options": []
+          },
+          {
+            "field": "detailType",
+            "kind": "enum",
+            "options": [
+              "basic",
+              "detailed"
+            ]
+          },
+          {
+            "field": "status",
+            "kind": "enum",
+            "options": [
+              "hidden",
+              "planned",
+              "available",
+              "expired",
+              "accepted",
+              "completed",
+              "abandoned",
+              "rejected"
+            ]
+          }
+        ],
+        "QuestTrigger": [
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "TriggerDefinition": [
+          {
+            "field": "conditions",
+            "kind": "array",
+            "options": []
+          },
+          {
+            "field": "effects",
+            "kind": "array",
+            "options": []
+          }
+        ],
+        "NarrativeEvent": [
+          {
+            "field": "beats",
+            "kind": "string",
+            "options": []
+          }
+        ]
+      },
+      "template": {
+        "required": [
+          "Arc",
+          "NarrativeEvent",
+          "Quest",
+          "QuestTrigger",
+          "Trait"
+        ],
+        "optional": [
+          "Ability",
+          "GameMode",
+          "ItemDefinition",
+          "NPCType",
+          "PremadeCharacter",
+          "Resource",
+          "Skill",
+          "StoryStart",
+          "TraitCategory",
+          "TriggerDefinition",
+          "WorldVoice"
+        ],
+        "date": "2026-12-25"
+      },
+      "valueRules": [],
       "mapBounds": null
     }
   },

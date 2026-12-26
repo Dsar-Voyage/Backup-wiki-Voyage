@@ -14,7 +14,7 @@ An objective is one step of a quest. It is its own entity, owned by the quest th
 
 ## Shape
 
-The field survey recorded the component but no field paths (67 records), so the shape above comes from the wiki's validator probes, not from the survey. [validator 2026-12-23]
+The field survey recorded the component but no field paths (67 records), so the shape above comes from the wiki's validator probes, not from the survey. [validator 2026-12-26]
 
 Example (part of a chain validated on prod, beta and alpha at draft and publish, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
 
@@ -25,7 +25,7 @@ Example (part of a chain validated on prod, beta and alpha at draft and publish,
 }
 ```
 
-and in the quest: `"objectives": { "obj00001": true }`. [validator 2026-12-23]
+and in the quest: `"objectives": { "obj00001": true }`. [validator 2026-12-26]
 
 ## How it works in play
 
@@ -36,13 +36,13 @@ Not tested yet: whether completing every objective completes an open quest by it
 
 ## Pitfalls
 
-- `["obj00001"]` (array) fails validation. [validator 2026-12-23]
-- An objective that no quest lists fails as "not a world record or listed by any owner". [validator 2026-12-23]
-- The validator has no `objective-status` condition. [validator 2026-12-23]
+- `["obj00001"]` (array) fails validation. [validator 2026-12-26]
+- An objective that no quest lists fails as "not a world record or listed by any owner". [validator 2026-12-26]
+- The validator has no `objective-status` condition. [validator 2026-12-26]
 
 ## Branch notes
 
-- Same on prod, beta, alpha (the guide's component table lists no `Objective` row; it appears in the wiki's probes and the survey). [validator 2026-12-23]
+- Same on prod, beta, alpha (the guide's component table lists no `Objective` row; it appears in the wiki's probes and the survey). [validator 2026-12-26]
 
 Evidence:
 - Wiki quests-and-arcs ("Objectives", validator probes, Dec 8, 2026); field survey: 67 `Objective` records, no field paths.

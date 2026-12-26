@@ -55,7 +55,7 @@ Same shape on prod, beta and alpha. Studio's "End of Game Rules" introduced the 
 
 - [`lose-game`](lose-game.md), [`end-game`](end-game.md), [`quest-complete`](quest-complete.md)
 - [``quests-completed` condition`](../conditions/quests-completed.md), [``quest-status` condition`](../conditions/quest-status.md)
-- `../settings/endGame.md`, [``death` setting`](../settings/death.md)
+- [``endGame` setting`](../settings/end-game.md), [``death` setting`](../settings/death.md)
 - [`Endings, death and permadeath`](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/endings-and-death.html)
 
 ## Evidence

@@ -26,12 +26,12 @@
         "draft": {
           "valid": false,
           "errors": 2,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": false,
           "errors": 2,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -66,12 +66,12 @@
         "draft": {
           "valid": false,
           "errors": 2,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": false,
           "errors": 2,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -112,12 +112,12 @@
         "draft": {
           "valid": false,
           "errors": 2,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": false,
           "errors": 2,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -156,12 +156,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -196,12 +196,12 @@
         "draft": {
           "valid": false,
           "errors": 3,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": false,
           "errors": 3,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "error",
@@ -236,12 +236,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -276,12 +276,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -324,12 +324,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 2
+          "warnings": 4
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -370,12 +370,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 2
+          "warnings": 4
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -412,12 +412,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -455,12 +455,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -497,12 +497,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -539,12 +539,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -581,12 +581,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -616,12 +616,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": []
         }
       },
@@ -644,12 +644,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": []
         }
       },
@@ -672,12 +672,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 0
+          "warnings": 2
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 0,
+          "warnings": 2,
           "mentions_bad_id": []
         }
       },
@@ -707,12 +707,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 2
+          "warnings": 4
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 2,
+          "warnings": 4,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -749,12 +749,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -792,12 +792,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -834,12 +834,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",
@@ -876,12 +876,12 @@
         "draft": {
           "valid": true,
           "errors": 0,
-          "warnings": 1
+          "warnings": 3
         },
         "publish": {
           "valid": true,
           "errors": 0,
-          "warnings": 1,
+          "warnings": 3,
           "mentions_bad_id": [
             {
               "severity": "warning",

@@ -19,7 +19,6 @@ A trait category is one step of the custom character creator: a named group of t
 - <a id="f-record-TraitCategory-subcategories"></a>`subcategories` (array; optional; seen in 10 surveyed records [survey]): Validated without warnings.
 - <a id="f-record-TraitCategory-name"></a>`name` (string; optional): No limit hit at 500 characters.
 - <a id="f-record-TraitCategory-description"></a>`description` (string; optional): Shown above the choices (Beta Jul 27).
-- Required companion components: TraitCategory requires Name. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -70,17 +69,17 @@ Not tested yet: `maxSelections` enforcement for subcategories, skip of empty cat
 
 ### Pitfalls
 
-- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-23]
+- Group traits with `subcategories`; the older `Trait.subcategory` field is unknown now. [validator 2026-12-26]
 - A category with all traits locked by `unlockedBy` appears only once something unlocks it. [not yet tested]
 - Keep `traits` ids exact; broken ids are warnings only. [not yet tested]
 
 ### Branch notes
 
-- Same on all branches. [validator 2026-12-23]
+- Same on all branches. [validator 2026-12-26]
 
 Evidence:
 - Validator: empty TraitCategory, starter world cases, Dec 8, 2026; survey 32 categories (10 with `subcategories`).
 - Oct 2026 creator test (character-creation article); field notes.
 - Patch notes: Beta Jul 27, Aug 3; Prod Sep 28; Alpha Jul 8, 2026.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

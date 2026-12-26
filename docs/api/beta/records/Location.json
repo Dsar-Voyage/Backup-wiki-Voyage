@@ -6,37 +6,10 @@
     "world_definition": false,
     "creator_editable": true
   },
-  "last_checked": "2026-12-23T01:19:24Z",
+  "last_checked": "2026-12-26T05:00:07Z",
   "required_fields": [],
-  "required_companions": [
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Location requires Place.",
-      "path": "$.entities.PrObE001.components.Location"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Location requires Name.",
-      "path": "$.entities.PrObE001.components.Location"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Location requires Description.",
-      "path": "$.entities.PrObE001.components.Location"
-    },
-    {
-      "code": "game-state.entity.invariant",
-      "message": "Location requires Transform.",
-      "path": "$.entities.PrObE001.components.Location"
-    }
-  ],
-  "other_findings": [
-    {
-      "code": "game-state.invariant.place-role",
-      "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-      "path": "$.entities.PrObE001.components.Place"
-    }
-  ],
+  "required_companions": [],
+  "other_findings": [],
   "warnings": [
     {
       "code": "game-state.invariant.invalid-reference",
@@ -47,34 +20,8 @@
   "probe_available": true,
   "probe": {
     "probe": "blank world + one entity with an empty Location component",
-    "valid": false,
-    "errors": [
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Location requires Place.",
-        "path": "$.entities.PrObE001.components.Location"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Location requires Name.",
-        "path": "$.entities.PrObE001.components.Location"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Location requires Description.",
-        "path": "$.entities.PrObE001.components.Location"
-      },
-      {
-        "code": "game-state.entity.invariant",
-        "message": "Location requires Transform.",
-        "path": "$.entities.PrObE001.components.Location"
-      },
-      {
-        "code": "game-state.invariant.place-role",
-        "message": "Entity \"PrObE001\" needs Place, exactly one place role, and Transform.",
-        "path": "$.entities.PrObE001.components.Place"
-      }
-    ],
+    "valid": true,
+    "errors": [],
     "warnings": [
       {
         "code": "game-state.invariant.invalid-reference",
@@ -300,7 +247,7 @@
     },
     {
       "record": "NPC",
-      "component": "NPC",
+      "component": "Placement",
       "field": "currentLocation",
       "shape": "string",
       "example_value_ids": [
@@ -313,8 +260,8 @@
         {
           "severity": "warning",
           "code": "game-state.invariant.invalid-reference",
-          "path": "$.entities.npc00001.components.NPC.currentLocation",
-          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > NPC > currentLocation. Allowed IDs: Gullhaven (loc00001)."
+          "path": "$.entities.npc00001.components.Placement.currentLocation",
+          "message": "Invalid currentLocation \"zzZZ9999\" at entities > npc00001 > components > Placement > currentLocation. Allowed IDs: Gullhaven (loc00001)."
         }
       ],
       "verdict": {
@@ -435,14 +382,6 @@
   },
   "differences": {
     "prod->beta": {
-      "probes": [],
-      "catalog": {
-        "added": [],
-        "removed": [],
-        "changed": []
-      }
-    },
-    "beta->alpha": {
       "probes": [
         {
           "component": "Location",
@@ -482,6 +421,14 @@
           }
         }
       ],
+      "catalog": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "beta->alpha": {
+      "probes": [],
       "catalog": {
         "added": [],
         "removed": [],

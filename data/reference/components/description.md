@@ -3,9 +3,9 @@ id: component/Description
 kind: component
 title: "Description"
 branches: [prod, beta, alpha]
-status: recheck
+status: tested
 tested: 2026-12-09 alpha v39 (rev 3)
-updated: 2026-12-10
+updated: 2026-12-24
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 ---
@@ -13,7 +13,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/region-maps.html
 
 ## What it is
 
-`Description` holds the public text of an alpha place or faction. It replaces the prod fields `basicInfo` (realm, region, location, faction) and `description` (area).
+`Description` holds the public text of a place, a faction and most world definitions. All three branches use it. It replaced `basicInfo` (realm, region, location, faction) and `description` (area).
 
 ## Where it lives
 
@@ -33,6 +33,7 @@ Example (validated on alpha, draft and publish, 2026-12-08; unchanged on compati
 ```json
 "Description": { "text": "A small fishing town on stilts." }
 ```
+Limits rechecked on all branches, 2026-12-24, on a location, an area and a faction: 4,000 characters pass at publish and 4,001 fail; 6,000 pass in a draft and 6,001 fail (`game-state.limit.location-basic-info`, `area-description`, `faction-basic-info`: "exceeds the 4,000 character limit by 1 character").
 
 ## How it works in play
 
@@ -49,17 +50,20 @@ Not tested yet: realm text; a region text test that asks about the region's look
 
 ## Pitfalls
 
-- An empty place role fails: "Region requires Description." (`game-state.entity.invariant`).
+- On prod a place or faction without it fails: "Region requires Description." (`game-state.entity.invariant`). Beta and alpha accept it (2026-12-24).
 - Do not put hidden facts here. Prod keeps them in `hiddenInfo` and alpha in `Secrets`. The location text is shown to the player on cards and the loading screen.
 - Going over 4,000 characters passes the draft and fails at publish.
 - Do not rely on the narrator repeating a location's text on arrival; put must-see details in the area text of the area the party arrives in, or in a story note.
 
 ## Branch notes
 
+- prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; revision 24 on 2026-12-24): required on every realm, region, location, area and faction; same limits as beta and alpha.
+- **Prod is stricter than beta and alpha here.** On prod a place or faction without `Description` fails (`game-state.entity.invariant`, "Location requires Description."). Beta (revision 30) and alpha (revision 32) accept it with no message, so a missing description can slip through there.
+- beta (revision 30, seen 2026-12-24) and alpha (since revision 30, December 22): also on NPCs. Rollout: npc-shared-components.
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Description.text` on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39.
 - alpha: `Description.text` on places and factions (revisions 2 and 3).
-- prod, and beta before 2026-12-09: `basicInfo` on Realm, Region, Location and Faction; `description` on Area.
-- NPC, quest, trait and other records keep their own `basicInfo` or `description` fields on alpha.
+- prod before 2026-12-15, and beta before 2026-12-09: `basicInfo` on Realm, Region, Location and Faction; `description` on Area.
+- Still inside the record: on prod `NPC.basicInfo`, `ItemDefinition.description` and `PremadeCharacter.description`; on beta `PremadeCharacter.description`. Alpha moved premades too (revision 32, seen 2026-12-24).
 
 ## Related
 
@@ -74,3 +78,5 @@ Not tested yet: realm text; a region text test that asks about the region's look
 - Wiki glossary: "On alpha, every realm, region, location and area is one entity with ... Name, Description and Transform."
 - Daily wiki refresh, Dec 10, 2026: beta blank world v39 compatibility revision 4; beta agent guide and OpenAPI identical to alpha's; beta v39 starter world valid at draft and publish, 0 errors, 0 warnings (`sources/beta/examples/starter.json`); field survey `data/fields/beta.json` equals `data/fields/alpha.json` for this component.
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
+- `POST /validate`, Dec 24, 2026 UTC, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`recheck_probes_1224.py`, `native_probes_1224.py` and their per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 24, 2026. Patch note: [Prod] December 15th, 2026 (2.67.3), wiki changelog `prod/changelog.html#r-manual-515875344388`.

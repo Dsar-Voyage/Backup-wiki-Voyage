@@ -20,11 +20,11 @@ A trigger effect that gives the player an ability or takes one away. A creator u
 
 ### Where it lives
 
-An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record. [validator 2026-12-23]
+An entry in the `effects` list of a `TriggerDefinition`. The validator gives a `QuestTrigger` the same effect list, and a quest's `onCompleteEffects` takes the same shapes (`Quest` record). `value` is the id of an `Ability` record. [validator 2026-12-26]
 
 ### Shape
 
-No source says which players an effect reaches when `target` is left out. It only matters with more than one player. [validator 2026-12-23]
+No source says which players an effect reaches when `target` is left out. It only matters with more than one player. [validator 2026-12-26]
 
 Validated alone at the draft stage on prod, beta and alpha (probe 2026-12-08). A starter-world trigger with `"target": "satisfyingPlayers"` and a `player-level` condition validated at draft and publish on all three branches (2026-12-08). [validator 2026-12-08]
 
@@ -36,9 +36,9 @@ Not tested yet: `satisfyingPlayers` against `allPlayers` (multiplayer). [not yet
 
 ### Pitfalls
 
-- A `value` that is not an Ability id is not an error. The validator warns `game-state.invariant.invalid-reference`; check the id yourself. [validator 2026-12-23]
-- `player-abilities` is not a condition type. The validator rejects it there (conditions for the player side are `player-level`, `skill-value`, `player-resource`, `player-traits`). [validator 2026-12-23]
-- JSON has no function type, so the `<function1>` value the validator lists for other `player-*` effects does not apply here (`value` is a plain string). [validator 2026-12-23]
+- A `value` that is not an Ability id is not an error. The validator warns `game-state.invariant.invalid-reference`; check the id yourself. [validator 2026-12-26]
+- `player-abilities` is not a condition type. The validator rejects it there (conditions for the player side are `player-level`, `skill-value`, `player-resource`, `player-traits`). [validator 2026-12-26]
+- JSON has no function type, so the `<function1>` value the validator lists for other `player-*` effects does not apply here (`value` is a plain string). [validator 2026-12-26]
 
 ### Branch notes
 

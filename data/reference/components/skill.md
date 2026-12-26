@@ -5,7 +5,7 @@ title: "Skill"
 branches: [prod, beta, alpha]
 status: tested
 tested: 2026-12-09 prod v38
-updated: 2026-12-09
+updated: 2026-12-26
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/skill-checks.html
 ---
@@ -25,33 +25,35 @@ A skill is something a character can be trained in (athletics, persuasion). It i
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `name` | string | yes | An empty string validated. |
-| `attribute` | string | yes | Must be one of `attributeSettings.attributeNames`, exact case; `"Dexterity"` or `"luck"` -> `game-state.invariant.invalid-choice`. |
-| `type` | string | yes | Any string validated. Blank world uses `utility`; `skillSettings.skillTypeDifficultyBonus` has keys `none`, `magic`, `combat`, `utility`. |
-| `description` | string | yes | |
-| `startingItems` | `[{ item, quantity }]` | yes (may be empty) | Bad id = warning. |
+| [Name](name.md)`.name` | string | yes | |
+| [Description](description.md)`.text` | string | yes | |
+| `Skill.attribute` | string | yes | Must be one of `attributeSettings.attributeNames`, exact case; `"Dexterity"` or `"luck"` -> `game-state.invariant.invalid-choice`. |
+| `Skill.type` | string | yes | Any string validated. Blank world uses `utility`; `skillSettings.skillTypeDifficultyBonus` has keys `none`, `magic`, `combat`, `utility`. |
+| [StartingItems](starting-items.md)`.items` | `[{ item, quantity }]` | no | Bad id = warning (`game-state.invariant.invalid-reference`). |
 
 Blank-world skills (all `utility`): acrobatics (dexterity), athletics (strength), intimidation (charisma), investigation (intelligence), performance (charisma), persuasion (charisma), survival (constitution). Up to 250 skill definitions may publish.
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08; also validated without `Template`, keep it anyway):
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-26):
 
 ```json
 "skil0001": {
   "id": "skil0001",
   "components": {
     "Skill": {
-      "name": "Seamanship",
       "attribute": "dexterity",
-      "type": "utility",
-      "description": "Handling boats, knots and rigging.",
-      "startingItems": []
+      "type": "utility"
     },
+    "Name": { "name": "Seamanship" },
+    "Description": { "text": "Handling boats, knots and rigging." },
+    "StartingItems": { "items": [{ "item": "item0001", "quantity": 1 }] },
     "Template": {}
   }
 }
 ```
 
 ## How it works in play
+
+The layout itself is not tested in play: all play below is from v38, where these were flat fields.
 
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1-4):
 - The check record held only the skill, difficulty, tier reached and modifiers ("athletics 6", "strength -5" for an attribute of 8); no roll or score was shown.
@@ -68,13 +70,16 @@ Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled`
 
 ## Pitfalls
 
+- **Prod is stricter than beta and alpha.** On prod (revision 24) a skill without its name component, or in the old layout, fails: `game-state.entity.invariant`, "Skill requires Name." and "Skill requires Description.". On beta (revision 30) and alpha (revision 32) both validate, the old fields with only an unknown-field warning, so a name can be lost without an error.
+- `startingItems` left on `Skill` is only an unknown-field warning on every branch: the items are lost without an error.
 - `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`.
 - A premade has no `skills` field; give skills through traits (`Trait.skills`).
 - The effect and condition take the skill **id**.
 
 ## Branch notes
 
-- Same on prod, beta, alpha. An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13).
+- Layout: all three branches use this layout: prod at compatibility revision 24, beta at 30, alpha at 32 (checked 2026-12-26).
+- An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13).
 
 ## Related
 
@@ -86,3 +91,5 @@ Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled`
 - Live play: private production test world, engine v38, Dec 8-9, 2026 (progression, skill-checks, trigger-phases articles).
 - Patch notes: Beta Jun 5, Jun 12; Prod Sep 28, Nov 17; Alpha Nov 13, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M5 steps 4, 10: trigger-raised skill is trained; only authored skills offered.
+- `POST /validate`, Dec 26, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1226.py` and its per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 25, 2026 UTC (component list per record type).

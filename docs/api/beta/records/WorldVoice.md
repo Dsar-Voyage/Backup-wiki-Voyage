@@ -22,7 +22,6 @@ A World Voice is a reusable voice for character dialogue. Its `voiceTag` names a
 - <a id="f-record-WorldVoice-voiceTag"></a>`voiceTag` (string; optional; seen in 294 surveyed records [survey]): Describes a base voice by words (e.g. "warm older woman, coastal accent"). `exact: <description>` is announced on alpha (Dec 7); validates everywhere as a plain string.
 - <a id="f-record-WorldVoice-label"></a>`label` (string; optional): Display name (294).
 - <a id="f-record-WorldVoice-tags"></a>`tags` (array of strings; optional): Optional; known to the validator (not in the survey fields). A string value fails `game-state.schema.invalid-value`. For matching newly generated characters (Prod Dec 5 / Alpha Dec 3 notes).
-- Required companion components: WorldVoice requires Name. [validator]
 
 Starter example (validated with the starter world) [validator]:
 
@@ -74,7 +73,7 @@ Not tested yet: `tags` matching of generated characters, `exact:` voice tags, th
 ### Pitfalls
 
 - Do not forbid brackets in the narrator's Character lines: the narrator writes the voice tag and a delivery cue in its own format (field notes, v37). [tested v37] [retest due]
-- Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches. [validator 2026-12-23]
+- Prod and beta notes describe tags without naming the field; the wiki found `tags` in the validator on all branches. [validator 2026-12-26]
 - A voice mix-up (goblin voice for a human) in large worlds was fixed in Prod Dec 5. [not yet tested]
 
 ### Branch notes
@@ -86,4 +85,4 @@ Evidence:
 - Live play: one large world, Oct 2026 (voices article). Field notes.
 - Patch notes: Prod 2.64.0 Dec 5, Beta Dec 4, Alpha Dec 3 and Dec 7, 2026.
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

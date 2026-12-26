@@ -13,11 +13,6 @@
       "path": "$.entities.PrObE001.components.TriggerDefinition.effects"
     },
     {
-      "code": "game-state.entity.invariant",
-      "message": "TriggerDefinition requires Name.",
-      "path": "$.entities.PrObE001.components.TriggerDefinition"
-    },
-    {
       "code": "game-state.invariant.trigger-malformed",
       "message": "Trigger \"PrObE001\" is malformed (missing conditions or effects)",
       "path": "$.entities.PrObE001.components.TriggerDefinition"

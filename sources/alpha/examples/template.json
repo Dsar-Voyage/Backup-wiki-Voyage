@@ -1,19 +1,23 @@
 {
  "probe": "blank world + starter records (+ Arc, Objective, QuestTrigger, NarrativeEvent); Template dropped from one record per type; POST /validate draft and publish",
- "date": "2026-12-22",
+ "date": "2026-12-25",
  "branch": "alpha",
  "baseline": {
   "draft": {
    "valid": true,
    "errors": 0,
-   "warnings": 0,
-   "codes": []
+   "warnings": 2,
+   "codes": [
+    "game-state.schema.unknown-field"
+   ]
   },
   "publish": {
    "valid": true,
    "errors": 0,
-   "warnings": 0,
-   "codes": []
+   "warnings": 2,
+   "codes": [
+    "game-state.schema.unknown-field"
+   ]
   }
  },
  "required": [
@@ -42,12 +46,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "Arc": {
@@ -61,7 +65,7 @@
       "path": "$.entities.arc00001.components.Arc"
      }
     ],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": false,
@@ -72,7 +76,7 @@
       "path": "$.entities.arc00001.components.Arc"
      }
     ],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "GameMode": {
@@ -80,12 +84,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "ItemDefinition": {
@@ -93,12 +97,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "NPCType": {
@@ -106,12 +110,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "NarrativeEvent": {
@@ -135,7 +139,7 @@
       "path": "$.entities.evnt0001.components.NarrativeEvent"
      }
     ],
-    "warnings": 2
+    "warnings": 4
    },
    "publish": {
     "valid": false,
@@ -156,7 +160,7 @@
       "path": "$.entities.evnt0001.components.NarrativeEvent"
      }
     ],
-    "warnings": 2
+    "warnings": 4
    }
   },
   "PremadeCharacter": {
@@ -164,12 +168,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "Quest": {
@@ -188,7 +192,7 @@
       "path": "$.entities.obj00001.components.Objective"
      }
     ],
-    "warnings": 5
+    "warnings": 7
    },
    "publish": {
     "valid": false,
@@ -204,7 +208,7 @@
       "path": "$.entities.obj00001.components.Objective"
      }
     ],
-    "warnings": 5
+    "warnings": 7
    }
   },
   "QuestTrigger": {
@@ -218,7 +222,7 @@
       "path": "$.entities.qtrg0001.components.QuestTrigger"
      }
     ],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": false,
@@ -229,7 +233,7 @@
       "path": "$.entities.qtrg0001.components.QuestTrigger"
      }
     ],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "Resource": {
@@ -237,12 +241,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "Skill": {
@@ -250,12 +254,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "StoryStart": {
@@ -263,12 +267,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "Trait": {
@@ -282,7 +286,7 @@
       "path": "$.entities.trat0001.components.Trait"
      }
     ],
-    "warnings": 1
+    "warnings": 3
    },
    "publish": {
     "valid": false,
@@ -293,7 +297,7 @@
       "path": "$.entities.trat0001.components.Trait"
      }
     ],
-    "warnings": 1
+    "warnings": 3
    }
   },
   "TraitCategory": {
@@ -301,12 +305,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "TriggerDefinition": {
@@ -314,12 +318,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   },
   "WorldVoice": {
@@ -327,12 +331,12 @@
    "draft": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    },
    "publish": {
     "valid": true,
     "errors": [],
-    "warnings": 0
+    "warnings": 2
    }
   }
  }

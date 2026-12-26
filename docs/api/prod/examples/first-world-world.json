@@ -525,13 +525,13 @@
             ],
             "isDefault": true
           },
-          "Template": {},
           "Name": {
             "name": "Storm Night"
           },
           "Description": {
             "text": "A storm hits on your first night as the keeper's apprentice."
-          }
+          },
+          "Template": {}
         }
       },
       "fwPrem01": {
@@ -565,10 +565,10 @@
               }
             ]
           },
-          "Template": {},
           "Name": {
             "name": "Ring the storm bell"
-          }
+          },
+          "Template": {}
         }
       }
     },

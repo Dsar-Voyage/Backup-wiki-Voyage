@@ -15,14 +15,12 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 - List order is the `Order` component (`Order` record). [official]
 ### Fields
 
-- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,207 surveyed records [survey]): At most 5 per trigger, checked only at publish (`game-state.limit.trigger-condition-count`). Survey fields per condition: `type`, `operator`, `value`, `key`, `query`, `questId`, `eventId`, `item`, `npc`, `resource`.
-- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,207 surveyed records [survey]): At most 10 applied per trigger per turn, including ones a script pushes. Survey fields: `type`, `instruction`, `key`, `operator`, `value`, `location`, `npc`, `questId`, `eventId`, `item`, `quantity`, `operation`, `resource`.
-- <a id="f-record-TriggerDefinition-phase"></a>`phase` (string; optional; seen in 268 surveyed records [survey]): Moves a mechanical trigger into planning (Alpha Sep 2 notes).
-- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,207 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-scope"></a>`scope` (string; optional; seen in 298 surveyed records [survey]): No source explains the field.
-- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,272 surveyed records [survey]): Runs top-level in a sandboxed JavaScript isolate.
-- <a id="f-record-TriggerDefinition-name"></a>`name` (string; optional)
-- Required companion components: TriggerDefinition requires Name. [validator]
+- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,248 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,248 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-phase"></a>`phase` (string; optional; seen in 299 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,248 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-scope"></a>`scope` (string; optional; seen in 299 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,306 surveyed records [survey])
 
 Starter example (validated with the starter world) [validator]:
 
@@ -56,19 +54,19 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Other limits (validator, publish only): one trigger record 10,000 characters (`game-state.limit.trigger-size`); a `story` effect `instruction` or `story` condition `query` 1,000 characters; `write-string` `value` 98 characters of text. An empty trigger fails `game-state.invariant.trigger-malformed` ("missing conditions or effects"). [validator 2026-12-23]
+Other limits (validator, publish only): one trigger record 10,000 characters (`game-state.limit.trigger-size`); a `story` effect `instruction` or `story` condition `query` 1,000 characters; `write-string` `value` 98 characters of text. An empty trigger fails `game-state.invariant.trigger-malformed` ("missing conditions or effects"). [validator 2026-12-26]
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08): [validator 2026-12-08]
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-26): [validator 2026-12-26]
 
 ```json
 "trig0001": {
   "id": "trig0001",
   "components": {
     "TriggerDefinition": {
-      "name": "Inn welcome",
       "conditions": [ { "type": "story", "query": "The player enters the Lantern Inn" } ],
       "effects": [ { "type": "story", "instruction": "Mara greets the player by the fire." } ]
     },
+    "Name": { "name": "Inn welcome" },
     "Template": {}
   }
 }
@@ -76,12 +74,14 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 ### How it works in play
 
+The layout itself is not tested in play: all play below is from v38, where these were flat fields. [tested prod v38 2026-12-09] [retest due]
+
 Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rounds Sep-Dec 2026): [tested prod v38 2026-12-09] [retest due]
 
 - Two phases: triggers with an `action`, `action-text` or `action-success-level` condition run in PLANNING (story effects reach the narrator the same turn); all others run in STATE (story notes arrive next turn). [tested prod v38 2026-12-09] [retest due]
 - Within a phase triggers ran in list (`Order`) order: `Order` 1, 2, 3 ran 1, 2, 3 on two turns. [tested prod v38 2026-12-09] [retest due]
 - A typed `write-boolean` is not seen by other triggers' conditions the same turn; a flag set by a script-based dispatcher did chain; script `storage` is shared (a state-phase value was read by planning triggers next turn); a planning-phase script read `story-text` as empty. [tested prod v38 2026-12-09] [retest due]
-- Five 150 ms planning-phase scripts: 3 finished, the 4th timed out, the 5th was skipped with a "Trigger scripts (planning): 1 failed, 1 skipped (timeout)" warning; their typed effects still applied. Budget is about 500 ms per phase per tick. [validator 2026-12-23]
+- Five 150 ms planning-phase scripts: 3 finished, the 4th timed out, the 5th was skipped with a "Trigger scripts (planning): 1 failed, 1 skipped (timeout)" warning; their typed effects still applied. Budget is about 500 ms per phase per tick. [validator 2026-12-26]
 - A bare top-level `return` in a script never ran (431 of 436 scripts in one large world, Oct 2026); wrap in `(function () { ... })();`. [tested 2026-10] [retest due]
 - A trigger that pushed 11 effects applied 10. [tested prod v38 2026-12-09] [retest due]
 - `npc-region`, `npc-realm`, `npc-type` conditions matched ids only; `skill-value` >= 0 matched an untrained skill. [tested prod v38 2026-12-09] [retest due]
@@ -90,20 +90,24 @@ Live play (private production test world, v38, Dec 8-9, 2026, plus 25-tester rou
 
 ### Pitfalls
 
-- `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-23]
+- **Prod is stricter than beta and alpha.** On prod (revision 24) a trigger without its name component, or in the old layout, fails: `game-state.entity.invariant`, "TriggerDefinition requires Name.". On beta (revision 30) and alpha (revision 32) both validate, the old field with only an unknown-field warning, so a name can be lost without an error. [validator 2026-12-26]
+- `action-success-level` cannot share a trigger with `story` or `story-text`: error `game-state.invariant.trigger-action-success-level-story`. [validator 2026-12-26]
 - Typed effects still apply when the script is skipped, and a one-time trigger may still be used up. Push conditional effects from the script and leave typed effects empty. [tested prod v38 2026-12-09] [retest due]
-- The 5-condition and size limits pass the draft and fail at publish. Keep drafts within them. [validator 2026-12-23]
+- The 5-condition and size limits pass the draft and fail at publish. Keep drafts within them. [validator 2026-12-26]
 - New records get generated ids in v38; add or check them only through typed triggers, never by a hard-coded id in a script. [tested prod v38 2026-12-09] [retest due]
 - Do not name a trigger `constructor`, `toString` or `__proto__` on branches without the Alpha Nov 13 fix. [tested alpha]
 - Wrong ids in effects and conditions are warnings, not errors. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- Same shape on prod, beta, alpha; alpha notes (untested): script-failure warnings (Oct 21), `perCharacter: true` in `check()` for multiplayer (Nov 18), trigger counts persist across reloads (Nov 13), story-based quest checks timing (Dec 7). [validator 2026-12-23]
+- Layout: all three branches use this layout: prod at compatibility revision 24, beta at 30, alpha at 32 (checked 2026-12-26). The 5-condition publish limit gave the same answer again. [validator 2026-12-26]
+- Alpha notes (untested): script-failure warnings (Oct 21), `perCharacter: true` in `check()` for multiplayer (Nov 18), trigger counts persist across reloads (Nov 13), story-based quest checks timing (Dec 7). [validator 2026-12-26]
 
 Evidence:
 - Validator: empty TriggerDefinition, limit probes (conditions, size, text), `action-success-level` combo, Dec 8, 2026, all branches; survey 2,117 triggers.
 - Live play: private production test world, engine v38, Dec 8-9, 2026; Oct-Dec 2026 logs (trigger-phases, trigger-scripts, script-kills articles).
 - Patch notes: Alpha Sep 2, Oct 21, Nov 13, Nov 18; Prod Sep 14, Oct 26, Nov 19.
+- `POST /validate`, Dec 26, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1226.py` and its per-branch result files, kept with the wiki tools).
+- Agent guides of all three branches, fetched Dec 25, 2026 UTC (component list per record type).
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-22). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, beta, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

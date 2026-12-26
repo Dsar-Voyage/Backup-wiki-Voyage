@@ -5,7 +5,7 @@ title: "Ability"
 branches: [prod, beta, alpha]
 status: tested
 tested: 2026-12-09 prod v38
-updated: 2026-12-09
+updated: 2026-12-25
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/progression.html
 ---
@@ -25,27 +25,27 @@ An ability is a learned power with requirements, a skill-check bonus and a coold
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `name` | string | yes | |
-| `description` | string | yes | 2,000 characters at publish, 3,000 in a draft (`game-state.limit.ability-description`). |
-| `requirements` | array | yes (may be empty) | `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }`. Survey: 5,048 requirements: 2,630 trait, 1,777 skill, 641 characterLevel. |
-| `bonus` | number | yes | Skill-check bonus. |
-| `cooldown` | number | yes | |
+| [Name](name.md)`.name` | string | yes | Its own component. |
+| [Description](description.md)`.text` | string | yes | Its own component. 2,000 characters at publish, 3,000 in a draft (`game-state.limit.ability-description`). |
+| `Ability.requirements` | array | yes (may be empty) | `{ type: "resource" \| "attribute" \| "skill" \| "trait", variable, amount }` or `{ type: "characterLevel", amount }`. Survey: 5,048 requirements: 2,630 trait, 1,777 skill, 641 characterLevel. |
+| `Ability.bonus` | number | yes | Skill-check bonus. |
+| `Ability.cooldown` | number | yes | |
 
 `tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`).
 
-Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-08):
+Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-25):
 
 ```json
 "abil0001": {
   "id": "abil0001",
   "components": {
     "Ability": {
-      "name": "Steady Hands",
-      "description": "Calm focus under pressure.",
       "requirements": [],
       "bonus": 1,
       "cooldown": 3
     },
+    "Name": { "name": "Steady Hands" },
+    "Description": { "text": "Calm focus under pressure." },
     "Template": {}
   }
 }
@@ -64,13 +64,16 @@ Not tested yet: tier assignment of AI-learned abilities, `player-abilities` thro
 
 ## Pitfalls
 
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Ability requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error.
+- The alpha notes ask creators who already published a world with abilities to republish it, so its moderation approval matches the updated records (Alpha December 17; not tested).
 - Requirement `variable` must be an id (skill, resource, trait) or attribute name.
 - Remove obsolete cost fields from generated abilities (Prod Aug 20 fix).
 - `combatSettings.abilityBonus` and `abilityCooldown` stay required even with tiers; no source says which one wins.
 
 ## Branch notes
 
-- Same on prod, beta, alpha. Ability tiers: Alpha Nov 11, Prod Nov 13, 2026; cooldown remaining shown on alpha (Oct 28).
+- Production has used this layout since compatibility revision 24 (December 22, 2026). Rollout: record-names-in-components.
+- Same fields on prod, beta, alpha. Ability tiers: Alpha Nov 11, Prod Nov 13, 2026; cooldown remaining shown on alpha (Oct 28).
 
 ## Related
 
@@ -83,3 +86,5 @@ Not tested yet: tier assignment of AI-learned abilities, `player-abilities` thro
 - Live play: Sep 2026 and Nov 2026 test worlds; private production test world, engine v38, Dec 8-9, 2026 (round 3).
 - Patch notes: Prod Aug 20, Oct 27, Nov 13, Dec 5; Alpha Oct 28, Nov 11, 2026. Field notes.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M6 step 5: own bonus and cooldown used, requirement not enforced on a trigger-added ability.
+- `POST /validate`, Dec 25, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1225.py`, `record_probes2_1225.py` and their per-branch result files, kept with the wiki tools).
+- Patch note for the component layout: [Alpha] December 17th, 2026 (wiki changelog `alpha/changelog.html#r-manual-354e77f5d0e0`).
