@@ -105,7 +105,7 @@ Example (starter NPC with a starting relationship, validated at draft and publis
 
 **Beta and alpha layout**
 
-`type`, `properName`, `gender`, `personality` and `aliases` stay on `NPC`. [validator 2026-12-26]
+`type`, `properName`, `gender`, `personality` and `aliases` stay on `NPC`. Each component has its own doc: `Placement` record, `Level` record, `Health` record, `NPCScaling` record, `CombatModifiers` record, `RelationshipDefaults` record. [validator 2026-12-26]
 
 Example (validated on beta revision 30 and alpha revision 32, draft and publish, 0 errors, 0 warnings, 2026-12-24): [validator 2026-12-24]
 

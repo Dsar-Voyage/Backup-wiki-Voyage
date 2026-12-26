@@ -5,7 +5,7 @@ title: "NPC"
 branches: [prod, beta, alpha]
 status: recheck
 tested: 2026-12-09 prod v38
-updated: 2026-12-24
+updated: 2026-12-26
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/npc-records.html
 ---
@@ -92,7 +92,7 @@ Example (starter NPC with a starting relationship, validated at draft and publis
 | `successBonus`, `damageModifier`, `damageReductionModifier` | the same names on `CombatModifiers` |
 | `vulnerabilities`, `resistances`, `immunities` | the same names on `DamageAffinities` |
 
-`type`, `properName`, `gender`, `personality` and `aliases` stay on `NPC`.
+`type`, `properName`, `gender`, `personality` and `aliases` stay on `NPC`. Each component has its own doc: [`Placement` record](placement.md), [`Level` record](level.md), [`Health` record](health.md), [`NPCScaling` record](npc-scaling.md), [`CombatModifiers` record](combat-modifiers.md), [`RelationshipDefaults` record](relationship-defaults.md).
 
 Example (validated on beta revision 30 and alpha revision 32, draft and publish, 0 errors, 0 warnings, 2026-12-24):
 

@@ -84,11 +84,12 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
-    "official"
+    "official",
+    "patch-note"
    ]
   },
   {
@@ -174,9 +175,9 @@
     "beta",
     "alpha"
    ],
-   "status": "recheck",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
@@ -248,9 +249,9 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
@@ -265,9 +266,9 @@
     "beta",
     "alpha"
    ],
-   "status": "recheck",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
@@ -282,9 +283,9 @@
     "beta",
     "alpha"
    ],
-   "status": "recheck",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
@@ -318,9 +319,9 @@
     "beta",
     "alpha"
    ],
-   "status": "recheck",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
@@ -335,9 +336,9 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
@@ -427,11 +428,12 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
-    "official"
+    "official",
+    "patch-note"
    ]
   },
   {
@@ -464,7 +466,7 @@
    ],
    "status": "recheck",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-24",
+   "updated": "2026-12-26",
    "published_because": [
     "tested",
     "official",
@@ -553,9 +555,9 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
@@ -682,9 +684,9 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
    "published_because": [
     "official",
     "patch-note"
