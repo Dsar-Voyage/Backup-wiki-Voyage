@@ -913,7 +913,7 @@
     },
     "alpha": {
       "heroesVersion": 39,
-      "revision": 32,
+      "revision": 33,
       "layout": "v39-split-places-named-components",
       "components": [
         "Realm",

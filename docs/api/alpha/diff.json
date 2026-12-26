@@ -16,12 +16,12 @@
           },
           "pendingVersionUpgrade": null,
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-26T17:00:18Z"
+          "last_checked": "2026-12-26T20:00:08Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 32
+            "compatibilityRevision": 33
           },
           "savedVersion": {
             "compatibilityRevision": 2,
@@ -33,12 +33,12 @@
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 32,
+              "compatibilityRevision": 33,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-26T17:00:22Z"
+          "last_checked": "2026-12-26T20:00:12Z"
         }
       },
       "openapi": {
@@ -647,7 +647,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 24,
-          "after": 32
+          "after": 33
         },
         {
           "path": "$.initialGameState.tipSettings.tips",
@@ -811,12 +811,12 @@
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-26T17:00:19Z"
+          "last_checked": "2026-12-26T20:00:10Z"
         },
         "alpha": {
           "document": {
             "heroesVersion": 39,
-            "compatibilityRevision": 32
+            "compatibilityRevision": 33
           },
           "savedVersion": {
             "compatibilityRevision": 2,
@@ -828,12 +828,12 @@
               "heroesVersion": 39
             },
             "targetVersion": {
-              "compatibilityRevision": 32,
+              "compatibilityRevision": 33,
               "heroesVersion": 39
             }
           },
           "apiVersion": "1.5.0-preview",
-          "last_checked": "2026-12-26T17:00:22Z"
+          "last_checked": "2026-12-26T20:00:12Z"
         }
       },
       "openapi": {
@@ -996,7 +996,7 @@
           "before_exists": true,
           "after_exists": true,
           "before": 30,
-          "after": 32
+          "after": 33
         },
         {
           "path": "$.initialGameState.tipSettings.tips",
