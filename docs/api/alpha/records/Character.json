@@ -1,0 +1,23 @@
+{
+  "branch": "alpha",
+  "component": "Character",
+  "kind": "companion component",
+  "html": "../../../alpha/records/Character.html",
+  "published_because": [
+    "patch-note"
+  ],
+  "tested": "none",
+  "updated": "2026-12-25",
+  "fields": {},
+  "sections": {
+    "What it is": "",
+    "Where it lives": "",
+    "Shape": "- beta: \n- alpha:",
+    "How it works in play": "",
+    "Pitfalls": "",
+    "Branch notes": "",
+    "Related": "",
+    "Evidence": ""
+  },
+  "markdown": "Character.md"
+}

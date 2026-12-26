@@ -1600,8 +1600,18 @@
     "kind": "Trigger effect"
   },
   {
+    "title": "Character",
+    "url": "../../beta/records/Character.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "CircleCollider2D",
     "url": "../../beta/records/CircleCollider2D.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "CombatModifiers",
+    "url": "../../beta/records/CombatModifiers.html",
     "kind": "Companion component"
   },
   {
@@ -1635,6 +1645,11 @@
     "kind": "Companion component"
   },
   {
+    "title": "Health",
+    "url": "../../beta/records/Health.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "Image",
     "url": "../../beta/records/Image.html",
     "kind": "Companion component"
@@ -1650,6 +1665,11 @@
     "kind": "Companion component"
   },
   {
+    "title": "Level",
+    "url": "../../beta/records/Level.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "Name",
     "url": "../../beta/records/Name.html",
     "kind": "Companion component"
@@ -1657,6 +1677,11 @@
   {
     "title": "NPCLevelRange",
     "url": "../../beta/records/NPCLevelRange.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "NPCScaling",
+    "url": "../../beta/records/NPCScaling.html",
     "kind": "Companion component"
   },
   {
@@ -1680,6 +1705,21 @@
     "kind": "Companion component"
   },
   {
+    "title": "Placement",
+    "url": "../../beta/records/Placement.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Portrait",
+    "url": "../../beta/records/Portrait.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "RelationshipDefaults",
+    "url": "../../beta/records/RelationshipDefaults.html",
+    "kind": "Companion component"
+  },
+  {
     "title": "SceneImages",
     "url": "../../beta/records/SceneImages.html",
     "kind": "Companion component"
@@ -1687,6 +1727,11 @@
   {
     "title": "Secrets",
     "url": "../../beta/records/Secrets.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "SimpleAbilities",
+    "url": "../../beta/records/SimpleAbilities.html",
     "kind": "Companion component"
   },
   {
@@ -1707,6 +1752,11 @@
   {
     "title": "VisualTags",
     "url": "../../beta/records/VisualTags.html",
+    "kind": "Companion component"
+  },
+  {
+    "title": "Voice",
+    "url": "../../beta/records/Voice.html",
     "kind": "Companion component"
   },
   {

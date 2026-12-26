@@ -1,0 +1,23 @@
+{
+  "branch": "beta",
+  "component": "SimpleAbilities",
+  "kind": "companion component",
+  "html": "../../../beta/records/SimpleAbilities.html",
+  "published_because": [
+    "official"
+  ],
+  "tested": "none",
+  "updated": "2026-12-25",
+  "fields": {},
+  "sections": {
+    "What it is": "",
+    "Where it lives": "",
+    "Shape": "- beta: `abilities`\n- alpha: `abilities`",
+    "How it works in play": "",
+    "Pitfalls": "",
+    "Branch notes": "",
+    "Related": "",
+    "Evidence": ""
+  },
+  "markdown": "SimpleAbilities.md"
+}

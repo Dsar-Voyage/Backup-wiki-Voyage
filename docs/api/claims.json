@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2733,
-    "validator": 3427,
+    "validator": 3467,
     "official": 981,
     "patch": 345,
     "survey": 186,
@@ -81694,9 +81694,9 @@
       "page": "prod/records/Template.html",
       "item": "Template",
       "section": "What it is",
-      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-26). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "evidence": "validator",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -82281,6 +82281,28 @@
       "retest_due": false
     },
     {
+      "page": "beta/records/Character.html",
+      "item": "Character",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/Character.html",
+      "item": "Character",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "beta/records/CircleCollider2D.html",
       "item": "CircleCollider2D",
       "section": "What it is",
@@ -82446,6 +82468,28 @@
       "branch": "alpha",
       "engine": "v39",
       "retest_due": true
+    },
+    {
+      "page": "beta/records/CombatModifiers.html",
+      "item": "CombatModifiers",
+      "section": "Shape",
+      "text": "- beta: `damageReductionModifier`, `successBonus`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/CombatModifiers.html",
+      "item": "CombatModifiers",
+      "section": "Shape (alpha)",
+      "text": "- alpha: `damageReductionModifier`, `successBonus`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "beta/records/DamageAffinities.html",
@@ -83797,6 +83841,28 @@
       "retest_due": false
     },
     {
+      "page": "beta/records/Health.html",
+      "item": "Health",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/Health.html",
+      "item": "Health",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "beta/records/Image.html",
       "item": "Image",
       "section": "Where it lives",
@@ -84259,6 +84325,28 @@
       "retest_due": false
     },
     {
+      "page": "beta/records/Level.html",
+      "item": "Level",
+      "section": "Shape",
+      "text": "- beta: `level`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/Level.html",
+      "item": "Level",
+      "section": "Shape (alpha)",
+      "text": "- alpha: `level`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "beta/records/Name.html",
       "item": "Name",
       "section": "What it is",
@@ -84657,6 +84745,28 @@
       "text": "Example (a region, validated on alpha at draft and publish, 0 errors, 0 warnings, 2026-12-08; a region 7-9 and a location 40-42 validated inside a revision-2 upload converted to revision 3, 2026-12-09):",
       "evidence": "validator",
       "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/NPCScaling.html",
+      "item": "NPCScaling",
+      "section": "Shape",
+      "text": "- beta: `tier`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/NPCScaling.html",
+      "item": "NPCScaling",
+      "section": "Shape (alpha)",
+      "text": "- alpha: `tier`",
+      "evidence": "validator",
+      "date": "2026-12-26",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -85521,6 +85631,72 @@
       "retest_due": false
     },
     {
+      "page": "beta/records/Placement.html",
+      "item": "Placement",
+      "section": "Shape",
+      "text": "- beta: `currentArea`, `currentLocation`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/Placement.html",
+      "item": "Placement",
+      "section": "Shape (alpha)",
+      "text": "- alpha: `currentArea`, `currentLocation`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/Portrait.html",
+      "item": "Portrait",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/Portrait.html",
+      "item": "Portrait",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/RelationshipDefaults.html",
+      "item": "RelationshipDefaults",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/RelationshipDefaults.html",
+      "item": "RelationshipDefaults",
+      "section": "Shape (alpha)",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "beta/records/SceneImages.html",
       "item": "SceneImages",
       "section": "What it is",
@@ -85912,6 +86088,28 @@
       "retest_due": false
     },
     {
+      "page": "beta/records/SimpleAbilities.html",
+      "item": "SimpleAbilities",
+      "section": "Shape",
+      "text": "- beta: `abilities`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/SimpleAbilities.html",
+      "item": "SimpleAbilities",
+      "section": "Shape (alpha)",
+      "text": "- alpha: `abilities`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "beta/records/StartingItems.html",
       "item": "StartingItems",
       "section": "What it is",
@@ -86102,9 +86300,9 @@
       "page": "beta/records/Template.html",
       "item": "Template",
       "section": "What it is",
-      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-26). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "evidence": "validator",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -86689,6 +86887,50 @@
       "retest_due": false
     },
     {
+      "page": "beta/records/Voice.html",
+      "item": "Voice",
+      "section": "Shape",
+      "text": "- beta: `voiceTag`, `worldVoiceId`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "beta/records/Voice.html",
+      "item": "Voice",
+      "section": "Shape (alpha)",
+      "text": "- alpha: `voiceTag`, `worldVoiceId`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Character.html",
+      "item": "Character",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Character.html",
+      "item": "Character",
+      "section": "Shape",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "alpha/records/CircleCollider2D.html",
       "item": "CircleCollider2D",
       "section": "What it is",
@@ -86851,6 +87093,28 @@
       "text": "- alpha: separate component (revisions 2 and 3). prod, and beta before 2026-12-09: `radius` on `Location`.",
       "evidence": "validator",
       "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/CombatModifiers.html",
+      "item": "CombatModifiers",
+      "section": "Shape",
+      "text": "- beta: `damageReductionModifier`, `successBonus`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/CombatModifiers.html",
+      "item": "CombatModifiers",
+      "section": "Shape",
+      "text": "- alpha: `damageReductionModifier`, `successBonus`",
+      "evidence": "validator",
+      "date": "2026-12-26",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -88239,6 +88503,28 @@
       "retest_due": false
     },
     {
+      "page": "alpha/records/Health.html",
+      "item": "Health",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Health.html",
+      "item": "Health",
+      "section": "Shape",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "alpha/records/Image.html",
       "item": "Image",
       "section": "What it is",
@@ -88701,6 +88987,28 @@
       "retest_due": false
     },
     {
+      "page": "alpha/records/Level.html",
+      "item": "Level",
+      "section": "Shape",
+      "text": "- beta: `level`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Level.html",
+      "item": "Level",
+      "section": "Shape",
+      "text": "- alpha: `level`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "alpha/records/Name.html",
       "item": "Name",
       "section": "What it is",
@@ -89121,6 +89429,28 @@
       "text": "- alpha: component on regions and locations (revisions 2 and 3). prod and beta before v39: `Region.npcLevelRange` with `min` and `max`. Map headers show a region's range (Prod notes, Sep 3, 2026).",
       "evidence": "validator",
       "date": "2026-09-03",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/NPCScaling.html",
+      "item": "NPCScaling",
+      "section": "Shape",
+      "text": "- beta: `tier`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/NPCScaling.html",
+      "item": "NPCScaling",
+      "section": "Shape",
+      "text": "- alpha: `tier`",
+      "evidence": "validator",
+      "date": "2026-12-26",
       "branch": "alpha",
       "engine": null,
       "retest_due": false
@@ -89985,6 +90315,72 @@
       "retest_due": false
     },
     {
+      "page": "alpha/records/Placement.html",
+      "item": "Placement",
+      "section": "Shape",
+      "text": "- beta: `currentArea`, `currentLocation`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Placement.html",
+      "item": "Placement",
+      "section": "Shape",
+      "text": "- alpha: `currentArea`, `currentLocation`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Portrait.html",
+      "item": "Portrait",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Portrait.html",
+      "item": "Portrait",
+      "section": "Shape",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/RelationshipDefaults.html",
+      "item": "RelationshipDefaults",
+      "section": "Shape",
+      "text": "- beta:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/RelationshipDefaults.html",
+      "item": "RelationshipDefaults",
+      "section": "Shape",
+      "text": "- alpha:",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "alpha/records/SceneImages.html",
       "item": "SceneImages",
       "section": "What it is",
@@ -90387,6 +90783,28 @@
       "retest_due": false
     },
     {
+      "page": "alpha/records/SimpleAbilities.html",
+      "item": "SimpleAbilities",
+      "section": "Shape",
+      "text": "- beta: `abilities`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/SimpleAbilities.html",
+      "item": "SimpleAbilities",
+      "section": "Shape",
+      "text": "- alpha: `abilities`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "alpha/records/StartingItems.html",
       "item": "StartingItems",
       "section": "What it is",
@@ -90577,9 +90995,9 @@
       "page": "alpha/records/Template.html",
       "item": "Template",
       "section": "What it is",
-      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-25). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
+      "text": "Add `\"Template\": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-26). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them.",
       "evidence": "validator",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "branch": "prod",
       "engine": null,
       "retest_due": false
@@ -91160,6 +91578,28 @@
       "text": "- alpha since revision 2, beta since its v39 update (December 9, 2026).",
       "evidence": "validator",
       "date": "2026-12-09",
+      "branch": "alpha",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Voice.html",
+      "item": "Voice",
+      "section": "Shape",
+      "text": "- beta: `voiceTag`, `worldVoiceId`",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "beta",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "alpha/records/Voice.html",
+      "item": "Voice",
+      "section": "Shape",
+      "text": "- alpha: `voiceTag`, `worldVoiceId`",
+      "evidence": "validator",
+      "date": "2026-12-26",
       "branch": "alpha",
       "engine": null,
       "retest_due": false

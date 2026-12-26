@@ -3,7 +3,7 @@ id: component/ItemBonuses
 kind: component
 title: "ItemBonuses"
 branches: [beta, alpha]
-status: documented
+status: recheck
 tested: none
 updated: 2026-12-25
 published_because: [official, patch-note]

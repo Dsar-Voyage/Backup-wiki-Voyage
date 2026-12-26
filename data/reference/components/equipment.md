@@ -3,7 +3,7 @@ id: component/Equipment
 kind: component
 title: "Equipment"
 branches: [beta, alpha]
-status: documented
+status: recheck
 tested: none
 updated: 2026-12-25
 published_because: [official, patch-note]

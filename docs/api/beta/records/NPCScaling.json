@@ -1,0 +1,23 @@
+{
+  "branch": "beta",
+  "component": "NPCScaling",
+  "kind": "companion component",
+  "html": "../../../beta/records/NPCScaling.html",
+  "published_because": [
+    "official"
+  ],
+  "tested": "none",
+  "updated": "2026-12-25",
+  "fields": {},
+  "sections": {
+    "What it is": "",
+    "Where it lives": "",
+    "Shape": "- beta: `tier`\n- alpha: `tier`",
+    "How it works in play": "",
+    "Pitfalls": "",
+    "Branch notes": "",
+    "Related": "",
+    "Evidence": ""
+  },
+  "markdown": "NPCScaling.md"
+}

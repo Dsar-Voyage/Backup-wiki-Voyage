@@ -1,0 +1,24 @@
+{
+  "branch": "beta",
+  "component": "Placement",
+  "kind": "companion component",
+  "html": "../../../beta/records/Placement.html",
+  "published_because": [
+    "official",
+    "patch-note"
+  ],
+  "tested": "none",
+  "updated": "2026-12-25",
+  "fields": {},
+  "sections": {
+    "What it is": "",
+    "Where it lives": "",
+    "Shape": "- beta: `currentArea`, `currentLocation`\n- alpha: `currentArea`, `currentLocation`",
+    "How it works in play": "",
+    "Pitfalls": "",
+    "Branch notes": "",
+    "Related": "",
+    "Evidence": ""
+  },
+  "markdown": "Placement.md"
+}
