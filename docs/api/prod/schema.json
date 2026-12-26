@@ -1069,7 +1069,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2249
+            "x-seen-in": 2250
           },
           "scope": {
             "type": "string",
@@ -1080,7 +1080,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1307
+            "x-seen-in": 1308
           }
         },
         "required": [
