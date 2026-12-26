@@ -2,7 +2,7 @@
 title: "Narrative events"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-26
 evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), narrative event title in components.Name.name"
   - "Official draft validator, empty NarrativeEvent component on a blank world, each branch"
@@ -16,6 +16,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: narrative-event-status read the state from before that turn's changes; events completed after 0 to 2 turns; two starts in one trigger started neither; an event's onCompleteEffects started the next event the same turn; a narrative-event Next Step showed with an Open active quest button and outlived the event; a quest completed with its event"
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the minimal-record probes repeated with the title in Name.name, the old title field, a record without Name, targetTurns as a string, completionCondition and Order; the complete example at draft and publish, 0 errors and 0 warnings on all three; Beta patch notes of December 14, 2026 (2.67.0)"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world, prod (v39 revision 24), beta (revision 30) and alpha (revision 32), 2026-12-26, nothing saved: storyVideoId on StoryStart and NarrativeEvent as trailer, a UUID, other text, an 8-character id and a number; Voyage patch notes of December 20 (Alpha), 21 (Beta) and 22 (Prod), 2026"
 summary: "How the NarrativeEvent record works, how triggers start and read events, and how quests complete or continue when an event ends."
 ---
 A narrative event is a multi-turn story moment you write ahead of time: a title and a list of beats. A trigger starts it, the beats steer the story while it runs, and it ends as completed or stopped. Quests can wait for an event to complete and can start the next one.
@@ -32,6 +33,9 @@ A narrative event is a world definition. Keep `"Template": {}` on it, as surveye
 | `beats` | string | yes | One string, not a list. Surveyed worlds number the beats on separate lines |
 | `targetTurns` | number | no | A string such as `"3"` fails validation |
 | `onCompleteEffects` | list of effects | no | Same shapes as trigger effects; an unknown effect type fails validation |
+| `storyVideoId` | string | no | A saved clip's id (a UUID), or the word `trailer` to use the world's public trailer. The clip is a skippable video ([Alpha, December 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-636068607db1)). Any other text fails: "Expecting StoryVideoId". The validator does not check that the clip exists. From the patch notes and the validator; not tested in play |
+
+In Studio you can upload an MP4, MOV or WebM of up to 250 MB for an event, pick one from your library or generate one from a prompt. Videos start muted, and each player can skip them ([Beta, December 21](https://dsar-voyage.github.io/Backup-wiki-Voyage/beta/changelog.html#r-manual-e41416524e65); [Prod, December 22](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-manual-c204e3a73bd5)).
 
 Studio has a multiline editor for `beats` ([Prod, August 25](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1541961897086160986)).
 

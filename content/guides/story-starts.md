@@ -2,7 +2,7 @@
 title: "Story starts and openings"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-25
+verified: 2026-12-26
 evidence:
   - "Validator probe of an empty StoryStart component and the blank world's Random start on prod, beta and alpha, fetched 2026-12-08"
   - "POST /validate on the starter world, draft and publish, prod, beta and alpha, 2026-12-09: allowPlayerInput true, false and a string; a Write Your Own start with empty storyStart text; two starts with isDefault true; authoredOpening without sceneNPCs, with a missing NPC, with a locationOpenings entry outside locations, with empty text, and the full example on this page; a story-start setup trigger; a story-start condition naming a start by name; a start with empty locations"
@@ -15,6 +15,7 @@ evidence:
   - "POST /validate on the starter world, prod, beta and alpha, 2026-12-15 (prod and beta at v39 revision 9, alpha at revision 11): the three starts on this page (the third with its trigger) validated at draft and publish on prod and beta with 0 errors and 0 warnings and failed on alpha (\"StoryStart requires Name.\", \"StoryStart requires Description.\"); the alpha versions with Name, Description and StartingItems validated on alpha with 0 errors and 0 warnings and failed on prod and beta (\"Expecting string at ...StoryStart...name\")"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
   - "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter story start without Name or Description, in the old layout, and with an old startingItems list"
+  - "POST /validate on the starter world, prod (v39 revision 24), beta (revision 30) and alpha (revision 32), 2026-12-26, nothing saved: storyVideoId on StoryStart and NarrativeEvent as trailer, a UUID, other text, an 8-character id and a number; Voyage patch notes of December 20 (Alpha), 21 (Beta) and 22 (Prod), 2026"
 summary: "What a story start holds, what happens between the player's last setup screen and their first turn, fixed openings, Write Your Own, per-start setup triggers and the mistakes that cost the most."
 ---
 A story start is the opening a player picks before the game begins. It decides where the party wakes up, what the narrator is told about the first scene, and what the party starts with. You can also replace the generated opening with your own prose. This page covers the record, the order things happen at the start of a game, and what we have and have not seen work.
@@ -38,6 +39,7 @@ A story start is an entity with a `StoryStart` component and `"Template": {}`, l
 | `isDefault` | no | A boolean. The blank world's `Random` start has `false`. |
 | `questGenerationGuidance` | no | A string. No source says how it differs from the world-wide `storySettings.questGenerationGuidance`. |
 | `authoredOpening` | no | A fixed opening; see [Fixed openings](#fixed-openings). |
+| `storyVideoId` | no | A saved clip's id (a UUID), or the word `trailer` to use the world's public trailer. The clip is a skippable video ([Alpha, December 20](../alpha/changelog.html#r-manual-636068607db1)). Any other text fails: "Expecting StoryVideoId". The validator does not check that the clip exists. From the patch notes and the validator; not tested in play. In Studio you can upload, pick or generate the video; it starts muted ([Beta, December 21](../beta/changelog.html#r-manual-e41416524e65); [Prod, December 22](../prod/changelog.html#r-manual-c204e3a73bd5)) |
 | `allowPlayerInput` | no | A boolean; see [Write Your Own](#write-your-own-and-allowplayerinput). |
 
 A world can have up to 101 story starts ([Prod, August 25](../prod/changelog.html#r-1541961897086160986)). One start can hold up to 8,000 characters at publish and 12,000 in a draft, and the validator counts the whole record as compact JSON, not only the `storyStart` text ([Beta, June 18](../beta/changelog.html#r-1517269517967823010); details in [Limits](../reference/limits.md#text-fields)). Story starts are included when Voyage judges publishing moderation ([Beta, July 10](../beta/changelog.html#r-1525261016592683159)).

@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-25",
+  "built": "2026-12-26",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 24",
@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2696,
-    "validator": 3121,
+    "validator": 3123,
     "official": 939,
     "patch": 307,
     "survey": 186,
@@ -29286,6 +29286,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/narrative-events.html",
+      "item": "narrative-events",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 revision 24), beta (revision 30) and alpha (revision 32), 2026-12-26, nothing saved: storyVideoId on StoryStart and NarrativeEvent as trailer, a UUID, other text, an 8-character id and a number; Voyage patch notes of December 20 (Alpha), 21 (Beta) and 22 (Prod), 2026",
+      "evidence": "validator",
+      "date": "2026-12-26",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/narrator-and-intents.html",
       "item": "narrator-and-intents",
       "section": "Evidence",
@@ -30480,6 +30491,17 @@
       "text": "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter story start without Name or Description, in the old layout, and with an old startingItems list",
       "evidence": "validator",
       "date": "2026-12-25",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/story-starts.html",
+      "item": "story-starts",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 revision 24), beta (revision 30) and alpha (revision 32), 2026-12-26, nothing saved: storyVideoId on StoryStart and NarrativeEvent as trailer, a UUID, other text, an 8-character id and a number; Voyage patch notes of December 20 (Alpha), 21 (Beta) and 22 (Prod), 2026",
+      "evidence": "validator",
+      "date": "2026-12-26",
       "branch": "prod",
       "engine": null,
       "retest_due": false
