@@ -5,7 +5,7 @@ title: "Discovery"
 branches: [prod, beta, alpha]
 status: tested
 tested: 2026-12-09 alpha v39 (rev 3)
-updated: 2026-12-24
+updated: 2026-12-27
 published_because: [tested, official, patch-note]
 wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
 ---
@@ -30,7 +30,7 @@ wiki: https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/places.html
 | `hidden` | boolean | no | Locations only. On a realm, region, area or faction it fails (see below). Not seen in the surveyed worlds. |
 
 - `hidden` on a realm, region, area or faction fails on all branches (2026-12-24): `game-state.invariant.spatial-edit`, "Discovery.hidden is managed by the game for this entity." Early alpha (revision 2) had accepted it.
-- `Discovery` on an area fails too, even with only `initialKnown` (wiki places article). Areas have no known flag.
+- `Discovery` with only `initialKnown` on an area validates on all branches (2026-12-27, true and false). Earlier probes had it failing ("Discovery.initialKnown is managed by the game for this entity.", wiki places article). No test shows that it does anything there.
 - There is no `Hidden` component ("Unknown component: Hidden").
 
 Example (a known but hidden location in the native revision-3 form; the same `Discovery` validated on alpha at draft and publish inside a revision-2 upload, 0 errors, 0 warnings, 2026-12-09):
@@ -94,3 +94,4 @@ Not tested yet on alpha: discovery by story mention; `known-entity` set false; w
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
 - `POST /validate`, Dec 24, 2026 UTC, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`recheck_probes_1224.py`, `native_probes_1224.py` and their per-branch result files, kept with the wiki tools).
 - Agent guides of all three branches, fetched Dec 24, 2026. Patch note: [Prod] December 15th, 2026 (2.67.3), wiki changelog `prod/changelog.html#r-manual-515875344388`.
+- `POST /validate`, Dec 27, 2026 UTC, all three branches: `Transform` at (0, 0) and (10, 5) and `Discovery` on each place type and a faction (`transform_probes_1227.py`, kept with the wiki tools).

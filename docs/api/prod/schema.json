@@ -267,8 +267,7 @@
             "enum": [
               "minor",
               "major"
-            ],
-            "description": "Any other value: \"Expecting one of: \"minor\" \"major\"\". Survey: 99 major, 35 minor."
+            ]
           }
         },
         "required": [
@@ -398,7 +397,7 @@
       },
       "WorldLore": {
         "type": "object",
-        "description": "A world lore entry is one named fact about the world: history, customs, an event. The narrator draws on lore when it writes. Each entry is its own record with a `name` and a `text`.",
+        "description": "A world lore entry is one named fact about the world: history, customs, an event. The narrator draws on lore when it writes. Each entry is its own record with a name and a text.",
         "x-required-companions": [
           "WorldLore requires Description."
         ],
@@ -472,8 +471,7 @@
         "properties": {
           "color": {
             "type": "string",
-            "x-seen-in": 7,
-            "description": "Hex, e.g. `#ef4444`."
+            "x-seen-in": 7
           },
           "gainPerLevel": {
             "type": "number",
@@ -485,8 +483,7 @@
           },
           "isHealth": {
             "type": "boolean",
-            "x-seen-in": 5,
-            "description": "Marks the health resource (5 of 7 surveyed)."
+            "x-seen-in": 5
           },
           "maxValue": {
             "type": "number",
@@ -494,18 +491,15 @@
           },
           "rechargeRate": {
             "type": "number",
-            "x-seen-in": 7,
-            "description": "`0.5` fails (\"Expecting Int\"); a negative value validated."
+            "x-seen-in": 7
           },
           "restRechargeMultiplier": {
             "type": "number",
-            "x-seen-in": 7,
-            "description": "`0` validated."
+            "x-seen-in": 7
           },
           "usageInstructions": {
             "type": "string",
-            "x-seen-in": 7,
-            "description": "AI guidance."
+            "x-seen-in": 7
           }
         },
         "required": [
@@ -816,13 +810,11 @@
                   "x-seen-in": 96
                 }
               }
-            },
-            "description": "Validated without warnings."
+            }
           },
           "traits": {
             "type": "array",
             "x-seen-in": 32,
-            "description": "Missing id = `invalid-reference` warning.",
             "items": {
               "type": "string",
               "description": "A record id (Trait)."

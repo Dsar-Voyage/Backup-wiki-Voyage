@@ -33,7 +33,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -49,9 +49,9 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-27",
    "published_because": [
     "patch-note"
    ]
@@ -159,7 +159,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 alpha v39 (rev 3)",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -214,7 +214,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -356,7 +356,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -649,7 +649,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -668,7 +668,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -704,7 +704,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -757,9 +757,9 @@
     "beta",
     "alpha"
    ],
-   "status": "stub",
+   "status": "documented",
    "tested": "none",
-   "updated": "2026-12-25",
+   "updated": "2026-12-27",
    "published_because": [
     "official"
    ]
@@ -849,7 +849,7 @@
    ],
    "status": "documented",
    "tested": "none",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "official",
     "patch-note"
@@ -886,7 +886,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 alpha v39 (rev 3)",
-   "updated": "2026-12-23",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",
@@ -959,7 +959,7 @@
    ],
    "status": "tested",
    "tested": "2026-12-09 prod v38",
-   "updated": "2026-12-09",
+   "updated": "2026-12-27",
    "published_because": [
     "tested",
     "official",

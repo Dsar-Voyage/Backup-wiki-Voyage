@@ -10,22 +10,22 @@ A region is one cell of Voyage's world map: it has a position, usually one squar
 
 ### Where it lives
 
-- Prod and beta: entity with a `Region` component. `Region.realm` links up to a realm; each `Location.region` links down. Map-wide behavior is in `initialGameState.locationSettings` (`regionSize`, `regionMapBorderFeatheringEnabled`, ...). [official]
-- Alpha: `Region` is an empty role on a place entity (see `Place` record); fields moved to `Name` record, `Description` record, `Region.parentRealm` (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`), `Region.gridPosition` (whole-number `x`, `y`, one region per cell per realm), `Discovery` record, `SceneImages` record, `Secrets` record, `NPCLevelRange` record, `FactionPresence` record. [official]
+- Entity with `Region`, `Place`, `Name` and `Description` (same on all branches). `Region.parentRealm` links up; each `Location.parentRegion` links down. [official]
+- Map-wide behavior is in `initialGameState.locationSettings` (`regionSize`, `regionMapBorderFeatheringEnabled`, ...). [official]
 - Triggers: `known-entity`, `party-region` (effect and condition), `npc-region` (matches by id), `location-move` (a location can move into a region). [official]
 ### Fields
 
 - <a id="f-record-Region-gridPosition"></a>`gridPosition` (object; optional; seen in 766 surveyed records [survey])
 - <a id="f-record-Region-parentRealm"></a>`parentRealm` (string; optional; seen in 766 surveyed records [survey])
-- <a id="f-record-Region-name"></a>`name` (string; optional)
-- <a id="f-record-Region-basicInfo"></a>`basicInfo` (string; optional): 4,000 characters at publish, 6,000 in a draft.
-- <a id="f-record-Region-x"></a>`x` (number; optional): Finite numbers (`game-state.invariant.invalid-map-number`: "x must be a finite number.").
-- <a id="f-record-Region-y"></a>`y` (number; optional): Finite numbers (`game-state.invariant.invalid-map-number`: the message for `x` reads "x must be a finite number.").
-- <a id="f-record-Region-realm"></a>`realm` (string; optional): Realm id.
-- <a id="f-record-Region-factions"></a>`factions` (array of faction ids; optional): A bad id is a warning (`invalid-reference`).
-- <a id="f-record-Region-hiddenInfo"></a>`hiddenInfo` (string; optional): Hidden text, 4,000 / 6,000.
-- <a id="f-record-Region-npcLevelRange"></a>`npcLevelRange` (`{min, max}` numbers; optional)
-- <a id="f-record-Region-initialKnown"></a>`initialKnown` (boolean; optional)
+- <a id="f-record-Region-Region"></a>`Region` (type not recorded; optional): Field: `parentRealm`; Realm id. Missing: `game-state.invariant.place-parent`, "needs a containing Realm." An id that does not exist is an error.
+- <a id="f-record-Region-Place"></a>`Place` (type not recorded; optional): Field: none; write `{}`
+- <a id="f-record-Region-Name"></a>`Name` (type not recorded; optional): Field: `name`, `text`; The old `name` and `basicInfo`.
+- <a id="f-record-Region-Description"></a>`Description` (type not recorded; optional): Field: `name`, `text`; The old `name` and `basicInfo`.
+- <a id="f-record-Region-Discovery"></a>`Discovery` (type not recorded; optional): Field: `initialKnown`
+- <a id="f-record-Region-Secrets"></a>`Secrets` (type not recorded; optional): Field: `text`; The old `hiddenInfo`.
+- <a id="f-record-Region-NPCLevelRange"></a>`NPCLevelRange` (type not recorded; optional): Field: `min`, `max`; The old `npcLevelRange`.
+- <a id="f-record-Region-FactionPresence"></a>`FactionPresence` (type not recorded; optional): Field: `factionIds`; The old `factions`. A bad id is a warning.
+- <a id="f-record-Region-SceneImages"></a>`SceneImages` (type not recorded; optional): Field: `map: {imageUrl, crop}`; The map image. `crop` (`{focus: {x, y}, zoom}`) is required with it.
 - Required companion components: Region requires Place.; Region requires Name.; Region requires Description.; Region requires Transform. [validator]
 
 Starter example (validated with the starter world) [validator]:
@@ -59,29 +59,54 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`hidden` on a Region draws an unknown-field warning. Example (the starter region, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
+Survey on the old fields (765 regions): 764 had a map image, 582 `initialKnown`, 287 hidden text, 273 factions, 191 a level range. [survey]
+
+Prod requires `Place`, `Name` and `Description`: leaving one out is an error such as "Region requires Place." The agent guides call them required on beta and alpha too, but there the validator says nothing. Description and secret text limits (4,000 characters at publish, 6,000 in a draft) were measured on the old fields on December 8. [validator 2026-12-27]
+
+Example (validated at draft and publish on prod revision 24, beta revision 30 and alpha revision 33, 0 errors, 0 warnings, 2026-12-27): [validator 2026-12-27]
 
 ```json
-"regn0001": {
-  "id": "regn0001",
+"regn0002": {
+  "id": "regn0002",
   "components": {
     "Region": {
-      "name": "Saltmarsh Coast",
-      "basicInfo": "A windy coast of marsh and fishing villages.",
-      "x": 0,
-      "y": 0,
-      "realm": "realm001",
-      "factions": ["fact0001"]
+      "parentRealm": "realm001",
+      "gridPosition": {
+        "x": 1,
+        "y": 0
+      }
+    },
+    "Place": {},
+    "Name": {
+      "name": "Fenwick Reach"
+    },
+    "Description": {
+      "text": "Fens and reeds."
+    },
+    "Discovery": {
+      "initialKnown": false
+    },
+    "Secrets": {
+      "text": "Old barrows."
+    },
+    "NPCLevelRange": {
+      "min": 3,
+      "max": 6
+    },
+    "FactionPresence": {
+      "factionIds": [
+        "fact0001"
+      ]
     }
   }
 }
 ```
 
-The alpha shape of the same region, revision 2 (validated on alpha, 0 errors, 0 warnings, 2026-12-08), is in the wiki region-maps article: `Region`, `Place`, `Name`, `Description`, `Transform` with `parentId` of the realm, `Discovery`, optional `SceneImages.map`, `Secrets`, `NPCLevelRange`, `FactionPresence`. Revision 3 (alpha, 2026-12-09): `Region: {"parentRealm": "realm001"}` and no `Transform` (a `Transform` on a region fails at import: "can only supply components.Transform.position.x and y on a Location"); placement is `Region.gridPosition` with whole-number `x` and `y`, one region per cell per realm (alpha agent guide). A revision-2 region at `Transform.position.x` 100 was converted to `gridPosition` (1, 0). [validator 2026-12-09]
-
 Region art upload: target `REGION_MAP_IMAGE`, at least 600 x 600, 1000 x 1000 recommended, at most 5 MiB (PNG, JPEG, WebP). [validator 2026-12-27]
 
 ### How it works in play
+
+The tests below up to December 9 were played before prod took this layout; they have not been repeated on it. [tested prod]
 
 - Live (private production test world, v38, Dec 8-9, 2026): one question naming an undiscovered region discovered it and its realm. A location that the story never named, inside a just-discovered region, stayed undiscovered. Moving a location (party aboard) into an undiscovered region made that region known, and the map showed the new region. [tested prod v38 2026-12-09] [retest due]
 - Live (Oct 2026, large world): with `regionMapBorderFeatheringEnabled` on, region images showed blurred edges; with it off, neighbors lined up as one map. Field notes note (v37): the house setting is off. [tested v37 2026-10] [retest due]
@@ -95,16 +120,19 @@ Not tested yet: Studio region reveal, region discovery by mention on alpha, regi
 
 ### Pitfalls
 
-- A region needs numeric `x` and `y`; otherwise `invalid-map-number`. [validator 2026-12-27]
-- A location more than 50 units from its region's center warns `invalid-map`; coordinates are local to the region. [validator 2026-12-27]
+- The old flat record (`name`, `basicInfo`, `x`, `y`, `realm`, `factions` inside `Region`) fails on all three branches: "Expecting RegionRole". One leftover field, such as `factions`, is enough to fail. [validator 2026-12-27]
+- Two regions in one cell fail with `game-state.invariant.spatial-edit`: "Region ... overlaps this grid cell. Choose an empty cell in the realm." A world that lists any mod skips this check (wiki region-maps article, December 10 and 15). [validator 2026-12-27]
+- A fractional cell fails: "Expecting GridCoordinate". A converted alpha revision 2 region at x 100 became cell (1, 0). [validator 2026-12-27]
+- A map image without `crop` fails at `SceneImages.map.crop`. [validator 2026-12-27]
+- Location coordinates are local to the region; one too far out warns `invalid-map`. [validator 2026-12-27]
 - Feathering on makes regions look blurred at the edges; check older worlds. [tested prod v38 2026-12-09] [retest due]
-- On alpha there are no `x` and `y`. Revision 2 used `Transform.position`; revision 3 uses `Region.gridPosition` (whole numbers) and the parent in `Region.parentRealm`. [tested alpha]
+- Leave `Transform` out. `position.x` and `.y` validate on a region on all three branches, but the map cell is `Region.gridPosition`; no test shows what a position does here. [validator 2026-12-27]
 - Players see no hidden region art at first; plan the opening view. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- prod and beta (v38): fields above. [validator 2026-12-27]
-- alpha (v39): split into components; notes in Where it lives. Compatibility revision 3 (seen 2026-12-09): `parentRealm` and `gridPosition` in `Region`, server-managed `Transform`. A `factions` list inside `Region` fails ("Expecting EmptyPlaceRole"). [validator 2026-12-09]
+- Component layout: alpha and beta since December 9, 2026, prod since December 15. Rollouts: place-parents-v39, faction-presence. [validator 2026-12-09]
+- Same shape on all branches; only prod reports a missing companion component. [validator 2026-12-27]
 - Patch notes by branch: region discovery Alpha Oct 28, Beta Oct 29, Prod Nov 2; Studio region reveal Alpha Nov 20, Beta Nov 30, Prod Dec 2, 2026. [patch note, untested]
 
 Evidence:
@@ -116,3 +144,6 @@ Evidence:
 - Patch notes, see Branch notes. OpenAPI: `POST /uploads` target `REGION_MAP_IMAGE` and `POST /worlds/{shortId}/images/region-map`.
 - Field notes, "Locations and maps".
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 4-5: party-region and npcLevelRange.
+- `POST /validate`, Dec 27, 2026 UTC, 163 cases on each branch at its own revision (prod v39.24, beta v39.30, alpha v39.33), nothing saved: `place_probes_1227.py` and its per-branch result files, kept with the wiki tools. Beta and alpha gave the same answers on every case.
+- Agent guides and starter worlds of all three branches, fetched Dec 27, 2026.
+- `POST /validate`, Dec 27, 2026 UTC, all three branches: `Transform` at (0, 0) and (10, 5) and `Discovery` on each place type and a faction (`transform_probes_1227.py`, kept with the wiki tools).

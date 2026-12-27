@@ -10,15 +10,19 @@ An area is a spot inside a location, such as a dock, an inn or a cellar. Areas c
 
 ### Where it lives
 
-- Prod and beta: entity with an `Area` component. It must be listed by exactly one location in `Location.areas`; an unlisted Area is an error. [validator 2026-12-27]
-- Alpha: `Area` is a role on a place entity. `Area.parentLocation` names the Location (compatibility revision 3, since 2026-12-09; revision 2 used `Transform.parentId`); `PlacePaths` record lists connections; text in `Name` record and `Description` record; art in `SceneImages` record. [official]
-- Referenced by `NPC.currentArea`, `StoryStart.locationAreas`, `Location.entryAreaId` (alpha), `location-image` (`area`), `party-area`, `npc-placement` `moveTo`. [official]
+- Entity with `Area`, `Place`, `Name` and `Description` (same on all branches). `Area.parentLocation` names its Location; the Location holds no list. [official]
+- `PlacePaths` lists its connections; art is in `SceneImages`. [official]
+- Referenced by the NPC's `currentArea`, `StoryStart.locationAreas`, `Location.entryAreaId`, `location-image` (`area`), `party-area`, `npc-placement` `moveTo`. [official]
 ### Fields
 
 - <a id="f-record-Area-parentLocation"></a>`parentLocation` (string; optional; seen in 1,986 surveyed records [survey])
-- <a id="f-record-Area-name"></a>`name` (string; optional)
-- <a id="f-record-Area-description"></a>`description` (string; optional): 4,000 at publish, 6,000 in a draft.
-- <a id="f-record-Area-paths"></a>`paths` (array of area ids; optional): Set on all surveyed.
+- <a id="f-record-Area-Area"></a>`Area` (type not recorded; optional): Field: `parentLocation`; Location id. Missing, unknown or not a Location: error.
+- <a id="f-record-Area-Place"></a>`Place` (type not recorded; optional): Field: none; write `{}`
+- <a id="f-record-Area-Name"></a>`Name` (type not recorded; optional): Field: `name`, `text`; The old `name` and `description`.
+- <a id="f-record-Area-Description"></a>`Description` (type not recorded; optional): Field: `name`, `text`; The old `name` and `description`.
+- <a id="f-record-Area-PlacePaths"></a>`PlacePaths` (type not recorded; optional): Field: `placeIds`; Array of place ids; may be empty or left out. A bad id is a warning.
+- <a id="f-record-Area-SceneImages"></a>`SceneImages` (type not recorded; optional): Field: `establishingShot: {imageUrl, crop}`; 1,897 of 1,977 surveyed areas had one.
+- <a id="f-record-Area-Secrets"></a>`Secrets` (type not recorded; optional): Field: `text`; Validates; not in the old layout.
 
 Starter example (validated with the starter world) [validator]:
 
@@ -69,26 +73,36 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`initialKnown`, `hidden` and `factions` on an Area draw unknown-field warnings on prod and beta. An Area with no Location fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-27]
+Prod requires `Place`, `Name` and `Description`: leaving one out is an error such as "Area requires Place." The agent guides call them required on beta and alpha too, but there the validator says nothing about `Name` or `Description`. Without `Place` the area fails with `area-location-required`. Description and secret text limits (4,000 characters at publish, 6,000 in a draft) were measured on the old fields on December 8. [validator 2026-12-27]
 
-Example (the starter areas, validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
+Example (validated at draft and publish on prod revision 24, beta revision 30 and alpha revision 33, 0 errors, 0 warnings, 2026-12-27): [validator 2026-12-27]
 
 ```json
-"area0001": {
-  "id": "area0001",
+"area0003": {
+  "id": "area0003",
   "components": {
     "Area": {
-      "name": "The Docks",
-      "description": "Creaking piers and drying nets.",
-      "paths": ["area0002"]
+      "parentLocation": "loc00001"
+    },
+    "Place": {},
+    "Name": {
+      "name": "The Net Loft"
+    },
+    "Description": {
+      "text": "Nets hang from the beams."
+    },
+    "PlacePaths": {
+      "placeIds": [
+        "area0001"
+      ]
     }
   }
 }
 ```
 
-(`Location.areas` of the parent must hold `"area0001": true`.) The alpha form, revision 3: `Area: {"parentLocation": "loc00001"}`, `Place`, `Name`, `Description`, `PlacePaths: {placeIds: [...]}`, no `Transform` (an area `Transform` fails at import). The revision-2 form validated in the alpha starter world (2026-12-08): `Area: {}`, `Place`, `Name`, `Description`, `Transform` with `parentId: "loc00001"`, `PlacePaths`. [validator 2026-12-08]
-
 ### How it works in play
+
+The tests below up to December 9 were played before prod took this layout; they have not been repeated on it. [tested prod]
 
 Tester runs on default display settings (Nov 2026, prod, engine version not recorded): players saw the location's image, not the area's own art; area art showed only after the player turned that display option on. `location-image` with the optional `area` field changes an area's image (validated; not tested in play). [tested prod v37 2026-11] [retest due]
 
@@ -107,14 +121,18 @@ Not tested yet: a path to a non-entry area of another location (alpha notes, Dec
 
 ### Pitfalls
 
+- The old flat record (`name`, `description`, `paths` inside `Area`) fails on all three branches: "Expecting AreaRole". It also fails `game-state.invariant.area-location-required` ("Area ... has no Location. Assign it to a Location before saving or publishing."). [validator 2026-12-27]
+- `Discovery.hidden` fails on an area, and areas have no known flag. `Discovery` with only `initialKnown` validated on December 27; an earlier probe (wiki places article) had it failing. Leave it out. [validator 2026-12-27]
+- Leave `Transform` out. A position such as (10, 5) fails on all three branches with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). Position (0, 0) validates, so a clean result there proves nothing. [validator 2026-12-27]
 - Do not put anything a player must see only in area art. [tested prod v38 2026-12-09] [retest due]
 - A `location-image` `area` that is not in that location fails with `game-state.invariant.trigger-location-image-area` ("Area ... not found in location ..."). [validator 2026-12-27]
 - the field notes' v37 same-name trap did not show on alpha v39 (the current location's area won), but keep area names distinct when a player could name one from another location. [tested alpha v39]
-- Alpha reorders areas per location with `{"component": "Area", "locationId": ..., "keys": [...]}`; prod and beta use the `Location.areas` path form (agent guide; not called by us). [official]
+- Reorder areas per location with `{"component": "Area", "locationId": ..., "keys": [...]}` (agent guide; not called by us). [official]
 
 ### Branch notes
 
-- prod and beta (v38): `Area` record with `name`, `description`, `paths`, `images`. alpha (v39): split components; `Area` had no fields on revision 2 and holds `parentLocation` on revision 3 (seen 2026-12-09). [validator 2026-12-09]
+- Component layout: alpha and beta since December 9, 2026, prod since December 15. Rollouts: place-parents-v39, faction-presence. [validator 2026-12-09]
+- Same shape on all branches; only prod reports a missing `Name` or `Description`. [validator 2026-12-27]
 
 Evidence:
 - Validator probe of empty Area (prod, beta, alpha), starter worlds validated at draft and publish, Dec 8, 2026.
@@ -124,5 +142,8 @@ Evidence:
 - Tester runs, Nov 2026 (region-maps article). Field notes.
 - Patch notes via the region-maps and places articles.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 8 and 11: paths gate walks inside a location; moveTo with area.
+- `POST /validate`, Dec 27, 2026 UTC, 163 cases on each branch at its own revision (prod v39.24, beta v39.30, alpha v39.33), nothing saved: `place_probes_1227.py` and its per-branch result files, kept with the wiki tools. Beta and alpha gave the same answers on every case.
+- Agent guides and starter worlds of all three branches, fetched Dec 27, 2026.
+- `POST /validate`, Dec 27, 2026 UTC, all three branches: `Transform` at (0, 0) and (10, 5) and `Discovery` on each place type and a faction (`transform_probes_1227.py`, kept with the wiki tools).
 
 Key rule: Every Area must be listed in its Location’s `areas` map, `{"<areaId>": true}`; the validator reports an Area no Location lists as an error. When you add one with `POST /worlds/{shortId}/entities`, also send the Location’s `locationId`. [validator]

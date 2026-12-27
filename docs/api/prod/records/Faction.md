@@ -10,16 +10,16 @@ A faction is a group (a guild, a house, a gang) that NPCs belong to and regions 
 
 ### Where it lives
 
-- Prod and beta: entity with a `Faction` component. Links: `NPC.faction` (one id), `Region.factions` and `Location.factions` (lists of ids). `Area.factions` is unknown. [validator 2026-12-27]
-- Alpha: `Faction` holds only `factionType`; text lives in `Name` record, `Description` record, `Secrets` record, `Discovery` record, optional `Transform` record on revision 2 only (revision 3, since 2026-12-09, rejects a faction `Transform` at import). Places link with `FactionPresence` record. A faction entity has no `Place`. [validator 2026-12-09]
-- Not a world definition: no `Template`. Creator-editable. [official]
+- Entity with `Faction`, `Name` and `Description` (same on all branches), optional `Secrets` record and `Discovery` record. No `Place` and no `Template`. Creator-editable. [official]
+- NPCs point at it: `NPC.faction` on prod, `NPC.factionId` on beta and alpha. Regions and locations point at it with `FactionPresence` record (`factionIds`). [official]
 ### Fields
 
-- <a id="f-record-Faction-factionType"></a>`factionType` (string; required [validator]; one of `minor`, `major` [validator]; seen in 134 surveyed records [survey]): Any other value: "Expecting one of: "minor" "major"". Survey: 99 major, 35 minor.
-- <a id="f-record-Faction-name"></a>`name` (string; optional)
-- <a id="f-record-Faction-basicInfo"></a>`basicInfo` (string; optional): Public text, 4,000 at publish, 6,000 in a draft.
-- <a id="f-record-Faction-hiddenInfo"></a>`hiddenInfo` (string; optional): Hidden text.
-- <a id="f-record-Faction-initialKnown"></a>`initialKnown` (boolean; optional): Starts discovered or not.
+- <a id="f-record-Faction-factionType"></a>`factionType` (string; required [validator]; one of `minor`, `major` [validator]; seen in 134 surveyed records [survey])
+- <a id="f-record-Faction-Faction"></a>`Faction` (type not recorded; optional): Field: `factionType`; `"major"` or `"minor"`; anything else: "Expecting one of: "minor" "major"". Survey of 134: 99 major, 35 minor.
+- <a id="f-record-Faction-Name"></a>`Name` (type not recorded; optional): Field: `name`
+- <a id="f-record-Faction-Description"></a>`Description` (type not recorded; optional): Field: `text`; Public text, the old `basicInfo`.
+- <a id="f-record-Faction-Secrets"></a>`Secrets` (type not recorded; optional): Field: `text`; The old `hiddenInfo`.
+- <a id="f-record-Faction-Discovery"></a>`Discovery` (type not recorded; optional): Field: `initialKnown`; Starts discovered or not. `hidden` fails on a faction.
 - Required companion components: Faction requires Name.; Faction requires Description. [validator]
 
 Starter example (validated with the starter world) [validator]:
@@ -48,26 +48,36 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Example (validated at draft and publish on prod and beta, 2026-12-08): [validator 2026-12-08]
+Prod reports a missing `Name` or `Description` as an error ("Faction requires Name."). Beta and alpha say nothing, though their agent guides call both required. Description and secret text limits (4,000 characters at publish, 6,000 in a draft) were measured on the old fields on December 8. [validator 2026-12-27]
+
+Example (validated at draft and publish on prod revision 24, beta revision 30 and alpha revision 33, 0 errors, 0 warnings, 2026-12-27): [validator 2026-12-27]
 
 ```json
-"fact0001": {
-  "id": "fact0001",
+"fact0002": {
+  "id": "fact0002",
   "components": {
     "Faction": {
-      "name": "Net Menders' Guild",
-      "basicInfo": "The fishers' guild that runs the town.",
-      "hiddenInfo": "The guild master owes the smugglers money.",
-      "factionType": "major",
+      "factionType": "major"
+    },
+    "Name": {
+      "name": "Salt Lords"
+    },
+    "Description": {
+      "text": "Traders."
+    },
+    "Secrets": {
+      "text": "They smuggle."
+    },
+    "Discovery": {
       "initialKnown": false
     }
   }
 }
 ```
 
-Alpha form (validated on alpha, 0 errors, 0 warnings): `Faction: {"factionType": "minor"}`, `Name`, `Description`, `Secrets`, `Discovery: {"initialKnown": false}`, `Transform` with `parentId` = a location (optional; a `parentId` that points at nothing is an error). That was revision 2 (2026-12-08); on revision 3 (2026-12-09) leave `Transform` out: "can only supply components.Transform.position.x and y on a Location". [validator 2026-12-09]
-
 ### How it works in play
+
+The tests below up to December 9 were played before prod took this layout; they have not been repeated on it. [tested prod]
 
 Live play on a private production test world (v38, Dec 8-9, 2026): a faction with `initialKnown` false was not in the journal ("No factions discovered yet.") until the story named it; the first question that named it produced a "Faction Update: You've discovered the faction: ..." card and a journal entry. A member NPC who was never mentioned stayed out of the journal. Sep 2026 play: NPC popups showed the NPC's faction. [tested prod v38 2026-12-09] [retest due]
 
@@ -80,13 +90,18 @@ Not tested yet: how faction text steers the narrator (one visit did not show the
 
 ### Pitfalls
 
-- Remove the obsolete `detailType` from older factions: warning `game-state.schema.unknown-field` on prod and beta, an error on alpha. [validator 2026-12-27]
-- Link by id, not name: `"faction": "Net Menders' Guild"` draws `game-state.invariant.invalid-reference` and lists the allowed `Name (id)` pairs. On prod and beta bad links are warnings. [validator 2026-12-27]
+- The old flat record (`name`, `basicInfo` inside `Faction`) fails on all three branches: "Expecting FactionRole". A leftover `detailType` was already an error on alpha in the December 8 probes. [validator 2026-12-27]
+- `Place` on a faction fails: `game-state.invariant.place-role`. [validator 2026-12-27]
+- Leave `Transform` out. A position such as (10, 5) fails on all three branches with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). Position (0, 0) validates, so a clean result there proves nothing. [validator 2026-12-27]
+- Link by id, not name. A bad id in an NPC's faction or in `FactionPresence` is only a warning. [validator 2026-12-27]
+- `FactionPresence` on an area fails: "FactionPresence.factionIds is managed by the game for this entity." Use the location. [validator 2026-12-27]
 - `known-entity` accepts a faction id. A faction never named in the story stays undiscovered. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- prod and beta: fields above. alpha: split into components and `factionType` required. Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see `FactionPresence` record, `Secrets` record). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested). [tested alpha v39 2026-12-09] [retest due]
+- Component layout: alpha and beta since December 9, 2026, prod since December 15. Rollouts: place-parents-v39, faction-presence. [validator 2026-12-09]
+- Same shape on all branches; only prod reports missing `Name` or `Description`. [validator 2026-12-27]
+- Live play on alpha v39 (Dec 9, 2026): the journal's Factions list showed a known `minor` faction with the card "A faction in the world" and "Type: Local"; its `Secrets` did not come up in one question about who runs the town (see `FactionPresence` record, `Secrets` record). Faction names no longer show as internal labels on alpha (Alpha Nov 11, untested). [tested alpha v39 2026-12-09] [retest due]
 
 Evidence:
 - Validator probe of empty Faction (prod, beta, alpha) and 57 faction/NPC/lore cases (61 on alpha) on the starter world, Dec 8, 2026.
@@ -94,3 +109,6 @@ Evidence:
 - Live play, private production test world, engine v38, Dec 8-9, 2026; Sep 2026 play (factions-and-lore article).
 - Patch notes: Beta Aug 3, Jun 4, Jun 12; Alpha Sep 21; Prod Aug 12, Sep 28, Oct 27, Nov 13, 2026.
 - Live play, private production test world (engine v38), round 6, Dec 9, 2026: M4 steps 3 and 15, M8 step 4: Location.factions discovered on arrival; known-entity on a faction.
+- `POST /validate`, Dec 27, 2026 UTC, 163 cases on each branch at its own revision (prod v39.24, beta v39.30, alpha v39.33), nothing saved: `place_probes_1227.py` and its per-branch result files, kept with the wiki tools. Beta and alpha gave the same answers on every case.
+- Agent guides and starter worlds of all three branches, fetched Dec 27, 2026.
+- `POST /validate`, Dec 27, 2026 UTC, all three branches: `Transform` at (0, 0) and (10, 5) and `Discovery` on each place type and a faction (`transform_probes_1227.py`, kept with the wiki tools).

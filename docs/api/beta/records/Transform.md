@@ -52,7 +52,7 @@ Not tested yet: reordering areas with `PATCH /worlds/{shortId}/order`; editing t
 
 ## Pitfalls
 
-- Current rules (prod and beta revision 24, alpha revision 30, 2026-12-23): `position.z` on a Location, or a `Transform` on an area or faction, fails with `spatial-edit` "Only Region and Location X and Y coordinates can be edited."; `x` without `y` fails with "y must be a finite number."; `rotation` must be an object. The revision 3 and 4 entries below are history. [validator 2026-12-23]
+- Current rules (prod and beta revision 24, alpha revision 30, 2026-12-23): `position.z` on a Location, or a `Transform` on an area or faction, fails with `spatial-edit` "Only Region and Location X and Y coordinates can be edited."; `x` without `y` fails with "y must be a finite number."; `rotation` must be an object. Checked again 2026-12-27 on all branches (alpha revision 33): a position of (10, 5) passes on a region or location and fails on a realm, area or faction; (0, 0) passes everywhere, so do not test with it. The revision 3 and 4 entries below are history. [validator 2026-12-27]
 - Revision 3: a `Transform` on a realm, region, area or faction fails at import. Put the parent in the role component. [validator 2026-12-27]
 - Revision 3: a read-back of an alpha world fails `POST /validate` with `spatial-edit` when its locations carry positions. Do not round-trip a read-back through validate unchanged; drop the location `Transform` or keep the revision-2 source as the master file. [validator 2026-12-27]
 - Prod fields `x` and `y` do not exist inside `Transform`; use `position.x` and `position.y`. [tested prod]
@@ -79,3 +79,4 @@ Evidence:
 - `POST /validate` place mistake probes on beta (revision 4) and alpha (revision 3), draft, Dec 10, 2026: identical answers; with any entry in `mods` the `spatial-edit` checks are skipped (`beta_v4_mods_1210.txt`, `alpha_v4_mods_1210.txt`).
 - Patch note: [Beta] December 9th, 2026 (2.65.0), wiki changelog `beta/changelog.html#r-1580385377896636456`: v39 downloads, new place layout under `components`.
 - `POST /validate`, Dec 23, 2026, prod and beta at v39 compatibility revision 24, alpha at revision 30 (`component_probes_1223.py` and its per-branch result files, kept with the wiki tools); the place and faction probes of Dec 21, 2026 rerun on prod at revision 24 (`rollout_probes_1223_prod.txt`).
+- `POST /validate`, Dec 27, 2026 UTC, all three branches: `Transform` at (0, 0) and (10, 5) and `Discovery` on each place type and a faction (`transform_probes_1227.py`, kept with the wiki tools).
