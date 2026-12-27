@@ -884,7 +884,7 @@
           },
           "recurring": {
             "type": "boolean",
-            "x-seen-in": 2251
+            "x-seen-in": 2252
           },
           "scope": {
             "type": "string",
@@ -895,7 +895,7 @@
           },
           "script": {
             "type": "string",
-            "x-seen-in": 1309
+            "x-seen-in": 1310
           }
         },
         "required": [

@@ -15,12 +15,12 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 - List order is the `Order` component (`Order` record). [official]
 ### Fields
 
-- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,251 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,251 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,252 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,252 surveyed records [survey])
 - <a id="f-record-TriggerDefinition-phase"></a>`phase` (string; optional; seen in 299 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,251 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,252 surveyed records [survey])
 - <a id="f-record-TriggerDefinition-scope"></a>`scope` (string; optional; seen in 299 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,309 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,310 surveyed records [survey])
 
 Starter example (validated with the starter world) [validator]:
 
