@@ -73,7 +73,7 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 
 ### Publishing fails with "Traits exceeds the 1,750,000 character limit"
 
-**Cause:** All traits together are over 1,750,000 characters (`game-state.limit.traits`). Draft validation checks only 2,625,000, so the world saved and validated as a draft. The validator counts the JSON of every `Trait` component keyed by its trait id, so the count is higher than the text alone, and the message's N is the exact overrun.
+**Cause:** All traits together are over 1,750,000 characters (`game-state.limit.traits`). Draft validation checks only 2,625,000, so the world saved and validated as a draft. The validator counts the JSON of every trait (name, description, narrative effects, starting items and lists), so the count is higher than the text alone, and the message's N is the exact overrun.
 
 **Fix:** Shorten narrative effects or descriptions, or remove traits, by at least N characters, then validate with `{"stage": "publish"}`. See [Measure your trait total](../reference/limits.md#measure-your-trait-total) and [Designing traits](designing-traits.md#narrative-effects-room-for-real-mechanics).
 

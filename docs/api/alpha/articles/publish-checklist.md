@@ -38,7 +38,7 @@ Work through this list before every publish. Each item is one check, with a link
 ## Content limits
 
 11. Put a trait's narrator rules early in `traitNarrativeEffects` (the narrator is no longer cut at 1,000 characters, Voyage team, Dec 14, 2026), and keep description plus narrative effects under 6,000. See [Getting reliable behavior from the narrator](https://dsar-voyage.github.io/Backup-wiki-Voyage/articles/narrator-reliability.html).
-    Keep all traits together at or under 1,750,000 characters, counted as the JSON of every `Trait` keyed by its id. Draft validation allows 2,625,000, so only a publish-stage validation catches it (`game-state.limit.traits`). See [Measure your trait total](limits.md#measure-your-trait-total).
+    Keep all traits together at or under 1,750,000 characters, counted as the JSON of every trait: name, description, narrative effects, starting items and lists. Draft validation allows 2,625,000, so only a publish-stage validation catches it (`game-state.limit.traits`). See [Measure your trait total](limits.md#measure-your-trait-total).
 12. Keep story instructions to at most 30,000 serialized characters, and each instruction section to 5,000 (8,000 in `generateNPCIntents`), counted as JSON. See [AI task instructions and generation settings](ai-instructions.md#how-instruction-text-is-shaped-and-measured).
 13. Keep each game mode within its publish limits: `name` 120, `description` 500, `instructions` and `npcIntentInstructions` 5,000 each, `askTheNarratorPrompt` 1,000, and 100,000 for all modes together. Drafts accept more. See [Game modes and difficulty](game-modes.md#game-modes).
 14. Keep each trigger within the 10,000-character limit, which is checked only at publish. See [Saving and publishing safely](safe-saves.md).

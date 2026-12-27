@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3643,
+    "validator": 3645,
     "official": 1019,
     "patch": 357,
     "survey": 195,
@@ -31094,6 +31094,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/designing-traits.html",
+      "item": "designing-traits",
+      "section": "Evidence",
+      "text": "POST /validate, publish, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 33), 2026-12-27, nothing saved: what counts toward the trait total in the current layout, one change at a time on the starter trait plus 12 worlds of up to 350 more traits; each trait counts once under its name with the fields of all its components merged, only with a Template; same numbers on all three branches",
+      "evidence": "validator",
+      "date": "2026-12-27",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/revisions-and-trash.html",
       "item": "revisions-and-trash",
       "section": "Evidence",
@@ -36402,6 +36413,17 @@
       "text": "POST /validate, publish, prod, 2026-12-15: a real test world of 1,829 traits (ids longer than 8 characters, 257 emoji-range characters, 4,839 non-ASCII characters in all) padded by 1,750,000 characters gave the total 1,627,105, exactly the count by the rule; the summed compact JSON of its Trait components was 1,582,587 (1,608,324 with Python's default ASCII escaping)",
       "evidence": "validator",
       "date": "2026-12-15",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate, publish, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 33), 2026-12-27, nothing saved: what counts toward the trait total in the current layout, one change at a time on the starter trait plus 12 worlds of up to 350 more traits; each trait counts once under its name with the fields of all its components merged, only with a Template; same numbers on all three branches",
+      "evidence": "validator",
+      "date": "2026-12-27",
       "branch": "prod",
       "engine": null,
       "retest_due": false

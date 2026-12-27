@@ -446,8 +446,8 @@ MESSAGE_NOTES = {
     'game-state.limit.trait-text-total': ('A trait’s description plus <code>traitNarrativeEffects</code> is over 6,000 characters (9,000 in a draft).',
         'Shorten them; the narrator reportedly reads only the first 1,000 characters of narrative effects.', 'limits'),
     'game-state.limit.traits': ('All traits together are over 1,750,000 characters at publish. A draft is checked only against 2,625,000, so a draft can pass and the publish fail. '
-        'The count is the JSON of every <code>Trait</code> component keyed by its trait id (names, descriptions, narrative effects, lists and field names all count; '
-        '<code>Name</code>, <code>Description</code> and <code>Template</code> components do not), and N in the message is the exact overrun.',
+        'The count is the JSON of every trait under its name (names, descriptions, narrative effects, starting items, lists and field names all count; '
+        'a record with no <code>Template</code> does not), and N in the message is the exact overrun.',
         'Shorten trait texts or remove traits until the total is at most 1,750,000. To measure your exact total, see the Limits page.', 'limits'),
     'game-state.limit.trigger-item-text': ('A trigger’s <code>story</code> instruction or query is over 1,000 characters. Checked at publish only.',
         'Shorten the text or split it over triggers.', 'limits'),

@@ -328,10 +328,18 @@
         },
         "fwNpc001": {
           "NPC": {
-            "name": "Wren Calloway",
-            "gender": "female",
-            "basicInfo": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing.",
-            "hiddenInfo": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm.",
+            "gender": "female"
+          },
+          "Name": {
+            "name": "Wren Calloway"
+          },
+          "Description": {
+            "text": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing."
+          },
+          "Secrets": {
+            "text": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm."
+          },
+          "Placement": {
             "currentLocation": "fwLoc001",
             "currentArea": "fwArea01"
           }

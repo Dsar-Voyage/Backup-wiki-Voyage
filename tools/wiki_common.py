@@ -369,8 +369,8 @@ def uses_split_places(branch):
 
 def article_example(slug_name, branch):
     """The final world of an article, read from its own JSON blocks so the article and the download stay one text.
-    first-world: the block under "## The final world"; on v39 branches (uses_split_places) the four place records
-    come from the article's ":::details On alpha" block."""
+    first-world: the block under "## The final world". A collapsed block whose label names a branch before its colon
+    (":::details On beta and alpha: ...") holds that branch's version of the records in it, by id."""
     paths = [p for p in (ROOT / 'content').rglob(slug_name + '.md')]
     if not paths:
         return None
@@ -382,13 +382,11 @@ def article_example(slug_name, branch):
     world = json.loads(m.group(1))
     igs = world.get('initialGameState') or {}
     records = {rid: ent.get('components', {}) for rid, ent in (igs.get('entities') or {}).items()}
-    if uses_split_places(branch):
-        alpha = re.search(r':::details On alpha[^\n]*\n.*?```json\n(.*?)\n```', text, re.S)
-        if not alpha:
-            return None
-        places = json.loads('{' + alpha.group(1) + '}')
-        for rid, ent in places.items():
-            records[rid] = ent.get('components', {})
+    for label, body in re.findall(r'^:::details On ([^:\n]*)[^\n]*\n(.*?)^:::$', text, re.S | re.M):
+        if branch in re.findall(r'\w+', label.lower()):
+            for block in re.findall(r'```json\n(.*?)\n```', body, re.S):
+                for rid, ent in json.loads('{' + block + '}').items():
+                    records[rid] = ent.get('components', {})
     settings = {k: v for k, v in igs.items() if k != 'entities'}
     return {'records': records, 'settings': settings, 'title': world.get('title'), 'description': world.get('description')}
 

@@ -854,16 +854,19 @@
 
     // Traits.
     const overLimit = [];
-    // All traits together, counted the way POST /validate counted them on prod, beta and alpha, 2026-12-15: the
-    // JSON of one object {trait id: Trait component} (the component as sent, unknown fields included; a missing
-    // `requirements` counts as "requirements":[]), in JavaScript string length. Name, Description and Template
-    // components on the record do not count. The counts matched the "exceeds by N" messages exactly.
+    // All traits together, counted the way POST /validate counted them on prod, beta and alpha, 2026-12-27: the JSON of
+    // one object {trait name: the fields of all the record's components merged}, in JavaScript string length. A field in
+    // `Trait` wins over the same field elsewhere, a missing `requirements` counts as "requirements":[], a second trait
+    // with the same name (or one with no name) is keyed by its id, and a record with no Template does not count.
+    const traitKeys = new Set();
     let traitTotal = 0, traitCount = 0;
     for (const id of byComponent.Trait || []) {
-      const t = entities[id].components.Trait;
-      if (!isObject(t)) continue;
-      const body = 'requirements' in t ? t : Object.assign({}, t, {requirements: []});
-      traitTotal += JSON.stringify(id).length + 1 + JSON.stringify(body).length;
+      const c = entities[id].components;
+      if (!isObject(c.Trait) || !isObject(c.Template)) continue;
+      const body = Object.assign({requirements: []}, ...Object.keys(c).filter(k => k !== 'Trait' && isObject(c[k])).map(k => c[k]), c.Trait);
+      const key = typeof body.name === 'string' && !traitKeys.has(body.name) ? body.name : id;
+      traitKeys.add(key);
+      traitTotal += JSON.stringify(key).length + 1 + JSON.stringify(body).length;
       traitCount += 1;
     }
     if (traitCount) traitTotal += 2 + (traitCount - 1);
@@ -884,7 +887,8 @@
       const t = entities[id].components.Trait;
       if (!isObject(t)) continue;
       const narrative = typeof t.traitNarrativeEffects === 'string' ? t.traitNarrativeEffects.length : 0;
-      const description = typeof t.description === 'string' ? t.description.length : 0;
+      const text = isObject(entities[id].components.Description) ? entities[id].components.Description.text : t.description;
+      const description = typeof text === 'string' ? text.length : 0;
       if (description + narrative > 6000) overLimit.push(label(id) + ': ' + (description + narrative).toLocaleString('en-US') + ' characters');
     }
     if (overLimit.length) add('error', 'traits', plural(overLimit.length, 'trait') + ' over the 6,000-character limit',

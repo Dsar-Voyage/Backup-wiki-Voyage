@@ -99,6 +99,12 @@ class ExampleTests(unittest.TestCase):
             self.assertEqual(igs['entities']['fwTrig01']['id'], 'fwTrig01')
             self.assertIn('Template', igs['entities']['fwTrig01']['components'])
 
+    def test_branch_blocks_replace_only_their_branch(self):
+        npc = {b: article_example('first-world', b)['records']['fwNpc001'] for b in BRANCHES}
+        self.assertNotIn('Placement', npc['prod'])
+        self.assertIn('Placement', npc['beta'])
+        self.assertIn('Placement', npc['alpha'])
+
     def test_first_world_download_published_and_valid(self):
         for b in BRANCHES:
             feats = json.loads((ROOT / 'sources' / b / 'examples' / 'features.json').read_text(encoding='utf-8'))['features']
