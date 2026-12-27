@@ -2,7 +2,7 @@
 title: "Places: hidden, discovered and moving"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-27
 evidence:
   - "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: locationSettings.imageVariants, Location and Area outdoor and imageVariants, the two location-image-variant effects, every condition type inside a variant, and each length and count limit; prod and beta answer the setting with an unknown-field warning"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)"
@@ -27,6 +27,8 @@ evidence:
   - "POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world of each branch, draft, 2026-12-27 (prod v39.24, beta v39.30, alpha v39.33), nothing saved: Discovery on an area, a location and a region with initialKnown and hidden, each true and false"
+  - "POST /validate on prod (v39.24), beta (v39.30) and alpha (v39.33), 2026-12-27, nothing saved: locationSettings.imageVariants, outdoor and imageVariants on a location and an area, both location-image-variant effects, every condition type inside a variant and each limit; beta and alpha gave the same answers"
 summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout, on all three branches since December 15, 2026, stores the same flags."
 ---
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](../effects.html#e-known-entity) (effect and [condition](../conditions.html#c-known-entity)), [`location-hidden`](../effects.html#e-location-hidden) and [`location-move`](../effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
@@ -51,7 +53,7 @@ In a December 2026 prod test (engine v38), a location that was known but hidden 
 In v39 (all three branches since December 15, 2026), realms, regions, locations and factions keep `initialKnown` in a `Discovery` component, and NPCs keep it on the `NPC` component. Locations also keep `hidden` in `Discovery`. On December 15 the validator gave the same answers on prod, beta and alpha:
 
 - `Discovery.initialKnown` on a realm, region, location or faction, and `NPC.initialKnown` on an NPC, validated with no warning. A string such as `"no"` failed with "Expecting boolean".
-- Areas have no known flag. `Discovery` on an area failed with `game-state.invariant.spatial-edit` ("Discovery.initialKnown is managed by the game for this entity."), and so did `Discovery` on an NPC. That changed on alpha on December 22, 2026, and on beta since December 24 (revision 30): NPCs keep `initialKnown` in `Discovery` there too, and `NPC.initialKnown` draws an unknown-field warning ([NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components)). `initialKnown` inside `Area` failed with "Expecting AreaRole".
+- Areas: on December 15 `Discovery` on an area failed with `game-state.invariant.spatial-edit` ("Discovery.initialKnown is managed by the game for this entity."). On December 27 `initialKnown` alone, `true` or `false`, validated on an area on all three branches; `hidden` still failed. We have not tested whether it does anything in play. `Discovery` on an NPC failed on December 15 too. That changed on alpha on December 22, 2026, and on beta since December 24 (revision 30): NPCs keep `initialKnown` in `Discovery` there too, and `NPC.initialKnown` draws an unknown-field warning ([NPC fields on alpha](../engine/npc-records.md#on-alpha-npc-fields-are-components)). `initialKnown` inside `Area` failed with "Expecting AreaRole".
 - `Discovery.hidden` works on locations only. On a region, realm or faction it failed with `game-state.invariant.spatial-edit` ("Discovery.hidden is managed by the game for this entity."), even with the value `false`. A world that lists a mod skips this check; see [On alpha (V39)](#on-alpha-v39).
 
 In v38 (production until December 15, 2026; beta until December 9), `initialKnown` was a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`. A string such as `"no"` failed with "Expecting boolean".
@@ -237,9 +239,9 @@ Inside a location, a walk to an area its paths list worked. A walk to an area no
 - A short `uploads/<uid>/<file>` value validated. In a round 6 prod test (engine v38) it was stored as the full `https://images.aidungeon.com/user_content/...` link and showed as the location's card and background image.
 - An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
 
-### Location art that changes (alpha)
+### Location art that changes (alpha and beta)
 
-Alpha can switch a place's picture with the time of day and the story ([Alpha, December 21](../alpha/changelog.html#r-manual-cf4b8226797d)). In Studio this is Location Settings > Image Variants. Prod and beta do not have it yet: there, `imageVariants` drew the warning "Unknown field 'imageVariants' is not defined by the current GameState schema and may have no effect."
+Alpha can switch a place's picture with the time of day and the story ([Alpha, December 21](../alpha/changelog.html#r-manual-cf4b8226797d)). In Studio this is Location Settings > Image Variants. Beta's validator accepts the same fields and effects since at least December 27, 2026, with no beta patch note. Production does not have it yet: there both trigger effects fail, and `imageVariants` in `locationSettings` drew the warning "Unknown field 'imageVariants' is not defined by the current GameState schema and may have no effect."
 
 `day` and `night` are built in. Define any others in `locationSettings.imageVariants`, a list of at most 12:
 
@@ -252,12 +254,12 @@ Alpha can switch a place's picture with the time of day and the story ([Alpha, D
 | `match` | `all` or `any` |
 | `timeOfDay` | A list of `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight` |
 | `conditions` | At most 8 trigger conditions, from the short list below |
-| `description` | At most 240 characters |
+| `description` | At most 240 characters; at most 6 enabled variants can have one |
 | `promptGuidance` | At most 500 characters |
 
 A `Location` and an `Area` each take two optional fields: `outdoor` (true or false), and `imageVariants`, keyed by variant. Each entry can hold `mode` (`auto`, `manual` or `disabled`), `imageUrl`, and a `promptGuidance` of at most 300 characters. The notes call the three modes Auto, Custom image and Off.
 
-This validated on alpha at draft and publish with no errors or warnings. In `locationSettings`:
+This validated on alpha, and on December 27 on beta too, at draft and publish with no errors or warnings. In `locationSettings`:
 
 ```json
 "imageVariants": [
@@ -290,6 +292,7 @@ What the validator checks:
 - **Rules read the shared world only.** `conditions` accepts `day`, `game-tick`, `time-of-day`, `party-area`, `party-location`, `party-region`, `party-realm`, `quest-status`, `story-start`, `read-array`, `read-boolean`, `read-number` and `read-string`. `narrative-event-status` was refused only because our test had no such event. The other 24 types, including `story`, `action` and every NPC and player condition, failed with "rules read the shared world, not story text, AI judgement or one player. Use the variant's description instead."
 - A variant with no rules and no description draws a warning: it "shows only while a trigger sets it."
 - `mode: "manual"` with no `imageUrl` is an error: "Choose an image, or set this variant back to Auto."
+- A custom `imageUrl` must be hosted by Voyage: "Upload the image to Studio; only images hosted by Voyage can be shown."
 - A trigger that sets an undefined variant is an error. The same key on a location is only a warning, and the setting is ignored.
 
 Per the notes, making new variant pictures during play is a separate, experimental host setting (Usage and AI > Locations). It is off by default, costs Usage or Credits, and is limited to 12 new images per game and 30 per host each day. Existing and creator-provided pictures are free. We have not tested any of this in play.
@@ -300,7 +303,7 @@ This section now applies to all three branches. Alpha and beta moved to the v39 
 
 Every branch's blank world is now document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. Since compatibility revision 3 ([Alpha, December 9](../alpha/changelog.html#r-1580281385711702219)), a location names its region in `Location.parentRegion`, and the agent guide marks `Transform` as server-managed. The component table and a full region example are in [Region maps: On alpha (v39)](../guides/region-maps.md#on-alpha-v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see [Scene objects](../reference/scene-objects.md). For this page, two components matter:
 
-- **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The starter world of each branch puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it. It is not allowed on areas or NPCs (see [Setting the starting state](#setting-the-starting-state)).
+- **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The starter world of each branch puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it. On an area only `initialKnown` validates (December 27, 2026); NPCs differ by branch (see [Setting the starting state](#setting-the-starting-state)).
 - **`PlacePaths`** holds `placeIds`, the places an area connects to. On December 15, on all three branches, an empty `PlacePaths` component failed ("Expecting Array<string> … but instead got: undefined"), and an NPC id in `placeIds` failed with `game-state.entity.invariant` (`"npc00001" is not a Place. Choose an existing Place or remove this reference.`). On revision 2 (December 8) that second message read "Expected … to reference an entity with Place". An id that does not exist is only a warning on all three branches at draft and publish (checked December 23; production still gave an error before its December 22 release): `"nope0001" does not exist. Choose an existing Place or remove this reference.` The notes say broken path links no longer block playtesting or publishing ([Alpha, December 17](../alpha/changelog.html#r-manual-354e77f5d0e0); [Beta, December 21](../beta/changelog.html#r-manual-e41416524e65)).
 
 The reveal example at the top of the page is in this shape. Leave `Transform` out of a new location: the agent guide marks it server-managed and lists it as required on a Location, yet a new location without it validated with 0 errors and 0 warnings, alone and with the reveal trigger, at draft and publish on all three branches on December 15. A location with no `entryAreaId` validated too. On revision 3 (December 9), a new location carrying `Transform.position` failed with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). On December 15 the same probe validated on all three branches; see [Region maps](../guides/region-maps.md#on-alpha-v39). On revision 2 (December 8), the location with a `Transform` naming its region in `parentId` validated with the reveal trigger at the draft and publish stages.
@@ -312,7 +315,7 @@ Studio now gives areas their own records. The notes say the first area of a loca
 What the validator said about the flags on December 15, 2026, the same on prod, beta and alpha at the draft stage:
 
 - `Discovery.hidden` on a region, realm or faction failed with `game-state.invariant.spatial-edit` ("Discovery.hidden is managed by the game for this entity.") at draft and publish; the value `false` failed too. On alpha's revision 2 (December 8) it had validated with no warning.
-- `Discovery` on an area or an NPC failed the same way ("Discovery.initialKnown is managed by the game for this entity."). On revision 2 it had validated. NPCs keep `initialKnown` on the `NPC` component.
+- `Discovery` on an area or an NPC failed the same way ("Discovery.initialKnown is managed by the game for this entity."). Since at least December 27, `initialKnown` alone validates on an area. On revision 2 it had validated. NPCs keep `initialKnown` on the `NPC` component.
 - With any entry in `mods`, `Discovery.hidden` on a region and `Discovery` on an area validated with no diagnostic. A 0-error result for such a world does not show that a save keeps them.
 - `Discovery.hidden: true` on the story start's only location drew the `invalid-choice` warning quoted above.
 - Putting the old `initialKnown` inside `Location` failed: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`.
@@ -329,7 +332,7 @@ All three branches use the v39 layout since December 15, 2026. The layout rows c
 | Document version | 38 | 39: compatibility revision 9 on prod and beta, 11 on alpha (December 15) |
 | Starting known flag | `initialKnown` on Realm, Region, Location, Faction, NPC | `Discovery.initialKnown` on realms, regions, locations and factions; `NPC.initialKnown` on NPCs |
 | Starting hidden flag | `Location.hidden` | `Discovery.hidden`, on locations only |
-| Known flag on an Area | unknown-field warning | none: `Discovery` on an Area is an error, `initialKnown` in `Area` fails |
+| Known flag on an Area | unknown-field warning | `Discovery.initialKnown` validates since at least December 27, 2026 (effect in play not tested); `initialKnown` in `Area` fails |
 | `known-entity`, `location-hidden`, `location-move`, `location-image` | Same shapes and messages on prod, beta and alpha (December 8) | Same shapes and messages on prod, beta and alpha (December 15) |
 
 The announcements reached each branch on different days:
@@ -354,7 +357,7 @@ The announcements reached each branch on different days:
 ## Summary
 
 - Known (discovery) and hidden (kept off the map) are separate flags. `known-entity` sets and checks known on realms, regions, locations, factions and NPCs. `location-hidden` sets hidden on locations only, and no condition reads it.
-- In v39, on all three branches since December 15, 2026, realms, regions, locations and factions store the starting flags in a `Discovery` component (`hidden` on locations only; elsewhere it is an error), and NPCs keep `initialKnown` on the `NPC` component. Areas have no known flag. The v38 layout kept `initialKnown` on each record and `hidden` on `Location`.
+- In v39, on all three branches since December 15, 2026, realms, regions, locations and factions store the starting flags in a `Discovery` component (`hidden` on locations only; elsewhere it is an error), and NPCs keep `initialKnown` on the `NPC` component. On an area `Discovery.initialKnown` validates since at least December 27, but we have not seen it do anything. The v38 layout kept `initialKnown` on each record and `hidden` on `Location`.
 - A story start whose locations are all hidden validates with a warning: the start location becomes hidden once the party leaves unless a trigger reveals it.
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.

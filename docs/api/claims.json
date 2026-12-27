@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3640,
+    "validator": 3643,
     "official": 1019,
     "patch": 357,
     "survey": 195,
@@ -30533,6 +30533,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/first-world.html",
+      "item": "first-world",
+      "section": "Evidence",
+      "text": "POST /validate of this page's own JSON, draft and publish, 2026-12-27, nothing saved, each branch at its own revision (prod v39.24, beta v39.30, alpha v39.33): every step's records added one step at a time, and the final world. Prod and beta 0 errors and 0 warnings (beta with the step 4 record for beta and alpha); alpha 0 errors and only unknown-field warnings for the premade's name and description. The same day: the mistakes in the step 8 table",
+      "evidence": "validator",
+      "date": "2026-12-27",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/advanced-narrator-techniques.html",
       "item": "advanced-narrator-techniques",
       "section": "Evidence",
@@ -32607,6 +32618,28 @@
       "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
       "evidence": "validator",
       "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world of each branch, draft, 2026-12-27 (prod v39.24, beta v39.30, alpha v39.33), nothing saved: Discovery on an area, a location and a region with initialKnown and hidden, each true and false",
+      "evidence": "validator",
+      "date": "2026-12-27",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on prod (v39.24), beta (v39.30) and alpha (v39.33), 2026-12-27, nothing saved: locationSettings.imageVariants, outdoor and imageVariants on a location and an area, both location-image-variant effects, every condition type inside a variant and each limit; beta and alpha gave the same answers",
+      "evidence": "validator",
+      "date": "2026-12-27",
       "branch": "prod",
       "engine": null,
       "retest_due": false

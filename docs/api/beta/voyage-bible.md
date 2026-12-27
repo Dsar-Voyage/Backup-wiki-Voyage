@@ -12700,7 +12700,7 @@ Each entry below quotes the code the validator returned in our probes. The Valid
 
 ### Your first world in 30 minutes
 
-_A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns._ Verified 2026-12-23.
+_A beginner walkthrough: build one small world on production step by step, check it with the World checker and the official validator, save it safely and play-test the first five turns._ Verified 2026-12-27.
 
 Evidence:
 
@@ -12721,17 +12721,18 @@ Evidence:
 - POST /validate on beta and alpha, draft and publish, 2026-12-10: the starter world with any entry in mods, even an id that does not exist, validated a new Location with Transform.position, a Location far outside its region (warnings only), two regions in one cell and an Area with CircleCollider2D, all game-state.invariant.spatial-edit errors without it; a faction with a Transform was still refused before validation [validator 2026-12-10]
 - Daily refresh and POST /validate, 2026-12-15: production's blank world is v39 revision 9 and its agent guide and OpenAPI contract match beta's; the starter world validated at draft and publish on prod, beta and alpha only with lore, voice and trait-category names and text in Name and Description (otherwise "WorldLore requires Description.", "WorldVoice requires Name.", "TraitCategory requires Name.", game-state.entity.invariant, plus game-state.schema.unknown-field warnings for the old fields); alpha (revision 11) also required Name and Description on NPCType and StoryStart, with DamageAffinities and StartingItems components; Beta patch notes of December 14, 2026 (2.67.0) [patch note, untested]
 - POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
+- POST /validate of this page's own JSON, draft and publish, 2026-12-27, nothing saved, each branch at its own revision (prod v39.24, beta v39.30, alpha v39.33): every step's records added one step at a time, and the final world. Prod and beta 0 errors and 0 warnings (beta with the step 4 record for beta and alpha); alpha 0 errors and only unknown-field warnings for the premade's name and description. The same day: the mistakes in the step 8 table [validator 2026-12-27]
 
 This walkthrough builds one small world, *The Last Lighthouse*: a realm, an island region, a lighthouse with one room, its keeper, a story start, a premade hero and one keyword trigger. Each step adds a few lines of JSON to the blank world. At the end you check the world, save it and play the first five turns.
 
-Each step's world, and the final world, went to the official validator at the draft and publish stages on prod, beta and alpha on December 9, 2026. Every result was valid, with 0 errors and 0 warnings.
+Each step's world, and the final world, went to the official validator at the draft and publish stages on December 27, 2026. On production every result was valid, with 0 errors and 0 warnings. Beta and alpha need a different NPC record, shown in step 4; alpha also warns about the premade's name and description (step 6).
 
-> **Note** Production moved to the v39 layout (version 39, compatibility revision 9) on December 15, 2026. The v38 place records in step 3 now fail there, so on every branch use the v39 places from the collapsed section under step 3. With those places, the final world validated on prod, beta and alpha at the draft and publish stages with 0 errors and 0 warnings in the daily refresh of December 15, 2026 (Example worlds). Since production's December 22 release (Prod, December 22) the story start of step 5 and the trigger of step 7 keep their names in `Name`; the records below use that shape. Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
+> **Note** The records on this page use production's layout of December 22, 2026 (version 39, compatibility revision 24). Places have used it since December 15; the story start and the trigger keep their names in `Name` since December 22 (Prod, December 22). Validation shows the JSON is well formed. It does not show how the world plays. We have not played this exact world: the "In play" notes come from tests of the same features in our other test worlds, and each one says where it comes from.
 
 #### Before you start
 
 - **A Voyage account with Creator Studio**, and for the API route a Creator API key. Keys are made in Studio, and the key belongs in a file, never in a chat or a script. See Building a world with an AI agent.
-- **Production.** Build on production unless you have a reason not to. All three branches now store places in the v39 layout (alpha and beta since December 9, 2026, production since December 15). That version of step 3 is in a collapsed section under the step. Everything else below is the same there, except the alpha story start noted in step 5.
+- **Production.** Build on production unless you have a reason not to. Places, story starts and triggers are stored the same way on all three branches. The NPC in step 4 differs on beta and alpha, and the premade in step 6 differs on alpha.
 - **A text editor**, and Python 3 or `curl` if you use the API.
 
 Each step ends with evidence pills. They mean the same as the badges in every article's evidence list:
@@ -12781,7 +12782,7 @@ data
       storySettings       { worldBackground: "", questGenerationGuidance: "" }
       ... other settings ...
       heroesVersion       39
-      compatibilityRevision 9
+      compatibilityRevision 24
 ```
 
 Keys such as `Random` and `health` are older, name-like ids. Keep them as they are. If you have no world yet, this wiki's copy of the official blank world (download) is fine for validator experiments. Saving needs a world of your own.
@@ -12825,73 +12826,6 @@ Change only these fields and keep everything else in the download.
 Add these four records to `initialGameState.entities`:
 
 ```json
-"fwRealm1": {
-  "id": "fwRealm1",
-  "components": {
-    "Realm": {
-      "name": "The Northern Strait",
-      "basicInfo": "A cold strait dotted with small islands.",
-      "initialKnown": true
-    }
-  }
-},
-"fwRegn01": {
-  "id": "fwRegn01",
-  "components": {
-    "Region": {
-      "name": "Gray Isle",
-      "basicInfo": "A rocky island of cliffs, sheep fields and one small harbor.",
-      "x": 0,
-      "y": 0,
-      "realm": "fwRealm1",
-      "initialKnown": true
-    }
-  }
-},
-"fwLoc001": {
-  "id": "fwLoc001",
-  "components": {
-    "Location": {
-      "name": "Gray Point Lighthouse",
-      "basicInfo": "A whitewashed lighthouse on the island's northern cliff.",
-      "hiddenInfo": "The great lens is cracked. One more bad storm could shatter it.",
-      "x": 10,
-      "y": 10,
-      "region": "fwRegn01",
-      "areas": { "fwArea01": true },
-      "initialKnown": true
-    }
-  }
-},
-"fwArea01": {
-  "id": "fwArea01",
-  "components": {
-    "Area": {
-      "name": "The Lamp Room",
-      "description": "A round glass room at the top of the tower that smells of lamp oil and salt.",
-      "paths": []
-    }
-  }
-}
-```
-
-The map has four levels, and each level points at the one above by id:
-
-- A Region needs `name`, `basicInfo` and numeric `x` and `y`. Its `realm` names the Realm. A region with no realm also validated (Realms). We keep one, as this wiki's starter world does, because we have not played a world without one.
-- A Location needs `name`, `basicInfo`, `region`, `x` and `y`. Its `x` and `y` are counted from the region's center, and must stay within 50 units of it.
-- An Area needs `description` and `paths`. It belongs to the location that lists it in `areas`.
-- `initialKnown: true` makes each place known from the start. See Places.
-
-**In play:** in December 2026 prod tests, a place the party did not know yet was discovered when the story named it, and a known but hidden location stayed off the map (Places). In November 2026 tester runs, players saw the location's image and saw area art only after turning that display option on (Images, uploads and approval). On alpha, an area's text reached the narrator on arrival (December 9 test).
-
-**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Official docs] [Tested in play · prod v38 · 2026-12-09] [Tested in play · alpha v39 · 2026-12-09]
-
-**Most common mistake: an area its location does not list.** With `"areas": {}`, the world failed at both stages on prod, and on beta before it moved to v39, with `game-state.invariant.area-location-required`: "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." The official guide says a save that leaves an area unlisted is rejected. A location at `x` 80 drew the warning `game-state.invariant.invalid-map` ("outside the local region bounds"); the world still validated.
-
-**On alpha, beta and (since December 15) production: the same four places in the v39 layout**
-Alpha and beta store every place as one entity built from shared components: `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. Since compatibility revision 3 (the alpha patch notes of December 9, 2026; beta moved to this layout the same day, Beta, December 9), each place names its parent on its role: `Region.parentRealm`, `Location.parentRegion` and `Area.parentLocation`. A region's map cell is `Region.gridPosition`, a location names its first area in `entryAreaId`, and an area lists its connections in `PlacePaths`. The location's secret goes in `Secrets`. The server manages `Transform`, so leave it out. See Region maps: on alpha and beta. Production used the v38 records above until December 15, 2026.
-
-```json
 "fwRealm1": { "id": "fwRealm1", "components": {
   "Realm": {}, "Place": {},
   "Name": { "name": "The Northern Strait" },
@@ -12915,16 +12849,22 @@ Alpha and beta store every place as one entity built from shared components: `Pl
   "PlacePaths": { "placeIds": [] } } }
 ```
 
-With these places, the final world validated on alpha at draft and publish with 0 errors and 0 warnings (December 9, 2026, alpha's blank world from our snapshot, version 39, compatibility revision 3). It did the same on beta in the daily refreshes of December 10, 2026 (beta's blank world, version 39, compatibility revision 3 and then revision 4).
+The map has four levels, and each level points at the one above by id:
 
-**Mistakes alpha rejected on December 9, 2026 (revision 3):**
-- A place without `Place`: "Realm requires Place." (`game-state.entity.invariant`).
-- A new location with `Transform.position`: `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). Any other `Transform` shape on a location, or a `Transform` on another place, was refused before validation ("can only supply components.Transform.position.x and y on a Location").
-- On beta (December 10, revision 4), every case above gave the same answer.
-- These location checks are skipped when the world lists any mod. See Region maps: on alpha and beta.
-- Earlier, on revision 2, the production records above failed with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm").
+- Every place has `Place`, one role (`Realm`, `Region`, `Location` or `Area`), `Name` and `Description`. A secret goes in `Secrets`.
+- A Region names its Realm in `parentRealm`. `gridPosition` is its cell on the realm map: whole numbers, one region per cell. A region with no realm also validated (Realms). We keep one, as this wiki's starter world does, because we have not played a world without one.
+- A Location names its region in `parentRegion` and its first area in `entryAreaId`. To choose its spot on the region map, add `"Transform": { "position": { "x": 10, "y": 10 } }`, counted from the region's center. This world leaves it out.
+- An Area names its location in `parentLocation` and lists the places it connects to in `PlacePaths.placeIds`.
+- `Discovery.initialKnown: true` makes a place known from the start. See Places.
 
-The layout is still moving. Before you build on alpha or beta, download a world through that host and copy its shape. Saving through alpha or beta can upgrade a world beyond production (Building and saving a world).
+**In play:** in December 2026 prod tests, a place the party did not know yet was discovered when the story named it, and a known but hidden location stayed off the map (Places). In November 2026 tester runs, players saw the location's image and saw area art only after turning that display option on (Images, uploads and approval). On alpha, an area's text reached the narrator on arrival (December 9 test).
+
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-27] [Official docs] [Tested in play · prod v38 · 2026-12-09] [Tested in play · alpha v39 · 2026-12-09]
+
+**Most common mistake: an area with no location.** Without `parentLocation` on the area, the world failed at both stages on all three branches (December 27, 2026) with `game-state.invariant.area-location-required`: "Area "fwArea01" has no Location. Assign it to a Location before saving or publishing." A second error said that the entry area "must be a direct Area child of "fwLoc001"". A location at `x` 80 drew only the warning `game-state.invariant.invalid-map` ("x 80 is outside the containing region's bounds."); the world still validated.
+
+**The old v38 place records**
+Until December 2026 a place kept everything on its own role: `name`, `basicInfo`, `x` and `y`, `Location.region`, `Location.areas` and `Area.paths`. Alpha and beta moved to the layout above on December 9 (Beta, December 9) and production on December 15, 2026. An old record now fails on every branch with `game-state.schema.invalid-value` ("Expecting EmptyPlaceRole at entities.fwRealm1.components.Realm"). If you copy place JSON from an older world or guide, move the name to `Name.name`, `basicInfo` (an area's `description`) to `Description.text`, `hiddenInfo` to `Secrets.text` and `initialKnown` to `Discovery`.
 
 #### Step 4. Add an NPC
 
@@ -12946,7 +12886,23 @@ The layout is still moving. Before you build on alpha or beta, download a world 
 
 `basicInfo` is what anyone can know about Wren. `hiddenInfo` is her secret. `currentLocation` and `currentArea` put her in the lamp room, by id. An empty NPC component validated with no diagnostic, so every field is up to you. Every field is in NPC records.
 
-**On alpha (December 22, 2026) and beta (December 24, 2026):** this NPC fails as written, because they moved most NPC fields into shared components. The name goes in `Name.name`, `basicInfo` in `Description.text`, `hiddenInfo` in `Secrets.text`, and the location and area in `Placement`. The downloadable alpha world has Wren in that layout, and it validated at draft and publish with no errors or warnings. See NPC fields on alpha.
+**On beta and alpha: the same NPC in shared components**
+Alpha (December 22, 2026) and beta (December 24, 2026) moved most NPC fields into shared components. The record above fails there: "Move the NPC display name from components.NPC.name to components.Name.name." Use this one instead. Production refuses it ("Unknown component: Placement").
+
+```json
+"fwNpc001": {
+  "id": "fwNpc001",
+  "components": {
+    "NPC": { "gender": "female" },
+    "Name": { "name": "Wren Calloway" },
+    "Description": { "text": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing." },
+    "Secrets": { "text": "She has not slept properly in a week because she fears the cracked lens will fail in the next storm." },
+    "Placement": { "currentLocation": "fwLoc001", "currentArea": "fwArea01" }
+  }
+}
+```
+
+See NPC fields on alpha.
 
 **In play:** in v38, an NPC joins the scene strip when the story names them. Being placed in the party's area is not enough on its own (The scene strip). Private chat with an NPC reads the whole record, `hiddenInfo` included, and tends to hint at it (Secrets and private chat). Wren's worry is fine to hint at. A secret that must stay hidden belongs in a narrator-only trigger note.
 
@@ -13000,13 +12956,15 @@ A StoryStart needs `Name.name`, `Description.text`, `storyStart`, `locations` an
 }
 ```
 
+On alpha, put the name in `Name.name` and the description in `Description.text`, beside `PremadeCharacter`. Left where they are above, alpha only warns that they are unknown fields that "may have no effect".
+
 A PremadeCharacter is a ready-made hero on the Character screen. It needs `name`, `gender` and `description`. `traits` lists trait ids. Ash has none, so the world needs no trait records. Custom characters stay available, because `characterCreationSettings.customizationEnabled` is `true` in the blank world. See Character creation.
 
 **In play:** in October and December 2026 tests, the Character screen offered Custom and each premade by name.
 
 **Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Official docs] [Tested in play · prod v38 · 2026-12-08]
 
-**Most common mistake: a premade without a required field, or with traits that do not exist.** Without `gender`, the world failed at both stages on every branch with `game-state.schema.invalid-value`: "Expecting string at entities.fwPrem01.components.PremadeCharacter ... gender". The validator does not check `traits` links, so check them by hand. If you add new traits in the same save, save the traits first (Character creation).
+**Most common mistake: a premade without a required field, or with traits that do not exist.** Without `gender`, the world failed at both stages on prod and beta (alpha accepted it on December 27, 2026) with `game-state.schema.invalid-value`: "Expecting string at entities.fwPrem01.components.PremadeCharacter ... gender". The validator does not check `traits` links, so check them by hand. If you add new traits in the same save, save the traits first (Character creation).
 
 #### Step 7. Add a keyword trigger with the Trigger builder
 
@@ -13075,29 +13033,30 @@ for stage in ("draft", "publish"):
 
 On Windows PowerShell, set the variable first with `$env:VOYAGE_KEY_FILE = "C:\path\to\voyage.key"`.
 
-Our results, December 9, 2026. Each step's world held all the steps before it.
+Our results, December 27, 2026. Each step's world held all the steps before it. Beta and alpha used their own NPC record from step 4.
 
 | World | prod draft | prod publish | beta draft | beta publish | alpha draft | alpha publish |
 | --- | --- | --- | --- | --- | --- | --- |
-| Blank world (step 1) | valid | valid | valid | valid | valid | valid |
-| Each of steps 2 to 7 | valid | valid | valid | valid | valid | valid |
-| Final world | valid | valid | valid | valid | valid | valid |
+| Steps 3 to 5, one at a time | valid | valid | valid | valid | valid | valid |
+| Steps 6 and 7 | valid | valid | valid | valid | valid, 2 warnings | valid, 2 warnings |
+| Final world | valid | valid | valid | valid | valid, 2 warnings | valid, 2 warnings |
 
-Every cell had 0 errors and 0 warnings. Alpha used the v39 places from step 3. These runs were on December 9, when beta still used the v38 layout. Since beta moved to v39, the refresh of December 10 validated the final world with the v39 places on beta at both stages, 0 errors and 0 warnings, and since production moved too, the refresh of December 15 did the same on prod, beta and alpha. The mistakes shown in each step gave these answers:
+There were no errors. Alpha's two warnings are the premade's `name` and `description` (step 6). The blank world and step 2 were last checked on their own on December 9: valid on every branch. The mistakes shown in each step gave these answers on December 27:
 
 | Mistake | Step | Answer | Branches |
 | --- | --- | --- | --- |
-| Area missing from `areas` | 3 | error, `area-location-required` | prod, beta (v38, Dec 9) |
-| Location 80 units from its region's center | 3 | warning, `invalid-map` | prod, beta (v38, Dec 9) |
-| Production place records on alpha | 3 | error, `invalid-value` | alpha |
+| Area without `parentLocation` | 3 | error, `area-location-required` and `location-entry-area` | all three |
+| `parentLocation` with an id that does not exist | 3 | error, `game-state.entity.invariant` | all three |
+| Location at `x` 80 | 3 | warning, `invalid-map` | all three |
+| Location without `entryAreaId` | 3 | no diagnostic | all three |
 | Location name instead of id | 4, 5 | warning, `invalid-reference` | all three |
-| Story start or trigger without `Template` | 5, 7 | no diagnostic | all three |
-| Premade without `gender` | 6 | error, `invalid-value` | all three |
-| `story` effect with `query` | 7 | error, `invalid-value`, plus `unknown-field` | all three |
+| Story start, premade or trigger without `Template` | 5, 6, 7 | no diagnostic | all three |
+| Premade without `gender` | 6 | error, `invalid-value` | prod, beta |
+| `story` effect with `query` | 7 | error, `invalid-value` | all three |
 
 If a message is new to you, paste it into Validator messages.
 
-**Evidence:** [Validator · prod, beta, alpha · 2026-12-09] [Official docs]
+**Evidence:** [Validator · prod, beta, alpha · 2026-12-27] [Official docs]
 
 **Most common mistake: stopping at the draft stage, or reading only `valid`.** Some limits are checked only at publish, such as a trigger over 10,000 characters or a sixth condition (troubleshooting). And a link to a missing id is only a warning, so `valid: true` can hide a broken world.
 
@@ -13117,7 +13076,7 @@ This wiki makes read-only calls, so we did not run this save for this page. It f
 
 After the save, download the world again and check that all eight records are there under the same keys (Count collections before and after a save).
 
-Another way is `POST /worlds/{shortId}/entities`, one record per call. The server then picks each id, so later records must use the ids it returns, and an area also needs its location's `locationId` (Building and saving a world).
+Another way is `POST /worlds/{shortId}/entities`, one record per call. The server then picks each id, so later records must use the ids it returns, and an area also needs its location's id in `data.parentLocation` (Building and saving a world).
 
 **In Studio.** The patch notes say a pasted full world JSON keeps the order you gave story starts and trait categories (Prod, October 5), and that Studio's creator tools have searchable JSON editing (Prod, October 12). We have not tested pasting this world into Studio.
 
@@ -13147,9 +13106,9 @@ For a hands-off run, Studio AI Playtests send hosted testers through the world a
 
 #### The final world
 
-This is everything the walkthrough adds, as first written for production's v38 layout. Save it as `first-world.json`, using the Copy button. Since December 15, 2026 every branch uses v39, so replace the four v38 place records with the ones from step 3's v39 section .
+This is everything the walkthrough adds, for production. Save it as `first-world.json`, using the Copy button. On beta and alpha, use the NPC record from the collapsed section in step 4 instead of `fwNpc001` below.
 
-The whole world, these records on the blank world, is also a download that is revalidated on every refresh: prod, beta and alpha (all three use the v39 place records since December 15, 2026). Each is `{"note", "initialGameState"}`; see Example worlds.
+The whole world, these records on the blank world, is also a download that is revalidated on every refresh: prod, beta and alpha. Each is `{"note", "initialGameState"}`; see Example worlds.
 
 ```json
 {
@@ -13161,17 +13120,27 @@ The whole world, these records on the blank world, is also a download that is re
       "worldBackground": "Gray Isle is a rocky island at the mouth of a busy northern strait. Storms roll in most nights, and the lighthouse on its northern cliff is all that keeps ships off the rocks."
     },
     "entities": {
-      "fwRealm1": { "id": "fwRealm1", "components": { "Realm": {
-        "name": "The Northern Strait", "basicInfo": "A cold strait dotted with small islands.", "initialKnown": true } } },
-      "fwRegn01": { "id": "fwRegn01", "components": { "Region": {
-        "name": "Gray Isle", "basicInfo": "A rocky island of cliffs, sheep fields and one small harbor.",
-        "x": 0, "y": 0, "realm": "fwRealm1", "initialKnown": true } } },
-      "fwLoc001": { "id": "fwLoc001", "components": { "Location": {
-        "name": "Gray Point Lighthouse", "basicInfo": "A whitewashed lighthouse on the island's northern cliff.",
-        "hiddenInfo": "The great lens is cracked. One more bad storm could shatter it.",
-        "x": 10, "y": 10, "region": "fwRegn01", "areas": { "fwArea01": true }, "initialKnown": true } } },
-      "fwArea01": { "id": "fwArea01", "components": { "Area": {
-        "name": "The Lamp Room", "description": "A round glass room at the top of the tower that smells of lamp oil and salt.", "paths": [] } } },
+      "fwRealm1": { "id": "fwRealm1", "components": {
+        "Realm": {}, "Place": {},
+        "Name": { "name": "The Northern Strait" },
+        "Description": { "text": "A cold strait dotted with small islands." },
+        "Discovery": { "initialKnown": true } } },
+      "fwRegn01": { "id": "fwRegn01", "components": {
+        "Region": { "parentRealm": "fwRealm1", "gridPosition": { "x": 0, "y": 0 } }, "Place": {},
+        "Name": { "name": "Gray Isle" },
+        "Description": { "text": "A rocky island of cliffs, sheep fields and one small harbor." },
+        "Discovery": { "initialKnown": true } } },
+      "fwLoc001": { "id": "fwLoc001", "components": {
+        "Location": { "parentRegion": "fwRegn01", "entryAreaId": "fwArea01" }, "Place": {},
+        "Name": { "name": "Gray Point Lighthouse" },
+        "Description": { "text": "A whitewashed lighthouse on the island's northern cliff." },
+        "Secrets": { "text": "The great lens is cracked. One more bad storm could shatter it." },
+        "Discovery": { "initialKnown": true } } },
+      "fwArea01": { "id": "fwArea01", "components": {
+        "Area": { "parentLocation": "fwLoc001" }, "Place": {},
+        "Name": { "name": "The Lamp Room" },
+        "Description": { "text": "A round glass room at the top of the tower that smells of lamp oil and salt." },
+        "PlacePaths": { "placeIds": [] } } },
       "fwNpc001": { "id": "fwNpc001", "components": { "NPC": {
         "name": "Wren Calloway", "gender": "female",
         "basicInfo": "The old lighthouse keeper. Gruff and kind, and too stubborn to admit her knees are failing.",
@@ -13229,11 +13198,11 @@ with open("world.json", "w", encoding="utf-8") as f:
 #### Summary
 
 - Start from a fresh `GET /worlds/{shortId}` on production, keep the `ETag`, and keep every record you did not add.
-- Add records under 8-character ids, link them by id, give each area its location in `Area.parentLocation` (v39; in v38 the location listed it in `areas`), and give every world definition `"Template": {}`.
+- Add records under 8-character ids, link them by id, give each area its location in `Area.parentLocation`, and give every world definition `"Template": {}`.
 - Check with the World checker, then `POST /validate` at draft and publish. Read the warnings, not only `valid`.
 - Save with `PUT` and `If-Match`, download again and count your records.
 - Test in a new game, and check the opening, a keyword turn, the narrator style, private chat and the map.
-- All three branches use the v39 place layout (production since December 15, 2026); use the places from step 3's v39 section. Story starts and triggers keep their names in `Name`.
+- Places, story starts and triggers use the same layout on all three branches. NPCs differ on beta and alpha, and premades on alpha.
 
 **Read more:** Building and saving a world, Working with the v38 entity format, Story starts, Trigger recipes, Before you publish, Troubleshooting.
 
@@ -15866,7 +15835,7 @@ Rules can also leak into the story. Phrase them as background facts, and never p
 
 ### Places: hidden, discovered and moving
 
-_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout, on all three branches since December 15, 2026, stores the same flags._ Verified 2026-12-23.
+_How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout, on all three branches since December 15, 2026, stores the same flags._ Verified 2026-12-27.
 
 Evidence:
 
@@ -15893,6 +15862,8 @@ Evidence:
 - POST /validate on the starter world, draft, 2026-12-21 (prod at v39 revision 14, beta at 24, alpha at 28; nothing saved): a FactionPresence id and a PlacePaths id that do not exist (error on prod, warning on beta and alpha; the path case also at publish), FactionPresence on a region, an area and a realm [validator 2026-12-21]
 - Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 17, 2026) and Beta (Dec 21, 2026), broken faction and path links warn instead of blocking [patch note, untested]
 - POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
+- POST /validate on the starter world of each branch, draft, 2026-12-27 (prod v39.24, beta v39.30, alpha v39.33), nothing saved: Discovery on an area, a location and a region with initialKnown and hidden, each true and false [validator 2026-12-27]
+- POST /validate on prod (v39.24), beta (v39.30) and alpha (v39.33), 2026-12-27, nothing saved: locationSettings.imageVariants, outdoor and imageVariants on a location and an area, both location-image-variant effects, every condition type inside a variant and each limit; beta and alpha gave the same answers [validator 2026-12-27]
 
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: `known-entity` (effect and condition), `location-hidden` and `location-move`. Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
 
@@ -15916,7 +15887,7 @@ In a December 2026 prod test (engine v38), a location that was known but hidden 
 In v39 (all three branches since December 15, 2026), realms, regions, locations and factions keep `initialKnown` in a `Discovery` component, and NPCs keep it on the `NPC` component. Locations also keep `hidden` in `Discovery`. On December 15 the validator gave the same answers on prod, beta and alpha:
 
 - `Discovery.initialKnown` on a realm, region, location or faction, and `NPC.initialKnown` on an NPC, validated with no warning. A string such as `"no"` failed with "Expecting boolean".
-- Areas have no known flag. `Discovery` on an area failed with `game-state.invariant.spatial-edit` ("Discovery.initialKnown is managed by the game for this entity."), and so did `Discovery` on an NPC. That changed on alpha on December 22, 2026, and on beta since December 24 (revision 30): NPCs keep `initialKnown` in `Discovery` there too, and `NPC.initialKnown` draws an unknown-field warning (NPC fields on alpha). `initialKnown` inside `Area` failed with "Expecting AreaRole".
+- Areas: on December 15 `Discovery` on an area failed with `game-state.invariant.spatial-edit` ("Discovery.initialKnown is managed by the game for this entity."). On December 27 `initialKnown` alone, `true` or `false`, validated on an area on all three branches; `hidden` still failed. We have not tested whether it does anything in play. `Discovery` on an NPC failed on December 15 too. That changed on alpha on December 22, 2026, and on beta since December 24 (revision 30): NPCs keep `initialKnown` in `Discovery` there too, and `NPC.initialKnown` draws an unknown-field warning (NPC fields on alpha). `initialKnown` inside `Area` failed with "Expecting AreaRole".
 - `Discovery.hidden` works on locations only. On a region, realm or faction it failed with `game-state.invariant.spatial-edit` ("Discovery.hidden is managed by the game for this entity."), even with the value `false`. A world that lists a mod skips this check; see On alpha (V39).
 
 In v38 (production until December 15, 2026; beta until December 9), `initialKnown` was a boolean on the place record itself. The validator accepted it on `Realm`, `Region`, `Location`, `Faction` and `NPC` with no warning. On `Area` it drew `game-state.schema.unknown-field`. A string such as `"no"` failed with "Expecting boolean".
@@ -16101,9 +16072,9 @@ Inside a location, a walk to an area its paths list worked. A walk to an area no
 - A short `uploads/<uid>/<file>` value validated. In a round 6 prod test (engine v38) it was stored as the full `https://images.aidungeon.com/user_content/...` link and showed as the location's card and background image.
 - An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
 
-##### Location art that changes (alpha)
+##### Location art that changes (alpha and beta)
 
-Alpha can switch a place's picture with the time of day and the story (Alpha, December 21). In Studio this is Location Settings > Image Variants. Prod and beta do not have it yet: there, `imageVariants` drew the warning "Unknown field 'imageVariants' is not defined by the current GameState schema and may have no effect."
+Alpha can switch a place's picture with the time of day and the story (Alpha, December 21). In Studio this is Location Settings > Image Variants. Beta's validator accepts the same fields and effects since at least December 27, 2026, with no beta patch note. Production does not have it yet: there both trigger effects fail, and `imageVariants` in `locationSettings` drew the warning "Unknown field 'imageVariants' is not defined by the current GameState schema and may have no effect."
 
 `day` and `night` are built in. Define any others in `locationSettings.imageVariants`, a list of at most 12:
 
@@ -16116,12 +16087,12 @@ Alpha can switch a place's picture with the time of day and the story (Alpha, De
 | `match` | `all` or `any` |
 | `timeOfDay` | A list of `dawn`, `morning`, `noon`, `afternoon`, `evening`, `night`, `midnight` |
 | `conditions` | At most 8 trigger conditions, from the short list below |
-| `description` | At most 240 characters |
+| `description` | At most 240 characters; at most 6 enabled variants can have one |
 | `promptGuidance` | At most 500 characters |
 
 A `Location` and an `Area` each take two optional fields: `outdoor` (true or false), and `imageVariants`, keyed by variant. Each entry can hold `mode` (`auto`, `manual` or `disabled`), `imageUrl`, and a `promptGuidance` of at most 300 characters. The notes call the three modes Auto, Custom image and Off.
 
-This validated on alpha at draft and publish with no errors or warnings. In `locationSettings`:
+This validated on alpha, and on December 27 on beta too, at draft and publish with no errors or warnings. In `locationSettings`:
 
 ```json
 "imageVariants": [
@@ -16154,6 +16125,7 @@ What the validator checks:
 - **Rules read the shared world only.** `conditions` accepts `day`, `game-tick`, `time-of-day`, `party-area`, `party-location`, `party-region`, `party-realm`, `quest-status`, `story-start`, `read-array`, `read-boolean`, `read-number` and `read-string`. `narrative-event-status` was refused only because our test had no such event. The other 24 types, including `story`, `action` and every NPC and player condition, failed with "rules read the shared world, not story text, AI judgement or one player. Use the variant's description instead."
 - A variant with no rules and no description draws a warning: it "shows only while a trigger sets it."
 - `mode: "manual"` with no `imageUrl` is an error: "Choose an image, or set this variant back to Auto."
+- A custom `imageUrl` must be hosted by Voyage: "Upload the image to Studio; only images hosted by Voyage can be shown."
 - A trigger that sets an undefined variant is an error. The same key on a location is only a warning, and the setting is ignored.
 
 Per the notes, making new variant pictures during play is a separate, experimental host setting (Usage and AI > Locations). It is off by default, costs Usage or Credits, and is limited to 12 new images per game and 30 per host each day. Existing and creator-provided pictures are free. We have not tested any of this in play.
@@ -16164,7 +16136,7 @@ This section now applies to all three branches. Alpha and beta moved to the v39 
 
 Every branch's blank world is now document version 39 (`heroesVersion` 39). It stores each place as one entity built from shared components. Since compatibility revision 3 (Alpha, December 9), a location names its region in `Location.parentRegion`, and the agent guide marks `Transform` as server-managed. The component table and a full region example are in Region maps: On alpha (v39). Alpha's validator also knows scene components (`Scene`, `Camera`, `Image` and others); see Scene objects. For this page, two components matter:
 
-- **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The starter world of each branch puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it. It is not allowed on areas or NPCs (see Setting the starting state).
+- **`Discovery`** holds `initialKnown` and `hidden`, both booleans. The starter world of each branch puts `Discovery` on the realm, region, location and faction. It is optional: on revision 2, the location and region validated without it. On an area only `initialKnown` validates (December 27, 2026); NPCs differ by branch (see Setting the starting state).
 - **`PlacePaths`** holds `placeIds`, the places an area connects to. On December 15, on all three branches, an empty `PlacePaths` component failed ("Expecting Array<string> … but instead got: undefined"), and an NPC id in `placeIds` failed with `game-state.entity.invariant` (`"npc00001" is not a Place. Choose an existing Place or remove this reference.`). On revision 2 (December 8) that second message read "Expected … to reference an entity with Place". An id that does not exist is only a warning on all three branches at draft and publish (checked December 23; production still gave an error before its December 22 release): `"nope0001" does not exist. Choose an existing Place or remove this reference.` The notes say broken path links no longer block playtesting or publishing (Alpha, December 17; Beta, December 21).
 
 The reveal example at the top of the page is in this shape. Leave `Transform` out of a new location: the agent guide marks it server-managed and lists it as required on a Location, yet a new location without it validated with 0 errors and 0 warnings, alone and with the reveal trigger, at draft and publish on all three branches on December 15. A location with no `entryAreaId` validated too. On revision 3 (December 9), a new location carrying `Transform.position` failed with `game-state.invariant.spatial-edit` ("Only Region and Location X and Y coordinates can be edited."). On December 15 the same probe validated on all three branches; see Region maps. On revision 2 (December 8), the location with a `Transform` naming its region in `parentId` validated with the reveal trigger at the draft and publish stages.
@@ -16176,7 +16148,7 @@ Studio now gives areas their own records. The notes say the first area of a loca
 What the validator said about the flags on December 15, 2026, the same on prod, beta and alpha at the draft stage:
 
 - `Discovery.hidden` on a region, realm or faction failed with `game-state.invariant.spatial-edit` ("Discovery.hidden is managed by the game for this entity.") at draft and publish; the value `false` failed too. On alpha's revision 2 (December 8) it had validated with no warning.
-- `Discovery` on an area or an NPC failed the same way ("Discovery.initialKnown is managed by the game for this entity."). On revision 2 it had validated. NPCs keep `initialKnown` on the `NPC` component.
+- `Discovery` on an area or an NPC failed the same way ("Discovery.initialKnown is managed by the game for this entity."). Since at least December 27, `initialKnown` alone validates on an area. On revision 2 it had validated. NPCs keep `initialKnown` on the `NPC` component.
 - With any entry in `mods`, `Discovery.hidden` on a region and `Discovery` on an area validated with no diagnostic. A 0-error result for such a world does not show that a save keeps them.
 - `Discovery.hidden: true` on the story start's only location drew the `invalid-choice` warning quoted above.
 - Putting the old `initialKnown` inside `Location` failed: "Expecting LocationRole", plus an unknown-field warning. Move it to `Discovery`.
@@ -16193,7 +16165,7 @@ All three branches use the v39 layout since December 15, 2026. The layout rows c
 | Document version | 38 | 39: compatibility revision 9 on prod and beta, 11 on alpha (December 15) |
 | Starting known flag | `initialKnown` on Realm, Region, Location, Faction, NPC | `Discovery.initialKnown` on realms, regions, locations and factions; `NPC.initialKnown` on NPCs |
 | Starting hidden flag | `Location.hidden` | `Discovery.hidden`, on locations only |
-| Known flag on an Area | unknown-field warning | none: `Discovery` on an Area is an error, `initialKnown` in `Area` fails |
+| Known flag on an Area | unknown-field warning | `Discovery.initialKnown` validates since at least December 27, 2026 (effect in play not tested); `initialKnown` in `Area` fails |
 | `known-entity`, `location-hidden`, `location-move`, `location-image` | Same shapes and messages on prod, beta and alpha (December 8) | Same shapes and messages on prod, beta and alpha (December 15) |
 
 The announcements reached each branch on different days:
@@ -16218,7 +16190,7 @@ The announcements reached each branch on different days:
 #### Summary
 
 - Known (discovery) and hidden (kept off the map) are separate flags. `known-entity` sets and checks known on realms, regions, locations, factions and NPCs. `location-hidden` sets hidden on locations only, and no condition reads it.
-- In v39, on all three branches since December 15, 2026, realms, regions, locations and factions store the starting flags in a `Discovery` component (`hidden` on locations only; elsewhere it is an error), and NPCs keep `initialKnown` on the `NPC` component. Areas have no known flag. The v38 layout kept `initialKnown` on each record and `hidden` on `Location`.
+- In v39, on all three branches since December 15, 2026, realms, regions, locations and factions store the starting flags in a `Discovery` component (`hidden` on locations only; elsewhere it is an error), and NPCs keep `initialKnown` on the `NPC` component. On an area `Discovery.initialKnown` validates since at least December 27, but we have not seen it do anything. The v38 layout kept `initialKnown` on each record and `hidden` on `Location`.
 - A story start whose locations are all hidden validates with a warning: the start location becomes hidden once the party leaves unless a trigger reveals it.
 - `location-move` needs `location`, `operator` (`set` or `add`) and at least one of `x`, `y` or `region`. The notes say areas, parties and NPCs move with the location.
 - Wrong ids in these effects are warnings, not errors, so read the validator's warnings.
