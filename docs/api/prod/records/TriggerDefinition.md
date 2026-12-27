@@ -15,12 +15,12 @@ A trigger is a rule: when its conditions hold, its effects run. Triggers read th
 - List order is the `Order` component (`Order` record). [official]
 ### Fields
 
-- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,250 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,250 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-conditions"></a>`conditions` (array; required [validator]; seen in 2,251 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-effects"></a>`effects` (array; required [validator]; seen in 2,251 surveyed records [survey])
 - <a id="f-record-TriggerDefinition-phase"></a>`phase` (string; optional; seen in 299 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,250 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-recurring"></a>`recurring` (boolean; optional; seen in 2,251 surveyed records [survey])
 - <a id="f-record-TriggerDefinition-scope"></a>`scope` (string; optional; seen in 299 surveyed records [survey])
-- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,308 surveyed records [survey])
+- <a id="f-record-TriggerDefinition-script"></a>`script` (string; optional; seen in 1,309 surveyed records [survey])
 - Required companion components: TriggerDefinition requires Name. [validator]
 
 Starter example (validated with the starter world) [validator]:
@@ -111,4 +111,4 @@ Evidence:
 - `POST /validate`, Dec 26, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1226.py` and its per-branch result files, kept with the wiki tools).
 - Agent guides of all three branches, fetched Dec 25, 2026 UTC (component list per record type).
 
-Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-26). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]
+Key rule: Template. Add `"Template": {}` to every world-definition record you create. The validator rejects Arc, NarrativeEvent, Quest, QuestTrigger and Trait without it (`game-state.invariant.unowned-entity`, draft and publish, prod, 2026-12-27). Ability, GameMode, ItemDefinition, NPCType, PremadeCharacter, Resource, Skill, StoryStart, TraitCategory, TriggerDefinition and WorldVoice passed without it, but the blank world and the starter world carry it on all of them. [validator]

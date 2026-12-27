@@ -6,7 +6,7 @@
     "world_definition": true,
     "creator_editable": true
   },
-  "last_checked": "2026-12-27T05:00:06Z",
+  "last_checked": "2026-12-27T08:00:08Z",
   "required_fields": [
     {
       "code": "game-state.schema.invalid-value",
@@ -346,9 +346,9 @@
     "note": "Field paths shared by all 2 real worlds read through the prod host, which converts a world to the branch's current format on read. Setting paths limited to those in the blank world. Names, types and counts; values only for an allowlist of engine vocabulary fields. {id} = a map key (never published).",
     "fields": {
       "conditions": {
-        "count": 2250,
+        "count": 2251,
         "types": {
-          "array": 2250
+          "array": 2251
         }
       },
       "conditions[].eventId": {
@@ -364,9 +364,9 @@
         }
       },
       "conditions[].key": {
-        "count": 3103,
+        "count": 3104,
         "types": {
-          "string": 3103
+          "string": 3104
         }
       },
       "conditions[].npc": {
@@ -376,9 +376,9 @@
         }
       },
       "conditions[].operator": {
-        "count": 5748,
+        "count": 5751,
         "types": {
-          "string": 5748
+          "string": 5751
         }
       },
       "conditions[].query": {
@@ -400,23 +400,23 @@
         }
       },
       "conditions[].type": {
-        "count": 5860,
+        "count": 5863,
         "types": {
-          "string": 5860
+          "string": 5863
         }
       },
       "conditions[].value": {
-        "count": 5748,
+        "count": 5751,
         "types": {
-          "number": 1705,
-          "string": 2735,
+          "number": 1706,
+          "string": 2737,
           "boolean": 1308
         }
       },
       "effects": {
-        "count": 2250,
+        "count": 2251,
         "types": {
-          "array": 2250
+          "array": 2251
         }
       },
       "effects[].eventId": {
@@ -506,9 +506,9 @@
         }
       },
       "recurring": {
-        "count": 2250,
+        "count": 2251,
         "types": {
-          "boolean": 2250
+          "boolean": 2251
         }
       },
       "scope": {
@@ -521,14 +521,14 @@
         }
       },
       "script": {
-        "count": 1308,
+        "count": 1309,
         "types": {
-          "string": 1308
+          "string": 1309
         }
       }
     },
     "count_note": "Nested counts are occurrences, not distinct records. values = values seen in enum-like fields, not a complete list.",
-    "record_count": 2250
+    "record_count": 2251
   },
   "differences": {
     "prod->beta": {
