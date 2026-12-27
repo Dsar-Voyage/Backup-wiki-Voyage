@@ -1,6 +1,6 @@
 # Companion component `StartingItems` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -28,18 +28,18 @@ Not tested yet: items from a trait or a skill; the same item from two sources; a
 
 ## Pitfalls
 
-- A missing id, or an item name instead of an id, is only a warning (`game-state.invariant.invalid-reference`, "Allowed IDs: Gutting Knife (item0001)."). The world publishes and the item never arrives by that id. Check ids yourself. [validator 2026-12-26]
-- `startingItems` left inside `Trait` or `StoryStart` (the old shape) is only a `game-state.schema.unknown-field` warning ("may have no effect"). [validator 2026-12-26]
-- `quantity` is required and must be a number: "Expecting number at ... quantity but instead got: undefined". [validator 2026-12-26]
-- The validator accepts a negative or fractional quantity. Use whole numbers from 1. [validator 2026-12-26]
-- On an NPC, item or location it fails with `game-state.invariant.spatial-edit`: "StartingItems.items is managed by the game for this entity." [validator 2026-12-26]
+- A missing id, or an item name instead of an id, is only a warning (`game-state.invariant.invalid-reference`, "Allowed IDs: Gutting Knife (item0001)."). The world publishes and the item never arrives by that id. Check ids yourself. [validator 2026-12-27]
+- `startingItems` left inside `Trait` or `StoryStart` (the old shape) is only a `game-state.schema.unknown-field` warning ("may have no effect"). [validator 2026-12-27]
+- `quantity` is required and must be a number: "Expecting number at ... quantity but instead got: undefined". [validator 2026-12-27]
+- The validator accepts a negative or fractional quantity. Use whole numbers from 1. [validator 2026-12-27]
+- On an NPC, item or location it fails with `game-state.invariant.spatial-edit`: "StartingItems.items is managed by the game for this entity." [validator 2026-12-27]
 
 ## Branch notes
 
 - prod: on skills since 2.67.3 (December 15, 2026); on traits and story starts since revision 24 (December 22, 2.69.3). [validator 2026-12-15]
-- beta: revision 24, the same answers as prod. [validator 2026-12-26]
-- alpha: first here (skills December 11, story starts December 14, traits December 17). Revision 30 gives the same answers. [validator 2026-12-26]
-- Before that the list was `startingItems` inside each record. [validator 2026-12-26]
+- beta: revision 24, the same answers as prod. [validator 2026-12-27]
+- alpha: first here (skills December 11, story starts December 14, traits December 17). Revision 30 gives the same answers. [validator 2026-12-27]
+- Before that the list was `startingItems` inside each record. [validator 2026-12-27]
 
 Evidence:
 - `POST /validate`, Dec 23, 2026, prod and beta at v39 compatibility revision 24, alpha at revision 30 (`component_probes_1223.py` and its per-branch result files, kept with the wiki tools).

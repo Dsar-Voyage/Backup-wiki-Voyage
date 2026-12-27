@@ -1,6 +1,6 @@
 # Companion component `Secrets` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<id>.components.Secrets`, one field, `text`. [official]
 - Surveyed on locations (all 340), most regions (282 of the set listing) and factions (all 134): 761 records in total, which equals prod's `hiddenInfo` counts (287 regions + 340 locations + 134 factions). [survey]
-- Optional. A region and a location validated without it. [validator 2026-12-26]
+- Optional. A region and a location validated without it. [validator 2026-12-27]
 
 ## Shape
 
@@ -34,7 +34,7 @@ Not tested yet: a faction secret over several questions; realm and area `Secrets
 
 ## Pitfalls
 
-- `hiddenInfo` left inside `Location` fails on every branch ("Expecting LocationRole", plus an unknown-field warning). Move it to `Secrets`. [validator 2026-12-26]
+- `hiddenInfo` left inside `Location` fails on every branch ("Expecting LocationRole", plus an unknown-field warning). Move it to `Secrets`. [validator 2026-12-27]
 - Region secrets surface fast: one came up in gossip before the player asked. Do not put a twist in region `Secrets` that must stay hidden for long. [tested alpha v39 2026-12-09] [retest due]
 - Location secrets surface as clues: details from the text (a color, a material) appear early, the core fact later or never. Write the secret so its parts make good clues. [tested alpha v39 2026-12-09] [retest due]
 - Do not store secrets you must keep gated in a record the narrator reads. The NPC tests found hidden text leaks into private chat; keep must-hide facts in narrator-only trigger notes. [tested alpha v39 2026-12-09] [retest due]
@@ -44,7 +44,7 @@ Not tested yet: a faction secret over several questions; realm and area `Secrets
 - prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; revision 24 on 2026-12-24): the same answers as beta and alpha to every probe. Survey through prod: 761 records. [patch note, untested]
 - beta (revision 30, seen 2026-12-24) and alpha (since revision 30, December 22): also on NPCs. Rollout: npc-shared-components. [validator 2026-12-24]
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Secrets.text` on places and factions, as on alpha; the beta starter world's location carries one. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
-- alpha: `Secrets.text` on places and factions (revisions 2 and 3). [validator 2026-12-26]
+- alpha: `Secrets.text` on places and factions (revisions 2 and 3). [validator 2026-12-27]
 - prod before 2026-12-15, and beta before 2026-12-09: `hiddenInfo` string on Region, Location and Faction (Realm and Area have none). Patch notes say hidden region information shapes the story, quests, new locations, encounters and NPCs, and is revealed gradually as players explore (Prod Oct 26, Alpha Oct 19, 2026). [patch note, untested]
 
 Evidence:

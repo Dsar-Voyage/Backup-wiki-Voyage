@@ -1,6 +1,6 @@
 # Companion component `Description` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -40,16 +40,16 @@ Not tested yet: realm text; a region text test that asks about the region's look
 
 - On prod a place or faction without it fails: "Region requires Description." (`game-state.entity.invariant`). Beta and alpha accept it (2026-12-24). [validator 2026-12-24]
 - Do not put hidden facts here. Prod keeps them in `hiddenInfo` and alpha in `Secrets`. The location text is shown to the player on cards and the loading screen. [tested alpha v39 2026-12-09] [retest due]
-- Going over 4,000 characters passes the draft and fails at publish. [validator 2026-12-26]
+- Going over 4,000 characters passes the draft and fails at publish. [validator 2026-12-27]
 - Do not rely on the narrator repeating a location's text on arrival; put must-see details in the area text of the area the party arrives in, or in a story note. [tested alpha v39 2026-12-09] [retest due]
 
 ## Branch notes
 
 - prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; revision 24 on 2026-12-24): required on every realm, region, location, area and faction; same limits as beta and alpha. [patch note, untested]
-- **Prod is stricter than beta and alpha here.** On prod a place or faction without `Description` fails (`game-state.entity.invariant`, "Location requires Description."). Beta (revision 30) and alpha (revision 32) accept it with no message, so a missing description can slip through there. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha here.** On prod a place or faction without `Description` fails (`game-state.entity.invariant`, "Location requires Description."). Beta (revision 30) and alpha (revision 32) accept it with no message, so a missing description can slip through there. [validator 2026-12-27]
 - beta (revision 30, seen 2026-12-24) and alpha (since revision 30, December 22): also on NPCs. Rollout: npc-shared-components. [validator 2026-12-24]
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): `Description.text` on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
-- alpha: `Description.text` on places and factions (revisions 2 and 3). [validator 2026-12-26]
+- alpha: `Description.text` on places and factions (revisions 2 and 3). [validator 2026-12-27]
 - prod before 2026-12-15, and beta before 2026-12-09: `basicInfo` on Realm, Region, Location and Faction; `description` on Area. [validator 2026-12-15]
 - Still inside the record: on prod `NPC.basicInfo`, `ItemDefinition.description` and `PremadeCharacter.description`; on beta `PremadeCharacter.description`. Alpha moved premades too (revision 32, seen 2026-12-24). [validator 2026-12-24]
 

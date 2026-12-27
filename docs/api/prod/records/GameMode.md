@@ -1,6 +1,6 @@
 # Record `GameMode` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## GameMode
 
@@ -12,7 +12,7 @@ A game mode is a preset a player picks when a game starts. It can set the diffic
 
 - Entity with a `GameMode` component plus `Template` (world definition). 16 surveyed. The blank world has none. [survey]
 - Order in player setup comes from the `Order` component. [official]
-- No world setting for a default difficulty, player limits, timers or New Game+ was found (`otherSettings.maxPlayers`, `newGamePlus`, `defaultDifficulty` validate but draw unknown-field warnings). [validator 2026-12-26]
+- No world setting for a default difficulty, player limits, timers or New Game+ was found (`otherSettings.maxPlayers`, `newGamePlus`, `defaultDifficulty` validate but draw unknown-field warnings). [validator 2026-12-27]
 ### Fields
 
 - <a id="f-record-GameMode-instructions"></a>`instructions` (string; required [validator]; seen in 16 surveyed records [survey])
@@ -47,7 +47,7 @@ Starter example (validated with the starter world) [validator]:
 
 The name and description sit in their own components, on all three branches. The name, description and `instructions` limits were checked again in this layout on 2026-12-26; the other rows are from 2026-12-08. [validator 2026-12-26]
 
-`difficulty` is not checked: `easy`, `Easy`, `very-easy`, `nightmare`, and the empty string validated; a number or `null` fails. Surveyed worlds store `very easy`, `easy`, `medium`, `hard`, `very hard` (lowercase, spaced). The total counts more than your text: ten modes with 5,000 + 5,000 characters failed at publish (`game-state.limit.game-modes`); nine passed. [validator 2026-12-26]
+`difficulty` is not checked: `easy`, `Easy`, `very-easy`, `nightmare`, and the empty string validated; a number or `null` fails. Surveyed worlds store `very easy`, `easy`, `medium`, `hard`, `very hard` (lowercase, spaced). The total counts more than your text: ten modes with 5,000 + 5,000 characters failed at publish (`game-state.limit.game-modes`); nine passed. [validator 2026-12-27]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-26): [validator 2026-12-26]
 
@@ -80,7 +80,7 @@ Not tested yet: what difficulty changes numerically, Ask the Narrator prompt eff
 
 ### Pitfalls
 
-- **Prod is stricter than beta and alpha.** On prod (revision 24) a mode without its name component, or in the old layout, fails: `game-state.entity.invariant`, "GameMode requires Name." and "GameMode requires Description.". On beta (revision 30) and alpha (revision 32) both validate, the old fields with only an unknown-field warning, so a name can be lost without an error. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha.** On prod (revision 24) a mode without its name component, or in the old layout, fails: `game-state.entity.invariant`, "GameMode requires Name." and "GameMode requires Description.". On beta (revision 30) and alpha (revision 32) both validate, the old fields with only an unknown-field warning, so a name can be lost without an error. [validator 2026-12-27]
 - Write to the publish limits; drafts accept 1.5 times more. [tested prod v38 2026-12-09] [retest due]
 - A typo in `difficulty` saves without a complaint; copy a surveyed spelling. [survey]
 - If NPCs ignore a world rule, read every mode's text first. [tested prod v38 2026-12-09] [retest due]
@@ -90,7 +90,7 @@ Not tested yet: what difficulty changes numerically, Ask the Narrator prompt eff
 ### Branch notes
 
 - Layout: all three branches use this layout: prod at compatibility revision 24, beta at 30, alpha at 32 (checked 2026-12-26). [validator 2026-12-26]
-- Alpha's Studio offers five difficulty levels and "Use default (Medium)" (Dec 7). [validator 2026-12-26]
+- Alpha's Studio offers five difficulty levels and "Use default (Medium)" (Dec 7). [validator 2026-12-27]
 
 Evidence:
 - Validator: empty GameMode; 29 difficulty, 26 length cases, 5 world-setting cases, Dec 8, 2026, all branches; survey 16 records.

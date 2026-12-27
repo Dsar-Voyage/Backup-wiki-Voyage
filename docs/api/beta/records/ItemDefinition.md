@@ -1,6 +1,6 @@
 # Record `ItemDefinition` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## ItemDefinition
 
@@ -44,11 +44,11 @@ Starter example (validated with the starter world) [validator]:
 
 **Prod (revision 24)**
 
-Required (empty-record probe): `name` (string; 180 at draft, 120 at publish), `category` (string; must equal an `itemSettings.itemCategories` entry exactly), `description` (string; over 4,000 fails at publish only), `bonuses` (array, `[]` allowed). [validator 2026-12-26]
+Required (empty-record probe): `name` (string; 180 at draft, 120 at publish), `category` (string; must equal an `itemSettings.itemCategories` entry exactly), `description` (string; over 4,000 fails at publish only), `bonuses` (array, `[]` allowed). [validator 2026-12-27]
 
-Optional (validated with no warning): `tier` (a key of `itemSettings.tiers`), `slot` (a slot in `itemSettings.itemSlots`), `imageUrl`, `mediaContent` (4,000 at publish). `value`, `price`, `quantity`, `rarity`, `equippable`, `refinable`, `refinement` are unknown-field warnings; there is no price field, value comes from the tier's value range. [validator 2026-12-26]
+Optional (validated with no warning): `tier` (a key of `itemSettings.tiers`), `slot` (a slot in `itemSettings.itemSlots`), `imageUrl`, `mediaContent` (4,000 at publish). `value`, `price`, `quantity`, `rarity`, `equippable`, `refinable`, `refinement` are unknown-field warnings; there is no price field, value comes from the tier's value range. [validator 2026-12-27]
 
-`bonuses[]` entries: `{ "type": "resource" | "stat" | "attribute" | "skill", "variable": <name or id>, "value": number, "pickCount"?: number }`. `stat` variables in the blank world: `armor`, `damage`. Wrong `variable` is a warning. The validator does not cap how many bonuses or how large. [validator 2026-12-26]
+`bonuses[]` entries: `{ "type": "resource" | "stat" | "attribute" | "skill", "variable": <name or id>, "value": number, "pickCount"?: number }`. `stat` variables in the blank world: `armor`, `damage`. Wrong `variable` is a warning. The validator does not cap how many bonuses or how large. [validator 2026-12-27]
 
 Example (prod layout; validated at draft and publish on prod, 0 errors, 0 warnings, again on 2026-12-25): [validator 2026-12-25]
 
@@ -69,7 +69,7 @@ Example (prod layout; validated at draft and publish on prod, 0 errors, 0 warnin
 
 **Beta (revision 30) and alpha (revision 32)**
 
-The limits did not change: name 120 characters at publish and 180 in a draft; description and `mediaContent` 4,000 at publish and 6,000 in a draft. [validator 2026-12-26]
+The limits did not change: name 120 characters at publish and 180 in a draft; description and `mediaContent` 4,000 at publish and 6,000 in a draft. [validator 2026-12-27]
 
 Example (validated on beta and alpha at draft and publish, 0 errors, 0 warnings, 2026-12-25; it fails on prod): [validator 2026-12-25]
 
@@ -108,15 +108,15 @@ Not tested yet: what `pickCount` changes (nothing visible in round 6), tier `bon
 ### Pitfalls
 
 - **An item in the prod layout still validates on beta and alpha, with only unknown-field warnings** (2026-12-25), and a missing `Name` or `Description` draws no message there. Such an item can lose its name, description, slot, bonuses and picture without an error. Treat every unknown-field warning on an item as an error. The beta and alpha layout fails on prod: "Expecting string at ... ItemDefinition ... name but instead got: undefined". [validator 2026-12-25]
-- `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. A slot must match the item's category (a Weapon with `slot: "head"` warns). [validator 2026-12-26]
-- An unknown `tier` is a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."), not an error (Prod Dec 2). `itemSettings.tiers` is required; without it error `item-tier`. [validator 2026-12-26]
-- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [validator 2026-12-26]
+- `category` is case-sensitive: `"weapon"` -> `game-state.invariant.invalid-choice`. A slot must match the item's category (a Weapon with `slot: "head"` warns). [validator 2026-12-27]
+- An unknown `tier` is a warning (`item-tier`: "This tier is not configured. The item is treated as unclassified until the tier is restored."), not an error (Prod Dec 2). `itemSettings.tiers` is required; without it error `item-tier`. [validator 2026-12-27]
+- Missing item ids in `startingItems` and triggers are `invalid-reference` warnings; use ids, not names. [validator 2026-12-27]
 - Keep `currencyName` filled in (blank items bug, Prod Nov 13). [tested prod]
 - The item catalog as a whole is limited to 350,000 characters. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- prod (revision 24): every field inside `ItemDefinition`. [validator 2026-12-26]
+- prod (revision 24): every field inside `ItemDefinition`. [validator 2026-12-27]
 - alpha (since revision 28, December 21, 2026) and beta (seen at revision 30, 2026-12-24): fields in components. Rollout: item-shared-components. [validator 2026-12-24]
 - On December 21 alpha (revision 28) refused the old layout ("ItemDefinition requires Name."); on 2026-12-25 (revision 32) it only warns. [validator 2026-12-25]
 - Until December 2026 every probe gave the same answer on all branches. Prod/beta/alpha notes on item tiers, art and generated items are in the items article (Prod Oct 19 to Dec 5; Beta Apr 24, Nov 30; Alpha Oct 14 to Dec 3, 2026). [validator 2026-12-03]

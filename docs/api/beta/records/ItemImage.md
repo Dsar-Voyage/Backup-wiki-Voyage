@@ -1,6 +1,6 @@
 # Companion component `ItemImage` (beta)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -12,7 +12,7 @@ On an item definition entity, beside `ItemDefinition`. It replaces the old `Item
 
 ## Shape
 
-An empty component validates. [validator 2026-12-26]
+An empty component validates. [validator 2026-12-27]
 
 Example (validated on beta and alpha at draft and publish, 0 errors, 0 warnings, 2026-12-25; it fails on prod): [validator 2026-12-25]
 
@@ -38,17 +38,17 @@ Not tested yet in this component form. What the same value did in the old field 
 ## Pitfalls
 
 - Do not put the picture address here. It goes in `Image.url`. [not yet tested]
-- `mediaContent` left on `ItemDefinition` is only an unknown-field warning. [validator 2026-12-26]
+- `mediaContent` left on `ItemDefinition` is only an unknown-field warning. [validator 2026-12-27]
 - Over the limit: "Item "Gutting Knife" media content exceeds the 4,000 character limit by 1 character". [not yet tested]
-- An unknown field in the component fails with `game-state.invariant.spatial-edit`, and so does the component on an NPC, a trait or a location ("ItemImage.mediaContent is managed by the game for this entity."). [validator 2026-12-26]
+- An unknown field in the component fails with `game-state.invariant.spatial-edit`, and so does the component on an NPC, a trait or a location ("ItemImage.mediaContent is managed by the game for this entity."). [validator 2026-12-27]
 - In the old field the text did not show on the item card in play (prod v38, December 9, 2026); it was only in the game state. [tested prod v38 2026-12-09] [retest due]
 
 ## Branch notes
 
 - alpha: since compatibility revision 28 (December 21, 2026); the same at revision 32 on 2026-12-25. [validator 2026-12-25]
 - beta: seen at revision 30 on 2026-12-24, with no beta patch note imported. Every item answer matched alpha's on 2026-12-25. [patch note, untested]
-- prod (revision 24): not on item definitions yet. The value is still a field of `ItemDefinition`. On prod the validator knows the name only as a part of a game-made item: on an NPC, trait or location it fails with "ItemImage requires Item." [validator 2026-12-26]
-- Rollout: item-shared-components. [validator 2026-12-26]
+- prod (revision 24): not on item definitions yet. The value is still a field of `ItemDefinition`. On prod the validator knows the name only as a part of a game-made item: on an NPC, trait or location it fails with "ItemImage requires Item." [validator 2026-12-27]
+- Rollout: item-shared-components. [validator 2026-12-27]
 
 Evidence:
 - `POST /validate`, Dec 25, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1225.py`, `record_probes2_1225.py` and their per-branch result files, kept with the wiki tools).

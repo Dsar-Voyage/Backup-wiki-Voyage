@@ -1,6 +1,6 @@
 # Record `Trait` (beta)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch beta, host https://api-beta.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Trait
 
@@ -66,9 +66,9 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-The name, description, starting items and damage types sit in their own components, on all three branches. Lists may be empty. [validator 2026-12-26]
+The name, description, starting items and damage types sit in their own components, on all three branches. Lists may be empty. [validator 2026-12-27]
 
-`subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-26]
+`subcategory` and `subcategoryDescription` on a Trait are unknown-field warnings; group with `TraitCategory.subcategories`. Description plus narrative effects together: 6,000 characters at publish, 9,000 in a draft (`game-state.limit.trait-text-total`). [validator 2026-12-27]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-25): [validator 2026-12-25]
 
@@ -107,9 +107,9 @@ Not tested yet: `requirements` on traits in the creator, `DamageAffinities` on a
 
 ### Pitfalls
 
-- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Trait requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-26]
-- `startingItems`, `resistances` and `vulnerabilities` left on `Trait` are only unknown-field warnings on every branch: the items and damage types are lost without an error. [validator 2026-12-26]
-- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Trait requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-27]
+- `startingItems`, `resistances` and `vulnerabilities` left on `Trait` are only unknown-field warnings on every branch: the items and damage types are lost without an error. [validator 2026-12-27]
+- Link ids are warnings when broken (`invalid-reference`), not errors. [validator 2026-12-27]
 - A new trait added by a full-document save under a non-8-character key gets a generated id that differs per world; scripts that name it do nothing. Use typed triggers for new traits (Working with the v38 entity format). [tested prod v38 2026-12-09] [retest due]
 - Save traits before a premade that lists them (a save with both under temporary keys failed with 400 "Create the entity first"). [tested prod v38 2026-12-09] [retest due]
 - Removing a creator option strands it in old characters and premades (field notes, v37). [tested v37] [retest due]
@@ -118,7 +118,7 @@ Not tested yet: `requirements` on traits in the creator, `DamageAffinities` on a
 ### Branch notes
 
 - Production has used this layout since compatibility revision 24 (December 22, 2026). Alpha moved first (December 17), then beta (December 21). Rollout: record-names-in-components. [validator 2026-12-22]
-- 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it). [validator 2026-12-26]
+- 40 starting traits per character at most (Alpha Jul 8 notes; the validator errors above it). [validator 2026-12-27]
 
 Evidence:
 - Validator: empty Trait, subcategory probes, Dec 8, 2026, all branches; survey 2,910 traits.

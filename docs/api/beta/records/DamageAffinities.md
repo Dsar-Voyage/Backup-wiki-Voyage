@@ -1,6 +1,6 @@
 # Companion component `DamageAffinities` (beta)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -31,7 +31,7 @@ Example (validated on prod, beta and alpha at draft and publish, 0 errors, 0 war
 }
 ```
 
-One list alone, an empty component and no component at all also validate. [validator 2026-12-26]
+One list alone, an empty component and no component at all also validate. [validator 2026-12-27]
 
 ## How it works in play
 
@@ -41,18 +41,18 @@ Not tested yet: any of the three lists on a trait; the 0 and 150% multipliers. [
 
 ## Pitfalls
 
-- A wrong or capitalized damage type is only a warning, `game-state.invariant.invalid-reference`: "Invalid vulnerabilities "Piercing" at ... Allowed IDs: arcane, bludgeoning, dark, fire, light, lightning, piercing, poisoning, psychic, slashing, water, wind." Write the values in lowercase and read the warnings. [validator 2026-12-26]
-- Lists left inside `NPCType` or `Trait` (the old shape) are only a `game-state.schema.unknown-field` warning ("may have no effect"). The world validates and publishes, so the profile can be lost without an error. [validator 2026-12-26]
-- The validator does not object to one damage type in all three lists. [validator 2026-12-26]
-- A string instead of a list fails: "Expecting Array<string>". [validator 2026-12-26]
-- On an item, location, story start or faction (and on an NPC on prod and beta) it fails with `game-state.invariant.spatial-edit`: "DamageAffinities.vulnerabilities is managed by the game for this entity." [validator 2026-12-26]
+- A wrong or capitalized damage type is only a warning, `game-state.invariant.invalid-reference`: "Invalid vulnerabilities "Piercing" at ... Allowed IDs: arcane, bludgeoning, dark, fire, light, lightning, piercing, poisoning, psychic, slashing, water, wind." Write the values in lowercase and read the warnings. [validator 2026-12-27]
+- Lists left inside `NPCType` or `Trait` (the old shape) are only a `game-state.schema.unknown-field` warning ("may have no effect"). The world validates and publishes, so the profile can be lost without an error. [validator 2026-12-27]
+- The validator does not object to one damage type in all three lists. [validator 2026-12-27]
+- A string instead of a list fails: "Expecting Array<string>". [validator 2026-12-27]
+- On an item, location, story start or faction (and on an NPC on prod and beta) it fails with `game-state.invariant.spatial-edit`: "DamageAffinities.vulnerabilities is managed by the game for this entity." [validator 2026-12-27]
 
 ## Branch notes
 
 - prod: since revision 24 and the December 22, 2026 patch notes (2.69.3): NPC types and traits. An NPC keeps `resistances` inside `NPC`, which validated with no warning. [patch note, untested]
-- beta: revision 24, the same answers as prod to every probe. [validator 2026-12-26]
-- alpha: first here (NPC types in the December 14 note, traits in the December 17 note). Since revision 30 (December 22) also on NPCs, where the old `NPC.resistances` draws an unknown-field warning. [validator 2026-12-26]
-- Before that, prod and beta kept the lists inside `NPCType` (required) and `Trait` (optional). [validator 2026-12-26]
+- beta: revision 24, the same answers as prod to every probe. [validator 2026-12-27]
+- alpha: first here (NPC types in the December 14 note, traits in the December 17 note). Since revision 30 (December 22) also on NPCs, where the old `NPC.resistances` draws an unknown-field warning. [validator 2026-12-27]
+- Before that, prod and beta kept the lists inside `NPCType` (required) and `Trait` (optional). [validator 2026-12-27]
 
 Evidence:
 - `POST /validate`, Dec 23, 2026, prod and beta at v39 compatibility revision 24, alpha at revision 30 (`component_probes_1223.py` and its per-branch result files, kept with the wiki tools).

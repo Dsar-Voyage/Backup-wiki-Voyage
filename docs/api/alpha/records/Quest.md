@@ -1,6 +1,6 @@
 # Record `Quest` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Quest
 
@@ -54,11 +54,11 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Required (empty-record probe): `questSource` (string), `creationTick` (number; left out it still validated once other fields were filled in), `detailType` (`basic` or `detailed`, tied to the destination, see below), `status`. The title is `Name.name` on the same entity. Where it happens is `destination`, or the older `questLocation` (location id). [validator 2026-12-26]
+Required (empty-record probe): `questSource` (string), `creationTick` (number; left out it still validated once other fields were filled in), `detailType` (`basic` or `detailed`, tied to the destination, see below), `status`. The title is `Name.name` on the same entity. Where it happens is `destination`, or the older `questLocation` (location id). [validator 2026-12-27]
 
-`status` accepts `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. A world may start a quest only as `hidden`, `planned`, `available` or `accepted`; otherwise `game-state.invariant.invalid-quest-starting-status`. `initialStatus` is an unknown field now. [validator 2026-12-26]
+`status` accepts `hidden`, `planned`, `available`, `expired`, `accepted`, `completed`, `abandoned`, `rejected`. A world may start a quest only as `hidden`, `planned`, `available` or `accepted`; otherwise `game-state.invariant.invalid-quest-starting-status`. `initialStatus` is an unknown field now. [validator 2026-12-27]
 
-Optional, known to the validator: `mainObjective`, `questStatement`, `questDesignBrief` (strings), `conclusive` (boolean), `completionCondition` (`{type: "story", query}` or `{type: "narrative-event-completed", eventId}`), `objectives`, `nextStep` (`{text, source}`; source `objective` or `narrative-event`), `onCompleteEffects` (effects, including `item-add` and `win-game`), `arcId`. [validator 2026-12-26]
+Optional, known to the validator: `mainObjective`, `questStatement`, `questDesignBrief` (strings), `conclusive` (boolean), `completionCondition` (`{type: "story", query}` or `{type: "narrative-event-completed", eventId}`), `objectives`, `nextStep` (`{text, source}`; source `objective` or `narrative-event`), `onCompleteEffects` (effects, including `item-add` and `win-game`), `arcId`. [validator 2026-12-27]
 
 Survey: every quest had `mainObjective`, `questStatement`, `completionCondition`, `conclusive`; 181 of 421 had `questDesignBrief`; all 421 were `status: hidden`. [survey]
 
@@ -85,13 +85,13 @@ Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 war
 
 **Destination**
 
-The wrong pair fails with `game-state.invariant.invalid-choice`: "Quest "ques0001" with destination newLocation requires detailType "basic"." With no `destination` and no `questLocation` the quest counts as `tracking`. A quest with both fields validates. Survey: all 421 quests carry `destination`, 414 with a location. [validator 2026-12-26]
+The wrong pair fails with `game-state.invariant.invalid-choice`: "Quest "ques0001" with destination newLocation requires detailType "basic"." With no `destination` and no `questLocation` the quest counts as `tracking`. A quest with both fields validates. Survey: all 421 quests carry `destination`, 414 with a location. [validator 2026-12-27]
 
 ### How it works in play
 
 Live play on a private production test world (v38, Dec 8-9, 2026, rounds 1 and 2): [tested prod v38 2026-12-09] [retest due]
 
-- `quest-plan` -> `planned`: not shown to the player. `quest-init` -> `available`: a "New Quest" card with Reject and Accept and a journal entry under Available. `quest-accept` -> `accepted`: under In Progress, active, objective in the story. [validator 2026-12-26]
+- `quest-plan` -> `planned`: not shown to the player. `quest-init` -> `available`: a "New Quest" card with Reject and Accept and a journal entry under Available. `quest-accept` -> `accepted`: under In Progress, active, objective in the story. [validator 2026-12-27]
 - A hidden quest listed in `StoryStart.startingQuests` was offered at the opening anyway: the story start wins. [tested prod v38 2026-12-09] [retest due]
 - The `quest-accept` turn also accepted another quest that was on offer, and an "I offer to help ..." action accepted an open offer by itself; an action that only asked a question did not. Keep trigger keywords away from phrases like "I'll help" when other offers are open. [tested prod v38 2026-12-09] [retest due]
 - `quest-complete` on a quest that was only `available`: the trigger fired but the quest stayed available and the offer card came back; after the player accepted it, the same trigger completed it. Completing gave XP (357 in the test) and a "Quest Completed" card. `quest-plan` on an accepted quest changed nothing. [tested prod v38 2026-12-09] [retest due]
@@ -104,18 +104,18 @@ Not tested yet: the Alpha Dec 7 timing change for story-based checks; how any `d
 
 ### Pitfalls
 
-- Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-26]
-- Starting as `completed`, `expired`, `abandoned` or `rejected` fails. [validator 2026-12-26]
-- `objectives` as an array fails; use `{ "obj00001": true }`. [validator 2026-12-26]
-- Missing ids in `questSource`, `questLocation`, `arcId` drew no diagnostic (December 8); a missing location, area or region id inside `destination` is a warning (December 24); ids in effects and `startingQuests` draw `invalid-reference` warnings. Check them. [validator 2026-12-26]
-- No effect fails, abandons, expires or rejects a quest; there is no `failed` status. [validator 2026-12-26]
-- Saving from an older-layout backup validated with warnings and stored quests empty; count quests before and after each save. [validator 2026-12-26]
+- Dropping `Template` makes the record fail as an unowned entity (`game-state.invariant.unowned-entity`). [validator 2026-12-27]
+- Starting as `completed`, `expired`, `abandoned` or `rejected` fails. [validator 2026-12-27]
+- `objectives` as an array fails; use `{ "obj00001": true }`. [validator 2026-12-27]
+- Missing ids in `questSource`, `questLocation`, `arcId` drew no diagnostic (December 8); a missing location, area or region id inside `destination` is a warning (December 24); ids in effects and `startingQuests` draw `invalid-reference` warnings. Check them. [validator 2026-12-27]
+- No effect fails, abandons, expires or rejects a quest; there is no `failed` status. [validator 2026-12-27]
+- Saving from an older-layout backup validated with warnings and stored quests empty; count quests before and after each save. [validator 2026-12-27]
 
 ### Branch notes
 
 - `Name.name` and `destination`: alpha since December 17, beta since December 21, prod since December 22, 2026 (revision 24). Same `destination` answers on all branches. Rollout: quest-destination-kinds. [validator 2026-12-22]
-- A title left in `Quest.name` with no `Name` fails on prod ("Quest requires Name."). On beta (revision 30) and alpha (revision 32) it is only an unknown-field warning, so the title can be lost. [validator 2026-12-26]
-- Other fields are the same on prod, beta and alpha. Alpha's Dec 7 notes change when story-based quest checks run (untested). Studio gives new quests a default `completionCondition` (Prod Aug 25). [validator 2026-12-26]
+- A title left in `Quest.name` with no `Name` fails on prod ("Quest requires Name."). On beta (revision 30) and alpha (revision 32) it is only an unknown-field warning, so the title can be lost. [validator 2026-12-27]
+- Other fields are the same on prod, beta and alpha. Alpha's Dec 7 notes change when story-based quest checks run (untested). Studio gives new quests a default `completionCondition` (Prod Aug 25). [validator 2026-12-27]
 
 Evidence:
 - Validator: empty Quest (all branches), optional-field and starting-status probes, Dec 8, 2026; survey 421 quests.

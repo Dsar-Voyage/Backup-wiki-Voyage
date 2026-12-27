@@ -1,6 +1,6 @@
 # Record `Skill` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Skill
 
@@ -60,8 +60,8 @@ Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled`
 
 ### Pitfalls
 
-- **Prod is stricter than beta and alpha.** On prod (revision 24) a skill without its name component, or in the old layout, fails: `game-state.entity.invariant`, "Skill requires Name." and "Skill requires Description.". On beta (revision 30) and alpha (revision 32) both validate, the old fields with only an unknown-field warning, so a name can be lost without an error. [validator 2026-12-26]
-- `startingItems` left on `Skill` is only an unknown-field warning on every branch: the items are lost without an error. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha.** On prod (revision 24) a skill without its name component, or in the old layout, fails: `game-state.entity.invariant`, "Skill requires Name." and "Skill requires Description.". On beta (revision 30) and alpha (revision 32) both validate, the old fields with only an unknown-field warning, so a name can be lost without an error. [validator 2026-12-27]
+- `startingItems` left on `Skill` is only an unknown-field warning on every branch: the items are lost without an error. [validator 2026-12-27]
 - `attribute` is case-sensitive and must exist in `attributeSettings.attributeNames`. [tested prod v38 2026-12-09] [retest due]
 - A premade has no `skills` field; give skills through traits (`Trait.skills`). [tested prod v38 2026-12-09] [retest due]
 - The effect and condition take the skill **id**. [tested prod v38 2026-12-09] [retest due]
@@ -69,7 +69,7 @@ Not tested yet: `type` effect on difficulty bonuses; `newSkillGenerationEnabled`
 ### Branch notes
 
 - Layout: all three branches use this layout: prod at compatibility revision 24, beta at 30, alpha at 32 (checked 2026-12-26). [validator 2026-12-26]
-- An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-26]
+- An untrained check includes the attribute modifier (Prod Sep 28); skill checks are called more consistently (Prod Nov 17); on alpha a failed action evaluation retries once, then a medium-difficulty check (Nov 13). [validator 2026-12-27]
 
 Evidence:
 - Validator: empty Skill and 107 skill-check cases, Dec 8, 2026, all branches; blank-world skeleton; survey 250 records.

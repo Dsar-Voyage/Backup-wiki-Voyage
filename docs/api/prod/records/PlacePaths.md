@@ -1,6 +1,6 @@
 # Companion component `PlacePaths` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -10,7 +10,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 
 - `initialGameState.entities.<areaId>.components.PlacePaths`, on Area entities (not on locations). [official]
 - Survey: 1,976 records, one per area (prod has 1,977 `paths` lists; the counts are close, not identical). [survey]
-- The starter world's two areas point at each other. [validator 2026-12-26]
+- The starter world's two areas point at each other. [validator 2026-12-27]
 - In play the Party entity carries a `nearbyPaths` list built from the current area's paths (see How it works in play). [tested alpha v39 2026-12-09] [retest due]
 
 ## Shape
@@ -21,7 +21,7 @@ Example (a market square with paths to two areas of its own town and to the land
 "PlacePaths": { "placeIds": ["zqare012", "zqare013", "zqare021"] }
 ```
 
-A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-26]
+A dead end, `"PlacePaths": { "placeIds": [] }`, validated in the same world. [validator 2026-12-27]
 
 ## How it works in play
 

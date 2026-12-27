@@ -1,6 +1,6 @@
 # Companion component `FactionPresence` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -9,7 +9,7 @@ Rides on another record rather than standing alone. From https://dsar-voyage.git
 ## Where it lives
 
 - `initialGameState.entities.<placeId>.components.FactionPresence`. [official]
-- Validated on a region, a location and an area. Survey: 385 records (prod shows 273 region lists + 316 location lists; the alpha count is lower, and why is not documented). [validator 2026-12-26]
+- Validated on a region, a location and an area. Survey: 385 records (prod shows 273 region lists + 316 location lists; the alpha count is lower, and why is not documented). [validator 2026-12-27]
 - Points at `Faction` entities by id. [official]
 
 ## Shape
@@ -33,7 +33,7 @@ Not tested yet: a faction linked only through `FactionPresence` (no NPC link), a
 
 ## Pitfalls
 
-- A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component. [validator 2026-12-26]
+- A `factions` list inside `Region` on alpha failed with "Expecting EmptyPlaceRole". Use this component. [validator 2026-12-27]
 - A bad faction id is only a warning on every branch (2026-12-23), so a typo publishes. It was an error on v39 until late December 2026. [validator 2026-12-23]
 - Use ids, not names. [tested alpha v39 2026-12-09] [retest due]
 

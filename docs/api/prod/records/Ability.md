@@ -1,6 +1,6 @@
 # Record `Ability` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## Ability
 
@@ -46,7 +46,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-26]
+`tier` and `tierId` on an Ability are unknown-field warnings (tiers live in `combatSettings`). [validator 2026-12-27]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-25): [validator 2026-12-25]
 
@@ -79,7 +79,7 @@ Not tested yet: tier assignment of AI-learned abilities, `player-abilities` thro
 
 ### Pitfalls
 
-- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Ability requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "Ability requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-27]
 - The alpha notes ask creators who already published a world with abilities to republish it, so its moderation approval matches the updated records (Alpha December 17; not tested). [tested alpha]
 - Requirement `variable` must be an id (skill, resource, trait) or attribute name. [tested prod v38 2026-12-09] [retest due]
 - Remove obsolete cost fields from generated abilities (Prod Aug 20 fix). [tested prod]

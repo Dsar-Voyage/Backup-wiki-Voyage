@@ -1,6 +1,6 @@
 # Record `PremadeCharacter` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## PremadeCharacter
 
@@ -51,7 +51,7 @@ Starter example (validated with the starter world) [validator]:
 
 **Prod (revision 24) and beta (revision 30)**
 
-`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-26]
+`level`, `skills` and `portraits` on a premade are unknown-field warnings. [validator 2026-12-27]
 
 Example (validated at draft and publish on prod and beta, 0 errors, 0 warnings, again on 2026-12-25): [validator 2026-12-25]
 
@@ -109,15 +109,15 @@ Not tested yet: voices on premades. [not yet tested]
 
 - Add the premade's traits first: a save with new traits and a premade listing them under temporary keys failed with 400 "Create the entity first". Save traits, read back ids, then add the premade. The official guide says keys that are already valid 8-character ids are kept; we have not tested whether that avoids this case. [tested prod v38 2026-12-09] [retest due]
 - `traits` links are unchecked on every branch, and `replacesNpc` on prod and beta; verify by hand. Alpha warns about a bad `replacesNpc`: ""nope" does not exist. Choose an existing NPC or remove this reference." [tested prod v38 2026-12-09] [retest due]
-- An unknown name in `attributes` draws no diagnostic on any branch. [validator 2026-12-26]
-- **On alpha the old layout validates with only unknown-field warnings**, and a missing `Name` or `Description` draws no message. Read the warnings, or a premade can lose its name, picture and voice. [validator 2026-12-26]
-- On alpha `Portrait.portraits` fails with `spatial-edit` ("Portrait.portraits is managed by the game for this entity."); only the framing fields are yours to set. `Voice`, `Appearance`, `Level` and `Secrets` on a prod or beta premade draw no message, but the agent guides there do not list them: use the fields inside `PremadeCharacter`. [validator 2026-12-26]
-- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-26]
+- An unknown name in `attributes` draws no diagnostic on any branch. [validator 2026-12-27]
+- **On alpha the old layout validates with only unknown-field warnings**, and a missing `Name` or `Description` draws no message. Read the warnings, or a premade can lose its name, picture and voice. [validator 2026-12-27]
+- On alpha `Portrait.portraits` fails with `spatial-edit` ("Portrait.portraits is managed by the game for this entity."); only the framing fields are yours to set. `Voice`, `Appearance`, `Level` and `Secrets` on a prod or beta premade draw no message, but the agent guides there do not list them: use the fields inside `PremadeCharacter`. [validator 2026-12-27]
+- Premade attributes above `maxStartingAttribute` fail at draft and publish. [validator 2026-12-27]
 - Give a premade its skills through its traits. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
-- prod (revision 24) and beta (revision 30): every field inside `PremadeCharacter`. [validator 2026-12-26]
+- prod (revision 24) and beta (revision 30): every field inside `PremadeCharacter`. [validator 2026-12-27]
 - alpha (revision 32, seen 2026-12-24): shared components. No patch note imported. Rollout: premade-character-components. [patch note, untested]
 
 Evidence:

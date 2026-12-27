@@ -1,6 +1,6 @@
 # Record `StoryStart` (prod)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch prod, host https://api.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## StoryStart
 
@@ -69,7 +69,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-Fields without a component name are in `StoryStart`. [validator 2026-12-26]
+Fields without a component name are in `StoryStart`. [validator 2026-12-27]
 
 A story start holds up to 8,000 characters at publish, 12,000 in a draft, counted over the whole record as compact JSON, with the `Description` text included (`game-state.limit.story-start`); up to 101 starts. The name `Write Your Own` is reserved. Names in the `storyStart` text are placed into the start area before any trigger runs (field notes, v37). [tested v37] [retest due]
 
@@ -108,8 +108,8 @@ Not tested yet: `isDefault` on the setup screen; `authoredOpening.text` without 
 
 ### Pitfalls
 
-- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "StoryStart requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-26]
-- `startingItems` left on `StoryStart` is only an unknown-field warning on every branch, so the items are lost without an error. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "StoryStart requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-27]
+- `startingItems` left on `StoryStart` is only an unknown-field warning on every branch, so the items are lost without an error. [validator 2026-12-27]
 - Broken ids in `locations`, `locationAreas`, `startingQuests`, `startingItems` are warnings only. [tested prod v38 2026-12-09] [retest due]
 - If every location in a start is hidden, warning `game-state.invariant.invalid-choice`: it becomes hidden after the party leaves unless a trigger reveals it. Field notes: set hidden state with triggers on the first turn. [tested prod v38 2026-12-09] [retest due]
 - The whole record counts toward 8,000 characters at publish. [tested prod v38 2026-12-09] [retest due]

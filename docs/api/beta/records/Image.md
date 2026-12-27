@@ -1,6 +1,6 @@
 # Companion component `Image` (beta)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -20,7 +20,7 @@ Places do not use it; their pictures are in SceneImages. For an item, upload the
 
 ## Shape
 
-For an item, add `"Image": { "url": "<address from the upload>" }` to the entity. The example below without its picture, and the same item with one, both validated. [validator 2026-12-26]
+For an item, add `"Image": { "url": "<address from the upload>" }` to the entity. The example below without its picture, and the same item with one, both validated. [validator 2026-12-27]
 
 Example (validated on beta and alpha at draft and publish, 0 errors, 0 warnings, 2026-12-25; it fails on prod): [validator 2026-12-25]
 
@@ -45,17 +45,17 @@ Not tested yet in this component form. What the same value did in the old field 
 
 ## Pitfalls
 
-- The empty component fails: "Expecting string at ... Image.url but instead got: undefined". For no picture, leave the component out. [validator 2026-12-26]
-- The validator does not check the address on an item: `https://example.com/a.png` passed in a draft. An address that did not come from an upload may still fail later. [validator 2026-12-26]
-- `imageUrl` left on `ItemDefinition` is only an unknown-field warning, so an item can lose its picture without an error. [validator 2026-12-26]
-- On a trait or a location it fails with `game-state.invariant.spatial-edit`: "Scenery is managed by the game." Beta gives the same error for a premade character. [validator 2026-12-26]
+- The empty component fails: "Expecting string at ... Image.url but instead got: undefined". For no picture, leave the component out. [validator 2026-12-27]
+- The validator does not check the address on an item: `https://example.com/a.png` passed in a draft. An address that did not come from an upload may still fail later. [validator 2026-12-27]
+- `imageUrl` left on `ItemDefinition` is only an unknown-field warning, so an item can lose its picture without an error. [validator 2026-12-27]
+- On a trait or a location it fails with `game-state.invariant.spatial-edit`: "Scenery is managed by the game." Beta gives the same error for a premade character. [validator 2026-12-27]
 
 ## Branch notes
 
 - alpha: since compatibility revision 28 (December 21, 2026); the same at revision 32 on 2026-12-25. [validator 2026-12-25]
 - beta: seen at revision 30 on 2026-12-24, with no beta patch note imported. Every item answer matched alpha's on 2026-12-25. [patch note, untested]
-- prod (revision 24): not on item definitions yet. The value is still a field of `ItemDefinition`. `Image` on an NPC or a premade fails there with "Scenery is managed by the game."; use the old fields. [validator 2026-12-26]
-- Rollout: item-shared-components. [validator 2026-12-26]
+- prod (revision 24): not on item definitions yet. The value is still a field of `ItemDefinition`. `Image` on an NPC or a premade fails there with "Scenery is managed by the game."; use the old fields. [validator 2026-12-27]
+- Rollout: item-shared-components. [validator 2026-12-27]
 
 Evidence:
 - `POST /validate`, Dec 25, 2026 UTC, nothing saved, each branch at its own revision: prod v39.24, beta v39.30, alpha v39.32 (`record_probes_1225.py`, `record_probes2_1225.py` and their per-branch result files, kept with the wiki tools).

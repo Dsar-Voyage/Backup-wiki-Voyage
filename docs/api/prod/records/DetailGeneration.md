@@ -1,6 +1,6 @@
 # Companion component `DetailGeneration` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -39,14 +39,14 @@ Not tested yet: a controlled test (two identical locations, one `simple` and one
 
 ## Pitfalls
 
-- Do not copy the old `detailType` onto a faction: the alpha notes call it obsolete (Alpha, Sep 21) and on alpha it is an error on `Faction`; on prod and beta it is an unknown-field warning. [validator 2026-12-26]
+- Do not copy the old `detailType` onto a faction: the alpha notes call it obsolete (Alpha, Sep 21) and on alpha it is an error on `Faction`; on prod and beta it is an unknown-field warning. [validator 2026-12-27]
 - `Quest.detailType` is a different field (`basic` or `detailed`, required on every quest). Do not mix the two value sets. [tested alpha v39 2026-12-09] [retest due]
 - A `complex` location may grow areas you did not write, with names borrowed from nearby places. If a location must keep only its authored areas, try `simple` and check the area list after a few turns. [tested alpha v39 2026-12-09] [retest due]
 
 ## Branch notes
 
 - prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; revision 24 on 2026-12-24): on locations, optional; the same answers as beta and alpha. [patch note, untested]
-- beta since December 9 and alpha since revision 2: this component. Before their v39 updates, prod and beta kept both fields directly on `Location`. [validator 2026-12-26]
+- beta since December 9 and alpha since revision 2: this component. Before their v39 updates, prod and beta kept both fields directly on `Location`. [validator 2026-12-27]
 - NPCs: alpha since revision 30 (December 22) and beta at revision 30 (seen 2026-12-24) keep `NPC.detailType` here. `complexityType` on an NPC fails: "DetailGeneration.complexityType is managed by the game for this entity." [validator 2026-12-24]
 
 Evidence:

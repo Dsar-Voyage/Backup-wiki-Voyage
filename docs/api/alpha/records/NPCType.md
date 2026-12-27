@@ -1,6 +1,6 @@
 # Record `NPCType` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## NPCType
 
@@ -37,7 +37,7 @@ Starter example (validated with the starter world) [validator]:
 
 ### Shape
 
-`tier`, `level`, `faction`, `initialRelationship`, `basicInfo`, `hiddenInfo`, `gender`, `visualDescription`, `personality`, `damageModifier`, `damageReductionModifier` on `NPCType` all drew `game-state.schema.unknown-field` on every branch. [validator 2026-12-26]
+`tier`, `level`, `faction`, `initialRelationship`, `basicInfo`, `hiddenInfo`, `gender`, `visualDescription`, `personality`, `damageModifier`, `damageReductionModifier` on `NPCType` all drew `game-state.schema.unknown-field` on every branch. [validator 2026-12-27]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-25): [validator 2026-12-25]
 
@@ -64,10 +64,10 @@ Not tested yet: damage effect of `vulnerabilities`/`resistances`/`immunities` va
 
 ### Pitfalls
 
-- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "NPCType requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-26]
-- Damage lists left on `NPCType` are only unknown-field warnings on every branch, so the damage profile is lost without an error. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha.** On prod a record with no `Name` or no `Description` fails (`game-state.entity.invariant`, "NPCType requires Name."), and so does the old layout. On beta (revision 30) and alpha (revision 32) both validate, the old fields with only unknown-field warnings, so a name can be lost without an error. [validator 2026-12-27]
+- Damage lists left on `NPCType` are only unknown-field warnings on every branch, so the damage profile is lost without an error. [validator 2026-12-27]
 - Keep `successBonus` on `NPCType`. Beta and alpha also accept a `CombatModifiers` component here with no message, but no agent guide lists it for this type, and prod refuses it ("Unknown component: CombatModifiers"). [official]
-- `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id. [validator 2026-12-26]
+- `NPC.type` with a name (`"Townsfolk"`) draws `game-state.invariant.invalid-reference` and lists the allowed ids. Use the id. [validator 2026-12-27]
 - `npc-type` condition with a name warns `references missing npc-types`; use the id. [not yet tested]
 - No effect changes an NPC's type. [not yet tested]
 - On converted v38 worlds an NPC and an NPC type with the same name got generated ids; link by id. [not yet tested]

@@ -1,6 +1,6 @@
 # Companion component `Name` (alpha)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -35,17 +35,17 @@ Not tested yet: a same-name area typed from a third location (neither of the two
 
 ## Pitfalls
 
-- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-26]
-- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-26]
+- The empty component fails: a place role "requires Name" (`game-state.entity.invariant`). [validator 2026-12-27]
+- Do not use a place's name where an id is expected. Reference fields want ids; a name gives an invalid-reference warning or error. [validator 2026-12-27]
 - Same-name areas: on alpha v39 the area in the party's current location won (2 of 2 turns). The older field notes note (v37, prod) saw a trip by name land in another location's same-name area. Give areas distinct names when a player might name one from elsewhere. [tested alpha v39]
 
 ## Branch notes
 
 - prod, document v39 (since the December 15, 2026 patch notes, 2.67.3; revision 24 on 2026-12-24): required on every realm, region, location, area and faction. The survey through prod has 13,246 `Name` records, including traits, abilities, triggers, quests, lore, voices and narrative events. [patch note, untested]
-- **Prod is stricter than beta and alpha here.** On prod a place or faction without `Name` fails (`game-state.entity.invariant`, "Location requires Name."). Beta (revision 30) and alpha (revision 32) accept it with no message, so a missing name can slip through there. [validator 2026-12-26]
+- **Prod is stricter than beta and alpha here.** On prod a place or faction without `Name` fails (`game-state.entity.invariant`, "Location requires Name."). Beta (revision 30) and alpha (revision 32) accept it with no message, so a missing name can slip through there. [validator 2026-12-27]
 - beta (revision 30, seen 2026-12-24) and alpha (since revision 30, December 22): also on NPCs. Rollout: npc-shared-components. [validator 2026-12-24]
 - beta, document v39 compatibility revision 4 (since the Beta December 9, 2026 patch notes, 2.65.0; revision 4 seen 2026-12-10, alpha stays at revision 3): separate `Name` component on places and factions, as on alpha. beta's agent guide and OpenAPI contract are identical to alpha's, and the field survey of 2 real worlds read through beta gives the same field names and counts as alpha's (refresh 2026-12-10). Live play on beta: not tested yet (no beta test world). Rollout: place-parents-v39. [tested beta v39 2026-12-10] [retest due]
-- alpha: separate `Name` component (`name`). [validator 2026-12-26]
+- alpha: separate `Name` component (`name`). [validator 2026-12-27]
 - prod before 2026-12-15, and beta before 2026-12-09: the name is `name` inside each record's own component (`Region.name`, `Location.name`, `Area.name`, `Faction.name`, ...). There is no `Name` component. [validator 2026-12-15]
 - Still inside the record: on prod `NPC.name`, `ItemDefinition.name` and `PremadeCharacter.name`; on beta `PremadeCharacter.name`. Alpha moved premades too (revision 32, seen 2026-12-24; rollout premade-character-components). [validator 2026-12-24]
 

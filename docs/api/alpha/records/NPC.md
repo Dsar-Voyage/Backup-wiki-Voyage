@@ -1,6 +1,6 @@
 # Record `NPC` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## NPC
 
@@ -81,7 +81,7 @@ Starter example (validated with the starter world) [validator]:
 
 **Prod layout**
 
-The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-26]
+The old `relationship` field fails with `runtime-only-field`: remove it from records copied out of a played save. [validator 2026-12-27]
 
 Example (starter NPC with a starting relationship, validated at draft and publish on prod revision 24, 0 errors, 0 warnings, 2026-12-24): [validator 2026-12-24]
 
@@ -105,7 +105,7 @@ Example (starter NPC with a starting relationship, validated at draft and publis
 
 **Beta and alpha layout**
 
-`type`, `properName`, `gender`, `personality` and `aliases` stay on `NPC`. Each component has its own doc: `Placement` record, `Level` record, `Health` record, `NPCScaling` record, `CombatModifiers` record, `RelationshipDefaults` record. [validator 2026-12-26]
+`type`, `properName`, `gender`, `personality` and `aliases` stay on `NPC`. Each component has its own doc: `Placement` record, `Level` record, `Health` record, `NPCScaling` record, `CombatModifiers` record, `RelationshipDefaults` record. [validator 2026-12-27]
 
 Example (validated on beta revision 30 and alpha revision 32, draft and publish, 0 errors, 0 warnings, 2026-12-24): [validator 2026-12-24]
 
@@ -127,7 +127,7 @@ Example (validated on beta revision 30 and alpha revision 32, draft and publish,
 }
 ```
 
-A bad faction or place id is a warning, a bad tier or a relationship above 100 is an error, as on prod. [validator 2026-12-26]
+A bad faction or place id is a warning, a bad tier or a relationship above 100 is an error, as on prod. [validator 2026-12-27]
 
 ### How it works in play
 
@@ -151,16 +151,16 @@ Not tested yet: in-game Studio changing tier (patch notes Alpha Nov 18, Prod Nov
 - Placement alone does not put an NPC on the scene strip; use `npc-placement` `moveHere` or have the story name them. [tested prod v38 2026-12-09] [retest due]
 - A trigger note that describes looks without a name creates a stand-in NPC card; give names only. [tested prod v38 2026-12-09] [retest due]
 - Records sharing a near-identical name were once matched wrong by description (Oct 2026, pre-v38); keep same-name records clearly different. [tested v38 2026-10] [retest due]
-- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-26]
+- Link fields take ids; names draw `invalid-reference` warnings. [validator 2026-12-27]
 - Private chat leaks `hiddenInfo`; keep must-stay-secret facts in narrator-only trigger notes. [tested prod v38 2026-12-09] [retest due]
-- **On beta and alpha, old fields can vanish without an error.** `NPC.name` fails ("Move the NPC display name from components.NPC.name to components.Name.name."), but `basicInfo`, `currentLocation`, `faction` and the rest only draw unknown-field warnings. Read the warnings. [validator 2026-12-26]
-- **Validate with the host's own `compatibilityRevision`.** A document that declares an older revision is converted before the check, so an old-layout NPC marked revision 24 passes on beta and alpha with no message. See Building and saving a world through the Creator API. [validator 2026-12-26]
+- **On beta and alpha, old fields can vanish without an error.** `NPC.name` fails ("Move the NPC display name from components.NPC.name to components.Name.name."), but `basicInfo`, `currentLocation`, `faction` and the rest only draw unknown-field warnings. Read the warnings. [validator 2026-12-27]
+- **Validate with the host's own `compatibilityRevision`.** A document that declares an older revision is converted before the check, so an old-layout NPC marked revision 24 passes on beta and alpha with no message. See Building and saving a world through the Creator API. [validator 2026-12-27]
 
 ### Branch notes
 
-- prod v39.24: fields inside `NPC`. The new layout fails there: "Unknown component: Placement", "Unknown component: NPCScaling", and `factionId` is an unknown field. [validator 2026-12-26]
+- prod v39.24: fields inside `NPC`. The new layout fails there: "Unknown component: Placement", "Unknown component: NPCScaling", and `factionId` is an unknown field. [validator 2026-12-27]
 - alpha since revision 30 (December 22, 2026) and beta at revision 30 (seen 2026-12-24): shared components. Rollout: npc-shared-components. [validator 2026-12-24]
-- Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-26]
+- Alpha-only notes (untested): NPCs that take damage before appearing use the correct max health (Nov 30); same-name NPCs stay distinct (Nov 20). [validator 2026-12-27]
 
 Evidence:
 - Live play on a private alpha test world (engine v39, rev 3), Dec 9, 2026: two story-introduced NPCs read in the State Editor (level from place range, HP, tier, `needsDetailGeneration`).

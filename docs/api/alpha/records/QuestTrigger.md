@@ -1,6 +1,6 @@
 # Record `QuestTrigger` (alpha)
 
-From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
+From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC. Branch alpha, host https://api-alpha.aidungeon.com/creator/v1. Tags name the evidence: [tested ...] live play, [validator ...] the official validator, [official] Voyage’s own documents, [patch note, untested], [survey], [not yet tested]. The whole branch: voyage-bible.md in this branch’s api folder.
 
 ## QuestTrigger
 
@@ -21,9 +21,9 @@ A quest trigger is a rule that moves a quest forward: conditions on one side, ef
 
 ### Shape
 
-To finish an objective, add `{ "type": "quest-objective-complete", "questId": "...", "objectiveId": "..." }` to `effects` (see `quest-objective-complete` effect). [validator 2026-12-26]
+To finish an objective, add `{ "type": "quest-objective-complete", "questId": "...", "objectiveId": "..." }` to `effects` (see `quest-objective-complete` effect). [validator 2026-12-27]
 
-The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-26]
+The validator's condition list for quest triggers is cut off in its answer, so not every accepted condition is known. [validator 2026-12-27]
 
 Example (validated at draft and publish on prod, beta and alpha, 0 errors, 0 warnings, 2026-12-26): [validator 2026-12-26]
 
@@ -57,16 +57,16 @@ Tested as a record once (round 6, below). The effects it carries (`quest-accept`
 
 ### Pitfalls
 
-- **Prod is stricter than beta and alpha.** On prod (revision 24) a quest trigger without its name component, or in the old layout, fails: `game-state.entity.invariant`, "QuestTrigger requires Name.". On beta (revision 30) and alpha (revision 32) both validate, the old field with only an unknown-field warning, so a name can be lost without an error. [validator 2026-12-26]
-- Missing `Template` fails as an unowned entity. [validator 2026-12-26]
-- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-26]
+- **Prod is stricter than beta and alpha.** On prod (revision 24) a quest trigger without its name component, or in the old layout, fails: `game-state.entity.invariant`, "QuestTrigger requires Name.". On beta (revision 30) and alpha (revision 32) both validate, the old field with only an unknown-field warning, so a name can be lost without an error. [validator 2026-12-27]
+- Missing `Template` fails as an unowned entity. [validator 2026-12-27]
+- A missing `questId` or `objectiveId` is a warning (`invalid-reference`). [validator 2026-12-27]
 - Compare the quest triggers you wrote with the saved ones after every save: the server can rewrite quest-progress triggers (a new quest gets generated `questTriggers`; field notes note, v36/v37). [tested prod v38 2026-12-09] [retest due]
 - Saving from an older layout once stored quest triggers empty. [tested prod v38 2026-12-09] [retest due]
 
 ### Branch notes
 
 - Layout: all three branches use this layout: prod at compatibility revision 24, beta at 30, alpha at 32 (checked 2026-12-26). [validator 2026-12-26]
-- Conditions and effects: same on all branches. [validator 2026-12-26]
+- Conditions and effects: same on all branches. [validator 2026-12-27]
 
 Evidence:
 - Validator: empty QuestTrigger, condition and effect lists, Dec 8, 2026; survey 505 records.

@@ -1,6 +1,6 @@
 # Companion component `NPCLevelRange` (prod)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-26 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2026-12-27 UTC.
 
 ## What it is
 
@@ -35,8 +35,8 @@ Not tested yet: NPCs from random encounters; whether generated levels spread ove
 ## Pitfalls
 
 - It is not an NPC field. NPC `level` lives in the NPC record, and authored NPCs keep their own `level`. [tested prod v38 2026-12-09] [retest due]
-- 0, negative and fractional levels fail: "NPC level range must use positive whole numbers." (`game-state.invariant.npc-level-range-number`). `min` above `max` fails with `npc-level-range-order`. A missing `min` or `max` fails too. Equal values validate. [validator 2026-12-26]
-- On a realm, area or faction it fails with `spatial-edit`: "NPCLevelRange.min is managed by the game for this entity." [validator 2026-12-26]
+- 0, negative and fractional levels fail: "NPC level range must use positive whole numbers." (`game-state.invariant.npc-level-range-number`). `min` above `max` fails with `npc-level-range-order`. A missing `min` or `max` fails too. Equal values validate. [validator 2026-12-27]
+- On a realm, area or faction it fails with `spatial-edit`: "NPCLevelRange.min is managed by the game for this entity." [validator 2026-12-27]
 - A location range overrides its region's range for NPCs created there. A high range on one location puts much stronger strangers in that spot than the map's region label suggests (40 inside a "Lvl 7-9" region). [tested prod v38 2026-12-09] [retest due]
 
 ## Branch notes
