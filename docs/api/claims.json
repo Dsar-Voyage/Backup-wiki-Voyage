@@ -9,7 +9,7 @@
   "counts": {
     "tested": 2753,
     "validator": 3647,
-    "official": 1019,
+    "official": 1020,
     "patch": 357,
     "survey": 195,
     "untested": 536
@@ -33561,6 +33561,17 @@
       "page": "articles/trailers-and-videos.html",
       "item": "trailers-and-videos",
       "section": "Evidence",
+      "text": "Official OpenAPI (/trailer/quote, /trailer/renders, /story-videos, /images/video-frame) and agent guide sections Story Start and Narrative Event videos and Generate a world trailer or story video, compared with the live copies 2026-12-28 (identical on all three branches)",
+      "evidence": "official",
+      "date": "2026-12-28",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/trailers-and-videos.html",
+      "item": "trailers-and-videos",
+      "section": "Evidence",
       "text": "Blank world and field survey on each branch: no trailer or video field",
       "evidence": "survey",
       "date": null,
@@ -33572,9 +33583,9 @@
       "page": "articles/trailers-and-videos.html",
       "item": "trailers-and-videos",
       "section": "Evidence",
-      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production October 19 to December 5, Beta October 12 to December 4, Alpha September 17 to December 3, 2026",
+      "text": "Voyage patch notes stored verbatim in this wiki's changelog: Production October 19 to December 5, Beta October 12 to December 4, Alpha September 17 to December 3, 2026; Alpha December 17 to 22, Beta December 21 and Production December 22, 2026 (generated trailers and story videos)",
       "evidence": "patch",
-      "date": "2026-12-03",
+      "date": "2026-12-22",
       "branch": null,
       "engine": null,
       "retest_due": false
