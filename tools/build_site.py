@@ -523,7 +523,7 @@ MESSAGE_NOTES = {
                                               'story-starts'),
     'game-state.limit.trigger-condition-count': ('A trigger has more than 5 conditions. Checked at publish only, so the draft still saves.',
                                                  'Split the trigger, or move the extra checks into a script.', 'limits'),
-    'game-state.limit.trigger-size': ('One trigger record is over 10,000 characters. Checked at publish only, so the draft still saves.',
+    'game-state.limit.trigger-size': ('One trigger or quest trigger is over 10,000 characters, counted as compact JSON with its name. Checked at publish only, so the draft still saves.',
                                       'Split the trigger or shorten its scripts and text.', 'limits'),
     'game-state.limit.ai-instruction': ('One AI instruction section is too long: 5,000 characters at publish and 7,500 at draft (8,000 and 12,000 in '
                                         '<code>generateNPCIntents</code>). The message names the section and the task.',
@@ -2746,8 +2746,17 @@ class Site:
                     found[name] = values
         return found
 
+    def any_branch(self, specs, kind):
+        """{type: (branch, spec)}: prod's spec when prod accepts the type, else the first branch that does."""
+        known = {}
+        for b in BRANCHES:
+            for t, spec in specs.get(b, {}).get(kind, {}).items():
+                known.setdefault(t, (b, spec))
+        return known
+
     def trigger_groups(self, page, specs, kind, groups):
-        """One table per group of condition or effect types (prod shapes), with branch differences; returns the API rows."""
+        """One table per group of condition or effect types, with branch differences; returns the API rows. Shapes are
+        prod's; a type prod does not have yet shows the shape of the first branch that accepts it, labelled."""
         def field_cell(fields):
             names = [f for f in fields if f['name'] not in ('operator', 'value')]
             return '<br>'.join('<code>' + esc(f['name']) + '</code> ' + (' '.join('<code>' + esc(o) + '</code>' for o in f['options']) if f['options'] else esc(f['kind'])) +
@@ -2776,34 +2785,36 @@ class Site:
                 note = '<span class="small muted">Valid; warns until the id is one of your records.</span>'
             return '<code class="cond-example">' + esc(json.dumps(ex, ensure_ascii=False)) + '</code>' + note
 
-        prod = specs['prod'][kind]
+        known = self.any_branch(specs, kind)
         api = []
         for title, anchor, types, about in groups:
             rows = []
             for t in types:
-                if t not in prod:
+                if t not in known:
                     continue
-                if not prod[t]['variants']:  # the validator cut the shape short: show its words as given
-                    detail = 'prod/' + kind + '/' + t + '.html'
-                    rows.append(['<code id="' + kind[0] + '-' + esc(t) + '">' + esc(t) + '</code>' + ('<br><span class="small">' + page.a(detail, 'Details and evidence') + '</span>' if detail in self.planned else ''),
-                                 '<code class="cond-example">' + esc(prod[t]['raw'][0] if prod[t]['raw'] else '') + '</code><span class="small muted">The validator cuts this shape short.</span>',
+                home, spec = known[t]
+                has = [b for b in BRANCHES if t in specs.get(b, {}).get(kind, {})]
+                only = '' if home == 'prod' else '<br><span class="small muted">' + esc(' and '.join(has)) + ' only, not on prod</span>'
+                detail = home + '/' + kind + '/' + t + '.html'
+                if not spec['variants']:  # the validator cut the shape short: show its words as given
+                    rows.append(['<code id="' + kind[0] + '-' + esc(t) + '">' + esc(t) + '</code>' + ('<br><span class="small">' + page.a(detail, 'Details and evidence') + '</span>' if detail in self.planned else '') + only,
+                                 '<code class="cond-example">' + esc(spec['raw'][0] if spec['raw'] else '') + '</code><span class="small muted">The validator cuts this shape short.</span>',
                                  '', '', ''])
                     continue
-                for vi, variant in enumerate(prod[t]['variants']):
-                    diff = [b for b in BRANCHES if b != 'prod' and
-                            [v['fields'] for v in specs.get(b, {}).get(kind, {}).get(t, {}).get('variants', [])] != [v['fields'] for v in prod[t]['variants']]]
-                    done = COMPLETIONS.get((kind, t)) if prod[t].get('completed') else None
+                for vi, variant in enumerate(spec['variants']):
+                    diff = [b for b in (BRANCHES if home == 'prod' else has) if b != home and
+                            [v['fields'] for v in specs.get(b, {}).get(kind, {}).get(t, {}).get('variants', [])] != [v['fields'] for v in spec['variants']]]
+                    done = COMPLETIONS.get((kind, t)) if spec.get('completed') else None
                     done_note = ('<br><span class="small muted">The validator cuts its own answer short; this shape was rebuilt from field-by-field probes, '
                                  'rechecked on every refresh. ' + done[2] + '</span>') if done and vi == 0 else ''
-                    detail = 'prod/' + kind + '/' + t + '.html'
                     name_cell = ('<code id="' + kind[0] + '-' + esc(t) + '">' if vi == 0 else '<code>') + esc(t) + '</code>'
                     if detail in self.planned:
                         name_cell = page.a(detail, '', 'type-link').replace('></a>', '>' + name_cell + '</a>') + ('<br><span class="small">' + page.a(detail, 'Details and evidence') + '</span>' if vi == 0 else '')
-                    rows.append([name_cell + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else '') + done_note,
+                    rows.append([name_cell + ('<br><span class="small muted">differs on ' + esc(', '.join(diff)) + '</span>' if diff else '') + (only if vi == 0 else '') + done_note,
                                  field_cell(variant['fields']), ops_cell(variant['fields']), value_cell_(variant['fields']), example_cell(variant)])
                     api.append({'type': t, 'group': title, 'fields': variant['fields'], 'example': variant.get('example'),
                                 'example_valid': variant.get('valid'), 'example_notes': variant['notes'],
-                                'branches': [b for b in BRANCHES if t in specs.get(b, {}).get(kind, {})]})
+                                'branches': has, 'shape_from': home})
             if not rows:
                 continue
             page.h(title, anchor)
@@ -2863,7 +2874,7 @@ class Site:
             ('Knowledge', 'knowledge', ['known-entity'], 'Whether the player knows a record, such as a location they have not been told about.'),
         ]
         placed = {t for _, _, ts, _ in groups for t in ts}
-        rest = sorted(t for t in prod if t not in placed)
+        rest = sorted(t for t in self.any_branch(specs, 'conditions') if t not in placed)
         if rest:
             groups.append(('Other', 'other', rest, ''))
 
@@ -2872,15 +2883,15 @@ class Site:
         page.add('<p>The validator checks the shape, and for many fields whether the id exists: a missing record gives the warning '
                  '<code>game-state.invariant.invalid-reference</code> (see ' + page.a('messages.html#game-state-invariant-invalid-reference', 'Validator messages') +
                  '). Surveyed real worlds use record ids in these fields, such as a Location id in <code>party-location</code> and a Quest id in <code>questId</code>.</p>')
-        rejected = specs['prod']['conditions_rejected']
+        rejected = [t for t in specs['prod']['conditions_rejected'] if t not in self.any_branch(specs, 'conditions')]
         page.h('Names that are not condition types', 'not-conditions')
         page.add('<p>These names were tried and the validator did not accept them as conditions on any branch. Some are effects (see ' +
                  page.a('effects.html', 'Trigger effects') + '); to test one of them inside a condition, read it from storage that a script or effect wrote.</p>')
         page.add('<p>' + ' '.join('<code>' + esc(t) + '</code>' for t in rejected) + '</p>')
         same = all(specs.get(b, {}).get('conditions', {}).keys() == prod.keys() for b in BRANCHES)
         page.add('<p class="small muted">' + ('The same ' + str(len(prod)) + ' types are accepted on all three branches.' if same else
-                                              'The accepted types differ between branches; see the “differs on” notes.') + '</p>')
-        self.write('api/conditions.json', {'note': 'Trigger condition types the validator accepts (prod), with fields, operators and an example '
+                                              'The accepted types differ between branches; see the “differs on” and “only” notes.') + '</p>')
+        self.write('api/conditions.json', {'note': 'Trigger condition types the validator accepts on any branch (see branches; shape_from names the branch the shape comes from), with fields, operators and an example '
                                                    'that was validated on its own. Probed by tools/probe_triggers.py.',
                                            'conditions': api, 'not_condition_types': rejected})
         page.evidence(['sources/' + b + '/examples/conditions.json' for b in BRANCHES] + ['tools/probe_triggers.py'],
@@ -2931,24 +2942,24 @@ class Site:
              'with any other id the validator rejects the world (<a href="' + esc(relative('messages.html#gameplay-music-trigger-track-missing', page.path)) +
              '"><code>gameplay-music.trigger-track-missing</code></a>). '
              'See ' + self.article_link(page, 'music-and-audio', 'Music and audio') + '.'),
-            ('Places and knowledge', 'places', ['known-entity', 'location-hidden', 'location-image', 'location-move'], ''),
+            ('Places and knowledge', 'places', ['known-entity', 'location-hidden', 'location-image', 'location-image-variant-set', 'location-image-variant-clear', 'location-move'], ''),
             ('Ending the game', 'ending', ['win-game', 'lose-game', 'end-game'],
              'The validator accepts these with no fields; <code>endScope</code> and <code>othersOutcome</code> are optional. What each does in play is not tested here.'),
         ]
         placed = {t for _, _, ts, _ in groups for t in ts}
-        rest = sorted(t for t in prod if t not in placed)
+        rest = sorted(t for t in self.any_branch(specs, 'effects') if t not in placed)
         if rest:
             groups.append(('Other', 'other', rest, ''))
         api = self.trigger_groups(page, specs, 'effects', groups)
-        rejected = specs['prod']['effects_rejected']
+        rejected = [t for t in specs['prod']['effects_rejected'] if t not in self.any_branch(specs, 'effects')]
         page.h('Names that are not effect types', 'not-effects')
         page.add('<p>These names were tried and the validator did not accept them as effects. Some are conditions; for the rest, '
                  'write a value to storage and let a script or another trigger act on it.</p>')
         page.add('<p>' + ' '.join('<code>' + esc(t) + '</code>' for t in rejected) + '</p>')
         same = all(specs.get(b, {}).get('effects', {}).keys() == prod.keys() for b in BRANCHES)
         page.add('<p class="small muted">' + ('The same ' + str(len(prod)) + ' types are accepted on all three branches.' if same else
-                                              'The accepted types differ between branches; see the “differs on” notes.') + '</p>')
-        self.write('api/effects.json', {'note': 'Trigger effect types the validator accepts (prod), with fields, operators and an example '
+                                              'The accepted types differ between branches; see the “differs on” and “only” notes.') + '</p>')
+        self.write('api/effects.json', {'note': 'Trigger effect types the validator accepts on any branch (see branches; shape_from names the branch the shape comes from), with fields, operators and an example '
                                                 'that was validated on its own. Probed by tools/probe_triggers.py.',
                                         'effects': api, 'not_effect_types': rejected})
         page.evidence(['sources/' + b + '/examples/effects.json' for b in BRANCHES] + ['tools/probe_triggers.py'],

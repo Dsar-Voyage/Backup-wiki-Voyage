@@ -1,5 +1,5 @@
 {
-  "note": "Trigger effect types the validator accepts (prod), with fields, operators and an example that was validated on its own. Probed by tools/probe_triggers.py.",
+  "note": "Trigger effect types the validator accepts on any branch (see branches; shape_from names the branch the shape comes from), with fields, operators and an example that was validated on its own. Probed by tools/probe_triggers.py.",
   "effects": [
     {
       "type": "story",
@@ -22,7 +22,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "write-boolean",
@@ -62,7 +63,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "write-number",
@@ -105,7 +107,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "write-string",
@@ -144,7 +147,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "write-array",
@@ -185,7 +189,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "day",
@@ -219,7 +224,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "time-of-day",
@@ -259,7 +265,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-location",
@@ -291,7 +298,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-area",
@@ -323,7 +331,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-region",
@@ -355,7 +364,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-realm",
@@ -387,7 +397,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-placement",
@@ -420,7 +431,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-placement",
@@ -466,7 +478,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-in-party",
@@ -506,7 +519,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-health",
@@ -549,7 +563,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-relationship",
@@ -592,7 +607,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-portrait",
@@ -631,7 +647,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-level",
@@ -674,7 +691,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-experience",
@@ -717,7 +735,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-skill",
@@ -767,7 +786,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-attribute",
@@ -817,7 +837,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-resource",
@@ -875,7 +896,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-traits",
@@ -918,7 +940,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-abilities",
@@ -960,7 +983,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "item-add",
@@ -999,7 +1023,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "item-remove",
@@ -1037,7 +1062,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-init",
@@ -1069,7 +1095,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-plan",
@@ -1101,7 +1128,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-accept",
@@ -1133,7 +1161,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-progress",
@@ -1156,7 +1185,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-objective-reveal",
@@ -1192,7 +1222,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-objective-complete",
@@ -1228,7 +1259,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-complete",
@@ -1251,7 +1283,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-next-step-set",
@@ -1291,7 +1324,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-next-step-clear",
@@ -1314,7 +1348,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-next-step-set",
@@ -1347,7 +1382,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-next-step-clear",
@@ -1362,7 +1398,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "narrative-event-start",
@@ -1391,7 +1428,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "music-track-set",
@@ -1414,7 +1452,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "music-track-clear",
@@ -1429,7 +1468,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "known-entity",
@@ -1469,7 +1509,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "location-hidden",
@@ -1509,7 +1550,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "location-image",
@@ -1554,7 +1596,46 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
+    },
+    {
+      "type": "location-image-variant-set",
+      "group": "Places and knowledge",
+      "fields": [
+        {
+          "name": "variantKey",
+          "kind": "string",
+          "options": [],
+          "optional": false
+        }
+      ],
+      "example": {
+        "type": "location-image-variant-set",
+        "variantKey": "night"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "beta",
+        "alpha"
+      ],
+      "shape_from": "beta"
+    },
+    {
+      "type": "location-image-variant-clear",
+      "group": "Places and knowledge",
+      "fields": [],
+      "example": {
+        "type": "location-image-variant-clear"
+      },
+      "example_valid": true,
+      "example_notes": [],
+      "branches": [
+        "beta",
+        "alpha"
+      ],
+      "shape_from": "beta"
     },
     {
       "type": "location-move",
@@ -1606,7 +1687,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "win-game",
@@ -1641,7 +1723,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "lose-game",
@@ -1676,7 +1759,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "end-game",
@@ -1711,7 +1795,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     }
   ],
   "not_effect_types": [

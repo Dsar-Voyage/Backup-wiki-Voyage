@@ -2085,7 +2085,7 @@
         "beta",
         "alpha"
       ],
-      "meaning": "One trigger record is over 10,000 characters. Checked at publish only, so the draft still saves.",
+      "meaning": "One trigger or quest trigger is over 10,000 characters, counted as compact JSON with its name. Checked at publish only, so the draft still saves.",
       "fix": "Split the trigger or shorten its scripts and text.",
       "article": "articles/limits.html",
       "messages": [

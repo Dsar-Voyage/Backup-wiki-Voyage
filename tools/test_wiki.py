@@ -359,6 +359,11 @@ class OutputTests(unittest.TestCase):
         bad = [e['type'] for e in eff['effects'] if e['example'] and not e['example_valid']]
         self.assertEqual(bad, [])  # every example validates (music-track-set uses the stock family Calm)
         self.assertIn('location-move', outputs['effects.html'])  # shown with its cut-short shape
+        specs = site.trigger_specs()
+        for kind, listed in (('conditions', types), ('effects', etypes)):  # a beta or alpha type is listed too, with its branch
+            self.assertEqual({t for b in specs for t in specs[b][kind]} - listed, set())
+        for e in eff['effects']:
+            self.assertEqual(e['shape_from'], 'prod' if 'prod' in e['branches'] else e['branches'][0])
         site.examples_page()
         self.assertIn('builder.html#ex-', outputs['examples.html'])
         site.script_check_page()

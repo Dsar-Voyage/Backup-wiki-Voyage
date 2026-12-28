@@ -4043,7 +4043,7 @@
             ],
             "example": {
               "type": "location-image-variant-set",
-              "variantKey": "x"
+              "variantKey": "night"
             }
           }
         ],
@@ -6647,7 +6647,7 @@
             ],
             "example": {
               "type": "location-image-variant-set",
-              "variantKey": "x"
+              "variantKey": "night"
             }
           }
         ],

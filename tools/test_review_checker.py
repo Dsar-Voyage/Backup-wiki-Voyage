@@ -86,6 +86,21 @@ class ReviewCheckerTests(unittest.TestCase):
         return [f['rule'] for f in findings if severity is None or f['severity'] == severity]
 
     # ---- data from evidence ----
+    def test_trigger_length_counts_the_name_and_quest_triggers(self):
+        def world(kind, size, name):
+            w = base_world()
+            body = {'conditions': [], 'effects': [], 'script': ''}
+            body['script'] = 'x' * (size - len(json.dumps(body, separators=(',', ':'))))
+            w['initialGameState']['entities']['long0001'] = {'id': 'long0001', 'components': {
+                kind: body, 'Name': {'name': name}, 'Template': {}}}
+            return w
+        # The validator passed 9,980 + a 10-character name and failed 9,981 (publish, all branches, 2026-12-28).
+        cases = [(k, n) for k in ('TriggerDefinition', 'QuestTrigger') for n in (9980, 9981)]
+        results = self.run_checker(*[world(k, n, 'n' * 10) for k, n in cases])
+        for (kind, size), findings in zip(cases, results):
+            hits = [i for f in findings if f['rule'] == 'trigger-length' for i in f['items']]
+            self.assertEqual(len(hits), size - 9980, (kind, size, hits))
+
     def test_data_comes_from_the_probe_files(self):
         for b in ('prod', 'beta', 'alpha'):
             branch = self.data['branches'][b]

@@ -755,14 +755,23 @@
       if (!Array.isArray(t.conditions) || !Array.isArray(t.effects)) malformed.push(label(id));
       if (Array.isArray(t.effects) && t.effects.length > 10) manyEffects.push(label(id) + ' has ' + t.effects.length);
       if (Array.isArray(t.conditions) && t.conditions.length > 5) manyConditions.push(label(id) + ' has ' + t.conditions.length);
-      const size = JSON.stringify(t).length;
-      if (size > 10000) longTriggers.push(label(id) + ': about ' + size.toLocaleString('en-US') + ' characters');
       for (const [key, value] of Object.entries(t)) {
         if (/script/i.test(key) && typeof value === 'string' && value.trim()) {
           const lines = strayReturns(value);
           if (lines.length) returns.push(label(id) + ' · ' + code(key) + ' line ' + lines.slice(0, 3).join(', ') + (lines.length > 3 ? '…' : ''));
           if (t.recurring !== true && /\bskip\s*=\s*true\b/.test(codeOnly(value))) selfSkips.push(label(id) + ' · ' + code(key));
         }
+      }
+    }
+    // Length as the publish check counts it (POST /validate, all branches, 2026-12-28): the compact JSON of the definition
+    // with the record's name folded in. Quest triggers have the same limit.
+    for (const [list, kind] of [[triggers, 'TriggerDefinition'], [byComponent.QuestTrigger || [], 'QuestTrigger']]) {
+      for (const id of list) {
+        const comps = entities[id].components;
+        if (!isObject(comps[kind])) continue;
+        const name = isObject(comps.Name) && typeof comps.Name.name === 'string' ? { name: comps.Name.name } : {};
+        const size = JSON.stringify(Object.assign(name, comps[kind])).length;
+        if (size > 10000) longTriggers.push(label(id) + ': ' + size.toLocaleString('en-US') + ' characters');
       }
     }
     // npc-portrait effects anywhere in the world (triggers, quest triggers, event effects).
@@ -828,7 +837,7 @@
     if (manyConditions.length) add('warning', 'triggers', plural(manyConditions.length, 'trigger') + ' with more than 5 conditions',
       'Triggers take up to 5 typed conditions.', manyConditions);
     if (longTriggers.length) add('warning', 'trigger-length', plural(longTriggers.length, 'trigger') + ' over 10,000 characters',
-      'Triggers have a 10,000-character limit that the validator checks only at publish, so a long trigger can pass draft validation and fail when you publish. This check measures each trigger record as JSON; validate with ' + code('{"stage": "publish"}') + ' to confirm.', longTriggers);
+      'Triggers have a 10,000-character limit that the validator checks only at publish, so a long trigger can pass draft validation and fail when you publish. The count is the compact JSON of the trigger’s (or quest trigger’s) definition plus its name; validate with ' + code('{"stage": "publish"}') + ' to confirm.', longTriggers);
     if (selfSkips.length) add('warning', 'one-shot', plural(selfSkips.length, 'one-shot trigger') + ' whose script sets ' + code('skip = true'),
       'A non-recurring trigger whose script skipped itself was never counted as fired, so it ran every turn for the rest of the game. Make it recurring with a done flag set in the same run. This check reads the code without running it, so confirm each hit.', selfSkips);
     if (portraitLinks.length) add('error', 'portrait-url', plural(portraitLinks.length, 'portrait swap') + ' with a link the validator rejects',

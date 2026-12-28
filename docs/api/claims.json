@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3646,
+    "validator": 3647,
     "official": 1019,
     "patch": 357,
     "survey": 195,
@@ -36281,6 +36281,17 @@
       "text": "Our own POST /validate runs on the starter world, prod, beta and alpha, 2026-12-08: a trigger with 6 conditions and a trigger of 10,550 characters both pass the draft stage and fail the publish stage (game-state.limit.trigger-condition-count, game-state.limit.trigger-size)",
       "evidence": "validator",
       "date": "2026-12-08",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate, publish, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 33), 2026-12-28, nothing saved: the trigger size count at 10,000 and 10,001 with names of 5, 10 and 100 characters, on TriggerDefinition and QuestTrigger; same answers on all three branches",
+      "evidence": "validator",
+      "date": "2026-12-28",
       "branch": "prod",
       "engine": null,
       "retest_due": false

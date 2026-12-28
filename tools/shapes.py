@@ -123,7 +123,7 @@ FIELD_EXAMPLES = {
     'key': 'festivalOpened', 'resource': 'stamina', 'skill': 'athletics', 'attribute': 'strength',
     'location': 'loc00001', 'area': 'area0002', 'region': 'regn0001', 'objectiveId': 'obj1', 'trackId': 'Calm',
     'query': 'The party reaches the docks.', 'instruction': 'Bells ring across the harbor as the festival opens.',
-    'text': 'Find the harbor master.',
+    'text': 'Find the harbor master.', 'variantKey': 'night',
 }
 EXAMPLES = {
     'conditions': {

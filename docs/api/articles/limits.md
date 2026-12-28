@@ -2,13 +2,14 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2026-12-28
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
   - "Official agent guide and Creator API description, Dec 2026"
   - "Validator responses and live testing, Oct-Dec 2026"
   - "Our own POST /validate runs on the starter world, prod, beta and alpha, 2026-12-08: a trigger with 6 conditions and a trigger of 10,550 characters both pass the draft stage and fail the publish stage (game-state.limit.trigger-condition-count, game-state.limit.trigger-size)"
+  - "POST /validate, publish, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 33), 2026-12-28, nothing saved: the trigger size count at 10,000 and 10,001 with names of 5, 10 and 100 characters, on TriggerDefinition and QuestTrigger; same answers on all three branches"
   - "Test-save edit, Nov 2026: triggers past 10,000 characters were accepted by the save, then script writeback in play discarded that phase's trigger changes"
   - "Live play logs, Oct 2026: on busy turns, scripts placed late in a phase were skipped while earlier ones ran (the 500 ms figure itself comes from community documentation, not our measurement); a timing probe on a test world measured whole phases under 100 ms"
   - "Official agent guide for each branch, sections Direct music upload flow, Music generation, Trailer upload and removal, Mutation and failure rules, fetched 2026-12-08"
@@ -160,11 +161,13 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | --- | --- | --- |
 | Conditions per trigger | 5, checked only at publish (`game-state.limit.trigger-condition-count`) | Our validator test, 2026-12-08; [Trigger recipes](trigger-recipes.md#2-let-the-script-decide-and-push-the-effects) |
 | Effects applied per trigger in a turn, including ones the script pushes | 10 | [Trigger scripts](trigger-scripts.md#effect-cap-per-trigger) |
-| One trigger record | 10,000 characters, checked only at publish (`game-state.limit.trigger-size`) | Our validator test, 2026-12-08; [Troubleshooting](troubleshooting.md#a-trigger-passes-draft-validation-but-publishing-fails) |
+| One trigger or quest trigger, name included | 10,000 characters, checked only at publish (`game-state.limit.trigger-size`) | [Alpha, December 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-636068607db1) (names count); our validator tests, 2026-12-08 and 2026-12-28; [Troubleshooting](troubleshooting.md#a-trigger-passes-draft-validation-but-publishing-fails) |
 | A [`story`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-story) effect's `instruction` and a [`story`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-story) condition's `query` | 1,000 characters each, checked only at publish; a line break counts as 1 (`game-state.limit.trigger-item-text`) | Our validator test, 2026-12-08: 1,000 passed and 1,001 failed; drafts accepted 1,600 and 3,000 |
 | A [`write-string`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-write-string) effect's `value` | 100 characters counted as a JSON string, quotes included, so 98 characters of text; checked only at publish (`game-state.limit.trigger-item-value`) | Our validator test, 2026-12-08: 98 passed, 99 failed, 200 passed in a draft |
 | Script time | 500 ms per phase per tick, shared by all scripts in that phase (our test: 450 ms of script time ran, the next script timed out before 600 ms) | [Trigger scripts](trigger-scripts.md#time-budgets-errors-and-skipped-scripts) |
 | [`npc-portrait`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-npc-portrait) image link in a trigger effect | 512 characters counted as a JSON string, quotes included, so 510 characters of link; checked only at publish (`game-state.limit.trigger-item-value`) | [Alpha, September 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1549575096572842184); our validator test, 2026-12-08: 510 passed, 511 failed, 800 passed in a draft |
+
+The validator counts a trigger as compact JSON (no spaces between keys and values): everything inside `TriggerDefinition` or `QuestTrigger`, plus the name as if it were one more field. With a simple name that is the JSON length of the definition, plus the letters of the name, plus 10. On December 28, on all three branches, a count of exactly 10,000 passed and 10,001 failed, for triggers and quest triggers alike. A quote mark in a name counts as 2. An `Order` component did not count.
 
 On all three branches, a trigger with six conditions and a trigger of 10,550 characters both passed `POST /validate` at the draft stage and failed at the publish stage. The draft stage does not catch either limit. In one test save where triggers had been pushed past 10,000 characters, the save was accepted, but in play Voyage discarded that phase's trigger changes when a script wrote back. Keep every trigger under the limit even in drafts you only play-test.
 

@@ -45,7 +45,7 @@ This page is an index. Each entry names a symptom, gives the cause and the fix i
 
 ### A trigger passes draft validation, but publishing fails
 
-**Cause:** A trigger record has a 10,000-character limit ([`game-state.limit.trigger-size`](../messages.html#game-state-limit-trigger-size)) and a 5-condition limit ([`game-state.limit.trigger-condition-count`](../messages.html#game-state-limit-trigger-condition-count)). The validator checks both only at the publish stage, so long packed data or a sixth condition passes the draft check.
+**Cause:** A trigger or quest trigger has a 10,000-character limit that counts its name ([`game-state.limit.trigger-size`](../messages.html#game-state-limit-trigger-size)) and a 5-condition limit ([`game-state.limit.trigger-condition-count`](../messages.html#game-state-limit-trigger-condition-count)). The validator checks both only at the publish stage, so long packed data or a sixth condition passes the draft check.
 
 **Fix:** Validate with `{"stage": "publish"}` before you publish, and split or shorten any trigger over a limit. See [Limits](../reference/limits.md#triggers-and-scripts) and [Saving and publishing safely](../guides/safe-saves.md).
 

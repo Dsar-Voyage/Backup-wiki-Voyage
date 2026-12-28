@@ -213,16 +213,10 @@
         {
           "entry": {
             "type": "location-image-variant-set",
-            "variantKey": "x"
+            "variantKey": "night"
           },
-          "valid": false,
-          "notes": [
-            {
-              "severity": "error",
-              "code": "location-image-variants.trigger-variant-missing",
-              "message": "Trigger container \"trig0001\" sets image variant \"x\", which is not in settings/locations.json imageVariants or the built-in day/night."
-            }
-          ]
+          "valid": true,
+          "notes": []
         }
       ]
     },

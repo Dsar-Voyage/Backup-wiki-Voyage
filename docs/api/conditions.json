@@ -1,5 +1,5 @@
 {
-  "note": "Trigger condition types the validator accepts (prod), with fields, operators and an example that was validated on its own. Probed by tools/probe_triggers.py.",
+  "note": "Trigger condition types the validator accepts on any branch (see branches; shape_from names the branch the shape comes from), with fields, operators and an example that was validated on its own. Probed by tools/probe_triggers.py.",
   "conditions": [
     {
       "type": "story",
@@ -22,7 +22,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "action",
@@ -45,7 +46,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "story-text",
@@ -81,7 +83,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "action-text",
@@ -117,7 +120,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "story-start",
@@ -153,7 +157,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "action-success-level",
@@ -190,7 +195,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "read-boolean",
@@ -230,7 +236,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "read-number",
@@ -274,7 +281,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "read-string",
@@ -317,7 +325,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "read-array",
@@ -357,7 +366,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "day",
@@ -394,7 +404,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "time-of-day",
@@ -430,7 +441,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "game-tick",
@@ -467,7 +479,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-location",
@@ -503,7 +516,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-area",
@@ -539,7 +553,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-region",
@@ -575,7 +590,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "party-realm",
@@ -611,7 +627,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-in-scene",
@@ -651,7 +668,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-location",
@@ -694,7 +712,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-area",
@@ -737,7 +756,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-region",
@@ -780,7 +800,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-realm",
@@ -823,7 +844,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-type",
@@ -866,7 +888,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-in-party",
@@ -906,7 +929,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-in-combat",
@@ -946,7 +970,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-health",
@@ -990,7 +1015,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-health-percent",
@@ -1034,7 +1060,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-relationship",
@@ -1078,7 +1105,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-level",
@@ -1115,7 +1143,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "skill-value",
@@ -1159,7 +1188,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-item",
@@ -1203,7 +1233,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-resource",
@@ -1253,7 +1284,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "player-traits",
@@ -1286,7 +1318,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quest-status",
@@ -1329,7 +1362,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "quests-completed",
@@ -1362,7 +1396,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "narrative-event-status",
@@ -1411,7 +1446,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "known-entity",
@@ -1451,7 +1487,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     },
     {
       "type": "npc-relationship-stage",
@@ -1494,7 +1531,8 @@
         "prod",
         "beta",
         "alpha"
-      ]
+      ],
+      "shape_from": "prod"
     }
   ],
   "not_condition_types": [
