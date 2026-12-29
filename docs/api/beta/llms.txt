@@ -25,7 +25,7 @@ Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible-lite.md
 
 ## Start here (read in this order)
 - First: voyage-bible-lite.md (59,639 bytes, 60 KB), the rules, shapes, validated starter records and the most common pitfalls; then the per-item files (records/<Type>.md, conditions/<type>.md, effects/<type>.md) for the types you touch.
-- Search only, do not load whole: voyage-bible.md (1,910,094 bytes, 1,910 KB), the whole branch in one file, every fact tagged with its evidence.
+- Search only, do not load whole: voyage-bible.md (1,913,377 bytes, 1,913 KB), the whole branch in one file, every fact tagged with its evidence.
 - One JSON Schema for the whole world file (OpenAPI + blank world + validator probes + field survey): schema.json (153,420 bytes, 153 KB)
 - Voice tags seen in real worlds, each marked heard in play or survey only: voices.json
 - Index of every file for this branch: index.json (14,633 bytes, 15 KB)
@@ -41,7 +41,7 @@ Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible-lite.md
 - One record type: records/<Component>.json (required fields, allowed values, example, links, survey) and records/<Component>.md (its part of the bible)
 - One world setting: settings/<key>.json and settings/<key>.md
 - One trigger condition or effect type, with its fields, validated example and evidence: conditions/<type>.json and .md, effects/<type>.json and .md
-- Probed limits (when present): limits.json (124,868 bytes, 125 KB)
+- Probed limits (when present): limits.json (124,890 bytes, 125 KB)
 - Small list of site pages (title, url, kind): search.json
 
 ## Articles for this branch (.md source; .json = front matter, evidence and body)

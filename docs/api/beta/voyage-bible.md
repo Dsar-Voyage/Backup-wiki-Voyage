@@ -11820,7 +11820,7 @@ Probed on beta on 2026-12-21 with POST /validate, growing one thing at a time at
 | `itemSettings.itemSlots[].category` | Characters in itemSettings.itemSlots[].category | 90 | 60 | `game-state.limit.item-slot-category` |
 | `itemSettings.itemSlots[].slot` | Characters in itemSettings.itemSlots[].slot | 96 | 64 | `game-state.limit.item-slot-name` |
 | `itemSettings.tiers` | Characters in Item tiers (counted as JSON) | 300,000 | 200,000 | `game-state.limit.item-tiers` |
-| `itemSettings.tiers.*.description` | Characters in Tier description and rarity guidance combined (counted as JSON) | 3,000 | 2,000 | `game-state.limit.item-tier-instructions` |
+| `itemSettings.tiers.*.description` | Characters in one item tier's description and rarity guidance together, counted as plain characters | 3,000 | 2,000 | `game-state.limit.item-tier-instructions` |
 | `itemSettings.tiers.*.displayName` | Characters in itemSettings.tiers.*.displayName | 48 | 48 | `item-tier` |
 | `locationArchetypes.*` | Characters in locationArchetypes.* | no limit found up to 200,000 | no limit found up to 200,000 | — |
 | `nameFilterSettings.*.replacements[]` | Characters in nameFilterSettings.*.replacements[] | 96 | 64 | `game-state.limit.name-filter-replacement` |
@@ -12067,9 +12067,12 @@ What each code means and how to fix it. Meanings restate the official messages; 
 - `ability-tier-settings`: The ability tiers are missing, more than 10, or the default names a tier that does not exist. Fix: Define 1 to 10 ability tiers and pick one of them as the default.
   - Verbatim: "Define between 1 and 10 ability tiers."
   - Verbatim: "Choose an existing ability tier as the default."
-- `item-tier`: Item tier problems. As an error: `itemSettings.tiers` is missing or not an object. As a warning: an item names a tier the world does not configure, so it is treated as unclassified. Fix: Add 1 to 10 tiers in `itemSettings.tiers`, and give items a tier that exists.
+- `item-tier`: Item tier problems. As an error: `itemSettings.tiers` is missing, or a tier breaks one of its rules (count, key, name, color, text, value range or pick limit); the message names the rule. As a warning: an item names a tier the world does not configure, so it is treated as unclassified. Fix: Fix the tier the path points at, keep 1 to 10 tiers in `itemSettings.tiers`, and give items a tier that exists.
   - Verbatim: "This tier is not configured. The item is treated as unclassified until the tier is restored."
-  - Verbatim: "Item tiers must be an object."
+  - Verbatim: "Configure between 1 and 10 item tiers."
+- `game-state.limit.item-tier-instructions`: One item tier’s `description` and `rarityGuidance` together are over 2,000 characters at publish or 3,000 at draft. Fix: Shorten either text.
+  - Verbatim: "Tier "Mundane" description and rarity guidance combined exceeds the 2,000 character limit by 1 character"
+  - Verbatim: "Tier "Mundane" description and rarity guidance combined exceeds the 3,000 character limit by 1 character"
 - `inactive-success-level-condition`: An `action-success-level` condition names a tier that does not exist, so the condition never matches. It matches tiers by name, not by id. Fix: Use the name of one of your success tiers.
   - Verbatim: "No matching tier; this condition is inactive until a tier with this name exists."
 - `game-state.invariant.premade-attribute-cap`: A premade character’s attribute is above the world’s maximum starting attribute (`maxStartingAttribute`). An error at draft and publish on all three branches. Fix: Lower the premade’s value or raise the cap.
@@ -12295,7 +12298,7 @@ Work through this list before every publish. Each item is one check, with a link
 4. Read the warnings, not only the verdict. A link to a missing id is a warning, so the world still validates. See Validator messages.
 5. Check `PremadeCharacter.traits`, `Quest.questSource`, `Quest.questLocation`, and `Quest.arcId` links by hand. See Building and saving a world and Quests and story arcs.
 6. Keep `"Template": {}` on every world definition: the validator rejects a `Trait`, `Quest`, `QuestTrigger`, `Arc` or `NarrativeEvent` without it. See Building and saving a world.
-7. Configure 1 to 10 item tiers under `itemSettings.tiers`, and give each item a `tier` key that exists. See Item tiers are required.
+7. Configure 1 to 10 item tiers under `itemSettings.tiers`, and give each item a `tier` key that exists. Keep each tier's description and rarity guidance together within 2,000 characters; a draft allows 3,000. See Item tiers are required.
 8. Give every Area its Location in `Area.parentLocation`. All three branches use the v39 layout (production since December 15, 2026); the old `areas` map in a Location now fails. Since 2.67, also keep the names and text of lore, voices, trait categories, narrative events, skills and resources in `Name` and `Description`, with an empty `"WorldLore": {}` on each lore entry. See Building and saving a world.
 9. Remove `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability`, which are now unknown fields. See Item tiers are required.
 10. Run the file through the World checker. It runs in your browser and sends nothing.
@@ -21329,10 +21332,11 @@ Leave out names and one-off details. Text in `npcs` applies to every portrait, s
 
 ### Item tiers are required
 
-_Since Voyage 2.54.7, your world must define item tiers under `itemSettings.tiers`._ Verified 2026-12-08.
+_Since Voyage 2.54.7, your world must define item tiers under `itemSettings.tiers`._ Verified 2026-12-29.
 
 Evidence:
 
+- POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29, draft and publish, nothing saved: every tier field missing, empty and at its limits, the two texts together at 2,000, 2,001, 3,000 and 3,001 characters, tier keys, repeated names, 10 and 11 tiers, texts of quotation marks, emoji and line breaks, and tier colors moved apart one step at a time; same answers on all three branches [validator 2026-12-29]
 - Validator errors and field probes, Nov 2026 (Voyage 2.54.7) [validator 2026-11]
 - Blank-world itemSettings.tiers on prod, beta and alpha, fetched 2026-12-08 [official]
 - POST /validate of the starter world, draft and publish, prod, beta and alpha, 2026-12-08: an item with an unknown tier (valid, 1 warning item-tier), itemSettings without tiers and with empty tiers (errors item-tier), no itemSettings (schema errors) [validator 2026-12-08]
@@ -21392,11 +21396,30 @@ The following tier fields and limits are probed values:
 
 - `displayName`: 0-48 characters.
 - `color`: six-digit hex.
-- `description`: 1-2000 characters.
-- `rarityGuidance`: 1-2000 characters.
+- `description`: at least 1 character.
+- `rarityGuidance`: at least 1 character. Both texts together: at most 2,000 characters at publish.
 - `generationAllowed`: boolean.
 - `valueRange`: `{min, max}` in world currency.
 - `bonusPolicy.initialMaximumPicks`: optional.
+
+##### Rules the field list does not show
+
+Checked on December 29, 2026, with the same answers on all three branches:
+
+| Rule | Message |
+| --- | --- |
+| `description` and `rarityGuidance` **together** stay within 2,000 characters at publish and 3,000 at draft | `game-state.limit.item-tier-instructions`: "Tier "Mundane" description and rarity guidance combined exceeds the 2,000 character limit by 1 character" |
+| The tier key has 1 to 48 lowercase letters, numbers, underscores or hyphens and starts with a letter | `item-tier`: "Use a stable ID of 1–48 lowercase letters, numbers, underscores or hyphens, starting with a letter." |
+| No two tiers share a display name; upper and lower case and outer spaces do not count as a difference | `item-tier`: "Tier display names must be distinct." |
+| No two tiers have nearly the same color | `item-tier`: "Choose a visually distinct color for each tier." |
+| `valueRange` uses whole numbers of 0 or more, and `min` is not above `max` | `item-tier`: "Values must be nonnegative safe whole numbers." or "Minimum value cannot exceed maximum value." |
+| `initialMaximumPicks` is a whole number of 0 or more | `item-tier`: "Use a nonnegative safe whole-number pick limit." |
+
+The text rule is the one that surprises people: two texts of 1,500 characters each pass as a draft and fail at publish. The count is plain characters, not JSON: a quotation mark counts once, and an emoji counts as two. A text of only line breaks counts as empty.
+
+For colors, two tiers passed once their distance in red, green and blue values reached 40 (the square root of the three squared differences). Changing one channel by 40 is enough; so is changing all three by 24.
+
+Two tiers may both have an empty display name, and their value ranges may overlap.
 
 Here is the structure of the `mundane` tier using its migrated default values and the probed fields:
 
@@ -21407,8 +21430,8 @@ Here is the structure of the `mundane` tier using its migrated default values an
       "mundane": {
         "displayName": "Mundane",
         "color": "#bcbcbc",
-        "description": "<1-2000 characters>",
-        "rarityGuidance": "<1-2000 characters>",
+        "description": "<text>",
+        "rarityGuidance": "<text; both texts together at most 2,000 characters>",
         "generationAllowed": true,
         "valueRange": {
           "min": 1,
@@ -21437,7 +21460,7 @@ If your world still includes any of these fields, they produce `"unknown field"`
 - A world without `itemSettings.tiers` fails with the validator errors `"Item tiers must be an object"` and then `"Configure between 1 and 10 item tiers"`. This still held on all three branches on 2026-12-08.
 - An item whose `tier` is not configured is only a warning (`item-tier`) since the late-November notes; an item with no `tier` draws nothing.
 - Existing worlds were migrated with 4 default tiers (`mundane`, `artisan`, `special`, and `legendary`), the same as the blank world, while worlds rebuilt from older downloads lack them and fail until tiers are added.
-- Probed tier fields are `displayName` (0-48 characters), `color` (six-digit hex), `description` (1-2000 characters), `rarityGuidance` (1-2000 characters), `generationAllowed` (boolean), `valueRange` (`{min, max}` in world currency), and optional `bonusPolicy.initialMaximumPicks`.
+- Probed tier fields are `displayName` (0-48 characters), `color` (six-digit hex), `description` and `rarityGuidance` (both required, together at most 2,000 characters at publish), `generationAllowed` (boolean), `valueRange` (`{min, max}` in world currency), and optional `bonusPolicy.initialMaximumPicks`.
 - You set an item's tier with its `tier` field using the tier key. Studio has a tier editor.
 - In Voyage 2.54.7, `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability` became `"unknown field"` warnings.
 
@@ -21764,7 +21787,7 @@ Both blocks together, added to the starter world, validated with no errors or wa
 
 ### Limits
 
-_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-28.
+_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-29.
 
 Evidence:
 
@@ -21813,6 +21836,7 @@ On 2026-12-08 we went just over each limit below with `POST /validate` on prod, 
 | Skill definitions | 250 (375) | `game-state.limit.skill-count` | Prod, October 5; our validator test; see Skill records |
 | Story starts | 101 per world (152) | `game-state.limit.story-start-count` | Prod, August 25; our validator test |
 | Item tiers | 1 to 10, and at least one is required | `item-tier` | Item tiers |
+| One item tier's `description` and `rarityGuidance` together | 2,000 characters at publish (3,000 at draft) | `game-state.limit.item-tier-instructions` | Our validator test, 2026-12-29 (Item tiers) |
 | Success tiers (`successLevelSettings`) | 2 to 20 tiers | `success-level-settings` | Alpha, September 29; our validator test, 2026-12-08 (Skill checks) |
 | Ability tiers (`combatSettings.abilityTiers`) | 1 to 10 tiers; each name unique and at most 120 characters | `ability-tier-settings` | Our validator test, 2026-12-08 (Progression) |
 

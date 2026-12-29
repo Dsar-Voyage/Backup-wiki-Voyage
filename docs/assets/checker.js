@@ -677,6 +677,23 @@
     } else {
       const n = Object.keys(tiers).length;
       if (n < 1 || n > 10) add('error', 'item-tiers', 'Wrong number of item tiers', 'Found ' + n + '. The validator expects between 1 and 10 item tiers.');
+      const bad = [], names = new Map(), colors = [];
+      for (const [key, tier] of Object.entries(tiers)) {
+        if (!/^[a-z][a-z0-9_-]{0,47}$/.test(key)) bad.push(code(key) + ': the key must be 1 to 48 lowercase letters, numbers, underscores or hyphens, starting with a letter');
+        if (!isObject(tier)) continue;
+        const texts = [tier.description, tier.rarityGuidance].filter(t => typeof t === 'string');
+        const size = texts.reduce((sum, t) => sum + t.length, 0);
+        if (size > 2000) bad.push(code(key) + ': description and rarity guidance together are ' + size.toLocaleString('en-US') + ' characters, over the publish limit of 2,000');
+        const name = typeof tier.displayName === 'string' ? tier.displayName.trim().toLowerCase() : '';
+        if (name && names.has(name)) bad.push(code(key) + ': same display name as ' + code(names.get(name)));
+        else if (name) names.set(name, key);
+        if (typeof tier.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(tier.color)) { bad.push(code(key) + ': the color must be a six-digit hex value'); continue; }
+        const rgb = [1, 3, 5].map(i => parseInt(tier.color.slice(i, i + 2), 16));
+        const near = colors.find(c => Math.hypot(...c.rgb.map((v, i) => v - rgb[i])) < 40);
+        if (near) bad.push(code(key) + ': color too close to ' + code(near.key));
+        colors.push({key, rgb});
+      }
+      if (bad.length) add('error', 'item-tiers', plural(bad.length, 'item tier problem'), 'The validator rejects these with ' + code('item-tier') + ' or ' + code('game-state.limit.item-tier-instructions') + '.', bad);
     }
 
     // Record links.

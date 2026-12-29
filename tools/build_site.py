@@ -469,9 +469,11 @@ MESSAGE_NOTES = {
                                'Fix the tier the message points at; the bands must run from the lowest tier to the highest with no gaps or overlaps.', 'skill-checks'),
     'ability-tier-settings': ('The ability tiers are missing, more than 10, or the default names a tier that does not exist.',
                               'Define 1 to 10 ability tiers and pick one of them as the default.', 'progression'),
-    'item-tier': ('Item tier problems. As an error: <code>itemSettings.tiers</code> is missing or not an object. As a warning: an item names a tier the world '
-                  'does not configure, so it is treated as unclassified.',
-                  'Add 1 to 10 tiers in <code>itemSettings.tiers</code>, and give items a tier that exists.', 'item-tiers'),
+    'item-tier': ('Item tier problems. As an error: <code>itemSettings.tiers</code> is missing, or a tier breaks one of its rules (count, key, name, color, text, value range '
+                  'or pick limit); the message names the rule. As a warning: an item names a tier the world does not configure, so it is treated as unclassified.',
+                  'Fix the tier the path points at, keep 1 to 10 tiers in <code>itemSettings.tiers</code>, and give items a tier that exists.', 'item-tiers'),
+    'game-state.limit.item-tier-instructions': ('One item tier’s <code>description</code> and <code>rarityGuidance</code> together are over 2,000 characters at publish or 3,000 at draft.',
+                  'Shorten either text.', 'item-tiers'),
     'inactive-success-level-condition': ('An <code>action-success-level</code> condition names a tier that does not exist, so the condition never matches. '
                                          'It matches tiers by name, not by id.',
                                          'Use the name of one of your success tiers.', 'skill-checks'),
@@ -649,6 +651,20 @@ MESSAGE_EXTRA = [
     {'code': 'ability-tier-settings', 'severity': 'error', 'message': 'Define between 1 and 10 ability tiers.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for progression records, 2026-12-08'},
     {'code': 'ability-tier-settings', 'severity': 'error', 'message': 'Choose an existing ability tier as the default.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for progression records, 2026-12-08'},
     {'code': 'item-tier', 'severity': 'warning', 'message': 'This tier is not configured. The item is treated as unclassified until the tier is restored.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Configure between 1 and 10 item tiers.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Use a stable ID of 1–48 lowercase letters, numbers, underscores or hyphens, starting with a letter.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Tier display names must be distinct.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Choose a visually distinct color for each tier.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Choose a six-digit hex color, such as #2fb6ff.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Enter text between 0 and 48 characters.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Enter text between 1 and 2000 characters.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Values must be nonnegative safe whole numbers.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Minimum value cannot exceed maximum value.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Set the minimum and maximum value in world currency.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Choose whether AI generation is allowed.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'item-tier', 'severity': 'error', 'message': 'Use a nonnegative safe whole-number pick limit.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'game-state.limit.item-tier-instructions', 'severity': 'error', 'message': 'Tier "Mundane" description and rarity guidance combined exceeds the 2,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
+    {'code': 'game-state.limit.item-tier-instructions', 'severity': 'error', 'message': 'Tier "Mundane" description and rarity guidance combined exceeds the 3,000 character limit by 1 character', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Item tiers article, 2026-12-29'},
     {'code': 'item-tier', 'severity': 'error', 'message': 'Item tiers must be an object.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for item records, 2026-12-08'},
     {'code': 'inactive-success-level-condition', 'severity': 'warning', 'message': 'No matching tier; this condition is inactive until a tier with this name exists.', 'branches': ['prod', 'beta', 'alpha'], 'source': 'Validator probe for the Skill checks article, 2026-12-08'},
     {'code': 'game-state.invariant.premade-attribute-cap', 'severity': 'error', 'message': 'Premade "Tobin Reed" has strength 20, above the starting attribute limit (16). Lower this attribute or raise Max Starting Attribute in the world\'s attribute settings.', 'branches': ['prod', 'beta', 'alpha'],
@@ -2691,7 +2707,7 @@ class Site:
             [w('File parses as JSON and has an <code>entities</code> table (not the older section layout)'), 'Error', page.a('articles/safe-saves.html', 'Saving safely')],
             [w('Document version against the branch you chose'), 'Warning or note', page.a('articles/save-a-world.html', 'Building and saving a world')],
             [w('Every record has the fields the validator requires for its type (fields every surveyed real world also has), with the right kind of value'), 'Error', page.a('prod/index.html#records', 'Record pages')],
-            [w('<code>itemSettings.tiers</code> exists and has 1 to 10 tiers'), 'Error', page.a('articles/item-tiers.html', 'Item tiers')],
+            [w('<code>itemSettings.tiers</code> exists and has 1 to 10 tiers, each with a valid key, its own name and color, and texts within the publish limit'), 'Error', page.a('articles/item-tiers.html', 'Item tiers')],
             [w('Record links point at ids that exist, with the severity the validator gave in testing'), 'Error, warning or note', page.a('prod/build.html', 'Record links')],
             [w('Every Area is listed in a Location (v38 layout)'), 'Error', page.a('messages.html#game-state-invariant-area-location-required', 'Validator message')],
             [w('Triggers have conditions and effects lists; at most 10 effects and 5 conditions'), 'Error or warning', page.a('articles/trigger-scripts.html', 'Trigger scripts')],
@@ -3188,7 +3204,7 @@ class Site:
                             'message_recorded': bool(examples), 'sources': sorted(item['sources'])})
         if any(a['slug'] == 'item-tiers' for a in self.articles):
             page.add('<section class="message" data-search="configure between 1 and 10 item tiers itemsettings"><h2 id="item-tiers">Item tier count</h2>'
-                     '<p class="message-meta">' + badge('Error', 'error') + '<span>Code not recorded</span></p>'
+                     '<p class="message-meta">' + badge('Error', 'error') + '<span>Code <code>item-tier</code></span></p>'
                      '<p><strong>Meaning.</strong> <code>itemSettings.tiers</code> has fewer than 1 or more than 10 tiers. For a missing tiers object, see '
                      '<a href="#item-tier"><code>item-tier</code></a>.</p>'
                      '<p><strong>Fix.</strong> Add tiers as described in ' + page.a('articles/item-tiers.html', 'Item tiers') + '.</p>'

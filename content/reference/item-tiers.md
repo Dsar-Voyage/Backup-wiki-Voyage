@@ -2,8 +2,9 @@
 title: "Item tiers are required"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-08
+verified: 2026-12-29
 evidence:
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29, draft and publish, nothing saved: every tier field missing, empty and at its limits, the two texts together at 2,000, 2,001, 3,000 and 3,001 characters, tier keys, repeated names, 10 and 11 tiers, texts of quotation marks, emoji and line breaks, and tier colors moved apart one step at a time; same answers on all three branches"
   - "Validator errors and field probes, Nov 2026 (Voyage 2.54.7)"
   - "Blank-world itemSettings.tiers on prod, beta and alpha, fetched 2026-12-08"
   - "POST /validate of the starter world, draft and publish, prod, beta and alpha, 2026-12-08: an item with an unknown tier (valid, 1 warning item-tier), itemSettings without tiers and with empty tiers (errors item-tier), no itemSettings (schema errors)"
@@ -64,11 +65,30 @@ The following tier fields and limits are probed values:
 
 - `displayName`: 0-48 characters.
 - `color`: six-digit hex.
-- `description`: 1-2000 characters.
-- `rarityGuidance`: 1-2000 characters.
+- `description`: at least 1 character.
+- `rarityGuidance`: at least 1 character. Both texts together: at most 2,000 characters at publish.
 - `generationAllowed`: boolean.
 - `valueRange`: `{min, max}` in world currency.
 - `bonusPolicy.initialMaximumPicks`: optional.
+
+### Rules the field list does not show
+
+Checked on December 29, 2026, with the same answers on all three branches:
+
+| Rule | Message |
+| --- | --- |
+| `description` and `rarityGuidance` **together** stay within 2,000 characters at publish and 3,000 at draft | `game-state.limit.item-tier-instructions`: "Tier "Mundane" description and rarity guidance combined exceeds the 2,000 character limit by 1 character" |
+| The tier key has 1 to 48 lowercase letters, numbers, underscores or hyphens and starts with a letter | `item-tier`: "Use a stable ID of 1–48 lowercase letters, numbers, underscores or hyphens, starting with a letter." |
+| No two tiers share a display name; upper and lower case and outer spaces do not count as a difference | `item-tier`: "Tier display names must be distinct." |
+| No two tiers have nearly the same color | `item-tier`: "Choose a visually distinct color for each tier." |
+| `valueRange` uses whole numbers of 0 or more, and `min` is not above `max` | `item-tier`: "Values must be nonnegative safe whole numbers." or "Minimum value cannot exceed maximum value." |
+| `initialMaximumPicks` is a whole number of 0 or more | `item-tier`: "Use a nonnegative safe whole-number pick limit." |
+
+The text rule is the one that surprises people: two texts of 1,500 characters each pass as a draft and fail at publish. The count is plain characters, not JSON: a quotation mark counts once, and an emoji counts as two. A text of only line breaks counts as empty.
+
+For colors, two tiers passed once their distance in red, green and blue values reached 40 (the square root of the three squared differences). Changing one channel by 40 is enough; so is changing all three by 24.
+
+Two tiers may both have an empty display name, and their value ranges may overlap.
 
 Here is the structure of the `mundane` tier using its migrated default values and the probed fields:
 
@@ -79,8 +99,8 @@ Here is the structure of the `mundane` tier using its migrated default values an
       "mundane": {
         "displayName": "Mundane",
         "color": "#bcbcbc",
-        "description": "<1-2000 characters>",
-        "rarityGuidance": "<1-2000 characters>",
+        "description": "<text>",
+        "rarityGuidance": "<text; both texts together at most 2,000 characters>",
         "generationAllowed": true,
         "valueRange": {
           "min": 1,
@@ -109,7 +129,7 @@ If your world still includes any of these fields, they produce `"unknown field"`
 - A world without `itemSettings.tiers` fails with the validator errors `"Item tiers must be an object"` and then `"Configure between 1 and 10 item tiers"`. This still held on all three branches on 2026-12-08.
 - An item whose `tier` is not configured is only a warning (`item-tier`) since the late-November notes; an item with no `tier` draws nothing.
 - Existing worlds were migrated with 4 default tiers (`mundane`, `artisan`, `special`, and `legendary`), the same as the blank world, while worlds rebuilt from older downloads lack them and fail until tiers are added.
-- Probed tier fields are `displayName` (0-48 characters), `color` (six-digit hex), `description` (1-2000 characters), `rarityGuidance` (1-2000 characters), `generationAllowed` (boolean), `valueRange` (`{min, max}` in world currency), and optional `bonusPolicy.initialMaximumPicks`.
+- Probed tier fields are `displayName` (0-48 characters), `color` (six-digit hex), `description` and `rarityGuidance` (both required, together at most 2,000 characters at publish), `generationAllowed` (boolean), `valueRange` (`{min, max}` in world currency), and optional `bonusPolicy.initialMaximumPicks`.
 - You set an item's tier with its `tier` field using the tier key. Studio has a tier editor.
 - In Voyage 2.54.7, `itemSettings.itemValueVariation`, `lootValueMultiplier`, and `lootValueVariability` became `"unknown field"` warnings.
 

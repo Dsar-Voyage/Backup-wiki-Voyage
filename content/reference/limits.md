@@ -2,7 +2,7 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-28
+verified: 2026-12-29
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
@@ -50,6 +50,7 @@ On 2026-12-08 we went just over each limit below with `POST /validate` on prod, 
 | Skill definitions | 250 (375) | `game-state.limit.skill-count` | [Prod, October 5](../prod/changelog.html#r-1556717366841450626); our validator test; see [Skill records](../engine/skill-checks.md#skill-records) |
 | Story starts | 101 per world (152) | `game-state.limit.story-start-count` | [Prod, August 25](../prod/changelog.html#r-1541961897086160986); our validator test |
 | Item tiers | 1 to 10, and at least one is required | `item-tier` | [Item tiers](item-tiers.md) |
+| One item tier's `description` and `rarityGuidance` together | 2,000 characters at publish (3,000 at draft) | `game-state.limit.item-tier-instructions` | Our validator test, 2026-12-29 ([Item tiers](item-tiers.md#rules-the-field-list-does-not-show)) |
 | Success tiers (`successLevelSettings`) | 2 to 20 tiers | `success-level-settings` | [Alpha, September 29](../alpha/changelog.html#r-1554678793690550272); our validator test, 2026-12-08 ([Skill checks](../engine/skill-checks.md#tier-errors)) |
 | Ability tiers (`combatSettings.abilityTiers`) | 1 to 10 tiers; each name unique and at most 120 characters | `ability-tier-settings` | Our validator test, 2026-12-08 ([Progression](progression.md#learned-abilities-and-ability-tiers)) |
 

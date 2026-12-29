@@ -265,5 +265,20 @@ class ReviewCheckerTests(unittest.TestCase):
             self.assertNotIn('trait-total', self.rules(self.run_checker(base_world(b), branch=b)[0]))
 
 
+    def test_item_tier_rules(self):
+        good = base_world()
+        tiers = good['initialGameState']['itemSettings']['tiers']
+        self.assertEqual([f for f in self.run_checker(good)[0] if f['rule'] == 'item-tiers'], [])
+        tiers['mundane'].update(description='d' * 1500, rarityGuidance='g' * 501)
+        tiers['artisan']['displayName'] = ' mundane '
+        tiers['special']['color'] = tiers['legendary']['color']
+        tiers['Bad Key'] = dict(tiers['legendary'], displayName='Other', color='#fff')
+        found = [f for f in self.run_checker(good)[0] if f['rule'] == 'item-tiers']
+        self.assertEqual(len(found), 1)
+        text = ' '.join(found[0]['items'])
+        for part in ('2,001 characters', 'same display name as mundane', 'color too close to special', 'the key must be', 'six-digit hex'):
+            self.assertIn(part, text)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1161,7 +1161,7 @@
     },
     {
       "key": "itemSettings.tiers.*.description",
-      "what": "Characters in Tier description and rarity guidance combined (counted as JSON)",
+      "what": "Characters in one item tier's description and rarity guidance together, counted as plain characters",
       "draft": 3000,
       "publish": 2000,
       "error_code": "game-state.limit.item-tier-instructions",

@@ -1006,6 +1006,7 @@ WHAT = {
     "game-state.limit.npc": "Characters in one NPC record, counted as JSON",
     "game-state.limit.story-start": "Characters in one story start record, counted as JSON",
     "game-state.limit.trigger-size": "Characters in one trigger record, counted as JSON",
+    "game-state.limit.item-tier-instructions": "Characters in one item tier's description and rarity guidance together, counted as plain characters",
     "game-state.limit.trait-text-total": "Characters in a trait's description and narrative effects together",
     "game-state.limit.game-modes": "Characters in all game modes together",
     "game-state.limit.total-size": "Characters in the whole world configuration",

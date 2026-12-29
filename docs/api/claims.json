@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3649,
+    "validator": 3650,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -36040,6 +36040,17 @@
       "evidence": "patch",
       "date": null,
       "branch": null,
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/item-tiers.html",
+      "item": "item-tiers",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29, draft and publish, nothing saved: every tier field missing, empty and at its limits, the two texts together at 2,000, 2,001, 3,000 and 3,001 characters, tier keys, repeated names, 10 and 11 tiers, texts of quotation marks, emoji and line breaks, and tier colors moved apart one step at a time; same answers on all three branches",
+      "evidence": "validator",
+      "date": "2026-12-29",
+      "branch": "prod",
       "engine": null,
       "retest_due": false
     },

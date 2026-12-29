@@ -1594,6 +1594,40 @@
       ]
     },
     {
+      "code": "game-state.limit.item-tier-instructions",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "One item tier’s description and rarityGuidance together are over 2,000 characters at publish or 3,000 at draft.",
+      "fix": "Shorten either text.",
+      "article": "articles/item-tiers.html",
+      "messages": [
+        {
+          "message": "Tier \"Mundane\" description and rarity guidance combined exceeds the 2,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Tier \"Mundane\" description and rarity guidance combined exceeds the 3,000 character limit by 1 character",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Item tiers article, 2026-12-29"
+      ]
+    },
+    {
       "code": "game-state.limit.items",
       "severity": "error",
       "branches": [
@@ -2886,12 +2920,76 @@
         "beta",
         "alpha"
       ],
-      "meaning": "Item tier problems. As an error: itemSettings.tiers is missing or not an object. As a warning: an item names a tier the world does not configure, so it is treated as unclassified.",
-      "fix": "Add 1 to 10 tiers in itemSettings.tiers, and give items a tier that exists.",
+      "meaning": "Item tier problems. As an error: itemSettings.tiers is missing, or a tier breaks one of its rules (count, key, name, color, text, value range or pick limit); the message names the rule. As a warning: an item names a tier the world does not configure, so it is treated as unclassified.",
+      "fix": "Fix the tier the path points at, keep 1 to 10 tiers in itemSettings.tiers, and give items a tier that exists.",
       "article": "articles/item-tiers.html",
       "messages": [
         {
+          "message": "Choose a six-digit hex color, such as #2fb6ff.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Choose a visually distinct color for each tier.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Choose whether AI generation is allowed.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Configure between 1 and 10 item tiers.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Enter text between 0 and 48 characters.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Enter text between 1 and 2000 characters.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
           "message": "Item tiers must be an object.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Minimum value cannot exceed maximum value.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Set the minimum and maximum value in world currency.",
           "branches": [
             "prod",
             "beta",
@@ -2905,11 +3003,44 @@
             "beta",
             "alpha"
           ]
+        },
+        {
+          "message": "Tier display names must be distinct.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Use a nonnegative safe whole-number pick limit.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Use a stable ID of 1–48 lowercase letters, numbers, underscores or hyphens, starting with a letter.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        },
+        {
+          "message": "Values must be nonnegative safe whole numbers.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
         }
       ],
       "message_recorded": true,
       "sources": [
-        "Validator probe for item records, 2026-12-08"
+        "Validator probe for item records, 2026-12-08",
+        "Validator probe for the Item tiers article, 2026-12-29"
       ]
     },
     {
