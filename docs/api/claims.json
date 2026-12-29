@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-28",
+  "built": "2026-12-29",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 30",
@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3647,
+    "validator": 3649,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -31262,6 +31262,17 @@
       "page": "articles/factions-and-lore.html",
       "item": "factions-and-lore",
       "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29 UTC, draft and publish, nothing saved: relationshipStages missing, empty, reversed, with one stage, with 201 stages, with fractions, with an empty name and with minScore above maxScore",
+      "evidence": "validator",
+      "date": "2026-12-29",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
       "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components",
       "evidence": "patch",
       "date": "2026-12-11",
@@ -32651,6 +32662,17 @@
       "text": "POST /validate on prod (v39.24), beta (v39.30) and alpha (v39.33), 2026-12-27, nothing saved: locationSettings.imageVariants, outdoor and imageVariants on a location and an area, both location-image-variant effects, every condition type inside a variant and each limit; beta and alpha gave the same answers",
       "evidence": "validator",
       "date": "2026-12-27",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/quests-and-arcs.html",
+      "item": "quests-and-arcs",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29 UTC, draft and publish, nothing saved: an Arc with and without Template",
+      "evidence": "validator",
+      "date": "2026-12-29",
       "branch": "prod",
       "engine": null,
       "retest_due": false

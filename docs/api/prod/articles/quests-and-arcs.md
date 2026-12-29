@@ -4,6 +4,7 @@ section: guides
 branches: [prod, beta, alpha]
 verified: 2026-12-28
 evidence:
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29 UTC, draft and publish, nothing saved: an Arc with and without Template"
   - "Official draft validator, empty Quest, QuestTrigger and Arc components on a blank world, each branch, fetched 2026-12-08"
   - "POST /validate probes on the starter world (draft, and publish for the full example), prod, beta and alpha, 2026-12-08: optional Quest fields, objectives, starting status, Arc fields, bad links"
   - "Validator condition and effect lists for TriggerDefinition and QuestTrigger, each branch, 2026-12-08"
@@ -108,6 +109,8 @@ Five fields are required and two are optional. We left out each field in turn on
 | `minQuestsForConclusion` | number | yes |
 | `escalationLevel` | number | no |
 | `creationTick` | number | no |
+
+The two optional fields are optional only when the entity also has `"Template": {}`. Without it, the validator fails the arc for both: "Expecting number at ... escalationLevel but instead got: undefined" (checked on all three branches on December 29, 2026).
 
 An arc has no `name` field; the validator warns that it is unknown. To name an arc, add an optional `Name` component. A quest points at its arc with `arcId`.
 

@@ -739,6 +739,32 @@
       ]
     },
     {
+      "code": "game-state.invariant.relationship-stage-name",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A relationship stage has an empty name. The number in the message is its place in the list, starting at 1.",
+      "fix": "Give the stage a name.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stage 1 must have a non-empty name.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-29"
+      ]
+    },
+    {
       "code": "game-state.invariant.relationship-stage-overlap",
       "severity": "error",
       "branches": [
@@ -765,6 +791,32 @@
       ]
     },
     {
+      "code": "game-state.invariant.relationship-stage-score-integer",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A relationship stage uses a fraction.",
+      "fix": "Use whole numbers. A gap error next to it usually goes away with it.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stage \"A\" must use whole-number minScore and maxScore values.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-29"
+      ]
+    },
+    {
       "code": "game-state.invariant.relationship-stage-score-number",
       "severity": "error",
       "branches": [
@@ -788,6 +840,32 @@
       "message_recorded": true,
       "sources": [
         "Validator probe for the Factions and lore article, 2026-12-08"
+      ]
+    },
+    {
+      "code": "game-state.invariant.relationship-stage-score-order",
+      "severity": "error",
+      "branches": [
+        "prod",
+        "beta",
+        "alpha"
+      ],
+      "meaning": "A relationship stage’s minScore is above its maxScore.",
+      "fix": "Swap the two numbers. A gap error next to it usually goes away with it.",
+      "article": "articles/factions-and-lore.html",
+      "messages": [
+        {
+          "message": "Relationship stage \"A\" minScore must be less than or equal to maxScore.",
+          "branches": [
+            "prod",
+            "beta",
+            "alpha"
+          ]
+        }
+      ],
+      "message_recorded": true,
+      "sources": [
+        "Validator probe for the Factions and lore article, 2026-12-29"
       ]
     },
     {

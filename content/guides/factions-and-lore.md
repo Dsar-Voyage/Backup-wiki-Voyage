@@ -2,8 +2,9 @@
 title: "Factions, NPC types, lore and relationships"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-25
+verified: 2026-12-29
 evidence:
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29 UTC, draft and publish, nothing saved: relationshipStages missing, empty, reversed, with one stage, with 201 stages, with fractions, with an empty name and with minScore above maxScore"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components"
   - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
   - "Official agent guide for each branch, component table, fetched 2026-12-08"
@@ -228,9 +229,12 @@ Each stage is `{ "name", "minScore", "maxScore" }` in `initialGameState.relation
 | No two stages overlap | `game-state.invariant.relationship-stage-overlap` | "Relationship stage "Friend" overlaps another stage." |
 | Scores stay within -100 to 100 | `game-state.invariant.relationship-stage-score-range` | "Relationship stage "Enemy" must stay within -100 to 100." |
 | `minScore` and `maxScore` are numbers | `game-state.invariant.relationship-stage-score-number` | "Relationship stage "Enemy" must use finite numeric minScore and maxScore values." |
+| `minScore` is not above `maxScore` | `game-state.invariant.relationship-stage-score-order` | "Relationship stage "A" minScore must be less than or equal to maxScore." |
+| Scores are whole numbers | `game-state.invariant.relationship-stage-score-integer` | "Relationship stage "A" must use whole-number minScore and maxScore values." |
+| Every stage has a name | `game-state.invariant.relationship-stage-name` | "Relationship stage 1 must have a non-empty name." |
 | Names are unique | `game-state.invariant.relationship-stage-duplicate-name` | "Relationship stage name "Friend" is duplicated." |
 
-An empty list fails the coverage rule. An extra field on a stage (we tried `description`) drew `game-state.schema.unknown-field`.
+An empty list fails the coverage rule, and leaving the setting out is an error. The order of the list does not matter, and a single stage for the whole range is valid. A stage that breaks a rule can bring a gap error with it, so fix the first message and validate again. An extra field on a stage (we tried `description`) drew `game-state.schema.unknown-field`.
 
 Five custom stages, with a trigger that checks one of them, validated at the draft and publish stages on prod, beta and alpha, with no errors or warnings:
 

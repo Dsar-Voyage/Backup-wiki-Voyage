@@ -121,7 +121,7 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 
 ### Relationship stages fail with relationship-stage-gap or -overlap
 
-**Cause:** `relationshipStages` must cover every score from -100 to 100 with no gaps, no overlaps and no duplicate names. The codes are `game-state.invariant.relationship-stage-gap`, `-overlap`, `-score-range`, `-score-number` and `-duplicate-name`. An empty list fails the coverage rule.
+**Cause:** `relationshipStages` must cover every score from -100 to 100 with no gaps, no overlaps and no duplicate names. The codes are `game-state.invariant.relationship-stage-gap`, `-overlap`, `-score-range`, `-score-number`, `-score-order`, `-score-integer`, `-name` and `-duplicate-name`. An empty list fails the coverage rule.
 
 **Fix:** Make each stage start one point above the previous one's `maxScore`, and update triggers that name renamed stages. See [Relationship stages](../guides/factions-and-lore.md#relationship-stages).
 
