@@ -2,7 +2,7 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-29
+verified: 2026-12-30
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
@@ -26,6 +26,7 @@ evidence:
   - "POST /validate, publish, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 33), 2026-12-27, nothing saved: what counts toward the trait total in the current layout, one change at a time on the starter trait plus 12 worlds of up to 350 more traits; each trait counts once under its name with the fields of all its components merged, only with a Template; same numbers on all three branches"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world, publish, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every text field of the probed trigger conditions and effects at 98, 99 and 3,000 characters, plus values made of quote marks, backslashes, line breaks, accented letters and emoji"
 summary: "Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source."
 ---
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
@@ -163,14 +164,24 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | Conditions per trigger | 5, checked only at publish (`game-state.limit.trigger-condition-count`) | Our validator test, 2026-12-08; [Trigger recipes](trigger-recipes.md#2-let-the-script-decide-and-push-the-effects) |
 | Effects applied per trigger in a turn, including ones the script pushes | 10 | [Trigger scripts](trigger-scripts.md#effect-cap-per-trigger) |
 | One trigger or quest trigger, name included | 10,000 characters, checked only at publish (`game-state.limit.trigger-size`) | [Alpha, December 20](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-636068607db1) (names count); our validator tests, 2026-12-08 and 2026-12-28; [Troubleshooting](troubleshooting.md#a-trigger-passes-draft-validation-but-publishing-fails) |
-| A [`story`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-story) effect's `instruction` and a [`story`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-story) condition's `query` | 1,000 characters each, checked only at publish; a line break counts as 1 (`game-state.limit.trigger-item-text`) | Our validator test, 2026-12-08: 1,000 passed and 1,001 failed; drafts accepted 1,600 and 3,000 |
-| A [`write-string`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-write-string) effect's `value` | 100 characters counted as a JSON string, quotes included, so 98 characters of text; checked only at publish (`game-state.limit.trigger-item-value`) | Our validator test, 2026-12-08: 98 passed, 99 failed, 200 passed in a draft |
+| A [`story`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-story) effect's `instruction`, and the `query` of a [`story`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-story) or [`action`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-action) condition | 1,000 characters each, checked only at publish; a line break counts as 1 (`game-state.limit.trigger-item-text`) | Our validator tests, 2026-12-08: 1,000 passed and 1,001 failed, drafts accepted 1,600 and 3,000; `action` measured 2026-12-30 |
+| Any text `value` in a trigger [condition](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html) or [effect](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html), such as `action-text`, `story-text`, `read-string` or `write-string` | 100 characters counted as a JSON string, quotes included, so 98 characters of text; checked only at publish (`game-state.limit.trigger-item-value`). See [Text values in triggers](#text-values-in-triggers) | Our validator tests, 2026-12-08 and 2026-12-30: 98 passed, 99 failed |
 | Script time | 500 ms per phase per tick, shared by all scripts in that phase (our test: 450 ms of script time ran, the next script timed out before 600 ms) | [Trigger scripts](trigger-scripts.md#time-budgets-errors-and-skipped-scripts) |
-| [`npc-portrait`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-npc-portrait) image link in a trigger effect | 512 characters counted as a JSON string, quotes included, so 510 characters of link; checked only at publish (`game-state.limit.trigger-item-value`) | [Alpha, September 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1549575096572842184); our validator test, 2026-12-08: 510 passed, 511 failed, 800 passed in a draft |
+| [`npc-portrait`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-npc-portrait) or [`location-image`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-location-image) image link in a trigger effect | 512 characters counted as a JSON string, quotes included, so 510 characters of link; checked only at publish (`game-state.limit.trigger-item-value`) | [Alpha, September 15](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1549575096572842184); our validator test, 2026-12-08: 510 passed, 511 failed, 800 passed in a draft; `location-image` shows the same limit, 2026-12-30 |
 
 The validator counts a trigger as compact JSON (no spaces between keys and values): everything inside `TriggerDefinition` or `QuestTrigger`, plus the name as if it were one more field. With a simple name that is the JSON length of the definition, plus the letters of the name, plus 10. On December 28, on all three branches, a count of exactly 10,000 passed and 10,001 failed, for triggers and quest triggers alike. A quote mark in a name counts as 2. An `Order` component did not count.
 
 On all three branches, a trigger with six conditions and a trigger of 10,550 characters both passed `POST /validate` at the draft stage and failed at the publish stage. The draft stage does not catch either limit. In one test save where triggers had been pushed past 10,000 characters, the save was accepted, but in play Voyage discarded that phase's trigger changes when a script wrote back. Keep every trigger under the limit even in drafts you only play-test.
+
+### Text values in triggers
+
+On December 30, 2026, on production and alpha, we grew every text field in the trigger conditions and effects we have examples for, at the publish stage:
+
+- **`value`:** 98 characters passed and 99 failed on every condition type that takes text, and on every effect that takes plain text. It is the same for `equals`, `contains` and `regex`, so a long pattern or word list is the usual way to hit it. Split it over two triggers.
+- **What counts:** the value as a JSON string. The two quotes around it count, and a quote mark, a backslash or a line break inside it counts as 2. Most emoji count as 2, an accented letter as 1.
+- **No limit found at 3,000 characters:** ids, storage keys, and the `text` of `party-next-step-set` and `quest-next-step-set`. The whole trigger still has to fit in 10,000.
+
+The draft stage accepts longer values. The [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html) lists the ones that will not publish.
 
 The 500 ms script budget comes from community documentation, and our December 2026 test fits it: of five 150 ms scripts in one phase, three finished, the fourth "timed out" and the fifth was skipped. We have also seen its effect: on busy turns, scripts placed late in a phase were skipped while earlier ones ran. A timing probe on a test world measured whole phases under 100 ms, so mid-turn script kills in large worlds have another cause.
 
@@ -207,7 +218,7 @@ Scripts are also killed when too many objects are loaded at once; that limit is 
 
 - World size limits come from the July 2026 patch notes, and the validator enforces the same numbers at publish; the item catalog is 350,000 characters since November. Totals count records as JSON, not only their text. All traits together may hold 1,750,000 characters at publish, counted as the JSON of every `Trait` keyed by its id; a draft allows 2,625,000, so measure before you publish.
 - Many single records have their own limit too: 4,000 characters for a lore entry's text and for place and faction descriptions, 8,000 for an NPC record and for a story start (whole record), 2,000 for an ability description.
-- Trigger limits that bite in practice: 5 conditions and 10,000 characters a record, 1,000 characters for a `story` instruction or query, 98 characters for a `write-string` value (all checked only at publish), 10 effects a turn, and a script budget of about 500 ms shared per phase (450 ms of script time passed and 600 ms did not in our test).
+- Trigger limits that bite in practice: 5 conditions and 10,000 characters a record, 1,000 characters for a `story` instruction or query, 98 characters for any other text value (all checked only at publish), 10 effects a turn, and a script budget of about 500 ms shared per phase (450 ms of script time passed and 600 ms did not in our test).
 - Trailers: 20 completed uploads a day, 500 world plays (250 on alpha since December 22) and a 48-hour-old account to qualify, MP4, MOV or WebM up to 262,144,000 bytes (250 MiB); the five-minute limit is stated only in the alpha notes. See [Trailers and gameplay videos](trailers-and-videos.md).
 - Most text limits we measured with the validator allow 1.5 times as much in a draft, so a draft can save text that will not publish. Write to the publish limits. `aiInstructions` text is counted as JSON; see [AI task instructions](ai-instructions.md).
 - Image links do not count against character limits. Images are at most 5 MiB and at least 600 × 600 pixels.

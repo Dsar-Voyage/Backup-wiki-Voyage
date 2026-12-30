@@ -24,8 +24,8 @@ Branch: beta. Creator API host: https://api-beta.aidungeon.com/creator/v1. Docum
 Fetch the .md and .json machine files under api/ (llms.txt, voyage-bible-lite.md, index.json, records/, settings/, conditions/, effects/, articles/). Do not crawl the HTML pages; they hold the same facts with navigation around them.
 
 ## Start here (read in this order)
-- First: voyage-bible-lite.md (59,639 bytes, 60 KB), the rules, shapes, validated starter records and the most common pitfalls; then the per-item files (records/<Type>.md, conditions/<type>.md, effects/<type>.md) for the types you touch.
-- Search only, do not load whole: voyage-bible.md (1,915,720 bytes, 1,916 KB), the whole branch in one file, every fact tagged with its evidence.
+- First: voyage-bible-lite.md (59,664 bytes, 60 KB), the rules, shapes, validated starter records and the most common pitfalls; then the per-item files (records/<Type>.md, conditions/<type>.md, effects/<type>.md) for the types you touch.
+- Search only, do not load whole: voyage-bible.md (1,917,741 bytes, 1,918 KB), the whole branch in one file, every fact tagged with its evidence.
 - One JSON Schema for the whole world file (OpenAPI + blank world + validator probes + field survey): schema.json (153,420 bytes, 153 KB)
 - Voice tags seen in real worlds, each marked heard in play or survey only: voices.json
 - Index of every file for this branch: index.json (14,633 bytes, 15 KB)

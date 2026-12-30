@@ -288,7 +288,7 @@ Draft limit / publish limit, grouped by record or setting. Each error code is `g
 
 Other limit messages [validator]:
 
-- `game-state.limit.trigger-item-value`: A trigger value is over its limit, counted with quotes: `write-string` 100, an `npc-portrait` link 512. Checked at publish only.
+- `game-state.limit.trigger-item-value`: The `value` of a trigger condition or effect is over its limit, counted as a JSON string with its quotes: 100 for any text value, 512 for an image link in `npc-portrait` or `location-image`. A quote mark, backslash or line break counts as 2. Checked at publish only.
 - `game-state.limit.item-media-content`: An item’s `mediaContent` is over 4,000 characters. Checked at publish only.
 - `game-state.limit.image-prompt-instructions`: One `imagePromptConfiguration` field is over 5,000 characters. Checked at publish; drafts accepted 20,000.
 - `game-state.limit.image-prompt-configuration`: The `imagePromptConfiguration` fields together are over 15,000 characters. Checked at publish.
@@ -350,6 +350,7 @@ The first line of 64 of the 453 pitfalls in voyage-bible.md, by item: the record
 - `encounterElements`: There is no `encounters` key. [not yet tested]
 - `randomNames`: Adding a `neutral` or other list only warns and has no known effect. [tested prod v38 2026-12-09] [retest due]
 - `aiInstructions`: Counting characters as plain text. [tested prod v38 2026-12-09] [retest due]
+- `aiInstructions`: Leaks. [tested prod]
 - `action`: Using `action` to catch exact commands misses variants. [tested prod v38 2026-12-09] [retest due]
 - `action-success-level`: Value is the tier name, not the id. [validator 2026-12-27]
 - `action-text`: Typed condition values are capped at 100 characters, counted in JSON-escaped form (a backslash counts twice). [tested prod v37 2026-10-19] [retest due]
@@ -369,6 +370,5 @@ The first line of 64 of the 453 pitfalls in voyage-bible.md, by item: the record
 - `npc-relationship`: Reading stage names with this condition; use `npc-relationship-stage` condition for names. [tested prod v38 2026-12-09] [retest due]
 - `npc-relationship-stage`: Renaming a stage leaves the trigger inactive with only a warning. [validator 2026-12-27]
 - `npc-type`: A type name draws `references missing npc-types "Townsfolk"` and never matches. [patch note, untested]
-- `party-area`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested prod v38 2026-12-09] [retest due]
 
 … 389 more pitfalls in voyage-bible.md (search it for "Pitfalls index").

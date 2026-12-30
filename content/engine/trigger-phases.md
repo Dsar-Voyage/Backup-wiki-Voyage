@@ -103,10 +103,11 @@ If an NPC is placed but missing from the scene, see [When a party member or comp
 
 ## Patterns in conditions
 
-Seventeen condition types take the operator `regex`, among them `action-text`, `story-text`, `read-string`, `time-of-day`, `quest-status` and the `party-` and `npc-` place conditions. Two things to know before you use it:
+Seventeen condition types take the operator `regex`, among them `action-text`, `story-text`, `read-string`, `time-of-day`, `quest-status` and the `party-` and `npc-` place conditions. Three things to know before you use it:
 
 - **The validator does not check the pattern.** On December 30, 2026, a value of `([`, which is not a valid pattern, passed the draft and publish stages on production and alpha with no error or warning, on all 17 types. `(?i)inn` and `/inn/i` passed too. What the game does with a broken pattern is untested. The [World checker](../checker.html) warns about patterns that do not compile.
 - **Place and type conditions compare ids.** A pattern such as `^(loc00001|loc00002)$` validates with no warning, while a name used with `equals` or `contains` draws `invalid-reference`. In play, patterns have matched a time of day, a quest status and a relationship stage; a pattern over ids has not been tested yet.
+- **A pattern can hold 98 characters.** That is the limit for any text `value`, a backslash counts as 2, and only the publish stage checks it. See [Text values in triggers](../reference/limits.md#text-values-in-triggers).
 
 ## Empty ids
 

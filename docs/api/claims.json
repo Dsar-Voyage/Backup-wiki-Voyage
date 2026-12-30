@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3652,
+    "validator": 3653,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -36534,6 +36534,17 @@
       "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
       "evidence": "validator",
       "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, publish, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every text field of the probed trigger conditions and effects at 98, 99 and 3,000 characters, plus values made of quote marks, backslashes, line breaks, accented letters and emoji",
+      "evidence": "validator",
+      "date": "2026-12-30",
       "branch": "prod",
       "engine": null,
       "retest_due": false

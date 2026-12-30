@@ -288,7 +288,7 @@ Draft limit / publish limit, grouped by record or setting. Each error code is `g
 
 Other limit messages [validator]:
 
-- `game-state.limit.trigger-item-value`: A trigger value is over its limit, counted with quotes: `write-string` 100, an `npc-portrait` link 512. Checked at publish only.
+- `game-state.limit.trigger-item-value`: The `value` of a trigger condition or effect is over its limit, counted as a JSON string with its quotes: 100 for any text value, 512 for an image link in `npc-portrait` or `location-image`. A quote mark, backslash or line break counts as 2. Checked at publish only.
 - `game-state.limit.item-media-content`: An item’s `mediaContent` is over 4,000 characters. Checked at publish only.
 - `game-state.limit.image-prompt-instructions`: One `imagePromptConfiguration` field is over 5,000 characters. Checked at publish; drafts accepted 20,000.
 - `game-state.limit.image-prompt-configuration`: The `imagePromptConfiguration` fields together are over 15,000 characters. Checked at publish.
@@ -304,7 +304,7 @@ Cut from the lite edition for space. The articles for this branch are listed wit
 
 ## 10. Pitfalls index
 
-The first line of 64 of the 453 pitfalls in voyage-bible.md, by item: the record types most worlds use first, then every other item. 389 more are in the Pitfalls index of voyage-bible.md.
+The first line of 63 of the 453 pitfalls in voyage-bible.md, by item: the record types most worlds use first, then every other item. 390 more are in the Pitfalls index of voyage-bible.md.
 
 - `Location`: The old flat record (`name`, `basicInfo`, `x`, `y`, `region`, `areas` inside `Location`) fails on all three branches: "Expecting LocationRole". [validator 2026-12-27]
 - `Area`: The old flat record (`name`, `description`, `paths` inside `Area`) fails on all three branches: "Expecting AreaRole". [validator 2026-12-27]
@@ -369,6 +369,5 @@ The first line of 64 of the 453 pitfalls in voyage-bible.md, by item: the record
 - `npc-relationship`: Reading stage names with this condition; use `npc-relationship-stage` condition for names. [tested prod v38 2026-12-09] [retest due]
 - `npc-relationship-stage`: Renaming a stage leaves the trigger inactive with only a warning. [validator 2026-12-27]
 - `npc-type`: A type name draws `references missing npc-types "Townsfolk"` and never matches. [patch note, untested]
-- `party-area`: A `party-area` condition equal to the old area misses when the player's action walks elsewhere. [tested alpha v39 2026-12-09] [retest due]
 
-… 389 more pitfalls in voyage-bible.md (search it for "Pitfalls index").
+… 390 more pitfalls in voyage-bible.md (search it for "Pitfalls index").

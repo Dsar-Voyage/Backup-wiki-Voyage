@@ -286,6 +286,26 @@ class ReviewCheckerTests(unittest.TestCase):
         for i, ((_, want), findings) in enumerate(zip(cases, self.run_checker(*[w for w, _ in cases]))):
             self.assertEqual(self.rules(findings, 'warning').count('empty-refs'), want, i)
 
+    def test_text_values_over_the_publish_limit(self):
+        def world(conditions=(), effects=()):
+            w = base_world()
+            trigger = w['initialGameState']['entities'][first_with(w, 'TriggerDefinition')]['components']['TriggerDefinition']
+            trigger['conditions'], trigger['effects'] = list(conditions), list(effects)
+            return w
+        text = lambda v, t='action-text', op='contains': {'type': t, 'operator': op, 'value': v}
+        # Same answers as POST /validate at publish, prod and alpha, 2026-12-30.
+        cases = [
+            (world([text('a' * 98)]), 0), (world([text('a' * 99)]), 1),
+            (world([text('"' * 49)]), 0), (world([text('"' * 50)]), 1), (world([text('\\' * 50, op='regex')]), 1),
+            (world([text('\u00e9' * 98)]), 0), (world([text('\U0001F600' * 49)]), 0), (world([text('\U0001F600' * 50)]), 1),
+            (world([dict(text('a' * 99, 'read-string'), key='k')]), 1),
+            (world([{'type': 'action', 'query': 'a' * 1000}]), 0), (world([{'type': 'action', 'query': 'a' * 1001}]), 1),
+            (world([], [{'type': 'write-string', 'key': 'k', 'operator': 'set', 'value': 'a' * 99}]), 1),
+            (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': 'https://images.aidungeon.com/user_content/' + 'a' * 100}]), 0),
+        ]
+        for i, ((_, want), findings) in enumerate(zip(cases, self.run_checker(*[w for w, _ in cases]))):
+            self.assertEqual(self.rules(findings, 'warning').count('publish-limits'), want, i)
+
     def test_regex_patterns_that_do_not_compile(self):
         def world(pattern, operator='regex'):
             w = base_world()

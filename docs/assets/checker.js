@@ -258,9 +258,14 @@
     for (const l of lists) {
       for (const e of l.effects) {
         if (e.type === 'story') measure(where(l) + ' ' + code('story') + ' instruction', textLen(e.instruction), 1000);
-        if (e.type === 'write-string' && typeof e.value === 'string') measure(where(l) + ' ' + code('write-string') + ' value (as JSON, quotes included)', JSON.stringify(e.value).length, 100);
+        // Every text value is held to 100, except image links (512, see the portrait-url and location-image rules).
+        if (e.type !== 'npc-portrait' && e.type !== 'location-image' && typeof e.value === 'string') measure(where(l) + ' ' + code(e.type) + ' value (as JSON, quotes included)', JSON.stringify(e.value).length, 100);
       }
-      for (const c of l.conditions) if (c.type === 'story') measure(where(l) + ' ' + code('story') + ' query', textLen(c.query), 1000);
+      // Probed 2026-12-30 on prod and alpha, publish: 98 passed and 99 failed on every condition type with a text value.
+      for (const c of l.conditions) {
+        if (c.type === 'story' || c.type === 'action') measure(where(l) + ' ' + code(c.type) + ' query', textLen(c.query), 1000);
+        if (typeof c.value === 'string') measure(where(l) + ' ' + code(c.type) + ' value (as JSON, quotes included)', JSON.stringify(c.value).length, 100);
+      }
     }
     const fieldLimits = [
       ['Location', ['basicInfo', 'hiddenInfo'], 4000], ['Region', ['basicInfo'], 4000], ['Faction', ['basicInfo'], 4000], ['Area', ['description'], 4000],

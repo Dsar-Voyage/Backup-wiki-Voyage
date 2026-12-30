@@ -2171,8 +2171,8 @@
         "beta",
         "alpha"
       ],
-      "meaning": "A trigger value is over its limit, counted with quotes: write-string 100, an npc-portrait link 512. Checked at publish only.",
-      "fix": "Shorten the value.",
+      "meaning": "The value of a trigger condition or effect is over its limit, counted as a JSON string with its quotes: 100 for any text value, 512 for an image link in npc-portrait or location-image. A quote mark, backslash or line break counts as 2. Checked at publish only.",
+      "fix": "Shorten the value to 98 characters of text. Split a long regex or word list over two triggers.",
       "article": "articles/limits.html",
       "messages": [
         {
