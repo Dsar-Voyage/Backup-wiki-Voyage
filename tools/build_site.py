@@ -255,6 +255,7 @@ CHECKER_RULES = [
     ('publish-limits', 'Text over a limit Voyage checks only at publish (passes the draft stage)', 'Warning'),
     ('trigger-refs', 'Trigger references that use a record name where an id belongs, or an id not in the world', 'Warning'),
     ('event-status', '<code>narrative-event-status</code> conditions with a status that does not exist', 'Warning'),
+    ('empty-refs', 'Trigger conditions and effects with an empty id or key (the validator does not report them)', 'Warning'),
     ('regex-pattern', '<code>regex</code> conditions whose pattern does not compile (the validator does not check patterns)', 'Warning'),
     ('location-image-short', 'Place image changes with a short <code>uploads/…</code> link (validates; display untested)', 'Recommendation'),
     ('effect-cap', 'Triggers at or past 10 effects once the effects their scripts push are counted', 'Recommendation'),

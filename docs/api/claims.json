@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3651,
+    "validator": 3652,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -35245,6 +35245,17 @@
       "item": "trigger-phases",
       "section": "Evidence",
       "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: broken, flagged and working regex values on all 17 condition types that take regex, draft and publish; empty values on the five npc- id conditions (draft)",
+      "evidence": "validator",
+      "date": "2026-12-30",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/trigger-phases.html",
+      "item": "trigger-phases",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every id and key field of the probed trigger conditions and effects emptied in turn, 74 fields, draft and publish",
       "evidence": "validator",
       "date": "2026-12-30",
       "branch": "prod",

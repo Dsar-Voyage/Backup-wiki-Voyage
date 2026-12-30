@@ -32,6 +32,7 @@
     'publish-limits': {url: 'articles/limits.html#text-fields', label: 'Read: Limits'},
     'trigger-refs': {url: 'articles/v38-entities.html#scripts-and-typed-references', label: 'Read: Working with the v38 entity format'},
     'event-status': {url: 'articles/narrative-events.html#reading-an-event-s-status', label: 'Read: Reading an event’s status'},
+    'empty-refs': {url: 'articles/trigger-phases.html#empty-ids', label: 'Read: Empty ids'},
     'regex-pattern': {url: 'articles/trigger-phases.html#patterns-in-conditions', label: 'Read: Patterns in conditions'},
     'effect-cap': {url: 'articles/trigger-scripts.html#effect-cap-per-trigger', label: 'Read: Effect cap per trigger'},
     'every-turn-scripts': {url: 'articles/trigger-recipes.html#8-keep-every-turn-scripts-few', label: 'Recipe: keep every-turn scripts few'},
@@ -66,6 +67,8 @@
   // not names: npc-region, npc-realm and npc-type matched ids and never names in live play (Trigger phases, Dec 2026);
   // a name drew invalid-reference in the probes (Places; Factions, NPC types, lore and relationships).
   const ID_FIELDS = ['npc', 'item', 'entity', 'location', 'area', 'region', 'questId', 'eventId', 'objectiveId', 'skill'];
+  // Also hold a key or id, but a value the world does not list can still be fine there; only an empty one is reported.
+  const KEY_FIELDS = ['resource', 'attribute', 'key'];
   const ID_VALUE_TYPES = new Set(['npc-location', 'npc-area', 'npc-realm', 'npc-region', 'npc-type', 'party-location', 'party-area', 'party-realm',
     'party-region', 'story-start', 'player-traits', 'quests-completed', 'quest-accept', 'quest-init', 'quest-plan', 'player-abilities']);
   const NPC_SELECTORS = new Set(['anySceneNPC', 'anyPartyNPC', 'satisfyingNPCs']);
@@ -297,7 +300,9 @@
     }
     const named = [];
     const missing = [];
+    const emptyRefs = [];
     const checkRef = (l, what, value) => {
+      if (value === '') { emptyRefs.push(where(l) + ': ' + code(what)); return; }
       if (typeof value !== 'string' || !value || ids.has(value) || NPC_SELECTORS.has(value)) return;
       const match = byName.get(value.trim().toLowerCase());
       if (match) named.push(where(l) + ' ' + code(what) + ': ' + code(shorten(value)) + ' is the name of ' + match.slice(0, 2).map(label).join(', '));
@@ -307,6 +312,7 @@
       for (const [kind, items] of [['condition', l.conditions], ['effect', l.effects]]) {
         for (const x of items) {
           if (typeof x.type !== 'string' || REJECTED[kind].has(x.type)) continue;
+          for (const f of KEY_FIELDS) if (x[f] === '') checkRef(l, x.type + '.' + f, '');
           for (const f of ID_FIELDS) {
             if (!(f in x) || (f === 'location' && x.type === 'npc-placement' && x.operation !== 'moveTo')) continue;
             if (f === 'area' && x.type === 'location-image') continue;  // the location-image rule reports it as an error
@@ -327,6 +333,11 @@
     if (missing.length) add('warning', 'trigger-refs', plural(missing.length, 'trigger reference') + ' to an id that is not in the world',
       'These point at no record in the entities table. The validator mostly only warns (' + code('invalid-reference') + '), and some fields it does not check at all, so the world saves and the condition or effect silently does nothing.',
       missing, 'Fix the id, or add the missing record.');
+
+    // Empty ids (probed 2026-12-30 on prod and alpha: no message for any condition, and an error only for an npc-placement destination).
+    if (emptyRefs.length) add('warning', 'empty-refs', plural(emptyRefs.length, 'trigger reference') + ' left empty',
+      'The validator reports an unknown id but not an empty one: the draft and publish stages both passed with no message. What the game does with an empty id is untested.',
+      emptyRefs, 'Fill in the id, or delete the condition or effect.');
 
     // Narrative event status values (any string validates; a misspelled one never matches).
     const badStatus = [];

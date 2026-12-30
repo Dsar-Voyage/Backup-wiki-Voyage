@@ -265,6 +265,27 @@ class ReviewCheckerTests(unittest.TestCase):
             self.assertNotIn('trait-total', self.rules(self.run_checker(base_world(b), branch=b)[0]))
 
 
+    def test_empty_ids_in_triggers(self):
+        def world(conditions=(), effects=()):
+            w = base_world()
+            trigger = w['initialGameState']['entities'][first_with(w, 'TriggerDefinition')]['components']['TriggerDefinition']
+            trigger['conditions'], trigger['effects'] = list(conditions), list(effects)
+            return w
+        item = {'type': 'player-item', 'operator': 'greaterThan', 'value': 0}
+        place = {'type': 'party-area', 'operator': 'equals'}
+        cases = [
+            (world([dict(item, item='')]), 1), (world([dict(item, item='item0001')]), 0),
+            (world([dict(place, value='')]), 1), (world([dict(place, value='area0002')]), 0),
+            (world([dict(place, operator='contains', value='')]), 0),  # an empty text to search for is not an id
+            (world([{'type': 'action-text', 'operator': 'equals', 'value': ''}]), 0),
+            (world([{'type': 'read-number', 'key': '', 'operator': 'equals', 'value': 1}]), 1),
+            (world([], [{'type': 'player-resource', 'resource': '', 'operator': 'add', 'value': 5}]), 1),
+            (world([], [{'type': 'quest-complete', 'questId': ''}]), 1),
+            (world([], [{'type': 'music-track-set', 'trackId': ''}]), 0),
+        ]
+        for i, ((_, want), findings) in enumerate(zip(cases, self.run_checker(*[w for w, _ in cases]))):
+            self.assertEqual(self.rules(findings, 'warning').count('empty-refs'), want, i)
+
     def test_regex_patterns_that_do_not_compile(self):
         def world(pattern, operator='regex'):
             w = base_world()
