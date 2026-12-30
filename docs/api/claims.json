@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-29",
+  "built": "2026-12-30",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 30",
@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3650,
+    "validator": 3651,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -35239,6 +35239,17 @@
       "branch": "prod",
       "engine": "v38",
       "retest_due": true
+    },
+    {
+      "page": "articles/trigger-phases.html",
+      "item": "trigger-phases",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: broken, flagged and working regex values on all 17 condition types that take regex, draft and publish; empty values on the five npc- id conditions (draft)",
+      "evidence": "validator",
+      "date": "2026-12-30",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
     },
     {
       "page": "articles/trigger-scripts.html",

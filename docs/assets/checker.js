@@ -32,6 +32,7 @@
     'publish-limits': {url: 'articles/limits.html#text-fields', label: 'Read: Limits'},
     'trigger-refs': {url: 'articles/v38-entities.html#scripts-and-typed-references', label: 'Read: Working with the v38 entity format'},
     'event-status': {url: 'articles/narrative-events.html#reading-an-event-s-status', label: 'Read: Reading an event’s status'},
+    'regex-pattern': {url: 'articles/trigger-phases.html#patterns-in-conditions', label: 'Read: Patterns in conditions'},
     'effect-cap': {url: 'articles/trigger-scripts.html#effect-cap-per-trigger', label: 'Read: Effect cap per trigger'},
     'every-turn-scripts': {url: 'articles/trigger-recipes.html#8-keep-every-turn-scripts-few', label: 'Recipe: keep every-turn scripts few'},
     'script-decides': {url: 'articles/trigger-recipes.html#2-let-the-script-decide-and-push-the-effects', label: 'Recipe: let the script decide, and push the effects'},
@@ -337,6 +338,16 @@
     if (badStatus.length) add('warning', 'event-status', plural(badStatus.length, code('narrative-event-status') + ' condition') + ' with an unknown status',
       'The validator accepts any status value; “finished” validated on every branch and never matches.', badStatus,
       'Use one of ' + EVENT_STATUSES.map(s => code(s)).join(', ') + '.');
+
+    // Patterns that do not compile (probed 2026-12-30: the validator accepts them on all 17 condition types that take regex).
+    const badPatterns = [];
+    for (const l of lists) for (const c of l.conditions) {
+      if (c.operator !== 'regex' || typeof c.value !== 'string') continue;
+      try { new RegExp(c.value); } catch (err) { badPatterns.push(where(l) + ': ' + code(c.type) + ' ' + code(shorten(c.value))); }
+    }
+    if (badPatterns.length) add('warning', 'regex-pattern', plural(badPatterns.length, 'condition') + ' with a pattern that does not compile',
+      'This browser could not read the ' + code('regex') + ' value as a JavaScript pattern. The validator does not check patterns: an unclosed ' + code('([') + ' passed draft and publish with no message. What the game does with one is untested.',
+      badPatterns, 'Close every bracket, escape literal ones with a backslash, and leave out inline flags such as ' + code('(?i)') + '.');
 
     // ---- recommendations ----
     const triggerLists = lists.filter(l => l.kind === 'TriggerDefinition' || l.kind === 'QuestTrigger');

@@ -265,6 +265,17 @@ class ReviewCheckerTests(unittest.TestCase):
             self.assertNotIn('trait-total', self.rules(self.run_checker(base_world(b), branch=b)[0]))
 
 
+    def test_regex_patterns_that_do_not_compile(self):
+        def world(pattern, operator='regex'):
+            w = base_world()
+            trigger = w['initialGameState']['entities'][first_with(w, 'TriggerDefinition')]['components']['TriggerDefinition']
+            trigger['conditions'] = [{'type': 'action-text', 'operator': operator, 'value': pattern}]
+            return w
+        # The validator passed all of these (all types, prod and alpha, 2026-12-30); only patterns that cannot compile warn.
+        cases = [('([', 'regex', 1), ('^(a|b)$', 'regex', 0), ('/inn/i', 'regex', 0), ('([', 'contains', 0)]
+        for (pattern, op, want), findings in zip(cases, self.run_checker(*[world(p, o) for p, o, _ in cases])):
+            self.assertEqual(self.rules(findings, 'warning').count('regex-pattern'), want, (pattern, op))
+
     def test_item_tier_rules(self):
         good = base_world()
         tiers = good['initialGameState']['itemSettings']['tiers']
