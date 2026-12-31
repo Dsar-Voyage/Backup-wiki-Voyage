@@ -2,9 +2,10 @@
 title: "Factions, NPC types, lore and relationships"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-29
+verified: 2026-12-31
 evidence:
   - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29 UTC, draft and publish, nothing saved: relationshipStages missing, empty, reversed, with one stage, with 201 stages, with fractions, with an empty name and with minScore above maxScore"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: npc-relationship and npc-relationship-stage conditions with every operator, lowercase, partial, unknown and empty stage names, out-of-range scores; npc-relationship effect values and selectors"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components"
   - "Official draft validator, empty Faction, NPCType and WorldLore components on a blank world, each branch, fetched 2026-12-08"
   - "Official agent guide for each branch, component table, fetched 2026-12-08"
@@ -291,6 +292,8 @@ What we saw in September 2026 play: a trigger's `npc-relationship` effect and th
 | [`npc-relationship`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-relationship) | Condition | `equals`, `notEquals`, `greaterThan`, `lessThan`, `greaterThanOrEqual`, `lessThanOrEqual` | number |
 | [`npc-relationship-stage`](https://dsar-voyage.github.io/Backup-wiki-Voyage/conditions.html#c-npc-relationship-stage) | Condition | `equals`, `notEquals`, `contains`, `notContains`, `regex` | stage name (string) |
 | [`npc-relationship`](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-npc-relationship) | Effect | `add`, `subtract`, `multiply`, `divide`, `set` | number |
+
+Write a stage name in full and in the same case. On production and alpha (December 31, 2026), `"friendly"` in lowercase drew the missing-stage warning, and so did `contains` with `"Frien"`. To match part of a name or several stages, use `regex`: `^(Ally|Devoted)$` drew nothing, but the validator does not check a `regex` value at all. It also says nothing about an empty stage name or a score outside -100 to 100 in a condition, such as 101. The [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html) lists stage names your world does not have.
 
 There is no `npc-relationship-stage` effect: the validator rejects it on all three branches. To move an NPC into a stage, `set` the score to a number inside that stage's range.
 

@@ -145,9 +145,9 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 
 ### A trigger fails with trigger-npc-selector
 
-**Cause:** An effect uses `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition to select the NPCs (`game-state.invariant.trigger-npc-selector`).
+**Cause:** An effect uses `satisfyingNPCs` without an `anySceneNPC` or `anyPartyNPC` condition to select the NPCs (`game-state.invariant.trigger-npc-selector`). The same code appears when a selector is on the wrong side: `anySceneNPC` in an effect, `allSceneNPCs` in a condition, or any selector in an `npc-portrait` effect.
 
-**Fix:** Add a condition on `anyPartyNPC` or `anySceneNPC`. See [Trigger recipe 11](trigger-recipes.md#11-act-only-on-the-npcs-that-matched).
+**Fix:** Add a condition on `anyPartyNPC` or `anySceneNPC`, or use a selector from the [right group](trigger-recipes.md#which-npc-selector-goes-where). See [Trigger recipe 11](trigger-recipes.md#11-act-only-on-the-npcs-that-matched).
 
 ### Success tiers fail with success-level-settings
 

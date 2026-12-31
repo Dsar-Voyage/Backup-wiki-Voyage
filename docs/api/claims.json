@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-30",
+  "built": "2026-12-31",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 30",
@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3653,
+    "validator": 3656,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -31273,6 +31273,17 @@
       "page": "articles/factions-and-lore.html",
       "item": "factions-and-lore",
       "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: npc-relationship and npc-relationship-stage conditions with every operator, lowercase, partial, unknown and empty stage names, out-of-range scores; npc-relationship effect values and selectors",
+      "evidence": "validator",
+      "date": "2026-12-31",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/factions-and-lore.html",
+      "item": "factions-and-lore",
+      "section": "Evidence",
       "text": "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 11, 2026), World Lore in Name and Description components",
       "evidence": "patch",
       "date": "2026-12-11",
@@ -33822,6 +33833,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/trigger-recipes.html",
+      "item": "trigger-recipes",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: the five NPC selectors in conditions (npc-in-scene, npc-relationship, npc-relationship-stage) and in npc-health, npc-in-party, npc-placement, npc-portrait and npc-relationship effects",
+      "evidence": "validator",
+      "date": "2026-12-31",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/player-settings.html",
       "item": "player-settings",
       "section": "Evidence",
@@ -35258,6 +35280,17 @@
       "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every id and key field of the probed trigger conditions and effects emptied in turn, 74 fields, draft and publish",
       "evidence": "validator",
       "date": "2026-12-30",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/trigger-phases.html",
+      "item": "trigger-phases",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: empty and space-only query in story and action conditions and instruction in a story effect, draft and publish; pairs of story, story-text, action, action-text and action-success-level conditions on one trigger",
+      "evidence": "validator",
+      "date": "2026-12-31",
       "branch": "prod",
       "engine": null,
       "retest_due": false

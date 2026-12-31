@@ -306,6 +306,35 @@ class ReviewCheckerTests(unittest.TestCase):
         for i, ((_, want), findings) in enumerate(zip(cases, self.run_checker(*[w for w, _ in cases]))):
             self.assertEqual(self.rules(findings, 'warning').count('publish-limits'), want, i)
 
+    def test_npc_selectors_stage_names_and_blank_text(self):
+        def world(conditions=(), effects=()):
+            w = base_world()
+            trigger = w['initialGameState']['entities'][first_with(w, 'TriggerDefinition')]['components']['TriggerDefinition']
+            trigger['conditions'], trigger['effects'] = list(conditions), list(effects)
+            return w
+        # Same answers as POST /validate, prod and alpha, 2026-12-31.
+        scene = lambda who: {'type': 'npc-in-scene', 'npc': who, 'operator': 'equals', 'value': True}
+        rel = lambda who: {'type': 'npc-relationship', 'npc': who, 'operator': 'add', 'value': 5}
+        portrait = lambda who: {'type': 'npc-portrait', 'npc': who, 'operator': 'set', 'value': 'https://images.aidungeon.com/user_content/a.png'}
+        stage = lambda v, op='equals': {'type': 'npc-relationship-stage', 'npc': 'npc00001', 'operator': op, 'value': v}
+        cases = [
+            ('npc-selector', 'error', world([], [rel('allSceneNPCs'), rel('allPartyNPCs')]), 0),
+            ('trigger-refs', 'warning', world([], [rel('allSceneNPCs'), rel('allPartyNPCs')]), 0),
+            ('npc-selector', 'error', world([scene('anySceneNPC')], [rel('satisfyingNPCs')]), 0),
+            ('npc-selector', 'error', world([], [rel('satisfyingNPCs')]), 1),
+            ('npc-selector', 'error', world([scene('anySceneNPC')], [rel('anySceneNPC')]), 1),
+            ('npc-selector', 'error', world([scene('allSceneNPCs')]), 1),
+            ('npc-selector', 'error', world([scene('anySceneNPC')], [portrait('satisfyingNPCs')]), 1),
+            ('stage-name', 'warning', world([stage('Friendly')]), 0), ('stage-name', 'warning', world([stage('friendly')]), 1),
+            ('stage-name', 'warning', world([stage('Frien', 'contains')]), 1), ('stage-name', 'warning', world([stage('^(Ally|Devoted)$', 'regex')]), 0),
+            ('stage-name', 'warning', world([stage('')]), 1),
+            ('empty-text', 'warning', world([{'type': 'story', 'query': ' '}]), 1), ('empty-text', 'warning', world([{'type': 'action', 'query': ''}]), 1),
+            ('empty-text', 'warning', world([], [{'type': 'story', 'instruction': ''}]), 1),
+            ('empty-text', 'warning', world([{'type': 'story', 'query': 'x'}], [{'type': 'story', 'instruction': 'x'}]), 0),
+        ]
+        for i, ((rule, severity, _, want), findings) in enumerate(zip(cases, self.run_checker(*[c[2] for c in cases]))):
+            self.assertEqual(self.rules(findings, severity).count(rule), want, (i, rule))
+
     def test_regex_patterns_that_do_not_compile(self):
         def world(pattern, operator='regex'):
             w = base_world()

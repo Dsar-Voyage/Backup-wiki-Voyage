@@ -1147,8 +1147,8 @@
         "beta",
         "alpha"
       ],
-      "meaning": "An effect targets satisfyingNPCs, but no condition on the trigger selects NPCs.",
-      "fix": "Add an anySceneNPC or anyPartyNPC condition, or name one NPC instead.",
+      "meaning": "An effect targets satisfyingNPCs, but no condition on the trigger selects NPCs, or a selector sits where it is not allowed.",
+      "fix": "Add an anySceneNPC or anyPartyNPC condition, use a selector the message allows, or name one NPC instead. npc-portrait takes one NPC only.",
       "article": "articles/trigger-recipes.html",
       "messages": [
         {

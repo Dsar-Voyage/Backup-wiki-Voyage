@@ -2,7 +2,7 @@
 title: "Trigger recipes"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-25
+verified: 2026-12-31
 evidence:
   - "Live play logs: scripts with a bare top-level return never ran (431 of 436 scripts in one large world), Oct 2026"
   - "Live play logs: a trigger that pushed 11 effects applied 10; the 11th was lost (same turn) or applied a tick later, Sep and Dec 2026"
@@ -23,6 +23,7 @@ evidence:
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: recipe 2 and 3 snippets ran as written (11 pushed writes, 10 applied); the recipe 10 typed trigger granted the trait the same turn the script set the flag; a script read the previous script's storage write the same turn"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
   - "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter trigger without Name and with the name inside TriggerDefinition"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: the five NPC selectors in conditions (npc-in-scene, npc-relationship, npc-relationship-stage) and in npc-health, npc-in-party, npc-placement, npc-portrait and npc-relationship effects"
 summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
 ---
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
@@ -312,6 +313,22 @@ This trigger validated at the draft and publish stages on prod, beta and alpha. 
 
 ```text
 game-state.invariant.trigger-npc-selector: triggerDefinitions.<trigger id> effect "npc-health" uses satisfyingNPCs without an anySceneNPC or anyPartyNPC condition to select them.
+```
+
+#### Which NPC selector goes where
+
+Five words can stand in for an NPC id in the `npc` field. Each works on one side of a trigger only (validator, production and alpha, December 31, 2026):
+
+| Selector | Conditions | Effects |
+| --- | --- | --- |
+| `anySceneNPC`, `anyPartyNPC` | Yes | Error |
+| `satisfyingNPCs` | Error | Yes, with a condition on `anySceneNPC` or `anyPartyNPC` in the same trigger |
+| `allSceneNPCs`, `allPartyNPCs` | Error | Yes, with no such condition needed |
+
+The effects we checked are `npc-health`, `npc-in-party`, `npc-placement` and `npc-relationship`. **`npc-portrait` takes none of them:** it needs one NPC id, although its error message lists the effect selectors as if they were allowed. A selector on the wrong side fails at draft and publish:
+
+```text
+game-state.invariant.trigger-npc-selector: triggerDefinitions.<trigger id> effect "npc-relationship" cannot use "anySceneNPC"; conditions take anySceneNPC or anyPartyNPC and effects take allSceneNPCs, allPartyNPCs, or satisfyingNPCs.
 ```
 
 **Tested once (December 2026, prod):** a trigger set a party companion's health to 0. In the same turn the recipe fired and set it to 10, and the player saw one card: "loses 90 health" then "recovers 10 health". The companion never showed a downed label, because the revive came first. It did not fire again on later turns, since her health stayed above 0. The `story` line was not played out that turn; she got up in the next reply. This shows the recipe catches a 0 set by a trigger. We have not checked a companion knocked out in a real fight.

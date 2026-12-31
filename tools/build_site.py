@@ -245,7 +245,7 @@ ROLLOUT_NOTES = []
 # Rule id, what it flags, level. The evidence link of each comes from checker.js RULE_LINKS, so the two never drift.
 CHECKER_RULES = [
     ('unknown-types', 'Condition and effect types the validator rejected when sent alone (they do not exist)', 'Error'),
-    ('npc-selector', 'Effects on <code>satisfyingNPCs</code> with no <code>anySceneNPC</code> or <code>anyPartyNPC</code> condition to select them', 'Error'),
+    ('npc-selector', 'Effects on <code>satisfyingNPCs</code> with no <code>anySceneNPC</code> or <code>anyPartyNPC</code> condition to select them, and selectors on the side of a trigger that refuses them', 'Error'),
     ('success-level-story', '<code>action-success-level</code> combined with a <code>story</code> or <code>story-text</code> condition in one trigger', 'Error'),
     ('location-image', '<code>location-image</code> effects with an empty or off-site link, or an area outside the location', 'Error'),
     ('success-tier-image', 'Success tiers with an image on another host', 'Error'),
@@ -256,6 +256,8 @@ CHECKER_RULES = [
     ('trigger-refs', 'Trigger references that use a record name where an id belongs, or an id not in the world', 'Warning'),
     ('event-status', '<code>narrative-event-status</code> conditions with a status that does not exist', 'Warning'),
     ('empty-refs', 'Trigger conditions and effects with an empty id or key (the validator does not report them)', 'Warning'),
+    ('empty-text', 'Blank <code>story</code> and <code>action</code> questions and blank <code>story</code> notes (the validator does not report them)', 'Warning'),
+    ('stage-name', '<code>npc-relationship-stage</code> conditions naming a stage the world does not have', 'Warning'),
     ('regex-pattern', '<code>regex</code> conditions whose pattern does not compile (the validator does not check patterns)', 'Warning'),
     ('location-image-short', 'Place image changes with a short <code>uploads/…</code> link (validates; display untested)', 'Recommendation'),
     ('effect-cap', 'Triggers at or past 10 effects once the effects their scripts push are counted', 'Recommendation'),
@@ -459,8 +461,8 @@ MESSAGE_NOTES = {
         'Shorten or remove lore entries.', 'limits'),
     'game-state.limit.world-lore-text': ('One lore entry’s text is over 4,000 characters (6,000 in a draft).',
         'Shorten the entry or split it.', 'limits'),
-    'game-state.invariant.trigger-npc-selector': ('An effect targets <code>satisfyingNPCs</code>, but no condition on the trigger selects NPCs.',
-                                                  'Add an <code>anySceneNPC</code> or <code>anyPartyNPC</code> condition, or name one NPC instead.', 'trigger-recipes'),
+    'game-state.invariant.trigger-npc-selector': ('An effect targets <code>satisfyingNPCs</code>, but no condition on the trigger selects NPCs, or a selector sits where it is not allowed.',
+                                                  'Add an <code>anySceneNPC</code> or <code>anyPartyNPC</code> condition, use a selector the message allows, or name one NPC instead. <code>npc-portrait</code> takes one NPC only.', 'trigger-recipes'),
     'game-state.invariant.trigger-action-success-level-story': ('A trigger combines an <code>action-success-level</code> condition with a <code>story</code> '
                                                                 'or <code>story-text</code> condition.',
                                                                 'Put the story check on a separate trigger, as the message says.', 'skill-checks'),

@@ -23,7 +23,9 @@
   // holds the rule's evidence; DATA.rules wins when it has the rule.
   const RULE_LINKS = {
     'unknown-types': {url: 'conditions.html', label: 'Trigger conditions'},
-    'npc-selector': {url: 'articles/trigger-recipes.html#11-act-only-on-the-npcs-that-matched', label: 'Recipe: act only on the NPCs that matched'},
+    'npc-selector': {url: 'articles/trigger-recipes.html#which-npc-selector-goes-where', label: 'Read: Which NPC selector goes where'},
+    'stage-name': {url: 'articles/factions-and-lore.html#relationship-triggers', label: 'Read: Relationship triggers'},
+    'empty-text': {url: 'articles/trigger-phases.html#empty-ids', label: 'Read: Empty ids and empty text'},
     'success-level-story': {url: 'articles/trigger-phases.html#the-action-success-level-condition', label: 'Read: The action-success-level condition'},
     'success-level-name': {url: 'articles/skill-checks.html#reacting-to-the-tier-action-success-level', label: 'Read: Reacting to the tier'},
     'success-tier-image': {url: 'articles/skill-checks.html#tier-errors', label: 'Read: Success tier errors'},
@@ -71,7 +73,11 @@
   const KEY_FIELDS = ['resource', 'attribute', 'key'];
   const ID_VALUE_TYPES = new Set(['npc-location', 'npc-area', 'npc-realm', 'npc-region', 'npc-type', 'party-location', 'party-area', 'party-realm',
     'party-region', 'story-start', 'player-traits', 'quests-completed', 'quest-accept', 'quest-init', 'quest-plan', 'player-abilities']);
-  const NPC_SELECTORS = new Set(['anySceneNPC', 'anyPartyNPC', 'satisfyingNPCs']);
+  // NPC group selectors (POST /validate, prod and alpha, 2026-12-31). A selector on the wrong side is an error, and
+  // npc-portrait takes none of them. A made-up selector is read as an id and only warns.
+  const CONDITION_SELECTORS = new Set(['anySceneNPC', 'anyPartyNPC']);
+  const EFFECT_SELECTORS = new Set(['allSceneNPCs', 'allPartyNPCs', 'satisfyingNPCs']);
+  const NPC_SELECTORS = new Set([...CONDITION_SELECTORS, ...EFFECT_SELECTORS]);
   // Narrative event statuses (Narrative events: the validator accepts any value, and a misspelled one never matches).
   const EVENT_STATUSES = ['inactive', 'active', 'stopped', 'completed'];
   // Music cues the validator allows (Music and audio, probes 2026-12-08).
@@ -161,11 +167,14 @@
     // ---- errors the validator gives ----
     const unknown = [];
     const selectors = [];
+    const misplaced = [];
     const mixed = [];
     for (const l of lists) {
       for (const c of l.conditions) if (REJECTED.condition.has(c.type)) unknown.push(where(l) + ': condition ' + code(c.type));
       for (const e of l.effects) if (REJECTED.effect.has(e.type)) unknown.push(where(l) + ': effect ' + code(e.type));
-      if (l.effects.some(e => e.npc === 'satisfyingNPCs') && !l.conditions.some(c => c.npc === 'anySceneNPC' || c.npc === 'anyPartyNPC')) selectors.push(where(l));
+      for (const c of l.conditions) if (EFFECT_SELECTORS.has(c.npc)) misplaced.push(where(l) + ': condition ' + code(c.type) + ' on ' + code(c.npc));
+      for (const e of l.effects) if (CONDITION_SELECTORS.has(e.npc) || (e.type === 'npc-portrait' && EFFECT_SELECTORS.has(e.npc))) misplaced.push(where(l) + ': effect ' + code(e.type) + ' on ' + code(e.npc));
+      if (l.effects.some(e => e.npc === 'satisfyingNPCs' && e.type !== 'npc-portrait') && !l.conditions.some(c => c.npc === 'anySceneNPC' || c.npc === 'anyPartyNPC')) selectors.push(where(l));
       const types = new Set(l.conditions.map(c => c.type));
       if (types.has('action-success-level') && (types.has('story') || types.has('story-text'))) mixed.push(where(l));
     }
@@ -175,6 +184,9 @@
     if (selectors.length) add('error', 'npc-selector', plural(selectors.length, 'trigger') + ' targeting ' + code('satisfyingNPCs') + ' with nothing to select them',
       'The validator refuses an effect on ' + code('satisfyingNPCs') + ' unless a condition selects NPCs with ' + code('anySceneNPC') + ' or ' + code('anyPartyNPC') + ' (' + code('game-state.invariant.trigger-npc-selector') + ').',
       selectors, 'Add a condition such as ' + code('{"type": "npc-in-scene", "npc": "anySceneNPC", …}') + ', or name the NPC by id.');
+    if (misplaced.length) add('error', 'npc-selector', plural(misplaced.length, 'NPC selector') + ' in a place the validator refuses',
+      'Conditions take ' + code('anySceneNPC') + ' or ' + code('anyPartyNPC') + '. Effects take ' + code('allSceneNPCs') + ', ' + code('allPartyNPCs') + ' or ' + code('satisfyingNPCs') + ', except ' + code('npc-portrait') + ', which takes one NPC id only (' + code('game-state.invariant.trigger-npc-selector') + ').',
+      misplaced, 'Swap in a selector from the right group, or name the NPC by id.');
     if (mixed.length) add('error', 'success-level-story', plural(mixed.length, 'trigger') + ' combining ' + code('action-success-level') + ' with a story check',
       'A trigger cannot combine ' + code('action-success-level') + ' with a ' + code('story') + ' or ' + code('story-text') + ' condition; the validator rejects it on every branch (' + code('game-state.invariant.trigger-action-success-level-story') + ').',
       mixed, 'Put the story check on a separate trigger.');
@@ -354,6 +366,28 @@
     if (badStatus.length) add('warning', 'event-status', plural(badStatus.length, code('narrative-event-status') + ' condition') + ' with an unknown status',
       'The validator accepts any status value; “finished” validated on every branch and never matches.', badStatus,
       'Use one of ' + EVENT_STATUSES.map(s => code(s)).join(', ') + '.');
+
+    // Relationship stage names (probed 2026-12-31, prod and alpha: a name the world does not list, or one in another case,
+    // draws invalid-reference with every operator except regex; an empty value draws nothing).
+    const stageNames = Array.isArray(state.relationshipStages) ? state.relationshipStages.filter(isObject).map(s => s.name) : [];
+    const badStage = [];
+    if (stageNames.length) for (const l of lists) for (const c of l.conditions) {
+      if (c.type === 'npc-relationship-stage' && c.operator !== 'regex' && typeof c.value === 'string' && !stageNames.includes(c.value)) badStage.push(where(l) + ': ' + (c.value ? code(shorten(c.value)) : 'an empty name'));
+    }
+    if (badStage.length) add('warning', 'stage-name', plural(badStage.length, code('npc-relationship-stage') + ' condition') + ' naming a stage the world does not have',
+      'The value must be a full stage name in the same case. The validator only warns about an unknown name (' + code('invalid-reference') + ') and says nothing about an empty one.', badStage,
+      'Use one of this world’s stages: ' + stageNames.map(s => code(String(s))).join(', ') + '. To match part of a name, use ' + code('regex') + '.');
+
+    // Blank questions and notes (probed 2026-12-31, prod and alpha: empty and space-only text passed draft and publish).
+    const blankText = [];
+    const blank = v => typeof v === 'string' && !v.trim();
+    for (const l of lists) {
+      for (const c of l.conditions) if ((c.type === 'story' || c.type === 'action') && blank(c.query)) blankText.push(where(l) + ': ' + code(c.type) + ' condition, ' + code('query'));
+      for (const e of l.effects) if (e.type === 'story' && blank(e.instruction)) blankText.push(where(l) + ': ' + code('story') + ' effect, ' + code('instruction'));
+    }
+    if (blankText.length) add('warning', 'empty-text', plural(blankText.length, 'story question or note', 'story questions or notes') + ' left blank',
+      'A blank ' + code('query') + ' gives the AI nothing to judge, and a blank ' + code('instruction') + ' gives the narrator nothing to follow. The validator passes both at draft and publish with no message.',
+      blankText, 'Write the text, or delete the condition or effect.');
 
     // Patterns that do not compile (probed 2026-12-30: the validator accepts them on all 17 condition types that take regex).
     const badPatterns = [];
