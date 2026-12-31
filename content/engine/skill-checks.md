@@ -30,6 +30,7 @@ The patch notes describe the check from the player's side:
 
 - Action result cards show your world's own tiers ([Prod, October 12](../prod/changelog.html#r-1559238294921945218)). On mobile, the result is animated for each party member, with skill, difficulty, modifiers and outcome ([Beta, July 20](../beta/changelog.html#r-1528853176541774045)).
 - A roll that matches no specific skill is labeled "Action check" and shows its difficulty ([Prod, October 19](../prod/changelog.html#r-1561835820418338956)). Since [Prod, October 26](../prod/changelog.html#r-1564325848658477067), an action gets no random "Action check" roll when none of the world's skills apply.
+- **Alpha only, not tested by us:** when an action needs a roll but no skill fits, the player makes a general check instead of succeeding automatically. Impossible actions fail without a roll ([Alpha, December 30](../alpha/changelog.html#r-manual-30ff0cc5c118)).
 - The engine picks the skill that best fits the current action ([Beta, June 12](../beta/changelog.html#r-1515051687105007646)). Skill checks are called more consistently since [Prod, November 17](../prod/changelog.html#r-1572338754666889256).
 - An untrained skill check includes the linked attribute modifier ([Prod, September 28](../prod/changelog.html#r-1554225141062307870)).
 - Alpha only, so far: a failed action evaluation retries once and then uses a medium-difficulty check instead of succeeding automatically ([Alpha, November 13](../alpha/changelog.html#r-1570981219003400192)).

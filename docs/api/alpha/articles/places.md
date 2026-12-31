@@ -349,7 +349,7 @@ The announcements reached each branch on different days:
 
 ## Don't confuse these
 
-- **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. See [Region maps](region-maps.md#what-a-region-holds).
+- **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. On alpha, a player's first visit to a basic location no longer replaces the Secrets or area descriptions you wrote; text that was already overwritten is not restored ([Alpha, December 30](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-manual-30ff0cc5c118)). We have not tested this, and no production note names the fix yet. See [Region maps](region-maps.md#what-a-region-holds).
 - **`Archived`** is a server-managed marker the agent guide gives for hidden entities. The guide does not link it to hidden locations. See [Working with the v38 entity format](v38-entities.md#entity-structure).
 - **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself. See [Moving the party with triggers](#moving-the-party-with-triggers).
 

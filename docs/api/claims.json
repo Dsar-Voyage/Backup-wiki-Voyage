@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2753,
-    "validator": 3656,
+    "validator": 3658,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -35296,6 +35296,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/trigger-phases.html",
+      "item": "trigger-phases",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-boolean effects with set and toggle, with and without a value, draft and publish",
+      "evidence": "validator",
+      "date": "2026-12-31",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/trigger-scripts.html",
       "item": "trigger-scripts",
       "section": "Evidence",
@@ -36578,6 +36589,17 @@
       "text": "POST /validate on the starter world, publish, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every text field of the probed trigger conditions and effects at 98, 99 and 3,000 characters, plus values made of quote marks, backslashes, line breaks, accented letters and emoji",
       "evidence": "validator",
       "date": "2026-12-30",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-array values as one item of 98 and 99 characters and as lists of one, two and 50 items, draft and publish",
+      "evidence": "validator",
+      "date": "2026-12-31",
       "branch": "prod",
       "engine": null,
       "retest_due": false

@@ -257,6 +257,7 @@ CHECKER_RULES = [
     ('event-status', '<code>narrative-event-status</code> conditions with a status that does not exist', 'Warning'),
     ('empty-refs', 'Trigger conditions and effects with an empty id or key (the validator does not report them)', 'Warning'),
     ('empty-text', 'Blank <code>story</code> and <code>action</code> questions and blank <code>story</code> notes (the validator does not report them)', 'Warning'),
+    ('flag-value', '<code>write-boolean</code> effects with <code>set</code> and no <code>value</code> (the validator does not report them)', 'Warning'),
     ('stage-name', '<code>npc-relationship-stage</code> conditions naming a stage the world does not have', 'Warning'),
     ('regex-pattern', '<code>regex</code> conditions whose pattern does not compile (the validator does not check patterns)', 'Warning'),
     ('location-image-short', 'Place image changes with a short <code>uploads/…</code> link (validates; display untested)', 'Recommendation'),

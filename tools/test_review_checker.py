@@ -335,6 +335,23 @@ class ReviewCheckerTests(unittest.TestCase):
         for i, ((rule, severity, _, want), findings) in enumerate(zip(cases, self.run_checker(*[c[2] for c in cases]))):
             self.assertEqual(self.rules(findings, severity).count(rule), want, (i, rule))
 
+    def test_array_values_and_flags_without_a_value(self):
+        def world(effect):
+            w = base_world()
+            trigger = w['initialGameState']['entities'][first_with(w, 'TriggerDefinition')]['components']['TriggerDefinition']
+            trigger['effects'] = [effect]
+            return w
+        # Same answers as POST /validate at publish, prod and alpha, 2026-12-31.
+        arr = lambda v: {'type': 'write-array', 'key': 'clues', 'operator': 'set', 'value': v}
+        flag = lambda **k: dict({'type': 'write-boolean', 'key': 'done'}, **k)
+        arrays = [(['a' * 48, 'b' * 46], 1), (['a' * 48, 'b' * 45], 0), (['ab'] * 50, 1), ('a' * 98, 0), ('a' * 99, 1), ([], 0)]
+        for (value, want), findings in zip(arrays, self.run_checker(*[world(arr(v)) for v, _ in arrays])):
+            text = json.dumps(findings)
+            self.assertEqual('write-array value (as JSON' in text, bool(want), (value, text[:400]))
+        flags = [(flag(operator='set'), 1), (flag(operator='set', value=False), 0), (flag(operator='toggle'), 0)]
+        for (effect, want), findings in zip(flags, self.run_checker(*[world(e) for e, _ in flags])):
+            self.assertEqual(self.rules(findings, 'warning').count('flag-value'), want, effect)
+
     def test_regex_patterns_that_do_not_compile(self):
         def world(pattern, operator='regex'):
             w = base_world()

@@ -2,7 +2,7 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-30
+verified: 2026-12-31
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
@@ -27,6 +27,7 @@ evidence:
   - "Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
   - "POST /validate on the starter world, publish, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every text field of the probed trigger conditions and effects at 98, 99 and 3,000 characters, plus values made of quote marks, backslashes, line breaks, accented letters and emoji"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-array values as one item of 98 and 99 characters and as lists of one, two and 50 items, draft and publish"
 summary: "Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source."
 ---
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
@@ -179,6 +180,7 @@ On December 30, 2026, on production and alpha, we grew every text field in the t
 
 - **`value`:** 98 characters passed and 99 failed on every condition type that takes text, and on every effect that takes plain text. It is the same for `equals`, `contains` and `regex`, so a long pattern or word list is the usual way to hit it. Split it over two triggers.
 - **What counts:** the value as a JSON string. The two quotes around it count, and a quote mark, a backslash or a line break inside it counts as 2. Most emoji count as 2, an accented letter as 1.
+- **Lists:** a `write-array` list counts as one value, with its brackets, quotes and commas. On December 31, two items of 48 and 46 letters came to 101 and failed. Set the first items, then `add` the rest with more effects.
 - **No limit found at 3,000 characters:** ids, storage keys, and the `text` of `party-next-step-set` and `quest-next-step-set`. The whole trigger still has to fit in 10,000.
 
 The draft stage accepts longer values. The [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html) lists the ones that will not publish.

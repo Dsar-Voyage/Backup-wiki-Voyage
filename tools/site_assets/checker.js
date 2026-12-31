@@ -34,6 +34,7 @@
     'publish-limits': {url: 'articles/limits.html#text-fields', label: 'Read: Limits'},
     'trigger-refs': {url: 'articles/v38-entities.html#scripts-and-typed-references', label: 'Read: Working with the v38 entity format'},
     'event-status': {url: 'articles/narrative-events.html#reading-an-event-s-status', label: 'Read: Reading an event’s status'},
+    'flag-value': {url: 'articles/trigger-phases.html#empty-ids', label: 'Read: Empty ids and empty text'},
     'empty-refs': {url: 'articles/trigger-phases.html#empty-ids', label: 'Read: Empty ids'},
     'regex-pattern': {url: 'articles/trigger-phases.html#patterns-in-conditions', label: 'Read: Patterns in conditions'},
     'effect-cap': {url: 'articles/trigger-scripts.html#effect-cap-per-trigger', label: 'Read: Effect cap per trigger'},
@@ -270,8 +271,9 @@
     for (const l of lists) {
       for (const e of l.effects) {
         if (e.type === 'story') measure(where(l) + ' ' + code('story') + ' instruction', textLen(e.instruction), 1000);
+        // A write-array list counts as one JSON value (probed 2026-12-31, prod and alpha, publish).
         // Every text value is held to 100, except image links (512, see the portrait-url and location-image rules).
-        if (e.type !== 'npc-portrait' && e.type !== 'location-image' && typeof e.value === 'string') measure(where(l) + ' ' + code(e.type) + ' value (as JSON, quotes included)', JSON.stringify(e.value).length, 100);
+        if (e.type !== 'npc-portrait' && e.type !== 'location-image' && (typeof e.value === 'string' || Array.isArray(e.value))) measure(where(l) + ' ' + code(e.type) + ' value (as JSON, quotes included)', JSON.stringify(e.value).length, 100);
       }
       // Probed 2026-12-30 on prod and alpha, publish: 98 passed and 99 failed on every condition type with a text value.
       for (const c of l.conditions) {
@@ -388,6 +390,12 @@
     if (blankText.length) add('warning', 'empty-text', plural(blankText.length, 'story question or note', 'story questions or notes') + ' left blank',
       'A blank ' + code('query') + ' gives the AI nothing to judge, and a blank ' + code('instruction') + ' gives the narrator nothing to follow. The validator passes both at draft and publish with no message.',
       blankText, 'Write the text, or delete the condition or effect.');
+
+    // A flag set to nothing (probed 2026-12-31, prod and alpha: passed draft and publish with no message).
+    const flagless = [];
+    for (const l of lists) for (const e of l.effects) if (e.type === 'write-boolean' && e.operator === 'set' && e.value === undefined) flagless.push(where(l) + ': ' + code(String(e.key)));
+    if (flagless.length) add('warning', 'flag-value', plural(flagless.length, code('write-boolean') + ' effect') + ' with ' + code('set') + ' and no value',
+      'The validator passes it at draft and publish with no message, and nothing says what the flag becomes.', flagless, 'Add ' + code('"value": true') + ' or ' + code('"value": false') + ', or use ' + code('toggle') + '.');
 
     // Patterns that do not compile (probed 2026-12-30: the validator accepts them on all 17 condition types that take regex).
     const badPatterns = [];

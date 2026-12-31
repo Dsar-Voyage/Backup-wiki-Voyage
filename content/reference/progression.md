@@ -117,6 +117,11 @@ What we saw in play (September 2026):
 
 The patch notes add that cooldowns show on the character sheet and abilities can't be used until ready ([Prod, October 27](../prod/changelog.html#r-1564707022249795635)). On alpha, abilities on cooldown show how many actions remain ([Alpha, October 28](../alpha/changelog.html#r-1565176408903389375)).
 
+Alpha also changed when an ability counts as used ([Alpha, December 30](../alpha/changelog.html#r-manual-30ff0cc5c118)). We have not tested these rules:
+
+- An ability should activate only when the player uses it by its full name in the current action. Describing its effect, or saying it is saved for later, should not start its cooldown.
+- With several ready abilities on one check, only the highest bonus counts. Each ready ability used starts its own cooldown.
+
 ### Learned abilities and ability tiers
 
 Characters can also learn new abilities in play. The text that guides this is [`aiInstructions.generateLearnedAbilities`](../reference/ai-instructions.md#the-17-ai-tasks), which the blank world fills with two keys: `ability_tier` and an empty `custom`. The default `ability_tier` text tells the AI to pick a tier id from `abilityTiers.tiers`, to fall back to the default tier when unsure, and says that "the engine assigns that tier's fixed cooldown and bonus".

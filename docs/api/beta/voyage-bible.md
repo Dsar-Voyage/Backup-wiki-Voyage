@@ -16200,7 +16200,7 @@ The announcements reached each branch on different days:
 
 #### Don't confuse these
 
-- **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. See Region maps.
+- **`hiddenInfo` and `Secrets`** are hidden text about a place, not visibility. On alpha, a player's first visit to a basic location no longer replaces the Secrets or area descriptions you wrote; text that was already overwritten is not restored (Alpha, December 30). We have not tested this, and no production note names the fix yet. See Region maps.
 - **`Archived`** is a server-managed marker the agent guide gives for hidden entities. The guide does not link it to hidden locations. See Working with the v38 entity format.
 - **The party's location** changes with `party-location`, `party-region`, `party-realm` and `party-area` effects. Moving a location moves the place itself. See Moving the party with triggers.
 
@@ -19236,6 +19236,7 @@ The patch notes describe the check from the player's side:
 
 - Action result cards show your world's own tiers (Prod, October 12). On mobile, the result is animated for each party member, with skill, difficulty, modifiers and outcome (Beta, July 20).
 - A roll that matches no specific skill is labeled "Action check" and shows its difficulty (Prod, October 19). Since Prod, October 26, an action gets no random "Action check" roll when none of the world's skills apply.
+- **Alpha only, not tested by us:** when an action needs a roll but no skill fits, the player makes a general check instead of succeeding automatically. Impossible actions fail without a roll (Alpha, December 30).
 - The engine picks the skill that best fits the current action (Beta, June 12). Skill checks are called more consistently since Prod, November 17.
 - An untrained skill check includes the linked attribute modifier (Prod, September 28).
 - Alpha only, so far: a failed action evaluation retries once and then uses a medium-difficulty check instead of succeeding automatically (Alpha, November 13).
@@ -19746,6 +19747,7 @@ Evidence:
 - POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: broken, flagged and working regex values on all 17 condition types that take regex, draft and publish; empty values on the five npc- id conditions (draft) [validator 2026-12-30]
 - POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every id and key field of the probed trigger conditions and effects emptied in turn, 74 fields, draft and publish [validator 2026-12-30]
 - POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: empty and space-only query in story and action conditions and instruction in a story effect, draft and publish; pairs of story, story-text, action, action-text and action-success-level conditions on one trigger [validator 2026-12-31]
+- POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-boolean effects with set and toggle, with and without a value, draft and publish [validator 2026-12-31]
 
 Voyage runs triggers in two phases: the PLANNING phase and the STATE phase. Knowing which phase a trigger uses, and the order of events within a turn, helps your story effects, flags, movement triggers, and resource clamps work as you expect.
 
@@ -19843,9 +19845,9 @@ The validator reports an id that is not in your world (`invalid-reference`), but
 - **Conditions:** every one passed the draft and publish stages with no error or warning. That covers `npc`, `item`, `skill`, `resource`, `entity`, `questId`, `eventId` and `key`, and the `value` of the place, trait and quest conditions.
 - **Effects:** nearly all passed the same way. The exception is `npc-placement` with `moveTo`: an empty `location` or `area` is an error (`game-state.invariant.trigger-npc-placement`).
 
-Blank text passes too. On December 31, a `story` or `action` condition with an empty `query`, and a `story` effect with an empty `instruction`, passed both stages on production and alpha with no message. So did text made of one space.
+Blank text passes too. On December 31, a `story` or `action` condition with an empty `query`, and a `story` effect with an empty `instruction`, passed both stages on production and alpha with no message. So did text made of one space. A `write-boolean` effect with the `set` operator and no `value` passed as well; `toggle` needs none.
 
-What the game does with an empty id or blank text is untested. The World checker lists them, so you can fill them in before you save.
+What the game does with an empty id, blank text or a missing flag value is untested. The World checker lists them, so you can fill them in before you save.
 
 #### Summary
 
@@ -21626,6 +21628,11 @@ What we saw in play (September 2026):
 
 The patch notes add that cooldowns show on the character sheet and abilities can't be used until ready (Prod, October 27). On alpha, abilities on cooldown show how many actions remain (Alpha, October 28).
 
+Alpha also changed when an ability counts as used (Alpha, December 30). We have not tested these rules:
+
+- An ability should activate only when the player uses it by its full name in the current action. Describing its effect, or saying it is saved for later, should not start its cooldown.
+- With several ready abilities on one check, only the highest bonus counts. Each ready ability used starts its own cooldown.
+
 ##### Learned abilities and ability tiers
 
 Characters can also learn new abilities in play. The text that guides this is `aiInstructions.generateLearnedAbilities`, which the blank world fills with two keys: `ability_tier` and an empty `custom`. The default `ability_tier` text tells the AI to pick a tier id from `abilityTiers.tiers`, to fall back to the default tier when unsure, and says that "the engine assigns that tier's fixed cooldown and bonus".
@@ -21829,7 +21836,7 @@ Both blocks together, added to the starter world, validated with no errors or wa
 
 ### Limits
 
-_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-30.
+_Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source._ Verified 2026-12-31.
 
 Evidence:
 
@@ -21856,6 +21863,7 @@ Evidence:
 - Voyage patch notes stored verbatim in this wiki's changelog: Production (Dec 15, 2026, 2.67.3), world files use the version 39 layout [patch note, untested]
 - POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 - POST /validate on the starter world, publish, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every text field of the probed trigger conditions and effects at 98, 99 and 3,000 characters, plus values made of quote marks, backslashes, line breaks, accented letters and emoji [validator 2026-12-30]
+- POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-array values as one item of 98 and 99 characters and as lists of one, two and 50 items, draft and publish [validator 2026-12-31]
 
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
 
@@ -22007,6 +22015,7 @@ On December 30, 2026, on production and alpha, we grew every text field in the t
 
 - **`value`:** 98 characters passed and 99 failed on every condition type that takes text, and on every effect that takes plain text. It is the same for `equals`, `contains` and `regex`, so a long pattern or word list is the usual way to hit it. Split it over two triggers.
 - **What counts:** the value as a JSON string. The two quotes around it count, and a quote mark, a backslash or a line break inside it counts as 2. Most emoji count as 2, an accented letter as 1.
+- **Lists:** a `write-array` list counts as one value, with its brackets, quotes and commas. On December 31, two items of 48 and 46 letters came to 101 and failed. Set the first items, then `add` the rest with more effects.
 - **No limit found at 3,000 characters:** ids, storage keys, and the `text` of `party-next-step-set` and `quest-next-step-set`. The whole trigger still has to fit in 10,000.
 
 The draft stage accepts longer values. The World checker lists the ones that will not publish.
