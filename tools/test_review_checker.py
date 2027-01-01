@@ -330,6 +330,9 @@ class ReviewCheckerTests(unittest.TestCase):
             ('stage-name', 'warning', world([stage('')]), 1),
             ('empty-text', 'warning', world([{'type': 'story', 'query': ' '}]), 1), ('empty-text', 'warning', world([{'type': 'action', 'query': ''}]), 1),
             ('empty-text', 'warning', world([], [{'type': 'story', 'instruction': ''}]), 1),
+            ('empty-text', 'warning', world([], [{'type': 'quest-next-step-set', 'questId': 'ques0001', 'text': ' ', 'source': 'objective'}]), 1),
+            ('empty-text', 'warning', world([], [{'type': 'party-next-step-set', 'text': '', 'source': 'objective'}]), 1),
+            ('empty-text', 'warning', world([], [{'type': 'party-next-step-set', 'text': 'x', 'source': 'objective'}]), 0),
             ('empty-text', 'warning', world([{'type': 'story', 'query': 'x'}], [{'type': 'story', 'instruction': 'x'}]), 0),
         ]
         for i, ((rule, severity, _, want), findings) in enumerate(zip(cases, self.run_checker(*[c[2] for c in cases]))):

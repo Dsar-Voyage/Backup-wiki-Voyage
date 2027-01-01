@@ -381,16 +381,17 @@
       'The value must be a full stage name in the same case. The validator only warns about an unknown name (' + code('invalid-reference') + ') and says nothing about an empty one.', badStage,
       'Use one of this world’s stages: ' + stageNames.map(s => code(String(s))).join(', ') + '. To match part of a name, use ' + code('regex') + '.');
 
-    // Blank questions and notes (probed 2026-12-31, prod and alpha: empty and space-only text passed draft and publish).
+    // Blank questions, notes and Next Steps (probed 2026-12-31 and 2027-01-01, prod and alpha: empty and space-only text passed draft and publish).
     const blankText = [];
     const blank = v => typeof v === 'string' && !v.trim();
     for (const l of lists) {
       for (const c of l.conditions) if ((c.type === 'story' || c.type === 'action') && blank(c.query)) blankText.push(where(l) + ': ' + code(c.type) + ' condition, ' + code('query'));
       for (const e of l.effects) if (e.type === 'story' && blank(e.instruction)) blankText.push(where(l) + ': ' + code('story') + ' effect, ' + code('instruction'));
+        else if ((e.type === 'quest-next-step-set' || e.type === 'party-next-step-set') && blank(e.text)) blankText.push(where(l) + ': ' + code(e.type) + ' effect, ' + code('text'));
     }
-    if (blankText.length) add('warning', 'empty-text', plural(blankText.length, 'story question or note', 'story questions or notes') + ' left blank',
-      'A blank ' + code('query') + ' gives the AI nothing to judge, and a blank ' + code('instruction') + ' gives the narrator nothing to follow. The validator passes both at draft and publish with no message.',
-      blankText, 'Write the text, or delete the condition or effect.');
+    if (blankText.length) add('warning', 'empty-text', plural(blankText.length, 'trigger text', 'trigger texts') + ' left blank',
+      'A blank ' + code('query') + ' gives the AI nothing to judge, and a blank ' + code('instruction') + ' gives the narrator nothing to follow. A blank Next Step ' + code('text') + ' names no step. The validator passes them all at draft and publish with no message.',
+      blankText, 'Write the text, or delete the condition or effect. To remove a Next Step, use ' + code('quest-next-step-clear') + ' or ' + code('party-next-step-clear') + '.');
 
     // A flag set to nothing (probed 2026-12-31, prod and alpha: passed draft and publish with no message).
     const flagless = [];

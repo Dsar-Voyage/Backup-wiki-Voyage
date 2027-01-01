@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2754,
-    "validator": 3659,
+    "validator": 3661,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -32887,6 +32887,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/quests-and-arcs.html",
+      "item": "quests-and-arcs",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-01, draft and publish, nothing saved: the ten quest and next-step effects with real, blank, unknown and wrong-quest ids, blank and 3,000-character next-step text, both source values, and several quest effects on one quest in the same trigger",
+      "evidence": "validator",
+      "date": "2027-01-01",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/world-analytics.html",
       "item": "world-analytics",
       "section": "Evidence",
@@ -35313,6 +35324,17 @@
       "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-boolean effects with set and toggle, with and without a value, draft and publish",
       "evidence": "validator",
       "date": "2026-12-31",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/trigger-phases.html",
+      "item": "trigger-phases",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-01, draft and publish, nothing saved: quest-next-step-set and party-next-step-set with empty and space-only text",
+      "evidence": "validator",
+      "date": "2027-01-01",
       "branch": "prod",
       "engine": null,
       "retest_due": false

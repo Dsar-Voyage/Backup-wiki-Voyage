@@ -256,7 +256,7 @@ CHECKER_RULES = [
     ('trigger-refs', 'Trigger references that use a record name where an id belongs, or an id not in the world', 'Warning'),
     ('event-status', '<code>narrative-event-status</code> conditions with a status that does not exist', 'Warning'),
     ('empty-refs', 'Trigger conditions and effects with an empty id or key (the validator does not report them)', 'Warning'),
-    ('empty-text', 'Blank <code>story</code> and <code>action</code> questions and blank <code>story</code> notes (the validator does not report them)', 'Warning'),
+    ('empty-text', 'Blank <code>story</code> and <code>action</code> questions, blank <code>story</code> notes and blank Next Step texts (the validator does not report them)', 'Warning'),
     ('divide-zero', '<code>write-number</code> effects that divide by 0 (the validator does not report them)', 'Warning'),
     ('flag-value', '<code>write-boolean</code> effects with <code>set</code> and no <code>value</code> (the validator does not report them)', 'Warning'),
     ('stage-name', '<code>npc-relationship-stage</code> conditions naming a stage the world does not have', 'Warning'),

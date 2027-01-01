@@ -16222,7 +16222,7 @@ The announcements reached each branch on different days:
 
 ### Quests and story arcs
 
-_How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests._ Verified 2026-12-28.
+_How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests._ Verified 2027-01-01.
 
 Evidence:
 
@@ -16245,6 +16245,7 @@ Evidence:
 - POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3) [validator 2026-12-23]
 - POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32), 2026-12-24 UTC, nothing saved: every destination kind with both detail types, missing location, area and region ids, and a quest name in the old place [validator 2026-12-24]
 - POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 33), 2026-12-28 UTC, draft and publish, nothing saved: an Arc with each field left out in turn, and one without escalationLevel and creationTick; an Arc with and without a Name component [validator 2026-12-28]
+- POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-01, draft and publish, nothing saved: the ten quest and next-step effects with real, blank, unknown and wrong-quest ids, blank and 3,000-character next-step text, both source values, and several quest effects on one quest in the same trigger [validator 2027-01-01]
 
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
 
@@ -16440,7 +16441,10 @@ Validation shows the records are well formed. It does not show how the chain pla
 
 #### Common mistakes
 
-- **Trusting the validator on links.** A missing id in `questSource`, `questLocation` or `arcId` drew no diagnostic. A missing quest or objective id in an effect, or in `startingQuests`, is only a warning (`game-state.invariant.invalid-reference`). Check these ids yourself.
+- **Trusting the validator on links.** A missing id in `questSource`, `questLocation` or `arcId` drew no diagnostic. A missing quest or objective id in an effect, or in `startingQuests`, is only a warning (`game-state.invariant.invalid-reference`), and so is an objective paired with the wrong quest. A blank quest or objective id can pass with no message at all. Check these ids yourself; the World checker lists the blank ones.
+- **Leaving a Next Step blank.** Both next-step effects accept an empty `text` with no message. To remove the line, use `quest-next-step-clear` or `party-next-step-clear`.
+- **Aiming `quest-progress` at one objective.** It takes only a `questId`; an `objectiveId` there is an unknown field. Use `quest-objective-complete`.
+- **Stacking status effects.** `quest-init`, `quest-plan` and `quest-accept` on the same quest in one trigger pass with no message. Which one wins is untested, so use one.
 - **Using `initialStatus`.** It is an unknown field now; use `status`.
 - **Starting a quest as `completed`, `expired`, `abandoned` or `rejected`.** That fails validation.
 - **Listing objectives as an array.** Use `{ "<id>": true }`, and list every objective in its quest.
@@ -19448,6 +19452,7 @@ Evidence:
 - POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every id and key field of the probed trigger conditions and effects emptied in turn, 74 fields, draft and publish [validator 2026-12-30]
 - POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: empty and space-only query in story and action conditions and instruction in a story effect, draft and publish; pairs of story, story-text, action, action-text and action-success-level conditions on one trigger [validator 2026-12-31]
 - POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-boolean effects with set and toggle, with and without a value, draft and publish [validator 2026-12-31]
+- POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-01, draft and publish, nothing saved: quest-next-step-set and party-next-step-set with empty and space-only text [validator 2027-01-01]
 
 Voyage runs triggers in two phases: the PLANNING phase and the STATE phase. Knowing which phase a trigger uses, and the order of events within a turn, helps your story effects, flags, movement triggers, and resource clamps work as you expect.
 
@@ -19545,7 +19550,7 @@ The validator reports an id that is not in your world (`invalid-reference`), but
 - **Conditions:** every one passed the draft and publish stages with no error or warning. That covers `npc`, `item`, `skill`, `resource`, `entity`, `questId`, `eventId` and `key`, and the `value` of the place, trait and quest conditions.
 - **Effects:** nearly all passed the same way. The exception is `npc-placement` with `moveTo`: an empty `location` or `area` is an error (`game-state.invariant.trigger-npc-placement`).
 
-Blank text passes too. On December 31, a `story` or `action` condition with an empty `query`, and a `story` effect with an empty `instruction`, passed both stages on production and alpha with no message. So did text made of one space. A `write-boolean` effect with the `set` operator and no `value` passed as well; `toggle` needs none.
+Blank text passes too. On December 31, a `story` or `action` condition with an empty `query`, and a `story` effect with an empty `instruction`, passed both stages on production and alpha with no message. So did text made of one space. On January 1, 2027, the `text` of `quest-next-step-set` and `party-next-step-set` behaved the same way. A `write-boolean` effect with the `set` operator and no `value` passed as well; `toggle` needs none.
 
 What the game does with an empty id, blank text or a missing flag value is untested. The World checker lists them, so you can fill them in before you save.
 

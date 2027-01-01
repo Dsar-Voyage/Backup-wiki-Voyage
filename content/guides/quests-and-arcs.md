@@ -2,7 +2,7 @@
 title: "Quests and story arcs"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-28
+verified: 2027-01-01
 evidence:
   - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 34), 2026-12-29 UTC, draft and publish, nothing saved: an Arc with and without Template"
   - "Official draft validator, empty Quest, QuestTrigger and Arc components on a blank world, each branch, fetched 2026-12-08"
@@ -23,6 +23,7 @@ evidence:
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
   - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32), 2026-12-24 UTC, nothing saved: every destination kind with both detail types, missing location, area and region ids, and a quest name in the old place"
   - "POST /validate on the starter world, prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 33), 2026-12-28 UTC, draft and publish, nothing saved: an Arc with each field left out in turn, and one without escalationLevel and creationTick; an Arc with and without a Name component"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-01, draft and publish, nothing saved: the ten quest and next-step effects with real, blank, unknown and wrong-quest ids, blank and 3,000-character next-step text, both source values, and several quest effects on one quest in the same trigger"
 summary: "How Quest, Objective, QuestTrigger and Arc records fit together, which fields the validator requires, and the trigger conditions and effects that read or change quests."
 ---
 A Voyage world can ship its own quests instead of leaving every quest to the AI. Four record types work together: `Quest` holds the quest itself, `Objective` holds its steps, `QuestTrigger` moves it forward, and `Arc` describes a larger storyline. This guide covers what each one holds, what the validator requires, and how quests start, advance and end.
@@ -220,7 +221,10 @@ Validation shows the records are well formed. It does not show how the chain pla
 
 ## Common mistakes
 
-- **Trusting the validator on links.** A missing id in `questSource`, `questLocation` or `arcId` drew no diagnostic. A missing quest or objective id in an effect, or in `startingQuests`, is only a warning (`game-state.invariant.invalid-reference`). Check these ids yourself.
+- **Trusting the validator on links.** A missing id in `questSource`, `questLocation` or `arcId` drew no diagnostic. A missing quest or objective id in an effect, or in `startingQuests`, is only a warning (`game-state.invariant.invalid-reference`), and so is an objective paired with the wrong quest. A blank quest or objective id can pass with no message at all. Check these ids yourself; the [World checker](../checker.html) lists the blank ones.
+- **Leaving a Next Step blank.** Both next-step effects accept an empty `text` with no message. To remove the line, use `quest-next-step-clear` or `party-next-step-clear`.
+- **Aiming `quest-progress` at one objective.** It takes only a `questId`; an `objectiveId` there is an unknown field. Use `quest-objective-complete`.
+- **Stacking status effects.** `quest-init`, `quest-plan` and `quest-accept` on the same quest in one trigger pass with no message. Which one wins is untested, so use one.
 - **Using `initialStatus`.** It is an unknown field now; use `status`.
 - **Starting a quest as `completed`, `expired`, `abandoned` or `rejected`.** That fails validation.
 - **Listing objectives as an array.** Use `{ "<id>": true }`, and list every objective in its quest.
