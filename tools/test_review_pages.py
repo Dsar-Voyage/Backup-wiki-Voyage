@@ -135,3 +135,7 @@ class MachineMarkdownTests(unittest.TestCase):
         for p in list((DOCS / 'api').rglob('*.md')):
             text = re.sub(r'```.*?```', '', p.read_text(encoding='utf-8'), flags=re.S)
             self.assertNotRegex(text, r'(?m)^:::', p.as_posix())
+
+
+if __name__ == '__main__':
+    unittest.main()

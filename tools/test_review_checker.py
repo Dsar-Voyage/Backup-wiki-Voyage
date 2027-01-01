@@ -352,6 +352,16 @@ class ReviewCheckerTests(unittest.TestCase):
         for (effect, want), findings in zip(flags, self.run_checker(*[world(e) for e, _ in flags])):
             self.assertEqual(self.rules(findings, 'warning').count('flag-value'), want, effect)
 
+    def test_counters_divided_by_zero(self):
+        def world(effect):
+            w = base_world()
+            trigger = w['initialGameState']['entities'][first_with(w, 'TriggerDefinition')]['components']['TriggerDefinition']
+            trigger['effects'] = [dict({'type': 'write-number', 'key': 'round'}, **effect)]
+            return w
+        cases = [({'operator': 'divide', 'value': 0}, 1), ({'operator': 'divide', 'value': 2}, 0), ({'operator': 'multiply', 'value': 0}, 0), ({'operator': 'set', 'value': 0}, 0)]
+        for (effect, want), findings in zip(cases, self.run_checker(*[world(e) for e, _ in cases])):
+            self.assertEqual(self.rules(findings, 'warning').count('divide-zero'), want, effect)
+
     def test_regex_patterns_that_do_not_compile(self):
         def world(pattern, operator='regex'):
             w = base_world()

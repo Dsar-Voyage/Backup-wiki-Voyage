@@ -24,6 +24,7 @@ evidence:
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
   - "POST /validate on the starter world, 2026-12-25 UTC, nothing saved, at draft (the main records also at publish), prod (v39 compatibility revision 24), beta (revision 30) and alpha (revision 32): the starter trigger without Name and with the name inside TriggerDefinition"
   - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: the five NPC selectors in conditions (npc-in-scene, npc-relationship, npc-relationship-stage) and in npc-health, npc-in-party, npc-placement, npc-portrait and npc-relationship effects"
+  - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: write-number divide by 0 left the key null with no error line, and its readers stopped matching; POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: the same effect passed draft and publish"
 summary: "Copy-paste patterns for world triggers that held up in live play, each with the reason it works and the article that explains it."
 ---
 These are trigger patterns that held up in live play. Each recipe says when to use it, shows the pattern, explains why it works, and links to the article with the evidence. Condition and effect shapes come from the validator's lists, and every full trigger shown here validated on the starter world. Validation shows the JSON is well formed; the play evidence is in each recipe.
@@ -147,6 +148,8 @@ This trigger validated at the draft and publish stages on prod, beta and alpha.
 **Why it works:** the narrator cannot keep a tally over many turns. Rules like "each team fights once" did not hold: it redrew teams, copied example text, stopped early, or ran on. A narrator-judged counter double-counted on recap turns. The fixed setup above passed 3 of 3 runs. Every remaining failure was a same-turn announcement made under the old note, which is why the next step waits a turn.
 
 Never put example values in a rule; they get copied into the story.
+
+**Never divide a counter by 0.** The validator accepts `write-number` with `divide` and `0`, with no message. In a December 2026 prod test it left the stored value empty (`null`), logged no error, and the triggers that read the key stopped matching. The [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html) lists such effects.
 
 **Read more:** [Getting reliable behavior from the narrator](narrator-reliability.md).
 

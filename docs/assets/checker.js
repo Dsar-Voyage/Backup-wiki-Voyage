@@ -34,6 +34,7 @@
     'publish-limits': {url: 'articles/limits.html#text-fields', label: 'Read: Limits'},
     'trigger-refs': {url: 'articles/v38-entities.html#scripts-and-typed-references', label: 'Read: Working with the v38 entity format'},
     'event-status': {url: 'articles/narrative-events.html#reading-an-event-s-status', label: 'Read: Reading an event’s status'},
+    'divide-zero': {url: 'articles/trigger-recipes.html#5-count-steps-across-turns', label: 'Recipe: step counters'},
     'flag-value': {url: 'articles/trigger-phases.html#empty-ids', label: 'Read: Empty ids and empty text'},
     'empty-refs': {url: 'articles/trigger-phases.html#empty-ids', label: 'Read: Empty ids'},
     'regex-pattern': {url: 'articles/trigger-phases.html#patterns-in-conditions', label: 'Read: Patterns in conditions'},
@@ -396,6 +397,12 @@
     for (const l of lists) for (const e of l.effects) if (e.type === 'write-boolean' && e.operator === 'set' && e.value === undefined) flagless.push(where(l) + ': ' + code(String(e.key)));
     if (flagless.length) add('warning', 'flag-value', plural(flagless.length, code('write-boolean') + ' effect') + ' with ' + code('set') + ' and no value',
       'The validator passes it at draft and publish with no message, and nothing says what the flag becomes.', flagless, 'Add ' + code('"value": true') + ' or ' + code('"value": false') + ', or use ' + code('toggle') + '.');
+
+    // A counter divided by 0 (round 6 live test, prod v38: the key became null and its readers stopped matching; the validator passes it).
+    const zeroed = [];
+    for (const l of lists) for (const e of l.effects) if (e.type === 'write-number' && e.operator === 'divide' && e.value === 0) zeroed.push(where(l) + ': ' + code(String(e.key)));
+    if (zeroed.length) add('warning', 'divide-zero', plural(zeroed.length, code('write-number') + ' effect') + ' that ' + (zeroed.length === 1 ? 'divides' : 'divide') + ' by 0',
+      'The validator passes it with no message. In a live test it left the stored value empty, and the conditions that read the key stopped matching.', zeroed, 'Use ' + code('set') + ' with the number you want.');
 
     // Patterns that do not compile (probed 2026-12-30: the validator accepts them on all 17 condition types that take regex).
     const badPatterns = [];

@@ -1,20 +1,20 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2026-12-31",
+  "built": "2027-01-01",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 30",
     "alpha": "V39 rev 33"
   },
   "counts": {
-    "tested": 2753,
-    "validator": 3658,
+    "tested": 2754,
+    "validator": 3659,
     "official": 1020,
     "patch": 357,
     "survey": 195,
     "untested": 536
   },
-  "retest_due": 2619,
+  "retest_due": 2620,
   "claims": [
     {
       "page": "prod/records/Realm.html",
@@ -33844,6 +33844,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/trigger-recipes.html",
+      "item": "trigger-recipes",
+      "section": "Evidence",
+      "text": "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: write-number divide by 0 left the key null with no error line, and its readers stopped matching; POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: the same effect passed draft and publish",
+      "evidence": "tested",
+      "date": "2026-12-31",
+      "branch": "prod",
+      "engine": "v38",
+      "retest_due": true
+    },
+    {
       "page": "articles/player-settings.html",
       "item": "player-settings",
       "section": "Evidence",
@@ -36598,6 +36609,17 @@
       "item": "limits",
       "section": "Evidence",
       "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-array values as one item of 98 and 99 characters and as lists of one, two and 50 items, draft and publish",
+      "evidence": "validator",
+      "date": "2026-12-31",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-string values of 98 and 99 letters, 49 and 98 double quotes, 98 line breaks and 98 accented letters, draft and publish",
       "evidence": "validator",
       "date": "2026-12-31",
       "branch": "prod",
