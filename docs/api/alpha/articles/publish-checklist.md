@@ -50,7 +50,7 @@ Work through this list before every publish. Each item is one check, with a link
 17. Upload and approve every image under this world. Approval from another world does not carry over. See [Images, uploads and approval](images-uploads.md).
 18. Plan big batches around the cap of 2,000 uploads per account per day, with about 3 parallel workers and back-off. See [Images, uploads and approval](images-uploads.md).
 19. Give gameplay images at least 600 x 600 pixels, at most 5 MiB, as PNG, JPEG, or WebP. See [Region maps and world maps](region-maps.md).
-20. Use full `https://images.aidungeon.com/user_content/` links, up to 512 characters, in `npc-portrait` effects. See [Portrait swaps](portrait-swaps.md).
+20. Use full `https://images.aidungeon.com/user_content/` links, up to 510 characters, in `npc-portrait` effects. See [Portrait swaps](portrait-swaps.md).
 21. Run Check Rating. Since 2.64.0 it rates world and mod covers, and a cover that prevents publishing gets a reason ([Prod, December 5](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/changelog.html#r-1578863514242646037)). Through the API, [`POST /worlds/{shortId}/moderation`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-post-worlds-shortid-moderation) runs Studio world moderation (body `{"forceFullCheck": false}` by default) and [`GET /worlds/{shortId}/moderation`](https://dsar-voyage.github.io/Backup-wiki-Voyage/prod/api.html#endpoint-get-worlds-shortid-moderation) reads the current result. The contract's map of Studio actions pairs Studio's "run world moderation" action with that POST; it does not use the name Check Rating.
 
 ## Triggers and scripts

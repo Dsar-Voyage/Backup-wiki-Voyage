@@ -2,7 +2,7 @@
 title: "Places: hidden, discovered and moving"
 section: guides
 branches: [prod, beta, alpha]
-verified: 2026-12-27
+verified: 2027-01-02
 evidence:
   - "POST /validate on alpha (v39, compatibility revision 28), draft and publish, 2026-12-21: locationSettings.imageVariants, Location and Area outdoor and imageVariants, the two location-image-variant effects, every condition type inside a variant, and each length and count limit; prod and beta answer the setting with an unknown-field warning"
   - "Voyage patch notes stored verbatim in this wiki's changelog: Alpha (Dec 21, 2026)"
@@ -29,6 +29,7 @@ evidence:
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: this page's record examples with names and descriptions in Name and Description; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
   - "POST /validate on the starter world of each branch, draft, 2026-12-27 (prod v39.24, beta v39.30, alpha v39.33), nothing saved: Discovery on an area, a location and a region with initialKnown and hidden, each true and false"
   - "POST /validate on prod (v39.24), beta (v39.30) and alpha (v39.33), 2026-12-27, nothing saved: locationSettings.imageVariants, outdoor and imageVariants on a location and an area, both location-image-variant effects, every condition type inside a variant and each limit; beta and alpha gave the same answers"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: location-move, location-hidden, known-entity and location-image with wrong, blank and missing values, moves far outside the region, and image links from 510 to 5,000 characters"
 summary: "How realms, regions and locations start known or hidden, how triggers reveal, check and move them, and how the V39 layout, on all three branches since December 15, 2026, stores the same flags."
 ---
 A place can be unknown to the party, hidden from the map, or on the move. Three trigger effects and one condition control this: [`known-entity`](../effects.html#e-known-entity) (effect and [condition](../conditions.html#c-known-entity)), [`location-hidden`](../effects.html#e-location-hidden) and [`location-move`](../effects.html#e-location-move). Two record flags set the starting state: `initialKnown` and, on locations, `hidden`.
@@ -173,7 +174,7 @@ The validator's own description of the effect is cut short, so we probed it fiel
 | `x`, `y` | at least one of `x`, `y`, `region` | Numbers. `"5"` as a string failed. |
 | `region` | (see above) | A region id. A missing region drew "references missing regions" as a warning. |
 
-With none of `x`, `y` and `region`, the effect failed with `game-state.schema.invalid-value`. `x` alone, `y` alone, `region` alone and all three together each validated, with `set` or `add`. `z` is not a field: it drew `game-state.schema.unknown-field`. The notes do not say what `add` does with a `region`. On December 15, 2026 the missing-field, `subtract`, string, `z` and bad-id probes gave the same answers on prod, beta and alpha.
+With none of `x`, `y` and `region`, the effect failed with `game-state.schema.invalid-value`. `x` alone, `y` alone, `region` alone and all three together each validated, with `set` or `add`. `z` is not a field: it drew `game-state.schema.unknown-field`. The notes do not say what `add` does with a `region`. The validator does not check where a move ends: `x` 400 and even 1,000,000 passed the publish stage with no message (January 2, 2027, production and alpha), although a location record placed at 400 draws `invalid-map`. Work out the region's bounds yourself. On December 15, 2026 the missing-field, `subtract`, string, `z` and bad-id probes gave the same answers on prod, beta and alpha.
 
 These two triggers validated at the draft and publish stages on all three branches on December 8 and again on December 15, 2026, with no warnings. The first nudges the starter location one unit east each time it fires. The second docks it in a region at a fixed point once that region is known.
 
@@ -237,7 +238,8 @@ Inside a location, a walk to an area its paths list worked. A walk to an area no
 
 - An empty or off-site `value` failed with `game-state.invariant.trigger-location-image-url`: "location-image must use an official Latitude image-hosting URL."
 - A short `uploads/<uid>/<file>` value validated. In a round 6 prod test (engine v38) it was stored as the full `https://images.aidungeon.com/user_content/...` link and showed as the location's card and background image.
-- An `area` that is not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
+- An `area` that is empty or not in that location failed with `game-state.invariant.trigger-location-image-area` ("Area … not found in location …"). A region id as `location` drew the "references missing locations" warning.
+- A very long link fails only at publish. The limit is in [Limits](../reference/limits.md).
 
 ### Location art that changes (alpha and beta)
 

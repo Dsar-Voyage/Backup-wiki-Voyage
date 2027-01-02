@@ -2,7 +2,7 @@
 title: "Music and audio"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-23
+verified: 2027-01-02
 evidence:
   - "Blank-world characterCreationMusic and gameplayMusicSettings on each branch, fetched 2026-12-08"
   - "Validator probes of music settings and the music effects (POST /validate, draft and publish) on prod, beta and alpha, 2026-12-08"
@@ -12,6 +12,7 @@ evidence:
   - "POST /validate, 2026-12-08: a music family and a variant sent as numbers on prod (the validator prints their types), and a second set of 39 guessed field names on a variant and on gameplayMusicSettings on prod and alpha"
   - "Live play on a private production test world (engine v38), round 6, Dec 9, 2026: music-track-set Calm set the track and an override that survived a reload; music-track-clear removed the override and left the track; audio not heard"
   - "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: the two triggers below with their names in Name, sent without this page's music settings: the name shape was accepted and the only error was gameplay-music.trigger-track-missing, because the tracks were not in that test world; Voyage patch notes of December 22, 2026 (Production, 2.69.3)"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: both music effects with missing, empty, space-only, unknown, wrong-case and wrong-type trackId, and two music effects in one trigger"
 summary: "Where a world's music lives, what a music family holds, how the music-track-set and music-track-clear effects work, and a tested setup that makes music-track-set validate."
 ---
 A world's music is two settings in `initialGameState`: `characterCreationMusic` and `gameplayMusicSettings`. Studio shows the same data as the file `settings/audio.json`, and the validator names that file in its messages. Triggers change the music with two effects, `music-track-set` and `music-track-clear`. Creator-provided sound effects and ambience are not supported ([Alpha, July 29](https://dsar-voyage.github.io/Backup-wiki-Voyage/alpha/changelog.html#r-1532172901753815161)).
@@ -84,7 +85,7 @@ A `trackId` that names no family fails with this error:
 gameplay-music.trigger-track-missing: Trigger container "trig0001" references music family "trck0001", which is not present in settings/audio.json.
 ```
 
-The example on the [effects page](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-music-track-set) therefore uses the stock family `Calm`. An empty `trackId` (`""`) passed validation. We have not tested what it does in play.
+The example on the [effects page](https://dsar-voyage.github.io/Backup-wiki-Voyage/effects.html#e-music-track-set) therefore uses the stock family `Calm`. An empty or space-only `trackId` passed validation, the publish stage included, and so did two `music-track-set` effects in one trigger. We have not tested what either does in play. The [World checker](https://dsar-voyage.github.io/Backup-wiki-Voyage/checker.html) lists the empty ones.
 
 What the game state showed in a round 6 prod test (December 2026; audio was muted, so this is state only): `music-track-set` `Calm` set the party's music track and a Music Track Override, both kept after reloading the game. `music-track-clear` removed the override; the track itself still read `Calm` the next turn.
 

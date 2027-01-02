@@ -1,6 +1,6 @@
 # Companion component `StartingItems` (beta)
 
-Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2027-01-01 UTC.
+Rides on another record rather than standing alone. From https://dsar-voyage.github.io/Backup-wiki-Voyage/ . Generated 2027-01-02 UTC.
 
 ## What it is
 

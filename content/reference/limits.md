@@ -2,7 +2,7 @@
 title: "Limits"
 section: reference
 branches: [prod, beta, alpha]
-verified: 2026-12-31
+verified: 2027-01-02
 evidence:
   - "Trait read limit lifted: reported by the Voyage team to a creator, Dec 14, 2026; no patch note yet"
   - "Voyage patch notes, Jun-Dec 2026 (linked per row)"
@@ -29,6 +29,7 @@ evidence:
   - "POST /validate on the starter world, publish, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-30, nothing saved: every text field of the probed trigger conditions and effects at 98, 99 and 3,000 characters, plus values made of quote marks, backslashes, line breaks, accented letters and emoji"
   - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-array values as one item of 98 and 99 characters and as lists of one, two and 50 items, draft and publish"
   - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-string values of 98 and 99 letters, 49 and 98 double quotes, 98 line breaks and 98 accented letters, draft and publish"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: image links of 510 to 5,000 characters in npc-portrait and location-image effects, publish stage"
 summary: "Every known Voyage limit in one place: world size, records, text fields, triggers, images, music and uploads, each with its source."
 ---
 Every known limit on a Voyage world, with where it comes from. A limit from the patch notes links to the post that announced it, on the branch it was posted for; a limit from the official sources links to the page that states it. A dated post shows when a limit was announced, not that it is still the same today. If a number here no longer matches what you see, use the "Something wrong?" link.
@@ -169,7 +170,8 @@ During play, lore, items, factions, NPC types, NPCs, realms, regions, locations,
 | A [`story`](../effects.html#e-story) effect's `instruction`, and the `query` of a [`story`](../conditions.html#c-story) or [`action`](../conditions.html#c-action) condition | 1,000 characters each, checked only at publish; a line break counts as 1 (`game-state.limit.trigger-item-text`) | Our validator tests, 2026-12-08: 1,000 passed and 1,001 failed, drafts accepted 1,600 and 3,000; `action` measured 2026-12-30 |
 | Any text `value` in a trigger [condition](../conditions.html) or [effect](../effects.html), such as `action-text`, `story-text`, `read-string` or `write-string` | 100 characters counted as a JSON string, quotes included, so 98 characters of text; checked only at publish (`game-state.limit.trigger-item-value`). See [Text values in triggers](#text-values-in-triggers) | Our validator tests, 2026-12-08 and 2026-12-30: 98 passed, 99 failed |
 | Script time | 500 ms per phase per tick, shared by all scripts in that phase (our test: 450 ms of script time ran, the next script timed out before 600 ms) | [Trigger scripts](../engine/trigger-scripts.md#time-budgets-errors-and-skipped-scripts) |
-| [`npc-portrait`](../effects.html#e-npc-portrait) or [`location-image`](../effects.html#e-location-image) image link in a trigger effect | 512 characters counted as a JSON string, quotes included, so 510 characters of link; checked only at publish (`game-state.limit.trigger-item-value`) | [Alpha, September 15](../alpha/changelog.html#r-1549575096572842184); our validator test, 2026-12-08: 510 passed, 511 failed, 800 passed in a draft; `location-image` shows the same limit, 2026-12-30 |
+| [`npc-portrait`](../effects.html#e-npc-portrait) image link in a trigger effect | 512 characters counted as a JSON string, quotes included, so 510 characters of link; checked only at publish (`game-state.limit.trigger-item-value`) | [Alpha, September 15](../alpha/changelog.html#r-1549575096572842184); our validator test, 2026-12-08: 510 passed, 511 failed, 800 passed in a draft |
+| [`location-image`](../effects.html#e-location-image) image link in a trigger effect | The same 512 and the same code, also only at publish, but counted without `https://images.aidungeon.com/`, and an upload link is counted in its short `uploads/…` form. So 510 characters after that shortening | Our validator test, 2027-01-02, prod and alpha: a plain link of 539 characters passed and 540 failed; a full upload link of 559 passed and 560 failed; a short link of 510 passed and 511 failed; 800 passed in a draft |
 
 The validator counts a trigger as compact JSON (no spaces between keys and values): everything inside `TriggerDefinition` or `QuestTrigger`, plus the name as if it were one more field. With a simple name that is the JSON length of the definition, plus the letters of the name, plus 10. On December 28, on all three branches, a count of exactly 10,000 passed and 10,001 failed, for triggers and quest triggers alike. A quote mark in a name counts as 2. An `Order` component did not count.
 

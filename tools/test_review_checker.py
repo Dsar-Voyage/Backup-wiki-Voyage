@@ -281,10 +281,12 @@ class ReviewCheckerTests(unittest.TestCase):
             (world([{'type': 'read-number', 'key': '', 'operator': 'equals', 'value': 1}]), 1),
             (world([], [{'type': 'player-resource', 'resource': '', 'operator': 'add', 'value': 5}]), 1),
             (world([], [{'type': 'quest-complete', 'questId': ''}]), 1),
-            (world([], [{'type': 'music-track-set', 'trackId': ''}]), 0),
+            # The validator passes a blank trackId (prod and alpha, 2027-01-02), so it is a warning here and not a missing-family error.
+            (world([], [{'type': 'music-track-set', 'trackId': ''}]), 1),
         ]
         for i, ((_, want), findings) in enumerate(zip(cases, self.run_checker(*[w for w, _ in cases]))):
             self.assertEqual(self.rules(findings, 'warning').count('empty-refs'), want, i)
+            self.assertNotIn('gameplay-music.trigger-track-missing', json.dumps(findings), i)
 
     def test_text_values_over_the_publish_limit(self):
         def world(conditions=(), effects=()):
@@ -302,6 +304,13 @@ class ReviewCheckerTests(unittest.TestCase):
             (world([{'type': 'action', 'query': 'a' * 1000}]), 0), (world([{'type': 'action', 'query': 'a' * 1001}]), 1),
             (world([], [{'type': 'write-string', 'key': 'k', 'operator': 'set', 'value': 'a' * 99}]), 1),
             (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': 'https://images.aidungeon.com/user_content/' + 'a' * 100}]), 0),
+            # Place links count without the host (539 passed, 540 failed), short ones as written (510, 511). 2027-01-02.
+            (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': ('https://images.aidungeon.com/user_content/' + 'a' * 600)[:539]}]), 0),
+            (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': ('https://images.aidungeon.com/user_content/' + 'a' * 600)[:540]}]), 1),
+            (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': ('uploads/abcdefgh/' + 'a' * 600)[:510]}]), 0),
+            (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': ('uploads/abcdefgh/' + 'a' * 600)[:511]}]), 1),
+            (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': ('https://images.aidungeon.com/user_content/abcdefgh/images/uploads/' + 'a' * 600)[:559]}]), 0),
+            (world([], [{'type': 'location-image', 'location': 'loc00001', 'value': ('https://images.aidungeon.com/user_content/abcdefgh/images/uploads/' + 'a' * 600)[:560]}]), 1),
         ]
         for i, ((_, want), findings) in enumerate(zip(cases, self.run_checker(*[w for w, _ in cases]))):
             self.assertEqual(self.rules(findings, 'warning').count('publish-limits'), want, i)
@@ -354,6 +363,32 @@ class ReviewCheckerTests(unittest.TestCase):
         flags = [(flag(operator='set'), 1), (flag(operator='set', value=False), 0), (flag(operator='toggle'), 0)]
         for (effect, want), findings in zip(flags, self.run_checker(*[world(e) for e, _ in flags])):
             self.assertEqual(self.rules(findings, 'warning').count('flag-value'), want, effect)
+
+    def test_place_effects_and_portrait_link_length(self):
+        def world(effect):
+            w = base_world()
+            trigger = w['initialGameState']['entities'][first_with(w, 'TriggerDefinition')]['components']['TriggerDefinition']
+            trigger['effects'] = [effect]
+            return w
+        w0 = base_world()
+        place, area = first_with(w0, 'Location'), first_with(w0, 'Area')
+        link = lambda n: ('https://images.aidungeon.com/user_content/' + 'a' * 600)[:n]
+        image = lambda **k: dict({'type': 'location-image', 'location': place, 'operator': 'set', 'value': link(80)}, **k)
+        portrait = lambda n: {'type': 'npc-portrait', 'npc': first_with(w0, 'NPC'), 'operator': 'set', 'value': link(n)}
+        # Same answers as POST /validate, prod and alpha, 2027-01-02.
+        cases = [
+            (image(), 'error', 'location-image', 0), (image(area=area), 'error', 'location-image', 0),
+            (image(area=''), 'error', 'location-image', 1), (image(area='zzzz9999'), 'error', 'location-image', 1),
+            (portrait(510), 'error', 'portrait-url', 0), (portrait(511), 'error', 'portrait-url', 1),
+            ({'type': 'known-entity', 'entity': place, 'operator': 'set'}, 'warning', 'flag-value', 1),
+            ({'type': 'known-entity', 'entity': place, 'operator': 'set', 'value': False}, 'warning', 'flag-value', 0),
+            ({'type': 'location-hidden', 'location': place, 'operator': 'set'}, 'warning', 'flag-value', 1),
+            ({'type': 'location-hidden', 'location': place, 'operator': 'toggle'}, 'warning', 'flag-value', 0),
+            ({'type': 'music-track-set', 'trackId': ''}, 'warning', 'empty-refs', 1),
+            ({'type': 'music-track-set', 'trackId': 'Calm'}, 'warning', 'empty-refs', 0),
+        ]
+        for (effect, severity, rule, want), findings in zip(cases, self.run_checker(*[world(c[0]) for c in cases])):
+            self.assertEqual(self.rules(findings, severity).count(rule), want, effect)
 
     def test_counters_divided_by_zero(self):
         def world(effect):

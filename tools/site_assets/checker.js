@@ -72,7 +72,7 @@
   // a name drew invalid-reference in the probes (Places; Factions, NPC types, lore and relationships).
   const ID_FIELDS = ['npc', 'item', 'entity', 'location', 'area', 'region', 'questId', 'eventId', 'objectiveId', 'skill'];
   // Also hold a key or id, but a value the world does not list can still be fine there; only an empty one is reported.
-  const KEY_FIELDS = ['resource', 'attribute', 'key'];
+  const KEY_FIELDS = ['resource', 'attribute', 'key', 'trackId'];
   const ID_VALUE_TYPES = new Set(['npc-location', 'npc-area', 'npc-realm', 'npc-region', 'npc-type', 'party-location', 'party-area', 'party-realm',
     'party-region', 'story-start', 'player-traits', 'quests-completed', 'quest-accept', 'quest-init', 'quest-plan', 'player-abilities']);
   // NPC group selectors (POST /validate, prod and alpha, 2026-12-31). A selector on the wrong side is an error, and
@@ -203,15 +203,18 @@
         badImages.push(where(l) + ': ' + (typeof v === 'string' && v ? code(shorten(v)) : 'no link'));
       } else if (v.startsWith('uploads/')) shortImages.push(where(l) + ': ' + code(shorten(v)));
       const loc = comp(e.location, 'Location');
-      if (typeof e.area === 'string' && e.area && isObject(loc) && isObject(loc.areas) && !(e.area in loc.areas)) {
-        badImages.push(where(l) + ': area ' + code(e.area) + ' is not in ' + label(e.location));
+      // v38 lists areas on the location; v39 names the location on the area. An empty area fails too (probed 2027-01-02).
+      if (typeof e.area === 'string' && isObject(loc)) {
+        const ar = comp(e.area, 'Area');
+        const inside = isObject(loc.areas) ? e.area in loc.areas : (isObject(ar) && (typeof ar.parentLocation !== 'string' || ar.parentLocation === e.location));
+        if (!inside) badImages.push(where(l) + ': ' + (e.area ? 'area ' + code(e.area) : 'an empty area') + ' is not in ' + label(e.location));
       }
     }
     if (badImages.length) add('error', 'location-image', plural(badImages.length, 'place image change', 'place image changes') + ' the validator rejects',
-      'A ' + code('location-image') + ' effect needs an official Latitude image link, and its ' + code('area') + ' must be one of that location’s areas. An empty or off-site link failed with ' + code('trigger-location-image-url') + ', an area elsewhere with ' + code('trigger-location-image-area') + '.',
-      badImages, 'Upload the image for this world and use the full ' + code(PORTRAIT_PREFIX + '…') + ' link; pick an area id listed in the location’s ' + code('areas') + '.');
+      'A ' + code('location-image') + ' effect needs an official Latitude image link, and its ' + code('area') + ' must be one of that location’s areas; leave ' + code('area') + ' out for the whole place. An empty or off-site link failed with ' + code('trigger-location-image-url') + ', an area elsewhere with ' + code('trigger-location-image-area') + '.',
+      badImages, 'Upload the image for this world and use the full ' + code(PORTRAIT_PREFIX + '…') + ' link; pick the id of an area inside that location.');
     if (shortImages.length) add('recommendation', 'location-image-short', plural(shortImages.length, 'place image change') + ' with a short link',
-      'A short ' + code('uploads/…') + ' link validated in a ' + code('location-image') + ' effect, but whether it displays in play is untested. Trigger values keep full links, and ' + code('npc-portrait') + ' rejects the short form.',
+      'A short ' + code('uploads/…') + ' link works in a ' + code('location-image') + ' effect: in a December 2026 prod test the game stored it as the full link and showed it. ' + code('npc-portrait') + ' rejects the short form, so full links are the safer habit.',
       shortImages, 'Use the full link that starts with ' + code(PORTRAIT_PREFIX) + '.');
 
     // Success tiers: imageUrl on another host is an error (Skill checks, tier errors).
@@ -257,7 +260,7 @@
         if (cues.length) problems.push(code(family) + ': unknown cue ' + cues.map(c => code(String(c))).join(', '));
       }
       for (const l of lists) for (const e of l.effects) {
-        if (e.type === 'music-track-set' && typeof e.trackId === 'string' && !(e.trackId in tracks)) problems.push(where(l) + ': ' + code('music-track-set') + ' names ' + code(e.trackId) + ', which is not a family (' + code('gameplay-music.trigger-track-missing') + ')');
+        if (e.type === 'music-track-set' && typeof e.trackId === 'string' && e.trackId && !(e.trackId in tracks)) problems.push(where(l) + ': ' + code('music-track-set') + ' names ' + code(e.trackId) + ', which is not a family (' + code('gameplay-music.trigger-track-missing') + ')');
       }
       if (problems.length) add('error', 'music', plural(problems.length, 'music problem') + ' the validator rejects',
         'The validator checks the music catalog: every family needs a variant, every variant an HTTPS link, cues come from a fixed list, and every track a trigger or character creation names must be a family in ' + code('tracks') + '.',
@@ -269,8 +272,12 @@
     const over = [];
     const measure = (what, length, limit) => { if (length > limit) over.push(what + ': ' + length.toLocaleString('en-US') + ' of ' + limit.toLocaleString('en-US')); };
     const textLen = v => typeof v === 'string' ? v.length : 0;
+    // A location-image link is counted without the image host, and an upload link in its short form (probed 2027-01-02:
+    // 539 characters passed and 540 failed for a plain link, 510 and 511 for a short one). npc-portrait counts the full link.
+    const countedLink = v => v.replace(/^https:\/\/images\.aidungeon\.com\//, '').replace(/^user_content\/([^/]+)\/images\/uploads\//, 'uploads/$1/');
     for (const l of lists) {
       for (const e of l.effects) {
+        if (e.type === 'location-image' && typeof e.value === 'string') measure(where(l) + ' ' + code('location-image') + ' link (as Voyage counts it)', JSON.stringify(countedLink(e.value)).length, 512);
         if (e.type === 'story') measure(where(l) + ' ' + code('story') + ' instruction', textLen(e.instruction), 1000);
         // A write-array list counts as one JSON value (probed 2026-12-31, prod and alpha, publish).
         // Every text value is held to 100, except image links (512, see the portrait-url and location-image rules).
@@ -394,10 +401,12 @@
       blankText, 'Write the text, or delete the condition or effect. To remove a Next Step, use ' + code('quest-next-step-clear') + ' or ' + code('party-next-step-clear') + '.');
 
     // A flag set to nothing (probed 2026-12-31, prod and alpha: passed draft and publish with no message).
+    // set without a value (probed 2026-12-31 and 2027-01-02, prod and alpha: no message at draft or publish).
+    const FLAG_EFFECTS = {'write-boolean': 'key', 'known-entity': 'entity', 'location-hidden': 'location'};
     const flagless = [];
-    for (const l of lists) for (const e of l.effects) if (e.type === 'write-boolean' && e.operator === 'set' && e.value === undefined) flagless.push(where(l) + ': ' + code(String(e.key)));
-    if (flagless.length) add('warning', 'flag-value', plural(flagless.length, code('write-boolean') + ' effect') + ' with ' + code('set') + ' and no value',
-      'The validator passes it at draft and publish with no message, and nothing says what the flag becomes.', flagless, 'Add ' + code('"value": true') + ' or ' + code('"value": false') + ', or use ' + code('toggle') + '.');
+    for (const l of lists) for (const e of l.effects) if (Object.prototype.hasOwnProperty.call(FLAG_EFFECTS, e.type) && e.operator === 'set' && e.value === undefined) flagless.push(where(l) + ': ' + code(e.type) + ' ' + code(String(e[FLAG_EFFECTS[e.type]])));
+    if (flagless.length) add('warning', 'flag-value', plural(flagless.length, 'on/off effect') + ' with ' + code('set') + ' and no value',
+      'The validator passes it at draft and publish with no message, and nothing says whether it turns on or off.', flagless, 'Add ' + code('"value": true') + ' or ' + code('"value": false') + ', or use ' + code('toggle') + '.');
 
     // A counter divided by 0 (round 6 live test, prod v38: the key became null and its readers stopped matching; the validator passes it).
     const zeroed = [];
@@ -883,7 +892,7 @@
             // a named-portrait switch
           } else if (typeof value !== 'string' || !value.startsWith(PORTRAIT_PREFIX)) {
             portraitLinks.push(label(id) + ': ' + (typeof value === 'string' ? code(value.length > 70 ? value.slice(0, 70) + '…' : value) : 'no link'));
-          } else if (value.length > 512) {
+          } else if (JSON.stringify(value).length > 512) {
             portraitLinks.push(label(id) + ': link is ' + value.length + ' characters');
           }
         }
@@ -935,7 +944,7 @@
     if (selfSkips.length) add('warning', 'one-shot', plural(selfSkips.length, 'one-shot trigger') + ' whose script sets ' + code('skip = true'),
       'A non-recurring trigger whose script skipped itself was never counted as fired, so it ran every turn for the rest of the game. Make it recurring with a done flag set in the same run. This check reads the code without running it, so confirm each hit.', selfSkips);
     if (portraitLinks.length) add('error', 'portrait-url', plural(portraitLinks.length, 'portrait swap') + ' with a link the validator rejects',
-      'An ' + code('npc-portrait') + ' effect needs a full link that starts with ' + code(PORTRAIT_PREFIX) + ', up to 512 characters, or the exact name of one of that NPC’s named ' + code('portraits') + '. Short ' + code('uploads/…') + ' links, other hosts and unknown portrait names failed validation at draft and publish (' + code('trigger-npc-portrait-url') + ').', portraitLinks);
+      'An ' + code('npc-portrait') + ' effect needs a full link that starts with ' + code(PORTRAIT_PREFIX) + ', up to 510 characters (checked only at publish), or the exact name of one of that NPC’s named ' + code('portraits') + '. Short ' + code('uploads/…') + ' links, other hosts and unknown portrait names failed validation at draft and publish (' + code('trigger-npc-portrait-url') + ').', portraitLinks);
     const manyPortraits = (byComponent.NPC || []).filter(id => isObject(entities[id].components.NPC) && isObject(entities[id].components.NPC.portraits) &&
       Object.keys(entities[id].components.NPC.portraits).length > 8).map(id => label(id) + ': ' + Object.keys(entities[id].components.NPC.portraits).length);
     if (manyPortraits.length) add('error', 'portrait-url', plural(manyPortraits.length, 'NPC') + ' with more than 8 named portraits',

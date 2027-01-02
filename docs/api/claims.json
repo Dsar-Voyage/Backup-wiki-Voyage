@@ -1,6 +1,6 @@
 {
   "about": "Every claim on the reference pages and in article evidence lists, with its evidence kind, date, branch and engine version. evidence: tested = Tested in play, validator = Validator, official = Official docs, patch = Patch note — not yet tested, survey = Field survey, untested = Not yet tested. retest_due = the branch’s engine or document version changed after the test.",
-  "built": "2027-01-01",
+  "built": "2027-01-02",
   "current_documents": {
     "prod": "V39 rev 24",
     "beta": "V39 rev 30",
@@ -8,7 +8,7 @@
   },
   "counts": {
     "tested": 2754,
-    "validator": 3661,
+    "validator": 3665,
     "official": 1020,
     "patch": 357,
     "survey": 195,
@@ -32678,6 +32678,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/places.html",
+      "item": "places",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: location-move, location-hidden, known-entity and location-image with wrong, blank and missing values, moves far outside the region, and image links from 510 to 5,000 characters",
+      "evidence": "validator",
+      "date": "2027-01-02",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/quests-and-arcs.html",
       "item": "quests-and-arcs",
       "section": "Evidence",
@@ -35340,6 +35351,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/trigger-phases.html",
+      "item": "trigger-phases",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: music-track-set with an empty trackId, known-entity and location-hidden set without a value, and empty ids in the item, place and event effects",
+      "evidence": "validator",
+      "date": "2027-01-02",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/trigger-scripts.html",
       "item": "trigger-scripts",
       "section": "Evidence",
@@ -36649,6 +36671,17 @@
       "retest_due": false
     },
     {
+      "page": "articles/limits.html",
+      "item": "limits",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: image links of 510 to 5,000 characters in npc-portrait and location-image effects, publish stage",
+      "evidence": "validator",
+      "date": "2027-01-02",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
       "page": "articles/music-and-audio.html",
       "item": "music-and-audio",
       "section": "Evidence",
@@ -36732,6 +36765,17 @@
       "text": "POST /validate on the starter world, prod and beta (v39 compatibility revision 24) and alpha (revision 30), 2026-12-23, nothing saved: the two triggers below with their names in Name, sent without this page's music settings: the name shape was accepted and the only error was gameplay-music.trigger-track-missing, because the tracks were not in that test world; Voyage patch notes of December 22, 2026 (Production, 2.69.3)",
       "evidence": "validator",
       "date": "2026-12-23",
+      "branch": "prod",
+      "engine": null,
+      "retest_due": false
+    },
+    {
+      "page": "articles/music-and-audio.html",
+      "item": "music-and-audio",
+      "section": "Evidence",
+      "text": "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: both music effects with missing, empty, space-only, unknown, wrong-case and wrong-type trackId, and two music effects in one trigger",
+      "evidence": "validator",
+      "date": "2027-01-02",
       "branch": "prod",
       "engine": null,
       "retest_due": false

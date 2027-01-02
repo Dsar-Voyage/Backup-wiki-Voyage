@@ -2,7 +2,7 @@
 title: "Trigger phases and same-turn order"
 section: engine
 branches: [prod, beta, alpha]
-verified: 2026-12-31
+verified: 2027-01-02
 evidence:
   - "Validator and live play, Sep-Dec 2026 (25-tester rounds on one event chain)"
   - "Trigger logs showing state-phase moves arriving the next turn, Dec 2026"
@@ -21,6 +21,7 @@ evidence:
   - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31 UTC, nothing saved: empty and space-only query in story and action conditions and instruction in a story effect, draft and publish; pairs of story, story-text, action, action-text and action-success-level conditions on one trigger"
   - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2026-12-31, nothing saved: write-boolean effects with set and toggle, with and without a value, draft and publish"
   - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-01, draft and publish, nothing saved: quest-next-step-set and party-next-step-set with empty and space-only text"
+  - "POST /validate on the starter world, prod (v39 compatibility revision 24) and alpha (revision 34), 2027-01-02, nothing saved: music-track-set with an empty trackId, known-entity and location-hidden set without a value, and empty ids in the item, place and event effects"
 summary: "Voyage runs triggers in two phases: the PLANNING phase and the STATE phase."
 ---
 Voyage runs triggers in two phases: the PLANNING phase and the STATE phase. Knowing which phase a trigger uses, and the order of events within a turn, helps your story effects, flags, movement triggers, and resource clamps work as you expect.
@@ -119,7 +120,7 @@ The validator reports an id that is not in your world (`invalid-reference`), but
 - **Conditions:** every one passed the draft and publish stages with no error or warning. That covers `npc`, `item`, `skill`, `resource`, `entity`, `questId`, `eventId` and `key`, and the `value` of the place, trait and quest conditions.
 - **Effects:** nearly all passed the same way. The exception is `npc-placement` with `moveTo`: an empty `location` or `area` is an error (`game-state.invariant.trigger-npc-placement`).
 
-Blank text passes too. On December 31, a `story` or `action` condition with an empty `query`, and a `story` effect with an empty `instruction`, passed both stages on production and alpha with no message. So did text made of one space. On January 1, 2027, the `text` of `quest-next-step-set` and `party-next-step-set` behaved the same way. A `write-boolean` effect with the `set` operator and no `value` passed as well; `toggle` needs none.
+Blank text passes too. On December 31, a `story` or `action` condition with an empty `query`, and a `story` effect with an empty `instruction`, passed both stages on production and alpha with no message. So did text made of one space. On January 1, 2027, the `text` of `quest-next-step-set` and `party-next-step-set` behaved the same way. A `write-boolean` effect with the `set` operator and no `value` passed as well; `toggle` needs none. So did [`known-entity`](../effects.html#e-known-entity) and [`location-hidden`](../effects.html#e-location-hidden) with `set` and no `value`, and `music-track-set` with an empty `trackId` (January 2, 2027, production and alpha).
 
 What the game does with an empty id, blank text or a missing flag value is untested. The [World checker](../checker.html) lists them, so you can fill them in before you save.
 

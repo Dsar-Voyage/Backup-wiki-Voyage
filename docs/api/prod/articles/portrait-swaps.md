@@ -177,7 +177,7 @@ In November 2026, players on beta and alpha reported outfits that stopped changi
 ## Summary
 
 - `{"type": "npc-portrait", "npc": "<npc id>", "operator": "set", "value": "<image link>"}` changes an NPC's picture. `"set"` is the only operator.
-- The link must be a full `https://images.aidungeon.com/user_content/...` link, up to 512 characters, uploaded and approved for this world. Short `uploads/...` links fail validation.
+- The link must be a full `https://images.aidungeon.com/user_content/...` link, up to 510 characters (the 512 in the patch note counts the two quotes), uploaded and approved for this world. Short `uploads/...` links fail validation.
 - Named portraits are the NPC's `portraits` object (name to link, at most eight). An `npc-portrait` effect can set one by its exact key instead of a link.
 - To swap back, set the original picture again, using its full link or a named-portrait key.
 - Pair each swap with a `story` note that names the NPC, so the narrator shows the change once.

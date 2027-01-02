@@ -261,7 +261,7 @@ Each entry below quotes the code the validator returned in our probes. The [Vali
 
 **Cause:** An `npc-portrait` effect needs a full link starting with `https://images.aidungeon.com/user_content/`. A short `uploads/...` link fails with the invariant `trigger-npc-portrait-url`.
 
-**Fix:** Write the full link, up to 512 characters, even when swapping back to the record's own picture. See [Portrait swaps](portrait-swaps.md).
+**Fix:** Write the full link, up to 510 characters, even when swapping back to the record's own picture. See [Portrait swaps](portrait-swaps.md).
 
 ### My region maps don't line up
 
